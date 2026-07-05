@@ -9,10 +9,9 @@ import (
 
 var _tickCount uint32
 var SysTickFrequency uint32 = 100_000_000
-var SysTickCanWake = true
 
-//sigo:extern wake runtime.wake
-func wake(t uint64)
+//sigo:extern runtime.checksleep
+func checksleep(uint64)
 
 type SysTickSource struct{}
 
@@ -55,19 +54,19 @@ func initSysTick() {
 
 func UpdateSysTickFrequency(value uint32) {
 	SysTickFrequency = value
-	systick.Systick.Rvr.SetReload(SysTickFrequency / 1000)
+	reload := SysTickFrequency/1000 - 1
+	systick.Systick.Rvr.SetReload(reload)
 }
 
 //sigo:interrupt sysTickHandler SysTickHandler
+//sigo:interrupt sysTickHandler SysTickHandler
 func sysTickHandler() {
-	// Atomically increment the tick counter
-	atomic.AddUint32(&_tickCount, 1)
+	ticks := atomic.AddUint32(&_tickCount, 1)
+	now := uint64(ticks) * 1_000_000
 
-	if SysTickCanWake {
-		wake(nanotime())
-	}
+	checksleep(now)
 
-	// Trigger a PendSV interrupt to run the scheduler
+	// Trigger PendSV to run the scheduler.
 	gosched()
 }
 

@@ -40,25 +40,36 @@ SECTIONS
     /* Initialized data. VMA in RAM, LMA in TEXT (startup copies). */
     .data :
     {
-        __start_data = .;
-        *(.data)
-        *(.data.*)
-        . = ALIGN(8);
-        __end_data = .;
-    } > RAM AT> TEXT
+        __data_start = .;
 
-    __data_base_addr = LOADADDR(.data);
+        *(.data .data.*)
+        *(.sdata .sdata.*)
+        *(.gnu.linkonce.d.*)
+        *(.gnu.linkonce.s.*)
+
+        . = ALIGN(8);
+        __data_end = .;
+    } > RAM AT > TEXT
+
+    PROVIDE(__data_source = LOADADDR(.data));
+    PROVIDE(__data_size = __data_end - __data_start);
 
     /* Zero-initialized data. */
     .bss (NOLOAD) :
     {
-        __start_bss = .;
-        *(.bss)
-        *(.bss.*)
+        __bss_start = .;
+
+        *(.sbss .sbss.*)
+        *(.gnu.linkonce.sb.*)
+        *(.bss .bss.*)
+        *(.gnu.linkonce.b.*)
         *(COMMON)
+
         . = ALIGN(8);
-        __end_bss = .;
+        __bss_end = .;
     } > RAM
+
+    PROVIDE(__bss_size = __bss_end - __bss_start);
 
     /*
      * Explicit sections that live in the heap region must be emitted before
@@ -102,8 +113,8 @@ SECTIONS
     ASSERT(__heap_end <= __stack_bottom || ORIGIN(STACK) != ORIGIN(HEAP), "heap overlaps stack")
 
     /* GC scans the contiguous globals range covering .data and .bss. */
-    __gc_scan_start = __start_data;
-    __gc_scan_end   = __end_bss;
+    __gc_scan_start = __data_start;
+    __gc_scan_end   = __bss_end;
 
     /* Exception handling not needed on bare metal. */
     /DISCARD/ :
@@ -117,7 +128,7 @@ SECTIONS
     }
 }
 
-__globals_start = __start_data;
-__globals_end   = __end_bss;
+__globals_start = __data_start;
+__globals_end   = __bss_end;
 _estack         = __stack_top;
 __stack         = __stack_top;

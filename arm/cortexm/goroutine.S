@@ -48,42 +48,20 @@
 .type PendSvHandler, %function
 .thumb_func
 PendSvHandler:
-    // PendSV must run with interrupts masked while the scheduler updates the
-    // goroutine ring and while the outgoing/incoming contexts are exchanged.
+    // PendSV must run with interrupts masked while the outgoing context is
+    // captured, the scheduler updates the goroutine ring, and the incoming
+    // context is restored.
     cpsid i
 
-    // Preserve the hardware-supplied EXC_RETURN across the Go scheduler call.
-    // Push two words so MSP remains 8-byte aligned at the call boundary.
-    push {r1, lr}
-    bl runtime.schedule
-#ifdef __thumb2__
-    pop {r1, lr}
-#else
-    // Thumb-1 POP cannot target LR directly.
-    pop {r1, r2}
-    mov lr, r2
-#endif
-
-    // schedule() returns false when the interrupted goroutine should continue.
-    cmp r0, #0
-    beq .Lrestore_and_return
-
-    // r2 = incoming/current goroutine
-    // r3 = outgoing/last goroutine
-    ldr r2, =runtime.currentGoroutine
-    ldr r2, [r2]
-    ldr r3, =runtime.lastGoroutine
+    // Save the context that is physically active on PSP before allowing the
+    // scheduler to change currentGoroutine/lastGoroutine or unlink an exiting
+    // goroutine.  The first scheduler activation has no outgoing goroutine and
+    // may have interrupted Thread mode using MSP (EXC_RETURN F9); that context
+    // is intentionally discarded.
+    ldr r3, =runtime.currentGoroutine
     ldr r3, [r3]
-
-    // A scheduler result that selects the same goroutine needs no switch.
-    cmp r3, r2
-    beq .Lrestore_and_return
-
-    // The first scheduled goroutine has no outgoing context to save.  Its
-    // PendSV may have interrupted Thread mode using MSP (EXC_RETURN F9), which
-    // is fine because that MSP context is intentionally discarded.
     cmp r3, #0
-    beq .Lrestore_incoming
+    beq .Lrun_scheduler
 
     // Once a goroutine is running, PendSV must have interrupted Thread mode
     // using PSP.  If it ever preempts another handler, LR will contain F1/E1.
@@ -224,6 +202,38 @@ PendSvHandler:
     // Publish the outgoing software-context base only after the full save has
     // completed successfully.
     str r1, [r3, #GOROUTINE_STACK_TOP_OFFSET]
+
+.Lrun_scheduler:
+    //--------------------------------------------------------------------------
+    // The outgoing context is now durable.  The scheduler may safely change
+    // currentGoroutine/lastGoroutine and unlink an exiting goroutine.
+    //--------------------------------------------------------------------------
+
+    // Preserve the hardware-supplied EXC_RETURN across the Go scheduler call.
+    // Push two words so MSP remains 8-byte aligned at the call boundary.
+    push {r1, lr}
+    bl runtime.schedule
+#ifdef __thumb2__
+    pop {r1, lr}
+#else
+    // Thumb-1 POP cannot target LR directly.
+    pop {r1, r2}
+    mov lr, r2
+#endif
+
+    // schedule() returns false when the interrupted goroutine should continue.
+    // Its callee-saved integer and FP registers are still live in the CPU, and
+    // PSP still points at its hardware exception frame, so no restore is needed.
+    cmp r0, #0
+    beq .Lrestore_and_return
+
+    // Defensive check: a reported switch must select a different goroutine.
+    ldr r2, =runtime.currentGoroutine
+    ldr r2, [r2]
+    ldr r3, =runtime.lastGoroutine
+    ldr r3, [r3]
+    cmp r3, r2
+    beq .Lrestore_and_return
 
 .Lrestore_incoming:
     //--------------------------------------------------------------------------

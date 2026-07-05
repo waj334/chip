@@ -45,3 +45,9 @@ func retargetLockAcquire(lock unsafe.Pointer) { retargetLockAcquireRecursive(loc
 
 //sigo:export __retarget_lock_release
 func retargetLockRelease(lock unsafe.Pointer) { retargetLockReleaseRecursive(lock) }
+
+//sigo:extern memcpy
+func memcpy(dst, src unsafe.Pointer, num uintptr) unsafe.Pointer
+
+//sigo:extern memset
+func memset(ptr unsafe.Pointer, value int, num uintptr) unsafe.Pointer

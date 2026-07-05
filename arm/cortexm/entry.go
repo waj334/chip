@@ -4,32 +4,38 @@ import (
 	"unsafe"
 )
 
-//sigo:extern main main.main
+//sigo:extern main.main
 func main()
 
-//sigo:extern initgc runtime.initgc
+//sigo:extern runtime.initgc
 func initgc()
 
-//sigo:extern gcmain runtime.gcmain
+//sigo:extern runtime.gcmain
 func gcmain()
 
-//sigo:extern __libc_init_array __libc_init_array
+//sigo:extern __libc_init_array
 func __libc_init_array()
 
-//sigo:extern __start_bss __start_bss
-var __start_bss unsafe.Pointer
+//sigo:extern __bss_start
+var __bss_start byte
 
-//sigo:extern __end_bss __end_bss
-var __end_bss unsafe.Pointer
+//sigo:extern __bss_end
+var __bss_end byte
 
-//sigo:extern __start_data __start_data
-var __start_data unsafe.Pointer
+//sigo:extern __bss_size
+var __bss_size byte
 
-//sigo:extern __end_data __end_data
-var __end_data unsafe.Pointer
+//sigo:extern __data_start
+var __data_start byte
 
-//sigo:extern __data_base_addr __data_base_addr
-var __data_base_addr unsafe.Pointer
+//sigo:extern __data_end
+var __data_end byte
+
+//sigo:extern __data_size
+var __data_size byte
+
+//sigo:extern __data_source
+var __data_source byte
 
 // preinit runs before initMemory. Use only for hardware setup that:
 //   - depends on no globals (constants are fine)
@@ -38,8 +44,8 @@ var __data_base_addr unsafe.Pointer
 // Typical use: external memory bring-up so initMemory can run if .bss
 // is in external RAM.
 //
-//sigo:export preinit _preinit
-//sigo:linkage preinit weak
+//sigo:export _preinit
+//sigo:linkage weak
 func preinit() {}
 
 // postinit runs after initMemory but before initgc. Globals are valid
@@ -47,27 +53,23 @@ func preinit() {}
 // peripheral source mux configuration, or anything else that benefits
 // from .data/.bss being ready.
 //
-//sigo:export postinit _postinit
-//sigo:linkage postinit weak
+//sigo:export _postinit
+//sigo:linkage weak
 func postinit() {}
 
 func initMemory() {
-	// Zero init globals
-	sbss := unsafe.Pointer(&__start_bss)
-	ebss := unsafe.Pointer(&__end_bss)
-	for ptr := sbss; ptr != ebss; ptr = unsafe.Add(ptr, 4) {
-		*(*uint32)(ptr) = 0
-	}
+	dataStart := unsafe.Pointer(&__data_start)
+	dataSource := unsafe.Pointer(&__data_source)
+	dataSize := uintptr(unsafe.Pointer(&__data_size))
 
-	// Initialize data from flash
-	dst := unsafe.Pointer(&__start_data)
-	src := unsafe.Pointer(&__data_base_addr)
-	edata := unsafe.Pointer(&__end_data)
-	for dst != edata {
-		*(*uint32)(dst) = *(*uint32)(src)
-		dst = unsafe.Add(dst, 4)
-		src = unsafe.Add(src, 4)
-	}
+	bssStart := unsafe.Pointer(&__bss_start)
+	bssSize := uintptr(unsafe.Pointer(&__bss_size))
+
+	// Copy initialized globals from their flash LMA into RAM.
+	memcpy(dataStart, dataSource, dataSize)
+
+	// Zero uninitialized globals.
+	memset(bssStart, 0, bssSize)
 }
 
 //sigo:interrupt _entry ResetHandler
