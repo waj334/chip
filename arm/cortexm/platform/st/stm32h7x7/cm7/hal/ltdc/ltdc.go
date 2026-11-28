@@ -532,7 +532,7 @@ func configureLayer(layerIndex Layer, t Timing, layer LayerConfig) {
 	// CFBLL = active line length in bytes + 7 (matches ST HAL LTDC_SetConfig).
 	// RM allows +3 minimum, but +7 is more conservative and matches ST's
 	// validated drivers.
-	lineLength := activeLineBytes + 3
+	lineLength := activeLineBytes + 7
 	pitch := uint32(layer.Pitch)
 
 	whpcr := (whsppos << 16) | whstpos

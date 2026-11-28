@@ -179,10 +179,11 @@ func configureVideoMode(cfg Config) {
 	// Virtual channel for LTDC interface traffic.
 	regdsi.Dsihost.Dsilvcidr.SetVcid(cfg.VirtualChannelID)
 
-	// Control signal polarities at the DSI<->panel interface.
-	regdsi.Dsihost.Dsilpcr.SetDep(cfg.DEPolarityHigh)
-	regdsi.Dsihost.Dsilpcr.SetVsp(cfg.VSPolarityHigh)
-	regdsi.Dsihost.Dsilpcr.SetHsp(cfg.HSPolarityHigh)
+	// Control signal polarities at the LTDC->DSI interface (DSI_LPCR).
+	// Per RM0399 / ST HAL, 0 = active high and 1 = active low.
+	regdsi.Dsihost.Dsilpcr.SetDep(!cfg.DEPolarityHigh)
+	regdsi.Dsihost.Dsilpcr.SetVsp(!cfg.VSPolarityHigh)
+	regdsi.Dsihost.Dsilpcr.SetHsp(!cfg.HSPolarityHigh)
 
 	// Color coding for host (LCOLCR) and wrapper (WCFGR.COLMUX).
 	regdsi.Dsihost.Dsilcolcr.SetColc(uint8(cfg.ColorCoding))
