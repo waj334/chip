@@ -247,7 +247,7 @@ func (i *I2C) Configure(config Config) error {
 		i2cm.I2cm[i.SERCOM].Ctrla.SetSclsm(true)
 
 		// Set the speed during HS mode
-		i2cm.I2cm[i.SERCOM].Baud.SetHsbaudlow(uint8(baudHigh))
+		i2cm.I2cm[i.SERCOM].Baud.SetHsbaud(uint8(baudHigh))
 		i2cm.I2cm[i.SERCOM].Baud.SetHsbaudlow(uint8(baudLow))
 
 		// Configure Fast-Mode for 400 KHz
@@ -309,6 +309,10 @@ func (i *I2C) SetAddress(addr uint16) {
 }
 
 func (i *I2C) SetClockFrequency(clockSpeedHz uint32) bool {
+	// Hold the transfer mutex so the SERCOM is not disabled mid-transfer.
+	i.mutex.Lock()
+	defer i.mutex.Unlock()
+
 	var baudLow, baudHigh uint32
 	baudLow, baudHigh, ok := CalculateBaudValue(atsamx5x.SercomRefFrequency, clockSpeedHz)
 	if !ok {
@@ -403,8 +407,9 @@ func (i *I2C) initTransfer(b []byte, write bool) {
 		// Set the buffer slice that will receive data or be used to transmit data
 		i.buf = b
 
-		// Shift the address left by 1 to make room for the direction bit
-		address := i.address << 1
+		// Addresses are 8-bit (left aligned): bit 0 is the R/W bit, so it
+		// is cleared rather than shifting the address.
+		address := i.address &^ 1
 		if !write {
 			address |= 1 // Set read bit
 			i.state = stateReading
@@ -423,6 +428,10 @@ func (i *I2C) initTransfer(b []byte, write bool) {
 }
 
 func (i *I2C) read(b []byte) (n int, err error) {
+	if len(b) == 0 {
+		return 0, nil
+	}
+
 	// Transmit the master code and/or address
 	i.initTransfer(b, false)
 
@@ -626,38 +635,35 @@ func irqSBHandler() {
 		default:
 			if i.state == stateReading {
 				// Transmit the next byte
-				if len(i.buf) > 0 && i.nbytes < len(i.buf) {
-					// NOTE: Smart mode is enabled, so the ACK will be transmitted automatically
-					// value := i2cm.I2cm[sercom].Data.GetData()
+				if i.nbytes < len(i.buf) {
 					ptr := (*uint32)(unsafe.Pointer(&i2cm.I2cm[sercom].Data))
-					value := volatile.LoadUint32(ptr)
-					if i2cm.I2cm[sercom].Ctrlc.GetData32b() == i2cm.CtrlcData32bDataTrans8Bit {
-						i.buf[i.nbytes] = uint8(value)
-						i.nbytes++
-					} else {
-						i.buf[i.nbytes] = uint8(value)
-						i.buf[i.nbytes+1] = uint8(value >> 8)
-						i.buf[i.nbytes+2] = uint8(value >> 16)
-						i.buf[i.nbytes+3] = uint8(value >> 24)
-						i.nbytes += 4
+					width := 1
+					if i2cm.I2cm[sercom].Ctrlc.GetData32b() != i2cm.CtrlcData32bDataTrans8Bit {
+						width = 4
 					}
 
-					if i.nbytes == len(i.buf) {
-						// Send NACK for the next byte
+					if i.nbytes+width >= len(i.buf) {
+						// Last transfer: NACK it and send STOP before reading
+						// DATA. In smart mode, reading DATA with ACKACT=0
+						// would ACK and make the client send more data.
 						i2cm.I2cm[sercom].Ctrlb.SetAckact(true)
+						i2cm.I2cm[sercom].Ctrlb.SetCmd(cmdStop)
 					} else {
-						// Send ACK for the next byte
+						// Smart mode ACKs and continues when DATA is read.
 						i2cm.I2cm[sercom].Ctrlb.SetAckact(false)
 					}
 					i.Synchronize()
-				} else {
-					i.state = stateDone
 
-					// Send the STOP condition
-					i2cm.I2cm[sercom].Ctrlb.SetCmd(cmdStop)
+					value := volatile.LoadUint32(ptr)
+					for k := 0; k < width && i.nbytes < len(i.buf); k++ {
+						i.buf[i.nbytes] = uint8(value >> (8 * k))
+						i.nbytes++
+					}
 
-					// Allow the read/write function to continue
-					i.busMutex.Unlock()
+					if i.nbytes == len(i.buf) {
+						i.state = stateDone
+						i.busMutex.Unlock()
+					}
 				}
 			}
 		}

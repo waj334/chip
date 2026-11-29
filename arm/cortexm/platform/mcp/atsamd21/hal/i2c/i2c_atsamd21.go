@@ -273,6 +273,10 @@ func (i *_i2c) SetAddress(addr uint16) {
 }
 
 func (i *_i2c) SetClockFrequency(clockSpeedHz uint32) bool {
+	// Hold the transfer mutex so the SERCOM is not disabled mid-transfer.
+	i.mutex.Lock()
+	defer i.mutex.Unlock()
+
 	var baudLow, baudHigh uint32
 	baudLow, baudHigh, ok := CalculateBaudValue(atsamd21.SercomRefFrequency, clockSpeedHz)
 	if !ok {
@@ -367,8 +371,9 @@ func (i *_i2c) initTransfer(b []byte, write bool) {
 		// Set the buffer slice that will receive data or be used to transmit data
 		i.buf = b
 
-		// Shift the address left by 1 to make room for the direction bit
-		address := i.address << 1
+		// Addresses are 8-bit (left aligned): bit 0 is the R/W bit, so it
+		// is cleared rather than shifting the address.
+		address := i.address &^ 1
 		if !write {
 			address |= 1 // Set read bit
 			i.state = stateReading
@@ -387,6 +392,10 @@ func (i *_i2c) initTransfer(b []byte, write bool) {
 }
 
 func (i *_i2c) read(b []byte) (n int, err error) {
+	if len(b) == 0 {
+		return 0, nil
+	}
+
 	// Transmit the master code and/or address
 	i.initTransfer(b, false)
 
@@ -547,27 +556,26 @@ func irqHandler() {
 		default:
 			if i.state == stateReading {
 				// Transmit the next byte
-				if len(i.buf) > 0 && i.nbytes < len(i.buf) {
-					// NOTE: Smart mode is enabled, so the ACK will be transmitted automatically
-					i.buf[i.nbytes] = i2cm.I2cm[sercom].Data.GetData()
-					i.nbytes++
-
-					if i.nbytes == len(i.buf) {
-						// Send NACK for the next byte
+				if i.nbytes < len(i.buf) {
+					if i.nbytes == len(i.buf)-1 {
+						// Last byte: NACK it and send STOP before reading DATA.
+						// In smart mode, reading DATA with ACKACT=0 would ACK
+						// the byte and make the client send one more.
 						i2cm.I2cm[sercom].Ctrlb.SetAckact(true)
+						i2cm.I2cm[sercom].Ctrlb.SetCmd(cmdStop)
+						i.Synchronize()
+						i.buf[i.nbytes] = i2cm.I2cm[sercom].Data.GetData()
+						i.nbytes++
+
+						i.state = stateDone
+						i.busMutex.Unlock()
 					} else {
-						// Send ACK for the next byte
+						// Smart mode ACKs and continues when DATA is read.
 						i2cm.I2cm[sercom].Ctrlb.SetAckact(false)
+						i.Synchronize()
+						i.buf[i.nbytes] = i2cm.I2cm[sercom].Data.GetData()
+						i.nbytes++
 					}
-					i.Synchronize()
-				} else {
-					i.state = stateDone
-
-					// Send the STOP condition
-					i2cm.I2cm[sercom].Ctrlb.SetCmd(cmdStop)
-
-					// Allow the read/write function to continue
-					i.busMutex.Unlock()
 				}
 			}
 		}
