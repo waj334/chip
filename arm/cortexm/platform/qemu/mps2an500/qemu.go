@@ -5,10 +5,6 @@ package mps2an500
 import (
 	"os"
 
-	// The SysTick handler calls runtime.checksleep, which is defined by the
-	// time package; link it in even when the program does not import time.
-	_ "time"
-
 	"pkg.si-go.dev/chip/arm/cortexm"
 )
 
@@ -22,5 +18,5 @@ func init() {
 	os.Stderr = &cortexm.Semihosting
 
 	// Report main's return or a runtime abort as the emulator's exit status.
-	cortexm.ExitHook = func(code int) { cortexm.Semihosting.Exit(code) }
+	cortexm.ExitHook = cortexm.Semihosting.Exit
 }

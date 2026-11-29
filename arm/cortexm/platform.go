@@ -6,10 +6,25 @@ import (
 )
 
 // ExitHook, when set by a platform, is called with the program's exit status:
-// 0 when main returns and 1 when the runtime aborts (e.g. an unrecovered
-// panic). Platforms that run under a debugger or emulator use it to report
-// the status to the host (see Semihosting.Exit). It must not return.
+// 0 when main returns, the status passed to os.Exit, and 1 when the runtime
+// aborts (e.g. an unrecovered panic). Platforms that run under a debugger or
+// emulator use it to report the status to the host (see Semihosting.Exit). It
+// must not return.
 var ExitHook func(code int)
+
+// platformExit implements os.Exit: it reports code through ExitHook, if a
+// platform set one, and otherwise halts.
+//
+//sigo:export platformExit runtime.platformExit
+func platformExit(code int) {
+	DisableInterrupts()
+	if ExitHook != nil {
+		ExitHook(code)
+	}
+	for {
+		asm.Inline(`wfi`)
+	}
+}
 
 //sigo:export abort runtime.abort
 func abort() {
