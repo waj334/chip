@@ -102,6 +102,11 @@ func _entry() {
 		// Run the main program.
 		main()
 
+		// Report a successful exit to the host, if the platform can.
+		if ExitHook != nil {
+			ExitHook(0)
+		}
+
 		// Stop if main returns.
 		abort()
 	}()

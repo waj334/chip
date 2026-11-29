@@ -5,9 +5,18 @@ import (
 	"unsafe"
 )
 
+// ExitHook, when set by a platform, is called with the program's exit status:
+// 0 when main returns and 1 when the runtime aborts (e.g. an unrecovered
+// panic). Platforms that run under a debugger or emulator use it to report
+// the status to the host (see Semihosting.Exit). It must not return.
+var ExitHook func(code int)
+
 //sigo:export abort runtime.abort
 func abort() {
 	DisableInterrupts()
+	if ExitHook != nil {
+		ExitHook(1)
+	}
 	for {
 		asm.Inline(`wfi`)
 	}
