@@ -27,6 +27,7 @@
 package dma2d
 
 import (
+	"runtime"
 	"sync"
 	"volatile"
 
@@ -412,11 +413,13 @@ func (d *_dma2d) Busy() bool {
 func (d *_dma2d) Wait() corehal.Error {
 	if d.useInterrupt {
 		for volatile.LoadUint32(&d.busy) != 0 {
+			runtime.Gosched()
 		}
 		return d.lastEvent.Err()
 	}
 
 	for dma2d.Dma2d.Cr.GetStart() {
+		runtime.Gosched()
 	}
 
 	e := readStatus()

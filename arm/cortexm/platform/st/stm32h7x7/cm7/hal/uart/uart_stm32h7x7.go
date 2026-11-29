@@ -431,6 +431,9 @@ func (u _uart) Write(s []byte) (n int, err error) {
 			n++
 			remaining--
 		}
+		if remaining > 0 {
+			runtime.Gosched()
+		}
 	}
 
 	// Wait for the TC flag.

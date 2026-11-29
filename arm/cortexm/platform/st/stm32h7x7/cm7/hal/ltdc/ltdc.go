@@ -1,6 +1,7 @@
 package ltdc
 
 import (
+	"time"
 	"unsafe"
 
 	"pkg.si-go.dev/chip/arm/cortexm"
@@ -614,7 +615,7 @@ func clearInterruptFlags() {
 	)
 }
 
-const reloadPollLimit = 20_000_000
+const reloadTimeout = 200 * time.Millisecond
 
 func (l LTDC) SetLayerFramebufferAndWait(
 	layer Layer,
@@ -643,10 +644,12 @@ func (l LTDC) SetLayerFramebufferAndWait(
 	cortexm.DSB()
 
 	// VBR is cleared by hardware when the requested reload is applied.
-	for i := uint32(0); regltdc.Ltdc.Srcr.GetVbr(); i++ {
-		if i >= reloadPollLimit {
+	deadline := time.Now().Add(reloadTimeout)
+	for regltdc.Ltdc.Srcr.GetVbr() {
+		if time.Now().After(deadline) {
 			return corehal.ErrTimeout
 		}
+		time.Sleep(time.Millisecond)
 	}
 
 	return nil
