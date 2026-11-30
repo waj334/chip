@@ -304,9 +304,9 @@ defvar interrupts = [
 
 defvar tags = [ "stm32h7x7" ];
 
-def Flash512K_1 : MemoryRange<"FLASH", 0x08000000, KB<512>, true, ReadWrite, "Flash memory bank 1">;
-def Flash512K_2 : MemoryRange<"FLASH2", 0x08100000, KB<512>, true, ReadWrite, "Flash memory bank 2">;
-def Flash2M : MemoryRange<"FLASH", 0x08000000, MB<2>, true, ReadWrite, "Flash memory">;
+def Flash512K_1 : FlashMemoryRange<"FLASH", 0x08000000, KB<512>, true, ReadWrite, "Flash memory bank 1">;
+def Flash512K_2 : FlashMemoryRange<"FLASH2", 0x08100000, KB<512>, true, ReadWrite, "Flash memory bank 2">;
+def Flash2M : FlashMemoryRange<"FLASH", 0x08000000, MB<2>, true, ReadWrite, "Flash memory">;
 
 def SRAM_AXI : MemoryRange<"SRAM_AXI", 0x24000000, KB<512>, true, ReadWrite, "SRAM mapped on AXI bus">;
 def SRAM1_3 : MemoryRange<"RAM", 0x30000000, KB<288>, true, ReadWrite, "[SRAM1 : SRAM3]">;
@@ -318,9 +318,23 @@ def SRAMITCM : MemoryRange<"ITCM", 0x00000000, KB<64>, true, ReadWrite, "ITCM RA
 def SRAMDTCM : MemoryRange<"DTCM", 0x20000000, KB<128>, true, ReadWrite, "DTCM RAM (instruction)">;
 def SRAMBackup : MemoryRange<"SRAM_BACKUP", 0x38800000, KB<4>, true, ReadWrite, "Backup SRAM (Kbytes)">;
 
+class STM32H7x7CM4Flash<string Name> : FlashConfig<
+    "",
+    "swd",
+    4000,
+    !strconcat(Name, "_M4"),
+    "JLINK_CORE_CORTEX_M4",
+    "ST",
+    Name,
+    "",
+    "target/stm32h7x_dual_bank.cfg",
+    "0483:df11">;
+
 class STM32H7x7Variant<string Name, list<MemoryRange> Memories, MemoryUnit StackSize, list<string> Tags = [],
     string Description = "">
-      : CortexMVariant<Name, Memories, interrupts, StackSize, !listconcat(tags, Tags), Description>;
+      : CortexMVariant<Name, Memories, interrupts, StackSize, !listconcat(tags, Tags), Description,
+          UnsetMemoryRange, UnsetMemoryRange, UnsetMemoryRange, UnsetMemoryRange,
+          STM32H7x7CM4Flash<Name>>;
 
 defvar GMemories = [
     Flash512K_1,

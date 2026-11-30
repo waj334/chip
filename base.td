@@ -76,13 +76,20 @@ class BitRange<int Offset, int Width> : Range<Offset, Width>;
 class ByteRange<int Offset, int Width> : Range<Offset, Width>;
 class MemoryRange<string Name, int Origin, MemoryUnit Size, bit Executable = false, AccessMode Access = ReadWrite,
     string Description = "",
-    Bit Align = Bit<32>>
+    Bit Align = Bit<32>,
+    bit NonVolatile = false>
         : Object<Name, Description>, Range<Origin, Size.value>
 {
     AccessMode access = Access;
     bit executable = Executable;
     int align = Align.value;
+    bit nonVolatile = NonVolatile;
 }
+
+class FlashMemoryRange<string Name, int Origin, MemoryUnit Size, bit Executable = true, AccessMode Access = ReadWrite,
+    string Description = "",
+    Bit Align = Bit<32>>
+        : MemoryRange<Name, Origin, Size, Executable, Access, Description, Align, true>;
 
 defvar Executable = true;
 
@@ -154,13 +161,47 @@ class Interrupt<string Name, int Line, string Description = ""> : Object<Name, D
     int line = Line;
 }
 
+// Programming and debug probe defaults for a chip series or variant.
+class FlashConfig<
+    string DefaultProgrammer = "",
+    string DebugInterface = "",
+    int DefaultSpeedKHz = 0,
+    string JLinkDevice = "",
+    string JLinkCore = "",
+    string JLinkVendor = "",
+    string ProbeRsChip = "",
+    string OpenOCDInterface = "",
+    string OpenOCDTarget = "",
+    string DFUVidPid = "",
+    int UF2FamilyID = 0,
+    string QEMUMachine = "",
+    string QEMUCPU = "">
+{
+    string defaultProgrammer = DefaultProgrammer;
+    string debugInterface = DebugInterface;
+    int defaultSpeedKHz = DefaultSpeedKHz;
+    string jlinkDevice = JLinkDevice;
+    string jlinkCore = JLinkCore;
+    string jlinkVendor = JLinkVendor;
+    string probeRsChip = ProbeRsChip;
+    string openocdInterface = OpenOCDInterface;
+    string openocdTarget = OpenOCDTarget;
+    string dfuVidPid = DFUVidPid;
+    int uf2FamilyID = UF2FamilyID;
+    string qemuMachine = QEMUMachine;
+    string qemuCPU = QEMUCPU;
+}
+
+def UnsetFlashConfig : FlashConfig;
+
 // Describes a variant within a chip series.
 class Variant<string Name, list<MemoryRange> Memories = [], list<Interrupt> Interrupts = [],
     MemoryUnit StackSize = KB<4>, list<string> Tags = [], string Description = "",
     MemoryRange DefaultTextRegion = UnsetMemoryRange,
     MemoryRange DefaultRAMRegion = UnsetMemoryRange,
     MemoryRange DefaultHeapRegion = UnsetMemoryRange,
-    MemoryRange DefaultStackRegion = UnsetMemoryRange>
+    MemoryRange DefaultStackRegion = UnsetMemoryRange,
+    FlashConfig Flash = UnsetFlashConfig>
         : Object<Name, Description> {
     list<MemoryRange> memories = Memories;
     list<Interrupt> interrupts = Interrupts;
@@ -170,6 +211,7 @@ class Variant<string Name, list<MemoryRange> Memories = [], list<Interrupt> Inte
     string defaultRAMRegion = DefaultRAMRegion.name;
     string defaultHeapRegion = DefaultHeapRegion.name;
     string defaultStackRegion = DefaultStackRegion.name;
+    FlashConfig flash = Flash;
 }
 
 class Series<string Name, Architecture Arch, string Description = ""> : Object<Name, Description> {
@@ -178,6 +220,7 @@ class Series<string Name, Architecture Arch, string Description = ""> : Object<N
     list<PeripheralType> peripheralTypes = [];
     list<string> runtimePackages = [];
     bit internal = false;
+    FlashConfig flash = UnsetFlashConfig;
 }
 
 #endif // _BASE_TD

@@ -295,15 +295,15 @@ defvar interrupts = [
 defvar tags = [ "stm32h7x7" ];
 
 // G variants: two physically-separate banks of 512 KB each, with a gap.
-def FLASH512K_G_1 : MemoryRange<"FLASH1",  0x08000000, KB<512>, true, ReadWrite, "Flash bank 1 (512KB)">;
-def FLASH512K_G_2 : MemoryRange<"FLASH2", 0x08100000, KB<512>, true, ReadWrite, "Flash bank 2 (512KB)">;
+def FLASH512K_G_1 : FlashMemoryRange<"FLASH1",  0x08000000, KB<512>, true, ReadWrite, "Flash bank 1 (512KB)">;
+def FLASH512K_G_2 : FlashMemoryRange<"FLASH2", 0x08100000, KB<512>, true, ReadWrite, "Flash bank 2 (512KB)">;
 
 // I variants: 1 MB per bank. Banks are physically adjacent.
 // Modeled as separate banks because they have independent erase/write
 // controllers (FLASH_CR1 / FLASH_CR2) and bank swapping affects them.
-def FLASH1M_I_1 : MemoryRange<"FLASH1",  0x08000000, MB<1>, true, ReadWrite, "Flash bank 1 (1MB)">;
-def FLASH1M_I_2 : MemoryRange<"FLASH2", 0x08100000, MB<1>, true, ReadWrite, "Flash bank 2 (1MB)">;
-def FLASH2M_I : MemoryRange<"FLASH", 0x08000000, MB<2>, true, ReadWrite, "Flash bank [1:2] (2MB)">;
+def FLASH1M_I_1 : FlashMemoryRange<"FLASH1",  0x08000000, MB<1>, true, ReadWrite, "Flash bank 1 (1MB)">;
+def FLASH1M_I_2 : FlashMemoryRange<"FLASH2", 0x08100000, MB<1>, true, ReadWrite, "Flash bank 2 (1MB)">;
+def FLASH2M_I : FlashMemoryRange<"FLASH", 0x08000000, MB<2>, true, ReadWrite, "Flash bank [1:2] (2MB)">;
 
 def SRAM_AXI : MemoryRange<"SRAM_AXI", 0x24000000, KB<512>, true, ReadWrite, "SRAM mapped on AXI bus">;
 def SRAM_1 : MemoryRange<"SRAM1", 0x30000000, KB<128>, true, ReadWrite, "SRAM1 (D2 domain)">;
@@ -314,6 +314,18 @@ def SRAM_ITCM : MemoryRange<"ITCM", 0x00000000, KB<64>, true, ReadWrite, "ITCM R
 def SRAM_DTCM : MemoryRange<"DTCM", 0x20000000, KB<128>, true, ReadWrite, "DTCM RAM (instruction)">;
 def SRAM_BACKUP : MemoryRange<"SRAM_BACKUP", 0x38800000, KB<4>, true, ReadWrite, "Backup SRAM (Kbytes)">;
 
+class STM32H7x7CM7Flash<string Name> : FlashConfig<
+    "",
+    "swd",
+    4000,
+    !strconcat(Name, "_M7"),
+    "JLINK_CORE_CORTEX_M7",
+    "ST",
+    Name,
+    "",
+    "target/stm32h7x_dual_bank.cfg",
+    "0483:df11">;
+
 class STM32H7x7Variant<string Name, list<MemoryRange> Memories, MemoryUnit StackSize,
     MemoryRange DefaultTextRegion = UnsetMemoryRange,
     MemoryRange DefaultRAMRegion = UnsetMemoryRange,
@@ -322,7 +334,8 @@ class STM32H7x7Variant<string Name, list<MemoryRange> Memories, MemoryUnit Stack
     list<string> Tags = [],
     string Description = "">
       : CortexMVariant<Name, Memories, interrupts, StackSize, !listconcat(tags, Tags), Description,
-          DefaultTextRegion, DefaultRAMRegion, DefaultHeapRegion, DefaultStackRegion>;
+          DefaultTextRegion, DefaultRAMRegion, DefaultHeapRegion, DefaultStackRegion,
+          STM32H7x7CM7Flash<Name>>;
 
 defvar GMemories = [
     FLASH512K_G_1,
