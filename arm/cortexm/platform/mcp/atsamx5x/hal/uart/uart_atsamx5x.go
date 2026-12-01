@@ -12,6 +12,7 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamx5x/reg/usart_int"
 	"pkg.si-go.dev/chip/arm/cortexm/reg/scb"
 	corehal "pkg.si-go.dev/chip/core/hal"
+	"pkg.si-go.dev/chip/core/ringbuffer"
 )
 
 const (
@@ -47,9 +48,10 @@ var (
 
 type UART struct {
 	atsamx5x.SERCOM
-	txBuffer ringBuffer
-	rxBuffer ringBuffer
-	mutex    sync.Mutex
+	txBuffer ringbuffer.RingBuffer
+	rxBuffer ringbuffer.RingBuffer
+	rxMutex  sync.Mutex
+	txMutex  sync.Mutex
 }
 
 type Config struct {
@@ -195,8 +197,8 @@ func (u *UART) Configure(config Config) error {
 		}
 	}
 
-	u.rxBuffer = newRingBuffer(config.RXBufferSize)
-	u.txBuffer = newRingBuffer(config.TXBufferSize)
+	u.rxBuffer = ringbuffer.New(config.RXBufferSize)
+	u.txBuffer = ringbuffer.New(config.TXBufferSize)
 
 	// On SAMD5x/E5x: DRE maps to SERCOMx_0 (Irq0) and RXC maps to SERCOMx_2 (Irq2).
 	atsamx5x.SERCOMHandlers[u.SERCOM][0].Set(dreIRQHandler)
@@ -248,25 +250,26 @@ func dreIRQHandler() {
 }
 
 func (u *UART) Read(p []byte) (n int, err error) {
-	return u.rxBuffer.Read(p), nil
+	u.rxMutex.Lock()
+	n = u.rxBuffer.Read(p)
+	u.rxMutex.Unlock()
+	return n, nil
 }
 
 func (u *UART) Write(p []byte) (n int, err error) {
 	if len(p) == 0 {
 		return 0, nil
 	}
-	u.mutex.Lock()
+	u.txMutex.Lock()
 	inst := usart_int.Instances[u.SERCOM]
 	for n < len(p) {
-		for n < len(p) && u.txBuffer.WriteByte(p[n]) {
-			n++
-		}
+		n += u.txBuffer.Write(p[n:])
 		inst.Intenset.SetDre(true)
 		if n < len(p) {
 			runtime.Gosched()
 		}
 	}
-	u.mutex.Unlock()
+	u.txMutex.Unlock()
 	return n, nil
 }
 
@@ -274,17 +277,15 @@ func (u *UART) WriteString(s string) (n int, err error) {
 	if len(s) == 0 {
 		return 0, nil
 	}
-	u.mutex.Lock()
+	u.txMutex.Lock()
 	inst := usart_int.Instances[u.SERCOM]
 	for n < len(s) {
-		for n < len(s) && u.txBuffer.WriteByte(s[n]) {
-			n++
-		}
+		n += u.txBuffer.WriteString(s[n:])
 		inst.Intenset.SetDre(true)
 		if n < len(s) {
 			runtime.Gosched()
 		}
 	}
-	u.mutex.Unlock()
+	u.txMutex.Unlock()
 	return n, nil
 }

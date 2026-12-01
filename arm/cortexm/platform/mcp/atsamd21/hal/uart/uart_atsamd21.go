@@ -12,6 +12,7 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamd21/reg/usart_int"
 	"pkg.si-go.dev/chip/arm/cortexm/reg/scb"
 	corehal "pkg.si-go.dev/chip/core/hal"
+	"pkg.si-go.dev/chip/core/ringbuffer"
 )
 
 const (
@@ -43,9 +44,10 @@ var (
 
 type _uart struct {
 	atsamd21.SERCOM
-	txBuffer ringBuffer
-	rxBuffer ringBuffer
-	mutex    sync.Mutex
+	txBuffer ringbuffer.RingBuffer
+	rxBuffer ringbuffer.RingBuffer
+	rxMutex  sync.Mutex
+	txMutex  sync.Mutex
 }
 
 type Config struct {
@@ -212,8 +214,8 @@ func (u *_uart) Configure(config Config) error {
 		}
 	}
 
-	u.rxBuffer = newRingBuffer(config.RXBufferSize)
-	u.txBuffer = newRingBuffer(config.TXBufferSize)
+	u.rxBuffer = ringbuffer.New(config.RXBufferSize)
+	u.txBuffer = ringbuffer.New(config.TXBufferSize)
 
 	u.SERCOM.SetHandler(irqHandler)
 	u.SERCOM.Irq().Enable()
@@ -260,25 +262,26 @@ func dreHandler(sercom int) {
 }
 
 func (u *_uart) Read(p []byte) (n int, err error) {
-	return u.rxBuffer.Read(p), nil
+	u.rxMutex.Lock()
+	n = u.rxBuffer.Read(p)
+	u.rxMutex.Unlock()
+	return n, nil
 }
 
 func (u *_uart) Write(p []byte) (n int, err error) {
 	if len(p) == 0 {
 		return 0, nil
 	}
-	u.mutex.Lock()
+	u.txMutex.Lock()
 	inst := usart_int.Instances[u.SERCOM]
 	for n < len(p) {
-		for n < len(p) && u.txBuffer.WriteByte(p[n]) {
-			n++
-		}
+		n += u.txBuffer.Write(p[n:])
 		inst.Intenset.SetDre(true)
 		if n < len(p) {
 			runtime.Gosched()
 		}
 	}
-	u.mutex.Unlock()
+	u.txMutex.Unlock()
 	return n, nil
 }
 
@@ -286,17 +289,15 @@ func (u *_uart) WriteString(s string) (n int, err error) {
 	if len(s) == 0 {
 		return 0, nil
 	}
-	u.mutex.Lock()
+	u.txMutex.Lock()
 	inst := usart_int.Instances[u.SERCOM]
 	for n < len(s) {
-		for n < len(s) && u.txBuffer.WriteByte(s[n]) {
-			n++
-		}
+		n += u.txBuffer.WriteString(s[n:])
 		inst.Intenset.SetDre(true)
 		if n < len(s) {
 			runtime.Gosched()
 		}
 	}
-	u.mutex.Unlock()
+	u.txMutex.Unlock()
 	return n, nil
 }
