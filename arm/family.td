@@ -36,10 +36,10 @@ class CortexMArchitecture<string Name, string Arch, string Triple, list<string> 
     let runtimePackages = [ "pkg.si-go.dev/chip/arm/cortexm" ];
 }
 
-def CortexM0 : CortexMArchitecture<"cortexm-m0", "arm", "armv6m-none-eabi", [ "cortexm0","armv6m" ]>;
-def CortexM0Plus : CortexMArchitecture<"cortexm-m0plus", "arm", "armv6m-none-eabi", [ "cortexm0", "cortexm0plus", "armv6m" ]>;
-def CortexM1 : CortexMArchitecture<"cortexm-m1", "arm", "armv6m-none-eabi", [ "cortexm1", "armv6m" ]>;
-def CortexM23 : CortexMArchitecture<"cortex-m23", "arm", "armv8m.base-none-eabihf", [ "cortexm23", "armv8m.base" ]>;
+def CortexM0 : CortexMArchitecture<"cortex-m0", "thumb", "armv6m-none-eabi", [ "cortexm0", "armv6m", "thumb" ]>;
+def CortexM0Plus : CortexMArchitecture<"cortex-m0plus", "thumb", "armv6m-none-eabi", [ "cortexm0", "cortexm0plus", "armv6m", "thumb" ]>;
+def CortexM1 : CortexMArchitecture<"cortex-m1", "thumb", "armv6m-none-eabi", [ "cortexm1", "armv6m", "thumb" ]>;
+def CortexM23 : CortexMArchitecture<"cortex-m23", "thumb", "armv8m.base-none-eabihf", [ "cortexm23", "armv8m.base", "thumb" ]>;
 def CortexM3 : CortexMArchitecture<"cortex-m3", "thumb2", "armv7m-none-eabi", [ "cortexm3", "armv7m", "thumb" ]>;
 def CortexM33 : CortexMArchitecture<"cortex-m33", "thumb2", "armv8m.main-none-eabihf", [ "cortexm33", "armv8m.main", "thumb" ], FPV5_SP_D16>;
 def CortexM35P : CortexMArchitecture<"cortex-m35p", "thumb2", "armv8m.main-none-eabihf", [ "cortexm35p", "armv8m.main", "thumb" ], FPV5_SP_D16>;

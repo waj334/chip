@@ -33,14 +33,19 @@ func nanotime() uint64 {
 func initSysTick() {
 	systick.Systick.Csr.SetEnable(false)
 
-	// STM32H747 implements 4 of the 8 architectural priority bits.
-	const priorityShift = 4
+	// Probe implemented priority bits via RAZ/WI behavior of SHPR3.PRI_14:
+	// writing 0xFF sets PendSV to the lowest implemented priority, and reading
+	// it back yields the exact implemented priority bitmask (e.g. 0xC0 for 2
+	// bits on Cortex-M0+, 0xE0 for 3 bits on SAMx5x, 0xF0 for 4 bits on STM32H7).
+	scb.Scb.Shpr3.SetPri14(0xFF)
+	prioMask := scb.Scb.Shpr3.GetPri14()
+	if prioMask == 0 {
+		prioMask = 0xF0
+	}
+	scb.Scb.Shpr3.SetPri14(prioMask)
 
-	// Lowest configurable priority.
-	scb.Scb.Shpr3.SetPri14(15 << priorityShift)
-
-	// One priority level above PendSV.
-	scb.Scb.Shpr3.SetPri15(14 << priorityShift)
+	// One hardware priority level above PendSV.
+	scb.Scb.Shpr3.SetPri15(prioMask & (prioMask << 1))
 
 	UpdateSysTickFrequency(SysTickFrequency)
 

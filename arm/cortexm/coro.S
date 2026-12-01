@@ -44,6 +44,7 @@
 
 .global runtime.coroswitch_inner
 .type runtime.coroswitch_inner, %function
+.thumb_func
 runtime.coroswitch_inner:
 #ifdef __thumb2__
     push    {r4-r11, lr}                // save integer callee-saved + return address
@@ -69,7 +70,8 @@ runtime.coroswitch_inner:
     push    {r2, r3}                    // save r10, r11
 
     ldr     r1, [r0]                    // r1 = c.sp
-    str     sp, [r0]                    // c.sp = current SP
+    mov     r2, sp
+    str     r2, [r0]                    // c.sp = current SP
     mov     sp, r1                      // SP = other side's SP
 
     pop     {r2, r3}                    // restore r10, r11

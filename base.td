@@ -132,11 +132,21 @@ class RepeatingRegister<string Name, int Count, int Offset, int Width, list<Fiel
     let count = Count;
 }
 
+class PeripheralSubgroup<string Name, int Offset, int Count, Object SubgroupType, int Stride = 0>
+        : Object<Name> {
+    int offset = Offset;
+    int count = Count;
+    int stride = Stride;
+    Object type = SubgroupType;
+}
+
 // Describes the prototype of a peripheral.
 class PeripheralType<string Name, string Description = ""> : Object<Name, Description> {
-    list<Register> registers;
+    list<Register> registers = [];
+    list<PeripheralSubgroup> subgroups = [];
     int accessWidth = 32;
     int count = 1;
+    int size = 0;
     string arrayLabel = "";
 }
 

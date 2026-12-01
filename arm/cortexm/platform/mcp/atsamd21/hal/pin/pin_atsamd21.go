@@ -1,17 +1,20 @@
-//go:build atsamd21 && !generic
+//go:build atsamd21
 
 package pin
 
 import (
-	"runtime/arm/cortexm"
-	"runtime/arm/cortexm/sam/atsamd21"
-	"runtime/arm/cortexm/sam/atsamd21/support/eic"
-	"runtime/arm/cortexm/sam/atsamd21/support/port"
-	"unsafe"
-	"volatile"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamd21"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamd21/reg/eic"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamd21/reg/gclk"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamd21/reg/pm"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamd21/reg/port"
+	corehal "pkg.si-go.dev/chip/core/hal"
+	corepin "pkg.si-go.dev/chip/core/hal/pin"
 )
 
 type Pin uint32
+
+var _ corepin.Pin[Pin] = Pin(0)
 
 const (
 	SERCOM0 Pin = 0x0000_0000
@@ -43,46 +46,46 @@ const (
 	NoPin Pin = 0
 )
 
-// Pin group 0
+// Pin group 0 (PA)
 const (
-	PA00 Pin = 0x0000_0000 | AltPAD0 | AltSERCOM1
-	PA01 Pin = 0x0000_0001 | AltPAD1 | AltSERCOM1
+	PA00 Pin = 0x0000_0000 | NoPAD | AltPAD0 | AltSERCOM1
+	PA01 Pin = 0x0000_0001 | NoPAD | AltPAD1 | AltSERCOM1
 	PA02 Pin = 0x0000_0002 | NoPAD | NoALT
 	PA03 Pin = 0x0000_0003 | NoPAD | NoALT
 	PA04 Pin = 0x0000_0004 | AltPAD0 | AltSERCOM0 | NoPAD
 	PA05 Pin = 0x0000_0005 | AltPAD1 | AltSERCOM0 | NoPAD
 	PA06 Pin = 0x0000_0006 | AltPAD2 | AltSERCOM0 | NoPAD
 	PA07 Pin = 0x0000_0007 | AltPAD3 | AltSERCOM0 | NoPAD
-	PA08 Pin = 0x0000_0008 | PAD0 | SERCOM0 | AltPAD1 | AltSERCOM2
-	PA09 Pin = 0x0000_0009 | PAD1 | SERCOM0 | AltPAD0 | AltSERCOM2
+	PA08 Pin = 0x0000_0008 | PAD0 | SERCOM0 | AltPAD0 | AltSERCOM2
+	PA09 Pin = 0x0000_0009 | PAD1 | SERCOM0 | AltPAD1 | AltSERCOM2
 	PA10 Pin = 0x0000_000A | PAD2 | SERCOM0 | AltPAD2 | AltSERCOM2
 	PA11 Pin = 0x0000_000B | PAD3 | SERCOM0 | AltPAD3 | AltSERCOM2
-	PA12 Pin = 0x0000_000C | PAD0 | SERCOM2 | AltPAD1 | AltSERCOM4
-	PA13 Pin = 0x0000_000D | PAD1 | SERCOM2 | AltPAD0 | AltSERCOM4
+	PA12 Pin = 0x0000_000C | PAD0 | SERCOM2 | AltPAD0 | AltSERCOM4
+	PA13 Pin = 0x0000_000D | PAD1 | SERCOM2 | AltPAD1 | AltSERCOM4
 	PA14 Pin = 0x0000_000E | PAD2 | SERCOM2 | AltPAD2 | AltSERCOM4
 	PA15 Pin = 0x0000_000F | PAD3 | SERCOM2 | AltPAD3 | AltSERCOM4
-	PA16 Pin = 0x0000_0010 | PAD0 | SERCOM1 | AltPAD1 | AltSERCOM3
-	PA17 Pin = 0x0000_0011 | PAD1 | SERCOM1 | AltPAD0 | AltSERCOM3
+	PA16 Pin = 0x0000_0010 | PAD0 | SERCOM1 | AltPAD0 | AltSERCOM3
+	PA17 Pin = 0x0000_0011 | PAD1 | SERCOM1 | AltPAD1 | AltSERCOM3
 	PA18 Pin = 0x0000_0012 | PAD2 | SERCOM1 | AltPAD2 | AltSERCOM3
 	PA19 Pin = 0x0000_0013 | PAD3 | SERCOM1 | AltPAD3 | AltSERCOM3
 	PA20 Pin = 0x0000_0014 | PAD2 | SERCOM5 | AltPAD2 | AltSERCOM3
 	PA21 Pin = 0x0000_0015 | PAD3 | SERCOM5 | AltPAD3 | AltSERCOM3
-	PA22 Pin = 0x0000_0016 | PAD0 | SERCOM3 | AltPAD1 | AltSERCOM5
-	PA23 Pin = 0x0000_0017 | PAD1 | SERCOM3 | AltPAD0 | AltSERCOM5
+	PA22 Pin = 0x0000_0016 | PAD0 | SERCOM3 | AltPAD0 | AltSERCOM5
+	PA23 Pin = 0x0000_0017 | PAD1 | SERCOM3 | AltPAD1 | AltSERCOM5
 	PA24 Pin = 0x0000_0018 | PAD2 | SERCOM3 | AltPAD2 | AltSERCOM5
 	PA25 Pin = 0x0000_0019 | PAD3 | SERCOM3 | AltPAD3 | AltSERCOM5
 	PA26 Pin = 0x0000_001A | NoPAD | NoALT
 	PA27 Pin = 0x0000_001B | NoPAD | NoALT
 	PA28 Pin = 0x0000_001C | NoPAD | NoALT
 	PA29 Pin = 0x0000_001D | NoPAD | NoALT
-	PA30 Pin = 0x0000_001E | NoPAD | AltPAD2 | AltSERCOM3
-	PA31 Pin = 0x0000_001F | NoPAD | AltPAD3 | AltSERCOM3
+	PA30 Pin = 0x0000_001E | NoPAD | AltPAD2 | AltSERCOM1
+	PA31 Pin = 0x0000_001F | NoPAD | AltPAD3 | AltSERCOM1
 )
 
-// Pin group 1
+// Pin group 1 (PB)
 const (
 	PB00 Pin = 0x0000_0100 | AltPAD2 | AltSERCOM5 | NoPAD
-	PB01 Pin = 0x0000_0011 | AltPAD3 | AltSERCOM5 | NoPAD
+	PB01 Pin = 0x0000_0101 | AltPAD3 | AltSERCOM5 | NoPAD
 	PB02 Pin = 0x0000_0102 | AltPAD0 | AltSERCOM5 | NoPAD
 	PB03 Pin = 0x0000_0103 | AltPAD1 | AltSERCOM5 | NoPAD
 	PB04 Pin = 0x0000_0104 | NoPAD | NoALT
@@ -101,6 +104,8 @@ const (
 	PB17 Pin = 0x0000_0111 | PAD1 | SERCOM5 | NoALT
 	PB22 Pin = 0x0000_0116 | NoPAD | AltPAD2 | AltSERCOM5
 	PB23 Pin = 0x0000_0117 | NoPAD | AltPAD3 | AltSERCOM5
+	PB30 Pin = 0x0000_011E | NoPAD | AltPAD0 | AltSERCOM5
+	PB31 Pin = 0x0000_011F | NoPAD | AltPAD1 | AltSERCOM5
 )
 
 type PMUXFunction uint8
@@ -117,186 +122,257 @@ const (
 )
 
 const (
-	Input  Mode = 0
-	Output Mode = 1
+	Input       corepin.Mode = 0
+	Output      corepin.Mode = 1
+	AltFunction corepin.Mode = 2
+	Analog      corepin.Mode = 3
 )
 
 const (
-	NoEdge IRQMode = iota
-	RisingEdge
-	FallingEdge
-	BothEdges
-	HighLevel
-	LowLevel
+	NoEdge      corepin.IRQMode = 0
+	RisingEdge  corepin.IRQMode = 1
+	FallingEdge corepin.IRQMode = 2
+	BothEdges   corepin.IRQMode = 3
+	HighLevel   corepin.IRQMode = 4
+	LowLevel    corepin.IRQMode = 5
 )
 
 const (
-	NoPull PullMode = iota
-	PullUp
-	PullDown
+	NoPull   corepin.PullMode = 0
+	PullUp   corepin.PullMode = 1
+	PullDown corepin.PullMode = 2
+)
+
+const (
+	PushPull  corepin.OutputMode = 0
+	OpenDrain corepin.OutputMode = 1
+)
+
+const (
+	LowSpeed  corepin.SpeedMode = 0
+	HighSpeed corepin.SpeedMode = 1
 )
 
 var (
-	handlerFuncs [16]func()
+	handlerFuncs [16]corepin.InterruptHandler[Pin]
+	handlerPins  [16]Pin
 )
 
+func (p Pin) group() int {
+	return int((p >> 8) & 0xFF)
+}
+
+func (p Pin) index() uint8 {
+	return uint8(p & 0x1F)
+}
+
+func (p Pin) mask() uint32 {
+	return uint32(1) << p.index()
+}
+
 func (p Pin) High() {
-	portgroup := &port.Port.Group[0xFF&(p>>8)]
-	portgroup.Out.SetOut(1 << (p & 0xFF))
+	port.Port.Group[p.group()].Outset.SetOutset(p.mask())
 }
 
 func (p Pin) Low() {
-	portgroup := &port.Port.Group[0xFF&(p>>8)]
-	portgroup.Outclr.SetOutclr(1 << (p & 0xFF))
+	port.Port.Group[p.group()].Outclr.SetOutclr(p.mask())
 }
 
 func (p Pin) Toggle() {
-	portgroup := &port.Port.Group[0xFF&(p>>8)]
-	portgroup.Outtgl.SetOuttgl(1 << (p & 0xFF))
+	port.Port.Group[p.group()].Outtgl.SetOuttgl(p.mask())
 }
 
 func (p Pin) Set(on bool) {
-	portgroup := &port.Port.Group[0xFF&(p>>8)]
 	if on {
-		portgroup.Outset.SetOutset(1 << (p & 0xFF))
+		p.High()
 	} else {
-		portgroup.Outclr.SetOutclr(1 << (p & 0xFF))
+		p.Low()
 	}
 }
 
 func (p Pin) Get() bool {
-	portgroup := &port.Port.Group[0xFF&(p>>8)]
-	if (1<<(p&0xFF))&portgroup.Dir.GetDir() == 0 {
-		// Is input. Return the input value.
-		return portgroup.In.GetIn()&(1<<(p&0xFF)) != 0
-	} else {
-		// Is output. Return the asserted state.
-		return portgroup.Out.GetOut()&(1<<(p&0xFF)) != 0
+	portgroup := &port.Port.Group[p.group()]
+	m := p.mask()
+	if portgroup.Dir.GetDir()&m == 0 {
+		return portgroup.In.GetIn()&m != 0
+	}
+	return portgroup.Out.GetOut()&m != 0
+}
+
+func (p Pin) SetValue(value uint) error {
+	p.Set(value != 0)
+	return nil
+}
+
+func (p Pin) Value() (uint, error) {
+	if p.Get() {
+		return 1, nil
+	}
+	return 0, nil
+}
+
+func (p Pin) SetMode(mode corepin.Mode) {
+	portgroup := &port.Port.Group[p.group()]
+	idx := p.index()
+	m := p.mask()
+	switch mode {
+	case Input:
+		portgroup.Pincfg[idx].SetPmuxen(false)
+		portgroup.Dirclr.SetDirclr(m)
+		portgroup.Ctrl.StoreBits(m)
+		portgroup.Pincfg[idx].SetInen(true)
+	case Output:
+		portgroup.Pincfg[idx].SetPmuxen(false)
+		portgroup.Dirset.SetDirset(m)
+		portgroup.Pincfg[idx].SetInen(true)
+	case Analog:
+		portgroup.Dirclr.SetDirclr(m)
+		portgroup.Pincfg[idx].SetInen(false)
+		p.SetPMUX(PMUXFunctionB, true)
+	default:
+		portgroup.Pincfg[idx].SetInen(true)
 	}
 }
 
-func (p Pin) SetInterrupt(mode IRQMode, handler func()) {
-	// Bounds check the mode
-	if mode < 0 || mode > 5 {
-		panic("invalid mode value")
-	}
-
-	// Some pins don't support interrupts
-	if p == PA08 {
-		return
-	}
-
-	// Set up PMUX
-	portgroup := &port.Port.Group[0xFF&(p>>8)]
-	pmux := int(p&0xFF) / 2
-	if (p&0xFF)%2 == 0 {
-		// Pin is odd numbered
-		portgroup.Pmux[pmux].SetPmuxe(0)
-	} else {
-		portgroup.Pmux[pmux].SetPmuxo(0)
-	}
-	portgroup.Pincfg[p&0xFF].SetPmuxen(true)
-
-	// Determine the EXTINT from the pin number
-	exint := int((p & 0xFF) % 16)
-
-	handlerFuncs[exint] = handler
-
-	// Set the configuration
-	config := exint / 8
-	pos := exint * 4
-	mask := (0x07 << (3 * (exint % 2))) << pos
-	configVal := (mode << (3 * (exint % 2))) << pos
-
-	eic.Eic.Config[config] = (eic.Eic.Config[config] & (^eic.RegisterConfigType(mask))) | eic.RegisterConfigType(configVal)
-
-	// Enable the interrupt
-	eic.Eic.Intenset |= 1 << exint
-
-	// Enable EIC
-	eic.Eic.Ctrl.SetEnable(true)
-	for eic.Eic.Status.GetSyncbusy() {
-	}
-
-	// Enable the interrupt in NVIC
-	irq := cortexm.Interrupt(12 + exint)
-	// irq.SetPriority(0xC0)
-	irq.EnableIRQ()
+// SetDirection is an alias for SetMode kept for compatibility with existing examples.
+func (p Pin) SetDirection(dir corepin.Mode) {
+	p.SetMode(dir)
 }
 
-func (p Pin) SetPMUX(mode PMUXFunction, enabled bool) {
-	// Set up PMUX
-	portgroup := &port.Port.Group[0xFF&(p>>8)]
-	pmux := int(p&0xFF) / 2
-	if (p&0xFF)%2 == 0 {
-		// Pin is odd numbered
-		portgroup.Pmux[pmux].SetPmuxe(port.ConstantPortPmuxPmuxeType(mode))
-	} else {
-		portgroup.Pmux[pmux].SetPmuxo(port.ConstantPortPmuxPmuxoType(mode))
+func (p Pin) GetMode() corepin.Mode {
+	portgroup := &port.Port.Group[p.group()]
+	idx := p.index()
+	if portgroup.Pincfg[idx].GetPmuxen() {
+		return AltFunction
 	}
-	portgroup.Pincfg[p&0xFF].SetPmuxen(enabled)
-}
-
-func (p Pin) ClearInterrupt() {
-	// Determine the EXTINT from the pin number
-	exint := (p & 0xFF) % 16
-	if eic.Eic.Intenset&(1<<exint) != 0 {
-		// Disable the interrupt
-		eic.Eic.Intenclr &= 1 << exint
-
-		// Disable PMUX
-		portgroup := &port.Port.Group[p>>8]
-		portgroup.Pincfg[p&0xFF].SetPmuxen(false)
-
-		// Disable the interrupt in NVIC
-		irq := cortexm.Interrupt(12 + exint)
-		irq.DisableIRQ()
-
-		handlerFuncs[exint] = nil
-	}
-}
-
-func (p Pin) SetMode(mode Mode) {
-	portgroup := &port.Port.Group[0xFF&(p>>8)]
-	if mode == Input {
-		portgroup.Dirclr.SetDirclr(1 << (p & 0xFF))
-		portgroup.Ctrl.SetSampling(1 << (p & 0xFF))
-	} else if mode == Output {
-		portgroup.Dirset.SetDirset(1 << (p & 0xFF))
-	}
-	portgroup.Pincfg[p&0xFF].SetInen(true)
-}
-
-func (p Pin) GetMode() Mode {
-	portgroup := &port.Port.Group[0xFF&(p>>8)]
-	if (1<<(p&0xFF))&portgroup.Dir.GetDir() == 0 {
+	if portgroup.Dir.GetDir()&p.mask() != 0 {
 		return Output
 	}
 	return Input
 }
 
-func (p Pin) SetPullMode(mode PullMode) {
-	portgroup := &port.Port.Group[0xFF&(p>>8)]
-	if (1<<(p&0xFF))&portgroup.Dir.GetDir() == 0 {
-		if mode == PullDown {
-			p.Set(false)
-			portgroup.Pincfg[p&0xFF].SetPullen(true)
-		} else if mode == PullUp {
-			p.Set(true)
-			portgroup.Pincfg[p&0xFF].SetPullen(true)
-		} else { // NoPull
-			portgroup.Pincfg[p&0xFF].SetPullen(false)
+func (p Pin) SetOutputMode(output corepin.OutputMode) {
+	_ = output
+}
+
+func (p Pin) GetOutputMode() corepin.OutputMode {
+	return PushPull
+}
+
+func (p Pin) SetSpeedMode(speed corepin.SpeedMode) {
+	portgroup := &port.Port.Group[p.group()]
+	portgroup.Pincfg[p.index()].SetDrvstr(speed != LowSpeed)
+}
+
+func (p Pin) GetSpeedMode() corepin.SpeedMode {
+	portgroup := &port.Port.Group[p.group()]
+	if portgroup.Pincfg[p.index()].GetDrvstr() {
+		return HighSpeed
+	}
+	return LowSpeed
+}
+
+func (p Pin) SetPullMode(mode corepin.PullMode) {
+	portgroup := &port.Port.Group[p.group()]
+	idx := p.index()
+	if portgroup.Dir.GetDir()&p.mask() == 0 {
+		switch mode {
+		case PullDown:
+			p.Low()
+			portgroup.Pincfg[idx].SetPullen(true)
+		case PullUp:
+			p.High()
+			portgroup.Pincfg[idx].SetPullen(true)
+		default:
+			portgroup.Pincfg[idx].SetPullen(false)
 		}
 	}
 }
 
-func (p Pin) GetPullMode() PullMode {
-	return 0
+func (p Pin) GetPullMode() corepin.PullMode {
+	portgroup := &port.Port.Group[p.group()]
+	idx := p.index()
+	if !portgroup.Pincfg[idx].GetPullen() {
+		return NoPull
+	}
+	if portgroup.Out.GetOut()&p.mask() != 0 {
+		return PullUp
+	}
+	return PullDown
+}
+
+func (p Pin) SetPMUX(mode PMUXFunction, enabled bool) {
+	portgroup := &port.Port.Group[p.group()]
+	idx := p.index()
+	pmux := idx / 2
+	if idx%2 == 0 {
+		portgroup.Pmux[pmux].SetPmuxe(port.RegisterPmuxFieldPmuxeEnumType(mode))
+	} else {
+		portgroup.Pmux[pmux].SetPmuxo(port.RegisterPmuxFieldPmuxoEnumType(mode))
+	}
+	portgroup.Pincfg[idx].SetPmuxen(enabled)
+}
+
+func (p Pin) SetInterrupt(mode corepin.IRQMode, fn corepin.InterruptHandler[Pin]) {
+	if mode < NoEdge || mode > LowLevel {
+		panic(corehal.ErrInvalidParameter)
+	}
+	// PA08 is NMI rather than EXTINT on SAMD21.
+	if p == PA08 {
+		return
+	}
+
+	// Enable EIC bus and generic clocks before touching synchronized registers.
+	pm.Pm.Apbamask.SetEic(true)
+	var clkctrl gclk.RegisterClkctrlType
+	clkctrl.SetId(gclk.RegisterClkctrlFieldIdEnumEic)
+	clkctrl.SetGen(gclk.RegisterClkctrlFieldGenEnumGclk0)
+	clkctrl.SetClken(true)
+	gclk.Gclk.Clkctrl = clkctrl
+	for gclk.Gclk.Status.GetSyncbusy() {
+	}
+
+	p.SetPMUX(PMUXFunctionA, true)
+	port.Port.Group[p.group()].Pincfg[p.index()].SetInen(true)
+
+	extint := int(p.index() % 16)
+	handlerFuncs[extint] = fn
+	handlerPins[extint] = p
+
+	configIdx := extint / 8
+	shift := uint((extint % 8) * 4)
+	mask := uint32(0x7) << shift
+	val := (eic.Eic.Config[configIdx].Load() &^ mask) | ((uint32(mode) & 0x7) << shift)
+	eic.Eic.Config[configIdx].Store(val)
+
+	eic.Eic.Intflag.Store(1 << extint)
+	eic.Eic.Intenset.Store(1 << extint)
+
+	eic.Eic.Ctrl.SetEnable(true)
+	for eic.Eic.Status.GetSyncbusy() {
+	}
+
+	atsamd21.IrqEic.Enable()
+}
+
+func (p Pin) ClearInterrupt() {
+	extint := int(p.index() % 16)
+	bit := uint32(1) << extint
+	if eic.Eic.Intenset.Load()&bit != 0 {
+		eic.Eic.Intenclr.Store(bit)
+		eic.Eic.Intflag.Store(bit)
+		p.SetPMUX(PMUXFunctionA, false)
+		handlerFuncs[extint] = nil
+		handlerPins[extint] = NoPin
+		if eic.Eic.Intenset.Load() == 0 {
+			atsamd21.IrqEic.Disable()
+		}
+	}
 }
 
 func (p Pin) GetSERCOM() atsamd21.SERCOM {
 	s := int(p>>28) & 0x0F
-	if s == 0x0F && p != 0 {
+	if (p&NoPAD) == NoPAD && p != 0 {
 		return -1
 	}
 	return atsamd21.SERCOM(s)
@@ -304,39 +380,36 @@ func (p Pin) GetSERCOM() atsamd21.SERCOM {
 
 func (p Pin) GetAltSERCOM() atsamd21.SERCOM {
 	s := int(p>>20) & 0x0F
-	if s == 0x0F && p != 0 {
+	if (p&NoALT) == NoALT && p != 0 {
 		return -1
 	}
 	return atsamd21.SERCOM(s)
 }
 
 func (p Pin) GetPAD() int {
-	s := int(p>>24) & 0x0F
-	if s == 0x0F && p != 0 {
+	if (p&NoPAD) == NoPAD && p != 0 {
 		return -1
 	}
-	return s
+	return int(p>>24) & 0x0F
 }
 
 func (p Pin) GetAltPAD() int {
-	s := int(p>>16) & 0x0F
-	if s == 0x0F && p != 0 {
+	if (p&NoALT) == NoALT && p != 0 {
 		return -1
 	}
-	return s
+	return int(p>>16) & 0x0F
 }
 
 //sigo:interrupt eicHandler EicHandler
 func eicHandler() {
-	status := volatile.LoadUint16((*uint16)(unsafe.Pointer(&eic.Eic.Intenset)))
+	flags := eic.Eic.Intflag.Load()
 	for n := range 16 {
-		if (status>>n)&0x1 == 1 {
+		bit := uint32(1) << n
+		if flags&bit != 0 {
+			eic.Eic.Intflag.Store(bit)
 			if fn := handlerFuncs[n]; fn != nil {
-				fn()
+				fn(handlerPins[n])
 			}
-
-			// Clear the interrupt flag
-			volatile.StoreUint16((*uint16)(unsafe.Pointer(&eic.Eic.Intenset)), 1<<n)
 		}
 	}
 }

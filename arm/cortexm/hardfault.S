@@ -1,5 +1,9 @@
+.syntax unified
+.thumb
+
 .global HardfaultHandler
 .type HardfaultHandler, %function
+.thumb_func
 HardfaultHandler:
 #ifdef __thumb2__
     tst   lr, #4
@@ -16,4 +20,6 @@ use_msp:
     mrs   r0, msp
 1:
 #endif
-    b     runtime.hardfault
+    bl    runtime.hardfault
+2:
+    b     2b

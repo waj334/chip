@@ -1,15 +1,16 @@
-//go:build atsamx5x && !generic
+//go:build atsamx5x
 
 package spi
 
 import (
-	"peripheral"
-	"peripheral/pin"
+	"io"
 	"sync"
 
-	"runtime/arm/cortexm/sam/atsamx5x"
-	"runtime/arm/cortexm/sam/atsamx5x/support/sercom/spim"
-	"runtime/arm/cortexm/support/systemcontrol"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamx5x"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamx5x/hal/pin"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamx5x/reg/spim"
+	"pkg.si-go.dev/chip/arm/cortexm/reg/scb"
+	corehal "pkg.si-go.dev/chip/core/hal"
 )
 
 var (
@@ -33,18 +34,23 @@ var (
 	}
 )
 
+var _ io.ReadWriter = (*SPI)(nil)
+
 const (
-	MSB = spim.CtrlaDordMsb
-	LSB = spim.CtrlaDordLsb
+	HostMode   = spim.RegisterCtrlaFieldModeEnumSpi_master
+	ClientMode = spim.RegisterCtrlaFieldModeEnumSpi_slave
 
-	Frame            = spim.CtrlaFormSpiFrame
-	FrameWithAddress = spim.CtrlaFormSpiFrameWithAddr
+	MSB = spim.RegisterCtrlaFieldDordEnumMsb
+	LSB = spim.RegisterCtrlaFieldDordEnumLsb
 
-	LeadingEdge  = spim.CtrlaCphaLeadingEdge
-	TrailingEdge = spim.CtrlaCphaTrailingEdge
+	Frame            = spim.RegisterCtrlaFieldFormEnumSpi_frame
+	FrameWithAddress = spim.RegisterCtrlaFieldFormEnumSpi_frame_with_addr
 
-	IdleLow  = spim.CtrlaCpolIdleLow
-	IdleHigh = spim.CtrlaCpolIdleHigh
+	LeadingEdge  = spim.RegisterCtrlaFieldCphaEnumLeading_edge
+	TrailingEdge = spim.RegisterCtrlaFieldCphaEnumTrailing_edge
+
+	IdleLow  = spim.RegisterCtrlaFieldCpolEnumIdle_low
+	IdleHigh = spim.RegisterCtrlaFieldCpolEnumIdle_high
 )
 
 const (
@@ -76,11 +82,12 @@ type Config struct {
 
 	BaudHz         uint
 	CharacterSize  uint8
-	DataOrder      spim.ConstantSercomSpimCtrlaDordType
-	Form           spim.ConstantSercomSpimCtrlaFormType
+	DataOrder      spim.RegisterCtrlaFieldDordEnumType
+	Form           spim.RegisterCtrlaFieldFormEnumType
 	HardwareSelect bool
-	Phase          spim.ConstantSercomSpimCtrlaCphaType
-	Polarity       spim.ConstantSercomSpimCtrlaCpolType
+	Mode           spim.RegisterCtrlaFieldModeEnumType
+	Phase          spim.RegisterCtrlaFieldCphaEnumType
+	Polarity       spim.RegisterCtrlaFieldCpolEnumType
 	ReceiveEnabled bool
 }
 
@@ -89,199 +96,167 @@ func (s *SPI) Configure(config Config) error {
 	var doPad int
 	var diPad int
 
-	// Validate pinout
-	if config.DO.GetPAD() == 0 || config.DO.GetPAD() == 3 {
+	if config.DO != pin.NoPin && config.DI != pin.NoPin && config.SCK != pin.NoPin &&
+		config.DO.GetSERCOM() == s.SERCOM && config.DI.GetSERCOM() == s.SERCOM && config.SCK.GetSERCOM() == s.SERCOM &&
+		(!config.HardwareSelect || (config.CS != pin.NoPin && config.CS.GetSERCOM() == s.SERCOM)) &&
+		(config.DO.GetPAD() == 0 || config.DO.GetPAD() == 3) && config.SCK.GetPAD() == 1 &&
+		(!config.HardwareSelect || config.CS.GetPAD() == 2) {
 		mode = pin.PMUXFunctionC
 		doPad = config.DO.GetPAD()
 		diPad = config.DI.GetPAD()
-		if diPad == config.DO.GetPAD() ||
-			diPad == config.SCK.GetPAD() ||
-			(config.HardwareSelect && diPad == config.CS.GetPAD()) ||
-			config.SCK.GetPAD() != 1 ||
-			(config.HardwareSelect && config.CS.GetPAD() != 2) ||
-			config.DO == pin.NoPin ||
-			config.DI == pin.NoPin ||
-			config.SCK == pin.NoPin ||
-			(config.HardwareSelect && config.CS == pin.NoPin) {
-			return peripheral.ErrInvalidPinout
-		}
-	} else if config.DO.GetAltPAD() == 0 || config.DO.GetAltPAD() == 3 {
+	} else if config.DO != pin.NoPin && config.DI != pin.NoPin && config.SCK != pin.NoPin &&
+		config.DO.GetAltSERCOM() == s.SERCOM && config.DI.GetAltSERCOM() == s.SERCOM && config.SCK.GetAltSERCOM() == s.SERCOM &&
+		(!config.HardwareSelect || (config.CS != pin.NoPin && config.CS.GetAltSERCOM() == s.SERCOM)) &&
+		(config.DO.GetAltPAD() == 0 || config.DO.GetAltPAD() == 3) && config.SCK.GetAltPAD() == 1 &&
+		(!config.HardwareSelect || config.CS.GetAltPAD() == 2) {
 		mode = pin.PMUXFunctionD
 		doPad = config.DO.GetAltPAD()
 		diPad = config.DI.GetAltPAD()
-		if diPad == config.DO.GetAltPAD() ||
-			diPad == config.SCK.GetAltPAD() ||
-			(config.HardwareSelect && diPad == config.CS.GetAltPAD()) ||
-			config.SCK.GetAltPAD() != 1 ||
-			(config.HardwareSelect && config.CS.GetAltPAD() != 2) ||
-			config.DO == pin.NoPin ||
-			config.DI == pin.NoPin ||
-			config.SCK == pin.NoPin ||
-			(config.HardwareSelect && config.CS == pin.NoPin) {
-			return peripheral.ErrInvalidPinout
-		}
 	} else {
-		return peripheral.ErrInvalidPinout
+		return corehal.ErrInvalidPinout
 	}
 
-	// DO can be on either PAD0 (0x0) or PAD3 (0x2)
+	if diPad < 0 || diPad > 3 || diPad == doPad || diPad == 1 || (config.HardwareSelect && diPad == 2) {
+		return corehal.ErrInvalidPinout
+	}
+	if config.BaudHz == 0 {
+		return corehal.ErrInvalidConfig
+	}
+
+	// DO on PAD0 -> DOPO=0x0; DO on PAD3 -> DOPO=0x2.
 	if doPad == 3 {
-		// Set to the alternate pinout
 		doPad = 2
 	}
 
-	// Set the pin configurations
 	config.DI.SetPMUX(mode, true)
 	config.DO.SetPMUX(mode, true)
 	config.SCK.SetPMUX(mode, true)
 	if config.HardwareSelect {
 		config.CS.SetPMUX(mode, true)
-	} else {
-		// Set the CS pin to output mode
-		config.CS.SetDirection(1)
+	} else if config.CS != pin.NoPin {
+		config.CS.SetMode(pin.Output)
+		config.CS.High()
 	}
 
-	// Enable the SERCOM
+	// Enable MCLK APB clock BEFORE touching SERCOM registers.
 	s.SetEnabled(true)
 
-	// Calculate the BAUD value
-	baud := s.Baud(config.BaudHz)
-
-	// Set up the registers
-	spim.Spim[s.SERCOM].Baud.SetBaud(baud)
-
-	spim.Spim[s.SERCOM].Ctrla.SetDord(config.DataOrder)
-	spim.Spim[s.SERCOM].Ctrla.SetForm(config.Form)
-	spim.Spim[s.SERCOM].Ctrla.SetMode(spim.CtrlaModeSpiMaster)
-	spim.Spim[s.SERCOM].Ctrla.SetCpha(config.Phase)
-	spim.Spim[s.SERCOM].Ctrla.SetCpol(config.Polarity)
-	spim.Spim[s.SERCOM].Ctrla.SetDipo(spim.ConstantSercomSpimCtrlaDipoType(diPad))
-	spim.Spim[s.SERCOM].Ctrla.SetDopo(spim.ConstantSercomSpimCtrlaDopoType(doPad))
-	spim.Spim[s.SERCOM].Ctrla.SetCpol(config.Polarity)
-
-	spim.Spim[s.SERCOM].Ctrlb.SetRxen(config.ReceiveEnabled)
-	spim.Spim[s.SERCOM].Ctrlb.SetMssen(config.HardwareSelect)
-	switch config.CharacterSize {
-	case 9:
-		spim.Spim[s.SERCOM].Ctrlb.SetChsize(spim.CtrlbChsize9Bit)
-	default:
-		spim.Spim[s.SERCOM].Ctrlb.SetChsize(spim.CtrlbChsize8Bit)
+	inst := spim.Instances[s.SERCOM]
+	inst.Ctrla.SetSwrst(true)
+	for inst.Syncbusy.GetSwrst() {
 	}
 
-	// Set the interrupt handler
+	inst.Baud.SetBaud(s.Baud(config.BaudHz))
+	inst.Ctrla.SetDord(config.DataOrder)
+	inst.Ctrla.SetForm(config.Form)
+	if config.Mode == 0 {
+		config.Mode = HostMode
+	}
+	inst.Ctrla.SetMode(config.Mode)
+	inst.Ctrla.SetCpha(config.Phase)
+	inst.Ctrla.SetCpol(config.Polarity)
+	inst.Ctrla.SetDipo(spim.RegisterCtrlaFieldDipoEnumType(diPad))
+	inst.Ctrla.SetDopo(spim.RegisterCtrlaFieldDopoEnumType(doPad))
+
+	inst.Ctrlb.SetRxen(config.ReceiveEnabled)
+	inst.Ctrlb.SetMssen(config.HardwareSelect)
+	switch config.CharacterSize {
+	case 9:
+		inst.Ctrlb.SetChsize(spim.RegisterCtrlbFieldChsizeEnumV_9_bit)
+	default:
+		inst.Ctrlb.SetChsize(spim.RegisterCtrlbFieldChsizeEnumV_8_bit)
+	}
+	for inst.Syncbusy.GetCtrlb() {
+	}
+
 	atsamx5x.SERCOMHandlers[s.SERCOM][0].Set(dreHandler)
 	atsamx5x.SERCOMHandlers[s.SERCOM][2].Set(rxcHandler)
+	s.Irq0().Enable()
+	s.Irq2().Enable()
 
-	// Enable interrupts
-	s.Irq0().EnableIRQ()
-	s.Irq2().EnableIRQ()
-
-	// Enable the peripheral
-	spim.Spim[s.SERCOM].Ctrla.SetEnable(true)
-	for spim.Spim[s.SERCOM].Syncbusy.GetEnable() {
+	inst.Ctrla.SetEnable(true)
+	for inst.Syncbusy.GetEnable() {
 	}
 
 	s.cs = config.CS
 	s.hardwareCS = config.HardwareSelect
-
-	// Lock the bus mutex
 	s.busMutex.Lock()
-
 	return nil
 }
 
 func (s *SPI) Read(p []byte) (n int, err error) {
+	if len(p) == 0 {
+		return 0, nil
+	}
 	s.mutex.Lock()
+	inst := spim.Instances[s.SERCOM]
 
-	// Set up the transaction
 	s.rxBuffer = p
+	s.nbytes = 0
 	s.state = stateReading
 
-	// Enable receive interrupt so the incoming data can be written to the RX buffer
-	spim.Spim[s.SERCOM].Intenset.SetRxc(true)
-
-	// Write a byte to the DATA register to begin the transactions
-	spim.Spim[s.SERCOM].Data.SetData(0)
+	inst.Intenset.SetRxc(true)
+	inst.Data.SetData(0)
 
 	s.busMutex.Lock()
 
-	// ...
-	// Wait for transactions to complete
-	// ...
-
-	// Disable the receive interrupt since the RX buffer will be unset
-	spim.Spim[s.SERCOM].Intenclr.SetRxc(true)
-
-	// Reset the state
+	inst.Intenclr.SetRxc(true)
 	s.state = stateIdle
 	s.rxBuffer = nil
-
 	n = s.nbytes
 	s.nbytes = 0
 
 	s.mutex.Unlock()
-	return
+	return n, nil
 }
 
 func (s *SPI) Write(p []byte) (n int, err error) {
+	if len(p) == 0 {
+		return 0, nil
+	}
 	s.mutex.Lock()
+	inst := spim.Instances[s.SERCOM]
 
-	// Set up the transaction
 	s.txBuffer = p
+	s.nbytes = 0
 	s.state = stateWriting
 
-	// Enable the DRE interrupt that will write the bytes from the buffer
-	spim.Spim[s.SERCOM].Intenset.SetDre(true)
+	inst.Intenset.SetDre(true)
 
 	s.busMutex.Lock()
 
-	// ...
-	// Wait for transactions to complete
-	// ...
-
-	// Disable the DRE interrupt since the TX buffer will be unset
-	spim.Spim[s.SERCOM].Intenclr.SetDre(true)
-
-	// Reset the state
+	inst.Intenclr.SetDre(true)
 	s.state = stateIdle
 	s.txBuffer = nil
-
 	n = s.nbytes
 	s.nbytes = 0
 
 	s.mutex.Unlock()
-	return
+	return n, nil
 }
 
 func (s *SPI) Transact(rx []byte, tx []byte) error {
-	// The length of the buffers must match
 	if len(rx) != len(tx) {
-		// TODO: Wrap this error adding a more specific error message
-		return peripheral.ErrInvalidBuffer
+		return corehal.ErrInvalidBuffer
 	}
-
+	if len(tx) == 0 {
+		return nil
+	}
 	s.mutex.Lock()
+	inst := spim.Instances[s.SERCOM]
 
-	// Set up the transaction
 	s.rxBuffer = rx
 	s.txBuffer = tx
+	s.nbytes = 0
 	s.state = stateTransacting
 
-	// Enable both the RXC and DRE buffer so that bytes can be transmitted and received at the same time
-	spim.Spim[s.SERCOM].Intenset.SetDre(true)
-	spim.Spim[s.SERCOM].Intenset.SetRxc(true)
+	inst.Intenset.SetDre(true)
+	inst.Intenset.SetRxc(true)
 
 	s.busMutex.Lock()
 
-	// ...
-	// Wait for transactions to complete
-	// ...
-
-	// Disable both the RXC and DRE interrupts
-	spim.Spim[s.SERCOM].Intenclr.SetDre(true)
-	spim.Spim[s.SERCOM].Intenclr.SetRxc(true)
-
-	// Reset the state
+	inst.Intenclr.SetDre(true)
+	inst.Intenclr.SetRxc(true)
 	s.state = stateIdle
 	s.txBuffer = nil
 	s.rxBuffer = nil
@@ -292,50 +267,52 @@ func (s *SPI) Transact(rx []byte, tx []byte) error {
 }
 
 func (s *SPI) Select() {
-	if !s.hardwareCS {
-		s.cs.Set(false)
+	if !s.hardwareCS && s.cs != pin.NoPin {
+		s.cs.Low()
 	}
 }
 
 func (s *SPI) Deselect() {
-	if !s.hardwareCS {
-		s.cs.Set(true)
+	if !s.hardwareCS && s.cs != pin.NoPin {
+		s.cs.High()
 	}
 }
 
-func rxcHandler() {
-	sercom := (int(systemcontrol.SystemControl.Icsr.GetVectactive()-16) - int(atsamx5x.IRQ_SERCOM0_0)) / 4
-	s := spi[sercom]
+func activeSercom() int {
+	return (int(scb.Scb.Icsr.GetVectactive()) - 16 - int(atsamx5x.IrqSercom00)) / 4
+}
 
+func rxcHandler() {
+	sercom := activeSercom()
+	if sercom < 0 || sercom >= len(spi) {
+		return
+	}
+	s := spi[sercom]
+	inst := spim.Instances[sercom]
 	if s.state == stateDone {
 		return
 	}
 
-	if s.nbytes < len(s.rxBuffer) {
-		// Receive the incoming byte
-		b := byte(spim.Spim[sercom].Data.GetData())
-		s.rxBuffer[s.nbytes] = b
-	}
-
+	b := byte(inst.Data.GetData())
 	if s.state == stateReading {
-		// NOTE: This increment is placed inside of this if-statement block to prevent interfering with transactions
-		//       where transmitting is driving the state.
-		s.nbytes++
-
 		if s.nbytes < len(s.rxBuffer) {
-			// Write another byte to the data register in order to read the next byte
-			spim.Spim[sercom].Data.SetData(0)
+			s.rxBuffer[s.nbytes] = b
+		}
+		s.nbytes++
+		if s.nbytes < len(s.rxBuffer) {
+			inst.Data.SetData(0)
 		} else {
-			// Release the bus lock
-			spim.Spim[sercom].Intenclr.SetRxc(true)
-
+			inst.Intenclr.SetRxc(true)
 			s.state = stateDone
 			s.busMutex.Unlock()
 		}
 	} else if s.state == stateTransacting {
+		rxIdx := s.nbytes - 1
+		if rxIdx >= 0 && rxIdx < len(s.rxBuffer) {
+			s.rxBuffer[rxIdx] = b
+		}
 		if s.nbytes >= len(s.txBuffer) {
-			spim.Spim[sercom].Intenclr.SetRxc(true)
-
+			inst.Intenclr.SetRxc(true)
 			s.state = stateDone
 			s.busMutex.Unlock()
 		}
@@ -343,28 +320,25 @@ func rxcHandler() {
 }
 
 func dreHandler() {
-	sercom := (int(systemcontrol.SystemControl.Icsr.GetVectactive()-16) - int(atsamx5x.IRQ_SERCOM0_0)) / 4
+	sercom := activeSercom()
+	if sercom < 0 || sercom >= len(spi) {
+		return
+	}
 	s := spi[sercom]
-
+	inst := spim.Instances[sercom]
 	if s.state == stateDone {
 		return
 	}
 
 	if s.nbytes < len(s.txBuffer) {
-		// Transmit the outgoing byte
-		b := s.txBuffer[s.nbytes]
-		spim.Spim[sercom].Data.SetData(uint32(b))
+		inst.Data.SetData(uint32(s.txBuffer[s.nbytes]))
 		s.nbytes++
 	}
-
 	if s.nbytes >= len(s.txBuffer) {
-		// Disable this interrupt
-		spim.Spim[sercom].Intenclr.SetDre(true)
-
+		inst.Intenclr.SetDre(true)
 		if s.state == stateWriting {
 			s.state = stateDone
 			s.busMutex.Unlock()
 		}
 	}
-	// NOTE: The transaction is complete when the last byte is received when the state is stateTransacting
 }

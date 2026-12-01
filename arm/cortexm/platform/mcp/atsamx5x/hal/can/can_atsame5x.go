@@ -1,19 +1,38 @@
-//go:build atsame5x && !generic
+//go:build atsame5x && (atsame51g18a || atsame51g19a || atsame51j18a || atsame51j19a || atsame51j20a || atsame51n19a || atsame51n20a || atsame54n19a || atsame54n20a || atsame54p19a || atsame54p20a)
 
 package can
 
 import (
-	"peripheral"
-	"peripheral/pin"
 	"sync"
 	"unsafe"
 
-	"runtime/arm/cortexm/sam/atsamx5x"
-	"runtime/arm/cortexm/sam/atsamx5x/support/can"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamx5x/hal/pin"
+	regcan "pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamx5x/reg/can"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamx5x/reg/can_sidfe"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamx5x/reg/can_xidfe"
+	corehal "pkg.si-go.dev/chip/core/hal"
+	corecan "pkg.si-go.dev/chip/core/hal/can"
 )
 
-//sigo:extern memset memset
-func memset(ptr unsafe.Pointer, value int, num uintptr) unsafe.Pointer
+type Frame = corecan.Frame
+type DataLengthCode = corecan.DataLengthCode
+
+const (
+	DLC8  = corecan.DLC8
+	DLC12 = corecan.DLC12
+	DLC16 = corecan.DLC16
+	DLC20 = corecan.DLC20
+	DLC24 = corecan.DLC24
+	DLC32 = corecan.DLC32
+	DLC48 = corecan.DLC48
+	DLC64 = corecan.DLC64
+
+	headerLength = 8
+)
+
+func ByteLengthToDataLengthCode(length int) DataLengthCode {
+	return corecan.ByteLengthToDataLengthCode(length)
+}
 
 const (
 	FIFOMode  = false
@@ -73,17 +92,13 @@ func (e Error) Error() string {
 }
 
 type _can struct {
-	module *can.PeripheralCanType
-
 	rx0Buffer []uint32
 	rx1Buffer []uint32
 	txBuffer  []uint32
 
-	rx0Index uint8
-	rx1Index uint8
-	txIndex  uint8
-	index    int8
+	index int8
 
+	txDataLength  DataLengthCode
 	rx0DataLength DataLengthCode
 	rx1DataLength DataLengthCode
 	fifo          FIFO
@@ -93,8 +108,8 @@ type _can struct {
 	onMessageLost   func(FIFO)
 	onProtocolError func()
 
-	standardFilters []can.RegisterGroupCanSidfeType
-	extendedFilters []can.RegisterGroupCanXidfeType
+	standardFilters []can_sidfe.PeripheralType
+	extendedFilters []can_xidfe.PeripheralType
 }
 
 type BitTiming struct {
@@ -114,20 +129,20 @@ type Filter struct {
 	Config FilterConfig
 }
 
-func (f *Filter) toStandardFilter() (result can.RegisterGroupCanSidfeType) {
-	result.CanSidfe0.SetSft(can.ConstantCanSidfe0SftType(f.Type & 0x3))
-	result.CanSidfe0.SetSfec(can.ConstantCanSidfe0SfecType(f.Config & 0x7))
-	result.CanSidfe0.SetSfid1(uint16(f.ID1 & 0x3FF))
-	result.CanSidfe0.SetSfid2(uint16(f.ID2 & 0x3FF))
-	return
+func (f *Filter) toStandardFilter() (result can_sidfe.PeripheralType) {
+	result.Cansidfe0.SetSft(can_sidfe.RegisterCansidfe0FieldSftEnumType(f.Type & 0x3))
+	result.Cansidfe0.SetSfec(can_sidfe.RegisterCansidfe0FieldSfecEnumType(f.Config & 0x7))
+	result.Cansidfe0.SetSfid1(uint16(f.ID1 & 0x7FF))
+	result.Cansidfe0.SetSfid2(uint16(f.ID2 & 0x7FF))
+	return result
 }
 
-func (f *Filter) toExtendedFilter() (result can.RegisterGroupCanXidfeType) {
-	result.CanXidfe0.SetEfec(can.ConstantCanXidfe0EfecType(f.Config & 0x7))
-	result.CanXidfe0.SetEfid1(f.ID1 & 0xFFFFFFF)
-	result.CanXidfe1.SetEft(can.ConstantCanXidfe1EftType(f.Type & 0x3))
-	result.CanXidfe1.SetEfid2(f.ID2 & 0xFFFFFFF)
-	return
+func (f *Filter) toExtendedFilter() (result can_xidfe.PeripheralType) {
+	result.Canxidfe0.SetEfec(can_xidfe.RegisterCanxidfe0FieldEfecEnumType(f.Config & 0x7))
+	result.Canxidfe0.SetEfid1(f.ID1 & 0x1FFFFFFF)
+	result.Canxidfe1.SetEft(can_xidfe.RegisterCanxidfe1FieldEftEnumType(f.Type & 0x3))
+	result.Canxidfe1.SetEfid2(f.ID2 & 0x1FFFFFFF)
+	return result
 }
 
 type Config struct {
@@ -161,27 +176,25 @@ type Config struct {
 func (c *Config) validate() (int8, error) {
 	if c.TX == pin.PA22 || c.TX == pin.PA24 {
 		if c.RX == pin.PA23 || c.RX == pin.PA25 {
-			// _can 0
 			return 0, nil
 		}
-	} else if c.TX == pin.PB11 || c.TX == pin.PB14 {
+	} else if c.TX == pin.PB12 || c.TX == pin.PB14 {
 		if c.RX == pin.PB13 || c.RX == pin.PB15 {
-			// _can 1
 			return 1, nil
 		}
 	}
-	return -1, peripheral.ErrInvalidPinout
+	return -1, corehal.ErrInvalidPinout
 }
 
 func (c *_can) Configure(config Config) error {
 	index, err := config.validate()
 	if err != nil {
 		return err
-	} else if index != c.index {
-		return peripheral.ErrInvalidConfig
+	}
+	if index != c.index {
+		return corehal.ErrInvalidConfig
 	}
 
-	// Set the pin configurations.
 	if index == 0 {
 		config.TX.SetPMUX(pin.PMUXFunctionI, true)
 		config.RX.SetPMUX(pin.PMUXFunctionI, true)
@@ -190,201 +203,175 @@ func (c *_can) Configure(config Config) error {
 		config.RX.SetPMUX(pin.PMUXFunctionH, true)
 	}
 
-	c.index = index
-	c.module = can.Can[c.index]
+	mod := regcan.Instances[c.index]
 
-	// Assert the Initialization (CCCR.INIT) bit so that the _can module _can be configured.
+	// Enter initialization mode and enable configuration changes.
 	c.setInit(true)
+	mod.Cccr.SetCce(true)
 
-	// Assert the Configuration Change Enable (CCCR.CCE) bit.
-	c.module.Cccr.SetCce(true)
-
-	// Set up bit timings.
 	if !config.NominalBitTiming.isDefault {
-		c.module.Nbtp.SetNtseg2(config.NominalBitTiming.AfterSample)
-		c.module.Nbtp.SetNtseg1(config.NominalBitTiming.BeforeSample)
-		c.module.Nbtp.SetNbrp(config.NominalBitTiming.Prescaler)
-		c.module.Nbtp.SetNsjw(config.NominalBitTiming.JumpWidth)
+		mod.Nbtp.SetNtseg2(config.NominalBitTiming.AfterSample)
+		mod.Nbtp.SetNtseg1(config.NominalBitTiming.BeforeSample)
+		mod.Nbtp.SetNbrp(config.NominalBitTiming.Prescaler)
+		mod.Nbtp.SetNsjw(config.NominalBitTiming.JumpWidth)
 	}
 
 	if !config.DataBitTiming.isDefault {
-		c.module.Dbtp.SetDtseg2(config.DataBitTiming.AfterSample)
-		c.module.Dbtp.SetDtseg1(config.DataBitTiming.BeforeSample)
-		c.module.Dbtp.SetDbrp(uint8(config.DataBitTiming.Prescaler))
-		c.module.Dbtp.SetDsjw(config.DataBitTiming.JumpWidth)
-		c.module.Dbtp.SetTdc(config.DataBitTiming.DelayCompensation)
+		mod.Dbtp.SetDtseg2(config.DataBitTiming.AfterSample)
+		mod.Dbtp.SetDtseg1(config.DataBitTiming.BeforeSample)
+		mod.Dbtp.SetDbrp(uint8(config.DataBitTiming.Prescaler))
+		mod.Dbtp.SetDsjw(config.DataBitTiming.JumpWidth)
+		mod.Dbtp.SetTdc(config.DataBitTiming.DelayCompensation)
 	}
 
-	// Enable/disable _can FD.
-	c.module.Cccr.SetFdoe(config.FD)
-	c.module.Cccr.SetBrse(config.FD)
+	mod.Cccr.SetFdoe(config.FD)
+	mod.Cccr.SetBrse(config.FD)
 
-	//*** Set up transmitter
 	if config.TXNumElements > 0 {
 		bufLen := FrameLengthInWords(config.TXDataLength) * int(config.TXNumElements)
 		c.txBuffer = make([]uint32, bufLen)
 		txBufferPtr := uintptr(unsafe.Pointer(unsafe.SliceData(c.txBuffer)))
 
-		c.module.Txesc.SetTbds(can.TxescTbdsData8)
-		c.module.Txbc.SetTbsa(uint16(txBufferPtr))
-		c.module.Txbc.SetNdtb(config.TXNumElements)
-		c.module.Txbc.SetTfqm(config.TXQueueMode)
+		mod.Txesc.SetTbds(translateTBDS(config.TXDataLength))
+		mod.Txbc.SetTbsa(uint16(txBufferPtr))
+		mod.Txbc.SetTfqs(config.TXNumElements)
+		mod.Txbc.SetTfqm(config.TXQueueMode)
 	}
-	//***
 
-	//*** Set up receiver.
 	if config.RX0NumElements > 0 {
-		c.module.Rxesc.SetF0ds(translateDLC0(config.RX0DataLength))
+		mod.Rxesc.SetF0ds(translateDLC0(config.RX0DataLength))
 
-		// Set the receive buffer address for FIFO 0.
 		bufLen := FrameLengthInWords(config.RX0DataLength) * int(config.RX0NumElements)
 		c.rx0Buffer = make([]uint32, bufLen)
 		rxBufferPtr := uintptr(unsafe.Pointer(unsafe.SliceData(c.rx0Buffer)))
-		c.module.Rxf0c.SetF0sa(uint16(rxBufferPtr))
-		c.module.Rxf0c.SetF0s(config.RX0NumElements)
+		mod.Rxf0c.SetF0sa(uint16(rxBufferPtr))
+		mod.Rxf0c.SetF0s(config.RX0NumElements)
 	}
 
 	if config.RX1NumElements > 0 {
-		c.module.Rxesc.SetF1ds(translateDLC1(config.RX1DataLength))
+		mod.Rxesc.SetF1ds(translateDLC1(config.RX1DataLength))
 
-		// Set the receive buffer address for FIFO 0.
 		bufLen := FrameLengthInWords(config.RX1DataLength) * int(config.RX1NumElements)
 		c.rx1Buffer = make([]uint32, bufLen)
 		rxBufferPtr := uintptr(unsafe.Pointer(unsafe.SliceData(c.rx1Buffer)))
-		c.module.Rxf1c.SetF1sa(uint16(rxBufferPtr))
-		c.module.Rxf1c.SetF1s(config.RX1NumElements)
+		mod.Rxf1c.SetF1sa(uint16(rxBufferPtr))
+		mod.Rxf1c.SetF1s(config.RX1NumElements)
 	}
-	//***
 
-	//*** Set up filters.
-	c.module.Gfc.SetRrfe(false)
+	mod.Gfc.SetRrfe(false)
 
-	var standardFilterMode can.ConstantCanGfcAnfsType
-	var extendedFilterMode can.ConstantCanGfcAnfeType
-
+	var standardFilterMode regcan.RegisterGfcFieldAnfsEnumType
 	switch config.StandardFilterMode {
 	case RejectAll:
-		standardFilterMode = can.GfcAnfsReject
+		standardFilterMode = regcan.RegisterGfcFieldAnfsEnumReject
 	case AcceptInFIFO0:
-		standardFilterMode = can.GfcAnfsRxf0
+		standardFilterMode = regcan.RegisterGfcFieldAnfsEnumRxf0
 	case AcceptInFIFO1:
-		standardFilterMode = can.GfcAnfsRxf1
+		standardFilterMode = regcan.RegisterGfcFieldAnfsEnumRxf1
 	default:
-		return peripheral.ErrInvalidConfig
+		return corehal.ErrInvalidConfig
 	}
-	c.module.Gfc.SetAnfs(standardFilterMode)
+	mod.Gfc.SetAnfs(standardFilterMode)
 
+	var extendedFilterMode regcan.RegisterGfcFieldAnfeEnumType
 	switch config.ExtendedFilterMode {
 	case RejectAll:
-		extendedFilterMode = can.GfcAnfeReject
+		extendedFilterMode = regcan.RegisterGfcFieldAnfeEnumReject
 	case AcceptInFIFO0:
-		extendedFilterMode = can.GfcAnfeRxf0
+		extendedFilterMode = regcan.RegisterGfcFieldAnfeEnumRxf0
 	case AcceptInFIFO1:
-		extendedFilterMode = can.GfcAnfeRxf1
+		extendedFilterMode = regcan.RegisterGfcFieldAnfeEnumRxf1
 	default:
-		return peripheral.ErrInvalidConfig
+		return corehal.ErrInvalidConfig
 	}
-	c.module.Gfc.SetAnfe(extendedFilterMode)
+	mod.Gfc.SetAnfe(extendedFilterMode)
 
 	if numElements := len(config.StandardFilters); numElements > 0 {
-		c.standardFilters = make([]can.RegisterGroupCanSidfeType, numElements)
+		c.standardFilters = make([]can_sidfe.PeripheralType, numElements)
 		for i := range config.StandardFilters {
 			c.standardFilters[i] = config.StandardFilters[i].toStandardFilter()
 		}
-
 		flssaPtr := uintptr(unsafe.Pointer(unsafe.SliceData(c.standardFilters)))
-		c.module.Sidfc.SetFlssa(uint16(flssaPtr))
-		c.module.Sidfc.SetLss(uint8(numElements))
+		mod.Sidfc.SetFlssa(uint16(flssaPtr))
+		mod.Sidfc.SetLss(uint8(numElements))
 	}
 
-	if numElements := len(config.StandardFilters); numElements > 0 {
-		c.extendedFilters = make([]can.RegisterGroupCanXidfeType, numElements)
+	if numElements := len(config.ExtendedFilters); numElements > 0 {
+		c.extendedFilters = make([]can_xidfe.PeripheralType, numElements)
 		for i := range config.ExtendedFilters {
 			c.extendedFilters[i] = config.ExtendedFilters[i].toExtendedFilter()
 		}
-
 		flesaPtr := uintptr(unsafe.Pointer(unsafe.SliceData(c.extendedFilters)))
-		c.module.Xidfc.SetFlesa(uint16(flesaPtr))
-		c.module.Xidfc.SetLse(uint8(numElements))
-	}
-	//***
-
-	//*** Set up interrupts.
-	// Enable interrupts.
-	if c.index == 0 {
-		atsamx5x.IRQ_CAN0.EnableIRQ()
-	} else {
-		atsamx5x.IRQ_CAN1.EnableIRQ()
+		mod.Xidfc.SetFlesa(uint16(flesaPtr))
+		mod.Xidfc.SetLse(uint8(numElements))
 	}
 
-	// Enable interrupts.
-	c.module.Ie.SetRf0ne(true)
-	c.module.Ie.SetPede(true)
-	c.module.Ie.SetPeae(true)
-
-	// Select interrupt lines.
-	c.module.Ils.SetRf0nl(true)
-	c.module.Ils.SetPedl(true)
-	c.module.Ils.SetPeal(true)
-
-	// Enable interrupt lines.
-	c.module.Ile.SetEint0(true)
-	c.module.Ile.SetEint1(true)
-	//***
-
-	// Finally De-assert CCE bit and the CCCR.INIT bit to enable the _can module.
-	c.module.Cccr.SetCce(false)
-	c.setInit(false)
-
-	// Copy settings from config.
+	c.txDataLength = config.TXDataLength
 	c.rx0DataLength = config.RX0DataLength
 	c.rx1DataLength = config.RX1DataLength
 	c.onMessageLost = config.OnMessageLost
 	c.onNewMessage = config.OnNewMessage
 	c.onProtocolError = config.OnProtocolError
 
+	enableCanIRQ(c.index)
+
+	mod.Ie.SetRf0ne(true)
+	mod.Ie.SetRf1ne(config.RX1NumElements > 0)
+	mod.Ie.SetPede(true)
+	mod.Ie.SetPeae(true)
+
+	// Route enabled interrupts onto line 0 (EINT0).
+	mod.Ils.SetRf0nl(false)
+	mod.Ils.SetRf1nl(false)
+	mod.Ils.SetPedl(false)
+	mod.Ils.SetPeal(false)
+
+	mod.Ile.SetEint0(true)
+	mod.Ile.SetEint1(true)
+
+	mod.Cccr.SetCce(false)
+	c.setInit(false)
+
 	return nil
 }
 
 func (c *_can) ReadFIFO(fifo FIFO, b []byte) (int, error) {
+	c.mutex.Lock()
+	defer c.mutex.Unlock()
+
+	mod := regcan.Instances[c.index]
 	var ptr unsafe.Pointer
 	var index, fillLevel uint8
 	var n int
 
 	switch fifo {
-	case 0:
+	case FIFO0:
 		ptr = unsafe.Pointer(unsafe.SliceData(c.rx0Buffer))
-		index = c.module.Rxf0s.GetF0gi()
+		index = mod.Rxf0s.GetF0gi()
 		n = FrameLengthInWords(c.rx0DataLength) * 4
-		fillLevel = c.module.Rxf0s.GetF0fl()
-	case 1:
+		fillLevel = mod.Rxf0s.GetF0fl()
+	case FIFO1:
 		ptr = unsafe.Pointer(unsafe.SliceData(c.rx1Buffer))
-		index = c.module.Rxf1s.GetF1gi()
+		index = mod.Rxf1s.GetF1gi()
 		n = FrameLengthInWords(c.rx1DataLength) * 4
-		fillLevel = c.module.Rxf1s.GetF1fl()
+		fillLevel = mod.Rxf1s.GetF1fl()
 	default:
 		return 0, ErrFIFOOutOfRange
 	}
 
-	// Read from the FIFO if there is message available.
-	if fillLevel > 0 {
-		// Advance to the available message.
-		ptr = unsafe.Add(ptr, n*int(index))
-
-		// Create a slice from the resulting pointer.
-		data := unsafe.Slice((*byte)(ptr), n)
-
-		// Copy into the input buffer.
-		copy(b, data)
-
-		// Advance the index.
-		c.module.Rxf0a.SetF0ai(index)
-	} else {
-		// Nothing was read.
-		n = 0
+	if fillLevel == 0 || ptr == nil {
+		return 0, nil
 	}
 
-	c.mutex.Unlock()
+	ptr = unsafe.Add(ptr, n*int(index))
+	data := unsafe.Slice((*byte)(ptr), n)
+	copy(b, data)
+
+	if fifo == FIFO0 {
+		mod.Rxf0a.SetF0ai(index)
+	} else {
+		mod.Rxf1a.SetF1ai(index)
+	}
 	return n, nil
 }
 
@@ -394,79 +381,72 @@ func (c *_can) SetFIFO(index FIFO) {
 	c.mutex.Unlock()
 }
 
-// Read will fill the input byte slice with an entire frame from the receive buffer.
 func (c *_can) Read(b []byte) (int, error) {
 	return c.ReadFIFO(c.fifo, b)
 }
 
 func (c *_can) Write(b []byte) (int, error) {
 	c.mutex.Lock()
-	ptr := unsafe.Pointer(unsafe.SliceData(c.txBuffer))
-	n := FrameLengthInBytes(c.rx0DataLength)
-	index := int(c.module.Txfqs.GetTfqpi())
+	defer c.mutex.Unlock()
 
-	// Transmit a frame if the queue is not full.
-	if !c.module.Txfqs.GetTfqf() {
-		// Get the base address of the next available slot.
-		ptr = unsafe.Add(ptr, n*index)
-		frameBuffer := unsafe.Slice((*byte)(ptr), n)
-
-		// Copy the data.
-		copy(frameBuffer, b)
-
-		// Advance the index.
-		c.module.Txefa.SetEfai(uint8(index))
-	} else {
-		c.mutex.Unlock()
+	mod := regcan.Instances[c.index]
+	if mod.Txfqs.GetTfqf() {
 		return 0, ErrQueueFull
 	}
 
-	c.mutex.Unlock()
+	ptr := unsafe.Pointer(unsafe.SliceData(c.txBuffer))
+	n := FrameLengthInBytes(c.txDataLength)
+	index := int(mod.Txfqs.GetTfqpi())
+
+	slot := unsafe.Add(ptr, n*index)
+	frameBuffer := unsafe.Slice((*byte)(slot), n)
+	clear(frameBuffer)
+	copy(frameBuffer, b)
+
+	mod.Txbar.Store(uint32(1) << index)
 	return n, nil
 }
 
 func (c *_can) SendFrame(frame Frame) error {
 	c.mutex.Lock()
-	ptr := unsafe.Pointer(unsafe.SliceData(c.txBuffer))
-	n := FrameLengthInBytes(c.rx0DataLength)
-	index := int(c.module.Txfqs.GetTfqpi())
+	defer c.mutex.Unlock()
 
-	// Transmit a frame if the queue is not full.
-	if !c.module.Txfqs.GetTfqf() {
-		// Get the base address of the next available slot.
-		ptr = unsafe.Add(ptr, n*index)
-		frameBuffer := unsafe.Slice((*byte)(ptr), n)
-
-		// Zero the frame buffer.
-		memset(ptr, 0, uintptr(n))
-
-		// Set the frame header.
-		header := (*frameHeader)(ptr)
-		header.setID(frame.ID)
-		header.setDLC(uint8(dataLengthInBytes(frame.DataLengthCode)))
-		header.setXTD(frame.Extended)
-		header.setFDF(frame.FD)
-
-		// Copy the data.
-		copy(frameBuffer[headerLength:], frame.Data)
-
-		// Advance the index.
-		c.module.Txbar = 1 << index
-	} else {
-		c.mutex.Unlock()
+	mod := regcan.Instances[c.index]
+	if mod.Txfqs.GetTfqf() {
 		return ErrQueueFull
 	}
 
-	c.mutex.Unlock()
+	ptr := unsafe.Pointer(unsafe.SliceData(c.txBuffer))
+	n := FrameLengthInBytes(c.txDataLength)
+	index := int(mod.Txfqs.GetTfqpi())
+
+	slot := unsafe.Add(ptr, n*index)
+	frameBuffer := unsafe.Slice((*byte)(slot), n)
+	clear(frameBuffer)
+
+	header := (*frameHeader)(slot)
+	header.setXTD(frame.Extended)
+	if frame.Extended {
+		header.setID(frame.ID & 0x1FFFFFFF)
+	} else {
+		header.setID((frame.ID & 0x7FF) << 18)
+	}
+	header.setDLC(encodeMcanDLC(frame.DataLengthCode, len(frame.Data)))
+	header.setFDF(frame.FD)
+	header.setBRS(frame.FD)
+
+	copy(frameBuffer[headerLength:], frame.Data)
+
+	mod.Txbar.Store(uint32(1) << index)
 	return nil
 }
 
 func (c *_can) ReceiveFrame(fifo FIFO, frameBuffer []byte) (Frame, error) {
 	var n int
 	switch fifo {
-	case 0:
+	case FIFO0:
 		n = FrameLengthInBytes(c.rx0DataLength)
-	case 1:
+	case FIFO1:
 		n = FrameLengthInBytes(c.rx1DataLength)
 	default:
 		return Frame{}, ErrFIFOOutOfRange
@@ -476,171 +456,222 @@ func (c *_can) ReceiveFrame(fifo FIFO, frameBuffer []byte) (Frame, error) {
 		return Frame{Nil: true}, ErrFrameBufferTooSmall
 	}
 
-	// Receive the frame header data.
-	if n, err := c.ReadFIFO(fifo, frameBuffer); err != nil || n <= 0 {
+	readBytes, err := c.ReadFIFO(fifo, frameBuffer)
+	if err != nil || readBytes <= 0 {
 		return Frame{Nil: true}, err
 	}
 
-	// Decode frame header.
-	ptr := unsafe.Pointer(unsafe.SliceData(frameBuffer))
-	header := (*frameHeader)(ptr)
+	header := (*frameHeader)(unsafe.Pointer(unsafe.SliceData(frameBuffer)))
+	ext := header.XTD()
+	id := header.ID()
+	if !ext {
+		id = (id >> 18) & 0x7FF
+	}
+	dlc, payloadBytes := decodeMcanDLC(header.DLC())
+	end := headerLength + payloadBytes
+	if end > len(frameBuffer) {
+		end = len(frameBuffer)
+	}
 
-	// Return the (simple) frame.
-	frame := Frame{
-		ID:             header.ID(),
-		Data:           frameBuffer[headerLength:],
-		DataLengthCode: ByteLengthToDataLengthCode(int(header.DLC())),
-		Extended:       header.XTD(),
+	return Frame{
+		ID:             id,
+		Data:           frameBuffer[headerLength:end],
+		DataLengthCode: dlc,
+		Extended:       ext,
 		Nil:            false,
 		FD:             header.FDF(),
-		buf:            frameBuffer,
-	}
-	return frame, nil
+	}, nil
 }
 
 func (c *_can) _onNewMessage(fifo FIFO) {
-	module := c.module
-
+	mod := regcan.Instances[c.index]
 	if c.onNewMessage != nil {
 		c.onNewMessage(fifo)
 	}
-
-	switch fifo {
-	case 0:
-		// Clear the interrupt.
-		module.Ir.SetRf0n(true)
-	case 1:
-		// Clear the interrupt.
-		module.Ir.SetRf1n(true)
+	if fifo == FIFO0 {
+		mod.Ir.SetRf0n(true)
+	} else {
+		mod.Ir.SetRf1n(true)
 	}
 }
 
 func (c *_can) _onMessageLost(fifo FIFO) {
-	module := c.module
-
+	mod := regcan.Instances[c.index]
 	if c.onMessageLost != nil {
 		c.onMessageLost(fifo)
 	}
-
-	switch fifo {
-	case 0:
-		// Clear the interrupt.
-		module.Ir.SetRf0l(true)
-	case 1:
-		// Clear the interrupt.
-		module.Ir.SetRf1l(true)
+	if fifo == FIFO0 {
+		mod.Ir.SetRf0l(true)
+	} else {
+		mod.Ir.SetRf1l(true)
 	}
 }
 
 func (c *_can) _onProtocolError() {
-	module := c.module
-
+	mod := regcan.Instances[c.index]
 	if c.onProtocolError != nil {
 		c.onProtocolError()
 	}
-
-	// Clear the interrupts.
-	switch {
-	case module.Ir.GetPed():
-		module.Ir.SetPed(true)
-	case module.Ir.GetPea():
-		module.Ir.SetPea(true)
+	if mod.Ir.GetPed() {
+		mod.Ir.SetPed(true)
+	}
+	if mod.Ir.GetPea() {
+		mod.Ir.SetPea(true)
 	}
 }
 
 func canEvent(index int8) {
+	if int(index) < 0 || int(index) >= len(instances) {
+		return
+	}
 	instance := instances[index]
-	module := instance.module
+	mod := regcan.Instances[index]
 
-	if module.Ir.GetPed() || module.Ir.GetPea() {
+	if mod.Ir.GetPed() || mod.Ir.GetPea() {
 		instance._onProtocolError()
 	}
-
-	if module.Ir.GetRf0n() {
+	if mod.Ir.GetRf0n() {
 		instance._onNewMessage(FIFO0)
 	}
-
-	if module.Ir.GetRf0l() {
+	if mod.Ir.GetRf0l() {
 		instance._onMessageLost(FIFO0)
 	}
-
-	if module.Ir.GetRf1n() {
+	if mod.Ir.GetRf1n() {
 		instance._onNewMessage(FIFO1)
 	}
-
-	if module.Ir.GetRf1l() {
+	if mod.Ir.GetRf1l() {
 		instance._onMessageLost(FIFO1)
 	}
 }
 
 func (c *_can) setInit(on bool) {
-	// Toggle the bit.
-	c.module.Cccr.SetInit(on)
-
-	// Wait for sync...
-	for c.module.Cccr.GetInit() != on {
+	mod := regcan.Instances[c.index]
+	mod.Cccr.SetInit(on)
+	for mod.Cccr.GetInit() != on {
 	}
 }
 
-//sigo:interrupt can0Handler Can0Handler
-func can0Handler() {
-	canEvent(0)
-}
-
-//sigo:interrupt can1Handler Can1Handler
-func can1Handler() {
-	canEvent(1)
-}
-
-//go:inline translateDLC
-func translateDLC0(code DataLengthCode) can.ConstantCanRxescF0dsType {
+func encodeMcanDLC(code DataLengthCode, dataLen int) uint8 {
 	switch code {
 	case DLC8:
-		return can.RxescF0dsData8
+		if dataLen > 0 && dataLen < 8 {
+			return uint8(dataLen)
+		}
+		return 8
 	case DLC12:
-		return can.RxescF0dsData12
+		return 9
 	case DLC16:
-		return can.RxescF0dsData16
+		return 10
 	case DLC20:
-		return can.RxescF0dsData20
+		return 11
 	case DLC24:
-		return can.RxescF0dsData24
+		return 12
 	case DLC32:
-		return can.RxescF0dsData32
+		return 13
 	case DLC48:
-		return can.RxescF0dsData48
+		return 14
 	case DLC64:
-		return can.RxescF0dsData64
+		return 15
 	default:
-		panic("invalid data length code")
+		if uint8(code) <= 8 {
+			return uint8(code)
+		}
+		return 8
 	}
 }
 
-//go:inline translateDLC1
-func translateDLC1(code DataLengthCode) can.ConstantCanRxescF1dsType {
+func decodeMcanDLC(raw uint8) (DataLengthCode, int) {
+	switch raw {
+	case 0, 1, 2, 3, 4, 5, 6, 7:
+		return DataLengthCode(raw), int(raw)
+	case 8:
+		return DLC8, 8
+	case 9:
+		return DLC12, 12
+	case 10:
+		return DLC16, 16
+	case 11:
+		return DLC20, 20
+	case 12:
+		return DLC24, 24
+	case 13:
+		return DLC32, 32
+	case 14:
+		return DLC48, 48
+	default:
+		return DLC64, 64
+	}
+}
+
+func translateTBDS(code DataLengthCode) regcan.RegisterTxescFieldTbdsEnumType {
 	switch code {
 	case DLC8:
-		return can.RxescF1dsData8
+		return regcan.RegisterTxescFieldTbdsEnumData8
 	case DLC12:
-		return can.RxescF1dsData12
+		return regcan.RegisterTxescFieldTbdsEnumData12
 	case DLC16:
-		return can.RxescF1dsData16
+		return regcan.RegisterTxescFieldTbdsEnumData16
 	case DLC20:
-		return can.RxescF1dsData20
+		return regcan.RegisterTxescFieldTbdsEnumData20
 	case DLC24:
-		return can.RxescF1dsData24
+		return regcan.RegisterTxescFieldTbdsEnumData24
 	case DLC32:
-		return can.RxescF1dsData32
+		return regcan.RegisterTxescFieldTbdsEnumData32
 	case DLC48:
-		return can.RxescF1dsData48
+		return regcan.RegisterTxescFieldTbdsEnumData48
 	case DLC64:
-		return can.RxescF1dsData64
+		return regcan.RegisterTxescFieldTbdsEnumData64
 	default:
-		panic("invalid data length code")
+		return regcan.RegisterTxescFieldTbdsEnumData8
 	}
 }
 
-//go:inline FrameLengthInWords
+func translateDLC0(code DataLengthCode) regcan.RegisterRxescFieldF0dsEnumType {
+	switch code {
+	case DLC8:
+		return regcan.RegisterRxescFieldF0dsEnumData8
+	case DLC12:
+		return regcan.RegisterRxescFieldF0dsEnumData12
+	case DLC16:
+		return regcan.RegisterRxescFieldF0dsEnumData16
+	case DLC20:
+		return regcan.RegisterRxescFieldF0dsEnumData20
+	case DLC24:
+		return regcan.RegisterRxescFieldF0dsEnumData24
+	case DLC32:
+		return regcan.RegisterRxescFieldF0dsEnumData32
+	case DLC48:
+		return regcan.RegisterRxescFieldF0dsEnumData48
+	case DLC64:
+		return regcan.RegisterRxescFieldF0dsEnumData64
+	default:
+		return regcan.RegisterRxescFieldF0dsEnumData8
+	}
+}
+
+func translateDLC1(code DataLengthCode) regcan.RegisterRxescFieldF1dsEnumType {
+	switch code {
+	case DLC8:
+		return regcan.RegisterRxescFieldF1dsEnumData8
+	case DLC12:
+		return regcan.RegisterRxescFieldF1dsEnumData12
+	case DLC16:
+		return regcan.RegisterRxescFieldF1dsEnumData16
+	case DLC20:
+		return regcan.RegisterRxescFieldF1dsEnumData20
+	case DLC24:
+		return regcan.RegisterRxescFieldF1dsEnumData24
+	case DLC32:
+		return regcan.RegisterRxescFieldF1dsEnumData32
+	case DLC48:
+		return regcan.RegisterRxescFieldF1dsEnumData48
+	case DLC64:
+		return regcan.RegisterRxescFieldF1dsEnumData64
+	default:
+		return regcan.RegisterRxescFieldF1dsEnumData8
+	}
+}
+
 func FrameLengthInWords(code DataLengthCode) int {
 	switch code {
 	case DLC8:
@@ -660,11 +691,10 @@ func FrameLengthInWords(code DataLengthCode) int {
 	case DLC64:
 		return 18
 	default:
-		panic("invalid data length code")
+		return 4
 	}
 }
 
-//go:inline FrameLengthInBytes
 func FrameLengthInBytes(code DataLengthCode) int {
 	return FrameLengthInWords(code) * 4
 }

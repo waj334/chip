@@ -19,7 +19,6 @@ func (i Interrupt) Disable() {
 }
 
 func (i Interrupt) SetPriority(priority uint8) {
-	const IrqPriorityMask = 0xFF // or mask to implemented bits if needed
 	index := int(i) / 4
 	offset := int(i) % 4
 

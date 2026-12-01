@@ -1,0 +1,82 @@
+#ifndef _PERIPHERALS_ATSAMD21_SPIS_TD
+#define _PERIPHERALS_ATSAMD21_SPIS_TD
+
+include "base.td"
+
+def SPISPeripheral : PeripheralType<"SPIS", "Serial Communication Interface - SPI Slave Mode"> {
+  let registers = [
+    Register<"CTRLA", 0x0, 32, [
+      Field<"SWRST", 0, 1, ReadWrite, "Software Reset">,
+      Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
+      Field<"MODE", 2, 3, ReadWrite, "Operating Mode", [ Enum<"USART_EXT_CLK", 0, "USART with external clock">, Enum<"USART_INT_CLK", 1, "USART with internal clock">, Enum<"SPI_SLAVE", 2, "SPI in slave operation">, Enum<"SPI_MASTER", 3, "SPI in master operation">, Enum<"I2C_SLAVE", 4, "I2C slave operation">, Enum<"I2C_MASTER", 5, "I2C master operation"> ]>,
+      Field<"RUNSTDBY", 7, 1, ReadWrite, "Run during Standby">,
+      Field<"IBON", 8, 1, ReadWrite, "Immediate Buffer Overflow Notification">,
+      Field<"DOPO", 16, 2, ReadWrite, "Data Out Pinout", [ Enum<"PAD0", 0, "DO on PAD[0], SCK on PAD[1] and SS on PAD[2]">, Enum<"PAD1", 1, "DO on PAD[2], SCK on PAD[3] and SS on PAD[1]">, Enum<"PAD2", 2, "DO on PAD[3], SCK on PAD[1] and SS on PAD[2]">, Enum<"PAD3", 3, "DO on PAD[0], SCK on PAD[3] and SS on PAD[1]"> ]>,
+      Field<"DIPO", 20, 2, ReadWrite, "Data In Pinout", [ Enum<"PAD0", 0, "SERCOM PAD[0]">, Enum<"PAD1", 1, "SERCOM PAD[1]">, Enum<"PAD2", 2, "SERCOM PAD[2]">, Enum<"PAD3", 3, "SERCOM PAD[3]"> ]>,
+      Field<"FORM", 24, 4, ReadWrite, "Frame Format", [ Enum<"SPI_FRAME", 0, "SPI Frame">, Enum<"SPI_FRAME_WITH_ADDR", 2, "SPI Frame with Addr"> ]>,
+      Field<"CPHA", 28, 1, ReadWrite, "Clock Phase", [ Enum<"LEADING_EDGE", 0, "The data is sampled on a leading SCK edge and changed on a trailing SCK edge">, Enum<"TRAILING_EDGE", 1, "The data is sampled on a trailing SCK edge and changed on a leading SCK edge"> ]>,
+      Field<"CPOL", 29, 1, ReadWrite, "Clock Polarity", [ Enum<"IDLE_LOW", 0, "SCK is low when idle">, Enum<"IDLE_HIGH", 1, "SCK is high when idle"> ]>,
+      Field<"DORD", 30, 1, ReadWrite, "Data Order", [ Enum<"MSB", 0, "MSB is transferred first">, Enum<"LSB", 1, "LSB is transferred first"> ]>,
+    ], "SPIS Control A">,
+    Register<"CTRLB", 0x4, 32, [
+      Field<"CHSIZE", 0, 3, ReadWrite, "Character Size", [ Enum<"V_8_BIT", 0, "8 bits">, Enum<"V_9_BIT", 1, "9 bits"> ]>,
+      Field<"PLOADEN", 6, 1, ReadWrite, "Data Preload Enable">,
+      Field<"SSDE", 9, 1, ReadWrite, "Slave Select Low Detect Enable">,
+      Field<"MSSEN", 13, 1, ReadWrite, "Master Slave Select Enable">,
+      Field<"AMODE", 14, 2, ReadWrite, "Address Mode", [ Enum<"MASK", 0, "SPI Address mask">, Enum<"V_2_ADDRESSES", 1, "Two unique Addressess">, Enum<"RANGE", 2, "Address Range"> ]>,
+      Field<"RXEN", 17, 1, ReadWrite, "Receiver Enable">,
+    ], "SPIS Control B">,
+    Register<"BAUD", 0xc, 8, [
+      Field<"BAUD", 0, 8, ReadWrite, "Baud Rate Value">,
+    ], "SPIS Baud Rate">,
+    Register<"INTENCLR", 0x14, 8, [
+      Field<"DRE", 0, 1, ReadWrite, "Data Register Empty Interrupt Disable">,
+      Field<"TXC", 1, 1, ReadWrite, "Transmit Complete Interrupt Disable">,
+      Field<"RXC", 2, 1, ReadWrite, "Receive Complete Interrupt Disable">,
+      Field<"SSL", 3, 1, ReadWrite, "Slave Select Low Interrupt Disable">,
+      Field<"ERROR", 7, 1, ReadWrite, "Combined Error Interrupt Disable">,
+    ], "SPIS Interrupt Enable Clear">,
+    Register<"INTENSET", 0x16, 8, [
+      Field<"DRE", 0, 1, ReadWrite, "Data Register Empty Interrupt Enable">,
+      Field<"TXC", 1, 1, ReadWrite, "Transmit Complete Interrupt Enable">,
+      Field<"RXC", 2, 1, ReadWrite, "Receive Complete Interrupt Enable">,
+      Field<"SSL", 3, 1, ReadWrite, "Slave Select Low Interrupt Enable">,
+      Field<"ERROR", 7, 1, ReadWrite, "Combined Error Interrupt Enable">,
+    ], "SPIS Interrupt Enable Set">,
+    Register<"INTFLAG", 0x18, 8, [
+      Field<"DRE", 0, 1, ReadWrite, "Data Register Empty Interrupt">,
+      Field<"TXC", 1, 1, ReadWrite, "Transmit Complete Interrupt">,
+      Field<"RXC", 2, 1, ReadWrite, "Receive Complete Interrupt">,
+      Field<"SSL", 3, 1, ReadWrite, "Slave Select Low Interrupt Flag">,
+      Field<"ERROR", 7, 1, ReadWrite, "Combined Error Interrupt">,
+    ], "SPIS Interrupt Flag Status and Clear">,
+    Register<"STATUS", 0x1a, 16, [
+      Field<"BUFOVF", 2, 1, ReadWrite, "Buffer Overflow">,
+    ], "SPIS Status">,
+    Register<"SYNCBUSY", 0x1c, 32, [
+      Field<"SWRST", 0, 1, ReadOnly, "Software Reset Synchronization Busy">,
+      Field<"ENABLE", 1, 1, ReadOnly, "SERCOM Enable Synchronization Busy">,
+      Field<"CTRLB", 2, 1, ReadOnly, "CTRLB Synchronization Busy">,
+    ], "SPIS Synchronization Busy">,
+    Register<"ADDR", 0x24, 32, [
+      Field<"ADDR", 0, 8, ReadWrite, "Address Value">,
+      Field<"ADDRMASK", 16, 8, ReadWrite, "Address Mask">,
+    ], "SPIS Address">,
+    Register<"DATA", 0x28, 32, [
+      Field<"DATA", 0, 9, ReadWrite, "Data Value">,
+    ], "SPIS Data">,
+    Register<"DBGCTRL", 0x30, 8, [
+      Field<"DBGSTOP", 0, 1, ReadWrite, "Debug Mode">,
+    ], "SPIS Debug Control">,
+  ];
+}
+
+def SPIS0 : PeripheralInstance<"SPIS0", 0x42000800, SPISPeripheral>;
+def SPIS1 : PeripheralInstance<"SPIS1", 0x42000c00, SPISPeripheral>;
+def SPIS2 : PeripheralInstance<"SPIS2", 0x42001000, SPISPeripheral>;
+def SPIS3 : PeripheralInstance<"SPIS3", 0x42001400, SPISPeripheral>;
+def SPIS4 : PeripheralInstance<"SPIS4", 0x42001800, SPISPeripheral>;
+def SPIS5 : PeripheralInstance<"SPIS5", 0x42001c00, SPISPeripheral>;
+def SPISGroup : PeripheralGroup<[ SPIS0, SPIS1, SPIS2, SPIS3, SPIS4, SPIS5 ]>;
+
+#endif // _PERIPHERALS_ATSAMD21_SPIS_TD

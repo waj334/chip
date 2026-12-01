@@ -1,23 +1,22 @@
-//go:build atsamx5x && !generic
+//go:build atsamx5x
 
 package uart
 
 import (
+	"io"
+	"runtime"
 	"sync"
 
-	"peripheral/pin"
-
-	"runtime/arm/cortexm"
-	"runtime/arm/cortexm/sam/atsamx5x"
-	"runtime/arm/cortexm/sam/atsamx5x/support/mclk"
-	usart "runtime/arm/cortexm/sam/atsamx5x/support/sercom/usartInt"
-	"runtime/arm/cortexm/support/systemcontrol"
-	"runtime/ringbuffer"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamx5x"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamx5x/hal/pin"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/mcp/atsamx5x/reg/usart_int"
+	"pkg.si-go.dev/chip/arm/cortexm/reg/scb"
+	corehal "pkg.si-go.dev/chip/core/hal"
 )
 
 const (
-	UsartFrame           = usart.CtrlaFormUsartFrameNoParity
-	UsartFrameWithParity = usart.CtrlaFormUsartFrameWithParity
+	UsartFrame           = usart_int.RegisterCtrlaFieldFormEnumUsart_frame_no_parity
+	UsartFrameWithParity = usart_int.RegisterCtrlaFieldFormEnumUsart_frame_with_parity
 )
 
 var (
@@ -41,10 +40,15 @@ var (
 	}
 )
 
+var (
+	_ io.ReadWriter   = (*UART)(nil)
+	_ io.StringWriter = (*UART)(nil)
+)
+
 type UART struct {
 	atsamx5x.SERCOM
-	txBuffer ringbuffer.RingBuffer
-	rxBuffer ringbuffer.RingBuffer
+	txBuffer ringBuffer
+	rxBuffer ringBuffer
 	mutex    sync.Mutex
 }
 
@@ -54,7 +58,7 @@ type Config struct {
 	XCK             pin.Pin
 	RTS             pin.Pin
 	CTS             pin.Pin
-	FrameFormat     usart.ConstantSercomUsartCtrlaFormType
+	FrameFormat     usart_int.RegisterCtrlaFieldFormEnumType
 	BaudHz          uint
 	CharacterSize   uint
 	NumStopBits     uint
@@ -64,219 +68,223 @@ type Config struct {
 	TXBufferSize    uintptr
 }
 
-func (u *UART) Configure(config Config) {
+func (u *UART) Configure(config Config) error {
 	var mode pin.PMUXFunction
 	var rxPad int
 
-	// Determine the SERCOM number from the PAD value of TXD pin
-	if config.TXD.GetPAD() == 0 {
+	// On SAMD5x/E5x SERCOM USART, TXD must be on PAD[0].
+	if config.TXD.GetPAD() == 0 && config.TXD.GetSERCOM() == u.SERCOM {
 		mode = pin.PMUXFunctionC
 		rxPad = config.RXD.GetPAD()
-		// Check the other optional pins
-		if config.TXD.GetSERCOM() != u.SERCOM ||
-			config.XCK != 0 && config.XCK.GetPAD() != 1 ||
-			config.RTS != 0 && config.RTS.GetPAD() != 2 ||
-			config.CTS != 0 && config.CTS.GetPAD() != 3 ||
-			// The receive pad must not conflict with any of the other pads
-			rxPad == config.TXD.GetPAD() ||
-			rxPad == config.XCK.GetPAD() ||
-			rxPad == config.RTS.GetPAD() ||
-			rxPad == config.CTS.GetPAD() {
-			panic("invalid selection")
+		if (config.RXD != pin.NoPin && (config.RXD.GetSERCOM() != u.SERCOM || rxPad < 0)) ||
+			(config.XCK != pin.NoPin && (config.XCK.GetSERCOM() != u.SERCOM || config.XCK.GetPAD() != 1)) ||
+			(config.RTS != pin.NoPin && (config.RTS.GetSERCOM() != u.SERCOM || config.RTS.GetPAD() != 2)) ||
+			(config.CTS != pin.NoPin && (config.CTS.GetSERCOM() != u.SERCOM || config.CTS.GetPAD() != 3)) ||
+			(config.RXD != pin.NoPin && (rxPad == 0 ||
+				(config.XCK != pin.NoPin && rxPad == config.XCK.GetPAD()) ||
+				(config.RTS != pin.NoPin && rxPad == config.RTS.GetPAD()) ||
+				(config.CTS != pin.NoPin && rxPad == config.CTS.GetPAD()))) {
+			return corehal.ErrInvalidPinout
 		}
-	} else if config.TXD.GetAltPAD() == 0 {
+	} else if config.TXD.GetAltPAD() == 0 && config.TXD.GetAltSERCOM() == u.SERCOM {
 		mode = pin.PMUXFunctionD
 		rxPad = config.RXD.GetAltPAD()
-		// Check the other optional pins
-		if config.TXD.GetAltSERCOM() != u.SERCOM ||
-			config.XCK != 0 && config.XCK.GetAltPAD() != 1 ||
-			config.RTS != 0 && config.RTS.GetAltPAD() != 2 ||
-			config.CTS != 0 && config.CTS.GetAltPAD() != 3 ||
-			// The receive pad must not conflict with any of the other pads
-			rxPad == config.TXD.GetAltPAD() ||
-			rxPad == config.XCK.GetAltPAD() ||
-			rxPad == config.RTS.GetAltPAD() ||
-			rxPad == config.CTS.GetAltPAD() {
-			panic("invalid selection")
+		if (config.RXD != pin.NoPin && (config.RXD.GetAltSERCOM() != u.SERCOM || rxPad < 0)) ||
+			(config.XCK != pin.NoPin && (config.XCK.GetAltSERCOM() != u.SERCOM || config.XCK.GetAltPAD() != 1)) ||
+			(config.RTS != pin.NoPin && (config.RTS.GetAltSERCOM() != u.SERCOM || config.RTS.GetAltPAD() != 2)) ||
+			(config.CTS != pin.NoPin && (config.CTS.GetAltSERCOM() != u.SERCOM || config.CTS.GetAltPAD() != 3)) ||
+			(config.RXD != pin.NoPin && (rxPad == 0 ||
+				(config.XCK != pin.NoPin && rxPad == config.XCK.GetAltPAD()) ||
+				(config.RTS != pin.NoPin && rxPad == config.RTS.GetAltPAD()) ||
+				(config.CTS != pin.NoPin && rxPad == config.CTS.GetAltPAD()))) {
+			return corehal.ErrInvalidPinout
 		}
 	} else {
-		panic("invalid pin selection")
+		return corehal.ErrInvalidPinout
 	}
 
-	// Set the pin configurations
-	config.TXD.SetPMUX(mode, true)
-	config.RXD.SetPMUX(mode, true)
+	if config.BaudHz == 0 {
+		return corehal.ErrInvalidConfig
+	}
+	if config.CharacterSize == 0 {
+		config.CharacterSize = 8
+	}
+	if config.NumStopBits == 0 {
+		config.NumStopBits = 1
+	}
 
-	if config.XCK != 0 {
+	config.TXD.SetPMUX(mode, true)
+	if config.RXD != pin.NoPin {
+		config.RXD.SetPMUX(mode, true)
+	}
+	if config.XCK != pin.NoPin {
 		config.XCK.SetPMUX(mode, true)
 	}
-
-	if config.RTS != 0 {
+	if config.RTS != pin.NoPin {
 		config.RTS.SetPMUX(mode, true)
 	}
-
-	if config.CTS != 0 {
+	if config.CTS != pin.NoPin {
 		config.CTS.SetPMUX(mode, true)
 	}
 
-	// Disable the SERCOM first
-	usart.UsartInt[u.SERCOM].Ctrla.SetEnable(false)
-	for usart.UsartInt[u.SERCOM].Syncbusy.GetEnable() {
+	// Enable MCLK APB clock BEFORE touching SERCOM registers.
+	u.SERCOM.SetEnabled(true)
+
+	inst := usart_int.Instances[u.SERCOM]
+	inst.Ctrla.SetSwrst(true)
+	for inst.Syncbusy.GetSwrst() {
 	}
 
-	// Enabled the SERCOM in MCLK
-	switch u.SERCOM {
-	case 0:
-		mclk.Mclk.Apbamask.SetSercom0(true)
-	case 1:
-		mclk.Mclk.Apbamask.SetSercom1(true)
-	case 2:
-		mclk.Mclk.Apbbmask.SetSercom2(true)
-	case 3:
-		mclk.Mclk.Apbbmask.SetSercom3(true)
-	case 4:
-		mclk.Mclk.Apbdmask.SetSercom4(true)
-	case 5:
-		mclk.Mclk.Apbdmask.SetSercom5(true)
-	case 6:
-		mclk.Mclk.Apbdmask.SetSercom6(true)
-	case 7:
-		mclk.Mclk.Apbdmask.SetSercom7(true)
+	baud, fp := u.SERCOM.BaudFP(config.BaudHz)
+	inst.Ctrla.SetSampr(usart_int.RegisterCtrlaFieldSamprEnumV_16x_fractional)
+	inst.Baud.SetFracfpbaud(baud)
+	inst.Baud.SetFracfpfp(fp)
+
+	inst.Ctrla.SetMode(usart_int.RegisterCtrlaFieldModeEnumUsart_int_clk)
+	if rxPad >= 0 {
+		inst.Ctrla.SetRxpo(usart_int.RegisterCtrlaFieldRxpoEnumType(rxPad))
 	}
-
-	// Set the baud rate
-	ratio := (uint64(atsamx5x.SercomRefFrequency) * uint64(1000)) / uint64(config.BaudHz*16)
-	baud := ratio / 1000
-	fp := ((ratio - (baud * 1000)) * 8) / 1000
-
-	usart.UsartInt[u.SERCOM].Ctrla.SetSampr(usart.CtrlaSampr16XFractional)
-	usart.UsartInt[u.SERCOM].Baud.SetFracfpBaud(uint16(baud))
-	usart.UsartInt[u.SERCOM].Baud.SetFracfpFp(uint8(fp))
-
-	usart.UsartInt[u.SERCOM].Ctrla.SetMode(usart.CtrlaModeUsartIntClk)
-	usart.UsartInt[u.SERCOM].Ctrla.SetRxpo(usart.ConstantSercomUsartCtrlaRxpoType(rxPad))
-	if config.XCK != 0 && config.RTS != 0 {
-		usart.UsartInt[u.SERCOM].Ctrla.SetTxpo(usart.CtrlaTxpoPad3)
-	} else if config.RTS != 0 && config.CTS != 0 {
-		usart.UsartInt[u.SERCOM].Ctrla.SetTxpo(0x2)
+	if config.XCK != pin.NoPin && config.RTS != pin.NoPin {
+		inst.Ctrla.SetTxpo(usart_int.RegisterCtrlaFieldTxpoEnumPad3)
+	} else if config.RTS != pin.NoPin && config.CTS != pin.NoPin {
+		inst.Ctrla.SetTxpo(usart_int.RegisterCtrlaFieldTxpoEnumType(0x2))
 	} else {
-		usart.UsartInt[u.SERCOM].Ctrla.SetTxpo(usart.CtrlaTxpoPad0)
+		inst.Ctrla.SetTxpo(usart_int.RegisterCtrlaFieldTxpoEnumPad0)
 	}
-	usart.UsartInt[u.SERCOM].Ctrla.SetDord(usart.CtrlaDordLsb)
-	usart.UsartInt[u.SERCOM].Ctrla.SetCmode(usart.CtrlaCmodeAsync)
+	inst.Ctrla.SetDord(usart_int.RegisterCtrlaFieldDordEnumLsb)
+	inst.Ctrla.SetCmode(usart_int.RegisterCtrlaFieldCmodeEnumAsync)
 
 	switch config.CharacterSize {
 	case 5:
-		usart.UsartInt[u.SERCOM].Ctrlb.SetChsize(usart.CtrlbChsize5Bit)
+		inst.Ctrlb.SetChsize(usart_int.RegisterCtrlbFieldChsizeEnumV_5_bit)
 	case 6:
-		usart.UsartInt[u.SERCOM].Ctrlb.SetChsize(usart.CtrlbChsize6Bit)
+		inst.Ctrlb.SetChsize(usart_int.RegisterCtrlbFieldChsizeEnumV_6_bit)
 	case 7:
-		usart.UsartInt[u.SERCOM].Ctrlb.SetChsize(usart.CtrlbChsize7Bit)
+		inst.Ctrlb.SetChsize(usart_int.RegisterCtrlbFieldChsizeEnumV_7_bit)
 	case 8:
-		usart.UsartInt[u.SERCOM].Ctrlb.SetChsize(usart.CtrlbChsize8Bit)
+		inst.Ctrlb.SetChsize(usart_int.RegisterCtrlbFieldChsizeEnumV_8_bit)
 	case 9:
-		usart.UsartInt[u.SERCOM].Ctrlb.SetChsize(usart.CtrlbChsize9Bit)
+		inst.Ctrlb.SetChsize(usart_int.RegisterCtrlbFieldChsizeEnumV_9_bit)
 	default:
-		panic("invalid character size value")
+		return corehal.ErrInvalidConfig
 	}
-	for usart.UsartInt[u.SERCOM].Syncbusy.GetCtrlb() {
+	for inst.Syncbusy.GetCtrlb() {
 	}
 
-	usart.UsartInt[u.SERCOM].Ctrla.SetForm(config.FrameFormat)
+	inst.Ctrla.SetForm(config.FrameFormat)
 
 	switch config.NumStopBits {
 	case 1:
-		usart.UsartInt[u.SERCOM].Ctrlb.SetSbmode(usart.CtrlbSbmode1Bit)
+		inst.Ctrlb.SetSbmode(usart_int.RegisterCtrlbFieldSbmodeEnumV_1_bit)
 	case 2:
-		usart.UsartInt[u.SERCOM].Ctrlb.SetSbmode(usart.CtrlbSbmode2Bit)
+		inst.Ctrlb.SetSbmode(usart_int.RegisterCtrlbFieldSbmodeEnumV_2_bit)
 	default:
-		panic("invalid stop bits value")
+		return corehal.ErrInvalidConfig
 	}
-	for usart.UsartInt[u.SERCOM].Syncbusy.GetCtrlb() {
+	for inst.Syncbusy.GetCtrlb() {
 	}
 
 	if config.ReceiveEnabled {
-		usart.UsartInt[u.SERCOM].Ctrlb.SetRxen(true)
-		for usart.UsartInt[u.SERCOM].Syncbusy.GetCtrlb() {
+		inst.Ctrlb.SetRxen(true)
+		for inst.Syncbusy.GetCtrlb() {
 		}
 	}
-
 	if config.TransmitEnabled {
-		usart.UsartInt[u.SERCOM].Ctrlb.SetTxen(true)
-		for usart.UsartInt[u.SERCOM].Syncbusy.GetCtrlb() {
+		inst.Ctrlb.SetTxen(true)
+		for inst.Syncbusy.GetCtrlb() {
 		}
 	}
 
-	rx := ringbuffer.New(config.RXBufferSize)
-	tx := ringbuffer.New(config.TXBufferSize)
+	u.rxBuffer = newRingBuffer(config.RXBufferSize)
+	u.txBuffer = newRingBuffer(config.TXBufferSize)
 
-	u.rxBuffer = rx
-	u.txBuffer = tx
-	atsamx5x.SERCOMHandlers[u.SERCOM][0].Set(irqHandler)
+	// On SAMD5x/E5x: DRE maps to SERCOMx_0 (Irq0) and RXC maps to SERCOMx_2 (Irq2).
+	atsamx5x.SERCOMHandlers[u.SERCOM][0].Set(dreIRQHandler)
+	atsamx5x.SERCOMHandlers[u.SERCOM][2].Set(rxcIRQHandler)
+	u.SERCOM.Irq0().Enable()
+	u.SERCOM.Irq2().Enable()
 
-	// Enable interrupts
-	irqBase := 46 + u.SERCOM*4
-	irq := cortexm.Interrupt(irqBase)
-	irq.EnableIRQ()
-	usart.UsartInt[u.SERCOM].Intenset.SetRxc(true)
+	if config.ReceiveEnabled {
+		inst.Intenset.SetRxc(true)
+	}
 
-	// Enable the peripheral
-	usart.UsartInt[u.SERCOM].Ctrla.SetEnable(true)
-	for usart.UsartInt[u.SERCOM].Syncbusy.GetEnable() {
+	inst.Ctrla.SetEnable(true)
+	for inst.Syncbusy.GetEnable() {
+	}
+	return nil
+}
+
+func activeSercom() int {
+	return (int(scb.Scb.Icsr.GetVectactive()) - 16 - int(atsamx5x.IrqSercom00)) / 4
+}
+
+func rxcIRQHandler() {
+	sercom := activeSercom()
+	if sercom < 0 || sercom >= len(uart) {
+		return
+	}
+	inst := usart_int.Instances[sercom]
+	for inst.Intflag.GetRxc() {
+		b := byte(inst.Data.GetData())
+		uart[sercom].rxBuffer.WriteByte(b)
 	}
 }
 
-func irqHandler() {
-	sercom := int(systemcontrol.SystemControl.Icsr.GetVectactive()-62) / 4
-	switch {
-	case usart.UsartInt[sercom].Intflag.GetRxc():
-		rxcHandler(sercom)
-	case usart.UsartInt[sercom].Intflag.GetDre():
-		dreHandler(sercom)
+func dreIRQHandler() {
+	sercom := activeSercom()
+	if sercom < 0 || sercom >= len(uart) {
+		return
 	}
-}
-
-func rxcHandler(sercom int) {
-	b := byte(usart.UsartInt[sercom].Data.GetData())
-	uart[sercom].rxBuffer.WriteByte(b)
-}
-
-func dreHandler(sercom int) {
-	for uart[sercom].txBuffer.Len() > 0 {
-		if b, err := uart[sercom].txBuffer.ReadByte(); err == nil {
-			for !usart.UsartInt[sercom].Intflag.GetDre() {
-			}
-			usart.UsartInt[sercom].Data.SetData(uint32(b))
-		} else {
-			// Stop if there was an error reading the next byte
-			break
+	inst := usart_int.Instances[sercom]
+	u := uart[sercom]
+	for inst.Intflag.GetDre() {
+		b, ok := u.txBuffer.ReadByte()
+		if !ok {
+			inst.Intenclr.SetDre(true)
+			return
 		}
+		inst.Data.SetData(uint32(b) & 0x1FF)
 	}
-	usart.UsartInt[sercom].Intenclr.SetDre(true)
 }
 
 func (u *UART) Read(p []byte) (n int, err error) {
-	return u.rxBuffer.Read(p)
+	return u.rxBuffer.Read(p), nil
 }
 
 func (u *UART) Write(p []byte) (n int, err error) {
+	if len(p) == 0 {
+		return 0, nil
+	}
 	u.mutex.Lock()
-	// Write the string to the _TX buffer
-	n, err = u.txBuffer.Write(p)
-
-	// Enable the DRE interrupt that will write the bytes from the buffer
-	usart.UsartInt[u.SERCOM].Intenset.SetDre(true)
+	inst := usart_int.Instances[u.SERCOM]
+	for n < len(p) {
+		for n < len(p) && u.txBuffer.WriteByte(p[n]) {
+			n++
+		}
+		inst.Intenset.SetDre(true)
+		if n < len(p) {
+			runtime.Gosched()
+		}
+	}
 	u.mutex.Unlock()
-	return
+	return n, nil
 }
 
 func (u *UART) WriteString(s string) (n int, err error) {
+	if len(s) == 0 {
+		return 0, nil
+	}
 	u.mutex.Lock()
-	// Write the string to the _TX buffer
-	n, err = u.txBuffer.WriteString(s)
-
-	// Enable the DRE interrupt that will write the bytes from the buffer
-	usart.UsartInt[u.SERCOM].Intenset.SetDre(true)
+	inst := usart_int.Instances[u.SERCOM]
+	for n < len(s) {
+		for n < len(s) && u.txBuffer.WriteByte(s[n]) {
+			n++
+		}
+		inst.Intenset.SetDre(true)
+		if n < len(s) {
+			runtime.Gosched()
+		}
+	}
 	u.mutex.Unlock()
-	return
+	return n, nil
 }
