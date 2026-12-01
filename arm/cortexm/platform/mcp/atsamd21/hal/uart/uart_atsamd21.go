@@ -21,20 +21,20 @@ const (
 )
 
 var (
-	UART0 = &_uart{SERCOM: 0}
-	UART1 = &_uart{SERCOM: 1}
-	UART2 = &_uart{SERCOM: 2}
-	UART3 = &_uart{SERCOM: 3}
-	UART4 = &_uart{SERCOM: 4}
-	UART5 = &_uart{SERCOM: 5}
-	uart  = [6]*_uart{
-		UART0,
-		UART1,
-		UART2,
-		UART3,
-		UART4,
-		UART5,
+	uartInstances = [6]_uart{
+		{SERCOM: 0},
+		{SERCOM: 1},
+		{SERCOM: 2},
+		{SERCOM: 3},
+		{SERCOM: 4},
+		{SERCOM: 5},
 	}
+	UART0 = &uartInstances[0]
+	UART1 = &uartInstances[1]
+	UART2 = &uartInstances[2]
+	UART3 = &uartInstances[3]
+	UART4 = &uartInstances[4]
+	UART5 = &uartInstances[5]
 )
 
 var (
@@ -231,7 +231,7 @@ func (u *_uart) Configure(config Config) error {
 
 func irqHandler() {
 	sercom := int(scb.Scb.Icsr.GetVectactive()) - 16 - int(atsamd21.IrqSercom0)
-	if sercom < 0 || sercom >= len(uart) {
+	if sercom < 0 || sercom >= len(uartInstances) {
 		return
 	}
 	inst := usart_int.Instances[sercom]
@@ -245,12 +245,12 @@ func irqHandler() {
 
 func rxcHandler(sercom int) {
 	b := byte(usart_int.Instances[sercom].Data.GetData())
-	uart[sercom].rxBuffer.WriteByte(b)
+	uartInstances[sercom].rxBuffer.WriteByte(b)
 }
 
 func dreHandler(sercom int) {
 	inst := usart_int.Instances[sercom]
-	u := uart[sercom]
+	u := &uartInstances[sercom]
 	for inst.Intflag.GetDre() {
 		b, ok := u.txBuffer.ReadByte()
 		if !ok {

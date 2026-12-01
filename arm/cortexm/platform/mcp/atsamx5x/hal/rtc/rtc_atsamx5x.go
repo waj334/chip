@@ -43,7 +43,8 @@ const (
 const calendarBaseYear = 2000
 
 var (
-	RTC                  = &Rtc{}
+	rtcInstance          Rtc
+	RTC                         = &rtcInstance
 	SOURCE_CLK_FREQUENCY uint32 = 32_768
 )
 

@@ -62,20 +62,20 @@ const (
 )
 
 var (
-	I2C0 = &_i2c{SERCOM: 0}
-	I2C1 = &_i2c{SERCOM: 1}
-	I2C2 = &_i2c{SERCOM: 2}
-	I2C3 = &_i2c{SERCOM: 3}
-	I2C4 = &_i2c{SERCOM: 4}
-	I2C5 = &_i2c{SERCOM: 5}
-	i2c  = [6]*_i2c{
-		I2C0,
-		I2C1,
-		I2C2,
-		I2C3,
-		I2C4,
-		I2C5,
+	i2cInstances = [6]_i2c{
+		{SERCOM: 0},
+		{SERCOM: 1},
+		{SERCOM: 2},
+		{SERCOM: 3},
+		{SERCOM: 4},
+		{SERCOM: 5},
 	}
+	I2C0 = &i2cInstances[0]
+	I2C1 = &i2cInstances[1]
+	I2C2 = &i2cInstances[2]
+	I2C3 = &i2cInstances[3]
+	I2C4 = &i2cInstances[4]
+	I2C5 = &i2cInstances[5]
 
 	errLENERR   = errors.New("i2c: transaction length error")
 	errSEXTTOUT = errors.New("i2c: client SCL low extend time-out")
@@ -471,10 +471,10 @@ func (i *_i2c) statusError() error {
 
 func irqHandler() {
 	sercom := int(scb.Scb.Icsr.GetVectactive()) - 16 - int(atsamd21.IrqSercom0)
-	if sercom < 0 || sercom >= len(i2c) {
+	if sercom < 0 || sercom >= len(i2cInstances) {
 		return
 	}
-	i := i2c[sercom]
+	i := &i2cInstances[sercom]
 	inst := i2cm.Instances[sercom]
 
 	switch {

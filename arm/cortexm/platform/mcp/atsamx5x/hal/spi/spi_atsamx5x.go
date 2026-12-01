@@ -14,24 +14,24 @@ import (
 )
 
 var (
-	SPI0 = &SPI{SERCOM: 0}
-	SPI1 = &SPI{SERCOM: 1}
-	SPI2 = &SPI{SERCOM: 2}
-	SPI3 = &SPI{SERCOM: 3}
-	SPI4 = &SPI{SERCOM: 4}
-	SPI5 = &SPI{SERCOM: 5}
-	SPI6 = &SPI{SERCOM: 6}
-	SPI7 = &SPI{SERCOM: 7}
-	spi  = [8]*SPI{
-		SPI0,
-		SPI1,
-		SPI2,
-		SPI3,
-		SPI4,
-		SPI5,
-		SPI6,
-		SPI7,
+	spiInstances = [8]SPI{
+		{SERCOM: 0},
+		{SERCOM: 1},
+		{SERCOM: 2},
+		{SERCOM: 3},
+		{SERCOM: 4},
+		{SERCOM: 5},
+		{SERCOM: 6},
+		{SERCOM: 7},
 	}
+	SPI0 = &spiInstances[0]
+	SPI1 = &spiInstances[1]
+	SPI2 = &spiInstances[2]
+	SPI3 = &spiInstances[3]
+	SPI4 = &spiInstances[4]
+	SPI5 = &spiInstances[5]
+	SPI6 = &spiInstances[6]
+	SPI7 = &spiInstances[7]
 )
 
 var _ io.ReadWriter = (*SPI)(nil)
@@ -284,10 +284,10 @@ func activeSercom() int {
 
 func rxcHandler() {
 	sercom := activeSercom()
-	if sercom < 0 || sercom >= len(spi) {
+	if sercom < 0 || sercom >= len(spiInstances) {
 		return
 	}
-	s := spi[sercom]
+	s := &spiInstances[sercom]
 	inst := spim.Instances[sercom]
 	if s.state == stateDone {
 		return
@@ -321,10 +321,10 @@ func rxcHandler() {
 
 func dreHandler() {
 	sercom := activeSercom()
-	if sercom < 0 || sercom >= len(spi) {
+	if sercom < 0 || sercom >= len(spiInstances) {
 		return
 	}
-	s := spi[sercom]
+	s := &spiInstances[sercom]
 	inst := spim.Instances[sercom]
 	if s.state == stateDone {
 		return

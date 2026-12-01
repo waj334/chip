@@ -1,4 +1,4 @@
-//go:build atsame5x && (atsame51g18a || atsame51g19a || atsame51j18a || atsame51j19a || atsame51j20a || atsame51n19a || atsame51n20a || atsame54n19a || atsame54n20a || atsame54p19a || atsame54p20a)
+//go:build atsame5x
 
 package can
 
