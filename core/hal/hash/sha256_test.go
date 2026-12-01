@@ -20,5 +20,22 @@ func TestMatchesStdlib(t *testing.T) {
 		if got, _ := (Software{}).Sum256(data[:h], data[h:]); got != want {
 			t.Fatalf("len %d split mismatch", n)
 		}
+		// Streaming write in varied chunk sizes + non-destructive Sum().
+		var s Stream
+		s.Reset()
+		for off := 0; off < len(data); {
+			step := (off%17 + 1)
+			if off+step > len(data) {
+				step = len(data) - off
+			}
+			_, _ = s.Write(data[off : off+step])
+			off += step
+		}
+		if got := s.Sum(); got != want {
+			t.Fatalf("len %d stream mismatch", n)
+		}
+		if got := s.Sum(); got != want {
+			t.Fatalf("len %d repeated Sum mismatch", n)
+		}
 	}
 }

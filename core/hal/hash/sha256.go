@@ -6,8 +6,6 @@
 // peripheral) costs no interface dispatch.
 package hash
 
-import "encoding/binary"
-
 // DigestSize is the size of a SHA-256 digest in bytes.
 const DigestSize = 32
 
@@ -26,6 +24,11 @@ func (Software) Sum256(data ...[]byte) ([DigestSize]byte, error) {
 }
 
 const sha256BlockSize = 64
+
+var sha256Init = [8]uint32{
+	0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+	0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+}
 
 var sha256K = [64]uint32{
 	0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
@@ -56,7 +59,7 @@ func NewStream() *Stream {
 
 // Reset restores the initial state.
 func (s *Stream) Reset() {
-	s.h = [8]uint32{0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19}
+	s.h = sha256Init
 	s.n = 0
 	s.len = 0
 }
@@ -64,18 +67,18 @@ func (s *Stream) Reset() {
 // Write adds p to the hash. It never fails.
 func (s *Stream) Write(p []byte) (int, error) {
 	written := len(p)
-	s.len += uint64(len(p))
+	s.len += uint64(written)
 	if s.n > 0 {
 		c := copy(s.buf[s.n:], p)
 		s.n += c
 		p = p[c:]
 		if s.n == sha256BlockSize {
-			s.block(s.buf[:])
+			s.h = compressBlockArray(s.h, s.buf)
 			s.n = 0
 		}
 	}
 	for len(p) >= sha256BlockSize {
-		s.block(p[:sha256BlockSize])
+		s.h = compressBlockSlice(s.h, p[:sha256BlockSize])
 		p = p[sha256BlockSize:]
 	}
 	if len(p) > 0 {
@@ -87,31 +90,10 @@ func (s *Stream) Write(p []byte) (int, error) {
 // Sum returns the digest of everything written so far without changing the
 // hash state.
 func (s *Stream) Sum() [DigestSize]byte {
-	d := *s
-
-	var pad [sha256BlockSize + 8]byte
-	pad[0] = 0x80
-	padLen := sha256BlockSize - int(d.len%sha256BlockSize)
-	if padLen < 9 {
-		padLen += sha256BlockSize
-	}
-	binary.BigEndian.PutUint64(pad[padLen-8:padLen], d.len*8)
-	bits := d.len
-	_, _ = d.Write(pad[:padLen])
-	d.len = bits
-
-	var out [DigestSize]byte
-	for i, v := range d.h {
-		binary.BigEndian.PutUint32(out[4*i:], v)
-	}
-	return out
+	return finalize(s.h, s.buf, s.n, s.len)
 }
 
-func (s *Stream) block(p []byte) {
-	var w [64]uint32
-	for i := 0; i < 16; i++ {
-		w[i] = binary.BigEndian.Uint32(p[4*i:])
-	}
+func compressWords(state [8]uint32, w [64]uint32) [8]uint32 {
 	for i := 16; i < 64; i++ {
 		v1 := w[i-2]
 		t1 := (v1>>17 | v1<<15) ^ (v1>>19 | v1<<13) ^ (v1 >> 10)
@@ -120,29 +102,104 @@ func (s *Stream) block(p []byte) {
 		w[i] = t1 + w[i-7] + t2 + w[i-16]
 	}
 
-	a, b, c, d, e, f, g, h := s.h[0], s.h[1], s.h[2], s.h[3], s.h[4], s.h[5], s.h[6], s.h[7]
+	a, b, c, d, e, f, g, h := state[0], state[1], state[2], state[3], state[4], state[5], state[6], state[7]
 	for i := 0; i < 64; i++ {
 		t1 := h + ((e>>6 | e<<26) ^ (e>>11 | e<<21) ^ (e>>25 | e<<7)) + ((e & f) ^ (^e & g)) + sha256K[i] + w[i]
 		t2 := ((a>>2 | a<<30) ^ (a>>13 | a<<19) ^ (a>>22 | a<<10)) + ((a & b) ^ (a & c) ^ (b & c))
 		h, g, f, e, d, c, b, a = g, f, e, d+t1, c, b, a, t1+t2
 	}
 
-	s.h[0] += a
-	s.h[1] += b
-	s.h[2] += c
-	s.h[3] += d
-	s.h[4] += e
-	s.h[5] += f
-	s.h[6] += g
-	s.h[7] += h
+	state[0] += a
+	state[1] += b
+	state[2] += c
+	state[3] += d
+	state[4] += e
+	state[5] += f
+	state[6] += g
+	state[7] += h
+	return state
+}
+
+func compressBlockSlice(state [8]uint32, p []byte) [8]uint32 {
+	var w [64]uint32
+	for i := 0; i < 16; i++ {
+		j := 4 * i
+		w[i] = uint32(p[j])<<24 | uint32(p[j+1])<<16 | uint32(p[j+2])<<8 | uint32(p[j+3])
+	}
+	return compressWords(state, w)
+}
+
+func compressBlockArray(state [8]uint32, p [sha256BlockSize]byte) [8]uint32 {
+	var w [64]uint32
+	for i := 0; i < 16; i++ {
+		j := 4 * i
+		w[i] = uint32(p[j])<<24 | uint32(p[j+1])<<16 | uint32(p[j+2])<<8 | uint32(p[j+3])
+	}
+	return compressWords(state, w)
+}
+
+func finalize(h [8]uint32, buf [sha256BlockSize]byte, n int, totalLen uint64) [DigestSize]byte {
+	var blk [sha256BlockSize]byte
+	for i := 0; i < n; i++ {
+		blk[i] = buf[i]
+	}
+	blk[n] = 0x80
+	if n >= 56 {
+		h = compressBlockArray(h, blk)
+		blk = [sha256BlockSize]byte{}
+	}
+	bits := totalLen * 8
+	blk[56] = byte(bits >> 56)
+	blk[57] = byte(bits >> 48)
+	blk[58] = byte(bits >> 40)
+	blk[59] = byte(bits >> 32)
+	blk[60] = byte(bits >> 24)
+	blk[61] = byte(bits >> 16)
+	blk[62] = byte(bits >> 8)
+	blk[63] = byte(bits)
+	h = compressBlockArray(h, blk)
+
+	var out [DigestSize]byte
+	for i, v := range h {
+		out[4*i] = byte(v >> 24)
+		out[4*i+1] = byte(v >> 16)
+		out[4*i+2] = byte(v >> 8)
+		out[4*i+3] = byte(v)
+	}
+	return out
 }
 
 // Sum256 returns the SHA-256 digest of the concatenation of data.
 func Sum256(data ...[]byte) [DigestSize]byte {
-	var s Stream
-	s.Reset()
+	h := sha256Init
+	var buf [sha256BlockSize]byte
+	n := 0
+	var totalLen uint64
+
 	for _, d := range data {
-		_, _ = s.Write(d)
+		totalLen += uint64(len(d))
+		if n > 0 {
+			for n < sha256BlockSize && len(d) > 0 {
+				buf[n] = d[0]
+				n++
+				d = d[1:]
+			}
+			if n == sha256BlockSize {
+				h = compressBlockArray(h, buf)
+				n = 0
+			}
+		}
+		for len(d) >= sha256BlockSize {
+			h = compressBlockSlice(h, d[:sha256BlockSize])
+			d = d[sha256BlockSize:]
+		}
+		for i := 0; i < len(d); i++ {
+			buf[i] = d[i]
+		}
+		if len(d) > 0 {
+			n = len(d)
+		}
 	}
-	return s.Sum()
+
+	return finalize(h, buf, n, totalLen)
 }
