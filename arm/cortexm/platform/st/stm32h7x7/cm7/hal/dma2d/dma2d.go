@@ -303,7 +303,7 @@ func (d *_dma2d) Copy(src Source, dst Target, width, height uint16) corehal.Erro
 // pixel format to the destination pixel format (memory-to-memory with PFC).
 // When the source has no alpha channel and the destination does, the output
 // alpha is forced to fully opaque by the hardware.
-func (d *_dma2d) Convert(src Source, dst Target, width, height uint16) error {
+func (d *_dma2d) Convert(src Source, dst Target, width, height uint16) corehal.Error {
 	d.mutex.Lock()
 
 	if volatile.LoadUint32(&d.busy) != 0 {

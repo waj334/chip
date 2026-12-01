@@ -37,8 +37,20 @@ type Hash struct {
 	ready bool
 }
 
-// HASH is the HASH processor instance.
-var HASH = &Hash{}
+var (
+	hashInstance Hash
+
+	// HASH is the HASH processor instance.
+	HASH = &hashInstance
+
+	katInput  = [3]byte{'a', 'b', 'c'}
+	katDigest = [corehash.DigestSize]byte{
+		0xba, 0x78, 0x16, 0xbf, 0x8f, 0x01, 0xcf, 0xea,
+		0x41, 0x41, 0x40, 0xde, 0x5d, 0xae, 0x22, 0x23,
+		0xb0, 0x03, 0x61, 0xa3, 0x96, 0x17, 0x7a, 0x9c,
+		0xb4, 0x10, 0xff, 0x61, 0xf2, 0x00, 0x15, 0xad,
+	}
+)
 
 // Configure enables the HASH processor and verifies it with a known-answer
 // test. It returns ErrUnsupported on parts without the processor; the clock is
@@ -63,9 +75,8 @@ func (h *Hash) Configure() error {
 	h.ready = true
 	h.mutex.Unlock()
 
-	in := []byte("abc")
-	got, err := h.Sum256(in)
-	if err == nil && got != corehash.Sum256(in) {
+	got, err := h.sum256Single(katInput[:])
+	if err == nil && got != katDigest {
 		err = ErrUnsupported
 	}
 	if err != nil {
@@ -86,14 +97,71 @@ func (h *Hash) Ready() bool {
 	return r
 }
 
+func (h *Hash) sum256Single(data []byte) ([corehash.DigestSize]byte, error) {
+	var digest [corehash.DigestSize]byte
+
+	h.mutex.Lock()
+	if !h.ready {
+		h.mutex.Unlock()
+		return digest, corehal.ErrNotReady
+	}
+
+	p := reghash.Hash
+
+	p.Cr.SetAlgo1(true)
+	p.Cr.SetAlgo0(true)
+	p.Cr.SetMode(false)
+	p.Cr.SetDatatype(dataTypeBytes)
+	p.Cr.SetInit(true)
+
+	p.Str.SetNblw(uint8(8 * (len(data) % 4)))
+
+	var word uint32
+	n := 0
+	for _, b := range data {
+		word |= uint32(b) << (8 * n)
+		n++
+		if n == 4 {
+			p.Din.Store(word)
+			word, n = 0, 0
+		}
+	}
+	if n > 0 {
+		p.Din.Store(word)
+	}
+
+	p.Str.SetDcal(true)
+	deadline := time.Now().Add(timeout)
+	for !p.Sr.GetDcis() || p.Sr.GetBusy() {
+		if time.Now().After(deadline) {
+			h.mutex.Unlock()
+			return digest, corehal.ErrTimeout
+		}
+	}
+
+	words := [8]uint32{
+		p.Hashhr0.Load(), p.Hashhr1.Load(), p.Hashhr2.Load(), p.Hashhr3.Load(),
+		p.Hashhr4.Load(), p.Hashhr5.Load(), p.Hashhr6.Load(), p.Hashhr7.Load(),
+	}
+	h.mutex.Unlock()
+
+	for i, w := range words {
+		digest[4*i] = byte(w >> 24)
+		digest[4*i+1] = byte(w >> 16)
+		digest[4*i+2] = byte(w >> 8)
+		digest[4*i+3] = byte(w)
+	}
+	return digest, nil
+}
+
 // Sum256 implements core/hal/hash.SHA256: it returns the SHA-256 digest of
 // the concatenation of data.
 func (h *Hash) Sum256(data ...[]byte) ([corehash.DigestSize]byte, error) {
 	var digest [corehash.DigestSize]byte
 
 	h.mutex.Lock()
-	defer h.mutex.Unlock()
 	if !h.ready {
+		h.mutex.Unlock()
 		return digest, corehal.ErrNotReady
 	}
 
@@ -138,6 +206,7 @@ func (h *Hash) Sum256(data ...[]byte) ([corehash.DigestSize]byte, error) {
 	deadline := time.Now().Add(timeout)
 	for !p.Sr.GetDcis() || p.Sr.GetBusy() {
 		if time.Now().After(deadline) {
+			h.mutex.Unlock()
 			return digest, corehal.ErrTimeout
 		}
 	}
@@ -146,6 +215,8 @@ func (h *Hash) Sum256(data ...[]byte) ([corehash.DigestSize]byte, error) {
 		p.Hashhr0.Load(), p.Hashhr1.Load(), p.Hashhr2.Load(), p.Hashhr3.Load(),
 		p.Hashhr4.Load(), p.Hashhr5.Load(), p.Hashhr6.Load(), p.Hashhr7.Load(),
 	}
+	h.mutex.Unlock()
+
 	for i, w := range words {
 		digest[4*i] = byte(w >> 24)
 		digest[4*i+1] = byte(w >> 16)

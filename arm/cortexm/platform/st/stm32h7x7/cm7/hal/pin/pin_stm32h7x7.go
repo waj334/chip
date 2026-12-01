@@ -3,7 +3,6 @@
 package pin
 
 import (
-	"errors"
 	"volatile"
 
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/cm7"
@@ -13,8 +12,11 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/cm7/reg/gpio"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/cm7/reg/syscfg"
 
+	corehal "pkg.si-go.dev/chip/core/hal"
 	corepin "pkg.si-go.dev/chip/core/hal/pin"
 )
+
+const errNoDAC corehal.Error = "pin has no DAC channel"
 
 const (
 	pin00 = 0x0000_0000
@@ -441,7 +443,7 @@ func (p Pin) SetValue(value uint) error {
 	case Analog:
 		dacN := p.dacN()
 		if dacN <= 0 {
-			return errors.New("pin has no DAC channel")
+			return errNoDAC
 		}
 		switch dacN {
 		case 1:

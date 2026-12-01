@@ -451,5 +451,40 @@ func (u _uart) Write(s []byte) (n int, err error) {
 }
 
 func (u _uart) WriteString(s string) (n int, err error) {
-	return u.Write([]byte(s))
+	mutex := &mutex[u]
+	mutex.Lock()
+
+	p := usart.Instances[u]
+	remaining := len(s)
+
+	if remaining == 0 {
+		mutex.Unlock()
+		return 0, nil
+	}
+
+	for remaining > 0 {
+		// Fill the FIFO while TXE is set.
+		for remaining > 0 && p.Isr.GetTxe() {
+			// Write the next character into TDR.
+			p.Tdr.SetTdr(uint16(s[n]) & 0x1FF)
+			n++
+			remaining--
+		}
+		if remaining > 0 {
+			runtime.Gosched()
+		}
+	}
+
+	// Wait for the TC flag.
+	deadline := time.Now().Add(defaultTimeout)
+	for !p.Isr.GetTc() {
+		if time.Now().After(deadline) {
+			mutex.Unlock()
+			return n, errTimeout
+		}
+		runtime.Gosched()
+	}
+
+	mutex.Unlock()
+	return n, nil
 }

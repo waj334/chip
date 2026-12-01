@@ -1,7 +1,6 @@
 package qspi
 
 import (
-	"errors"
 	"runtime"
 	"time"
 	"volatile"
@@ -73,9 +72,9 @@ type Command struct {
 	Timeout time.Duration
 }
 
-var (
-	ErrTimeout  = errors.New("qspi: timeout")
-	ErrTransfer = errors.New("qspi: transfer error")
+const (
+	ErrTimeout  corehal.Error = "qspi: timeout"
+	ErrTransfer corehal.Error = "qspi: transfer error"
 )
 
 // Execute runs cmd synchronously. The peripheral must be enabled. If the
@@ -88,14 +87,15 @@ func (q QSpi) Execute(cmd *Command) error {
 	}
 
 	state.mutex.Lock()
-	defer state.mutex.Unlock()
 
 	if q.IsMemoryMapped() {
 		if err := q.abortImpl(); err != nil {
+			state.mutex.Unlock()
 			return err
 		}
 	}
 	if err := q.waitNotBusy(cmd.timeout()); err != nil {
+		state.mutex.Unlock()
 		return err
 	}
 
@@ -156,12 +156,15 @@ func (q QSpi) Execute(cmd *Command) error {
 			quadspi.Quadspi.Cr.SetTeie(false)
 			_ = q.abortImpl()
 			volatile.StoreInt32(&state.done, 1)
+			state.mutex.Unlock()
 			return ErrTimeout
 		}
 		runtime.Gosched()
 	}
 
-	return state.lastError
+	err := state.lastError
+	state.mutex.Unlock()
+	return err
 }
 
 // MapMemory configures the peripheral for memory-mapped reads using template
@@ -186,14 +189,15 @@ func (q QSpi) MapMemory(template *Command) error {
 
 	state := &driverState
 	state.mutex.Lock()
-	defer state.mutex.Unlock()
 
 	if q.IsMemoryMapped() {
 		if err := q.abortImpl(); err != nil {
+			state.mutex.Unlock()
 			return err
 		}
 	}
 	if err := q.waitNotBusy(template.timeout()); err != nil {
+		state.mutex.Unlock()
 		return err
 	}
 
@@ -222,6 +226,7 @@ func (q QSpi) MapMemory(template *Command) error {
 	quadspi.Quadspi.Cr.SetTeie(true)
 
 	q.writeCCR(template, uint8(ModeMemoryMapped))
+	state.mutex.Unlock()
 	return nil
 }
 

@@ -428,7 +428,7 @@ func (d DSIHost) longWrite(dt PacketDataType, channelID uint8, cmd uint8, data [
 	if err := waitPayloadWritable(); err != nil {
 		return err
 	}
-	writePayloadWord(word[:])
+	writePayloadWord(word)
 
 	for dataIdx < len(data) {
 		word = [4]byte{}
@@ -443,7 +443,7 @@ func (d DSIHost) longWrite(dt PacketDataType, channelID uint8, cmd uint8, data [
 		if err := waitPayloadWritable(); err != nil {
 			return err
 		}
-		writePayloadWord(word[:])
+		writePayloadWord(word)
 	}
 
 	// Launch packet.

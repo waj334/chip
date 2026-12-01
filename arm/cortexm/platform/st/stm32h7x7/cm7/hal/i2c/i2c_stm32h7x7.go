@@ -41,11 +41,18 @@ func (e _error) Error() string {
 	}
 }
 
+var instances = [4]I2C{
+	{index: 0},
+	{index: 1},
+	{index: 2},
+	{index: 3},
+}
+
 var (
-	I2C1 = &I2C{index: 0}
-	I2C2 = &I2C{index: 1}
-	I2C3 = &I2C{index: 2}
-	I2C4 = &I2C{index: 3}
+	I2C1 = &instances[0]
+	I2C2 = &instances[1]
+	I2C3 = &instances[2]
+	I2C4 = &instances[3]
 )
 
 type Config struct {

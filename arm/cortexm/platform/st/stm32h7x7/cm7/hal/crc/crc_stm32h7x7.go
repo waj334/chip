@@ -32,6 +32,10 @@ const (
 	revInWord = 3
 )
 
+var katCheckBytes = [9]byte{'1', '2', '3', '4', '5', '6', '7', '8', '9'}
+
+const katCRC32IEEE uint32 = 0xcbf43926
+
 var (
 	mutex      sync.Mutex
 	enabled    bool
@@ -76,12 +80,11 @@ func New(p corecrc.Params) (Engine, error) {
 	mutex.Unlock()
 
 	if first {
-		check := []byte("123456789")
 		kat, err := New(corecrc.CRC32IEEE)
 		if err != nil {
 			return e, err
 		}
-		if kat.Checksum(check) != corecrc.NewSoftware(corecrc.CRC32IEEE).Checksum(check) {
+		if kat.Checksum(katCheckBytes[:]) != katCRC32IEEE {
 			return e, corehal.ErrNotReady
 		}
 	}

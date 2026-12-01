@@ -3,11 +3,8 @@
 package timer
 
 import (
-	"cache"
-	"pool"
 	"sync"
 	"time"
-	"unsafe"
 
 	stm32h7x7 "pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/cm7"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/cm7/hal"
@@ -92,28 +89,36 @@ var (
 	alarmQueues [timerCount]*alarmEntry
 )
 
-// The additive alarm API is allocation-free at runtime. Entries are drawn from
-// a fixed pool whose backing resides in the GC-scanned global range so callback
-// closures remain reachable while an alarm is pending.
+// The additive alarm API is allocation-free at both init time and runtime.
+// Entries are drawn from a static typed array in .bss so callback closures
+// remain reachable by the GC while an alarm is pending.
 const alarmPoolSize = timerCount*3 + 20
-const alarmSlotSize = unsafe.Sizeof(alarmEntry{})
-const alarmAlign = unsafe.Sizeof(uintptr(0))
 
-var alarmBacking [alarmPoolSize*alarmSlotSize + alarmAlign]byte
-
-var alarmAllocator = pool.MustNewFixed[cache.NoCache](
-	alarmBacking[:],
-	alarmSlotSize,
-	alarmAlign,
+var (
+	alarmPool            [alarmPoolSize]alarmEntry
+	alarmFreeHead        *alarmEntry
+	alarmPoolInitialized bool
 )
 
-func allocAlarm() *alarmEntry {
-	b := alarmAllocator.Get()
-	if b == nil {
+func ensureAlarmPoolLocked() {
+	if alarmPoolInitialized {
+		return
+	}
+	for i := 0; i < alarmPoolSize-1; i++ {
+		alarmPool[i].next = &alarmPool[i+1]
+	}
+	alarmPool[alarmPoolSize-1].next = nil
+	alarmFreeHead = &alarmPool[0]
+	alarmPoolInitialized = true
+}
+
+func allocAlarmLocked() *alarmEntry {
+	ensureAlarmPoolLocked()
+	entry := alarmFreeHead
+	if entry == nil {
 		return nil
 	}
-
-	entry := (*alarmEntry)(unsafe.Pointer(&b[0]))
+	alarmFreeHead = entry.next
 	*entry = alarmEntry{channel: -1}
 	return entry
 }
@@ -123,12 +128,14 @@ func freeAlarm(entry *alarmEntry) {
 		return
 	}
 
+	criticalSection := sync.NewCriticalSection(nil)
+	criticalSection.Begin()
+	ensureAlarmPoolLocked()
 	entry.callback = nil
-	entry.next = nil
 	entry.channel = -1
-
-	b := unsafe.Slice((*byte)(unsafe.Pointer(entry)), alarmSlotSize)
-	alarmAllocator.Put(b)
+	entry.next = alarmFreeHead
+	alarmFreeHead = entry
+	criticalSection.End()
 }
 
 type Direction bool
@@ -286,16 +293,17 @@ func (t _tim32) SetAlarm(deadline uint64, fn AlarmFunc) bool {
 		return false
 	}
 
-	entry := allocAlarm()
+	criticalSection := sync.NewCriticalSection(nil)
+	criticalSection.Begin()
+
+	entry := allocAlarmLocked()
 	if entry == nil {
+		criticalSection.End()
 		return false
 	}
 
 	entry.deadline = deadline
 	entry.callback = fn
-
-	criticalSection := sync.NewCriticalSection(nil)
-	criticalSection.Begin()
 	scheduleAlarmLocked(t, entry)
 	criticalSection.End()
 	return true

@@ -80,13 +80,13 @@ func waitPayloadWriteEmpty() error {
 	return corehal.ErrTimeout
 }
 
-func writePayloadWord(data []byte) {
-	word := uint32(data[0]) |
-		uint32(data[1])<<8 |
-		uint32(data[2])<<16 |
-		uint32(data[3])<<24
+func writePayloadWord(word [4]byte) {
+	packed := uint32(word[0]) |
+		uint32(word[1])<<8 |
+		uint32(word[2])<<16 |
+		uint32(word[3])<<24
 
-	regdsi.Dsihost.Dsigpdr.Store(word)
+	regdsi.Dsihost.Dsigpdr.Store(packed)
 }
 
 func makeHeader(dt PacketDataType, channelID uint8, data0 uint8, data1 uint8) uint32 {

@@ -116,8 +116,10 @@ type Rtc struct {
 	predivS    uint16
 }
 
+var rtcInstance Rtc
+
 // RTC is the STM32H7x7 hardware RTC instance.
-var RTC = &Rtc{}
+var RTC = &rtcInstance
 
 var _ corertc.RTC = (*Rtc)(nil)
 

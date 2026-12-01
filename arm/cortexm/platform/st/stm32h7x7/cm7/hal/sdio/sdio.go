@@ -224,6 +224,18 @@ func altFunction(p pin.Pin, alt int, instance SDIO) (corepin.Mode, error) {
 	return 0, corehal.ErrInvalidPinout
 }
 
+func configurePin(p pin.Pin, alt int, instance SDIO) error {
+	if p == 0 {
+		return nil
+	}
+	mode, err := altFunction(p, alt, instance)
+	if err != nil {
+		return err
+	}
+	p.SetMode(pin.AltFunction | mode)
+	return nil
+}
+
 func (s SDIO) Configure(config Config) error {
 	regs := sdmmc.Instances[s]
 	state := &instances[s]
@@ -269,45 +281,33 @@ func (s SDIO) Configure(config Config) error {
 	}
 
 	// Set up pins.
-	pinCfg := func(p pin.Pin, alt int) error {
-		if p == 0 {
-			return nil
-		}
-		mode, err := altFunction(p, alt, s)
-		if err != nil {
-			return err
-		}
-		p.SetMode(pin.AltFunction | mode)
-		return nil
-	}
-
-	if err := pinCfg(config.CKIN, _ALT_CKIN); err != nil {
+	if err := configurePin(config.CKIN, _ALT_CKIN, s); err != nil {
 		state.mutex.Unlock()
 		return err
 	}
-	if err := pinCfg(config.CDIR, _ALT_CDIR); err != nil {
+	if err := configurePin(config.CDIR, _ALT_CDIR, s); err != nil {
 		state.mutex.Unlock()
 		return err
 	}
-	if err := pinCfg(config.D0DIR, _ALT_D0DIR); err != nil {
+	if err := configurePin(config.D0DIR, _ALT_D0DIR, s); err != nil {
 		state.mutex.Unlock()
 		return err
 	}
-	if err := pinCfg(config.D123DIR, _ALT_D123DIR); err != nil {
+	if err := configurePin(config.D123DIR, _ALT_D123DIR, s); err != nil {
 		state.mutex.Unlock()
 		return err
 	}
-	if err := pinCfg(config.CK, _ALT_CK); err != nil {
+	if err := configurePin(config.CK, _ALT_CK, s); err != nil {
 		state.mutex.Unlock()
 		return err
 	}
-	if err := pinCfg(config.CMD, _ALT_CMD); err != nil {
+	if err := configurePin(config.CMD, _ALT_CMD, s); err != nil {
 		state.mutex.Unlock()
 		return err
 	}
 
 	for i, Dn := range config.Dn {
-		if err := pinCfg(Dn, _ALT_D0+i); err != nil {
+		if err := configurePin(Dn, _ALT_D0+i, s); err != nil {
 			state.mutex.Unlock()
 			return err
 		}
