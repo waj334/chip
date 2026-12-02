@@ -55,7 +55,7 @@ type _tim32 uint8
 
 // AlarmFunc is invoked with the extended 64-bit timer tick at which the
 // callback is serviced.
-type AlarmFunc func(t uint64)
+type AlarmFunc = func(t uint64)
 
 type oneShotAlarm struct {
 	deadline uint64

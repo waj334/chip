@@ -141,7 +141,7 @@ defvar peripherals = [
   TIM12Peripheral,
   TIM13_14Peripheral,
   TIM15Peripheral,
-  TIM15Peripheral,
+  TIM16_17Peripheral,
   USARTPeripheral,
   VREFBUFPeripheral,
   WWDGPeripheral,

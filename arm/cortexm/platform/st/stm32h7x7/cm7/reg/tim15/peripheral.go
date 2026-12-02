@@ -12,30 +12,29 @@ var (
 )
 
 type _tim15 struct {
-	Cr1         RegisterCr1Type
-	Cr2         RegisterCr2Type
-	Smcr        RegisterSmcrType
-	Dier        RegisterDierType
-	Sr          RegisterSrType
-	Egr         RegisterEgrType
-	Ccmr1output RegisterCcmr1outputType
-	Ccmr1input  RegisterCcmr1inputType
-	_           [4]byte
-	Ccer        RegisterCcerType
-	Cnt         RegisterCntType
-	Psc         RegisterPscType
-	Arr         RegisterArrType
-	Rcr         RegisterRcrType
-	Ccr1        RegisterCcr1Type
-	Ccr2        RegisterCcr2Type
-	_           [8]byte
-	Bdtr        RegisterBdtrType
-	Dcr         RegisterDcrType
-	Dmar        RegisterDmarType
-	_           [16]byte
-	Af          RegisterAfType
-	_           [4]byte
-	Tisel       RegisterTiselType
+	Cr1   RegisterCr1Type
+	Cr2   RegisterCr2Type
+	Smcr  RegisterSmcrType
+	Dier  RegisterDierType
+	Sr    RegisterSrType
+	Egr   RegisterEgrType
+	Ccmr1 RegisterCcmr1Type
+	_     [4]byte
+	Ccer  RegisterCcerType
+	Cnt   RegisterCntType
+	Psc   RegisterPscType
+	Arr   RegisterArrType
+	Rcr   RegisterRcrType
+	Ccr1  RegisterCcr1Type
+	Ccr2  RegisterCcr2Type
+	_     [8]byte
+	Bdtr  RegisterBdtrType
+	Dcr   RegisterDcrType
+	Dmar  RegisterDmarType
+	_     [16]byte
+	Af    RegisterAfType
+	_     [4]byte
+	Tisel RegisterTiselType
 }
 
 // RegisterCr1Type control register 1
@@ -1029,320 +1028,264 @@ func (r *RegisterEgrType) SetBg(value bool) {
 	}
 }
 
-// RegisterCcmr1outputType capture/compare mode register (output mode)
-type RegisterCcmr1outputType uint32
+// RegisterCcmr1Type capture/compare mode register 1
+type RegisterCcmr1Type uint32
 
-func (r *RegisterCcmr1outputType) Load() uint32 {
+func (r *RegisterCcmr1Type) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
-func (r *RegisterCcmr1outputType) Store(value uint32) {
+func (r *RegisterCcmr1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
-func (r *RegisterCcmr1outputType) StoreBits(mask uint32) {
+func (r *RegisterCcmr1Type) StoreBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value|mask)
 }
 
-func (r *RegisterCcmr1outputType) ClearBits(mask uint32) {
+func (r *RegisterCcmr1Type) ClearBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
-func (r *RegisterCcmr1outputType) HasBits(mask uint32) bool {
+func (r *RegisterCcmr1Type) HasBits(mask uint32) bool {
 	value := volatile.LoadUint32((*uint32)(r))
 	return value&mask != 0
 }
 
 const (
-	RegisterCcmr1outputFieldCc1sShift = 0
-	RegisterCcmr1outputFieldCc1sMask  = 0x3
+	RegisterCcmr1FieldCc1sShift = 0
+	RegisterCcmr1FieldCc1sMask  = 0x3
 )
 
 // GetCc1s Capture/Compare 1 selection
-func (r *RegisterCcmr1outputType) GetCc1s() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1outputFieldCc1sMask) >> RegisterCcmr1outputFieldCc1sShift)
+func (r *RegisterCcmr1Type) GetCc1s() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldCc1sMask) >> RegisterCcmr1FieldCc1sShift)
 }
 
 // SetCc1s Capture/Compare 1 selection
-func (r *RegisterCcmr1outputType) SetCc1s(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1outputFieldCc1sMask)|(uint32(value)<<RegisterCcmr1outputFieldCc1sShift))
+func (r *RegisterCcmr1Type) SetCc1s(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldCc1sMask)|(uint32(value)<<RegisterCcmr1FieldCc1sShift))
 }
 
 const (
-	RegisterCcmr1outputFieldOc1feShift = 2
-	RegisterCcmr1outputFieldOc1feMask  = 0x4
+	RegisterCcmr1FieldOc1feShift = 2
+	RegisterCcmr1FieldOc1feMask  = 0x4
 )
 
 // GetOc1fe Output Compare 1 fast enable
-func (r *RegisterCcmr1outputType) GetOc1fe() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1outputFieldOc1feMask) != 0
+func (r *RegisterCcmr1Type) GetOc1fe() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldOc1feMask) != 0
 }
 
 // SetOc1fe Output Compare 1 fast enable
-func (r *RegisterCcmr1outputType) SetOc1fe(value bool) {
+func (r *RegisterCcmr1Type) SetOc1fe(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcmr1outputFieldOc1feMask)
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcmr1FieldOc1feMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1outputFieldOc1feMask)
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldOc1feMask)
 	}
 }
 
 const (
-	RegisterCcmr1outputFieldOc1peShift = 3
-	RegisterCcmr1outputFieldOc1peMask  = 0x8
+	RegisterCcmr1FieldOc1peShift = 3
+	RegisterCcmr1FieldOc1peMask  = 0x8
 )
 
 // GetOc1pe Output Compare 1 preload enable
-func (r *RegisterCcmr1outputType) GetOc1pe() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1outputFieldOc1peMask) != 0
+func (r *RegisterCcmr1Type) GetOc1pe() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldOc1peMask) != 0
 }
 
 // SetOc1pe Output Compare 1 preload enable
-func (r *RegisterCcmr1outputType) SetOc1pe(value bool) {
+func (r *RegisterCcmr1Type) SetOc1pe(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcmr1outputFieldOc1peMask)
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcmr1FieldOc1peMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1outputFieldOc1peMask)
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldOc1peMask)
 	}
 }
 
 const (
-	RegisterCcmr1outputFieldOc1mShift = 4
-	RegisterCcmr1outputFieldOc1mMask  = 0x70
+	RegisterCcmr1FieldOc1mShift = 4
+	RegisterCcmr1FieldOc1mMask  = 0x70
 )
 
 // GetOc1m Output Compare 1 mode
-func (r *RegisterCcmr1outputType) GetOc1m() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1outputFieldOc1mMask) >> RegisterCcmr1outputFieldOc1mShift)
+func (r *RegisterCcmr1Type) GetOc1m() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldOc1mMask) >> RegisterCcmr1FieldOc1mShift)
 }
 
 // SetOc1m Output Compare 1 mode
-func (r *RegisterCcmr1outputType) SetOc1m(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1outputFieldOc1mMask)|(uint32(value)<<RegisterCcmr1outputFieldOc1mShift))
+func (r *RegisterCcmr1Type) SetOc1m(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldOc1mMask)|(uint32(value)<<RegisterCcmr1FieldOc1mShift))
 }
 
 const (
-	RegisterCcmr1outputFieldCc2sShift = 8
-	RegisterCcmr1outputFieldCc2sMask  = 0x300
+	RegisterCcmr1FieldCc2sShift = 8
+	RegisterCcmr1FieldCc2sMask  = 0x300
 )
 
 // GetCc2s Capture/Compare 2 selection
-func (r *RegisterCcmr1outputType) GetCc2s() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1outputFieldCc2sMask) >> RegisterCcmr1outputFieldCc2sShift)
+func (r *RegisterCcmr1Type) GetCc2s() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldCc2sMask) >> RegisterCcmr1FieldCc2sShift)
 }
 
 // SetCc2s Capture/Compare 2 selection
-func (r *RegisterCcmr1outputType) SetCc2s(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1outputFieldCc2sMask)|(uint32(value)<<RegisterCcmr1outputFieldCc2sShift))
+func (r *RegisterCcmr1Type) SetCc2s(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldCc2sMask)|(uint32(value)<<RegisterCcmr1FieldCc2sShift))
 }
 
 const (
-	RegisterCcmr1outputFieldOc2feShift = 10
-	RegisterCcmr1outputFieldOc2feMask  = 0x400
+	RegisterCcmr1FieldOc2feShift = 10
+	RegisterCcmr1FieldOc2feMask  = 0x400
 )
 
 // GetOc2fe Output Compare 2 fast enable
-func (r *RegisterCcmr1outputType) GetOc2fe() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1outputFieldOc2feMask) != 0
+func (r *RegisterCcmr1Type) GetOc2fe() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldOc2feMask) != 0
 }
 
 // SetOc2fe Output Compare 2 fast enable
-func (r *RegisterCcmr1outputType) SetOc2fe(value bool) {
+func (r *RegisterCcmr1Type) SetOc2fe(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcmr1outputFieldOc2feMask)
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcmr1FieldOc2feMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1outputFieldOc2feMask)
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldOc2feMask)
 	}
 }
 
 const (
-	RegisterCcmr1outputFieldOc2peShift = 11
-	RegisterCcmr1outputFieldOc2peMask  = 0x800
+	RegisterCcmr1FieldOc2peShift = 11
+	RegisterCcmr1FieldOc2peMask  = 0x800
 )
 
 // GetOc2pe Output Compare 2 preload enable
-func (r *RegisterCcmr1outputType) GetOc2pe() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1outputFieldOc2peMask) != 0
+func (r *RegisterCcmr1Type) GetOc2pe() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldOc2peMask) != 0
 }
 
 // SetOc2pe Output Compare 2 preload enable
-func (r *RegisterCcmr1outputType) SetOc2pe(value bool) {
+func (r *RegisterCcmr1Type) SetOc2pe(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcmr1outputFieldOc2peMask)
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcmr1FieldOc2peMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1outputFieldOc2peMask)
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldOc2peMask)
 	}
 }
 
 const (
-	RegisterCcmr1outputFieldOc2mShift = 12
-	RegisterCcmr1outputFieldOc2mMask  = 0x7000
+	RegisterCcmr1FieldOc2mShift = 12
+	RegisterCcmr1FieldOc2mMask  = 0x7000
 )
 
 // GetOc2m Output Compare 2 mode
-func (r *RegisterCcmr1outputType) GetOc2m() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1outputFieldOc2mMask) >> RegisterCcmr1outputFieldOc2mShift)
+func (r *RegisterCcmr1Type) GetOc2m() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldOc2mMask) >> RegisterCcmr1FieldOc2mShift)
 }
 
 // SetOc2m Output Compare 2 mode
-func (r *RegisterCcmr1outputType) SetOc2m(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1outputFieldOc2mMask)|(uint32(value)<<RegisterCcmr1outputFieldOc2mShift))
+func (r *RegisterCcmr1Type) SetOc2m(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldOc2mMask)|(uint32(value)<<RegisterCcmr1FieldOc2mShift))
 }
 
 const (
-	RegisterCcmr1outputFieldOc1m3Shift = 16
-	RegisterCcmr1outputFieldOc1m3Mask  = 0x10000
+	RegisterCcmr1FieldOc1m3Shift = 16
+	RegisterCcmr1FieldOc1m3Mask  = 0x10000
 )
 
 // GetOc1m3 Output Compare 1 mode bit 3
-func (r *RegisterCcmr1outputType) GetOc1m3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1outputFieldOc1m3Mask) != 0
+func (r *RegisterCcmr1Type) GetOc1m3() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldOc1m3Mask) != 0
 }
 
 // SetOc1m3 Output Compare 1 mode bit 3
-func (r *RegisterCcmr1outputType) SetOc1m3(value bool) {
+func (r *RegisterCcmr1Type) SetOc1m3(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcmr1outputFieldOc1m3Mask)
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcmr1FieldOc1m3Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1outputFieldOc1m3Mask)
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldOc1m3Mask)
 	}
 }
 
 const (
-	RegisterCcmr1outputFieldOc2m3Shift = 24
-	RegisterCcmr1outputFieldOc2m3Mask  = 0x1000000
+	RegisterCcmr1FieldOc2m3Shift = 24
+	RegisterCcmr1FieldOc2m3Mask  = 0x1000000
 )
 
 // GetOc2m3 Output Compare 2 mode bit 3
-func (r *RegisterCcmr1outputType) GetOc2m3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1outputFieldOc2m3Mask) != 0
+func (r *RegisterCcmr1Type) GetOc2m3() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldOc2m3Mask) != 0
 }
 
 // SetOc2m3 Output Compare 2 mode bit 3
-func (r *RegisterCcmr1outputType) SetOc2m3(value bool) {
+func (r *RegisterCcmr1Type) SetOc2m3(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcmr1outputFieldOc2m3Mask)
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcmr1FieldOc2m3Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1outputFieldOc2m3Mask)
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldOc2m3Mask)
 	}
 }
 
-// RegisterCcmr1inputType capture/compare mode register 1 (input mode)
-type RegisterCcmr1inputType uint32
-
-func (r *RegisterCcmr1inputType) Load() uint32 {
-	return volatile.LoadUint32((*uint32)(r))
-}
-
-func (r *RegisterCcmr1inputType) Store(value uint32) {
-	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterCcmr1inputType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterCcmr1inputType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
-}
-
-func (r *RegisterCcmr1inputType) HasBits(mask uint32) bool {
-	value := volatile.LoadUint32((*uint32)(r))
-	return value&mask != 0
-}
-
 const (
-	RegisterCcmr1inputFieldCc1sShift = 0
-	RegisterCcmr1inputFieldCc1sMask  = 0x3
-)
-
-// GetCc1s Capture/Compare 1 selection
-func (r *RegisterCcmr1inputType) GetCc1s() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1inputFieldCc1sMask) >> RegisterCcmr1inputFieldCc1sShift)
-}
-
-// SetCc1s Capture/Compare 1 selection
-func (r *RegisterCcmr1inputType) SetCc1s(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1inputFieldCc1sMask)|(uint32(value)<<RegisterCcmr1inputFieldCc1sShift))
-}
-
-const (
-	RegisterCcmr1inputFieldIc1pscShift = 2
-	RegisterCcmr1inputFieldIc1pscMask  = 0xc
+	RegisterCcmr1FieldIc1pscShift = 2
+	RegisterCcmr1FieldIc1pscMask  = 0xc
 )
 
 // GetIc1psc Input capture 1 prescaler
-func (r *RegisterCcmr1inputType) GetIc1psc() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1inputFieldIc1pscMask) >> RegisterCcmr1inputFieldIc1pscShift)
+func (r *RegisterCcmr1Type) GetIc1psc() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldIc1pscMask) >> RegisterCcmr1FieldIc1pscShift)
 }
 
 // SetIc1psc Input capture 1 prescaler
-func (r *RegisterCcmr1inputType) SetIc1psc(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1inputFieldIc1pscMask)|(uint32(value)<<RegisterCcmr1inputFieldIc1pscShift))
+func (r *RegisterCcmr1Type) SetIc1psc(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldIc1pscMask)|(uint32(value)<<RegisterCcmr1FieldIc1pscShift))
 }
 
 const (
-	RegisterCcmr1inputFieldIc1fShift = 4
-	RegisterCcmr1inputFieldIc1fMask  = 0xf0
+	RegisterCcmr1FieldIc1fShift = 4
+	RegisterCcmr1FieldIc1fMask  = 0xf0
 )
 
 // GetIc1f Input capture 1 filter
-func (r *RegisterCcmr1inputType) GetIc1f() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1inputFieldIc1fMask) >> RegisterCcmr1inputFieldIc1fShift)
+func (r *RegisterCcmr1Type) GetIc1f() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldIc1fMask) >> RegisterCcmr1FieldIc1fShift)
 }
 
 // SetIc1f Input capture 1 filter
-func (r *RegisterCcmr1inputType) SetIc1f(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1inputFieldIc1fMask)|(uint32(value)<<RegisterCcmr1inputFieldIc1fShift))
+func (r *RegisterCcmr1Type) SetIc1f(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldIc1fMask)|(uint32(value)<<RegisterCcmr1FieldIc1fShift))
 }
 
 const (
-	RegisterCcmr1inputFieldCc2sShift = 8
-	RegisterCcmr1inputFieldCc2sMask  = 0x300
-)
-
-// GetCc2s Capture/Compare 2 selection
-func (r *RegisterCcmr1inputType) GetCc2s() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1inputFieldCc2sMask) >> RegisterCcmr1inputFieldCc2sShift)
-}
-
-// SetCc2s Capture/Compare 2 selection
-func (r *RegisterCcmr1inputType) SetCc2s(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1inputFieldCc2sMask)|(uint32(value)<<RegisterCcmr1inputFieldCc2sShift))
-}
-
-const (
-	RegisterCcmr1inputFieldIc2pscShift = 10
-	RegisterCcmr1inputFieldIc2pscMask  = 0xc00
+	RegisterCcmr1FieldIc2pscShift = 10
+	RegisterCcmr1FieldIc2pscMask  = 0xc00
 )
 
 // GetIc2psc Input capture 2 prescaler
-func (r *RegisterCcmr1inputType) GetIc2psc() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1inputFieldIc2pscMask) >> RegisterCcmr1inputFieldIc2pscShift)
+func (r *RegisterCcmr1Type) GetIc2psc() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldIc2pscMask) >> RegisterCcmr1FieldIc2pscShift)
 }
 
 // SetIc2psc Input capture 2 prescaler
-func (r *RegisterCcmr1inputType) SetIc2psc(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1inputFieldIc2pscMask)|(uint32(value)<<RegisterCcmr1inputFieldIc2pscShift))
+func (r *RegisterCcmr1Type) SetIc2psc(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldIc2pscMask)|(uint32(value)<<RegisterCcmr1FieldIc2pscShift))
 }
 
 const (
-	RegisterCcmr1inputFieldIc2fShift = 12
-	RegisterCcmr1inputFieldIc2fMask  = 0xf000
+	RegisterCcmr1FieldIc2fShift = 12
+	RegisterCcmr1FieldIc2fMask  = 0xf000
 )
 
 // GetIc2f Input capture 2 filter
-func (r *RegisterCcmr1inputType) GetIc2f() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1inputFieldIc2fMask) >> RegisterCcmr1inputFieldIc2fShift)
+func (r *RegisterCcmr1Type) GetIc2f() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcmr1FieldIc2fMask) >> RegisterCcmr1FieldIc2fShift)
 }
 
 // SetIc2f Input capture 2 filter
-func (r *RegisterCcmr1inputType) SetIc2f(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1inputFieldIc2fMask)|(uint32(value)<<RegisterCcmr1inputFieldIc2fShift))
+func (r *RegisterCcmr1Type) SetIc2f(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcmr1FieldIc2fMask)|(uint32(value)<<RegisterCcmr1FieldIc2fShift))
 }
 
 // RegisterCcerType capture/compare enable register

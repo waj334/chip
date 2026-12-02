@@ -91,7 +91,7 @@ def TIM1_8Peripheral : PeripheralType<"TIM1_8", "Advanced-timers"> {
       Field<"BG", 7, 1, ReadWrite, "Break generation">,
       Field<"B2G", 8, 1, ReadWrite, "Break 2 generation">,
     ], "event generation register">,
-    Register<"CCMR1_OUTPUT", 0x18, 32, [
+    Register<"CCMR1", 0x18, 32, [
       Field<"CC1S", 0, 2, ReadWrite, "Capture/Compare 1 selection">,
       Field<"OC1FE", 2, 1, ReadWrite, "Output Compare 1 fast enable">,
       Field<"OC1PE", 3, 1, ReadWrite, "Output Compare 1 preload enable">,
@@ -104,16 +104,12 @@ def TIM1_8Peripheral : PeripheralType<"TIM1_8", "Advanced-timers"> {
       Field<"OC2CE", 15, 1, ReadWrite, "Output Compare 2 clear enable">,
       Field<"OC1M_3", 16, 1, ReadWrite, "Output Compare 1 mode - bit 3">,
       Field<"OC2M_3", 24, 1, ReadWrite, "Output Compare 2 mode - bit 3">,
-    ], "capture/compare mode register 1 (output mode)">,
-    Register<"CCMR1_INPUT", 0x18, 32, [
-      Field<"CC1S", 0, 2, ReadWrite, "Capture/Compare 1 selection">,
       Field<"ICPCS", 2, 2, ReadWrite, "Input capture 1 prescaler">,
       Field<"IC1F", 4, 4, ReadWrite, "Input capture 1 filter">,
-      Field<"CC2S", 8, 2, ReadWrite, "Capture/Compare 2 selection">,
       Field<"IC2PCS", 10, 2, ReadWrite, "Input capture 2 prescaler">,
       Field<"IC2F", 12, 4, ReadWrite, "Input capture 2 filter">,
-    ], "capture/compare mode register 1 (input mode)">,
-    Register<"CCMR2_OUTPUT", 0x1c, 32, [
+    ], "capture/compare mode register 1">,
+    Register<"CCMR2", 0x1c, 32, [
       Field<"CC3S", 0, 2, ReadWrite, "Capture/Compare 3 selection">,
       Field<"OC3FE", 2, 1, ReadWrite, "Output compare 3 fast enable">,
       Field<"OC3PE", 3, 1, ReadWrite, "Output compare 3 preload enable">,
@@ -125,16 +121,12 @@ def TIM1_8Peripheral : PeripheralType<"TIM1_8", "Advanced-timers"> {
       Field<"OC4M", 12, 3, ReadWrite, "Output compare 4 mode">,
       Field<"OC4CE", 15, 1, ReadWrite, "Output compare 4 clear enable">,
       Field<"OC3M_3", 16, 1, ReadWrite, "Output Compare 3 mode - bit 3">,
-      Field<"OC4M_4", 24, 1, ReadWrite, "Output Compare 4 mode - bit 3">,
-    ], "capture/compare mode register 2 (output mode)">,
-    Register<"CCMR2_INPUT", 0x1c, 32, [
-      Field<"CC3S", 0, 2, ReadWrite, "Capture/compare 3 selection">,
+      Field<"OC4M_3", 24, 1, ReadWrite, "Output Compare 4 mode - bit 3">,
       Field<"IC3PSC", 2, 2, ReadWrite, "Input capture 3 prescaler">,
       Field<"IC3F", 4, 4, ReadWrite, "Input capture 3 filter">,
-      Field<"CC4S", 8, 2, ReadWrite, "Capture/Compare 4 selection">,
       Field<"IC4PSC", 10, 2, ReadWrite, "Input capture 4 prescaler">,
       Field<"IC4F", 12, 4, ReadWrite, "Input capture 4 filter">,
-    ], "capture/compare mode register 2 (input mode)">,
+    ], "capture/compare mode register 2">,
     Register<"CCER", 0x20, 32, [
       Field<"CC1E", 0, 1, ReadWrite, "Capture/Compare 1 output enable">,
       Field<"CC1P", 1, 1, ReadWrite, "Capture/Compare 1 output Polarity">,

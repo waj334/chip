@@ -63,7 +63,7 @@ def TIM15Peripheral : PeripheralType<"TIM15", "General purpose timers"> {
       Field<"TG", 6, 1, ReadWrite, "Trigger generation">,
       Field<"BG", 7, 1, ReadWrite, "Break generation">,
     ], "event generation register">,
-    Register<"CCMR1_OUTPUT", 0x18, 32, [
+    Register<"CCMR1", 0x18, 32, [
       Field<"CC1S", 0, 2, ReadWrite, "Capture/Compare 1 selection">,
       Field<"OC1FE", 2, 1, ReadWrite, "Output Compare 1 fast enable">,
       Field<"OC1PE", 3, 1, ReadWrite, "Output Compare 1 preload enable">,
@@ -74,15 +74,11 @@ def TIM15Peripheral : PeripheralType<"TIM15", "General purpose timers"> {
       Field<"OC2M", 12, 3, ReadWrite, "Output Compare 2 mode">,
       Field<"OC1M_3", 16, 1, ReadWrite, "Output Compare 1 mode bit 3">,
       Field<"OC2M_3", 24, 1, ReadWrite, "Output Compare 2 mode bit 3">,
-    ], "capture/compare mode register (output mode)">,
-    Register<"CCMR1_INPUT", 0x18, 32, [
-      Field<"CC1S", 0, 2, ReadWrite, "Capture/Compare 1 selection">,
       Field<"IC1PSC", 2, 2, ReadWrite, "Input capture 1 prescaler">,
       Field<"IC1F", 4, 4, ReadWrite, "Input capture 1 filter">,
-      Field<"CC2S", 8, 2, ReadWrite, "Capture/Compare 2 selection">,
       Field<"IC2PSC", 10, 2, ReadWrite, "Input capture 2 prescaler">,
       Field<"IC2F", 12, 4, ReadWrite, "Input capture 2 filter">,
-    ], "capture/compare mode register 1 (input mode)">,
+    ], "capture/compare mode register 1">,
     Register<"CCER", 0x20, 32, [
       Field<"CC1E", 0, 1, ReadWrite, "Capture/Compare 1 output enable">,
       Field<"CC1P", 1, 1, ReadWrite, "Capture/Compare 1 output Polarity">,

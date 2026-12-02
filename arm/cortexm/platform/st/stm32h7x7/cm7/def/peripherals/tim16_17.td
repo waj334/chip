@@ -50,7 +50,6 @@ def TIM16_17Peripheral : PeripheralType<"TIM16_17", "General-purpose-timers"> {
       Field<"OCPE", 3, 1, ReadWrite, "Output Compare preload enable">,
       Field<"OCM", 4, 3, ReadWrite, "Output Compare mode">,
       Field<"OCM_3", 16, 1, ReadWrite, "Output Compare mode">,
-      Field<"CCS", 0, 2, ReadWrite, "Capture/Compare selection">,
       Field<"ICPSC", 2, 2, ReadWrite, "Input capture prescaler">,
       Field<"ICF", 4, 4, ReadWrite, "Input capture filter">,
     ], "capture/compare mode register">,
