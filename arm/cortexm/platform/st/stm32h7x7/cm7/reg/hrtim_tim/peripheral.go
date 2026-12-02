@@ -8,22 +8,22 @@ import (
 )
 
 var (
-	Hrtim_tima = (*_hrtim_tim)(unsafe.Pointer(uintptr(0x40017480)))
-	Hrtim_timb = (*_hrtim_tim)(unsafe.Pointer(uintptr(0x40017500)))
-	Hrtim_timc = (*_hrtim_tim)(unsafe.Pointer(uintptr(0x40017580)))
-	Hrtim_timd = (*_hrtim_tim)(unsafe.Pointer(uintptr(0x40017600)))
-	Hrtim_time = (*_hrtim_tim)(unsafe.Pointer(uintptr(0x40017680)))
+	HrtimTima = (*_hrtimTim)(unsafe.Pointer(uintptr(0x40017480)))
+	HrtimTimb = (*_hrtimTim)(unsafe.Pointer(uintptr(0x40017500)))
+	HrtimTimc = (*_hrtimTim)(unsafe.Pointer(uintptr(0x40017580)))
+	HrtimTimd = (*_hrtimTim)(unsafe.Pointer(uintptr(0x40017600)))
+	HrtimTime = (*_hrtimTim)(unsafe.Pointer(uintptr(0x40017680)))
 
-	Instances = [5]*_hrtim_tim{
-		Hrtim_tima,
-		Hrtim_timb,
-		Hrtim_timc,
-		Hrtim_timd,
-		Hrtim_time,
+	Instances = [5]*_hrtimTim{
+		HrtimTima,
+		HrtimTimb,
+		HrtimTimc,
+		HrtimTimd,
+		HrtimTime,
 	}
 )
 
-type _hrtim_tim struct {
+type _hrtimTim struct {
 	Timcr    RegisterTimcrType
 	Timisr   RegisterTimisrType
 	Timicr   RegisterTimicrType

@@ -8,10 +8,10 @@ import (
 )
 
 var (
-	Can_ccu = (*_can_ccu)(unsafe.Pointer(uintptr(0x4000a800)))
+	CanCcu = (*_canCcu)(unsafe.Pointer(uintptr(0x4000a800)))
 )
 
-type _can_ccu struct {
+type _canCcu struct {
 	Crel  RegisterCrelType
 	Ccfg  RegisterCcfgType
 	Cstat RegisterCstatType

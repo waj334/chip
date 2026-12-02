@@ -8,10 +8,10 @@ import (
 )
 
 var (
-	Hrtim_common = (*_hrtim_common)(unsafe.Pointer(uintptr(0x40017780)))
+	HrtimCommon = (*_hrtimCommon)(unsafe.Pointer(uintptr(0x40017780)))
 )
 
-type _hrtim_common struct {
+type _hrtimCommon struct {
 	Cr1     RegisterCr1Type
 	Cr2     RegisterCr2Type
 	Isr     RegisterIsrType

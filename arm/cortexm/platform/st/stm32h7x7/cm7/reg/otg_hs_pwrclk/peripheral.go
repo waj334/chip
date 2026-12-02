@@ -8,16 +8,16 @@ import (
 )
 
 var (
-	Otg1_hs_pwrclk = (*_otg_hs_pwrclk)(unsafe.Pointer(uintptr(0x40040e00)))
-	Otg2_hs_pwrclk = (*_otg_hs_pwrclk)(unsafe.Pointer(uintptr(0x40080e00)))
+	Otg1HsPwrclk = (*_otgHsPwrclk)(unsafe.Pointer(uintptr(0x40040e00)))
+	Otg2HsPwrclk = (*_otgHsPwrclk)(unsafe.Pointer(uintptr(0x40080e00)))
 
-	Instances = [2]*_otg_hs_pwrclk{
-		Otg1_hs_pwrclk,
-		Otg2_hs_pwrclk,
+	Instances = [2]*_otgHsPwrclk{
+		Otg1HsPwrclk,
+		Otg2HsPwrclk,
 	}
 )
 
-type _otg_hs_pwrclk struct {
+type _otgHsPwrclk struct {
 	Otghspcgcr RegisterOtghspcgcrType
 }
 

@@ -1,8 +1,10 @@
 .syntax unified
+.thumb
 
 .section .text.DefaultHandler
 .global  DefaultHandler
 .type    DefaultHandler, %function
+.thumb_func
 DefaultHandler:
     wfe
     b    DefaultHandler

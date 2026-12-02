@@ -8,16 +8,16 @@ import (
 )
 
 var (
-	Adc3_common  = (*_adc_common)(unsafe.Pointer(uintptr(0x58026300)))
-	Adc12_common = (*_adc_common)(unsafe.Pointer(uintptr(0x40022300)))
+	Adc3Common  = (*_adcCommon)(unsafe.Pointer(uintptr(0x58026300)))
+	Adc12Common = (*_adcCommon)(unsafe.Pointer(uintptr(0x40022300)))
 
-	Instances = [2]*_adc_common{
-		Adc12_common,
-		Adc3_common,
+	Instances = [2]*_adcCommon{
+		Adc12Common,
+		Adc3Common,
 	}
 )
 
-type _adc_common struct {
+type _adcCommon struct {
 	Csr  RegisterCsrType
 	_    [4]byte
 	Ccr  RegisterCcrType

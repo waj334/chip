@@ -8,16 +8,16 @@ import (
 )
 
 var (
-	Otg1_hs_host = (*_otg_hs_host)(unsafe.Pointer(uintptr(0x40040400)))
-	Otg2_hs_host = (*_otg_hs_host)(unsafe.Pointer(uintptr(0x40080400)))
+	Otg1HsHost = (*_otgHsHost)(unsafe.Pointer(uintptr(0x40040400)))
+	Otg2HsHost = (*_otgHsHost)(unsafe.Pointer(uintptr(0x40080400)))
 
-	Instances = [2]*_otg_hs_host{
-		Otg1_hs_host,
-		Otg2_hs_host,
+	Instances = [2]*_otgHsHost{
+		Otg1HsHost,
+		Otg2HsHost,
 	}
 )
 
-type _otg_hs_host struct {
+type _otgHsHost struct {
 	Otghshcfg       RegisterOtghshcfgType
 	Otghshfir       RegisterOtghshfirType
 	Otghshfnum      RegisterOtghshfnumType

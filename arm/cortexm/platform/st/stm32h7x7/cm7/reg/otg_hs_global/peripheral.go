@@ -8,16 +8,16 @@ import (
 )
 
 var (
-	Otg1_hs_global = (*_otg_hs_global)(unsafe.Pointer(uintptr(0x40040000)))
-	Otg2_hs_global = (*_otg_hs_global)(unsafe.Pointer(uintptr(0x40080000)))
+	Otg1HsGlobal = (*_otgHsGlobal)(unsafe.Pointer(uintptr(0x40040000)))
+	Otg2HsGlobal = (*_otgHsGlobal)(unsafe.Pointer(uintptr(0x40080000)))
 
-	Instances = [2]*_otg_hs_global{
-		Otg1_hs_global,
-		Otg2_hs_global,
+	Instances = [2]*_otgHsGlobal{
+		Otg1HsGlobal,
+		Otg2HsGlobal,
 	}
 )
 
-type _otg_hs_global struct {
+type _otgHsGlobal struct {
 	Otghsgotgctl        RegisterOtghsgotgctlType
 	Otghsgotgint        RegisterOtghsgotgintType
 	Otghsgahbcfg        RegisterOtghsgahbcfgType

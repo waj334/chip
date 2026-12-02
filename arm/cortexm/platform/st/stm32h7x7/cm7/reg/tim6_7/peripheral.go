@@ -8,16 +8,16 @@ import (
 )
 
 var (
-	Tim6 = (*_tim6_7)(unsafe.Pointer(uintptr(0x40001000)))
-	Tim7 = (*_tim6_7)(unsafe.Pointer(uintptr(0x40001400)))
+	Tim6 = (*_tim67)(unsafe.Pointer(uintptr(0x40001000)))
+	Tim7 = (*_tim67)(unsafe.Pointer(uintptr(0x40001400)))
 
-	Instances = [2]*_tim6_7{
+	Instances = [2]*_tim67{
 		Tim6,
 		Tim7,
 	}
 )
 
-type _tim6_7 struct {
+type _tim67 struct {
 	Cr1  RegisterCr1Type
 	Cr2  RegisterCr2Type
 	_    [4]byte

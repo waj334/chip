@@ -8,12 +8,12 @@ import (
 )
 
 var (
-	Tim2 = (*_tim2_3_4_5)(unsafe.Pointer(uintptr(0x40000000)))
-	Tim3 = (*_tim2_3_4_5)(unsafe.Pointer(uintptr(0x40000400)))
-	Tim4 = (*_tim2_3_4_5)(unsafe.Pointer(uintptr(0x40000800)))
-	Tim5 = (*_tim2_3_4_5)(unsafe.Pointer(uintptr(0x40000c00)))
+	Tim2 = (*_tim2345)(unsafe.Pointer(uintptr(0x40000000)))
+	Tim3 = (*_tim2345)(unsafe.Pointer(uintptr(0x40000400)))
+	Tim4 = (*_tim2345)(unsafe.Pointer(uintptr(0x40000800)))
+	Tim5 = (*_tim2345)(unsafe.Pointer(uintptr(0x40000c00)))
 
-	Instances = [4]*_tim2_3_4_5{
+	Instances = [4]*_tim2345{
 		Tim2,
 		Tim3,
 		Tim4,
@@ -21,7 +21,7 @@ var (
 	}
 )
 
-type _tim2_3_4_5 struct {
+type _tim2345 struct {
 	Cr1   RegisterCr1Type
 	Cr2   RegisterCr2Type
 	Smcr  RegisterSmcrType

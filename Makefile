@@ -7,10 +7,10 @@ generate-csp:
 	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/qemu/mps2an500/def/platform.td \
 					-out=$(CURDIR)/arm/cortexm/platform/qemu/mps2an500 \
 					-I=$(CURDIR)
-	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/mcp/atsamd21/def/platform.td \
-					-out=$(CURDIR)/arm/cortexm/platform/mcp/atsamd21 \
+	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/microchip/atsamd21/def/platform.td \
+					-out=$(CURDIR)/arm/cortexm/platform/microchip/atsamd21 \
 					-I=$(CURDIR)
-	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/mcp/atsamx5x/def/platform.td \
-					-out=$(CURDIR)/arm/cortexm/platform/mcp/atsamx5x \
+	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/microchip/atsamx5x/def/platform.td \
+					-out=$(CURDIR)/arm/cortexm/platform/microchip/atsamx5x \
 					-I=$(CURDIR)
 

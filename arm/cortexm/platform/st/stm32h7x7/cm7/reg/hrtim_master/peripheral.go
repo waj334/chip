@@ -8,10 +8,10 @@ import (
 )
 
 var (
-	Hrtim_master = (*_hrtim_master)(unsafe.Pointer(uintptr(0x40017400)))
+	HrtimMaster = (*_hrtimMaster)(unsafe.Pointer(uintptr(0x40017400)))
 )
 
-type _hrtim_master struct {
+type _hrtimMaster struct {
 	Mcr    RegisterMcrType
 	Misr   RegisterMisrType
 	Micr   RegisterMicrType

@@ -8,12 +8,12 @@ import (
 )
 
 var (
-	Delay_block_quadspi = (*_delay_block_sdmmc1)(unsafe.Pointer(uintptr(0x52006000)))
-	Delay_block_sdmmc1  = (*_delay_block_sdmmc1)(unsafe.Pointer(uintptr(0x52008000)))
-	Delay_block_sdmmc2  = (*_delay_block_sdmmc1)(unsafe.Pointer(uintptr(0x48022800)))
+	DelayBlockQuadspi = (*_delayBlockSdmmc1)(unsafe.Pointer(uintptr(0x52006000)))
+	DelayBlockSdmmc1  = (*_delayBlockSdmmc1)(unsafe.Pointer(uintptr(0x52008000)))
+	DelayBlockSdmmc2  = (*_delayBlockSdmmc1)(unsafe.Pointer(uintptr(0x48022800)))
 )
 
-type _delay_block_sdmmc1 struct {
+type _delayBlockSdmmc1 struct {
 	Cr   RegisterCrType
 	Cfgr RegisterCfgrType
 }

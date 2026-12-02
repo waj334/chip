@@ -8,10 +8,10 @@ import (
 )
 
 var (
-	Ethernet_mac = (*_ethernet_mac)(unsafe.Pointer(uintptr(0x40028000)))
+	EthernetMac = (*_ethernetMac)(unsafe.Pointer(uintptr(0x40028000)))
 )
 
-type _ethernet_mac struct {
+type _ethernetMac struct {
 	Maccr                          RegisterMaccrType
 	Macecr                         RegisterMacecrType
 	Macpfr                         RegisterMacpfrType
