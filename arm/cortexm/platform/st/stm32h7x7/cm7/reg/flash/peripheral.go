@@ -28,7 +28,6 @@ type _regsFlash struct {
 	Optccr    RegisterOptccrType
 	Prarcur   RegisterPrarcurType
 	Prarprg2  RegisterPrarprg2Type
-	Prarprg   RegisterPrarprgType
 	Scarcur   RegisterScarcurType
 	Scarprg   RegisterScarprgType
 	Wpsncur1r RegisterWpsncur1rType
@@ -41,6 +40,10 @@ type _regsFlash struct {
 	Crceadd1r RegisterCrceadd1rType
 	Crcdatar  RegisterCrcdatarType
 	Eccfa1r   RegisterEccfa1rType
+}
+
+func (p *_regsFlash) Prarprg() *RegisterPrarprgType {
+	return (*RegisterPrarprgType)(unsafe.Add(unsafe.Pointer(p), 0x2c))
 }
 
 // RegisterAcrType Access control register

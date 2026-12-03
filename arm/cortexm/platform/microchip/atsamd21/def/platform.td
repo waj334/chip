@@ -36,6 +36,7 @@ include "peripherals/sysctrl.td"
 include "peripherals/tcc.td"
 include "peripherals/usart_ext.td"
 include "peripherals/usart_int.td"
+include "peripherals/usb.td"
 include "peripherals/wdt.td"
 
 defvar peripherals = [
@@ -69,6 +70,8 @@ defvar peripherals = [
   COUNT8Peripheral,
   COUNT16Peripheral,
   TCCPeripheral,
+  USB_DEVICE_ENDPOINTPeripheral,
+  USBPeripheral,
   WDTPeripheral,
 ];
 

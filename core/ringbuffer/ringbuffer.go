@@ -39,6 +39,38 @@ func nextPowerOfTwo(n uintptr) int {
 	return int(v + 1)
 }
 
+func prevPowerOfTwo(n int) int {
+	if n < 2 {
+		return 0
+	}
+	if n > maxPowerOfTwo {
+		return maxPowerOfTwo
+	}
+	v := uint64(n)
+	v |= v >> 1
+	v |= v >> 2
+	v |= v >> 4
+	v |= v >> 8
+	v |= v >> 16
+	v |= v >> 32
+	return int(v - (v >> 1))
+}
+
+// FromBytes wraps an existing caller-supplied byte slice (such as a slice of a
+// global fixed-size array) without performing any heap allocation.
+// Since RingBuffer indexing requires a power-of-two capacity (>= 2), FromBytes
+// uses the largest power-of-two prefix of buf (e.g. all 256 bytes of a [256]byte).
+func FromBytes(buf []byte) RingBuffer {
+	capPow2 := prevPowerOfTwo(len(buf))
+	if capPow2 < 2 {
+		return RingBuffer{}
+	}
+	return RingBuffer{
+		buf:  buf[:capPow2],
+		mask: uint32(capPow2 - 1),
+	}
+}
+
 // New allocates a RingBuffer with capacity at least size bytes (rounded up to a
 // power of two). If size is 0, DefaultSize is used.
 func New(size uintptr) RingBuffer {

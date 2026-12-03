@@ -41,7 +41,6 @@ type _ramecc1 struct {
 	M4far  RegisterM4farType
 	M4fdrl RegisterM4fdrlType
 	M4fdrh RegisterM4fdrhType
-	M4fecr RegisterM4fecrType
 	_      [12]byte
 	M5cr   RegisterM5crType
 	M5sr   RegisterM5srType
@@ -49,6 +48,10 @@ type _ramecc1 struct {
 	M5fdrl RegisterM5fdrlType
 	M5fdrh RegisterM5fdrhType
 	M5fecr RegisterM5fecrType
+}
+
+func (p *_ramecc1) M4fecr() *RegisterM4fecrType {
+	return (*RegisterM4fecrType)(unsafe.Add(unsafe.Pointer(p), 0x90))
 }
 
 // RegisterIerType RAMECC interrupt enable register

@@ -77,6 +77,9 @@ func initMemory() {
 func _entry() {
 	state := DisableInterrupts()
 
+	// Point VTOR at this image's vector table (e.g. when linked at a bootloader offset).
+	initVTOR()
+
 	// Run pre-initialization code.
 	preinit()
 

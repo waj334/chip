@@ -9,6 +9,8 @@ def OTG_HS_GLOBALPeripheral : PeripheralType<"OTG_HS_GLOBAL", "USB 1 on the go h
     Register<"OTG_HS_GOTGCTL", 0x0, 32, [
       Field<"SRQSCS", 0, 1, Read, "Session request success">,
       Field<"SRQ", 1, 1, ReadWrite, "Session request">,
+      Field<"BVALOEN", 6, 1, ReadWrite, "B-peripheral session valid override enable">,
+      Field<"BVALOVAL", 7, 1, ReadWrite, "B-peripheral session valid override value">,
       Field<"HNGSCS", 8, 1, Read, "Host negotiation success">,
       Field<"HNPRQ", 9, 1, ReadWrite, "HNP request">,
       Field<"HSHNPEN", 10, 1, ReadWrite, "Host set HNP enable">,

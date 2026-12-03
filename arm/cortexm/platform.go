@@ -3,7 +3,28 @@ package cortexm
 import (
 	"asm"
 	"unsafe"
+
+	"pkg.si-go.dev/chip/arm/cortexm/reg/scb"
 )
+
+//sigo:extern __stack_top
+var __stack_top byte
+
+// StackTop returns the top-of-SRAM stack boundary address defined by the linker script.
+func StackTop() uintptr {
+	return uintptr(unsafe.Pointer(&__stack_top))
+}
+
+// SystemReset triggers a Cortex-M system reset via SCB.AIRCR.SYSRESETREQ.
+func SystemReset() {
+	DisableInterrupts()
+	DSB()
+	scb.Scb.Aircr.Store(0x05FA0004)
+	DSB()
+	for {
+		asm.Inline(`nop`)
+	}
+}
 
 // ExitHook, when set by a platform, is called with the program's exit status:
 // 0 when main returns, the status passed to os.Exit, and 1 when the runtime

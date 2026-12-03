@@ -18,36 +18,45 @@ var (
 )
 
 type _otgHsGlobal struct {
-	Otghsgotgctl        RegisterOtghsgotgctlType
-	Otghsgotgint        RegisterOtghsgotgintType
-	Otghsgahbcfg        RegisterOtghsgahbcfgType
-	Otghsgusbcfg        RegisterOtghsgusbcfgType
-	Otghsgrstctl        RegisterOtghsgrstctlType
-	Otghsgintsts        RegisterOtghsgintstsType
-	Otghsgintmsk        RegisterOtghsgintmskType
-	Otghsgrxstsrhost    RegisterOtghsgrxstsrhostType
-	Otghsgrxstsrdevice  RegisterOtghsgrxstsrdeviceType
-	Otghsgrxstsphost    RegisterOtghsgrxstsphostType
-	Otghsgrxstspdevice  RegisterOtghsgrxstspdeviceType
-	Otghsgrxfsiz        RegisterOtghsgrxfsizType
-	Otghshnptxfsizhost  RegisterOtghshnptxfsizhostType
-	Otghsdieptxf0device RegisterOtghsdieptxf0deviceType
-	Otghsgnptxsts       RegisterOtghsgnptxstsType
-	_                   [8]byte
-	Otghsgccfg          RegisterOtghsgccfgType
-	Otghscid            RegisterOtghscidType
-	_                   [20]byte
-	Otghsglpmcfg        RegisterOtghsglpmcfgType
-	_                   [168]byte
-	Otghshptxfsiz       RegisterOtghshptxfsizType
-	Otghsdieptxf1       RegisterOtghsdieptxf1Type
-	Otghsdieptxf2       RegisterOtghsdieptxf2Type
-	Otghsdieptxf3       RegisterOtghsdieptxf3Type
-	Otghsdieptxf4       RegisterOtghsdieptxf4Type
-	Otghsdieptxf5       RegisterOtghsdieptxf5Type
-	Otghsdieptxf6       RegisterOtghsdieptxf6Type
-	Otghsdieptxf7       RegisterOtghsdieptxf7Type
-	Otgdieptxf8         RegisterOtgdieptxf8Type
+	Otghsgotgctl       RegisterOtghsgotgctlType
+	Otghsgotgint       RegisterOtghsgotgintType
+	Otghsgahbcfg       RegisterOtghsgahbcfgType
+	Otghsgusbcfg       RegisterOtghsgusbcfgType
+	Otghsgrstctl       RegisterOtghsgrstctlType
+	Otghsgintsts       RegisterOtghsgintstsType
+	Otghsgintmsk       RegisterOtghsgintmskType
+	Otghsgrxstsrhost   RegisterOtghsgrxstsrhostType
+	Otghsgrxstsphost   RegisterOtghsgrxstsphostType
+	Otghsgrxfsiz       RegisterOtghsgrxfsizType
+	Otghshnptxfsizhost RegisterOtghshnptxfsizhostType
+	Otghsgnptxsts      RegisterOtghsgnptxstsType
+	_                  [8]byte
+	Otghsgccfg         RegisterOtghsgccfgType
+	Otghscid           RegisterOtghscidType
+	_                  [20]byte
+	Otghsglpmcfg       RegisterOtghsglpmcfgType
+	_                  [168]byte
+	Otghshptxfsiz      RegisterOtghshptxfsizType
+	Otghsdieptxf1      RegisterOtghsdieptxf1Type
+	Otghsdieptxf2      RegisterOtghsdieptxf2Type
+	Otghsdieptxf3      RegisterOtghsdieptxf3Type
+	Otghsdieptxf4      RegisterOtghsdieptxf4Type
+	Otghsdieptxf5      RegisterOtghsdieptxf5Type
+	Otghsdieptxf6      RegisterOtghsdieptxf6Type
+	Otghsdieptxf7      RegisterOtghsdieptxf7Type
+	Otgdieptxf8        RegisterOtgdieptxf8Type
+}
+
+func (p *_otgHsGlobal) Otghsgrxstsrdevice() *RegisterOtghsgrxstsrdeviceType {
+	return (*RegisterOtghsgrxstsrdeviceType)(unsafe.Add(unsafe.Pointer(p), 0x1c))
+}
+
+func (p *_otgHsGlobal) Otghsgrxstspdevice() *RegisterOtghsgrxstspdeviceType {
+	return (*RegisterOtghsgrxstspdeviceType)(unsafe.Add(unsafe.Pointer(p), 0x20))
+}
+
+func (p *_otgHsGlobal) Otghsdieptxf0device() *RegisterOtghsdieptxf0deviceType {
+	return (*RegisterOtghsdieptxf0deviceType)(unsafe.Add(unsafe.Pointer(p), 0x28))
 }
 
 // RegisterOtghsgotgctlType OTG_HS control and status register
@@ -102,6 +111,44 @@ func (r *RegisterOtghsgotgctlType) SetSrq(value bool) {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOtghsgotgctlFieldSrqMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOtghsgotgctlFieldSrqMask)
+	}
+}
+
+const (
+	RegisterOtghsgotgctlFieldBvaloenShift = 6
+	RegisterOtghsgotgctlFieldBvaloenMask  = 0x40
+)
+
+// GetBvaloen B-peripheral session valid override enable
+func (r *RegisterOtghsgotgctlType) GetBvaloen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterOtghsgotgctlFieldBvaloenMask) != 0
+}
+
+// SetBvaloen B-peripheral session valid override enable
+func (r *RegisterOtghsgotgctlType) SetBvaloen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOtghsgotgctlFieldBvaloenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOtghsgotgctlFieldBvaloenMask)
+	}
+}
+
+const (
+	RegisterOtghsgotgctlFieldBvalovalShift = 7
+	RegisterOtghsgotgctlFieldBvalovalMask  = 0x80
+)
+
+// GetBvaloval B-peripheral session valid override value
+func (r *RegisterOtghsgotgctlType) GetBvaloval() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterOtghsgotgctlFieldBvalovalMask) != 0
+}
+
+// SetBvaloval B-peripheral session valid override value
+func (r *RegisterOtghsgotgctlType) SetBvaloval(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOtghsgotgctlFieldBvalovalMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOtghsgotgctlFieldBvalovalMask)
 	}
 }
 

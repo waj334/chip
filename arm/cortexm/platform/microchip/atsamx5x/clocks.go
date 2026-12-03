@@ -236,8 +236,8 @@ func DefaultClocks() {
 	// Route GCLK0 to EIC.
 	enablePchClock(GCLK_EIC, gclk.RegisterPchctrlFieldGenEnumGclk0)
 
-	// Route GCLK1 (60 MHz) to SERCOM0..SERCOM7 core clocks.
-	sercomChannels := [8]int{
+	// Route GCLK1 (60 MHz) to SERCOM0..SERCOM7 and CAN0..CAN1 peripheral clocks.
+	gclk1Channels := [10]int{
 		GCLK_SERCOM0_CORE,
 		GCLK_SERCOM1_CORE,
 		GCLK_SERCOM2_CORE,
@@ -246,8 +246,10 @@ func DefaultClocks() {
 		GCLK_SERCOM5_CORE,
 		GCLK_SERCOM6_CORE,
 		GCLK_SERCOM7_CORE,
+		GCLK_CAN0,
+		GCLK_CAN1,
 	}
-	for _, ch := range sercomChannels {
+	for _, ch := range gclk1Channels {
 		enablePchClock(ch, gclk.RegisterPchctrlFieldGenEnumGclk1)
 	}
 

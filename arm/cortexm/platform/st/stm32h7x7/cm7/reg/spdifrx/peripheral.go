@@ -17,14 +17,20 @@ type _spdifrx struct {
 	Sr   RegisterSrType
 	Ifcr RegisterIfcrType
 	Dr00 RegisterDr00Type
-	Dr01 RegisterDr01Type
-	Dr10 RegisterDr10Type
 	Csr  RegisterCsrType
 	Dir  RegisterDirType
 	_    [984]byte
 	Verr RegisterVerrType
 	Idr  RegisterIdrType
 	Sidr RegisterSidrType
+}
+
+func (p *_spdifrx) Dr01() *RegisterDr01Type {
+	return (*RegisterDr01Type)(unsafe.Add(unsafe.Pointer(p), 0x10))
+}
+
+func (p *_spdifrx) Dr10() *RegisterDr10Type {
+	return (*RegisterDr10Type)(unsafe.Add(unsafe.Pointer(p), 0x10))
 }
 
 // RegisterCrType Control register

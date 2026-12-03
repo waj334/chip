@@ -3,7 +3,11 @@ ENTRY(ResetHandler)
 SECTIONS
 {
     /* Code, read-only data, init arrays. */
+    #ifdef TEXT_OFFSET
+    .text (ORIGIN(TEXT) + (TEXT_OFFSET)) :
+    #else
     .text :
+    #endif
     {
         KEEP(*(.isr_vector))
 

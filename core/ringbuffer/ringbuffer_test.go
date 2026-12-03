@@ -112,3 +112,20 @@ func TestRingBufferSPSCConcurrent(t *testing.T) {
 		t.Fatalf("concurrent SPSC mismatch (len %d vs %d)", len(got), len(want))
 	}
 }
+
+func TestRingBufferFromBytesNoAlloc(t *testing.T) {
+	var backing [300]byte
+	rb := FromBytes(backing[:])
+	if rb.Cap() != 256 {
+		t.Fatalf("FromBytes([300]byte).Cap() = %d, want 256", rb.Cap())
+	}
+	allocs := testing.AllocsPerRun(100, func() {
+		r := FromBytes(backing[:256])
+		r.WriteString("hello")
+		var out [5]byte
+		r.Read(out[:])
+	})
+	if allocs != 0 {
+		t.Fatalf("expected 0 allocations with FromBytes, got %v", allocs)
+	}
+}
