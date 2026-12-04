@@ -39,14 +39,14 @@ class CortexMArchitecture<string Name, string Arch, string Triple, list<string> 
 def CortexM0 : CortexMArchitecture<"cortex-m0", "thumb", "armv6m-none-eabi", [ "cortexm0", "armv6m", "thumb" ]>;
 def CortexM0Plus : CortexMArchitecture<"cortex-m0plus", "thumb", "armv6m-none-eabi", [ "cortexm0", "cortexm0plus", "armv6m", "thumb" ]>;
 def CortexM1 : CortexMArchitecture<"cortex-m1", "thumb", "armv6m-none-eabi", [ "cortexm1", "armv6m", "thumb" ]>;
-def CortexM23 : CortexMArchitecture<"cortex-m23", "thumb", "armv8m.base-none-eabihf", [ "cortexm23", "armv8m.base", "thumb" ]>;
+def CortexM23 : CortexMArchitecture<"cortex-m23", "thumb", "armv8m.base-none-eabihf", [ "cortexm23", "armv8m_base", "thumb" ]>;
 def CortexM3 : CortexMArchitecture<"cortex-m3", "thumb2", "armv7m-none-eabi", [ "cortexm3", "armv7m", "thumb" ]>;
-def CortexM33 : CortexMArchitecture<"cortex-m33", "thumb2", "armv8m.main-none-eabihf", [ "cortexm33", "armv8m.main", "thumb" ], FPV5_SP_D16>;
-def CortexM35P : CortexMArchitecture<"cortex-m35p", "thumb2", "armv8m.main-none-eabihf", [ "cortexm35p", "armv8m.main", "thumb" ], FPV5_SP_D16>;
+def CortexM33 : CortexMArchitecture<"cortex-m33", "thumb2", "armv8m.main-none-eabihf", [ "cortexm33", "armv8m_main", "thumb" ], FPV5_SP_D16>;
+def CortexM35P : CortexMArchitecture<"cortex-m35p", "thumb2", "armv8m.main-none-eabihf", [ "cortexm35p", "armv8m_main", "thumb" ], FPV5_SP_D16>;
 def CortexM4 : CortexMArchitecture<"cortex-m4", "thumb2", "armv7em-none-eabihf", [ "cortexm4", "armv7m", "armv7em", "thumb" ], FPV4_SP_D16>;
-def CortexM52 : CortexMArchitecture<"cortex-m52", "thumb2", "armv81m.main-none-eabihf", [ "cortexm52", "armv81m.main", "thumb" ], FPV5_D16>;
-def CortexM55 : CortexMArchitecture<"cortex-m55", "thumb2", "armv81m.main-none-eabihf", [ "cortexm55", "armv81m.main", "thumb" ], FPV5_D16>;
+def CortexM52 : CortexMArchitecture<"cortex-m52", "thumb2", "armv81m.main-none-eabihf", [ "cortexm52", "armv81m_main", "thumb" ], FPV5_D16>;
+def CortexM55 : CortexMArchitecture<"cortex-m55", "thumb2", "armv81m.main-none-eabihf", [ "cortexm55", "armv81m_main", "thumb" ], FPV5_D16>;
 def CortexM7 : CortexMArchitecture<"cortex-m7", "thumb2", "armv7em-none-eabihf", [ "cortexm7", "armv7m", "armv7em", "thumb" ], FPV5_D16>;
-def CortexM85 : CortexMArchitecture<"cortex-m85", "thumb2", "armv81m.main-none-eabihf", [ "cortexm85", "armv81m.main", "thumb" ], FPV5_D16>;
+def CortexM85 : CortexMArchitecture<"cortex-m85", "thumb2", "armv81m.main-none-eabihf", [ "cortexm85", "armv81m_main", "thumb" ], FPV5_D16>;
 
 #endif // _ARM_FAMILY_TD

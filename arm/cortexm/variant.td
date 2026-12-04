@@ -12,8 +12,11 @@ class CortexMVariant<string Name, list<MemoryRange> Memories = [], list<Interrup
     MemoryRange DefaultRAMRegion = UnsetMemoryRange,
     MemoryRange DefaultHeapRegion = UnsetMemoryRange,
     MemoryRange DefaultStackRegion = UnsetMemoryRange,
-    FlashConfig Flash = UnsetFlashConfig>
+    FlashConfig Flash = UnsetFlashConfig,
+    int NumCores = 1,
+    MemoryRange DefaultIPCRegion = UnsetMemoryRange>
         : Variant<Name, Memories, !listconcat(CortexMInterrupts, Interrupts), StackSize, !listconcat(CortexMTags, Tags),
-            Description, DefaultTextRegion, DefaultRAMRegion, DefaultHeapRegion, DefaultStackRegion, Flash>;
+            Description, DefaultTextRegion, DefaultRAMRegion, DefaultHeapRegion, DefaultStackRegion, Flash,
+            NumCores, DefaultIPCRegion>;
 
 #endif // _ARM_CORTEXM_VARIANT_TD

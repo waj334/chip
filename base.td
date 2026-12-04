@@ -211,7 +211,9 @@ class Variant<string Name, list<MemoryRange> Memories = [], list<Interrupt> Inte
     MemoryRange DefaultRAMRegion = UnsetMemoryRange,
     MemoryRange DefaultHeapRegion = UnsetMemoryRange,
     MemoryRange DefaultStackRegion = UnsetMemoryRange,
-    FlashConfig Flash = UnsetFlashConfig>
+    FlashConfig Flash = UnsetFlashConfig,
+    int NumCores = 1,
+    MemoryRange DefaultIPCRegion = UnsetMemoryRange>
         : Object<Name, Description> {
     list<MemoryRange> memories = Memories;
     list<Interrupt> interrupts = Interrupts;
@@ -221,6 +223,8 @@ class Variant<string Name, list<MemoryRange> Memories = [], list<Interrupt> Inte
     string defaultRAMRegion = DefaultRAMRegion.name;
     string defaultHeapRegion = DefaultHeapRegion.name;
     string defaultStackRegion = DefaultStackRegion.name;
+    string defaultIPCRegion = DefaultIPCRegion.name;
+    int numCores = NumCores;
     FlashConfig flash = Flash;
 }
 
@@ -230,6 +234,7 @@ class Series<string Name, Architecture Arch, string Description = ""> : Object<N
     list<PeripheralType> peripheralTypes = [];
     list<string> runtimePackages = [];
     bit internal = false;
+    int numCores = 1;
     FlashConfig flash = UnsetFlashConfig;
 }
 

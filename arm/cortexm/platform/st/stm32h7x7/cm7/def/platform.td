@@ -314,28 +314,28 @@ def SRAM_ITCM : MemoryRange<"ITCM", 0x00000000, KB<64>, true, ReadWrite, "ITCM R
 def SRAM_DTCM : MemoryRange<"DTCM", 0x20000000, KB<128>, true, ReadWrite, "DTCM RAM (instruction)">;
 def SRAM_BACKUP : MemoryRange<"SRAM_BACKUP", 0x38800000, KB<4>, true, ReadWrite, "Backup SRAM (Kbytes)">;
 
-class STM32H7x7CM7Flash<string Name> : FlashConfig<
+class STM32H7x7CM7Flash<string ChipName> : FlashConfig<
     "",
     "swd",
     4000,
-    !strconcat(Name, "_M7"),
+    !strconcat(ChipName, "_M7"),
     "JLINK_CORE_CORTEX_M7",
     "ST",
-    Name,
+    ChipName,
     "",
     "target/stm32h7x_dual_bank.cfg",
     "0483:df11">;
 
-class STM32H7x7Variant<string Name, list<MemoryRange> Memories, MemoryUnit StackSize,
+class STM32H7x7Variant<string Name, string ChipName, list<MemoryRange> Memories, MemoryUnit StackSize,
     MemoryRange DefaultTextRegion = UnsetMemoryRange,
     MemoryRange DefaultRAMRegion = UnsetMemoryRange,
     MemoryRange DefaultHeapRegion = UnsetMemoryRange,
     MemoryRange DefaultStackRegion = UnsetMemoryRange,
     list<string> Tags = [],
     string Description = "">
-      : CortexMVariant<Name, Memories, interrupts, StackSize, !listconcat(tags, Tags), Description,
+      : CortexMVariant<Name, Memories, interrupts, StackSize, !listconcat(tags, !listconcat([ "cm7" ], Tags)), Description,
           DefaultTextRegion, DefaultRAMRegion, DefaultHeapRegion, DefaultStackRegion,
-          STM32H7x7CM7Flash<Name>>;
+          STM32H7x7CM7Flash<ChipName>, 1, SRAM_4>;
 
 defvar GMemories = [
     FLASH512K_G_1,
@@ -364,43 +364,61 @@ defvar IMemories = [
     SRAM_BACKUP,
 ];
 
-class GVariant<string Name,
+class GVariant<string Name, string ChipName,
   MemoryRange DefaultTextRegion = UnsetMemoryRange,
   MemoryRange DefaultRAMRegion = UnsetMemoryRange,
   MemoryRange DefaultHeapRegion = UnsetMemoryRange,
   MemoryRange DefaultStackRegion = UnsetMemoryRange,
   list<string> Tags = [],
   string Description = ""> : STM32H7x7Variant<
-    Name, GMemories, KB<4>,
+    Name, ChipName, GMemories, KB<4>,
     DefaultTextRegion, DefaultRAMRegion, DefaultHeapRegion, DefaultStackRegion, Tags, Description>;
 
-class IVariant<string Name,
+class IVariant<string Name, string ChipName,
   MemoryRange DefaultTextRegion = UnsetMemoryRange,
   MemoryRange DefaultRAMRegion = UnsetMemoryRange,
   MemoryRange DefaultHeapRegion = UnsetMemoryRange,
   MemoryRange DefaultStackRegion = UnsetMemoryRange,
   list<string> Tags = [],
   string Description = ""> : STM32H7x7Variant<
-    Name, IMemories, KB<4>,
+    Name, ChipName, IMemories, KB<4>,
     DefaultTextRegion, DefaultRAMRegion, DefaultHeapRegion, DefaultStackRegion, Tags, Description>;
 
 defvar allVariants = [
-    GVariant<"STM32H747AG", FLASH512K_G_1, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
-    GVariant<"STM32H747IG", FLASH512K_G_1, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
-    GVariant<"STM32H747BG", FLASH512K_G_1, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
-    GVariant<"STM32H747XG", FLASH512K_G_1, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    GVariant<"STM32H747AG", "STM32H747AG", FLASH512K_G_1, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    GVariant<"STM32H747IG", "STM32H747IG", FLASH512K_G_1, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    GVariant<"STM32H747BG", "STM32H747BG", FLASH512K_G_1, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    GVariant<"STM32H747XG", "STM32H747XG", FLASH512K_G_1, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
 
-    IVariant<"STM32H747ZI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
-    IVariant<"STM32H747AI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
-    IVariant<"STM32H747II", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
-    IVariant<"STM32H747BI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
-    IVariant<"STM32H747XI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    IVariant<"STM32H747ZI", "STM32H747ZI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    IVariant<"STM32H747AI", "STM32H747AI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    IVariant<"STM32H747II", "STM32H747II", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    IVariant<"STM32H747BI", "STM32H747BI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    IVariant<"STM32H747XI", "STM32H747XI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
 
-    IVariant<"STM32H757ZI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
-    IVariant<"STM32H757AI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
-    IVariant<"STM32H757II", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
-    IVariant<"STM32H757BI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
-    IVariant<"STM32H757XI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    IVariant<"STM32H757ZI", "STM32H757ZI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    IVariant<"STM32H757AI", "STM32H757AI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    IVariant<"STM32H757II", "STM32H757II", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    IVariant<"STM32H757BI", "STM32H757BI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+    IVariant<"STM32H757XI", "STM32H757XI", FLASH2M_I, SRAM_AXI, SRAM_AXI, SRAM_AXI>,
+
+    // Explicit -CM7 AMP variants defaulting to Bank 1 (FLASH1) so Bank 2 remains free for CM4.
+    GVariant<"STM32H747AG-CM7", "STM32H747AG", FLASH512K_G_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
+    GVariant<"STM32H747IG-CM7", "STM32H747IG", FLASH512K_G_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
+    GVariant<"STM32H747BG-CM7", "STM32H747BG", FLASH512K_G_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
+    GVariant<"STM32H747XG-CM7", "STM32H747XG", FLASH512K_G_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
+
+    IVariant<"STM32H747ZI-CM7", "STM32H747ZI", FLASH1M_I_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
+    IVariant<"STM32H747AI-CM7", "STM32H747AI", FLASH1M_I_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
+    IVariant<"STM32H747II-CM7", "STM32H747II", FLASH1M_I_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
+    IVariant<"STM32H747BI-CM7", "STM32H747BI", FLASH1M_I_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
+    IVariant<"STM32H747XI-CM7", "STM32H747XI", FLASH1M_I_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
+
+    IVariant<"STM32H757ZI-CM7", "STM32H757ZI", FLASH1M_I_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
+    IVariant<"STM32H757AI-CM7", "STM32H757AI", FLASH1M_I_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
+    IVariant<"STM32H757II-CM7", "STM32H757II", FLASH1M_I_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
+    IVariant<"STM32H757BI-CM7", "STM32H757BI", FLASH1M_I_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
+    IVariant<"STM32H757XI-CM7", "STM32H757XI", FLASH1M_I_1, SRAM_AXI, SRAM_AXI, SRAM_AXI, [ "amp" ]>,
 ];
 
 def STM32H7x7 : Series<"STM32H7x7", CortexM7> {

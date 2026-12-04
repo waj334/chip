@@ -75,7 +75,7 @@ func initMemory() {
 //sigo:interrupt _entry ResetHandler
 //sigo:required _entry
 func _entry() {
-	state := DisableInterrupts()
+	DisableInterrupts()
 
 	// Point VTOR at this image's vector table (e.g. when linked at a bootloader offset).
 	initVTOR()
@@ -117,9 +117,16 @@ func _entry() {
 	// Start the SysTick counter.
 	initSysTick()
 
-	// Enable interrupts.
-	EnableInterrupts(state)
+	// Release secondary SMP cores into EntrySecondary if configured.
+	startSecondaryCores()
 
-	// Schedule goroutines.
+	// Unmask interrupts and enter the scheduler; never return from ResetHandler
+	// (bootloaders such as RP2040 enter ResetHandler with PRIMASK=1 and non-EXC_RETURN LR).
+	EnableInterrupts(0)
 	gosched()
+
+	for {
+		WFE()
+		gosched()
+	}
 }

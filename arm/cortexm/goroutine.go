@@ -14,12 +14,6 @@ const stackGuardWords = 16
 //go:extern removeGoroutine  runtime.removeGoroutine
 func removeGoroutine(unsafe.Pointer)
 
-//go:export lastExcReturn runtime.lastExcReturn
-var lastExcReturn uintptr = 0
-
-//go:export lastRestorePSP runtime.lastRestorePSP
-var lastRestorePSP uintptr = 0
-
 type basicExceptionFrame struct {
 	R0  uintptr
 	R1  uintptr

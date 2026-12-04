@@ -1,4 +1,4 @@
-//go:build !cortexm0
+//go:build !cortexm0 || cortexm0plus
 
 package cortexm
 

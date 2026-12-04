@@ -1,0 +1,31 @@
+//go:build !smp
+
+package cortexm
+
+const smpEnabled = false
+
+var (
+	mallocLockNest    uint32
+	mallocLockPrimask uint32
+)
+
+func CoreID() uint32 {
+	return 0
+}
+
+func startSecondaryCores() {}
+
+func libcLockAcquire() {
+	state := DisableInterrupts()
+	if mallocLockNest == 0 {
+		mallocLockPrimask = state
+	}
+	mallocLockNest++
+}
+
+func libcLockRelease() {
+	mallocLockNest--
+	if mallocLockNest == 0 {
+		EnableInterrupts(mallocLockPrimask)
+	}
+}

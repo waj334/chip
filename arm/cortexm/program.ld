@@ -1,5 +1,11 @@
 ENTRY(ResetHandler)
 
+#ifndef NUM_CORES
+#define NUM_CORES 1
+#endif
+
+#define __total_stack_size ((__stack_size) * (NUM_CORES))
+
 SECTIONS
 {
     /* Code, read-only data, init arrays. */
@@ -9,7 +15,15 @@ SECTIONS
     .text :
     #endif
     {
+        #ifdef PRE_TEXT_SECTIONS
+            PRE_TEXT_SECTIONS
+        #endif
+
         KEEP(*(.isr_vector))
+
+        #ifdef POST_VECTOR_SECTIONS
+            POST_VECTOR_SECTIONS
+        #endif
 
         *(.text)
         *(.text.*)
@@ -76,6 +90,21 @@ SECTIONS
     PROVIDE(__bss_size = __bss_end - __bss_start);
 
     /*
+     * Optional shared non-zeroed IPC memory region for AMP / dual-core IPC.
+     * Objects annotated with //sigo:section .ipc_shared land here and are not
+     * clobbered by either core's .bss initialization.
+     */
+    #ifdef IPC_REGION
+    .ipc_shared (NOLOAD) : ALIGN(32)
+    {
+        __ipc_shared_start = .;
+        KEEP(*(.ipc_shared .ipc_shared.*))
+        . = ALIGN(32);
+        __ipc_shared_end = .;
+    } > IPC_REGION
+    #endif
+
+    /*
      * Explicit sections that live in the heap region must be emitted before
      * .heap consumes the rest of HEAP.
      *
@@ -92,19 +121,19 @@ SECTIONS
         __heap_start = .;
 
         . = (ORIGIN(STACK) == ORIGIN(HEAP))
-            ? (ORIGIN(HEAP) + LENGTH(HEAP) - __stack_size)
+            ? (ORIGIN(HEAP) + LENGTH(HEAP) - __total_stack_size)
             : (ORIGIN(HEAP) + LENGTH(HEAP));
 
         . = ALIGN(8);
         __heap_end = .;
     } > HEAP
 
-    .stack ((ORIGIN(STACK) + LENGTH(STACK) - __stack_size) & ~7) (NOLOAD) :
+    .stack ((ORIGIN(STACK) + LENGTH(STACK) - __total_stack_size) & ~7) (NOLOAD) :
     {
         . = ALIGN(8);
         __stack_bottom = .;
 
-        . += __stack_size;
+        . += __total_stack_size;
         . = ALIGN(8);
         __stack_top = .;
     } > STACK

@@ -304,12 +304,14 @@ defvar interrupts = [
 
 defvar tags = [ "stm32h7x7" ];
 
-def Flash512K_1 : FlashMemoryRange<"FLASH", 0x08000000, KB<512>, true, ReadWrite, "Flash memory bank 1">;
+def Flash512K_1 : FlashMemoryRange<"FLASH1", 0x08000000, KB<512>, true, ReadWrite, "Flash memory bank 1">;
 def Flash512K_2 : FlashMemoryRange<"FLASH2", 0x08100000, KB<512>, true, ReadWrite, "Flash memory bank 2">;
-def Flash2M : FlashMemoryRange<"FLASH", 0x08000000, MB<2>, true, ReadWrite, "Flash memory">;
+def Flash1M_1   : FlashMemoryRange<"FLASH1", 0x08000000, MB<1>, true, ReadWrite, "Flash memory bank 1">;
+def Flash1M_2   : FlashMemoryRange<"FLASH2", 0x08100000, MB<1>, true, ReadWrite, "Flash memory bank 2">;
+def Flash2M     : FlashMemoryRange<"FLASH", 0x08000000, MB<2>, true, ReadWrite, "Flash memory">;
 
 def SRAM_AXI : MemoryRange<"SRAM_AXI", 0x24000000, KB<512>, true, ReadWrite, "SRAM mapped on AXI bus">;
-def SRAM1_3 : MemoryRange<"RAM", 0x30000000, KB<288>, true, ReadWrite, "[SRAM1 : SRAM3]">;
+def SRAM1_3 : MemoryRange<"SRAM_D2", 0x10000000, KB<288>, true, ReadWrite, "[SRAM1 : SRAM3] C-Bus alias">;
 def SRAMSRAM1 : MemoryRange<"SRAM1", 0x30000000, KB<128>, true, ReadWrite, "SRAM1 (D2 domain)">;
 def SRAMSRAM2 : MemoryRange<"SRAM2", 0x30020000, KB<128>, true, ReadWrite, "SRAM2 (D2 domain)">;
 def SRAMSRAM3 : MemoryRange<"SRAM3", 0x30040000, KB<32>, true, ReadWrite, "SRAM3 (D2 domain)">;
@@ -318,23 +320,28 @@ def SRAMITCM : MemoryRange<"ITCM", 0x00000000, KB<64>, true, ReadWrite, "ITCM RA
 def SRAMDTCM : MemoryRange<"DTCM", 0x20000000, KB<128>, true, ReadWrite, "DTCM RAM (instruction)">;
 def SRAMBackup : MemoryRange<"SRAM_BACKUP", 0x38800000, KB<4>, true, ReadWrite, "Backup SRAM (Kbytes)">;
 
-class STM32H7x7CM4Flash<string Name> : FlashConfig<
+class STM32H7x7CM4Flash<string ChipName> : FlashConfig<
     "",
     "swd",
     4000,
-    !strconcat(Name, "_M4"),
+    !strconcat(ChipName, "_M4"),
     "JLINK_CORE_CORTEX_M4",
     "ST",
-    Name,
+    ChipName,
     "",
     "target/stm32h7x_dual_bank.cfg",
     "0483:df11">;
 
-class STM32H7x7Variant<string Name, list<MemoryRange> Memories, MemoryUnit StackSize, list<string> Tags = [],
+class STM32H7x7Variant<string Name, string ChipName, list<MemoryRange> Memories, MemoryUnit StackSize,
+    MemoryRange DefaultTextRegion,
+    MemoryRange DefaultRAMRegion,
+    MemoryRange DefaultHeapRegion,
+    MemoryRange DefaultStackRegion,
+    list<string> Tags = [],
     string Description = "">
-      : CortexMVariant<Name, Memories, interrupts, StackSize, !listconcat(tags, Tags), Description,
-          UnsetMemoryRange, UnsetMemoryRange, UnsetMemoryRange, UnsetMemoryRange,
-          STM32H7x7CM4Flash<Name>>;
+      : CortexMVariant<Name, Memories, interrupts, StackSize, !listconcat(tags, !listconcat([ "cm4", "amp" ], Tags)), Description,
+          DefaultTextRegion, DefaultRAMRegion, DefaultHeapRegion, DefaultStackRegion,
+          STM32H7x7CM4Flash<ChipName>, 1, SRAMSRAM4>;
 
 defvar GMemories = [
     Flash512K_1,
@@ -351,6 +358,8 @@ defvar GMemories = [
 ];
 
 defvar IMemories = [
+    Flash1M_1,
+    Flash1M_2,
     Flash2M,
     SRAM_AXI,
     SRAM1_3,
@@ -363,8 +372,12 @@ defvar IMemories = [
     SRAMBackup,
 ];
 
-class GVariant<string Name, list<string> Tags = []> : STM32H7x7Variant<Name, GMemories, KB<4>, Tags>;
-class IVariant<string Name, list<string> Tags = []> : STM32H7x7Variant<Name, IMemories, KB<4>, Tags>;
+class GVariant<string ChipName, list<string> Tags = []>
+    : STM32H7x7Variant<!strconcat(ChipName, "-CM4"), ChipName, GMemories, KB<4>,
+        Flash512K_2, SRAM1_3, SRAM1_3, SRAM1_3, Tags>;
+class IVariant<string ChipName, list<string> Tags = []>
+    : STM32H7x7Variant<!strconcat(ChipName, "-CM4"), ChipName, IMemories, KB<4>,
+        Flash1M_2, SRAM1_3, SRAM1_3, SRAM1_3, Tags>;
 
 defvar allVariants = [
     GVariant<"STM32H747AG">,
@@ -388,7 +401,7 @@ def STM32H7x7 : Series<"STM32H7x7", CortexM4> {
   let variants = allVariants;
   let peripheralTypes = peripherals;
   let runtimePackages = [
-    "pkg.si-go.dev/chip/arm/cortexm/st/stm32h7x7/cm4/def"
+    "pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/cm4/def"
   ];
 }
 

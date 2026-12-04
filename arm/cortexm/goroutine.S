@@ -18,6 +18,20 @@
 .equ GOROUTINE_STACK_SIZE_OFFSET, 12
 .equ GOROUTINE_STACK_OFFSET,      16
 
+// Keep these offsets in sync with runtime.cpuSlot on 32-bit Cortex-M:
+//
+//   type cpuSlot struct {
+//       currentGoroutine *goroutine // +0
+//       lastGoroutine    *goroutine // +4
+//       lastExcReturn    uintptr    // +8
+//       lastRestorePSP   uintptr    // +12
+//       ...
+//   }
+.equ CPU_CURRENT_GOROUTINE_OFFSET, 0
+.equ CPU_LAST_GOROUTINE_OFFSET,    4
+.equ CPU_LAST_EXC_RETURN_OFFSET,   8
+.equ CPU_LAST_RESTORE_PSP_OFFSET, 12
+
 // Software-saved context:
 //   r4-r11 + EXC_RETURN = 9 words = 36 bytes
 .equ SOFTWARE_CONTEXT_SIZE,       36
@@ -39,10 +53,8 @@
 
 .equ STACKED_XPSR_OFFSET, 28
 
-.global runtime.currentGoroutine
-.global runtime.lastGoroutine
-.global runtime.lastExcReturn
-.global runtime.lastRestorePSP
+.global runtime.cpus
+.global runtime.currentCPUSlot
 
 .global PendSvHandler
 .type PendSvHandler, %function
@@ -53,13 +65,21 @@ PendSvHandler:
     // context is restored.
     cpsid i
 
-    // Save the context that is physically active on PSP before allowing the
-    // scheduler to change currentGoroutine/lastGoroutine or unlink an exiting
-    // goroutine.  The first scheduler activation has no outgoing goroutine and
-    // may have interrupted Thread mode using MSP (EXC_RETURN F9); that context
-    // is intentionally discarded.
-    ldr r3, =runtime.currentGoroutine
-    ldr r3, [r3]
+    // Resolve this CPU core's cpuSlot and load its active currentGoroutine.
+#ifdef SIGO_SMP
+    push {r0, lr}
+    bl runtime.currentCPUSlot
+    mov r3, r0
+#ifdef __thumb2__
+    pop {r0, lr}
+#else
+    pop {r0, r2}
+    mov lr, r2
+#endif
+#else
+    ldr r3, =runtime.cpus
+#endif
+    ldr r3, [r3, #CPU_CURRENT_GOROUTINE_OFFSET]
     cmp r3, #0
     beq .Lrun_scheduler
 
@@ -92,9 +112,9 @@ PendSvHandler:
     // catches an overflow caused by hardware exception stacking before PendSV
     // writes another byte.
     cmp r1, r0
-    blo .Lstack_overflow
+    blo .Loutgoing_stack_overflow
     cmp r1, r2
-    bhs .Lstack_overflow
+    bhs .Loutgoing_stack_overflow
 
     // Verify that the complete hardware-created frame lies below allocation
     // end.  The optional alignment word is indicated by stacked xPSR[9].
@@ -109,7 +129,7 @@ PendSvHandler:
     mov r0, r1
     adds r0, r0, #BASIC_EXCEPTION_FRAME_SIZE
     cmp r0, r2
-    bhi .Lstack_overflow
+    bhi .Loutgoing_stack_overflow
 
     ldr r0, [r1, #28]                  // stacked xPSR
     ldr r2, =XPSR_STACK_ALIGN_BIT
@@ -123,8 +143,11 @@ PendSvHandler:
     mov r0, r1
     adds r0, r0, #(BASIC_EXCEPTION_FRAME_SIZE + 4)
     cmp r0, r2
-    bhi .Lstack_overflow
+    bhi .Loutgoing_stack_overflow
     b .Lvalidate_outgoing_save_space
+
+.Loutgoing_stack_overflow:
+    b .Lstack_overflow
 
 #ifdef __ARM_FP
 .Lvalidate_outgoing_fp_frame:
@@ -166,7 +189,7 @@ PendSvHandler:
     // The prospective saved SP must remain above the 64-byte guard region.
     adds r0, r0, #STACK_GUARD_SIZE
     cmp r2, r0
-    blo .Lstack_overflow
+    blo .Loutgoing_stack_overflow
 
 #ifdef __thumb2__
 #ifdef __ARM_FP
@@ -227,20 +250,30 @@ PendSvHandler:
     cmp r0, #0
     beq .Lrestore_and_return
 
-    // Defensive check: a reported switch must select a different goroutine.
-    ldr r2, =runtime.currentGoroutine
-    ldr r2, [r2]
-    ldr r3, =runtime.lastGoroutine
-    ldr r3, [r3]
+    // Resolve this core's cpuSlot and check incoming vs outgoing goroutine.
+#ifdef SIGO_SMP
+    push {r0, lr}
+    bl runtime.currentCPUSlot
+    mov r1, r0
+#ifdef __thumb2__
+    pop {r0, lr}
+#else
+    pop {r0, r2}
+    mov lr, r2
+#endif
+#else
+    ldr r1, =runtime.cpus
+#endif
+    ldr r2, [r1, #CPU_CURRENT_GOROUTINE_OFFSET]
+    ldr r3, [r1, #CPU_LAST_GOROUTINE_OFFSET]
     cmp r3, r2
     beq .Lrestore_and_return
 
 .Lrestore_incoming:
     //--------------------------------------------------------------------------
     // Validate the incoming saved context before loading any callee-saved regs.
+    // r2 already holds this core's incoming currentGoroutine.
     //--------------------------------------------------------------------------
-    ldr r2, =runtime.currentGoroutine
-    ldr r2, [r2]
     cmp r2, #0
     beq .Lbad_saved_context
 
@@ -361,13 +394,20 @@ PendSvHandler:
     adds r0, r0, #SOFTWARE_CONTEXT_SIZE
 #endif
 
-    // Record the exact state used for exception return.  These writes only use
-    // caller-saved registers, which the hardware frame will restore.
-    ldr r2, =runtime.lastExcReturn
+    // Record the exact state used for exception return in this core's cpuSlot.
+#ifdef SIGO_SMP
+    push {r0, r4}
+    mov r4, lr
+    bl runtime.currentCPUSlot
+    mov lr, r4
+    mov r2, r0
+    pop {r0, r4}
+#else
+    ldr r2, =runtime.cpus
+#endif
     mov r3, lr
-    str r3, [r2]
-    ldr r2, =runtime.lastRestorePSP
-    str r0, [r2]
+    str r3, [r2, #CPU_LAST_EXC_RETURN_OFFSET]
+    str r0, [r2, #CPU_LAST_RESTORE_PSP_OFFSET]
 
     msr psp, r0
     isb

@@ -1,4 +1,4 @@
-//go:build armv7m
+//go:build !armv6m
 
 package cortexm
 

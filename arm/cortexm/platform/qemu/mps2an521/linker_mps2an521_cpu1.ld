@@ -1,0 +1,31 @@
+MEMORY
+{
+ SSRAM1_CPU1  (rwx) : ORIGIN = 0x10200000, LENGTH = 2M  /* CPU1 ZBT SSRAM1 (code) */
+ SSRAM23_CPU1 (rwx) : ORIGIN = 0x38200000, LENGTH = 2M  /* CPU1 ZBT SSRAM2/3 (data) */
+ PSRAM_CPU1   (rwx) : ORIGIN = 0x80700000, LENGTH = 7M  /* CPU1 PSRAM (heap) */
+ IPC_SRAM     (rw)  : ORIGIN = 0x80F00000, LENGTH = 64K /* Shared IPC SRAM */
+}
+
+#ifndef TEXT_REGION
+#define TEXT_REGION SSRAM1_CPU1
+#endif
+#ifndef RAM_REGION
+#define RAM_REGION SSRAM23_CPU1
+#endif
+#ifndef HEAP_REGION
+#define HEAP_REGION PSRAM_CPU1
+#endif
+#ifndef STACK_REGION
+#define STACK_REGION SSRAM23_CPU1
+#endif
+#ifndef IPC_REGION
+#define IPC_REGION IPC_SRAM
+#endif
+
+REGION_ALIAS("TEXT",  TEXT_REGION);
+REGION_ALIAS("RAM",   RAM_REGION);
+REGION_ALIAS("HEAP",  HEAP_REGION);
+REGION_ALIAS("STACK", STACK_REGION);
+
+__stack_size = 64K;
+#include <program.ld>

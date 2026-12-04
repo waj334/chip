@@ -66,10 +66,12 @@ func UpdateSysTickFrequency(value uint32) {
 //sigo:interrupt sysTickHandler SysTickHandler
 //sigo:interrupt sysTickHandler SysTickHandler
 func sysTickHandler() {
-	ticks := atomic.AddUint32(&_tickCount, 1)
-	now := uint64(ticks) * 1_000_000
+	if CoreID() == 0 {
+		ticks := atomic.AddUint32(&_tickCount, 1)
+		now := uint64(ticks) * 1_000_000
 
-	checksleep(now)
+		checksleep(now)
+	}
 
 	// Trigger PendSV to run the scheduler.
 	gosched()

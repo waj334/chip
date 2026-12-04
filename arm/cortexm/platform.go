@@ -115,3 +115,19 @@ func ISB() {
 func DSB() {
 	asm.Inline(`dsb 0xF`)
 }
+
+func DMB() {
+	asm.Inline(`dmb 0xF`)
+}
+
+func WFE() {
+	asm.Inline(`wfe`)
+}
+
+func SEV() {
+	asm.Inline(`sev`)
+}
+
+func WFI() {
+	asm.Inline(`wfi`)
+}
