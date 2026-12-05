@@ -6,77 +6,63 @@ import (
 	"nonstandard"
 	"sync/atomic"
 	"unsafe"
-	"volatile"
 
 	"pkg.si-go.dev/chip/arm/cortexm"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2350/reg/sio"
 )
+
+// Cross-core locking uses the default Thumb-2 LDREX/STREX SRAM spinlocks from
+// package cortexm rather than SIO.SPINLOCKn: erratum RP2350-E2 lets writes to
+// other SIO registers spuriously release hardware spinlocks.
 
 //sigo:extern __isr_vector
 var __isr_vector byte
 
 const (
-	sioFifoStOff      uintptr = 0x050
-	sioFifoWrOff      uintptr = 0x054
-	sioFifoRdOff      uintptr = 0x058
-	sioSpinlock0Off   uintptr = 0x100
-	sioDoorbellOutSet uintptr = 0x180
-	sioDoorbellInClr  uintptr = 0x18C
-
-	sioFifoStVLD uint32 = 1 << 0
-	sioFifoStRDY uint32 = 1 << 1
+	sioFifoStVLD = sio.RegisterFifostFieldVldMask
+	sioFifoStRDY = sio.RegisterFifostFieldRdyMask
 )
 
 var pendingIPIReason [2]uint32
 
 //sigo:export archCoreID runtime.archCoreID
 func archCoreID() uint32 {
-	return volatile.LoadUint32(regPtr(SIOBase, 0x000))
-}
-
-//sigo:export archSpinLock runtime.archSpinLock
-func archSpinLock(id uint32) {
-	lockReg := regPtr(SIOBase, sioSpinlock0Off+uintptr(id&31)*4)
-	for volatile.LoadUint32(lockReg) == 0 {
-	}
-	cortexm.DMB()
-}
-
-//sigo:export archSpinUnlock runtime.archSpinUnlock
-func archSpinUnlock(id uint32) {
-	cortexm.DMB()
-	lockReg := regPtr(SIOBase, sioSpinlock0Off+uintptr(id&31)*4)
-	volatile.StoreUint32(lockReg, 1)
-	cortexm.DSB()
-	cortexm.SEV()
+	return sio.Sio.Cpuid.Load()
 }
 
 func fifoDrain() {
-	for (volatile.LoadUint32(regPtr(SIOBase, sioFifoStOff)) & sioFifoStVLD) != 0 {
-		_ = volatile.LoadUint32(regPtr(SIOBase, sioFifoRdOff))
+	for sio.Sio.Fifost.Load()&sioFifoStVLD != 0 {
+		_ = sio.Sio.Fiford.Load()
 	}
-	volatile.StoreUint32(regPtr(SIOBase, sioFifoStOff), 0xFF)
+	// Clear the sticky ROE/WOF error flags.
+	sio.Sio.Fifost.Store(0xFF)
 }
 
 func fifoWriteBlocking(v uint32) {
-	for (volatile.LoadUint32(regPtr(SIOBase, sioFifoStOff)) & sioFifoStRDY) == 0 {
+	for sio.Sio.Fifost.Load()&sioFifoStRDY == 0 {
 	}
-	volatile.StoreUint32(regPtr(SIOBase, sioFifoWrOff), v)
+	sio.Sio.Fifowr.Store(v)
 	cortexm.SEV()
 }
 
 func fifoReadBlocking() uint32 {
-	for (volatile.LoadUint32(regPtr(SIOBase, sioFifoStOff)) & sioFifoStVLD) == 0 {
+	for sio.Sio.Fifost.Load()&sioFifoStVLD == 0 {
 		cortexm.WFE()
 	}
-	return volatile.LoadUint32(regPtr(SIOBase, sioFifoRdOff))
+	return sio.Sio.Fiford.Load()
 }
 
+func enableDoorbellIRQ() {
+	sio.Sio.Doorbellinclr.Store(0xFF)
+	IrqSioIrqBell.SetPriority(0x80)
+	IrqSioIrqBell.Enable()
+}
+
+// startSecondaryCores runs the bootrom FIFO launch handshake that boots
+// Core 1 at cortexm.EntrySecondary on its own MSP stack.
+//
 //sigo:export startSecondaryCores cortexm.startSecondaryCores
 func startSecondaryCores() {
-	for i := uintptr(0); i < 32; i++ {
-		volatile.StoreUint32(regPtr(SIOBase, sioSpinlock0Off+i*4), 1)
-	}
-
 	vtor := uint32(uintptr(unsafe.Pointer(&__isr_vector)))
 	sp := uint32(cortexm.SecondaryCoreMSPTop(1))
 	entry := uint32(uintptr(nonstandard.PointerOf(cortexm.EntrySecondary))) | 1
@@ -90,24 +76,19 @@ func startSecondaryCores() {
 			cortexm.SEV()
 		}
 		fifoWriteBlocking(cmd)
-		resp := fifoReadBlocking()
-		if resp == cmd {
+		if fifoReadBlocking() == cmd {
 			seq++
 		} else {
 			seq = 0
 		}
 	}
 
-	volatile.StoreUint32(regPtr(SIOBase, sioDoorbellInClr), 0xFF)
-	IrqSioBell.SetPriority(0x80)
-	IrqSioBell.Enable()
+	enableDoorbellIRQ()
 }
 
 //sigo:export secondaryCorePostInit cortexm.secondaryCorePostInit
 func secondaryCorePostInit() {
-	volatile.StoreUint32(regPtr(SIOBase, sioDoorbellInClr), 0xFF)
-	IrqSioBell.SetPriority(0x80)
-	IrqSioBell.Enable()
+	enableDoorbellIRQ()
 }
 
 //sigo:export archWakeCore runtime.archWakeCore
@@ -121,15 +102,15 @@ func archWakeCore(core uint32, reason uint32) {
 			break
 		}
 	}
-	volatile.StoreUint32(regPtr(SIOBase, sioDoorbellOutSet), (reason&0xFF)|1)
+	sio.Sio.Doorbelloutset.Store((reason & 0xFF) | 1)
 	cortexm.SEV()
 }
 
 //sigo:interrupt sioIrqBellHandler SioIrqBellHandler
 func sioIrqBellHandler() {
 	c := archCoreID() & 1
-	bell := volatile.LoadUint32(regPtr(SIOBase, sioDoorbellInClr)) & 0xFF
-	volatile.StoreUint32(regPtr(SIOBase, sioDoorbellInClr), 0xFF)
+	bell := sio.Sio.Doorbellinclr.Load() & 0xFF
+	sio.Sio.Doorbellinclr.Store(0xFF)
 	sw := atomic.SwapUint32(&pendingIPIReason[c], 0)
 	cortexm.HandleIPI(bell | sw)
 }

@@ -226,6 +226,9 @@ class Variant<string Name, list<MemoryRange> Memories = [], list<Interrupt> Inte
     string defaultIPCRegion = DefaultIPCRegion.name;
     int numCores = NumCores;
     FlashConfig flash = Flash;
+    // Extra preprocessor definitions emitted into the generated linker script
+    // before <program.ld> is included (e.g. "POST_VECTOR_SECTIONS KEEP(*(.foo))").
+    list<string> linkerDefines = [];
 }
 
 class Series<string Name, Architecture Arch, string Description = ""> : Object<Name, Description> {
