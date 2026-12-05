@@ -392,8 +392,8 @@ const (
 	// IrqMdma MDMA
 	IrqMdma cortexm.Interrupt = 122
 
-	// IrqSdmmc SDMMC global interrupt
-	IrqSdmmc cortexm.Interrupt = 124
+	// IrqSdmmc2 SDMMC2 global interrupt
+	IrqSdmmc2 cortexm.Interrupt = 124
 
 	// IrqHsem1 HSEM global interrupt 2
 	IrqHsem1 cortexm.Interrupt = 126

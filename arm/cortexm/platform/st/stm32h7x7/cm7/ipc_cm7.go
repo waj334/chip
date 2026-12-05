@@ -8,8 +8,8 @@ import (
 
 	"pkg.si-go.dev/chip/arm/cortexm"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/cm7/reg/flash"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/cm7/reg/rcc"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/flash"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/rcc"
 	"pkg.si-go.dev/chip/core/hal/ipc"
 )
 

@@ -158,7 +158,7 @@ __isr_vector:
     .long JpegHandler
     .long MdmaHandler
     .long 0
-    .long SdmmcHandler
+    .long Sdmmc2Handler
     .long 0
     .long Hsem1Handler
     .long Adc3Handler
@@ -314,7 +314,7 @@ __isr_vector:
     IRQ MdiosHandler                      // MDIOS global interrupt
     IRQ JpegHandler                       // JPEG global interrupt
     IRQ MdmaHandler                       // MDMA
-    IRQ SdmmcHandler                      // SDMMC global interrupt
+    IRQ Sdmmc2Handler                     // SDMMC2 global interrupt
     IRQ Hsem1Handler                      // HSEM global interrupt 2
     IRQ Adc3Handler                       // ADC3 global interrupt
     IRQ Dmamux2OvrHandler                 // DMAMUX2 overrun interrupt
