@@ -8,7 +8,7 @@ package hal
 // or its own equivalent.
 func ConfigureClocks() {}
 
-// coreFrequencyHz is the clock of the core running this image. The
+// CoreFrequencyHz returns the clock of the core running this image. The
 // Cortex-M4 runs on rcc_c2_ck, which is HCLK (the HPRE output), not CPU1's
 // sys_d1cpre_ck.
-func coreFrequencyHz() uint64 { return HpreFrequencyHz }
+func CoreFrequencyHz() uint64 { return HpreFrequencyHz }

@@ -6,14 +6,15 @@ import "unsafe"
 // "Bus master peripherals".
 //
 //   - SDMMC1: 32-bit AXI bus matrix master in D1 domain. Reaches AXI SRAM,
-//     Flash, FMC, and QUADSPI directly. Reaches D2 SRAMs via the D1-to-D2
-//     AHB bridge and D3 SRAMs via D1-to-D3.
+//     Flash, FMC, and QUADSPI only. It has no path to the D2 or D3 SRAMs:
+//     an IDMA transfer there fails with STA.IDMATE (seen on the STM32H747
+//     with a Cortex-M4 buffer in SRAM1).
 //   - SDMMC2: 32-bit AHB bus matrix master in D2 domain. Reaches D2 SRAMs
 //     directly. Reaches AXI SRAM, Flash, FMC via D2-to-D1 bridge and D3
 //     SRAMs via D2-to-D3 bridge.
 //
-// Both peripherals can reach all internal memories except ITCM and DTCM,
-// which are private to the Cortex-M7 core and have no bus matrix path.
+// Neither can reach ITCM or DTCM, which are private to the Cortex-M7 core
+// and have no bus matrix path.
 //
 // Note: D3 SRAM (SRAM4, BKPSRAM) is power-gated independently. Accessing
 // it from a non-D3 master while D3 is in low-power state will fault.
@@ -87,21 +88,12 @@ var idmaRegions = [...]memRegion{
 
 // Memory regions reachable by SDMMC1 IDMA per RM0399 §2.1.7.
 //
-// SDMMC1 is a D1-domain master on the AXI bus matrix. It reaches D1 memories
-// natively, D2 memories via the D1-to-D2 AHB bridge, and D3 memories via
-// the D1-to-D3 AHB bridge.
-//
-// D3 entries (SRAM4, BKPSRAM) are included for spec completeness but require
-// the D3 domain to be powered. Applications that power-gate D3 should not
-// place SDMMC buffers there.
+// SDMMC1 is a D1-domain master on the AXI bus matrix and reaches only the
+// D1 memories and the AXI-mapped external memories. Buffers in SRAM1-4 or
+// backup SRAM (including the Cortex-M4's RAM) are rejected.
 var sdmmc1Regions = [...]memRegion{
 	{flashAXIBase, flashAXISize},
 	{axiSRAMBase, axiSRAMSize},
-	{sram1Base, sram1Size},
-	{sram2Base, sram2Size},
-	{sram3Base, sram3Size},
-	{sram4Base, sram4Size},
-	{bkpSRAMBase, bkpSRAMSize},
 	{fmcNORBase, fmcNORSize},
 	{fmcNANDBase, fmcNANDSize},
 	{fmcSDRAM1Base, fmcSDRAM1Size},
@@ -142,10 +134,30 @@ func regionsFor(instance SDIO) []memRegion {
 	}
 }
 
+// The Cortex-M4 sees D2 SRAM1-3 (0x30000000, 288 KiB) through a private
+// alias at 0x10000000 (RM0399 §2.3.2), which is where a CM4 image places its
+// RAM. Bus masters such as the SDMMC IDMA do not see that alias: they reach
+// the same memory only at 0x30000000. The Cortex-M4 has no data cache, so the
+// two addresses are coherent.
+const (
+	d2SRAMAliasBase = uintptr(0x10000000)
+	d2SRAMAliasSize = sram1Size + sram2Size + sram3Size
+)
+
+// idmaAddress returns the bus-matrix address IDMA must use for p, translating
+// the Cortex-M4 D2 SRAM alias.
+func idmaAddress(p uintptr) uintptr {
+	if p >= d2SRAMAliasBase && p-d2SRAMAliasBase < d2SRAMAliasSize {
+		return p - d2SRAMAliasBase + sram1Base
+	}
+	return p
+}
+
 func isIDMAAccessible(p uintptr, n int, instance SDIO) bool {
 	if n <= 0 {
 		return false
 	}
+	p = idmaAddress(p)
 	end := p + uintptr(n)
 	if end < p {
 		return false // overflow

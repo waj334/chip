@@ -647,7 +647,7 @@ func (s SDIO) sendCommand(cmd Command) (Response, error) {
 		if useDMA {
 			const baseUnit = 32 // bytes
 			regs.Idmabsizer.SetIdmabndt(uint8((len(data) + baseUnit - 1) / baseUnit))
-			regs.Idmabase0r.SetIdmabase0(uint32(uintptr(dataPointer(data))))
+			regs.Idmabase0r.SetIdmabase0(uint32(idmaAddress(uintptr(dataPointer(data)))))
 
 			var idmaCtrl sdmmc.RegisterIdmactrlrType
 			idmaCtrl.SetIdmabact(false)

@@ -13,9 +13,9 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/syscfg"
 )
 
-// coreFrequencyHz is the clock of the core running this image: CPU1
+// CoreFrequencyHz returns the clock of the core running this image: CPU1
 // (sys_d1cpre_ck) on the Cortex-M7.
-func coreFrequencyHz() uint64 { return Cpu1FrequencyHz }
+func CoreFrequencyHz() uint64 { return Cpu1FrequencyHz }
 
 // ConfigureClocks programs the chip's clock tree to the default configuration.
 // It reads only constants and writes only to hardware registers. Safe to call

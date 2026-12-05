@@ -298,7 +298,7 @@ func SetDefaultFrequencies() {
 
 	// SysTick runs on this core's clock: CPU1 on the Cortex-M7, HCLK on the
 	// Cortex-M4.
-	cortexm.UpdateSysTickFrequency(uint32(coreFrequencyHz()))
+	cortexm.UpdateSysTickFrequency(uint32(CoreFrequencyHz()))
 }
 
 // TimerMultiplier returns the multiplier between the APB peripheral clock
