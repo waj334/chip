@@ -88,6 +88,7 @@ func startSecondaryCores() {
 
 //sigo:export secondaryCorePostInit cortexm.secondaryCorePostInit
 func secondaryCorePostInit() {
+	enableExternalExclusives()
 	enableDoorbellIRQ()
 }
 

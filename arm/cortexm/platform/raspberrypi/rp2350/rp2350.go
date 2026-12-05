@@ -16,6 +16,7 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2350/reg/ticks"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2350/reg/timer0"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2350/reg/xosc"
+	"pkg.si-go.dev/chip/arm/cortexm/reg/icb"
 )
 
 // Atomic register aliases available on every APB/AHB peripheral.
@@ -106,12 +107,32 @@ func initPLLs(cfgs [2]pllConfig) {
 	}
 }
 
+// actlrEXTEXCLALL is the Cortex-M33 ACTLR.EXTEXCLALL bit ("External
+// Exclusives Allowed with no MPU", RP2350 datasheet, M33 ACTLR register).
+const actlrEXTEXCLALL = 1 << 29
+
+// enableExternalExclusives makes this core signal LDREX/STREX to the bus as
+// exclusive accesses so the RP2350 Global Exclusive Monitor arbitrates them
+// between the cores. With the MPU off and EXTEXCLALL clear (its reset value),
+// the M33 resolves exclusives in its local monitor only: STREX then succeeds
+// even after the other core wrote the location, which breaks cross-core
+// spinlocks and sync/atomic. It must run on each core before that core uses
+// a spinlock or an atomic shared with the other core.
+func enableExternalExclusives() {
+	icb.Icb.Actlr.StoreBits(actlrEXTEXCLALL)
+	cortexm.DSB()
+	cortexm.ISB()
+}
+
 // postinit brings the clock tree up to the Raspberry Pi SDK defaults:
 // clk_ref = XOSC 12 MHz, clk_sys = clk_peri = 150 MHz, clk_usb = clk_adc = 48 MHz,
 // and 1 MHz ticks for TIMER0, TIMER1 and the watchdog.
 //
 //sigo:export _postinit
 func postinit() {
+	// Core 0 runs alone until startSecondaryCores, so this is early enough.
+	enableExternalExclusives()
+
 	c := clocks.Clocks
 
 	// 1. Start the 12 MHz crystal oscillator (~1 ms startup delay).
