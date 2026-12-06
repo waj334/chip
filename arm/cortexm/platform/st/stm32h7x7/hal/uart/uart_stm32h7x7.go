@@ -178,6 +178,10 @@ func altFunction(p pin.Pin, t int, instance _uart) (mode corepin.Mode, err error
 			tt, mode = _RX, pin.Alt8
 		case pin.PD1:
 			tt, mode = _TX, pin.Alt8
+		case pin.PH13:
+			tt, mode = _TX, pin.Alt8
+		case pin.PI9:
+			tt, mode = _RX, pin.Alt8
 		}
 	case UART5:
 		switch p {
