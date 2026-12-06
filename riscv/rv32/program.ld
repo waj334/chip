@@ -14,6 +14,7 @@ ENTRY(_start)
 #endif
 
 #define __total_stack_size ((__stack_size) * (NUM_CORES))
+#define __total_trap_stack_size ((TRAP_STACK_SIZE) * (NUM_CORES))
 
 SECTIONS
 {
@@ -99,12 +100,13 @@ SECTIONS
 
     PROVIDE(__bss_size = __bss_end - __bss_start);
 
-    /* Stack for the trap handler (trap.S); traps never nest. */
+    /* Per-core stack(s) for the trap handler (trap.S); traps never nest. */
     .trap_stack (NOLOAD) :
     {
         . = ALIGN(16);
         __trap_stack_bottom = .;
-        . += TRAP_STACK_SIZE;
+        __trap_stack_one = . + TRAP_STACK_SIZE;
+        . += __total_trap_stack_size;
         . = ALIGN(16);
         __trap_stack_top = .;
     } > RAM
@@ -145,6 +147,7 @@ SECTIONS
     } > STACK
 
     ASSERT((__stack_size & 15) == 0, "__stack_size must be 16-byte aligned")
+    ASSERT(((TRAP_STACK_SIZE) & 15) == 0, "TRAP_STACK_SIZE must be 16-byte aligned")
     ASSERT(__heap_end >= __heap_start, "heap region overflowed by explicit sections")
     ASSERT(__stack_top <= ORIGIN(STACK) + LENGTH(STACK), "stack exceeds stack region")
     ASSERT(__heap_end <= __stack_bottom || ORIGIN(STACK) != ORIGIN(HEAP), "heap overlaps stack")

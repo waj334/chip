@@ -66,16 +66,25 @@ type _goroutine struct {
 	stack unsafe.Pointer
 }
 
-// rv32_inTrap is 1 while a trap is being handled (set and cleared by
+const maxTrapCores = 4
+
+// rv32_inTrap[c] is 1 while core c is handling a trap (set and cleared by
 // trap.S).
 //
 //sigo:export rv32_inTrap
-var inTrap uint32
+var inTrap [maxTrapCores]uint32
 
-// rv32_switchPending asks trap.S to run the scheduler before returning.
+// rv32_switchPending[c] asks trap.S on core c to run the scheduler before
+// returning.
 //
 //sigo:export rv32_switchPending
-var switchPending uint32
+var switchPending [maxTrapCores]uint32
+
+// rv32_trapFrameSP[c] records the interrupted goroutine's saved trapFrame SP
+// on core c so GC stop-the-world IPIs can scan all spilled registers.
+//
+//sigo:export rv32_trapFrameSP
+var trapFrameSP [maxTrapCores]uintptr
 
 // initGoroutine builds a new goroutine's first trap frame at the top of its
 // stack, so the first switch into it "returns" to startGoroutine(g) in
@@ -126,8 +135,14 @@ func startGoroutine(g *_goroutine) {
 //
 //go:export gosched runtime.gosched
 func gosched() {
-	switchPending = 1
-	if inTrap == 0 && csrMstatus()&mstatusMIE != 0 {
+	state := DisableInterrupts()
+	c := coreSlotIndex()
+	switchPending[c] = 1
+	canYieldNow := state == 0 && inTrap[c] == 0
+	if state == 0 {
+		asm.Inline(`csrsi mstatus, 8`)
+	}
+	if canYieldNow {
 		ecall()
 	}
 }

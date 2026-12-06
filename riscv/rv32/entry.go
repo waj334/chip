@@ -96,6 +96,7 @@ func entry() {
 	}()
 
 	startTimer()
+	startSecondaryCores()
 
 	// Unmask interrupts and enter the scheduler. This boot context is never
 	// resumed once a goroutine runs.
@@ -103,7 +104,7 @@ func entry() {
 	gosched()
 
 	for {
-		WFI()
+		waitForEvent()
 		gosched()
 	}
 }

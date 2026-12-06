@@ -30,3 +30,27 @@ _start:
 1:  wfi
     j 1b
 .size _start, .-_start
+
+#ifdef SIGO_SMP
+// Secondary hart boot stub: caller/bootrom has already placed this hart's
+// stack pointer in sp. Initialize gp and mtvec before entering Go.
+.global _rv32_start_secondary
+.type _rv32_start_secondary, @function
+_rv32_start_secondary:
+    csrci mstatus, 8
+
+    .option push
+    .option norelax
+    la gp, __global_pointer$
+    .option pop
+
+    la t0, __trap_vectors
+    ori t0, t0, 1
+    csrw mtvec, t0
+
+    call _rv32_entry_secondary
+
+1:  wfi
+    j 1b
+.size _rv32_start_secondary, .-_rv32_start_secondary
+#endif

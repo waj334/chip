@@ -76,8 +76,10 @@ func EnableInterrupts(state uint32) {
 		asm.Inline(`csrci mstatus, 8`)
 		return
 	}
+	c := coreSlotIndex()
+	needSwitch := switchPending[c] != 0 && inTrap[c] == 0
 	asm.Inline(`csrsi mstatus, 8`)
-	if switchPending != 0 && inTrap == 0 {
+	if needSwitch {
 		ecall()
 	}
 }
@@ -86,12 +88,15 @@ func EnableInterrupts(state uint32) {
 //
 //sigo:export InterruptStatus runtime.InterruptStatus
 func InterruptStatus() uint32 {
-	return inTrap
+	if csrMstatus()&mstatusMIE != 0 {
+		return 0
+	}
+	return inTrap[coreSlotIndex()]
 }
 
 //sigo:export InInterrupt runtime.InInterrupt
 func InInterrupt() bool {
-	return inTrap != 0
+	return InterruptStatus() != 0
 }
 
 // InterruptState returns 0 when interrupts are enabled, nonzero when masked.
@@ -108,6 +113,11 @@ func csrMstatus() (v uint32) {
 
 func csrMtval() (v uint32) {
 	asm.Inline(`csrr {{v}}, mtval`, asm.Out(&v))
+	return
+}
+
+func csrMhartid() (v uint32) {
+	asm.Inline(`csrr {{v}}, mhartid`, asm.Out(&v))
 	return
 }
 

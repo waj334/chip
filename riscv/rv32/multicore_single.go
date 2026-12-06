@@ -13,7 +13,15 @@ func CoreID() uint32 {
 	return 0
 }
 
+func coreSlotIndex() uint32 {
+	return 0
+}
+
 func startSecondaryCores() {}
+
+func waitForEvent() {
+	WFI()
+}
 
 func libcLockAcquire() {
 	state := DisableInterrupts()

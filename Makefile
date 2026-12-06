@@ -14,4 +14,7 @@ generate-csp:
 	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/microchip/atsamx5x/def/platform.td \
 					-out=$(CURDIR)/arm/cortexm/platform/microchip/atsamx5x \
 					-I=$(CURDIR)
+	$(TABLEGEN_CSP) -in=$(CURDIR)/platform/raspberrypi/rp2350/def/platform.td \
+					-out=$(CURDIR)/platform/raspberrypi/rp2350 \
+					-I=$(CURDIR)
 

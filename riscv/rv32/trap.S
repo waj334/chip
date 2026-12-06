@@ -75,6 +75,65 @@ __trap_vector:
     csrr t0, mstatus
     sw t0, FRAME_MSTATUS(sp)
 
+#ifdef SIGO_SMP
+    // s0 = outgoing trapFrame, s1 = (mhartid & 3) * 4, s2 = &cpus[coreID()].
+    // All three are callee-saved and already saved in the outgoing trapFrame.
+    mv s0, sp
+    csrr t2, mhartid
+    andi t2, t2, 3
+    slli s1, t2, 2
+
+    li t0, 1
+    la t1, rv32_inTrap
+    add t1, t1, s1
+    sw t0, 0(t1)
+
+    la t1, rv32_trapFrameSP
+    add t1, t1, s1
+    sw s0, 0(t1)
+
+    la sp, __trap_stack_top
+    la t3, __trap_stack_one
+    la t4, __trap_stack_bottom
+    sub t3, t3, t4
+1:
+    beqz t2, 2f
+    sub sp, sp, t3
+    addi t2, t2, -1
+    j 1b
+2:
+    call runtime.currentCPUSlot
+    mv s2, a0
+    lw t1, CPU_CURRENT_GOROUTINE_OFFSET(s2)
+    beqz t1, 3f
+    sw s0, GOROUTINE_STACK_TOP_OFFSET(t1)
+3:
+    csrr a0, mcause
+    mv a1, s0
+    call rv32_trap
+
+    la t0, rv32_switchPending
+    add t0, t0, s1
+    lw t1, 0(t0)
+    beqz t1, .Lrestore
+    sw zero, 0(t0)
+
+    // schedule returns false when the interrupted goroutine continues.
+    call runtime.schedule
+    beqz a0, .Lrestore
+
+    lw t1, CPU_CURRENT_GOROUTINE_OFFSET(s2)
+    lw t2, CPU_LAST_GOROUTINE_OFFSET(s2)
+    beq t1, t2, .Lrestore
+    beqz t1, .Lbad_context
+    lw s0, GOROUTINE_STACK_TOP_OFFSET(t1)
+
+.Lrestore:
+    mv sp, s0
+    la t1, rv32_inTrap
+    add t1, t1, s1
+    sw zero, 0(t1)
+#else
     li t0, 1
     la t1, rv32_inTrap
     sw t0, 0(t1)
@@ -113,6 +172,7 @@ __trap_vector:
     mv sp, s0
     la t1, rv32_inTrap
     sw zero, 0(t1)
+#endif
 
     lw t0, FRAME_MEPC(sp)
     csrw mepc, t0

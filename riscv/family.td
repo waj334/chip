@@ -29,4 +29,11 @@ def RV32IMC : RV32Architecture<"generic-rv32", "rv32imc_zicsr_zifencei",
 def RV32IMAC : RV32Architecture<"generic-rv32", "rv32imac_zicsr_zifencei",
     [ "m", "a", "c", "zicsr", "zifencei" ], [ "rv32imac", "atomics" ], "rv32imac-ilp32">;
 
+// Hazard3: Raspberry Pi RP2350 RISC-V core (RV32IMAC + B/Zbkb + Zca/Zcb/Zcmp).
+def Hazard3 : RV32Architecture<"rp2350-hazard3", "rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb",
+    [ "m", "a", "c", "zicsr", "zifencei", "zba", "zbb", "zbs", "zbkb", "zca", "zcb", "zcmp" ],
+    [ "rv32imac", "atomics", "hazard3" ], "rv32imac-ilp32"> {
+    let cflags = [ "-mcpu=rp2350-hazard3", "-mabi=ilp32" ];
+}
+
 #endif // _RISCV_FAMILY_TD

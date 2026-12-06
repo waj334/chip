@@ -60,6 +60,9 @@ class Architecture<
     string sysroot = "";
 }
 
+def UnsetFamily : Family<"">;
+def UnsetArchitecture : Architecture<"", UnsetFamily, "", "", 0, 0, 0, 0>;
+
 class Quantity<int Value, int Multiplier = 1> {
     int value = !mul(Value, Multiplier);
 }
@@ -238,6 +241,9 @@ class Variant<string Name, list<MemoryRange> Memories = [], list<Interrupt> Inte
     string defaultIPCRegion = DefaultIPCRegion.name;
     int numCores = NumCores;
     FlashConfig flash = Flash;
+    // Optional per-variant architecture override (e.g. RP2350-RISCV sharing
+    // the RP2350 series with Cortex-M33). Empty name inherits Series.arch.
+    Architecture arch = UnsetArchitecture;
     // Extra preprocessor definitions emitted into the generated linker script
     // before <program.ld> is included (e.g. "POST_VECTOR_SECTIONS KEEP(*(.foo))").
     list<string> linkerDefines = [];
