@@ -16,21 +16,22 @@ DefaultHandler:
 .endm
 
 .section .isr_vector, "a", %progbits
+.balign  256
 .global  __isr_vector
 __isr_vector:
     .long __stack
     .long ResetHandler
     .long NmiHandler
     .long HardfaultHandler
-    .long MemoryManageHandler
-    .long BusFaultHandler
-    .long UsageFaultHandler
+    .long 0
+    .long 0
+    .long 0
     .long 0
     .long 0
     .long 0
     .long 0
     .long SvCallHandler
-    .long DebugMonitorHandler
+    .long 0
     .long 0
     .long PendSvHandler
     .long SysTickHandler
@@ -65,41 +66,37 @@ __isr_vector:
     .long Ac1Handler
     .long Tcc3Handler
 
-    IRQ ResetHandler             // Reset Vector, invoked on Power up and warm reset.
-    IRQ NmiHandler               // Non maskable Interrupt, cannot be stopped or preempted.
-    IRQ HardfaultHandler         // Hard Fault, all classes of Fault.
-    IRQ MemoryManageHandler      // Memory Management, MPU mismatch, including Access Violation and No Match.
-    IRQ BusFaultHandler          // Bus Fault, Pre-Fetch-, Memory Access Fault, other address/memory related Fault.
-    IRQ UsageFaultHandler        // Usage Fault, i.e. Undef Instruction, Illegal State Transition
-    IRQ SvCallHandler            // System Service Call via SVC instruction.
-    IRQ DebugMonitorHandler      // Debug Monitor.
-    IRQ PendSvHandler            // Pendable request for system service.
-    IRQ SysTickHandler           // System Tick Timer.
-    IRQ PmHandler                // Power Manager
-    IRQ SysctrlHandler           // System Controller
-    IRQ WdtHandler               // Watchdog Timer
-    IRQ RtcHandler               // Real Time Counter
-    IRQ EicHandler               // External Interrupt Controller
-    IRQ NvmctrlHandler           // Non-Volatile Memory Controller
-    IRQ DmacHandler              // Direct Memory Controller
-    IRQ EvsysHandler             // Event Systems
-    IRQ Sercom0Handler           // Serial Communication Interface 0
-    IRQ Sercom1Handler           // Serial Communication Interface 1
-    IRQ Sercom2Handler           // Serial Communication Interface 2
-    IRQ Sercom3Handler           // Serial Communication Interface 3
-    IRQ Sercom4Handler           // Serial Communication Interface 4
-    IRQ Sercom5Handler           // Serial Communication Interface 5
-    IRQ Tcc0Handler              // Timer/Counter for Control Applications 0
-    IRQ Tcc1Handler              // Timer/Counter for Control Applications 1
-    IRQ Tcc2Handler              // Timer/Counter for Control Applications 2
-    IRQ Tc3Handler               // Timer/Counter 3
-    IRQ Tc4Handler               // Timer/Counter 4
-    IRQ Tc5Handler               // Timer/Counter 5
-    IRQ Tc6Handler               // Timer/Counter 6
-    IRQ Tc7Handler               // Timer/Counter 7
-    IRQ AdcHandler               // Analog-to-Digital Converter
-    IRQ AcHandler                // Analog Comparators
-    IRQ DacHandler               // Digital-to-Analog Converter
-    IRQ Ac1Handler               // Analog Comparators 1
-    IRQ Tcc3Handler              // Timer/Counter for Control Applications 3
+    IRQ ResetHandler         // Reset Vector, invoked on Power up and warm reset.
+    IRQ NmiHandler           // Non maskable Interrupt, cannot be stopped or preempted.
+    IRQ HardfaultHandler     // Hard Fault, all classes of Fault.
+    IRQ SvCallHandler        // System Service Call via SVC instruction.
+    IRQ PendSvHandler        // Pendable request for system service.
+    IRQ SysTickHandler       // System Tick Timer.
+    IRQ PmHandler            // Power Manager
+    IRQ SysctrlHandler       // System Controller
+    IRQ WdtHandler           // Watchdog Timer
+    IRQ RtcHandler           // Real Time Counter
+    IRQ EicHandler           // External Interrupt Controller
+    IRQ NvmctrlHandler       // Non-Volatile Memory Controller
+    IRQ DmacHandler          // Direct Memory Controller
+    IRQ EvsysHandler         // Event Systems
+    IRQ Sercom0Handler       // Serial Communication Interface 0
+    IRQ Sercom1Handler       // Serial Communication Interface 1
+    IRQ Sercom2Handler       // Serial Communication Interface 2
+    IRQ Sercom3Handler       // Serial Communication Interface 3
+    IRQ Sercom4Handler       // Serial Communication Interface 4
+    IRQ Sercom5Handler       // Serial Communication Interface 5
+    IRQ Tcc0Handler          // Timer/Counter for Control Applications 0
+    IRQ Tcc1Handler          // Timer/Counter for Control Applications 1
+    IRQ Tcc2Handler          // Timer/Counter for Control Applications 2
+    IRQ Tc3Handler           // Timer/Counter 3
+    IRQ Tc4Handler           // Timer/Counter 4
+    IRQ Tc5Handler           // Timer/Counter 5
+    IRQ Tc6Handler           // Timer/Counter 6
+    IRQ Tc7Handler           // Timer/Counter 7
+    IRQ AdcHandler           // Analog-to-Digital Converter
+    IRQ AcHandler            // Analog Comparators
+    IRQ DacHandler           // Digital-to-Analog Converter
+    IRQ Ac1Handler           // Analog Comparators 1
+    IRQ Tcc3Handler          // Timer/Counter for Control Applications 3
 

@@ -16,6 +16,7 @@ DefaultHandler:
 .endm
 
 .section .isr_vector, "a", %progbits
+.balign  512
 .global  __isr_vector
 __isr_vector:
     .long __stack

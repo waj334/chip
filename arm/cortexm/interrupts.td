@@ -16,4 +16,9 @@ defvar CortexMInterrupts = [
     Interrupt<"Sys_Tick", -1,     "System Tick Timer.">,
 ];
 
+// ARMv6-M (Cortex-M0/M0+/M1) has no MemManage, BusFault, UsageFault or
+// DebugMonitor exceptions: those vector slots are reserved.
+defvar ARMv6MInterrupts = !filter(i, CortexMInterrupts,
+    !not(!or(!eq(i.line, -12), !eq(i.line, -11), !eq(i.line, -10), !eq(i.line, -4))));
+
 #endif // _ARM_CORTEXM_INTERRUPTS_TD
