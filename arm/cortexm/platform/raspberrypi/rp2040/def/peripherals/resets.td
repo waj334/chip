@@ -1,0 +1,96 @@
+#ifndef _PERIPHERALS_RESETS_TD
+#define _PERIPHERALS_RESETS_TD
+
+include "base.td"
+
+def RESETSPeripheral : PeripheralType<"RESETS"> {
+  let accessWidth = 32;
+  let registers = [
+    Register<"RESET", 0x0, 32, [
+      Field<"ADC", 0, 1, ReadWrite>,
+      Field<"BUSCTRL", 1, 1, ReadWrite>,
+      Field<"DMA", 2, 1, ReadWrite>,
+      Field<"I2C0", 3, 1, ReadWrite>,
+      Field<"I2C1", 4, 1, ReadWrite>,
+      Field<"IO_BANK0", 5, 1, ReadWrite>,
+      Field<"IO_QSPI", 6, 1, ReadWrite>,
+      Field<"JTAG", 7, 1, ReadWrite>,
+      Field<"PADS_BANK0", 8, 1, ReadWrite>,
+      Field<"PADS_QSPI", 9, 1, ReadWrite>,
+      Field<"PIO0", 10, 1, ReadWrite>,
+      Field<"PIO1", 11, 1, ReadWrite>,
+      Field<"PLL_SYS", 12, 1, ReadWrite>,
+      Field<"PLL_USB", 13, 1, ReadWrite>,
+      Field<"PWM", 14, 1, ReadWrite>,
+      Field<"RTC", 15, 1, ReadWrite>,
+      Field<"SPI0", 16, 1, ReadWrite>,
+      Field<"SPI1", 17, 1, ReadWrite>,
+      Field<"SYSCFG", 18, 1, ReadWrite>,
+      Field<"SYSINFO", 19, 1, ReadWrite>,
+      Field<"TBMAN", 20, 1, ReadWrite>,
+      Field<"TIMER", 21, 1, ReadWrite>,
+      Field<"UART0", 22, 1, ReadWrite>,
+      Field<"UART1", 23, 1, ReadWrite>,
+      Field<"USBCTRL", 24, 1, ReadWrite>,
+    ], "Reset control. If a bit is set it means the peripheral is in reset. 0 means the peripheral's reset is deasserted.">,
+    Register<"WDSEL", 0x4, 32, [
+      Field<"ADC", 0, 1, ReadWrite>,
+      Field<"BUSCTRL", 1, 1, ReadWrite>,
+      Field<"DMA", 2, 1, ReadWrite>,
+      Field<"I2C0", 3, 1, ReadWrite>,
+      Field<"I2C1", 4, 1, ReadWrite>,
+      Field<"IO_BANK0", 5, 1, ReadWrite>,
+      Field<"IO_QSPI", 6, 1, ReadWrite>,
+      Field<"JTAG", 7, 1, ReadWrite>,
+      Field<"PADS_BANK0", 8, 1, ReadWrite>,
+      Field<"PADS_QSPI", 9, 1, ReadWrite>,
+      Field<"PIO0", 10, 1, ReadWrite>,
+      Field<"PIO1", 11, 1, ReadWrite>,
+      Field<"PLL_SYS", 12, 1, ReadWrite>,
+      Field<"PLL_USB", 13, 1, ReadWrite>,
+      Field<"PWM", 14, 1, ReadWrite>,
+      Field<"RTC", 15, 1, ReadWrite>,
+      Field<"SPI0", 16, 1, ReadWrite>,
+      Field<"SPI1", 17, 1, ReadWrite>,
+      Field<"SYSCFG", 18, 1, ReadWrite>,
+      Field<"SYSINFO", 19, 1, ReadWrite>,
+      Field<"TBMAN", 20, 1, ReadWrite>,
+      Field<"TIMER", 21, 1, ReadWrite>,
+      Field<"UART0", 22, 1, ReadWrite>,
+      Field<"UART1", 23, 1, ReadWrite>,
+      Field<"USBCTRL", 24, 1, ReadWrite>,
+    ], "Watchdog select. If a bit is set then the watchdog will reset this peripheral when the watchdog fires.">,
+    Register<"RESET_DONE", 0x8, 32, [
+      Field<"ADC", 0, 1, Read>,
+      Field<"BUSCTRL", 1, 1, Read>,
+      Field<"DMA", 2, 1, Read>,
+      Field<"I2C0", 3, 1, Read>,
+      Field<"I2C1", 4, 1, Read>,
+      Field<"IO_BANK0", 5, 1, Read>,
+      Field<"IO_QSPI", 6, 1, Read>,
+      Field<"JTAG", 7, 1, Read>,
+      Field<"PADS_BANK0", 8, 1, Read>,
+      Field<"PADS_QSPI", 9, 1, Read>,
+      Field<"PIO0", 10, 1, Read>,
+      Field<"PIO1", 11, 1, Read>,
+      Field<"PLL_SYS", 12, 1, Read>,
+      Field<"PLL_USB", 13, 1, Read>,
+      Field<"PWM", 14, 1, Read>,
+      Field<"RTC", 15, 1, Read>,
+      Field<"SPI0", 16, 1, Read>,
+      Field<"SPI1", 17, 1, Read>,
+      Field<"SYSCFG", 18, 1, Read>,
+      Field<"SYSINFO", 19, 1, Read>,
+      Field<"TBMAN", 20, 1, Read>,
+      Field<"TIMER", 21, 1, Read>,
+      Field<"UART0", 22, 1, Read>,
+      Field<"UART1", 23, 1, Read>,
+      Field<"USBCTRL", 24, 1, Read>,
+    ], "Reset done. If a bit is set then a reset done signal has been returned by the peripheral. This indicates that the peripheral's registers are ready to be accessed.">,
+  ];
+}
+
+class RESETSInstance<string Name, int Base> : PeripheralInstance<Name, Base, RESETSPeripheral>;
+def RESETS : RESETSInstance<"RESETS", 0x4000c000>;
+
+#endif // _PERIPHERALS_RESETS_TD

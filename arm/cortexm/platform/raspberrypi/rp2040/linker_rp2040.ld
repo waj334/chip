@@ -1,7 +1,7 @@
 MEMORY
 {
- FLASH (rx)  : ORIGIN = 0x10000000, LENGTH = 2M   /* External QSPI XIP Flash */
- SRAM  (rwx) : ORIGIN = 0x20000000, LENGTH = 264K /* On-chip SRAM */
+ FLASH (rx)  : ORIGIN = 0x0010000000, LENGTH = 2M   /* External QSPI XIP Flash */
+ SRAM  (rwx) : ORIGIN = 0x0020000000, LENGTH = 264K /* On-chip striped + banked SRAM */
 #ifdef EXTRA_MEMORY_REGIONS
  EXTRA_MEMORY_REGIONS
 #endif
@@ -25,8 +25,27 @@ REGION_ALIAS("RAM",   RAM_REGION);
 REGION_ALIAS("HEAP",  HEAP_REGION);
 REGION_ALIAS("STACK", STACK_REGION);
 
-/* Place the 256-byte stage-2 XIP bootloader at 0x10000000 before .isr_vector (0x10000100). */
-#define PRE_TEXT_SECTIONS KEEP(*(.boot2)) . = ALIGN(256);
+SECTIONS
+{
+	.flash (NOLOAD) : ALIGN(32)
+	{
+		__flash_start = .;
+		KEEP(*(.flash))
+		KEEP(*(.flash.*))
+		. = ALIGN(32);
+		__flash_end = .;
+	} > FLASH
+
+	.sram (NOLOAD) : ALIGN(32)
+	{
+		__sram_start = .;
+		KEEP(*(.sram))
+		KEEP(*(.sram.*))
+		. = ALIGN(32);
+		__sram_end = .;
+	} > SRAM
+}
 
 __stack_size = 8K;
+#define PRE_TEXT_SECTIONS KEEP(*(.boot2)) . = ALIGN(256);
 #include <program.ld>

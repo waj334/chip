@@ -11,7 +11,85 @@ include "arm/cortexm/registers.td"
 include "arm/cortexm/variant.td"
 include "arm/family.td"
 
+// Peripheral definitions under peripherals/ are generated from RP2040.svd
+// (pico-sdk src/rp2040/hardware_regs) by tbdef-gen.
+include "peripherals/adc.td"
+include "peripherals/busctrl.td"
+include "peripherals/clocks.td"
+include "peripherals/dma.td"
+include "peripherals/i2c0.td"
+include "peripherals/io_bank0.td"
+include "peripherals/io_qspi.td"
+include "peripherals/pads_bank0.td"
+include "peripherals/pads_qspi.td"
+include "peripherals/pio0.td"
+include "peripherals/pll_sys.td"
+include "peripherals/ppb.td"
+include "peripherals/psm.td"
+include "peripherals/pwm.td"
+include "peripherals/resets.td"
+include "peripherals/rosc.td"
+include "peripherals/rtc.td"
+include "peripherals/sio.td"
+include "peripherals/spi0.td"
+include "peripherals/ssi.td"
+include "peripherals/syscfg.td"
+include "peripherals/sysinfo.td"
+include "peripherals/tbman.td"
+include "peripherals/timer.td"
+include "peripherals/uart0.td"
+include "peripherals/usb.td"
+include "peripherals/usb_device_dpram.td"
+include "peripherals/virtual.td"
+include "peripherals/vreg_and_chip_reset.td"
+include "peripherals/watchdog.td"
+include "peripherals/xip_ctrl.td"
+include "peripherals/xosc.td"
+
+defvar peripherals = [
+  ADCPeripheral,
+  BUSCTRLPeripheral,
+  CLOCKSPeripheral,
+  DMAPeripheral,
+  I2C0Peripheral,
+  IO_BANK0Peripheral,
+  IO_QSPIPeripheral,
+  PADS_BANK0Peripheral,
+  PADS_QSPIPeripheral,
+  PIO0Peripheral,
+  PLL_SYSPeripheral,
+  PPBPeripheral,
+  PSMPeripheral,
+  PWMPeripheral,
+  RESETSPeripheral,
+  ROSCPeripheral,
+  RTCPeripheral,
+  SIOPeripheral,
+  SPI0Peripheral,
+  SSIPeripheral,
+  SYSCFGPeripheral,
+  SYSINFOPeripheral,
+  TBMANPeripheral,
+  TIMERPeripheral,
+  UART0Peripheral,
+  USBPeripheral,
+  USB_DEVICE_DPRAMPeripheral,
+  VIRTUALPeripheral,
+  VREG_AND_CHIP_RESETPeripheral,
+  WATCHDOGPeripheral,
+  XIP_CTRLPeripheral,
+  XOSCPeripheral,
+];
+
+
 defvar tags = [ "raspberrypi", "rp2", "rp2040" ];
+
+// Indexable instance tables (generated as <pkg>.Instances).
+def UARTInstances : PeripheralGroup<[ UART0, UART1 ]>;
+def SPIInstances  : PeripheralGroup<[ SPI0, SPI1 ]>;
+def I2CInstances  : PeripheralGroup<[ I2C0, I2C1 ]>;
+def PIOInstances  : PeripheralGroup<[ PIO0, PIO1 ]>;
+def PLLInstances  : PeripheralGroup<[ PLL_SYS, PLL_USB ]>;
 
 def FLASH : FlashMemoryRange<"FLASH", 0x10000000, MB<2>, true, ReadOnly, "External QSPI XIP Flash">;
 def SRAM  : MemoryRange<"SRAM", 0x20000000, KB<264>, true, ReadWrite, "On-chip striped + banked SRAM">;
@@ -58,15 +136,19 @@ def RP2040Flash : FlashConfig {
   let uf2FamilyID = 0xe48bff56;
 }
 
-defvar allVariants = [
-    CortexMVariant<"RP2040", memories, interrupts, KB<8>, tags,
-        "Raspberry Pi RP2040 (2x Cortex-M0+)", FLASH, SRAM, SRAM, SRAM,
-        RP2040Flash, 2>,
-];
+def RP2040Variant : ARMv6MVariant<"RP2040", memories, interrupts, KB<8>, tags,
+    "Raspberry Pi RP2040 (2x Cortex-M0+)", FLASH, SRAM, SRAM, SRAM,
+    RP2040Flash, 2> {
+  // The 256-byte stage-2 XIP bootloader must sit at 0x10000000, before
+  // .isr_vector (0x10000100).
+  let linkerDefines = [ "PRE_TEXT_SECTIONS KEEP(*(.boot2)) . = ALIGN(256);" ];
+}
+
+defvar allVariants = [ RP2040Variant ];
 
 def RP2040 : Series<"RP2040", CortexM0Plus> {
   let variants = allVariants;
-  let peripheralTypes = [];
+  let peripheralTypes = peripherals;
   let runtimePackages = [
       "pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/def"
   ];

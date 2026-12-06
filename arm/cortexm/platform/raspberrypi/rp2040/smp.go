@@ -9,6 +9,7 @@ import (
 	"volatile"
 
 	"pkg.si-go.dev/chip/arm/cortexm"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/sio"
 )
 
 //sigo:extern __isr_vector
@@ -26,9 +27,14 @@ const (
 
 var pendingIPIReason [2]uint32
 
+// sioReg returns the SIO register at byte offset off.
+func sioReg(off uintptr) *uint32 {
+	return (*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(sio.Sio)) + off))
+}
+
 //sigo:export archCoreID runtime.archCoreID
 func archCoreID() uint32 {
-	return volatile.LoadUint32(regPtr(SIOBase, 0x000))
+	return volatile.LoadUint32(sioReg(0x000))
 }
 
 // archSpinLock acquires hardware spinlock SIO.SPINLOCK[id] (0..15).
@@ -37,7 +43,7 @@ func archCoreID() uint32 {
 //
 //sigo:export archSpinLock runtime.archSpinLock
 func archSpinLock(id uint32) {
-	lockReg := regPtr(SIOBase, sioSpinlock0Off+uintptr(id&31)*4)
+	lockReg := sioReg(sioSpinlock0Off+uintptr(id&31)*4)
 	for volatile.LoadUint32(lockReg) == 0 {
 	}
 	cortexm.DMB()
@@ -46,31 +52,31 @@ func archSpinLock(id uint32) {
 //sigo:export archSpinUnlock runtime.archSpinUnlock
 func archSpinUnlock(id uint32) {
 	cortexm.DMB()
-	lockReg := regPtr(SIOBase, sioSpinlock0Off+uintptr(id&31)*4)
+	lockReg := sioReg(sioSpinlock0Off+uintptr(id&31)*4)
 	volatile.StoreUint32(lockReg, 1)
 	cortexm.DSB()
 	cortexm.SEV()
 }
 
 func fifoDrain() {
-	for (volatile.LoadUint32(regPtr(SIOBase, sioFifoStOff)) & sioFifoStVLD) != 0 {
-		_ = volatile.LoadUint32(regPtr(SIOBase, sioFifoRdOff))
+	for (volatile.LoadUint32(sioReg(sioFifoStOff)) & sioFifoStVLD) != 0 {
+		_ = volatile.LoadUint32(sioReg(sioFifoRdOff))
 	}
-	volatile.StoreUint32(regPtr(SIOBase, sioFifoStOff), 0xFF)
+	volatile.StoreUint32(sioReg(sioFifoStOff), 0xFF)
 }
 
 func fifoWriteBlocking(v uint32) {
-	for (volatile.LoadUint32(regPtr(SIOBase, sioFifoStOff)) & sioFifoStRDY) == 0 {
+	for (volatile.LoadUint32(sioReg(sioFifoStOff)) & sioFifoStRDY) == 0 {
 	}
-	volatile.StoreUint32(regPtr(SIOBase, sioFifoWrOff), v)
+	volatile.StoreUint32(sioReg(sioFifoWrOff), v)
 	cortexm.SEV()
 }
 
 func fifoReadBlocking() uint32 {
-	for (volatile.LoadUint32(regPtr(SIOBase, sioFifoStOff)) & sioFifoStVLD) == 0 {
+	for (volatile.LoadUint32(sioReg(sioFifoStOff)) & sioFifoStVLD) == 0 {
 		cortexm.WFE()
 	}
-	return volatile.LoadUint32(regPtr(SIOBase, sioFifoRdOff))
+	return volatile.LoadUint32(sioReg(sioFifoRdOff))
 }
 
 // startSecondaryCores executes the RP2040 Bootrom FIFO launch handshake to boot
@@ -80,7 +86,7 @@ func fifoReadBlocking() uint32 {
 func startSecondaryCores() {
 	// Release any residual hardware spinlocks before launching Core 1.
 	for i := uintptr(0); i < 32; i++ {
-		volatile.StoreUint32(regPtr(SIOBase, sioSpinlock0Off+i*4), 1)
+		volatile.StoreUint32(sioReg(sioSpinlock0Off+i*4), 1)
 	}
 
 	vtor := uint32(uintptr(unsafe.Pointer(&__isr_vector)))
@@ -106,15 +112,15 @@ func startSecondaryCores() {
 
 	// Enable Core 0's SIO FIFO receive interrupt for cross-core IPIs.
 	fifoDrain()
-	IrqSioProc0.SetPriority(0x80)
-	IrqSioProc0.Enable()
+	IrqSioIrqProc0.SetPriority(0x80)
+	IrqSioIrqProc0.Enable()
 }
 
 //sigo:export secondaryCorePostInit cortexm.secondaryCorePostInit
 func secondaryCorePostInit() {
 	fifoDrain()
-	IrqSioProc1.SetPriority(0x80)
-	IrqSioProc1.Enable()
+	IrqSioIrqProc1.SetPriority(0x80)
+	IrqSioIrqProc1.Enable()
 }
 
 //sigo:export archWakeCore runtime.archWakeCore
@@ -132,8 +138,8 @@ func archWakeCore(core uint32, reason uint32) {
 			break
 		}
 	}
-	if (volatile.LoadUint32(regPtr(SIOBase, sioFifoStOff)) & sioFifoStRDY) != 0 {
-		volatile.StoreUint32(regPtr(SIOBase, sioFifoWrOff), reason)
+	if (volatile.LoadUint32(sioReg(sioFifoStOff)) & sioFifoStRDY) != 0 {
+		volatile.StoreUint32(sioReg(sioFifoWrOff), reason)
 	}
 	cortexm.SEV()
 }
@@ -141,10 +147,10 @@ func archWakeCore(core uint32, reason uint32) {
 //sigo:interrupt sioIrqProc0Handler SioIrqProc0Handler
 func sioIrqProc0Handler() {
 	var fifoBits uint32
-	for (volatile.LoadUint32(regPtr(SIOBase, sioFifoStOff)) & sioFifoStVLD) != 0 {
-		fifoBits |= volatile.LoadUint32(regPtr(SIOBase, sioFifoRdOff))
+	for (volatile.LoadUint32(sioReg(sioFifoStOff)) & sioFifoStVLD) != 0 {
+		fifoBits |= volatile.LoadUint32(sioReg(sioFifoRdOff))
 	}
-	volatile.StoreUint32(regPtr(SIOBase, sioFifoStOff), 0xFF)
+	volatile.StoreUint32(sioReg(sioFifoStOff), 0xFF)
 	sw := atomic.SwapUint32(&pendingIPIReason[0], 0)
 	cortexm.HandleIPI(fifoBits | sw)
 }
@@ -152,10 +158,10 @@ func sioIrqProc0Handler() {
 //sigo:interrupt sioIrqProc1Handler SioIrqProc1Handler
 func sioIrqProc1Handler() {
 	var fifoBits uint32
-	for (volatile.LoadUint32(regPtr(SIOBase, sioFifoStOff)) & sioFifoStVLD) != 0 {
-		fifoBits |= volatile.LoadUint32(regPtr(SIOBase, sioFifoRdOff))
+	for (volatile.LoadUint32(sioReg(sioFifoStOff)) & sioFifoStVLD) != 0 {
+		fifoBits |= volatile.LoadUint32(sioReg(sioFifoRdOff))
 	}
-	volatile.StoreUint32(regPtr(SIOBase, sioFifoStOff), 0xFF)
+	volatile.StoreUint32(sioReg(sioFifoStOff), 0xFF)
 	sw := atomic.SwapUint32(&pendingIPIReason[1], 0)
 	cortexm.HandleIPI(fifoBits | sw)
 }

@@ -1,5 +1,4 @@
 .syntax unified
-.cpu cortex-m0plus
 .thumb
 
 .section .text.DefaultHandler
@@ -17,7 +16,7 @@ DefaultHandler:
 .endm
 
 .section .isr_vector, "a", %progbits
-.align 8
+.balign  256
 .global  __isr_vector
 __isr_vector:
     .long __stack
@@ -36,64 +35,63 @@ __isr_vector:
     .long 0
     .long PendSvHandler
     .long SysTickHandler
+    .long TimerIrq0Handler
+    .long TimerIrq1Handler
+    .long TimerIrq2Handler
+    .long TimerIrq3Handler
+    .long PwmIrqWrapHandler
+    .long UsbctrlIrqHandler
+    .long XipIrqHandler
+    .long Pio0Irq0Handler
+    .long Pio0Irq1Handler
+    .long Pio1Irq0Handler
+    .long Pio1Irq1Handler
+    .long DmaIrq0Handler
+    .long DmaIrq1Handler
+    .long IoIrqBank0Handler
+    .long IoIrqQspiHandler
+    .long SioIrqProc0Handler
+    .long SioIrqProc1Handler
+    .long ClocksIrqHandler
+    .long Spi0IrqHandler
+    .long Spi1IrqHandler
+    .long Uart0IrqHandler
+    .long Uart1IrqHandler
+    .long AdcIrqFifoHandler
+    .long I2c0IrqHandler
+    .long I2c1IrqHandler
+    .long RtcIrqHandler
 
-    // RP2040 external interrupts 0..25
-    .long TimerIrq0Handler    // 0
-    .long TimerIrq1Handler    // 1
-    .long TimerIrq2Handler    // 2
-    .long TimerIrq3Handler    // 3
-    .long PwmIrqWrapHandler   // 4
-    .long UsbctrlIrqHandler   // 5
-    .long XipIrqHandler       // 6
-    .long Pio0Irq0Handler     // 7
-    .long Pio0Irq1Handler     // 8
-    .long Pio1Irq0Handler     // 9
-    .long Pio1Irq1Handler     // 10
-    .long DmaIrq0Handler      // 11
-    .long DmaIrq1Handler      // 12
-    .long IoIrqBank0Handler   // 13
-    .long IoIrqQspiHandler    // 14
-    .long SioIrqProc0Handler  // 15
-    .long SioIrqProc1Handler  // 16
-    .long ClocksIrqHandler    // 17
-    .long Spi0IrqHandler      // 18
-    .long Spi1IrqHandler      // 19
-    .long Uart0IrqHandler     // 20
-    .long Uart1IrqHandler     // 21
-    .long AdcIrqFifoHandler   // 22
-    .long I2c0IrqHandler      // 23
-    .long I2c1IrqHandler      // 24
-    .long RtcIrqHandler       // 25
+    IRQ ResetHandler             // Reset Vector, invoked on Power up and warm reset.
+    IRQ NmiHandler               // Non maskable Interrupt, cannot be stopped or preempted.
+    IRQ HardfaultHandler         // Hard Fault, all classes of Fault.
+    IRQ SvCallHandler            // System Service Call via SVC instruction.
+    IRQ PendSvHandler            // Pendable request for system service.
+    IRQ SysTickHandler           // System Tick Timer.
+    IRQ TimerIrq0Handler         // Timer alarm 0
+    IRQ TimerIrq1Handler         // Timer alarm 1
+    IRQ TimerIrq2Handler         // Timer alarm 2
+    IRQ TimerIrq3Handler         // Timer alarm 3
+    IRQ PwmIrqWrapHandler        // PWM wrap
+    IRQ UsbctrlIrqHandler        // USB controller
+    IRQ XipIrqHandler            // XIP SSI
+    IRQ Pio0Irq0Handler          // PIO0 IRQ 0
+    IRQ Pio0Irq1Handler          // PIO0 IRQ 1
+    IRQ Pio1Irq0Handler          // PIO1 IRQ 0
+    IRQ Pio1Irq1Handler          // PIO1 IRQ 1
+    IRQ DmaIrq0Handler           // DMA channel IRQ 0
+    IRQ DmaIrq1Handler           // DMA channel IRQ 1
+    IRQ IoIrqBank0Handler        // GPIO Bank 0
+    IRQ IoIrqQspiHandler         // QSPI GPIO
+    IRQ SioIrqProc0Handler       // SIO FIFO IRQ for Core 0
+    IRQ SioIrqProc1Handler       // SIO FIFO IRQ for Core 1
+    IRQ ClocksIrqHandler         // Clocks
+    IRQ Spi0IrqHandler           // SPI0
+    IRQ Spi1IrqHandler           // SPI1
+    IRQ Uart0IrqHandler          // UART0
+    IRQ Uart1IrqHandler          // UART1
+    IRQ AdcIrqFifoHandler        // ADC FIFO
+    IRQ I2c0IrqHandler           // I2C0
+    IRQ I2c1IrqHandler           // I2C1
+    IRQ RtcIrqHandler            // RTC
 
-    IRQ ResetHandler
-    IRQ NmiHandler
-    IRQ HardfaultHandler
-    IRQ SvCallHandler
-    IRQ PendSvHandler
-    IRQ SysTickHandler
-    IRQ TimerIrq0Handler
-    IRQ TimerIrq1Handler
-    IRQ TimerIrq2Handler
-    IRQ TimerIrq3Handler
-    IRQ PwmIrqWrapHandler
-    IRQ UsbctrlIrqHandler
-    IRQ XipIrqHandler
-    IRQ Pio0Irq0Handler
-    IRQ Pio0Irq1Handler
-    IRQ Pio1Irq0Handler
-    IRQ Pio1Irq1Handler
-    IRQ DmaIrq0Handler
-    IRQ DmaIrq1Handler
-    IRQ IoIrqBank0Handler
-    IRQ IoIrqQspiHandler
-    IRQ SioIrqProc0Handler
-    IRQ SioIrqProc1Handler
-    IRQ ClocksIrqHandler
-    IRQ Spi0IrqHandler
-    IRQ Spi1IrqHandler
-    IRQ Uart0IrqHandler
-    IRQ Uart1IrqHandler
-    IRQ AdcIrqFifoHandler
-    IRQ I2c0IrqHandler
-    IRQ I2c1IrqHandler
-    IRQ RtcIrqHandler

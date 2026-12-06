@@ -9,164 +9,185 @@ import (
 	"volatile"
 
 	"pkg.si-go.dev/chip/arm/cortexm"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/clocks"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/pll_sys"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/psm"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/resets"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/sio"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/timer"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/watchdog"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/xosc"
 )
 
+// Atomic register aliases available on every APB/AHB peripheral.
 const (
 	RegAliasXOR uintptr = 0x1000
 	RegAliasSET uintptr = 0x2000
 	RegAliasCLR uintptr = 0x3000
-
-	ClocksBase   uintptr = 0x40008000
-	ResetsBase   uintptr = 0x4000C000
-	PSMBase      uintptr = 0x40010000
-	IOBank0Base  uintptr = 0x40014000
-	PadsBank0Base uintptr = 0x4001C000
-	XOSCBase     uintptr = 0x40024000
-	PLLSysBase   uintptr = 0x40028000
-	PLLUSBBase   uintptr = 0x4002C000
-	TimerBase    uintptr = 0x40054000
-	WatchdogBase uintptr = 0x40058000
-	SIOBase      uintptr = 0xD0000000
-
-	ResetBitIOBank0   uint32 = 1 << 5
-	ResetBitPadsBank0 uint32 = 1 << 8
-	ResetBitPLLSys    uint32 = 1 << 12
-	ResetBitPLLUSB    uint32 = 1 << 13
-	ResetBitTimer     uint32 = 1 << 21
-	ResetBitUART0     uint32 = 1 << 22
-	ResetBitUART1     uint32 = 1 << 23
-	ResetBitUSBCTRL   uint32 = 1 << 24
-
-	// Default Raspberry Pi Pico onboard LED GPIO pin.
-	DefaultLEDPin uint8 = 25
 )
 
-func regPtr(base, off uintptr) *uint32 {
-	return (*uint32)(unsafe.Pointer(base + off))
+// Peripheral reset masks for ResetPeripheral / UnresetPeripheral.
+const (
+	ResetBitADC       = resets.RegisterResetFieldAdcMask
+	ResetBitDMA       = resets.RegisterResetFieldDmaMask
+	ResetBitI2C0      = resets.RegisterResetFieldI2c0Mask
+	ResetBitI2C1      = resets.RegisterResetFieldI2c1Mask
+	ResetBitIOBank0   = resets.RegisterResetFieldIobank0Mask
+	ResetBitPadsBank0 = resets.RegisterResetFieldPadsbank0Mask
+	ResetBitPIO0      = resets.RegisterResetFieldPio0Mask
+	ResetBitPIO1      = resets.RegisterResetFieldPio1Mask
+	ResetBitPLLSys    = resets.RegisterResetFieldPllsysMask
+	ResetBitPLLUSB    = resets.RegisterResetFieldPllusbMask
+	ResetBitPWM       = resets.RegisterResetFieldPwmMask
+	ResetBitRTC       = resets.RegisterResetFieldRtcMask
+	ResetBitSPI0      = resets.RegisterResetFieldSpi0Mask
+	ResetBitSPI1      = resets.RegisterResetFieldSpi1Mask
+	ResetBitSysinfo   = resets.RegisterResetFieldSysinfoMask
+	ResetBitTimer     = resets.RegisterResetFieldTimerMask
+	ResetBitUART0     = resets.RegisterResetFieldUart0Mask
+	ResetBitUART1     = resets.RegisterResetFieldUart1Mask
+	ResetBitUSBCTRL   = resets.RegisterResetFieldUsbctrlMask
+)
+
+const (
+	// XOSCFrequencyHz is the crystal fitted on Raspberry Pi reference designs.
+	XOSCFrequencyHz = 12_000_000
+	// SysFrequencyHz is clk_sys (and clk_peri) after postinit: PLL_SYS 1500 MHz / 6 / 2.
+	SysFrequencyHz = 125_000_000
+	// USBFrequencyHz is clk_usb / clk_adc after postinit: PLL_USB 1200 MHz / 5 / 5.
+	USBFrequencyHz = 48_000_000
+	// PeriFrequencyHz is the clock feeding UART and SPI.
+	PeriFrequencyHz = SysFrequencyHz
+	// RTCFrequencyHz is clk_rtc after postinit: clk_usb / 1024.
+	RTCFrequencyHz = USBFrequencyHz / 1024
+)
+
+// Alias returns ptr offset into one of the SET/CLR/XOR register aliases.
+func Alias[T any](ptr *T, alias uintptr) *uint32 {
+	return (*uint32)(unsafe.Pointer(uintptr(unsafe.Pointer(ptr)) + alias))
 }
 
-// UnresetPeripheral releases resetMask in RESETS.RESET and waits for RESET_DONE.
-func UnresetPeripheral(resetMask uint32) {
-	volatile.StoreUint32(regPtr(ResetsBase+RegAliasCLR, 0x00), resetMask)
-	for (volatile.LoadUint32(regPtr(ResetsBase, 0x08)) & resetMask) != resetMask {
-	}
-}
-
-// ResetPeripheral pulses RESETS.RESET for resetMask and waits for RESET_DONE.
-func ResetPeripheral(resetMask uint32) {
-	volatile.StoreUint32(regPtr(ResetsBase+RegAliasSET, 0x00), resetMask)
+// ResetPeripheral asserts then releases the reset for every block in mask.
+func ResetPeripheral(mask uint32) {
+	volatile.StoreUint32(Alias(&resets.Resets.Reset, RegAliasSET), mask)
 	cortexm.DSB()
-	UnresetPeripheral(resetMask)
+	UnresetPeripheral(mask)
 }
 
-func initPLL(pllBase uintptr, resetBit uint32, refDiv, fbDiv, postDiv1, postDiv2 uint32) {
-	ResetPeripheral(resetBit)
-
-	// Load reference divider and feedback multiplier.
-	volatile.StoreUint32(regPtr(pllBase, 0x00), refDiv)
-	volatile.StoreUint32(regPtr(pllBase, 0x08), fbDiv)
-
-	// Power up VCO + main PLL (clear PD bit 0 and VCOPD bit 5).
-	volatile.StoreUint32(regPtr(pllBase+RegAliasCLR, 0x04), (1<<0)|(1<<5))
-
-	// Wait for PLL lock (CS bit 31).
-	for (volatile.LoadUint32(regPtr(pllBase, 0x00)) & (1 << 31)) == 0 {
+// UnresetPeripheral releases the reset for every block in mask and waits for RESET_DONE.
+func UnresetPeripheral(mask uint32) {
+	volatile.StoreUint32(Alias(&resets.Resets.Reset, RegAliasCLR), mask)
+	for resets.Resets.Resetdone.Load()&mask != mask {
 	}
-
-	// Configure post-dividers and power them on (clear POSTDIVPD bit 3).
-	volatile.StoreUint32(regPtr(pllBase, 0x0C), (postDiv1<<16)|(postDiv2<<12))
-	volatile.StoreUint32(regPtr(pllBase+RegAliasCLR, 0x04), 1<<3)
 }
 
+// pllConfig describes one PLL: out = 12 MHz / refdiv * fbdiv / postdiv1 / postdiv2.
+type pllConfig struct {
+	resetMask          uint32
+	refdiv             uint8
+	fbdiv              uint16
+	postdiv1, postdiv2 uint8
+}
+
+func initPLLs(cfgs [2]pllConfig) {
+	for i, cfg := range cfgs {
+		pll := pll_sys.Instances[i]
+		ResetPeripheral(cfg.resetMask)
+		pll.Cs.SetRefdiv(cfg.refdiv)
+		pll.Fbdivint.SetFbdivint(cfg.fbdiv)
+		// Power up the main PLL and VCO, then wait for lock.
+		pll.Pwr.SetPd(false)
+		pll.Pwr.SetVcopd(false)
+		for !pll.Cs.GetLock() {
+		}
+		pll.Prim.SetPostdiv1(cfg.postdiv1)
+		pll.Prim.SetPostdiv2(cfg.postdiv2)
+		pll.Pwr.SetPostdivpd(false)
+	}
+}
+
+// postinit brings the clock tree up to the Raspberry Pi SDK defaults:
+// clk_ref = XOSC 12 MHz, clk_sys = clk_peri = 125 MHz, clk_usb = clk_adc =
+// 48 MHz, clk_rtc = 46875 Hz, and a 1 MHz tick for TIMER and the watchdog.
+//
 //sigo:export _postinit
 func postinit() {
-	// 1. Start 12 MHz crystal oscillator (XOSC).
-	volatile.StoreUint32(regPtr(XOSCBase, 0x0C), 47)         // ~1 ms startup delay
-	volatile.StoreUint32(regPtr(XOSCBase, 0x00), 0x00FABAA0) // ENABLE + 1_15MHZ
-	for (volatile.LoadUint32(regPtr(XOSCBase, 0x04)) & (1 << 31)) == 0 {
+	c := clocks.Clocks
+
+	// 1. Start the 12 MHz crystal oscillator (~1 ms startup delay).
+	xosc.Xosc.Startup.SetDelay(47)
+	xosc.Xosc.Ctrl.SetFreqrange(xosc.RegisterCtrlFieldFreqrangeEnum1_15mhz)
+	xosc.Xosc.Ctrl.SetEnable(xosc.RegisterCtrlFieldEnableEnumEnable)
+	for !xosc.Xosc.Status.GetStable() {
 	}
 
-	// 2. Switch clk_sys cleanly onto clk_ref before reconfiguring PLL_SYS.
-	volatile.StoreUint32(regPtr(ClocksBase+RegAliasCLR, 0x3C), 0x3)
-	for (volatile.LoadUint32(regPtr(ClocksBase, 0x44)) & 0x1) == 0 {
+	// 2. Move clk_sys and clk_ref onto glitchless sources before touching the PLLs.
+	c.Clksysctrl.SetSrc(clocks.RegisterClksysctrlFieldSrcEnumClk_ref)
+	for c.Clksysselected.Load()&0x1 == 0 {
+	}
+	c.Clkrefctrl.SetSrc(clocks.RegisterClkrefctrlFieldSrcEnumRosc_clksrc_ph)
+	for c.Clkrefselected.Load()&0x1 == 0 {
 	}
 
-	// 3. Switch clk_ref to XOSC (12 MHz, SRC = 0x2).
-	volatile.StoreUint32(regPtr(ClocksBase, 0x30), 0x2)
-	for (volatile.LoadUint32(regPtr(ClocksBase, 0x38)) & (1 << 2)) == 0 {
-	}
-	volatile.StoreUint32(regPtr(ClocksBase, 0x34), 1<<8)
+	// 3. PLL_SYS = 12 MHz * 125 / 6 / 2 = 125 MHz, PLL_USB = 12 MHz * 100 / 5 / 5 = 48 MHz.
+	initPLLs([2]pllConfig{
+		{resetMask: ResetBitPLLSys, refdiv: 1, fbdiv: 125, postdiv1: 6, postdiv2: 2},
+		{resetMask: ResetBitPLLUSB, refdiv: 1, fbdiv: 100, postdiv1: 5, postdiv2: 5},
+	})
 
-	// 4. Configure PLL_SYS = 125 MHz (12 MHz * 125 / 6 / 2) and PLL_USB = 48 MHz (12 MHz * 100 / 5 / 5).
-	initPLL(PLLSysBase, ResetBitPLLSys, 1, 125, 6, 2)
-	initPLL(PLLUSBBase, ResetBitPLLUSB, 1, 100, 5, 5)
-
-	// 5. Switch clk_sys to PLL_SYS (125 MHz: AUXSRC = 0, SRC = 1).
-	volatile.StoreUint32(regPtr(ClocksBase, 0x40), 1<<8)
-	volatile.StoreUint32(regPtr(ClocksBase, 0x3C), 0x1)
-	for (volatile.LoadUint32(regPtr(ClocksBase, 0x44)) & (1 << 1)) == 0 {
+	// 4. clk_ref = XOSC / 1.
+	c.Clkrefdiv.SetInt(1)
+	c.Clkrefctrl.SetSrc(clocks.RegisterClkrefctrlFieldSrcEnumXosc_clksrc)
+	for c.Clkrefselected.Load()&(1<<2) == 0 {
 	}
 
-	// 6. Enable clk_usb = 48 MHz (PLL_USB, AUXSRC = 0, ENABLE = bit 11).
-	volatile.StoreUint32(regPtr(ClocksBase, 0x58), 1<<8)
-	volatile.StoreUint32(regPtr(ClocksBase, 0x54), 1<<11)
+	// 5. clk_sys = PLL_SYS / 1 via the aux mux.
+	c.Clksysdiv.SetInt(1)
+	c.Clksysdiv.SetFrac(0)
+	c.Clksysctrl.SetAuxsrc(clocks.RegisterClksysctrlFieldAuxsrcEnumClksrc_pll_sys)
+	c.Clksysctrl.SetSrc(clocks.RegisterClksysctrlFieldSrcEnumClksrc_clk_sys_aux)
+	for c.Clksysselected.Load()&(1<<1) == 0 {
+	}
 
-	// 7. Enable clk_peri = 125 MHz (clk_sys, AUXSRC = 0, ENABLE = bit 11).
-	volatile.StoreUint32(regPtr(ClocksBase, 0x48), 1<<11)
+	// 6. clk_peri = clk_sys; clk_usb = clk_adc = PLL_USB; clk_rtc = PLL_USB / 1024.
+	c.Clkperictrl.SetEnable(false)
+	c.Clkperictrl.SetAuxsrc(clocks.RegisterClkperictrlFieldAuxsrcEnumClk_sys)
+	c.Clkperictrl.SetEnable(true)
 
-	// 8. Enable 1 MHz watchdog tick (12 cycles of 12 MHz clk_ref) so TIMER ticks at 1 us.
-	volatile.StoreUint32(regPtr(WatchdogBase, 0x2C), (1<<9)|12)
+	c.Clkusbctrl.SetEnable(false)
+	c.Clkusbdiv.SetInt(1)
+	c.Clkusbctrl.SetAuxsrc(clocks.RegisterClkusbctrlFieldAuxsrcEnumClksrc_pll_usb)
+	c.Clkusbctrl.SetEnable(true)
 
-	// 9. Unreset GPIO banks and 64-bit microsecond timer.
+	c.Clkadcctrl.SetEnable(false)
+	c.Clkadcdiv.SetInt(1)
+	c.Clkadcctrl.SetAuxsrc(clocks.RegisterClkadcctrlFieldAuxsrcEnumClksrc_pll_usb)
+	c.Clkadcctrl.SetEnable(true)
+
+	c.Clkrtcctrl.SetEnable(false)
+	c.Clkrtcdiv.SetInt(USBFrequencyHz / RTCFrequencyHz)
+	c.Clkrtcdiv.SetFrac(0)
+	c.Clkrtcctrl.SetAuxsrc(clocks.RegisterClkrtcctrlFieldAuxsrcEnumClksrc_pll_usb)
+	c.Clkrtcctrl.SetEnable(true)
+
+	// 7. 1 MHz tick (clk_ref / 12) for TIMER and the watchdog.
+	watchdog.Watchdog.Tick.SetCycles(XOSCFrequencyHz / 1_000_000)
+	watchdog.Watchdog.Tick.SetEnable(true)
+
+	// 8. Bring GPIO and the microsecond timer out of reset.
 	UnresetPeripheral(ResetBitIOBank0 | ResetBitPadsBank0 | ResetBitTimer)
 
-	cortexm.SysTickFrequency = 125_000_000
+	cortexm.SysTickFrequency = SysFrequencyHz
 }
 
-// HardwareCoreID returns 0 on Core 0 and 1 on Core 1 via single-cycle SIO.CPUID.
+// HardwareCoreID returns 0 on Core 0 and 1 on Core 1.
 func HardwareCoreID() uint32 {
-	return volatile.LoadUint32(regPtr(SIOBase, 0x000))
+	return sio.Sio.Cpuid.Load()
 }
 
-// Micros returns the current 32-bit microsecond timestamp from TIMER.TIMERAWL.
+// Micros returns the low 32 bits of the free-running TIMER microsecond counter.
 func Micros() uint32 {
-	return volatile.LoadUint32(regPtr(TimerBase, 0x28))
-}
-
-// SetPinOutput configures GPIO pin (0..29) for SIO software-controlled output.
-func SetPinOutput(pin uint8) {
-	if pin >= 30 {
-		return
-	}
-	mask := uint32(1) << pin
-	volatile.StoreUint32(regPtr(SIOBase, 0x028), mask) // GPIO_OE_CLR
-	volatile.StoreUint32(regPtr(SIOBase, 0x018), mask) // GPIO_OUT_CLR
-	// IO_BANK0 GPIOx_CTRL (+0x04 + 8*pin): FUNCSEL = 5 (SIO).
-	volatile.StoreUint32(regPtr(IOBank0Base, uintptr(pin)*8+0x04), 5)
-	// PADS_BANK0 GPIOx (+0x04 + 4*pin): clear OD (bit 7), enable IE (bit 6), 4mA drive (1<<4).
-	volatile.StoreUint32(regPtr(PadsBank0Base, uintptr(pin)*4+0x04), (1<<6)|(1<<4))
-	volatile.StoreUint32(regPtr(SIOBase, 0x024), mask) // GPIO_OE_SET
-}
-
-// WritePin drives GPIO pin high or low via single-cycle SIO.
-func WritePin(pin uint8, high bool) {
-	if pin >= 30 {
-		return
-	}
-	mask := uint32(1) << pin
-	if high {
-		volatile.StoreUint32(regPtr(SIOBase, 0x014), mask)
-	} else {
-		volatile.StoreUint32(regPtr(SIOBase, 0x018), mask)
-	}
-}
-
-// TogglePin toggles GPIO pin atomically via SIO.GPIO_OUT_XOR.
-func TogglePin(pin uint8) {
-	if pin >= 30 {
-		return
-	}
-	volatile.StoreUint32(regPtr(SIOBase, 0x01C), uint32(1)<<pin)
+	return timer.Timer.Timerawl.Load()
 }
 
 // ResetUSBBoot halts Core 1 cleanly and invokes the RP2040 Bootrom's
@@ -176,12 +197,12 @@ func ResetUSBBoot(usbActivityPinMask, disableInterfaceMask uint32) {
 	cortexm.DisableInterrupts()
 
 	// Reset Core 1 back into its Bootrom sleep loop via PSM.FRCE_OFF bit 16 (PROC1).
-	const psmProc1Bit uint32 = 1 << 16
-	volatile.StoreUint32(regPtr(PSMBase+RegAliasSET, 0x04), psmProc1Bit)
+	const psmProc1Bit = psm.RegisterFrceoffFieldProc1Mask
+	volatile.StoreUint32(Alias(&psm.Psm.Frceoff, RegAliasSET), psmProc1Bit)
 	for i := 0; i < 64; i++ {
 		asm.Inline(`nop`)
 	}
-	volatile.StoreUint32(regPtr(PSMBase+RegAliasCLR, 0x04), psmProc1Bit)
+	volatile.StoreUint32(Alias(&psm.Psm.Frceoff, RegAliasCLR), psmProc1Bit)
 	cortexm.DSB()
 
 	// Bootrom header at 0x00000014 holds uint16 pointer to rom_func_table, and

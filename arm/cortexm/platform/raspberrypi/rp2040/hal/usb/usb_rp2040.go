@@ -165,8 +165,8 @@ func (c *DeviceController) Start() error {
 	volatile.StoreUint32(usbReg(regSieCtrl), sieCtrlEp0Int1Buf)
 	volatile.StoreUint32(usbReg(regInte), intBuffStatus|intBusReset|intSetupReq)
 
-	rp2040.IrqUsbctrl.SetPriority(0x80)
-	rp2040.IrqUsbctrl.Enable()
+	rp2040.IrqUsbctrlIrq.SetPriority(0x80)
+	rp2040.IrqUsbctrlIrq.Enable()
 
 	// Present Full-Speed D+ pullup to host.
 	volatile.StoreUint32(usbRegSet(regSieCtrl), sieCtrlPullupEn)
@@ -174,7 +174,7 @@ func (c *DeviceController) Start() error {
 }
 
 func (c *DeviceController) Stop() {
-	rp2040.IrqUsbctrl.Disable()
+	rp2040.IrqUsbctrlIrq.Disable()
 	volatile.StoreUint32(usbRegClr(regSieCtrl), sieCtrlPullupEn)
 	volatile.StoreUint32(usbReg(regInte), 0)
 	volatile.StoreUint32(usbReg(regMainCtrl), 0)
