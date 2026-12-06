@@ -106,6 +106,7 @@ const (
 	offADDR      = 0x0c
 	offINSTR     = 0x10
 	offPINCTRL   = 0x14
+	offINPUTSYNC = 0x038
 	offGPIOBASE  = 0x168
 
 	execSideEn      = 1 << 30
@@ -185,6 +186,27 @@ func (p PIO) SetGPIOBase(base uint8) error {
 	p.ensureInit()
 	volatile.StoreUint32(p.reg(offGPIOBASE), uint32(base))
 	return nil
+}
+
+// SetInputSyncBypass bypasses (or restores) the two-flip-flop input
+// synchronizer on GPIO gp for this block. Bypassing removes two clk_sys
+// cycles of input delay, as fast synchronous inputs such as SPI data need,
+// at the risk of sampling a metastable level.
+func (p PIO) SetInputSyncBypass(gp pin.Pin, bypass bool) {
+	p.ensureInit()
+	base := volatile.LoadUint32(p.reg(offGPIOBASE)) & 0x10
+	if uint32(gp) < base || uint32(gp)-base >= 32 {
+		return
+	}
+	mask := uint32(1) << (uint32(gp) - base)
+	state := lock.Lock()
+	r := p.reg(offINPUTSYNC)
+	if bypass {
+		volatile.StoreUint32(r, volatile.LoadUint32(r)|mask)
+	} else {
+		volatile.StoreUint32(r, volatile.LoadUint32(r)&^mask)
+	}
+	lock.Unlock(state)
 }
 
 // InitPin routes GPIO gp to this block.
