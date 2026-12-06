@@ -1,0 +1,50 @@
+//go:build esp32c3
+
+// Package rng reads the ESP32-C3 hardware random number generator. Its
+// output is truly random while the RF subsystem or the SAR ADC runs (their
+// noise feeds it); otherwise it mixes only internal noise sources and is
+// suitable for seeding, not for keys.
+package rng
+
+import (
+	"unsafe"
+	"volatile"
+
+	corerng "pkg.si-go.dev/chip/core/hal/rng"
+	"pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3"
+)
+
+const rngData = 0x6002_60B0
+
+type _rng struct{}
+
+// RNG is the hardware generator.
+var RNG = &_rng{}
+
+var _ corerng.RNG = RNG
+
+var last uint64
+
+// Uint32 returns 32 random bits. Consecutive reads are spaced by at least
+// the generator's refill time (16 APB cycles at 80 MHz).
+func (r *_rng) Uint32() uint32 {
+	for esp32c3.Ticks() == last {
+	}
+	last = esp32c3.Ticks()
+	return volatile.LoadUint32((*uint32)(unsafe.Pointer(uintptr(rngData))))
+}
+
+func (r *_rng) Uint64() uint64 {
+	return uint64(r.Uint32())<<32 | uint64(r.Uint32())
+}
+
+// Read fills p with random bytes.
+func (r *_rng) Read(p []byte) (int, error) {
+	for i := 0; i < len(p); i += 4 {
+		v := r.Uint32()
+		for j := 0; j < 4 && i+j < len(p); j++ {
+			p[i+j] = byte(v >> (8 * j))
+		}
+	}
+	return len(p), nil
+}

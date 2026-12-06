@@ -1,0 +1,551 @@
+#ifndef _PERIPHERALS_SENSITIVE_TD
+#define _PERIPHERALS_SENSITIVE_TD
+
+include "base.td"
+
+def SENSITIVEPeripheral : PeripheralType<"SENSITIVE", "SENSITIVE Peripheral"> {
+  let accessWidth = 32;
+  let registers = [
+    Register<"ROM_TABLE_LOCK", 0x0, 32, [
+      Field<"ROM_TABLE_LOCK", 0, 1, ReadWrite, "rom_table_lock">,
+    ], "SENSITIVE_ROM_TABLE_LOCK_REG">,
+    Register<"ROM_TABLE", 0x4, 32, [
+      Field<"ROM_TABLE", 0, 32, ReadWrite, "rom_table">,
+    ], "SENSITIVE_ROM_TABLE_REG">,
+    Register<"PRIVILEGE_MODE_SEL_LOCK", 0x8, 32, [
+      Field<"PRIVILEGE_MODE_SEL_LOCK", 0, 1, ReadWrite, "privilege_mode_sel_lock">,
+    ], "SENSITIVE_PRIVILEGE_MODE_SEL_LOCK_REG">,
+    Register<"PRIVILEGE_MODE_SEL", 0xc, 32, [
+      Field<"PRIVILEGE_MODE_SEL", 0, 1, ReadWrite, "privilege_mode_sel">,
+    ], "SENSITIVE_PRIVILEGE_MODE_SEL_REG">,
+    Register<"APB_PERIPHERAL_ACCESS_0", 0x10, 32, [
+      Field<"APB_PERIPHERAL_ACCESS_LOCK", 0, 1, ReadWrite, "apb_peripheral_access_lock">,
+    ], "SENSITIVE_APB_PERIPHERAL_ACCESS_0_REG">,
+    Register<"APB_PERIPHERAL_ACCESS_1", 0x14, 32, [
+      Field<"APB_PERIPHERAL_ACCESS_SPLIT_BURST", 0, 1, ReadWrite, "apb_peripheral_access_split_burst">,
+    ], "SENSITIVE_APB_PERIPHERAL_ACCESS_1_REG">,
+    Register<"INTERNAL_SRAM_USAGE_0", 0x18, 32, [
+      Field<"INTERNAL_SRAM_USAGE_LOCK", 0, 1, ReadWrite, "internal_sram_usage_lock">,
+    ], "SENSITIVE_INTERNAL_SRAM_USAGE_0_REG">,
+    Register<"INTERNAL_SRAM_USAGE_1", 0x1c, 32, [
+      Field<"INTERNAL_SRAM_USAGE_CPU_CACHE", 0, 1, ReadWrite, "internal_sram_usage_cpu_cache">,
+      Field<"INTERNAL_SRAM_USAGE_CPU_SRAM", 1, 3, ReadWrite, "internal_sram_usage_cpu_sram">,
+    ], "SENSITIVE_INTERNAL_SRAM_USAGE_1_REG">,
+    Register<"INTERNAL_SRAM_USAGE_3", 0x20, 32, [
+      Field<"INTERNAL_SRAM_USAGE_MAC_DUMP_SRAM", 0, 3, ReadWrite, "internal_sram_usage_mac_dump_sram">,
+      Field<"INTERNAL_SRAM_ALLOC_MAC_DUMP", 3, 1, ReadWrite, "internal_sram_alloc_mac_dump">,
+    ], "SENSITIVE_INTERNAL_SRAM_USAGE_3_REG">,
+    Register<"INTERNAL_SRAM_USAGE_4", 0x24, 32, [
+      Field<"INTERNAL_SRAM_USAGE_LOG_SRAM", 0, 1, ReadWrite, "internal_sram_usage_log_sram">,
+    ], "SENSITIVE_INTERNAL_SRAM_USAGE_4_REG">,
+    Register<"CACHE_TAG_ACCESS_0", 0x28, 32, [
+      Field<"CACHE_TAG_ACCESS_LOCK", 0, 1, ReadWrite, "cache_tag_access_lock">,
+    ], "SENSITIVE_CACHE_TAG_ACCESS_0_REG">,
+    Register<"CACHE_TAG_ACCESS_1", 0x2c, 32, [
+      Field<"PRO_I_TAG_RD_ACS", 0, 1, ReadWrite, "pro_i_tag_rd_acs">,
+      Field<"PRO_I_TAG_WR_ACS", 1, 1, ReadWrite, "pro_i_tag_wr_acs">,
+      Field<"PRO_D_TAG_RD_ACS", 2, 1, ReadWrite, "pro_d_tag_rd_acs">,
+      Field<"PRO_D_TAG_WR_ACS", 3, 1, ReadWrite, "pro_d_tag_wr_acs">,
+    ], "SENSITIVE_CACHE_TAG_ACCESS_1_REG">,
+    Register<"CACHE_MMU_ACCESS_0", 0x30, 32, [
+      Field<"CACHE_MMU_ACCESS_LOCK", 0, 1, ReadWrite, "cache_mmu_access_lock">,
+    ], "SENSITIVE_CACHE_MMU_ACCESS_0_REG">,
+    Register<"CACHE_MMU_ACCESS_1", 0x34, 32, [
+      Field<"PRO_MMU_RD_ACS", 0, 1, ReadWrite, "pro_mmu_rd_acs">,
+      Field<"PRO_MMU_WR_ACS", 1, 1, ReadWrite, "pro_mmu_wr_acs">,
+    ], "SENSITIVE_CACHE_MMU_ACCESS_1_REG">,
+    Register<"DMA_APBPERI_SPI2_PMS_CONSTRAIN_0", 0x38, 32, [
+      Field<"DMA_APBPERI_SPI2_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "dma_apbperi_spi2_pms_constrain_lock">,
+    ], "SENSITIVE_DMA_APBPERI_SPI2_PMS_CONSTRAIN_0_REG">,
+    Register<"DMA_APBPERI_SPI2_PMS_CONSTRAIN_1", 0x3c, 32, [
+      Field<"DMA_APBPERI_SPI2_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_0", 0, 2, ReadWrite, "dma_apbperi_spi2_pms_constrain_sram_world_0_pms_0">,
+      Field<"DMA_APBPERI_SPI2_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_1", 2, 2, ReadWrite, "dma_apbperi_spi2_pms_constrain_sram_world_0_pms_1">,
+      Field<"DMA_APBPERI_SPI2_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_2", 4, 2, ReadWrite, "dma_apbperi_spi2_pms_constrain_sram_world_0_pms_2">,
+      Field<"DMA_APBPERI_SPI2_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_3", 6, 2, ReadWrite, "dma_apbperi_spi2_pms_constrain_sram_world_0_pms_3">,
+      Field<"DMA_APBPERI_SPI2_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_0", 12, 2, ReadWrite, "dma_apbperi_spi2_pms_constrain_sram_world_1_pms_0">,
+      Field<"DMA_APBPERI_SPI2_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_1", 14, 2, ReadWrite, "dma_apbperi_spi2_pms_constrain_sram_world_1_pms_1">,
+      Field<"DMA_APBPERI_SPI2_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_2", 16, 2, ReadWrite, "dma_apbperi_spi2_pms_constrain_sram_world_1_pms_2">,
+      Field<"DMA_APBPERI_SPI2_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_3", 18, 2, ReadWrite, "dma_apbperi_spi2_pms_constrain_sram_world_1_pms_3">,
+    ], "SENSITIVE_DMA_APBPERI_SPI2_PMS_CONSTRAIN_1_REG">,
+    Register<"DMA_APBPERI_UCHI0_PMS_CONSTRAIN_0", 0x40, 32, [
+      Field<"DMA_APBPERI_UCHI0_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "dma_apbperi_uchi0_pms_constrain_lock">,
+    ], "SENSITIVE_DMA_APBPERI_UCHI0_PMS_CONSTRAIN_0_REG">,
+    Register<"DMA_APBPERI_UCHI0_PMS_CONSTRAIN_1", 0x44, 32, [
+      Field<"DMA_APBPERI_UCHI0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_0", 0, 2, ReadWrite, "dma_apbperi_uchi0_pms_constrain_sram_world_0_pms_0">,
+      Field<"DMA_APBPERI_UCHI0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_1", 2, 2, ReadWrite, "dma_apbperi_uchi0_pms_constrain_sram_world_0_pms_1">,
+      Field<"DMA_APBPERI_UCHI0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_2", 4, 2, ReadWrite, "dma_apbperi_uchi0_pms_constrain_sram_world_0_pms_2">,
+      Field<"DMA_APBPERI_UCHI0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_3", 6, 2, ReadWrite, "dma_apbperi_uchi0_pms_constrain_sram_world_0_pms_3">,
+      Field<"DMA_APBPERI_UCHI0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_0", 12, 2, ReadWrite, "dma_apbperi_uchi0_pms_constrain_sram_world_1_pms_0">,
+      Field<"DMA_APBPERI_UCHI0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_1", 14, 2, ReadWrite, "dma_apbperi_uchi0_pms_constrain_sram_world_1_pms_1">,
+      Field<"DMA_APBPERI_UCHI0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_2", 16, 2, ReadWrite, "dma_apbperi_uchi0_pms_constrain_sram_world_1_pms_2">,
+      Field<"DMA_APBPERI_UCHI0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_3", 18, 2, ReadWrite, "dma_apbperi_uchi0_pms_constrain_sram_world_1_pms_3">,
+    ], "SENSITIVE_DMA_APBPERI_UCHI0_PMS_CONSTRAIN_1_REG">,
+    Register<"DMA_APBPERI_I2S0_PMS_CONSTRAIN_0", 0x48, 32, [
+      Field<"DMA_APBPERI_I2S0_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "dma_apbperi_i2s0_pms_constrain_lock">,
+    ], "SENSITIVE_DMA_APBPERI_I2S0_PMS_CONSTRAIN_0_REG">,
+    Register<"DMA_APBPERI_I2S0_PMS_CONSTRAIN_1", 0x4c, 32, [
+      Field<"DMA_APBPERI_I2S0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_0", 0, 2, ReadWrite, "dma_apbperi_i2s0_pms_constrain_sram_world_0_pms_0">,
+      Field<"DMA_APBPERI_I2S0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_1", 2, 2, ReadWrite, "dma_apbperi_i2s0_pms_constrain_sram_world_0_pms_1">,
+      Field<"DMA_APBPERI_I2S0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_2", 4, 2, ReadWrite, "dma_apbperi_i2s0_pms_constrain_sram_world_0_pms_2">,
+      Field<"DMA_APBPERI_I2S0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_3", 6, 2, ReadWrite, "dma_apbperi_i2s0_pms_constrain_sram_world_0_pms_3">,
+      Field<"DMA_APBPERI_I2S0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_0", 12, 2, ReadWrite, "dma_apbperi_i2s0_pms_constrain_sram_world_1_pms_0">,
+      Field<"DMA_APBPERI_I2S0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_1", 14, 2, ReadWrite, "dma_apbperi_i2s0_pms_constrain_sram_world_1_pms_1">,
+      Field<"DMA_APBPERI_I2S0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_2", 16, 2, ReadWrite, "dma_apbperi_i2s0_pms_constrain_sram_world_1_pms_2">,
+      Field<"DMA_APBPERI_I2S0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_3", 18, 2, ReadWrite, "dma_apbperi_i2s0_pms_constrain_sram_world_1_pms_3">,
+    ], "SENSITIVE_DMA_APBPERI_I2S0_PMS_CONSTRAIN_1_REG">,
+    Register<"DMA_APBPERI_MAC_PMS_CONSTRAIN_0", 0x50, 32, [
+      Field<"DMA_APBPERI_MAC_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "dma_apbperi_mac_pms_constrain_lock">,
+    ], "SENSITIVE_DMA_APBPERI_MAC_PMS_CONSTRAIN_0_REG">,
+    Register<"DMA_APBPERI_MAC_PMS_CONSTRAIN_1", 0x54, 32, [
+      Field<"DMA_APBPERI_MAC_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_0", 0, 2, ReadWrite, "dma_apbperi_mac_pms_constrain_sram_world_0_pms_0">,
+      Field<"DMA_APBPERI_MAC_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_1", 2, 2, ReadWrite, "dma_apbperi_mac_pms_constrain_sram_world_0_pms_1">,
+      Field<"DMA_APBPERI_MAC_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_2", 4, 2, ReadWrite, "dma_apbperi_mac_pms_constrain_sram_world_0_pms_2">,
+      Field<"DMA_APBPERI_MAC_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_3", 6, 2, ReadWrite, "dma_apbperi_mac_pms_constrain_sram_world_0_pms_3">,
+      Field<"DMA_APBPERI_MAC_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_0", 12, 2, ReadWrite, "dma_apbperi_mac_pms_constrain_sram_world_1_pms_0">,
+      Field<"DMA_APBPERI_MAC_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_1", 14, 2, ReadWrite, "dma_apbperi_mac_pms_constrain_sram_world_1_pms_1">,
+      Field<"DMA_APBPERI_MAC_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_2", 16, 2, ReadWrite, "dma_apbperi_mac_pms_constrain_sram_world_1_pms_2">,
+      Field<"DMA_APBPERI_MAC_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_3", 18, 2, ReadWrite, "dma_apbperi_mac_pms_constrain_sram_world_1_pms_3">,
+    ], "SENSITIVE_DMA_APBPERI_MAC_PMS_CONSTRAIN_1_REG">,
+    Register<"DMA_APBPERI_BACKUP_PMS_CONSTRAIN_0", 0x58, 32, [
+      Field<"DMA_APBPERI_BACKUP_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "dma_apbperi_backup_pms_constrain_lock">,
+    ], "SENSITIVE_DMA_APBPERI_BACKUP_PMS_CONSTRAIN_0_REG">,
+    Register<"DMA_APBPERI_BACKUP_PMS_CONSTRAIN_1", 0x5c, 32, [
+      Field<"DMA_APBPERI_BACKUP_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_0", 0, 2, ReadWrite, "dma_apbperi_backup_pms_constrain_sram_world_0_pms_0">,
+      Field<"DMA_APBPERI_BACKUP_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_1", 2, 2, ReadWrite, "dma_apbperi_backup_pms_constrain_sram_world_0_pms_1">,
+      Field<"DMA_APBPERI_BACKUP_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_2", 4, 2, ReadWrite, "dma_apbperi_backup_pms_constrain_sram_world_0_pms_2">,
+      Field<"DMA_APBPERI_BACKUP_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_3", 6, 2, ReadWrite, "dma_apbperi_backup_pms_constrain_sram_world_0_pms_3">,
+      Field<"DMA_APBPERI_BACKUP_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_0", 12, 2, ReadWrite, "dma_apbperi_backup_pms_constrain_sram_world_1_pms_0">,
+      Field<"DMA_APBPERI_BACKUP_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_1", 14, 2, ReadWrite, "dma_apbperi_backup_pms_constrain_sram_world_1_pms_1">,
+      Field<"DMA_APBPERI_BACKUP_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_2", 16, 2, ReadWrite, "dma_apbperi_backup_pms_constrain_sram_world_1_pms_2">,
+      Field<"DMA_APBPERI_BACKUP_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_3", 18, 2, ReadWrite, "dma_apbperi_backup_pms_constrain_sram_world_1_pms_3">,
+    ], "SENSITIVE_DMA_APBPERI_BACKUP_PMS_CONSTRAIN_1_REG">,
+    Register<"DMA_APBPERI_LC_PMS_CONSTRAIN_0", 0x60, 32, [
+      Field<"DMA_APBPERI_LC_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "dma_apbperi_lc_pms_constrain_lock">,
+    ], "SENSITIVE_DMA_APBPERI_LC_PMS_CONSTRAIN_0_REG">,
+    Register<"DMA_APBPERI_LC_PMS_CONSTRAIN_1", 0x64, 32, [
+      Field<"DMA_APBPERI_LC_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_0", 0, 2, ReadWrite, "dma_apbperi_lc_pms_constrain_sram_world_0_pms_0">,
+      Field<"DMA_APBPERI_LC_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_1", 2, 2, ReadWrite, "dma_apbperi_lc_pms_constrain_sram_world_0_pms_1">,
+      Field<"DMA_APBPERI_LC_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_2", 4, 2, ReadWrite, "dma_apbperi_lc_pms_constrain_sram_world_0_pms_2">,
+      Field<"DMA_APBPERI_LC_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_3", 6, 2, ReadWrite, "dma_apbperi_lc_pms_constrain_sram_world_0_pms_3">,
+      Field<"DMA_APBPERI_LC_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_0", 12, 2, ReadWrite, "dma_apbperi_lc_pms_constrain_sram_world_1_pms_0">,
+      Field<"DMA_APBPERI_LC_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_1", 14, 2, ReadWrite, "dma_apbperi_lc_pms_constrain_sram_world_1_pms_1">,
+      Field<"DMA_APBPERI_LC_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_2", 16, 2, ReadWrite, "dma_apbperi_lc_pms_constrain_sram_world_1_pms_2">,
+      Field<"DMA_APBPERI_LC_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_3", 18, 2, ReadWrite, "dma_apbperi_lc_pms_constrain_sram_world_1_pms_3">,
+    ], "SENSITIVE_DMA_APBPERI_LC_PMS_CONSTRAIN_1_REG">,
+    Register<"DMA_APBPERI_AES_PMS_CONSTRAIN_0", 0x68, 32, [
+      Field<"DMA_APBPERI_AES_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "dma_apbperi_aes_pms_constrain_lock">,
+    ], "SENSITIVE_DMA_APBPERI_AES_PMS_CONSTRAIN_0_REG">,
+    Register<"DMA_APBPERI_AES_PMS_CONSTRAIN_1", 0x6c, 32, [
+      Field<"DMA_APBPERI_AES_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_0", 0, 2, ReadWrite, "dma_apbperi_aes_pms_constrain_sram_world_0_pms_0">,
+      Field<"DMA_APBPERI_AES_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_1", 2, 2, ReadWrite, "dma_apbperi_aes_pms_constrain_sram_world_0_pms_1">,
+      Field<"DMA_APBPERI_AES_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_2", 4, 2, ReadWrite, "dma_apbperi_aes_pms_constrain_sram_world_0_pms_2">,
+      Field<"DMA_APBPERI_AES_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_3", 6, 2, ReadWrite, "dma_apbperi_aes_pms_constrain_sram_world_0_pms_3">,
+      Field<"DMA_APBPERI_AES_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_0", 12, 2, ReadWrite, "dma_apbperi_aes_pms_constrain_sram_world_1_pms_0">,
+      Field<"DMA_APBPERI_AES_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_1", 14, 2, ReadWrite, "dma_apbperi_aes_pms_constrain_sram_world_1_pms_1">,
+      Field<"DMA_APBPERI_AES_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_2", 16, 2, ReadWrite, "dma_apbperi_aes_pms_constrain_sram_world_1_pms_2">,
+      Field<"DMA_APBPERI_AES_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_3", 18, 2, ReadWrite, "dma_apbperi_aes_pms_constrain_sram_world_1_pms_3">,
+    ], "SENSITIVE_DMA_APBPERI_AES_PMS_CONSTRAIN_1_REG">,
+    Register<"DMA_APBPERI_SHA_PMS_CONSTRAIN_0", 0x70, 32, [
+      Field<"DMA_APBPERI_SHA_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "dma_apbperi_sha_pms_constrain_lock">,
+    ], "SENSITIVE_DMA_APBPERI_SHA_PMS_CONSTRAIN_0_REG">,
+    Register<"DMA_APBPERI_SHA_PMS_CONSTRAIN_1", 0x74, 32, [
+      Field<"DMA_APBPERI_SHA_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_0", 0, 2, ReadWrite, "dma_apbperi_sha_pms_constrain_sram_world_0_pms_0">,
+      Field<"DMA_APBPERI_SHA_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_1", 2, 2, ReadWrite, "dma_apbperi_sha_pms_constrain_sram_world_0_pms_1">,
+      Field<"DMA_APBPERI_SHA_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_2", 4, 2, ReadWrite, "dma_apbperi_sha_pms_constrain_sram_world_0_pms_2">,
+      Field<"DMA_APBPERI_SHA_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_3", 6, 2, ReadWrite, "dma_apbperi_sha_pms_constrain_sram_world_0_pms_3">,
+      Field<"DMA_APBPERI_SHA_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_0", 12, 2, ReadWrite, "dma_apbperi_sha_pms_constrain_sram_world_1_pms_0">,
+      Field<"DMA_APBPERI_SHA_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_1", 14, 2, ReadWrite, "dma_apbperi_sha_pms_constrain_sram_world_1_pms_1">,
+      Field<"DMA_APBPERI_SHA_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_2", 16, 2, ReadWrite, "dma_apbperi_sha_pms_constrain_sram_world_1_pms_2">,
+      Field<"DMA_APBPERI_SHA_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_3", 18, 2, ReadWrite, "dma_apbperi_sha_pms_constrain_sram_world_1_pms_3">,
+    ], "SENSITIVE_DMA_APBPERI_SHA_PMS_CONSTRAIN_1_REG">,
+    Register<"DMA_APBPERI_ADC_DAC_PMS_CONSTRAIN_0", 0x78, 32, [
+      Field<"DMA_APBPERI_ADC_DAC_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "dma_apbperi_adc_dac_pms_constrain_lock">,
+    ], "SENSITIVE_DMA_APBPERI_ADC_DAC_PMS_CONSTRAIN_0_REG">,
+    Register<"DMA_APBPERI_ADC_DAC_PMS_CONSTRAIN_1", 0x7c, 32, [
+      Field<"DMA_APBPERI_ADC_DAC_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_0", 0, 2, ReadWrite, "dma_apbperi_adc_dac_pms_constrain_sram_world_0_pms_0">,
+      Field<"DMA_APBPERI_ADC_DAC_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_1", 2, 2, ReadWrite, "dma_apbperi_adc_dac_pms_constrain_sram_world_0_pms_1">,
+      Field<"DMA_APBPERI_ADC_DAC_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_2", 4, 2, ReadWrite, "dma_apbperi_adc_dac_pms_constrain_sram_world_0_pms_2">,
+      Field<"DMA_APBPERI_ADC_DAC_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_3", 6, 2, ReadWrite, "dma_apbperi_adc_dac_pms_constrain_sram_world_0_pms_3">,
+      Field<"DMA_APBPERI_ADC_DAC_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_0", 12, 2, ReadWrite, "dma_apbperi_adc_dac_pms_constrain_sram_world_1_pms_0">,
+      Field<"DMA_APBPERI_ADC_DAC_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_1", 14, 2, ReadWrite, "dma_apbperi_adc_dac_pms_constrain_sram_world_1_pms_1">,
+      Field<"DMA_APBPERI_ADC_DAC_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_2", 16, 2, ReadWrite, "dma_apbperi_adc_dac_pms_constrain_sram_world_1_pms_2">,
+      Field<"DMA_APBPERI_ADC_DAC_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_3", 18, 2, ReadWrite, "dma_apbperi_adc_dac_pms_constrain_sram_world_1_pms_3">,
+    ], "SENSITIVE_DMA_APBPERI_ADC_DAC_PMS_CONSTRAIN_1_REG">,
+    Register<"DMA_APBPERI_PMS_MONITOR_0", 0x80, 32, [
+      Field<"DMA_APBPERI_PMS_MONITOR_LOCK", 0, 1, ReadWrite, "dma_apbperi_pms_monitor_lock">,
+    ], "SENSITIVE_DMA_APBPERI_PMS_MONITOR_0_REG">,
+    Register<"DMA_APBPERI_PMS_MONITOR_1", 0x84, 32, [
+      Field<"DMA_APBPERI_PMS_MONITOR_VIOLATE_CLR", 0, 1, ReadWrite, "dma_apbperi_pms_monitor_violate_clr">,
+      Field<"DMA_APBPERI_PMS_MONITOR_VIOLATE_EN", 1, 1, ReadWrite, "dma_apbperi_pms_monitor_violate_en">,
+    ], "SENSITIVE_DMA_APBPERI_PMS_MONITOR_1_REG">,
+    Register<"DMA_APBPERI_PMS_MONITOR_2", 0x88, 32, [
+      Field<"DMA_APBPERI_PMS_MONITOR_VIOLATE_INTR", 0, 1, Read, "dma_apbperi_pms_monitor_violate_intr">,
+      Field<"DMA_APBPERI_PMS_MONITOR_VIOLATE_STATUS_WORLD", 1, 2, Read, "dma_apbperi_pms_monitor_violate_status_world">,
+      Field<"DMA_APBPERI_PMS_MONITOR_VIOLATE_STATUS_ADDR", 3, 24, Read, "dma_apbperi_pms_monitor_violate_status_addr">,
+    ], "SENSITIVE_DMA_APBPERI_PMS_MONITOR_2_REG">,
+    Register<"DMA_APBPERI_PMS_MONITOR_3", 0x8c, 32, [
+      Field<"DMA_APBPERI_PMS_MONITOR_VIOLATE_STATUS_WR", 0, 1, Read, "dma_apbperi_pms_monitor_violate_status_wr">,
+      Field<"DMA_APBPERI_PMS_MONITOR_VIOLATE_STATUS_BYTEEN", 1, 4, Read, "dma_apbperi_pms_monitor_violate_status_byteen">,
+    ], "SENSITIVE_DMA_APBPERI_PMS_MONITOR_3_REG">,
+    Register<"CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_0", 0x90, 32, [
+      Field<"CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_LOCK", 0, 1, ReadWrite, "core_x_iram0_dram0_dma_split_line_constrain_lock">,
+    ], "SENSITIVE_CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_0_REG">,
+    Register<"CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_1", 0x94, 32, [
+      Field<"CORE_X_IRAM0_DRAM0_DMA_SRAM_CATEGORY_0", 0, 2, ReadWrite, "core_x_iram0_dram0_dma_sram_category_0">,
+      Field<"CORE_X_IRAM0_DRAM0_DMA_SRAM_CATEGORY_1", 2, 2, ReadWrite, "core_x_iram0_dram0_dma_sram_category_1">,
+      Field<"CORE_X_IRAM0_DRAM0_DMA_SRAM_CATEGORY_2", 4, 2, ReadWrite, "core_x_iram0_dram0_dma_sram_category_2">,
+      Field<"CORE_X_IRAM0_DRAM0_DMA_SRAM_SPLITADDR", 14, 8, ReadWrite, "core_x_iram0_dram0_dma_sram_splitaddr">,
+    ], "SENSITIVE_CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_1_REG">,
+    Register<"CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_2", 0x98, 32, [
+      Field<"CORE_X_IRAM0_SRAM_LINE_0_CATEGORY_0", 0, 2, ReadWrite, "core_x_iram0_sram_line_0_category_0">,
+      Field<"CORE_X_IRAM0_SRAM_LINE_0_CATEGORY_1", 2, 2, ReadWrite, "core_x_iram0_sram_line_0_category_1">,
+      Field<"CORE_X_IRAM0_SRAM_LINE_0_CATEGORY_2", 4, 2, ReadWrite, "core_x_iram0_sram_line_0_category_2">,
+      Field<"CORE_X_IRAM0_SRAM_LINE_0_SPLITADDR", 14, 8, ReadWrite, "core_x_iram0_sram_line_0_splitaddr">,
+    ], "SENSITIVE_CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_2_REG">,
+    Register<"CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_3", 0x9c, 32, [
+      Field<"CORE_X_IRAM0_SRAM_LINE_1_CATEGORY_0", 0, 2, ReadWrite, "core_x_iram0_sram_line_1_category_0">,
+      Field<"CORE_X_IRAM0_SRAM_LINE_1_CATEGORY_1", 2, 2, ReadWrite, "core_x_iram0_sram_line_1_category_1">,
+      Field<"CORE_X_IRAM0_SRAM_LINE_1_CATEGORY_2", 4, 2, ReadWrite, "core_x_iram0_sram_line_1_category_2">,
+      Field<"CORE_X_IRAM0_SRAM_LINE_1_SPLITADDR", 14, 8, ReadWrite, "core_x_iram0_sram_line_1_splitaddr">,
+    ], "SENSITIVE_CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_3_REG">,
+    Register<"CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_4", 0xa0, 32, [
+      Field<"CORE_X_DRAM0_DMA_SRAM_LINE_0_CATEGORY_0", 0, 2, ReadWrite, "core_x_dram0_dma_sram_line_0_category_0">,
+      Field<"CORE_X_DRAM0_DMA_SRAM_LINE_0_CATEGORY_1", 2, 2, ReadWrite, "core_x_dram0_dma_sram_line_0_category_1">,
+      Field<"CORE_X_DRAM0_DMA_SRAM_LINE_0_CATEGORY_2", 4, 2, ReadWrite, "core_x_dram0_dma_sram_line_0_category_2">,
+      Field<"CORE_X_DRAM0_DMA_SRAM_LINE_0_SPLITADDR", 14, 8, ReadWrite, "core_x_dram0_dma_sram_line_0_splitaddr">,
+    ], "SENSITIVE_CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_4_REG">,
+    Register<"CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_5", 0xa4, 32, [
+      Field<"CORE_X_DRAM0_DMA_SRAM_LINE_1_CATEGORY_0", 0, 2, ReadWrite, "core_x_dram0_dma_sram_line_1_category_0">,
+      Field<"CORE_X_DRAM0_DMA_SRAM_LINE_1_CATEGORY_1", 2, 2, ReadWrite, "core_x_dram0_dma_sram_line_1_category_1">,
+      Field<"CORE_X_DRAM0_DMA_SRAM_LINE_1_CATEGORY_2", 4, 2, ReadWrite, "core_x_dram0_dma_sram_line_1_category_2">,
+      Field<"CORE_X_DRAM0_DMA_SRAM_LINE_1_SPLITADDR", 14, 8, ReadWrite, "core_x_dram0_dma_sram_line_1_splitaddr">,
+    ], "SENSITIVE_CORE_X_IRAM0_DRAM0_DMA_SPLIT_LINE_CONSTRAIN_5_REG">,
+    Register<"CORE_X_IRAM0_PMS_CONSTRAIN_0", 0xa8, 32, [
+      Field<"CORE_X_IRAM0_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "core_x_iram0_pms_constrain_lock">,
+    ], "SENSITIVE_CORE_X_IRAM0_PMS_CONSTRAIN_0_REG">,
+    Register<"CORE_X_IRAM0_PMS_CONSTRAIN_1", 0xac, 32, [
+      Field<"CORE_X_IRAM0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_0", 0, 3, ReadWrite, "core_x_iram0_pms_constrain_sram_world_1_pms_0">,
+      Field<"CORE_X_IRAM0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_1", 3, 3, ReadWrite, "core_x_iram0_pms_constrain_sram_world_1_pms_1">,
+      Field<"CORE_X_IRAM0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_2", 6, 3, ReadWrite, "core_x_iram0_pms_constrain_sram_world_1_pms_2">,
+      Field<"CORE_X_IRAM0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_3", 9, 3, ReadWrite, "core_x_iram0_pms_constrain_sram_world_1_pms_3">,
+      Field<"CORE_X_IRAM0_PMS_CONSTRAIN_SRAM_WORLD_1_CACHEDATAARRAY_PMS_0", 12, 3, ReadWrite, "core_x_iram0_pms_constrain_sram_world_1_cachedataarray_pms_0">,
+      Field<"CORE_X_IRAM0_PMS_CONSTRAIN_ROM_WORLD_1_PMS", 18, 3, ReadWrite, "core_x_iram0_pms_constrain_rom_world_1_pms">,
+    ], "SENSITIVE_CORE_X_IRAM0_PMS_CONSTRAIN_1_REG">,
+    Register<"CORE_X_IRAM0_PMS_CONSTRAIN_2", 0xb0, 32, [
+      Field<"CORE_X_IRAM0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_0", 0, 3, ReadWrite, "core_x_iram0_pms_constrain_sram_world_0_pms_0">,
+      Field<"CORE_X_IRAM0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_1", 3, 3, ReadWrite, "core_x_iram0_pms_constrain_sram_world_0_pms_1">,
+      Field<"CORE_X_IRAM0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_2", 6, 3, ReadWrite, "core_x_iram0_pms_constrain_sram_world_0_pms_2">,
+      Field<"CORE_X_IRAM0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_3", 9, 3, ReadWrite, "core_x_iram0_pms_constrain_sram_world_0_pms_3">,
+      Field<"CORE_X_IRAM0_PMS_CONSTRAIN_SRAM_WORLD_0_CACHEDATAARRAY_PMS_0", 12, 3, ReadWrite, "core_x_iram0_pms_constrain_sram_world_0_cachedataarray_pms_0">,
+      Field<"CORE_X_IRAM0_PMS_CONSTRAIN_ROM_WORLD_0_PMS", 18, 3, ReadWrite, "core_x_iram0_pms_constrain_rom_world_0_pms">,
+    ], "SENSITIVE_CORE_X_IRAM0_PMS_CONSTRAIN_2_REG">,
+    Register<"CORE_0_IRAM0_PMS_MONITOR_0", 0xb4, 32, [
+      Field<"CORE_0_IRAM0_PMS_MONITOR_LOCK", 0, 1, ReadWrite, "core_0_iram0_pms_monitor_lock">,
+    ], "SENSITIVE_CORE_0_IRAM0_PMS_MONITOR_0_REG">,
+    Register<"CORE_0_IRAM0_PMS_MONITOR_1", 0xb8, 32, [
+      Field<"CORE_0_IRAM0_PMS_MONITOR_VIOLATE_CLR", 0, 1, ReadWrite, "core_0_iram0_pms_monitor_violate_clr">,
+      Field<"CORE_0_IRAM0_PMS_MONITOR_VIOLATE_EN", 1, 1, ReadWrite, "core_0_iram0_pms_monitor_violate_en">,
+    ], "SENSITIVE_CORE_0_IRAM0_PMS_MONITOR_1_REG">,
+    Register<"CORE_0_IRAM0_PMS_MONITOR_2", 0xbc, 32, [
+      Field<"CORE_0_IRAM0_PMS_MONITOR_VIOLATE_INTR", 0, 1, Read, "core_0_iram0_pms_monitor_violate_intr">,
+      Field<"CORE_0_IRAM0_PMS_MONITOR_VIOLATE_STATUS_WR", 1, 1, Read, "core_0_iram0_pms_monitor_violate_status_wr">,
+      Field<"CORE_0_IRAM0_PMS_MONITOR_VIOLATE_STATUS_LOADSTORE", 2, 1, Read, "core_0_iram0_pms_monitor_violate_status_loadstore">,
+      Field<"CORE_0_IRAM0_PMS_MONITOR_VIOLATE_STATUS_WORLD", 3, 2, Read, "core_0_iram0_pms_monitor_violate_status_world">,
+      Field<"CORE_0_IRAM0_PMS_MONITOR_VIOLATE_STATUS_ADDR", 5, 24, Read, "core_0_iram0_pms_monitor_violate_status_addr">,
+    ], "SENSITIVE_CORE_0_IRAM0_PMS_MONITOR_2_REG">,
+    Register<"CORE_X_DRAM0_PMS_CONSTRAIN_0", 0xc0, 32, [
+      Field<"CORE_X_DRAM0_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "core_x_dram0_pms_constrain_lock">,
+    ], "SENSITIVE_CORE_X_DRAM0_PMS_CONSTRAIN_0_REG">,
+    Register<"CORE_X_DRAM0_PMS_CONSTRAIN_1", 0xc4, 32, [
+      Field<"CORE_X_DRAM0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_0", 0, 2, ReadWrite, "core_x_dram0_pms_constrain_sram_world_0_pms_0">,
+      Field<"CORE_X_DRAM0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_1", 2, 2, ReadWrite, "core_x_dram0_pms_constrain_sram_world_0_pms_1">,
+      Field<"CORE_X_DRAM0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_2", 4, 2, ReadWrite, "core_x_dram0_pms_constrain_sram_world_0_pms_2">,
+      Field<"CORE_X_DRAM0_PMS_CONSTRAIN_SRAM_WORLD_0_PMS_3", 6, 2, ReadWrite, "core_x_dram0_pms_constrain_sram_world_0_pms_3">,
+      Field<"CORE_X_DRAM0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_0", 12, 2, ReadWrite, "core_x_dram0_pms_constrain_sram_world_1_pms_0">,
+      Field<"CORE_X_DRAM0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_1", 14, 2, ReadWrite, "core_x_dram0_pms_constrain_sram_world_1_pms_1">,
+      Field<"CORE_X_DRAM0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_2", 16, 2, ReadWrite, "core_x_dram0_pms_constrain_sram_world_1_pms_2">,
+      Field<"CORE_X_DRAM0_PMS_CONSTRAIN_SRAM_WORLD_1_PMS_3", 18, 2, ReadWrite, "core_x_dram0_pms_constrain_sram_world_1_pms_3">,
+      Field<"CORE_X_DRAM0_PMS_CONSTRAIN_ROM_WORLD_0_PMS", 24, 2, ReadWrite, "core_x_dram0_pms_constrain_rom_world_0_pms">,
+      Field<"CORE_X_DRAM0_PMS_CONSTRAIN_ROM_WORLD_1_PMS", 26, 2, ReadWrite, "core_x_dram0_pms_constrain_rom_world_1_pms">,
+    ], "SENSITIVE_CORE_X_DRAM0_PMS_CONSTRAIN_1_REG">,
+    Register<"CORE_0_DRAM0_PMS_MONITOR_0", 0xc8, 32, [
+      Field<"CORE_0_DRAM0_PMS_MONITOR_LOCK", 0, 1, ReadWrite, "core_0_dram0_pms_monitor_lock">,
+    ], "SENSITIVE_CORE_0_DRAM0_PMS_MONITOR_0_REG">,
+    Register<"CORE_0_DRAM0_PMS_MONITOR_1", 0xcc, 32, [
+      Field<"CORE_0_DRAM0_PMS_MONITOR_VIOLATE_CLR", 0, 1, ReadWrite, "core_0_dram0_pms_monitor_violate_clr">,
+      Field<"CORE_0_DRAM0_PMS_MONITOR_VIOLATE_EN", 1, 1, ReadWrite, "core_0_dram0_pms_monitor_violate_en">,
+    ], "SENSITIVE_CORE_0_DRAM0_PMS_MONITOR_1_REG">,
+    Register<"CORE_0_DRAM0_PMS_MONITOR_2", 0xd0, 32, [
+      Field<"CORE_0_DRAM0_PMS_MONITOR_VIOLATE_INTR", 0, 1, Read, "core_0_dram0_pms_monitor_violate_intr">,
+      Field<"CORE_0_DRAM0_PMS_MONITOR_VIOLATE_STATUS_LOCK", 1, 1, Read, "core_0_dram0_pms_monitor_violate_status_lock">,
+      Field<"CORE_0_DRAM0_PMS_MONITOR_VIOLATE_STATUS_WORLD", 2, 2, Read, "core_0_dram0_pms_monitor_violate_status_world">,
+      Field<"CORE_0_DRAM0_PMS_MONITOR_VIOLATE_STATUS_ADDR", 4, 24, Read, "core_0_dram0_pms_monitor_violate_status_addr">,
+    ], "SENSITIVE_CORE_0_DRAM0_PMS_MONITOR_2_REG">,
+    Register<"CORE_0_DRAM0_PMS_MONITOR_3", 0xd4, 32, [
+      Field<"CORE_0_DRAM0_PMS_MONITOR_VIOLATE_STATUS_WR", 0, 1, Read, "core_0_dram0_pms_monitor_violate_status_wr">,
+      Field<"CORE_0_DRAM0_PMS_MONITOR_VIOLATE_STATUS_BYTEEN", 1, 4, Read, "core_0_dram0_pms_monitor_violate_status_byteen">,
+    ], "SENSITIVE_CORE_0_DRAM0_PMS_MONITOR_3_REG">,
+    Register<"CORE_0_PIF_PMS_CONSTRAIN_0", 0xd8, 32, [
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "core_0_pif_pms_constrain_lock">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_CONSTRAIN_0_REG">,
+    Register<"CORE_0_PIF_PMS_CONSTRAIN_1", 0xdc, 32, [
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_UART", 0, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_uart">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_G0SPI_1", 2, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_g0spi_1">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_G0SPI_0", 4, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_g0spi_0">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_GPIO", 6, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_gpio">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_FE2", 8, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_fe2">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_FE", 10, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_fe">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_TIMER", 12, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_timer">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_RTC", 14, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_rtc">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_IO_MUX", 16, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_io_mux">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_WDG", 18, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_wdg">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_MISC", 24, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_misc">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_I2C", 26, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_i2c">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_UART1", 30, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_uart1">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_CONSTRAIN_1_REG">,
+    Register<"CORE_0_PIF_PMS_CONSTRAIN_2", 0xe0, 32, [
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_BT", 0, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_bt">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_I2C_EXT0", 4, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_i2c_ext0">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_UHCI0", 6, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_uhci0">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_RMT", 10, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_rmt">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_LEDC", 16, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_ledc">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_BB", 22, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_bb">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_TIMERGROUP", 26, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_timergroup">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_TIMERGROUP1", 28, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_timergroup1">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_SYSTIMER", 30, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_systimer">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_CONSTRAIN_2_REG">,
+    Register<"CORE_0_PIF_PMS_CONSTRAIN_3", 0xe4, 32, [
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_SPI_2", 0, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_spi_2">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_APB_CTRL", 4, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_apb_ctrl">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_CAN", 10, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_can">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_I2S1", 14, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_i2s1">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_RWBT", 22, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_rwbt">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_WIFIMAC", 26, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_wifimac">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_PWR", 28, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_pwr">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_CONSTRAIN_3_REG">,
+    Register<"CORE_0_PIF_PMS_CONSTRAIN_4", 0xe8, 32, [
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_USB_WRAP", 2, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_usb_wrap">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_CRYPTO_PERI", 4, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_crypto_peri">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_CRYPTO_DMA", 6, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_crypto_dma">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_APB_ADC", 8, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_apb_adc">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_BT_PWR", 12, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_bt_pwr">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_USB_DEVICE", 14, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_usb_device">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_SYSTEM", 16, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_system">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_SENSITIVE", 18, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_sensitive">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_INTERRUPT", 20, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_interrupt">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_DMA_COPY", 22, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_dma_copy">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_CACHE_CONFIG", 24, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_cache_config">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_AD", 26, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_ad">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_DIO", 28, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_dio">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_0_WORLD_CONTROLLER", 30, 2, ReadWrite, "core_0_pif_pms_constrain_world_0_world_controller">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_CONSTRAIN_4_REG">,
+    Register<"CORE_0_PIF_PMS_CONSTRAIN_5", 0xec, 32, [
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_UART", 0, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_uart">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_G0SPI_1", 2, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_g0spi_1">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_G0SPI_0", 4, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_g0spi_0">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_GPIO", 6, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_gpio">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_FE2", 8, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_fe2">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_FE", 10, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_fe">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_TIMER", 12, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_timer">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_RTC", 14, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_rtc">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_IO_MUX", 16, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_io_mux">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_WDG", 18, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_wdg">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_MISC", 24, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_misc">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_I2C", 26, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_i2c">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_UART1", 30, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_uart1">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_CONSTRAIN_5_REG">,
+    Register<"CORE_0_PIF_PMS_CONSTRAIN_6", 0xf0, 32, [
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_BT", 0, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_bt">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_I2C_EXT0", 4, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_i2c_ext0">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_UHCI0", 6, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_uhci0">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_RMT", 10, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_rmt">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_LEDC", 16, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_ledc">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_BB", 22, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_bb">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_TIMERGROUP", 26, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_timergroup">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_TIMERGROUP1", 28, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_timergroup1">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_SYSTIMER", 30, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_systimer">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_CONSTRAIN_6_REG">,
+    Register<"CORE_0_PIF_PMS_CONSTRAIN_7", 0xf4, 32, [
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_SPI_2", 0, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_spi_2">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_APB_CTRL", 4, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_apb_ctrl">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_CAN", 10, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_can">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_I2S1", 14, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_i2s1">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_RWBT", 22, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_rwbt">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_WIFIMAC", 26, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_wifimac">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_PWR", 28, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_pwr">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_CONSTRAIN_7_REG">,
+    Register<"CORE_0_PIF_PMS_CONSTRAIN_8", 0xf8, 32, [
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_USB_WRAP", 2, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_usb_wrap">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_CRYPTO_PERI", 4, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_crypto_peri">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_CRYPTO_DMA", 6, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_crypto_dma">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_APB_ADC", 8, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_apb_adc">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_BT_PWR", 12, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_bt_pwr">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_USB_DEVICE", 14, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_usb_device">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_SYSTEM", 16, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_system">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_SENSITIVE", 18, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_sensitive">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_INTERRUPT", 20, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_interrupt">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_DMA_COPY", 22, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_dma_copy">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_CACHE_CONFIG", 24, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_cache_config">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_AD", 26, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_ad">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_DIO", 28, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_dio">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_WORLD_1_WORLD_CONTROLLER", 30, 2, ReadWrite, "core_0_pif_pms_constrain_world_1_world_controller">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_CONSTRAIN_8_REG">,
+    Register<"CORE_0_PIF_PMS_CONSTRAIN_9", 0xfc, 32, [
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_RTCFAST_SPLTADDR_WORLD_0", 0, 11, ReadWrite, "core_0_pif_pms_constrain_rtcfast_spltaddr_world_0">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_RTCFAST_SPLTADDR_WORLD_1", 11, 11, ReadWrite, "core_0_pif_pms_constrain_rtcfast_spltaddr_world_1">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_CONSTRAIN_9_REG">,
+    Register<"CORE_0_PIF_PMS_CONSTRAIN_10", 0x100, 32, [
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_RTCFAST_WORLD_0_L", 0, 3, ReadWrite, "core_0_pif_pms_constrain_rtcfast_world_0_l">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_RTCFAST_WORLD_0_H", 3, 3, ReadWrite, "core_0_pif_pms_constrain_rtcfast_world_0_h">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_RTCFAST_WORLD_1_L", 6, 3, ReadWrite, "core_0_pif_pms_constrain_rtcfast_world_1_l">,
+      Field<"CORE_0_PIF_PMS_CONSTRAIN_RTCFAST_WORLD_1_H", 9, 3, ReadWrite, "core_0_pif_pms_constrain_rtcfast_world_1_h">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_CONSTRAIN_10_REG">,
+    Register<"REGION_PMS_CONSTRAIN_0", 0x104, 32, [
+      Field<"REGION_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "region_pms_constrain_lock">,
+    ], "SENSITIVE_REGION_PMS_CONSTRAIN_0_REG">,
+    Register<"REGION_PMS_CONSTRAIN_1", 0x108, 32, [
+      Field<"REGION_PMS_CONSTRAIN_WORLD_0_AREA_0", 0, 2, ReadWrite, "region_pms_constrain_world_0_area_0">,
+      Field<"REGION_PMS_CONSTRAIN_WORLD_0_AREA_1", 2, 2, ReadWrite, "region_pms_constrain_world_0_area_1">,
+      Field<"REGION_PMS_CONSTRAIN_WORLD_0_AREA_2", 4, 2, ReadWrite, "region_pms_constrain_world_0_area_2">,
+      Field<"REGION_PMS_CONSTRAIN_WORLD_0_AREA_3", 6, 2, ReadWrite, "region_pms_constrain_world_0_area_3">,
+      Field<"REGION_PMS_CONSTRAIN_WORLD_0_AREA_4", 8, 2, ReadWrite, "region_pms_constrain_world_0_area_4">,
+      Field<"REGION_PMS_CONSTRAIN_WORLD_0_AREA_5", 10, 2, ReadWrite, "region_pms_constrain_world_0_area_5">,
+      Field<"REGION_PMS_CONSTRAIN_WORLD_0_AREA_6", 12, 2, ReadWrite, "region_pms_constrain_world_0_area_6">,
+    ], "SENSITIVE_REGION_PMS_CONSTRAIN_1_REG">,
+    Register<"REGION_PMS_CONSTRAIN_2", 0x10c, 32, [
+      Field<"REGION_PMS_CONSTRAIN_WORLD_1_AREA_0", 0, 2, ReadWrite, "region_pms_constrain_world_1_area_0">,
+      Field<"REGION_PMS_CONSTRAIN_WORLD_1_AREA_1", 2, 2, ReadWrite, "region_pms_constrain_world_1_area_1">,
+      Field<"REGION_PMS_CONSTRAIN_WORLD_1_AREA_2", 4, 2, ReadWrite, "region_pms_constrain_world_1_area_2">,
+      Field<"REGION_PMS_CONSTRAIN_WORLD_1_AREA_3", 6, 2, ReadWrite, "region_pms_constrain_world_1_area_3">,
+      Field<"REGION_PMS_CONSTRAIN_WORLD_1_AREA_4", 8, 2, ReadWrite, "region_pms_constrain_world_1_area_4">,
+      Field<"REGION_PMS_CONSTRAIN_WORLD_1_AREA_5", 10, 2, ReadWrite, "region_pms_constrain_world_1_area_5">,
+      Field<"REGION_PMS_CONSTRAIN_WORLD_1_AREA_6", 12, 2, ReadWrite, "region_pms_constrain_world_1_area_6">,
+    ], "SENSITIVE_REGION_PMS_CONSTRAIN_2_REG">,
+    Register<"REGION_PMS_CONSTRAIN_3", 0x110, 32, [
+      Field<"REGION_PMS_CONSTRAIN_ADDR_0", 0, 30, ReadWrite, "region_pms_constrain_addr_0">,
+    ], "SENSITIVE_REGION_PMS_CONSTRAIN_3_REG">,
+    Register<"REGION_PMS_CONSTRAIN_4", 0x114, 32, [
+      Field<"REGION_PMS_CONSTRAIN_ADDR_1", 0, 30, ReadWrite, "region_pms_constrain_addr_1">,
+    ], "SENSITIVE_REGION_PMS_CONSTRAIN_4_REG">,
+    Register<"REGION_PMS_CONSTRAIN_5", 0x118, 32, [
+      Field<"REGION_PMS_CONSTRAIN_ADDR_2", 0, 30, ReadWrite, "region_pms_constrain_addr_2">,
+    ], "SENSITIVE_REGION_PMS_CONSTRAIN_5_REG">,
+    Register<"REGION_PMS_CONSTRAIN_6", 0x11c, 32, [
+      Field<"REGION_PMS_CONSTRAIN_ADDR_3", 0, 30, ReadWrite, "region_pms_constrain_addr_3">,
+    ], "SENSITIVE_REGION_PMS_CONSTRAIN_6_REG">,
+    Register<"REGION_PMS_CONSTRAIN_7", 0x120, 32, [
+      Field<"REGION_PMS_CONSTRAIN_ADDR_4", 0, 30, ReadWrite, "region_pms_constrain_addr_4">,
+    ], "SENSITIVE_REGION_PMS_CONSTRAIN_7_REG">,
+    Register<"REGION_PMS_CONSTRAIN_8", 0x124, 32, [
+      Field<"REGION_PMS_CONSTRAIN_ADDR_5", 0, 30, ReadWrite, "region_pms_constrain_addr_5">,
+    ], "SENSITIVE_REGION_PMS_CONSTRAIN_8_REG">,
+    Register<"REGION_PMS_CONSTRAIN_9", 0x128, 32, [
+      Field<"REGION_PMS_CONSTRAIN_ADDR_6", 0, 30, ReadWrite, "region_pms_constrain_addr_6">,
+    ], "SENSITIVE_REGION_PMS_CONSTRAIN_9_REG">,
+    Register<"REGION_PMS_CONSTRAIN_10", 0x12c, 32, [
+      Field<"REGION_PMS_CONSTRAIN_ADDR_7", 0, 30, ReadWrite, "region_pms_constrain_addr_7">,
+    ], "SENSITIVE_REGION_PMS_CONSTRAIN_10_REG">,
+    Register<"CORE_0_PIF_PMS_MONITOR_0", 0x130, 32, [
+      Field<"CORE_0_PIF_PMS_MONITOR_LOCK", 0, 1, ReadWrite, "core_0_pif_pms_monitor_lock">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_MONITOR_0_REG">,
+    Register<"CORE_0_PIF_PMS_MONITOR_1", 0x134, 32, [
+      Field<"CORE_0_PIF_PMS_MONITOR_VIOLATE_CLR", 0, 1, ReadWrite, "core_0_pif_pms_monitor_violate_clr">,
+      Field<"CORE_0_PIF_PMS_MONITOR_VIOLATE_EN", 1, 1, ReadWrite, "core_0_pif_pms_monitor_violate_en">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_MONITOR_1_REG">,
+    Register<"CORE_0_PIF_PMS_MONITOR_2", 0x138, 32, [
+      Field<"CORE_0_PIF_PMS_MONITOR_VIOLATE_INTR", 0, 1, Read, "core_0_pif_pms_monitor_violate_intr">,
+      Field<"CORE_0_PIF_PMS_MONITOR_VIOLATE_STATUS_HPORT_0", 1, 1, Read, "core_0_pif_pms_monitor_violate_status_hport_0">,
+      Field<"CORE_0_PIF_PMS_MONITOR_VIOLATE_STATUS_HSIZE", 2, 3, Read, "core_0_pif_pms_monitor_violate_status_hsize">,
+      Field<"CORE_0_PIF_PMS_MONITOR_VIOLATE_STATUS_HWRITE", 5, 1, Read, "core_0_pif_pms_monitor_violate_status_hwrite">,
+      Field<"CORE_0_PIF_PMS_MONITOR_VIOLATE_STATUS_HWORLD", 6, 2, Read, "core_0_pif_pms_monitor_violate_status_hworld">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_MONITOR_2_REG">,
+    Register<"CORE_0_PIF_PMS_MONITOR_3", 0x13c, 32, [
+      Field<"CORE_0_PIF_PMS_MONITOR_VIOLATE_STATUS_HADDR", 0, 32, Read, "core_0_pif_pms_monitor_violate_status_haddr">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_MONITOR_3_REG">,
+    Register<"CORE_0_PIF_PMS_MONITOR_4", 0x140, 32, [
+      Field<"CORE_0_PIF_PMS_MONITOR_NONWORD_VIOLATE_CLR", 0, 1, ReadWrite, "core_0_pif_pms_monitor_nonword_violate_clr">,
+      Field<"CORE_0_PIF_PMS_MONITOR_NONWORD_VIOLATE_EN", 1, 1, ReadWrite, "core_0_pif_pms_monitor_nonword_violate_en">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_MONITOR_4_REG">,
+    Register<"CORE_0_PIF_PMS_MONITOR_5", 0x144, 32, [
+      Field<"CORE_0_PIF_PMS_MONITOR_NONWORD_VIOLATE_INTR", 0, 1, Read, "core_0_pif_pms_monitor_nonword_violate_intr">,
+      Field<"CORE_0_PIF_PMS_MONITOR_NONWORD_VIOLATE_STATUS_HSIZE", 1, 2, Read, "core_0_pif_pms_monitor_nonword_violate_status_hsize">,
+      Field<"CORE_0_PIF_PMS_MONITOR_NONWORD_VIOLATE_STATUS_HWORLD", 3, 2, Read, "core_0_pif_pms_monitor_nonword_violate_status_hworld">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_MONITOR_5_REG">,
+    Register<"CORE_0_PIF_PMS_MONITOR_6", 0x148, 32, [
+      Field<"CORE_0_PIF_PMS_MONITOR_NONWORD_VIOLATE_STATUS_HADDR", 0, 32, Read, "core_0_pif_pms_monitor_nonword_violate_status_haddr">,
+    ], "SENSITIVE_CORE_0_PIF_PMS_MONITOR_6_REG">,
+    Register<"BACKUP_BUS_PMS_CONSTRAIN_0", 0x14c, 32, [
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_LOCK", 0, 1, ReadWrite, "backup_bus_pms_constrain_lock">,
+    ], "SENSITIVE_BACKUP_BUS_PMS_CONSTRAIN_0_REG">,
+    Register<"BACKUP_BUS_PMS_CONSTRAIN_1", 0x150, 32, [
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_UART", 0, 2, ReadWrite, "backup_bus_pms_constrain_uart">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_G0SPI_1", 2, 2, ReadWrite, "backup_bus_pms_constrain_g0spi_1">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_G0SPI_0", 4, 2, ReadWrite, "backup_bus_pms_constrain_g0spi_0">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_GPIO", 6, 2, ReadWrite, "backup_bus_pms_constrain_gpio">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_FE2", 8, 2, ReadWrite, "backup_bus_pms_constrain_fe2">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_FE", 10, 2, ReadWrite, "backup_bus_pms_constrain_fe">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_TIMER", 12, 2, ReadWrite, "backup_bus_pms_constrain_timer">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_RTC", 14, 2, ReadWrite, "backup_bus_pms_constrain_rtc">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_IO_MUX", 16, 2, ReadWrite, "backup_bus_pms_constrain_io_mux">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_WDG", 18, 2, ReadWrite, "backup_bus_pms_constrain_wdg">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_MISC", 24, 2, ReadWrite, "backup_bus_pms_constrain_misc">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_I2C", 26, 2, ReadWrite, "backup_bus_pms_constrain_i2c">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_UART1", 30, 2, ReadWrite, "backup_bus_pms_constrain_uart1">,
+    ], "SENSITIVE_BACKUP_BUS_PMS_CONSTRAIN_1_REG">,
+    Register<"BACKUP_BUS_PMS_CONSTRAIN_2", 0x154, 32, [
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_BT", 0, 2, ReadWrite, "backup_bus_pms_constrain_bt">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_I2C_EXT0", 4, 2, ReadWrite, "backup_bus_pms_constrain_i2c_ext0">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_UHCI0", 6, 2, ReadWrite, "backup_bus_pms_constrain_uhci0">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_RMT", 10, 2, ReadWrite, "backup_bus_pms_constrain_rmt">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_LEDC", 16, 2, ReadWrite, "backup_bus_pms_constrain_ledc">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_BB", 22, 2, ReadWrite, "backup_bus_pms_constrain_bb">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_TIMERGROUP", 26, 2, ReadWrite, "backup_bus_pms_constrain_timergroup">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_TIMERGROUP1", 28, 2, ReadWrite, "backup_bus_pms_constrain_timergroup1">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_SYSTIMER", 30, 2, ReadWrite, "backup_bus_pms_constrain_systimer">,
+    ], "SENSITIVE_BACKUP_BUS_PMS_CONSTRAIN_2_REG">,
+    Register<"BACKUP_BUS_PMS_CONSTRAIN_3", 0x158, 32, [
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_SPI_2", 0, 2, ReadWrite, "backup_bus_pms_constrain_spi_2">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_APB_CTRL", 4, 2, ReadWrite, "backup_bus_pms_constrain_apb_ctrl">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_CAN", 10, 2, ReadWrite, "backup_bus_pms_constrain_can">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_I2S1", 14, 2, ReadWrite, "backup_bus_pms_constrain_i2s1">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_RWBT", 22, 2, ReadWrite, "backup_bus_pms_constrain_rwbt">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_WIFIMAC", 26, 2, ReadWrite, "backup_bus_pms_constrain_wifimac">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_PWR", 28, 2, ReadWrite, "backup_bus_pms_constrain_pwr">,
+    ], "SENSITIVE_BACKUP_BUS_PMS_CONSTRAIN_3_REG">,
+    Register<"BACKUP_BUS_PMS_CONSTRAIN_4", 0x15c, 32, [
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_USB_WRAP", 2, 2, ReadWrite, "backup_bus_pms_constrain_usb_wrap">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_CRYPTO_PERI", 4, 2, ReadWrite, "backup_bus_pms_constrain_crypto_peri">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_CRYPTO_DMA", 6, 2, ReadWrite, "backup_bus_pms_constrain_crypto_dma">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_APB_ADC", 8, 2, ReadWrite, "backup_bus_pms_constrain_apb_adc">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_BT_PWR", 12, 2, ReadWrite, "backup_bus_pms_constrain_bt_pwr">,
+      Field<"BACKUP_BUS_PMS_CONSTRAIN_USB_DEVICE", 14, 2, ReadWrite, "backup_bus_pms_constrain_usb_device">,
+    ], "SENSITIVE_BACKUP_BUS_PMS_CONSTRAIN_4_REG">,
+    Register<"BACKUP_BUS_PMS_MONITOR_0", 0x160, 32, [
+      Field<"BACKUP_BUS_PMS_MONITOR_LOCK", 0, 1, ReadWrite, "backup_bus_pms_monitor_lock">,
+    ], "SENSITIVE_BACKUP_BUS_PMS_MONITOR_0_REG">,
+    Register<"BACKUP_BUS_PMS_MONITOR_1", 0x164, 32, [
+      Field<"BACKUP_BUS_PMS_MONITOR_VIOLATE_CLR", 0, 1, ReadWrite, "backup_bus_pms_monitor_violate_clr">,
+      Field<"BACKUP_BUS_PMS_MONITOR_VIOLATE_EN", 1, 1, ReadWrite, "backup_bus_pms_monitor_violate_en">,
+    ], "SENSITIVE_BACKUP_BUS_PMS_MONITOR_1_REG">,
+    Register<"BACKUP_BUS_PMS_MONITOR_2", 0x168, 32, [
+      Field<"BACKUP_BUS_PMS_MONITOR_VIOLATE_INTR", 0, 1, Read, "backup_bus_pms_monitor_violate_intr">,
+      Field<"BACKUP_BUS_PMS_MONITOR_VIOLATE_STATUS_HTRANS", 1, 2, Read, "backup_bus_pms_monitor_violate_status_htrans">,
+      Field<"BACKUP_BUS_PMS_MONITOR_VIOLATE_STATUS_HSIZE", 3, 3, Read, "backup_bus_pms_monitor_violate_status_hsize">,
+      Field<"BACKUP_BUS_PMS_MONITOR_VIOLATE_STATUS_HWRITE", 6, 1, Read, "backup_bus_pms_monitor_violate_status_hwrite">,
+    ], "SENSITIVE_BACKUP_BUS_PMS_MONITOR_2_REG">,
+    Register<"BACKUP_BUS_PMS_MONITOR_3", 0x16c, 32, [
+      Field<"BACKUP_BUS_PMS_MONITOR_VIOLATE_HADDR", 0, 32, Read, "backup_bus_pms_monitor_violate_haddr">,
+    ], "SENSITIVE_BACKUP_BUS_PMS_MONITOR_3_REG">,
+    Register<"CLOCK_GATE", 0x170, 32, [
+      Field<"CLK_EN", 0, 1, ReadWrite, "clk_en">,
+    ], "SENSITIVE_CLOCK_GATE_REG_REG">,
+    Register<"DATE", 0xffc, 32, [
+      Field<"DATE", 0, 28, ReadWrite, "reg_date">,
+    ], "SENSITIVE_DATE_REG">,
+  ];
+}
+
+class SENSITIVEInstance<string Name, int Base> : PeripheralInstance<Name, Base, SENSITIVEPeripheral>;
+def SENSITIVE : SENSITIVEInstance<"SENSITIVE", 0x600c1000>;
+
+#endif // _PERIPHERALS_SENSITIVE_TD

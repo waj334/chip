@@ -50,6 +50,14 @@ class Architecture<
     list<string> runtimePackages = [];
     list<string> tags = [];
     list<string> features = [];
+
+    // Clang target flags after --target for C, assembly and linker-script
+    // preprocessing. Empty means sigoc derives them for Cortex-M.
+    list<string> cflags = [];
+
+    // Directory under SiGo's sysroots/. Empty means sigoc derives it from
+    // the triple and the float mode (armv7em-fp, armv6m-nofp, ...).
+    string sysroot = "";
 }
 
 class Quantity<int Value, int Multiplier = 1> {
@@ -185,7 +193,8 @@ class FlashConfig<
     string DFUVidPid = "",
     int UF2FamilyID = 0,
     string QEMUMachine = "",
-    string QEMUCPU = "">
+    string QEMUCPU = "",
+    string ESPChip = "">
 {
     string defaultProgrammer = DefaultProgrammer;
     string debugInterface = DebugInterface;
@@ -200,6 +209,9 @@ class FlashConfig<
     int uf2FamilyID = UF2FamilyID;
     string qemuMachine = QEMUMachine;
     string qemuCPU = QEMUCPU;
+    // Espressif chip for the ESP app image and the esptool programmer
+    // (esp32c3, esp32c6, ...).
+    string espChip = ESPChip;
 }
 
 def UnsetFlashConfig : FlashConfig;
@@ -229,6 +241,10 @@ class Variant<string Name, list<MemoryRange> Memories = [], list<Interrupt> Inte
     // Extra preprocessor definitions emitted into the generated linker script
     // before <program.ld> is included (e.g. "POST_VECTOR_SECTIONS KEEP(*(.foo))").
     list<string> linkerDefines = [];
+    // The program layout the generated linker script includes last: the
+    // architecture's program.ld unless a platform needs its own (e.g. a
+    // memory map with flash-mapped code and data buses).
+    string programLayout = "";
 }
 
 class Series<string Name, Architecture Arch, string Description = ""> : Object<Name, Description> {

@@ -5,6 +5,9 @@ generate-csp:
 	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/qemu/mps2an500/def/platform.td \
 					-out=$(CURDIR)/arm/cortexm/platform/qemu/mps2an500 \
 					-I=$(CURDIR)
+	$(TABLEGEN_CSP) -in=$(CURDIR)/riscv/platform/qemu/rv32virt/def/platform.td \
+					-out=$(CURDIR)/riscv/platform/qemu/rv32virt \
+					-I=$(CURDIR)
 	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/microchip/atsamd21/def/platform.td \
 					-out=$(CURDIR)/arm/cortexm/platform/microchip/atsamd21 \
 					-I=$(CURDIR)
