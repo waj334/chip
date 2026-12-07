@@ -257,7 +257,7 @@ func dreHandler(sercom int) {
 			inst.Intenclr.SetDre(true)
 			return
 		}
-		inst.Data.SetData(uint16(b) & 0x1FF)
+		inst.Data.Store(uint16(b))
 	}
 }
 

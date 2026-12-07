@@ -238,9 +238,9 @@ func (s *SPI) transfer(tx, rx []byte) {
 		return
 	}
 	for inst.Intflag.GetRxc() {
-		_ = inst.Data.GetData()
+		_ = inst.Data.Load()
 	}
-	sent, recv := 0, 0
+	sent, recv, spins := 0, 0, 0
 	for recv < n {
 		progressed := false
 		if sent < n && sent-recv < 2 && inst.Intflag.GetDre() {
@@ -248,19 +248,22 @@ func (s *SPI) transfer(tx, rx []byte) {
 			if sent < len(tx) {
 				b = tx[sent]
 			}
-			inst.Data.SetData(uint16(b))
+			inst.Data.Store(uint32(b))
 			sent++
 			progressed = true
 		}
 		if recv < sent && inst.Intflag.GetRxc() {
-			b := byte(inst.Data.GetData())
+			b := byte(inst.Data.Load())
 			if recv < len(rx) {
 				rx[recv] = b
 			}
 			recv++
 			progressed = true
 		}
-		if !progressed {
+		if progressed {
+			spins = 0
+		} else if spins++; spins >= 256 {
+			spins = 0
 			runtime.Gosched()
 		}
 	}

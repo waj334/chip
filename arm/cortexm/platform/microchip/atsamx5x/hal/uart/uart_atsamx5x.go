@@ -245,7 +245,7 @@ func dreIRQHandler() {
 			inst.Intenclr.SetDre(true)
 			return
 		}
-		inst.Data.SetData(uint32(b) & 0x1FF)
+		inst.Data.Store(uint32(b))
 	}
 }
 

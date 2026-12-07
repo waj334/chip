@@ -524,7 +524,7 @@ func irqHandler() {
 		default:
 			if i.state == stateWriting {
 				if len(i.buf) > 0 && i.nbytes < len(i.buf) {
-					inst.Data.SetData(i.buf[i.nbytes])
+					inst.Data.Store(i.buf[i.nbytes])
 					i.nbytes++
 					i.Synchronize()
 				} else {

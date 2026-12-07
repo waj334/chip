@@ -305,6 +305,10 @@ func (p Pin) SetInterrupt(mode corepin.IRQMode, fn corepin.InterruptHandler[Pin]
 	if mode < NoEdge || mode > LowLevel {
 		panic(corehal.ErrInvalidParameter)
 	}
+	if mode == NoEdge {
+		p.ClearInterrupt()
+		return
+	}
 	// PA08 is NMI rather than EXTINT on SAMD21.
 	if p == PA08 {
 		return
@@ -320,7 +324,15 @@ func (p Pin) SetInterrupt(mode corepin.IRQMode, fn corepin.InterruptHandler[Pin]
 	for gclk.Gclk.Status.GetSyncbusy() {
 	}
 
+	// EIC.CONFIGn is enable-protected; disable EIC while updating SENSEn.
+	if eic.Eic.Ctrl.GetEnable() {
+		eic.Eic.Ctrl.SetEnable(false)
+		for eic.Eic.Status.GetSyncbusy() {
+		}
+	}
+
 	p.SetPMUX(PMUXFunctionA, true)
+	port.Port.Group[p.group()].Ctrl.StoreBits(p.mask())
 	port.Port.Group[p.group()].Pincfg[p.index()].SetInen(true)
 
 	extint := int(p.index() % 16)
