@@ -14,6 +14,8 @@ import (
 	halusb "pkg.si-go.dev/chip/core/hal/usb"
 )
 
+var _ halusb.DeviceController = (*Usb)(nil)
+
 const (
 	numEndpoints = 4
 
@@ -35,8 +37,8 @@ type endpointDesc struct {
 	Bank [2]descBank
 }
 
-// Controller drives the ATSAMD21 Full-Speed USB 2.0 device peripheral.
-type Controller struct {
+// Usb drives the ATSAMD21 Full-Speed USB 2.0 device peripheral.
+type Usb struct {
 	callbacks      halusb.DeviceCallbacks
 	started        bool
 	pendingAddr    uint8
@@ -44,10 +46,10 @@ type Controller struct {
 }
 
 var (
-	// USB0 is the ATSAMD21 Full-Speed USB 2.0 device controller instance.
-	USB0 = &usb0
+	// USB is the ATSAMD21 Full-Speed USB 2.0 device controller instance.
+	USB = &usb0
 
-	usb0 Controller
+	usb0 Usb
 
 	// SRAM endpoint descriptor table and 4-byte aligned DMA buffers.
 	epTable    [numEndpoints]endpointDesc
@@ -78,11 +80,11 @@ func mapEndpointType(t halusb.EndpointType) uint8 {
 	}
 }
 
-func (c *Controller) SetCallbacks(cb halusb.DeviceCallbacks) {
+func (c *Usb) SetCallbacks(cb halusb.DeviceCallbacks) {
 	c.callbacks = cb
 }
 
-func (c *Controller) Start() error {
+func (c *Usb) Start() error {
 	if c.started {
 		return nil
 	}
@@ -158,7 +160,7 @@ func (c *Controller) Start() error {
 	return nil
 }
 
-func (c *Controller) Stop() {
+func (c *Usb) Stop() {
 	if !pm.Pm.Apbbmask.GetUsb() || !usbreg.Usb.Ctrla.GetEnable() {
 		c.started = false
 		return
@@ -175,14 +177,14 @@ func (c *Controller) Stop() {
 	c.started = false
 }
 
-func (c *Controller) SetAddress(addr uint8) {
+func (c *Usb) SetAddress(addr uint8) {
 	// ATSAMD21 latches USB.DADD immediately, so defer applying it until EP0's
 	// Status IN ZLP completes (TRCPT1).
 	c.pendingAddr = addr & 0x7F
 	c.hasPendingAddr = true
 }
 
-func (c *Controller) EnableSOF(enabled bool) {
+func (c *Usb) EnableSOF(enabled bool) {
 	if enabled {
 		usbreg.Usb.Intenset.Store(usbreg.RegisterIntensetFieldSofMask)
 	} else {
@@ -190,7 +192,7 @@ func (c *Controller) EnableSOF(enabled bool) {
 	}
 }
 
-func (c *Controller) ConfigureEndpoint(ep uint8, epType halusb.EndpointType, inEnabled, outEnabled bool, _ uint16) {
+func (c *Usb) ConfigureEndpoint(ep uint8, epType halusb.EndpointType, inEnabled, outEnabled bool, _ uint16) {
 	if ep >= numEndpoints {
 		return
 	}
@@ -236,7 +238,7 @@ func (c *Controller) ConfigureEndpoint(ep uint8, epType halusb.EndpointType, inE
 	}
 }
 
-func (c *Controller) ArmOut(ep uint8) {
+func (c *Usb) ArmOut(ep uint8) {
 	if ep >= numEndpoints {
 		return
 	}
@@ -246,7 +248,7 @@ func (c *Controller) ArmOut(ep uint8) {
 	usbreg.Usb.Deviceendpoint[ep].Epstatusclr.Store(usbreg.RegisterEpstatusclrFieldBk0rdyMask)
 }
 
-func (c *Controller) Send(ep uint8, data []byte, zlpIfExactMultiple bool) {
+func (c *Usb) Send(ep uint8, data []byte, zlpIfExactMultiple bool) {
 	if ep >= numEndpoints {
 		return
 	}
@@ -270,7 +272,7 @@ func (c *Controller) Send(ep uint8, data []byte, zlpIfExactMultiple bool) {
 	epReg.Epstatusset.Store(usbreg.RegisterEpstatussetFieldBk1rdyMask)
 }
 
-func (c *Controller) SendZLP(ep uint8) {
+func (c *Usb) SendZLP(ep uint8) {
 	if ep >= numEndpoints {
 		return
 	}
@@ -283,7 +285,7 @@ func (c *Controller) SendZLP(ep uint8) {
 	epReg.Epstatusset.Store(usbreg.RegisterEpstatussetFieldBk1rdyMask)
 }
 
-func (c *Controller) Stall(ep uint8) {
+func (c *Usb) Stall(ep uint8) {
 	if ep >= numEndpoints {
 		return
 	}
@@ -292,7 +294,7 @@ func (c *Controller) Stall(ep uint8) {
 	)
 }
 
-func (c *Controller) SerialNumber(dst []byte) int {
+func (c *Usb) SerialNumber(dst []byte) int {
 	const hexDigits = "0123456789ABCDEF"
 	words := [4]uint32{
 		*(*uint32)(unsafe.Pointer(uintptr(0x0080A00C))),

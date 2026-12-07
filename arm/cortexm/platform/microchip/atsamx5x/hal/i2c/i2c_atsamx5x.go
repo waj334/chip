@@ -64,7 +64,7 @@ const (
 )
 
 var (
-	i2cInstances = [8]I2C{
+	i2cInstances = [8]I2CM{
 		{SERCOM: 0},
 		{SERCOM: 1},
 		{SERCOM: 2},
@@ -74,14 +74,14 @@ var (
 		{SERCOM: 6},
 		{SERCOM: 7},
 	}
-	I2C0 = &i2cInstances[0]
-	I2C1 = &i2cInstances[1]
-	I2C2 = &i2cInstances[2]
-	I2C3 = &i2cInstances[3]
-	I2C4 = &i2cInstances[4]
-	I2C5 = &i2cInstances[5]
-	I2C6 = &i2cInstances[6]
-	I2C7 = &i2cInstances[7]
+	SERCOM0 = &i2cInstances[0]
+	SERCOM1 = &i2cInstances[1]
+	SERCOM2 = &i2cInstances[2]
+	SERCOM3 = &i2cInstances[3]
+	SERCOM4 = &i2cInstances[4]
+	SERCOM5 = &i2cInstances[5]
+	SERCOM6 = &i2cInstances[6]
+	SERCOM7 = &i2cInstances[7]
 
 	errLENERR   = errors.New("i2c: transaction length error")
 	errSEXTTOUT = errors.New("i2c: client SCL low extend time-out")
@@ -92,11 +92,13 @@ var (
 	errRXNACK   = errors.New("i2c: received not acknowledge")
 )
 
-var _ corei2c.I2C = (*I2C)(nil)
+var _ corei2c.I2C = (*I2CM)(nil)
 
-type I2C struct {
+// I2CM is a SERCOM in I2C master mode. It implements core/hal/i2c.I2C.
+type I2CM struct {
 	atsamx5x.SERCOM
-	address    uint16
+	address    uint16 // 7-bit target of the current transfer
+	holdBus    bool   // end the write phase without STOP (repeated START follows)
 	mutex      sync.Mutex
 	busMutex   sync.Mutex
 	masterCode MasterCode
@@ -162,7 +164,7 @@ func (c *Config) validate(s atsamx5x.SERCOM) bool {
 	return true
 }
 
-func (i *I2C) Configure(config Config) error {
+func (i *I2CM) Configure(config Config) error {
 	if !config.validate(i.SERCOM) {
 		return corehal.ErrInvalidPinout
 	}
@@ -271,31 +273,14 @@ func (i *I2C) Configure(config Config) error {
 	return nil
 }
 
-func (i *I2C) Read(b []byte) (n int, err error) {
-	i.mutex.Lock()
-	n, err = i.read(b)
-	i.mutex.Unlock()
-	return n, err
-}
-
-func (i *I2C) Write(b []byte) (n int, err error) {
-	i.mutex.Lock()
-	n, err = i.write(b)
-	i.mutex.Unlock()
-	return n, err
-}
-
-func (i *I2C) SetAddress(addr uint16) {
-	i.address = addr
-}
-
-func (i *I2C) SetClockFrequency(clockSpeedHz uint32) bool {
+// SetFrequency changes the SCL frequency.
+func (i *I2CM) SetFrequency(hz uint32) error {
 	i.mutex.Lock()
 	defer i.mutex.Unlock()
 
-	baudLow, baudHigh, ok := CalculateBaudValue(atsamx5x.SercomRefFrequency, clockSpeedHz)
+	baudLow, baudHigh, ok := CalculateBaudValue(atsamx5x.SercomRefFrequency, hz)
 	if !ok {
-		return false
+		return corehal.ErrInvalidParameter
 	}
 
 	inst := i2cm.Instances[i.SERCOM]
@@ -308,7 +293,7 @@ func (i *I2C) SetClockFrequency(clockSpeedHz uint32) bool {
 
 		baudLow, baudHigh, ok = CalculateBaudValue(atsamx5x.SercomRefFrequency, 400_000)
 		if !ok {
-			return false
+			return corehal.ErrInvalidParameter
 		}
 	}
 
@@ -321,36 +306,50 @@ func (i *I2C) SetClockFrequency(clockSpeedHz uint32) bool {
 	inst.Status.SetBusstate(busStateIdle)
 	i.Synchronize()
 
-	i.fSCL = clockSpeedHz
-	return true
+	i.fSCL = hz
+	return nil
 }
 
-func (i *I2C) GetClockFrequency() uint32 {
+// Frequency returns the current SCL frequency in Hz.
+func (i *I2CM) Frequency() uint32 {
 	return i.fSCL
 }
 
-func (i *I2C) WriteAddress(addr uint16, b []byte) (n int, err error) {
+// Tx implements core/hal/i2c.I2C. When a read follows a write, the write
+// phase ends without STOP and writing ADDR again while the host still owns
+// the bus issues a repeated START.
+func (i *I2CM) Tx(addr uint16, w, r []byte) error {
+	if addr > corei2c.MaxAddress {
+		return corehal.ErrInvalidParameter
+	}
 	i.mutex.Lock()
-	i.SetAddress(addr)
-	n, err = i.write(b)
-	i.mutex.Unlock()
-	return n, err
+	defer i.mutex.Unlock()
+	i.address = addr
+	if len(r) == 0 {
+		_, err := i.write(w, false)
+		return err
+	}
+	restart := false
+	if len(w) > 0 {
+		if _, err := i.write(w, true); err != nil {
+			return err
+		}
+		restart = true
+	}
+	_, err := i.read(r, restart)
+	return err
 }
 
-func (i *I2C) ReadAddress(addr uint16, b []byte) (n int, err error) {
-	i.mutex.Lock()
-	i.SetAddress(addr)
-	n, err = i.read(b)
-	i.mutex.Unlock()
-	return n, err
-}
-
-func (i *I2C) initTransfer(b []byte, write bool) {
+// initTransfer starts a transfer by writing ADDR. restart marks a repeated
+// START, which does not resend the high-speed master code.
+func (i *I2CM) initTransfer(b []byte, write, restart bool) {
 	inst := i2cm.Instances[i.SERCOM]
 	isHighSpeed := false
 	if inst.Ctrla.GetSpeed() == HighSpeedMode {
-		i.state = stateSendMasterCode
 		isHighSpeed = true
+	}
+	if isHighSpeed && !restart {
+		i.state = stateSendMasterCode
 	} else {
 		i.state = stateSendAddress
 	}
@@ -366,7 +365,7 @@ func (i *I2C) initTransfer(b []byte, write bool) {
 
 	if i.state == stateSendAddress {
 		i.buf = b
-		address := i.address &^ 1
+		address := i.address << 1
 		if !write {
 			address |= 1
 			i.state = stateReading
@@ -382,11 +381,11 @@ func (i *I2C) initTransfer(b []byte, write bool) {
 	}
 }
 
-func (i *I2C) read(b []byte) (n int, err error) {
+func (i *I2CM) read(b []byte, restart bool) (n int, err error) {
 	if len(b) == 0 {
 		return 0, nil
 	}
-	i.initTransfer(b, false)
+	i.initTransfer(b, false, restart)
 	i.busMutex.Lock()
 
 	n = i.nbytes
@@ -397,8 +396,11 @@ func (i *I2C) read(b []byte) (n int, err error) {
 	return n, err
 }
 
-func (i *I2C) write(b []byte) (n int, err error) {
-	i.initTransfer(b, true)
+// write sends b. holdBus ends the transfer without STOP so a repeated START
+// can follow.
+func (i *I2CM) write(b []byte, holdBus bool) (n int, err error) {
+	i.holdBus = holdBus
+	i.initTransfer(b, true, false)
 	i.busMutex.Lock()
 
 	n = i.nbytes
@@ -409,7 +411,7 @@ func (i *I2C) write(b []byte) (n int, err error) {
 	return n, err
 }
 
-func (i *I2C) resetState() {
+func (i *I2CM) resetState() {
 	i.nbytes = 0
 	i.state = stateIdle
 	i.buf = nil
@@ -464,7 +466,7 @@ func CalculateBaudValue(srcClkFreq uint32, i2cClkSpeed uint32) (uint32, uint32, 
 	return baudLow, baudHigh, true
 }
 
-func (i *I2C) statusError() error {
+func (i *I2CM) statusError() error {
 	st := &i2cm.Instances[i.SERCOM].Status
 	switch {
 	case st.GetLenerr():
@@ -524,7 +526,9 @@ func irqMBHandler() {
 					i.Synchronize()
 				} else {
 					i.state = stateDone
-					inst.Ctrlb.SetCmd(cmdStop)
+					if !i.holdBus {
+						inst.Ctrlb.SetCmd(cmdStop)
+					}
 					i.busMutex.Unlock()
 				}
 			}

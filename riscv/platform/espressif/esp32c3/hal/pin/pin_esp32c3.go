@@ -13,7 +13,6 @@ import (
 	"unsafe"
 	"volatile"
 
-	corehal "pkg.si-go.dev/chip/core/hal"
 	corepin "pkg.si-go.dev/chip/core/hal/pin"
 	"pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3"
 	"pkg.si-go.dev/chip/riscv/rv32"
@@ -53,30 +52,30 @@ const (
 )
 
 const (
-	Input       corepin.Mode = 0
-	Output      corepin.Mode = 1
-	AltFunction corepin.Mode = 2
-	Analog      corepin.Mode = 3
+	Input       = corepin.Input
+	Output      = corepin.Output
+	AltFunction = corepin.AltFunction
+	Analog      = corepin.Analog
 )
 
 const (
-	NoEdge      corepin.IRQMode = 0
-	RisingEdge  corepin.IRQMode = 1
-	FallingEdge corepin.IRQMode = 2
-	BothEdges   corepin.IRQMode = 3
-	LowLevel    corepin.IRQMode = 4
-	HighLevel   corepin.IRQMode = 5
+	NoEdge      = corepin.NoEdge
+	RisingEdge  = corepin.RisingEdge
+	FallingEdge = corepin.FallingEdge
+	BothEdges   = corepin.BothEdges
+	LowLevel    = corepin.LowLevel
+	HighLevel   = corepin.HighLevel
 )
 
 const (
-	NoPull   corepin.PullMode = 0
-	PullUp   corepin.PullMode = 1
-	PullDown corepin.PullMode = 2
+	PullNone = corepin.PullNone
+	PullUp   = corepin.PullUp
+	PullDown = corepin.PullDown
 )
 
 const (
-	PushPull  corepin.OutputMode = 0
-	OpenDrain corepin.OutputMode = 1
+	PushPull  = corepin.PushPull
+	OpenDrain = corepin.OpenDrain
 )
 
 // Speed modes map to pad drive strength (5 mA and 40 mA).
@@ -305,24 +304,6 @@ func (p Pin) Get() bool {
 	return volatile.LoadUint32(reg(gpioIn))&p.mask() != 0
 }
 
-func (p Pin) SetValue(value uint) error {
-	if !p.valid() {
-		return corehal.ErrInvalidPinout
-	}
-	p.Set(value != 0)
-	return nil
-}
-
-func (p Pin) Value() (uint, error) {
-	if !p.valid() {
-		return 0, corehal.ErrInvalidPinout
-	}
-	if p.Get() {
-		return 1, nil
-	}
-	return 0, nil
-}
-
 // SetMode configures the pin. Output connects the pin to its GPIO_OUT bit;
 // AltFunction leaves the matrix routing to ConnectOutput/ConnectInput;
 // Analog disables the digital input buffer and pulls (ADC pins: GPIO0-4).
@@ -430,7 +411,7 @@ func (p Pin) SetPullMode(mode corepin.PullMode) {
 
 func (p Pin) GetPullMode() corepin.PullMode {
 	if !p.valid() {
-		return NoPull
+		return PullNone
 	}
 	mux := volatile.LoadUint32(p.mux())
 	switch {
@@ -439,7 +420,7 @@ func (p Pin) GetPullMode() corepin.PullMode {
 	case mux&muxWPD != 0:
 		return PullDown
 	}
-	return NoPull
+	return PullNone
 }
 
 // SetGlitchFilter enables the pad's input glitch filter (ignores pulses
@@ -459,6 +440,19 @@ var handlers [NumPins]corepin.InterruptHandler[Pin]
 
 // SetInterrupt calls fn from interrupt context when the pin sees mode. All
 // pins share the GPIO interrupt source.
+// intType maps mode to the GPIO_PINn_INT_TYPE field (1 rising, 2 falling,
+// 3 any edge, 4 low level, 5 high level).
+func intType(mode corepin.IRQMode) uint32 {
+	switch mode {
+	case LowLevel:
+		return 4
+	case HighLevel:
+		return 5
+	default:
+		return uint32(mode)
+	}
+}
+
 func (p Pin) SetInterrupt(mode corepin.IRQMode, fn corepin.InterruptHandler[Pin]) {
 	if !p.valid() {
 		return
@@ -469,7 +463,7 @@ func (p Pin) SetInterrupt(mode corepin.IRQMode, fn corepin.InterruptHandler[Pin]
 		update(p.cfg(), pinIntTypeMask|pinIntEnaMask, 0)
 	} else {
 		volatile.StoreUint32(reg(gpioStatusW1TC), p.mask())
-		update(p.cfg(), pinIntTypeMask|pinIntEnaMask, uint32(mode)<<pinIntTypeShift|pinIntEnaCPU)
+		update(p.cfg(), pinIntTypeMask|pinIntEnaMask, intType(mode)<<pinIntTypeShift|pinIntEnaCPU)
 		esp32c3.IrqGpio.Enable()
 	}
 	rv32.EnableInterrupts(state)

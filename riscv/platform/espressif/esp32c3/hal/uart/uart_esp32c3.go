@@ -10,7 +10,6 @@
 package uart
 
 import (
-	"io"
 	"runtime"
 	"sync"
 	"unsafe"
@@ -20,6 +19,8 @@ import (
 	"pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3"
 	"pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3/hal/pin"
 	"pkg.si-go.dev/chip/riscv/rv32"
+
+	coreuart "pkg.si-go.dev/chip/core/hal/uart"
 )
 
 // Parity selects the UART parity mode.
@@ -45,7 +46,8 @@ type Config struct {
 
 const rxBufferSize = 256
 
-type _uart struct {
+// UART is an ESP32-C3 UART controller (UART0, UART1).
+type UART struct {
 	base    uintptr
 	periph  esp32c3.Peripheral
 	irq     rv32.Interrupt
@@ -63,7 +65,7 @@ type _uart struct {
 }
 
 var (
-	instances = [2]_uart{
+	instances = [2]UART{
 		{base: 0x6000_0000, periph: esp32c3.PeriphUART0, irq: esp32c3.IrqUart0, txSig: pin.SigU0TXD, rxSig: pin.SigU0RXD, index: 0},
 		{base: 0x6001_0000, periph: esp32c3.PeriphUART1, irq: esp32c3.IrqUart1, txSig: pin.SigU1TXD, rxSig: pin.SigU1RXD, index: 1},
 	}
@@ -71,10 +73,7 @@ var (
 	UART1 = &instances[1]
 )
 
-var (
-	_ io.ReadWriter   = (*_uart)(nil)
-	_ io.StringWriter = (*_uart)(nil)
-)
+var _ coreuart.UART = (*UART)(nil)
 
 // Register offsets and bits.
 const (
@@ -121,14 +120,14 @@ const (
 	fifoDepth = 128
 )
 
-func (u *_uart) reg(off uintptr) *uint32 { return (*uint32)(unsafe.Pointer(u.base + off)) }
-func (u *_uart) load(off uintptr) uint32 { return volatile.LoadUint32(u.reg(off)) }
-func (u *_uart) store(off uintptr, v uint32) {
+func (u *UART) reg(off uintptr) *uint32 { return (*uint32)(unsafe.Pointer(u.base + off)) }
+func (u *UART) load(off uintptr) uint32 { return volatile.LoadUint32(u.reg(off)) }
+func (u *UART) store(off uintptr, v uint32) {
 	volatile.StoreUint32(u.reg(off), v)
 }
 
 // sync latches configuration into the UART core clock domain.
-func (u *_uart) sync() {
+func (u *UART) sync() {
 	for u.load(regID)&idRegUpdate != 0 {
 	}
 	u.store(regID, u.load(regID)|idRegUpdate)
@@ -137,7 +136,7 @@ func (u *_uart) sync() {
 }
 
 // Configure sets up the UART and connects its pins.
-func (u *_uart) Configure(cfg Config) error {
+func (u *UART) Configure(cfg Config) error {
 	if cfg.Baud == 0 {
 		cfg.Baud = 115200
 	}
@@ -214,7 +213,7 @@ func (u *_uart) Configure(cfg Config) error {
 
 // drainFIFO moves received bytes into the ring buffer. Interrupts are
 // masked by the caller.
-func (u *_uart) drainFIFO() {
+func (u *UART) drainFIFO() {
 	for n := u.load(regStatus) & statusRxCntMask; n > 0; n-- {
 		c := byte(u.load(regFIFO))
 		next := (u.rxHead + 1) % rxBufferSize
@@ -227,7 +226,7 @@ func (u *_uart) drainFIFO() {
 	}
 }
 
-func (u *_uart) handle() {
+func (u *UART) handle() {
 	st := u.load(regIntSt)
 	u.drainFIFO()
 	if st&intRxFIFOOvf != 0 {
@@ -243,7 +242,7 @@ func uart0Handler() { UART0.handle() }
 func uart1Handler() { UART1.handle() }
 
 // Buffered returns the number of received bytes waiting to be read.
-func (u *_uart) Buffered() int {
+func (u *UART) Buffered() int {
 	state := rv32.DisableInterrupts()
 	u.drainFIFO()
 	n := (int(u.rxHead) - int(u.rxTail) + rxBufferSize) % rxBufferSize
@@ -252,7 +251,7 @@ func (u *_uart) Buffered() int {
 }
 
 // Overflowed reports, and clears, whether received bytes were lost.
-func (u *_uart) Overflowed() bool {
+func (u *UART) Overflowed() bool {
 	state := rv32.DisableInterrupts()
 	o := u.rxOverflowed
 	u.rxOverflowed = false
@@ -262,7 +261,7 @@ func (u *_uart) Overflowed() bool {
 
 // Read returns at least one received byte, waiting (and yielding to other
 // goroutines) until one arrives.
-func (u *_uart) Read(p []byte) (int, error) {
+func (u *UART) Read(p []byte) (int, error) {
 	if !u.enabled {
 		return 0, corehal.ErrNotReady
 	}
@@ -285,14 +284,14 @@ func (u *_uart) Read(p []byte) (int, error) {
 	return n, nil
 }
 
-func (u *_uart) writeByte(c byte) {
+func (u *UART) writeByte(c byte) {
 	for (u.load(regStatus)&statusTxCntMask)>>statusTxCntShift >= fifoDepth-1 {
 		runtime.Gosched()
 	}
 	u.store(regFIFO, uint32(c))
 }
 
-func (u *_uart) Write(p []byte) (int, error) {
+func (u *UART) Write(p []byte) (int, error) {
 	if !u.enabled {
 		return 0, corehal.ErrNotReady
 	}
@@ -304,7 +303,7 @@ func (u *_uart) Write(p []byte) (int, error) {
 	return len(p), nil
 }
 
-func (u *_uart) WriteString(s string) (int, error) {
+func (u *UART) WriteString(s string) (int, error) {
 	if !u.enabled {
 		return 0, corehal.ErrNotReady
 	}
@@ -318,11 +317,32 @@ func (u *_uart) WriteString(s string) (int, error) {
 
 // Flush waits until the TX FIFO is empty and the last character has left
 // the shift register.
-func (u *_uart) Flush() {
+func (u *UART) Flush() error {
 	for u.load(regStatus)&statusTxCntMask != 0 {
 		runtime.Gosched()
 	}
 	const fsmStatus = 0x6C
 	for (u.load(fsmStatus)>>4)&0xF != 0 { // ST_UTX_OUT idle
 	}
+	return nil
+}
+
+// SetBaudRate changes the baud rate after draining the transmitter.
+func (u *UART) SetBaudRate(hz uint32) error {
+	if hz == 0 {
+		return corehal.ErrInvalidParameter
+	}
+	// The divider is 12.4 fixed point and must be at least 1.
+	div := (uint64(esp32c3.XTALFrequency)*16 + uint64(hz)/2) / uint64(hz)
+	if div < 16 || div >= 1<<16 {
+		return corehal.ErrInvalidParameter
+	}
+	u.txMutex.Lock()
+	defer u.txMutex.Unlock()
+	if err := u.Flush(); err != nil {
+		return err
+	}
+	u.store(regClkDiv, uint32(div>>4)|uint32(div&15)<<20)
+	u.sync()
+	return nil
 }

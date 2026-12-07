@@ -21,6 +21,8 @@ import (
 	halusb "pkg.si-go.dev/chip/core/hal/usb"
 )
 
+var _ halusb.DeviceController = (*OTG)(nil)
+
 const numEndpoints = 4
 
 // PHYMode selects the transceiver interface for an STM32H7x7 USB OTG controller.
@@ -28,14 +30,14 @@ type PHYMode uint8
 
 const (
 	// PHYInternalFS uses the on-chip Full-Speed (12 Mbps) USB transceiver.
-	// Supported on both USB1 (OTG1_HS, default PB14/PB15 AF12) and USB2 (OTG2_FS, default PA11/PA12 AF10).
+	// Supported on both OTG1_HS (default PB14/PB15 AF12) and OTG2_FS (default PA11/PA12 AF10).
 	PHYInternalFS PHYMode = iota
 
-	// PHYExternalULPI uses an external High-Speed (480 Mbps) ULPI transceiver on USB1 (OTG1_HS).
+	// PHYExternalULPI uses an external High-Speed (480 Mbps) ULPI transceiver on OTG1_HS.
 	PHYExternalULPI
 )
 
-// ULPIPins specifies the 12 ULPI transceiver pins used when PHY == PHYExternalULPI on USB1.
+// ULPIPins specifies the 12 ULPI transceiver pins used when PHY == PHYExternalULPI on OTG1_HS.
 // Zero-valued fields fall back to the standard STM32H7x7 ULPI pinout.
 type ULPIPins struct {
 	CLK pin.Pin
@@ -56,11 +58,11 @@ type ULPIPins struct {
 type Config struct {
 	PHY PHYMode
 
-	// Optional Full-Speed D-/D+ pin overrides (defaults to PB14/PB15 on USB1, PA11/PA12 on USB2).
+	// Optional Full-Speed D-/D+ pin overrides (defaults to PB14/PB15 on OTG1_HS, PA11/PA12 on OTG2_FS).
 	DM pin.Pin
 	DP pin.Pin
 
-	// Optional external ULPI pin overrides when PHY == PHYExternalULPI on USB1.
+	// Optional external ULPI pin overrides when PHY == PHYExternalULPI on OTG1_HS.
 	ULPI ULPIPins
 
 	// VbusSensing enables hardware VBUS voltage detection (GCCFG.VBDEN).
@@ -76,8 +78,8 @@ type Config struct {
 	DisableCRS bool
 }
 
-// Controller drives one of the STM32H7x7 Synopsys DWC2 USB OTG peripherals in Device mode.
-type Controller struct {
+// OTG drives one of the STM32H7x7 Synopsys DWC2 USB OTG peripherals in Device mode.
+type OTG struct {
 	index      uint8
 	baseAddr   uintptr
 	irq        cortexm.Interrupt
@@ -97,25 +99,25 @@ type Controller struct {
 }
 
 var (
-	usbControllers = [2]Controller{
+	usbControllers = [2]OTG{
 		{index: 0, baseAddr: 0x40040000, irq: stm32h7x7.IrqOtgHs},
 		{index: 1, baseAddr: 0x40080000, irq: stm32h7x7.IrqOtgFs},
 	}
 
-	// USB1 is the STM32H7x7 OTG1_HS controller at 0x40040000 (supports Internal FS or External ULPI HS).
-	USB1 = &usbControllers[0]
+	// OTG1_HS is the STM32H7x7 USB1 OTG_HS controller at 0x40040000 (supports Internal FS or External ULPI HS).
+	OTG1_HS = &usbControllers[0]
 
-	// USB2 is the STM32H7x7 OTG2_FS controller at 0x40080000 (Internal FS on PA11/PA12; USB-C port on Arduino GIGA R1).
-	USB2 = &usbControllers[1]
+	// OTG2_FS is the STM32H7x7 USB2 OTG_FS controller at 0x40080000 (Internal FS on PA11/PA12; USB-C port on Arduino GIGA R1).
+	OTG2_FS = &usbControllers[1]
 
 	// OTG_HS and OTG_FS are aliases matching STM32 reference manual nomenclature.
-	OTG_HS = USB1
-	OTG_FS = USB2
+	OTG_HS = OTG1_HS
+	OTG_FS = OTG2_FS
 )
 
 // Configure stores controller hardware options prior to Start.
 // Calling Configure is optional; Start applies default Internal FS settings automatically if omitted.
-func (c *Controller) Configure(cfg Config) error {
+func (c *OTG) Configure(cfg Config) error {
 	if c.index == 1 && cfg.PHY == PHYExternalULPI {
 		return corehal.ErrInvalidConfig
 	}
@@ -124,7 +126,7 @@ func (c *Controller) Configure(cfg Config) error {
 	return nil
 }
 
-func (c *Controller) SetCallbacks(cb halusb.DeviceCallbacks) {
+func (c *OTG) SetCallbacks(cb halusb.DeviceCallbacks) {
 	c.callbacks = cb
 }
 
@@ -135,12 +137,12 @@ func configureAltPin(p pin.Pin, af corepin.Mode) {
 	rcc.Rcc.Ahb4enr.StoreBits(1 << uint(p.Group()))
 	_ = rcc.Rcc.Ahb4enr.Load()
 	p.SetOutputMode(pin.PushPull)
-	p.SetPullMode(pin.NoPull)
+	p.SetPullMode(pin.PullNone)
 	p.SetSpeedMode(pin.VeryHighSpeed)
 	p.SetMode(pin.AltFunction | af)
 }
 
-func (c *Controller) configurePinsAndClocks() {
+func (c *OTG) configurePinsAndClocks() {
 	// 1. Enable VDD33USB supply level detector (and optional internal USB 3.3V regulator).
 	if c.cfg.EnableInternalRegulator {
 		pwr.Pwr.Cr3.SetUsbregen(true)
@@ -162,7 +164,7 @@ func (c *Controller) configurePinsAndClocks() {
 			rcc.Rcc.Apb1henr.SetCrsen(true)
 			_ = rcc.Rcc.Apb1henr.Load()
 			crs.Crs.Cr.SetCen(false)
-			// SYNCSRC: 2 = USB1 SOF, 3 = USB2 SOF; RELOAD = 48MHz/1kHz - 1 = 47999; FELIM = 34.
+			// SYNCSRC: 2 = OTG1_HS SOF, 3 = OTG2_FS SOF; RELOAD = 48MHz/1kHz - 1 = 47999; FELIM = 34.
 			syncSrc := uint8(2 + c.index)
 			crs.Crs.Cfgr.SetReload(47999)
 			crs.Crs.Cfgr.SetFelim(34)
@@ -257,7 +259,7 @@ func delayCycles(cycles int) {
 	}
 }
 
-func (c *Controller) flushTxFIFO(num uint8) {
+func (c *OTG) flushTxFIFO(num uint8) {
 	glb := otg_hs_global.Instances[c.index]
 	glb.Otghsgrstctl.Store((uint32(num&0x1F) << otg_hs_global.RegisterOtghsgrstctlFieldTxfnumShift) |
 		otg_hs_global.RegisterOtghsgrstctlFieldTxfflshMask)
@@ -267,7 +269,7 @@ func (c *Controller) flushTxFIFO(num uint8) {
 	delayCycles(200)
 }
 
-func (c *Controller) flushRxFIFO() {
+func (c *OTG) flushRxFIFO() {
 	glb := otg_hs_global.Instances[c.index]
 	glb.Otghsgrstctl.Store(otg_hs_global.RegisterOtghsgrstctlFieldRxfflshMask)
 	for i := 0; i < 200_000 && glb.Otghsgrstctl.GetRxfflsh(); i++ {
@@ -276,7 +278,7 @@ func (c *Controller) flushRxFIFO() {
 	delayCycles(200)
 }
 
-func (c *Controller) Start() error {
+func (c *OTG) Start() error {
 	if c.started {
 		return nil
 	}
@@ -397,7 +399,7 @@ func (c *Controller) Start() error {
 	return nil
 }
 
-func (c *Controller) Stop() {
+func (c *OTG) Stop() {
 	if !c.started {
 		return
 	}
@@ -411,13 +413,13 @@ func (c *Controller) Stop() {
 	c.started = false
 }
 
-func (c *Controller) SetAddress(addr uint8) {
+func (c *OTG) SetAddress(addr uint8) {
 	// Synopsys DWC2 latches DCFG.DAD for the transaction following the current
 	// control Status stage, so program DAD immediately on SET_ADDRESS SETUP.
 	otg_hs_device.Instances[c.index].Otghsdcfg.SetDad(addr & 0x7F)
 }
 
-func (c *Controller) EnableSOF(enabled bool) {
+func (c *OTG) EnableSOF(enabled bool) {
 	otg_hs_global.Instances[c.index].Otghsgintmsk.SetSofm(enabled)
 }
 
@@ -436,7 +438,7 @@ func mapDWC2EndpointType(t halusb.EndpointType) uint32 {
 	}
 }
 
-func (c *Controller) armEP0Setup() {
+func (c *OTG) armEP0Setup() {
 	dev := otg_hs_device.Instances[c.index]
 	// STUPCNT = 3, PKTCNT = 1, XFRSIZ = 64 bytes.
 	dev.Outendpoint[0].Doeptsiz.Store((3 << 29) | (1 << 19) | 64)
@@ -449,7 +451,7 @@ func (c *Controller) armEP0Setup() {
 	)
 }
 
-func (c *Controller) ConfigureEndpoint(ep uint8, epType halusb.EndpointType, inEnabled, outEnabled bool, maxPacketSize uint16) {
+func (c *OTG) ConfigureEndpoint(ep uint8, epType halusb.EndpointType, inEnabled, outEnabled bool, maxPacketSize uint16) {
 	if ep >= numEndpoints {
 		return
 	}
@@ -503,7 +505,7 @@ func (c *Controller) ConfigureEndpoint(ep uint8, epType halusb.EndpointType, inE
 	}
 }
 
-func (c *Controller) ArmOut(ep uint8) {
+func (c *OTG) ArmOut(ep uint8) {
 	if ep >= numEndpoints {
 		return
 	}
@@ -526,11 +528,11 @@ func (c *Controller) ArmOut(ep uint8) {
 	)
 }
 
-func (c *Controller) dfifo(ep uint8) *uint32 {
+func (c *OTG) dfifo(ep uint8) *uint32 {
 	return (*uint32)(unsafe.Pointer(c.baseAddr + 0x1000 + uintptr(ep)*0x1000))
 }
 
-func (c *Controller) writeTxFIFO(ep uint8) {
+func (c *OTG) writeTxFIFO(ep uint8) {
 	dev := otg_hs_device.Instances[c.index]
 	fifo := c.dfifo(ep)
 
@@ -573,7 +575,7 @@ func (c *Controller) writeTxFIFO(ep uint8) {
 	dev.Otghsdiepempmsk.ClearBits(1 << ep)
 }
 
-func (c *Controller) Send(ep uint8, data []byte, zlpIfExactMultiple bool) {
+func (c *OTG) Send(ep uint8, data []byte, zlpIfExactMultiple bool) {
 	if ep >= numEndpoints {
 		return
 	}
@@ -616,7 +618,7 @@ func (c *Controller) Send(ep uint8, data []byte, zlpIfExactMultiple bool) {
 	c.writeTxFIFO(ep)
 }
 
-func (c *Controller) SendZLP(ep uint8) {
+func (c *OTG) SendZLP(ep uint8) {
 	if ep >= numEndpoints {
 		return
 	}
@@ -632,7 +634,7 @@ func (c *Controller) SendZLP(ep uint8) {
 	)
 }
 
-func (c *Controller) Stall(ep uint8) {
+func (c *OTG) Stall(ep uint8) {
 	if ep >= numEndpoints {
 		return
 	}
@@ -644,7 +646,7 @@ func (c *Controller) Stall(ep uint8) {
 	}
 }
 
-func (c *Controller) SerialNumber(dst []byte) int {
+func (c *OTG) SerialNumber(dst []byte) int {
 	const hexDigits = "0123456789ABCDEF"
 	// STM32H7x7 96-bit factory unique device ID at 0x1FF1E800.
 	uid := (*[3]uint32)(unsafe.Pointer(uintptr(0x1FF1E800)))
@@ -662,7 +664,7 @@ func (c *Controller) SerialNumber(dst []byte) int {
 	return pos
 }
 
-func (c *Controller) drainRxFIFO() {
+func (c *OTG) drainRxFIFO() {
 	glb := otg_hs_global.Instances[c.index]
 	fifo := c.dfifo(0)
 
@@ -712,7 +714,7 @@ func (c *Controller) drainRxFIFO() {
 	}
 }
 
-func (c *Controller) handleIRQ() {
+func (c *OTG) handleIRQ() {
 	glb := otg_hs_global.Instances[c.index]
 	dev := otg_hs_device.Instances[c.index]
 

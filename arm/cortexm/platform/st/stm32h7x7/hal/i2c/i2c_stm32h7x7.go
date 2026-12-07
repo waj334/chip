@@ -14,7 +14,11 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/pin"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/i2c"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/rcc"
+
+	corei2c "pkg.si-go.dev/chip/core/hal/i2c"
 )
+
+var _ corei2c.I2C = (*I2C)(nil)
 
 type _error int
 
@@ -71,9 +75,10 @@ type Config struct {
 	Timeout time.Duration
 }
 
+// I2C is an STM32H7x7 I2C controller (I2C1..I2C4). It implements
+// core/hal/i2c.I2C.
 type I2C struct {
 	index          uint8
-	address        uint16
 	clockFrequency uint32
 	timing         uint32
 	timeout        time.Duration
@@ -192,39 +197,19 @@ func (i *I2C) Configure(config Config) error {
 	return nil
 }
 
-func (i *I2C) Read(b []byte) (n int, err error) {
-	i.mutex.Lock()
-	n, err = i.readAddress(i.address, b)
-	i.mutex.Unlock()
-	return n, err
-}
-
-func (i *I2C) Write(b []byte) (n int, err error) {
-	i.mutex.Lock()
-	n, err = i.writeAddress(i.address, b)
-	i.mutex.Unlock()
-	return n, err
-}
-
-func (i *I2C) SetAddress(addr uint16) {
-	i.mutex.Lock()
-	i.address = addr
-	i.mutex.Unlock()
-}
-
-// SetClockFrequency changes the SCL frequency. The TIMINGR value is computed
-// from the I2C kernel clock. It returns false if the frequency cannot be
-// reached with that kernel clock.
-func (i *I2C) SetClockFrequency(clockSpeedHz uint32) bool {
-	timing, ok := computeTiming(i.kernelClockHz(), clockSpeedHz)
+// SetFrequency changes the SCL frequency. The TIMINGR value is computed from
+// the I2C kernel clock.
+func (i *I2C) SetFrequency(hz uint32) error {
+	timing, ok := computeTiming(i.kernelClockHz(), hz)
 	if !ok {
-		return false
+		return corehal.ErrInvalidParameter
 	}
-	i.SetTiming(clockSpeedHz, timing)
-	return true
+	i.SetTiming(hz, timing)
+	return nil
 }
 
-func (i *I2C) GetClockFrequency() uint32 {
+// Frequency returns the current SCL frequency in Hz.
+func (i *I2C) Frequency() uint32 {
 	i.mutex.Lock()
 	result := i.clockFrequency
 	i.mutex.Unlock()
@@ -334,33 +319,25 @@ func computeTiming(kernelHz, sclHz uint32) (uint32, bool) {
 	return 0, false
 }
 
-// WriteAddress writes b to the device at addr. addr is the 8-bit (left
-// aligned) address; bit 0 is ignored. An empty b performs an address-only
-// transfer (START, address, STOP) and reports whether the device ACKed.
-func (i *I2C) WriteAddress(addr uint16, b []byte) (n int, err error) {
-	i.mutex.Lock()
-	n, err = i.transfer(addr, b, false)
-	i.mutex.Unlock()
-	return n, err
-}
-
-// ReadAddress reads len(b) bytes from the device at addr (8-bit address).
-func (i *I2C) ReadAddress(addr uint16, b []byte) (n int, err error) {
-	if len(b) == 0 {
-		return 0, nil
+// Tx implements core/hal/i2c.I2C. A write followed by a read ends the write
+// phase on TC (AUTOEND clear) so the read starts with a repeated START.
+func (i *I2C) Tx(addr uint16, w, r []byte) error {
+	if addr > corei2c.MaxAddress {
+		return corehal.ErrInvalidParameter
 	}
 	i.mutex.Lock()
-	n, err = i.transfer(addr, b, true)
-	i.mutex.Unlock()
-	return n, err
-}
-
-func (i *I2C) writeAddress(addr uint16, b []byte) (n int, err error) {
-	return i.transfer(addr, b, false)
-}
-
-func (i *I2C) readAddress(addr uint16, b []byte) (n int, err error) {
-	return i.transfer(addr, b, true)
+	defer i.mutex.Unlock()
+	if len(r) == 0 {
+		_, err := i.transfer(addr, w, false, true)
+		return err
+	}
+	if len(w) > 0 {
+		if _, err := i.transfer(addr, w, false, false); err != nil {
+			return err
+		}
+	}
+	_, err := i.transfer(addr, r, true, true)
+	return err
 }
 
 type waitEvent uint8
@@ -369,6 +346,7 @@ const (
 	waitTXIS waitEvent = iota
 	waitRXNE
 	waitTCR
+	waitTC
 	waitSTOP
 )
 
@@ -389,6 +367,10 @@ func (i *I2C) wait(ev waitEvent) error {
 			}
 		case waitTCR:
 			if p.Isr.GetTcr() {
+				return nil
+			}
+		case waitTC:
+			if p.Isr.GetTc() {
 				return nil
 			}
 		case waitSTOP:
@@ -438,9 +420,11 @@ func (i *I2C) waitStopAfterError() error {
 	return nil
 }
 
-// transfer performs one complete I2C transaction (START ... STOP). Transfers
-// longer than 255 bytes use NBYTES reload without a repeated START.
-func (i *I2C) transfer(addr uint16, b []byte, read bool) (n int, err error) {
+// transfer performs one I2C transfer to the 7-bit addr: (repeated) START,
+// address, b and, when stop is set, STOP. Without stop it returns once TC is
+// set, leaving the bus held for a repeated START. Transfers longer than 255
+// bytes use NBYTES reload without a repeated START.
+func (i *I2C) transfer(addr uint16, b []byte, read, stop bool) (n int, err error) {
 	p := i2c.Instances[i.index]
 
 	// Clear stale flags from a previous transaction.
@@ -456,10 +440,10 @@ func (i *I2C) transfer(addr uint16, b []byte, read bool) (n int, err error) {
 
 	p.Cr2.SetAdd10(false) // 7-bit addressing; SADD[7:1] holds the address.
 	p.Cr2.SetRdwrn(read)
-	p.Cr2.SetSadd(addr &^ 1)
+	p.Cr2.SetSadd(addr << 1)
 	p.Cr2.SetNbytes(uint8(chunk))
 	p.Cr2.SetReload(reload)
-	p.Cr2.SetAutoend(true)
+	p.Cr2.SetAutoend(stop)
 	p.Cr2.SetStart(true)
 
 	for {
@@ -493,6 +477,9 @@ func (i *I2C) transfer(addr uint16, b []byte, read bool) (n int, err error) {
 		p.Cr2.SetReload(reload)
 	}
 
+	if !stop {
+		return n, i.wait(waitTC)
+	}
 	// AUTOEND generates STOP after the last byte (or after the address for an
 	// empty transfer).
 	return n, i.wait(waitSTOP)

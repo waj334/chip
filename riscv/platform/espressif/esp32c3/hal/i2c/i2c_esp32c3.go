@@ -49,10 +49,14 @@ type I2C struct {
 	enabled bool
 }
 
-// I2C0 is the ESP32-C3's I2C controller.
-var I2C0 = &I2C{}
+var (
+	i2c0Instance I2C
 
-var _ corei2c.I2C = I2C0
+	// I2C0 is the ESP32-C3's I2C controller.
+	I2C0 = &i2c0Instance
+)
+
+var _ corei2c.I2C = (*I2C)(nil)
 
 const (
 	base = 0x6001_3000
@@ -200,15 +204,43 @@ func (i *I2C) setClockLocked(hz uint32) bool {
 	return true
 }
 
-// SetClockFrequency changes the bus clock.
-func (i *I2C) SetClockFrequency(hz uint32) bool {
+// SetFrequency changes the bus clock.
+func (i *I2C) SetFrequency(hz uint32) error {
 	i.mutex.Lock()
 	defer i.mutex.Unlock()
-	return i.setClockLocked(hz)
+	if !i.setClockLocked(hz) {
+		return corehal.ErrInvalidParameter
+	}
+	return nil
 }
 
-// GetClockFrequency returns the bus clock.
-func (i *I2C) GetClockFrequency() uint32 { return i.hz }
+// Frequency returns the bus clock.
+func (i *I2C) Frequency() uint32 { return i.hz }
+
+// Tx implements core/hal/i2c.I2C. A write followed by a read ends the write
+// command list with END instead of STOP, so the read's RSTART is a repeated
+// START.
+func (i *I2C) Tx(addr uint16, w, r []byte) error {
+	if !i.enabled {
+		return corehal.ErrNotReady
+	}
+	if addr > corei2c.MaxAddress {
+		return corehal.ErrInvalidParameter
+	}
+	i.mutex.Lock()
+	defer i.mutex.Unlock()
+	if len(r) == 0 {
+		_, err := i.write(addr, w, true)
+		return err
+	}
+	if len(w) > 0 {
+		if _, err := i.write(addr, w, false); err != nil {
+			return err
+		}
+	}
+	_, err := i.read(addr, r)
+	return err
+}
 
 // recover resets the controller's state machine and FIFOs after an error.
 func (i *I2C) recover() {
@@ -249,18 +281,10 @@ func (i *I2C) run() error {
 	}
 }
 
-// WriteAddress writes b to the device at addr (8-bit, left aligned: a
-// device at 7-bit address 0x3C is 0x78) in one transaction.
-func (i *I2C) WriteAddress(addr uint16, b []byte) (int, error) {
-	if !i.enabled {
-		return 0, corehal.ErrNotReady
-	}
-	if addr > 0xFF {
-		return 0, corehal.ErrInvalidParameter
-	}
-	i.mutex.Lock()
-	defer i.mutex.Unlock()
-
+// write sends b to the 7-bit addr after a (repeated) START. stop ends the
+// transfer with STOP; otherwise the bus is held for a repeated START. The
+// caller holds i.mutex.
+func (i *I2C) write(addr uint16, b []byte, stop bool) (int, error) {
 	sent := 0
 	first := true
 	for {
@@ -271,7 +295,7 @@ func (i *I2C) WriteAddress(addr uint16, b []byte) (int, error) {
 		if first {
 			cmd(c, opRstart, 0, 0)
 			c++
-			store(regData, uint32(addr)&0xFE)
+			store(regData, uint32(addr)<<1)
 			room--
 		}
 		n := len(b) - sent
@@ -290,7 +314,7 @@ func (i *I2C) WriteAddress(addr uint16, b []byte) (int, error) {
 			c++
 		}
 		last := sent+n == len(b)
-		if last {
+		if last && stop {
 			cmd(c, opStop, 0, 0)
 		} else {
 			cmd(c, opEnd, 0, 0)
@@ -306,21 +330,9 @@ func (i *I2C) WriteAddress(addr uint16, b []byte) (int, error) {
 	}
 }
 
-// ReadAddress reads len(b) bytes from the device at addr (8-bit, left
-// aligned) in one transaction.
-func (i *I2C) ReadAddress(addr uint16, b []byte) (int, error) {
-	if !i.enabled {
-		return 0, corehal.ErrNotReady
-	}
-	if addr > 0xFF {
-		return 0, corehal.ErrInvalidParameter
-	}
-	if len(b) == 0 {
-		return 0, nil
-	}
-	i.mutex.Lock()
-	defer i.mutex.Unlock()
-
+// read reads len(b) bytes from the 7-bit addr after a (repeated) START and
+// ends with STOP. The caller holds i.mutex.
+func (i *I2C) read(addr uint16, b []byte) (int, error) {
 	got := 0
 	first := true
 	for got < len(b) {
@@ -330,7 +342,7 @@ func (i *I2C) ReadAddress(addr uint16, b []byte) (int, error) {
 		if first {
 			cmd(c, opRstart, 0, 0)
 			c++
-			store(regData, uint32(addr)&0xFE|1)
+			store(regData, uint32(addr)<<1|1)
 			cmd(c, opWrite, 1, cmdAckCheck)
 			c++
 		}
@@ -364,8 +376,7 @@ func (i *I2C) ReadAddress(addr uint16, b []byte) (int, error) {
 	return got, nil
 }
 
-// Probe reports whether a device acknowledges addr (8-bit, left aligned).
+// Probe reports whether a device acknowledges the 7-bit addr.
 func (i *I2C) Probe(addr uint16) bool {
-	_, err := i.WriteAddress(addr, nil)
-	return err == nil
+	return i.Tx(addr, nil, nil) == nil
 }

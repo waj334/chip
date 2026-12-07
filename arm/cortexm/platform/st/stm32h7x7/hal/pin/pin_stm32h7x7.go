@@ -6,17 +6,12 @@ import (
 	"volatile"
 
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/adc"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/dac"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/exti"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/gpio"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/syscfg"
 
-	corehal "pkg.si-go.dev/chip/core/hal"
 	corepin "pkg.si-go.dev/chip/core/hal/pin"
 )
-
-const errNoDAC corehal.Error = "pin has no DAC channel"
 
 const (
 	pin00 = 0x0000_0000
@@ -48,11 +43,15 @@ const (
 	gpioJ = 0x0000_0090
 	gpioK = 0x0000_00A0
 
-	adc1    = 0x0000_0100
-	adc2    = 0x0000_0200
-	adc3    = 0x0000_0300
+	// Pin encoding: bits 3:0 pin number, 7:4 GPIO port, 11:10 DAC1 output,
+	// 19:12 ADC positive input + 1, 27:20 ADC negative input + 1, and one
+	// bit per ADC instance the inputs connect to (bits 30:28).
 	dacOut1 = 0x0000_0400
 	dacOut2 = 0x0000_0800
+
+	adc1 = 0x1000_0000
+	adc2 = 0x2000_0000
+	adc3 = 0x4000_0000
 
 	adcInp0  = 0x0000_1000
 	adcInp1  = 0x0000_2000
@@ -96,10 +95,10 @@ const (
 	adcInn18 = 0x0130_0000
 	adcInn19 = 0x0140_0000
 
-	Input       corepin.Mode = 0x0
-	Output      corepin.Mode = 0x1
-	AltFunction corepin.Mode = 0x2
-	Analog      corepin.Mode = 0x3
+	Input       = corepin.Input
+	Output      = corepin.Output
+	AltFunction = corepin.AltFunction
+	Analog      = corepin.Analog
 
 	Alt0  corepin.Mode = 0x00
 	Alt1  corepin.Mode = 0x10
@@ -118,17 +117,17 @@ const (
 	Alt14 corepin.Mode = 0xE0
 	Alt15 corepin.Mode = 0xF0
 
-	NoEdge      corepin.IRQMode = 0
-	RisingEdge  corepin.IRQMode = 1
-	FallingEdge corepin.IRQMode = 2
-	BothEdges   corepin.IRQMode = 3
+	NoEdge      = corepin.NoEdge
+	RisingEdge  = corepin.RisingEdge
+	FallingEdge = corepin.FallingEdge
+	BothEdges   = corepin.BothEdges
 
-	NoPull   corepin.PullMode = 0
-	PullUp   corepin.PullMode = 1
-	PullDown corepin.PullMode = 2
+	PullNone = corepin.PullNone
+	PullUp   = corepin.PullUp
+	PullDown = corepin.PullDown
 
-	PushPull  corepin.OutputMode = 0
-	OpenDrain corepin.OutputMode = 1
+	PushPull  = corepin.PushPull
+	OpenDrain = corepin.OpenDrain
 
 	LowSpeed      corepin.SpeedMode = 0
 	MediumSpeed   corepin.SpeedMode = 1
@@ -259,7 +258,7 @@ const (
 	PF4  Pin = pin04 | gpioF | adc3 | adcInp9 | adcInn5
 	PF5  Pin = pin05 | gpioF | adc3 | adcInp4
 	PF6  Pin = pin06 | gpioF | adc3 | adcInp8 | adcInn4
-	PF7  Pin = pin07 | gpioF | adc3 | adcInp9
+	PF7  Pin = pin07 | gpioF | adc3 | adcInp3
 	PF8  Pin = pin08 | gpioF | adc3 | adcInp7 | adcInn3
 	PF9  Pin = pin09 | gpioF | adc3 | adcInp2
 	PF10 Pin = pin10 | gpioF | adc3 | adcInp6 | adcInn2
@@ -391,8 +390,12 @@ func (p Pin) Group() int {
 	return int(p>>4) & 0xF
 }
 
-func (p Pin) adc() int {
-	return int(p>>8) & 0xF
+// HasADC reports whether p's ADC inputs connect to ADCn (n = 1, 2 or 3).
+func (p Pin) HasADC(n int) bool {
+	if n < 1 || n > 3 {
+		return false
+	}
+	return p&(adc1<<(n-1)) != 0
 }
 
 func (p Pin) adcP() int {
@@ -405,6 +408,19 @@ func (p Pin) adcN() int {
 
 func (p Pin) dacN() int {
 	return int(p>>10) & 0x3
+}
+
+// ADCChannel returns the ADC positive input (ADCx_INPn) routed to p, or -1
+// when p has no ADC input. HasADC tells which ADC instances it reaches. Read
+// it with hal/adc, for example adc.ADC1.Read(pin.PC4.ADCChannel()).
+func (p Pin) ADCChannel() int {
+	return p.adcP()
+}
+
+// DACChannel returns the DAC1 output (1 for DAC1_OUT1, 2 for DAC1_OUT2)
+// routed to p, or 0 when p has none.
+func (p Pin) DACChannel() int {
+	return p.dacN()
 }
 
 func (p Pin) High() {
@@ -433,41 +449,6 @@ func (p Pin) Get() bool {
 	group := gpio.Instances[p.Group()]
 	n := p.Number()
 	return group.Idr.Load()&(1<<n) != 0
-}
-
-func (p Pin) SetValue(value uint) error {
-	var err error
-	switch p.GetMode() {
-	case Input, Output:
-		p.Set(value != 0)
-	case Analog:
-		dacN := p.dacN()
-		if dacN <= 0 {
-			return errNoDAC
-		}
-		switch dacN {
-		case 1:
-			err = dac.DAC1.Write(value)
-		case 2:
-			err = dac.DAC2.Write(value)
-		}
-	default:
-		panic("invalid pin hal.Mode")
-	}
-	return err
-}
-
-func (p Pin) Value() (value uint, err error) {
-	switch {
-	case p&adc1 != 0:
-		// TODO: Check the ADC hal.Mode and fallthrough to ADC2 if this one is single conversion and busy.
-		value, err = adc.ADC1.Read(p.adcP())
-	case p&adc2 != 0:
-		value, err = adc.ADC2.Read(p.adcP())
-	case p&adc3 != 0:
-		value, err = adc.ADC3.Read(p.adcP())
-	}
-	return
 }
 
 func (p Pin) SetInterrupt(mode corepin.IRQMode, fn corepin.InterruptHandler[Pin]) {

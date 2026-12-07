@@ -15,19 +15,24 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal/pin"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/rcc"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/usart"
+	"pkg.si-go.dev/chip/core/ringbuffer"
+
+	coreuart "pkg.si-go.dev/chip/core/hal/uart"
 )
+
+var _ coreuart.UART = USART1
 
 type _error int
 
 const (
-	UART1 _uart = 0
-	UART2 _uart = 1
-	UART3 _uart = 2
-	UART4 _uart = 3
-	UART5 _uart = 4
-	UART6 _uart = 5
-	UART7 _uart = 6
-	UART8 _uart = 7
+	USART1 USART = 0
+	USART2 USART = 1
+	USART3 USART = 2
+	UART4  USART = 3
+	UART5  USART = 4
+	USART6 USART = 5
+	UART7  USART = 6
+	UART8  USART = 7
 
 	errTimeout     _error = -1
 	defaultTimeout        = 100 * time.Millisecond
@@ -44,11 +49,19 @@ func (e _error) Error() string {
 	}
 }
 
+// Per-instance driver state lives in static arrays because USART is a value
+// handle. rxRings extend the 16-byte hardware FIFO; Read and Buffered drain
+// the FIFO into them so Buffered can report an exact count.
 var (
-	mutex [8]sync.Mutex
+	txMutex  [8]sync.Mutex
+	rxMutex  [8]sync.Mutex
+	rxRings  [8]ringbuffer.RingBuffer
+	rxStores [8][128]byte
 )
 
-type _uart uint8
+// USART identifies one STM32H7x7 USART/UART instance (USART1..3, UART4/5,
+// USART6, UART7/8). It implements core/hal/uart.UART.
+type USART uint8
 
 type Config struct {
 	Enable          bool
@@ -72,10 +85,10 @@ const (
 	_CK
 )
 
-func altFunction(p pin.Pin, t int, instance _uart) (mode corepin.Mode, err error) {
+func altFunction(p pin.Pin, t int, instance USART) (mode corepin.Mode, err error) {
 	tt := 0
 	switch instance {
-	case UART1:
+	case USART1:
 		switch p {
 		case pin.PA8:
 			tt, mode = _CK, pin.Alt7
@@ -96,7 +109,7 @@ func altFunction(p pin.Pin, t int, instance _uart) (mode corepin.Mode, err error
 		case pin.PB15:
 			tt, mode = _RX, pin.Alt4
 		}
-	case UART2:
+	case USART2:
 		switch p {
 		case pin.PA0:
 			tt, mode = _CTS, pin.Alt7
@@ -119,7 +132,7 @@ func altFunction(p pin.Pin, t int, instance _uart) (mode corepin.Mode, err error
 		case pin.PD7:
 			tt, mode = _CK, pin.Alt7
 		}
-	case UART3:
+	case USART3:
 		switch p {
 		case pin.PB10:
 			tt, mode = _TX, pin.Alt7
@@ -202,7 +215,7 @@ func altFunction(p pin.Pin, t int, instance _uart) (mode corepin.Mode, err error
 		case pin.PD2:
 			tt, mode = _RX, pin.Alt8
 		}
-	case UART6:
+	case USART6:
 		switch p {
 		case pin.PC6:
 			tt, mode = _TX, pin.Alt7
@@ -271,7 +284,7 @@ func altFunction(p pin.Pin, t int, instance _uart) (mode corepin.Mode, err error
 	return
 }
 
-func (u _uart) Configure(cfg Config) error {
+func (u USART) Configure(cfg Config) error {
 	p := usart.Instances[u]
 
 	// Disable the peripheral first.
@@ -361,18 +374,9 @@ func (u _uart) Configure(cfg Config) error {
 		p.Cr1.SetM1(false)
 	}
 
-	// Derive the clock divider to achieve the specified baud rate.
-	var sourceClockHz uint64
-	switch u {
-	case UART1, UART6:
-		sourceClockHz = hal.Usart16SourceFrequencyHz
-	case UART2, UART3, UART4, UART5, UART7, UART8:
-		sourceClockHz = hal.Usart234578SourceFrequencyHz
-	}
-	div := sourceClockHz / uint64(cfg.Baud)
-
 	// Set the baud rate.
-	volatile.StoreUint32((*uint32)(&p.Brr), uint32(div))
+	volatile.StoreUint32((*uint32)(&p.Brr), u.divisor(cfg.Baud))
+	rxRings[u] = ringbuffer.FromBytes(rxStores[u][:])
 
 	// Set the number of stop bits.
 	p.Cr2.SetStop(cfg.NumStopBits)
@@ -392,31 +396,105 @@ func (u _uart) Configure(cfg Config) error {
 	return nil
 }
 
-func (u _uart) Read(s []byte) (n int, err error) {
-	mutex := &mutex[u]
-	mutex.Lock()
-
-	p := usart.Instances[u]
-	remaining := len(s)
-
-	if remaining == 0 {
-		mutex.Unlock()
+// Read implements core/hal/uart.UART. It waits (yielding to other goroutines)
+// until at least one byte has been received, then returns what is buffered.
+func (u USART) Read(s []byte) (n int, err error) {
+	if len(s) == 0 {
 		return 0, nil
 	}
-
-	// Read as many bytes as currently available
-	for remaining > 0 && p.Isr.GetRxne() {
-		s[n] = byte(p.Rdr.GetRdr())
-		n++
-		remaining--
+	if rxRings[u].Cap() == 0 {
+		return 0, corehal.ErrInvalidState
 	}
-
-	mutex.Unlock()
-	return n, nil
+	rxMutex[u].Lock()
+	defer rxMutex[u].Unlock()
+	for {
+		u.drainRX()
+		if n = rxRings[u].Read(s); n > 0 {
+			return n, nil
+		}
+		runtime.Gosched()
+	}
 }
 
-func (u _uart) Write(s []byte) (n int, err error) {
-	mutex := &mutex[u]
+// Buffered returns the number of received bytes waiting to be read.
+func (u USART) Buffered() int {
+	if rxRings[u].Cap() == 0 {
+		return 0
+	}
+	rxMutex[u].Lock()
+	u.drainRX()
+	n := rxRings[u].Len()
+	rxMutex[u].Unlock()
+	return n
+}
+
+// drainRX moves bytes from the hardware RX FIFO into the ring. The caller
+// holds rxMutex[u]. Bytes that do not fit stay in the FIFO.
+func (u USART) drainRX() {
+	p := usart.Instances[u]
+	ring := &rxRings[u]
+	for ring.Free() > 0 && p.Isr.GetRxne() {
+		ring.WriteByte(byte(p.Rdr.GetRdr()))
+	}
+}
+
+// Flush waits until the last written byte has left the shift register.
+// Write and WriteString already wait for this, so Flush only waits for a
+// concurrent write to finish.
+func (u USART) Flush() error {
+	txMutex[u].Lock()
+	defer txMutex[u].Unlock()
+	return u.waitTC()
+}
+
+func (u USART) waitTC() error {
+	p := usart.Instances[u]
+	if !p.Cr1.GetTe() {
+		return nil
+	}
+	deadline := time.Now().Add(defaultTimeout)
+	for !p.Isr.GetTc() {
+		if time.Now().After(deadline) {
+			return errTimeout
+		}
+		runtime.Gosched()
+	}
+	return nil
+}
+
+// SetBaudRate changes the baud rate after draining the transmitter.
+func (u USART) SetBaudRate(hz uint32) error {
+	if hz == 0 {
+		return corehal.ErrInvalidParameter
+	}
+	txMutex[u].Lock()
+	defer txMutex[u].Unlock()
+	if err := u.waitTC(); err != nil {
+		return err
+	}
+	p := usart.Instances[u]
+	p.Cr1.SetUe(false)
+	volatile.StoreUint32((*uint32)(&p.Brr), u.divisor(hz))
+	p.Cr1.SetUe(true)
+	for !p.Cr1.GetUe() {
+	}
+	return nil
+}
+
+// divisor returns the BRR value for baud with 16x oversampling.
+func (u USART) divisor(baud uint32) uint32 {
+	var sourceClockHz uint64
+	switch u {
+	case USART1, USART6:
+		sourceClockHz = hal.Usart16SourceFrequencyHz
+	default:
+		sourceClockHz = hal.Usart234578SourceFrequencyHz
+	}
+	return uint32(sourceClockHz / uint64(baud))
+}
+
+func (u USART) Write(s []byte) (n int, err error) {
+	mutex := &txMutex[u]
 	mutex.Lock()
 
 	p := usart.Instances[u]
@@ -454,8 +532,8 @@ func (u _uart) Write(s []byte) (n int, err error) {
 	return n, nil
 }
 
-func (u _uart) WriteString(s string) (n int, err error) {
-	mutex := &mutex[u]
+func (u USART) WriteString(s string) (n int, err error) {
+	mutex := &txMutex[u]
 	mutex.Lock()
 
 	p := usart.Instances[u]

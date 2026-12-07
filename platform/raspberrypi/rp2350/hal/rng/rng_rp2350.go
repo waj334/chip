@@ -11,25 +11,27 @@ import (
 	"runtime"
 	"sync"
 
+	corerng "pkg.si-go.dev/chip/core/hal/rng"
 	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350"
 	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/reg/trng"
-	corerng "pkg.si-go.dev/chip/core/hal/rng"
 )
 
-type _rng struct {
+// Trng is the RP2350 true random number generator. It implements
+// core/hal/rng.RNG.
+type Trng struct {
 	mutex  sync.Mutex
 	inited bool
 	buf    [6]uint32
 	avail  int // unread words at the end of buf
 }
 
-// RNG is the single RP2350 TRNG.
+// TRNG is the single RP2350 true random number generator.
 var (
-	rngInstance _rng
-	RNG         = &rngInstance
+	rngInstance Trng
+	TRNG        = &rngInstance
 )
 
-var _ corerng.RNG = (*_rng)(nil)
+var _ corerng.RNG = (*Trng)(nil)
 
 const (
 	isrEHRValid    = trng.RegisterRngisrFieldEhrvalidMask
@@ -45,13 +47,13 @@ const (
 )
 
 // Init takes the TRNG out of reset. Uint64 calls it on first use.
-func (r *_rng) Init() {
+func (r *Trng) Init() {
 	r.mutex.Lock()
 	r.initLocked()
 	r.mutex.Unlock()
 }
 
-func (r *_rng) initLocked() {
+func (r *Trng) initLocked() {
 	if r.inited {
 		return
 	}
@@ -70,7 +72,7 @@ func configure() {
 }
 
 // collectLocked runs one 192-bit round into buf.
-func (r *_rng) collectLocked() {
+func (r *Trng) collectLocked() {
 	t := trng.Trng
 	for {
 		t.Rngicr.Store(isrAll)
@@ -106,7 +108,7 @@ func (r *_rng) collectLocked() {
 }
 
 // Uint32 returns 32 random bits.
-func (r *_rng) Uint32() uint32 {
+func (r *Trng) Uint32() uint32 {
 	r.mutex.Lock()
 	r.initLocked()
 	if r.avail == 0 {
@@ -120,12 +122,12 @@ func (r *_rng) Uint32() uint32 {
 }
 
 // Uint64 returns 64 random bits.
-func (r *_rng) Uint64() uint64 {
+func (r *Trng) Uint64() uint64 {
 	return uint64(r.Uint32())<<32 | uint64(r.Uint32())
 }
 
 // Read fills p with random bytes. It never fails.
-func (r *_rng) Read(p []byte) (int, error) {
+func (r *Trng) Read(p []byte) (int, error) {
 	for i := 0; i < len(p); i += 4 {
 		v := r.Uint32()
 		for j := 0; j < 4 && i+j < len(p); j++ {

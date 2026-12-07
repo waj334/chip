@@ -99,6 +99,7 @@ const (
 	conSpeedFast     = 2 << 1
 	dataCmdRead      = i2c0.RegisterIcdatacmdFieldCmdMask
 	dataCmdStop      = i2c0.RegisterIcdatacmdFieldStopMask
+	dataCmdRestart   = i2c0.RegisterIcdatacmdFieldRestartMask
 	rawIntrTxEmpty   = i2c0.RegisterIcrawintrstatFieldTxemptyMask
 	rawIntrStopDet   = i2c0.RegisterIcrawintrstatFieldStopdetMask
 	abrt7bAddrNoAck  = i2c0.RegisterIctxabrtsourceFieldAbrt7baddrnoackMask
@@ -202,16 +203,19 @@ func (i *I2C) setBaud(baud uint32) bool {
 	return true
 }
 
-// SetClockFrequency changes the SCL frequency.
-func (i *I2C) SetClockFrequency(clockSpeedHz uint32) bool {
+// SetFrequency changes the SCL frequency.
+func (i *I2C) SetFrequency(hz uint32) error {
 	i.mutex.Lock()
-	ok := i.setBaud(clockSpeedHz)
+	ok := i.setBaud(hz)
 	i.mutex.Unlock()
-	return ok
+	if !ok {
+		return corehal.ErrInvalidParameter
+	}
+	return nil
 }
 
-// GetClockFrequency returns the SCL frequency actually produced.
-func (i *I2C) GetClockFrequency() uint32 {
+// Frequency returns the SCL frequency actually produced.
+func (i *I2C) Frequency() uint32 {
 	return i.frequency
 }
 
@@ -286,26 +290,29 @@ func (i *I2C) waitStop() {
 	_ = r.Icclrstopdet.Load()
 }
 
-// WriteAddress performs START, address+W, b, STOP. addr is left aligned.
-func (i *I2C) WriteAddress(addr uint16, b []byte) (int, error) {
+// Tx implements core/hal/i2c.I2C. The controller has IC_RESTART_EN set, and
+// the first read command carries RESTART, so a write followed by a read is
+// joined by a repeated START.
+func (i *I2C) Tx(addr uint16, w, rd []byte) error {
 	if !i.enabled {
-		return 0, corehal.ErrInvalidState
+		return corehal.ErrInvalidState
+	}
+	if addr > corei2c.MaxAddress {
+		return corehal.ErrInvalidParameter
 	}
 	i.mutex.Lock()
-	addr7 := uint32(addr>>1) & 0x7F
-	if len(b) == 0 {
-		e := i.addressOnly(addr7)
-		i.mutex.Unlock()
-		return 0, e.asError()
+	defer i.mutex.Unlock()
+	addr7 := uint32(addr)
+	if len(w) == 0 && len(rd) == 0 {
+		return i.addressOnly(addr7).asError()
 	}
-
-	n, e := 0, errOK
 
 	r := i2c0.Instances[i.index]
 	i.setTarget(addr7)
-	for n < len(b) {
-		cmd := uint32(b[n])
-		if n == len(b)-1 {
+	e := errOK
+	for n := 0; n < len(w); n++ {
+		cmd := uint32(w[n])
+		if n == len(w)-1 && len(rd) == 0 {
 			cmd |= dataCmdStop
 		}
 		r.Icdatacmd.Store(cmd)
@@ -317,39 +324,35 @@ func (i *I2C) WriteAddress(addr uint16, b []byte) (int, error) {
 		if e != errOK {
 			break
 		}
-		n++
+	}
+	if e == errOK && len(rd) > 0 {
+		e = i.read(rd, len(w) > 0)
 	}
 	i.waitStop()
-	i.mutex.Unlock()
-	return n, e.asError()
+	return e.asError()
 }
 
-// ReadAddress performs START, address+R, len(b) bytes (last NACKed), STOP.
-func (i *I2C) ReadAddress(addr uint16, b []byte) (int, error) {
-	if !i.enabled {
-		return 0, corehal.ErrInvalidState
-	}
-	if len(b) == 0 {
-		return 0, nil
-	}
-	i.mutex.Lock()
+// read issues len(b) read commands (the last with STOP) and collects the
+// bytes. restart requests a repeated START before the first one.
+func (i *I2C) read(b []byte, restart bool) _error {
 	r := i2c0.Instances[i.index]
-	i.setTarget(uint32(addr>>1) & 0x7F)
-
-	n, queued, e := 0, 0, errOK
+	n, queued := 0, 0
 	start := rp2350.Micros()
 	for n < len(b) {
 		// Keep the TX FIFO stocked with read commands.
 		for queued < len(b) && queued-n < txFifoDepth && r.Ictxflr.Load() < txFifoDepth {
 			cmd := uint32(dataCmdRead)
+			if queued == 0 && restart {
+				cmd |= dataCmdRestart
+			}
 			if queued == len(b)-1 {
 				cmd |= dataCmdStop
 			}
 			r.Icdatacmd.Store(cmd)
 			queued++
 		}
-		if e = i.abortError(); e != errOK {
-			break
+		if e := i.abortError(); e != errOK {
+			return e
 		}
 		if r.Icrxflr.Load() > 0 {
 			b[n] = byte(r.Icdatacmd.Load())
@@ -358,13 +361,10 @@ func (i *I2C) ReadAddress(addr uint16, b []byte) (int, error) {
 			continue
 		}
 		if i.expired(start) {
-			e = errTimeout
-			break
+			return errTimeout
 		}
 	}
-	i.waitStop()
-	i.mutex.Unlock()
-	return n, e.asError()
+	return errOK
 }
 
 // addressOnly bit-bangs START, address+W, STOP on the bus pins, since the

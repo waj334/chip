@@ -38,7 +38,7 @@ import (
 )
 
 // DMA2D is the single Chrom-ART Accelerator instance.
-var DMA2D _dma2d
+var DMA2D Dma2d
 
 // Format identifies a pixel colour mode.
 //
@@ -164,8 +164,8 @@ func (e Event) Err() corehal.Error {
 // transfer completes. It must be inexpensive and must not block.
 type CompletionHandler func(Event)
 
-// _dma2d holds the driver state for the single DMA2D peripheral.
-type _dma2d struct {
+// Dma2d holds the driver state for the single DMA2D peripheral.
+type Dma2d struct {
 	mutex        sync.Mutex
 	busy         uint32 // 1 while a transfer is in flight (volatile access)
 	useInterrupt bool
@@ -175,7 +175,7 @@ type _dma2d struct {
 
 // Configure enables the DMA2D clock, applies the supplied configuration, and
 // arms or disarms the interrupt. It must be called once before any transfer.
-func (d *_dma2d) Configure(config Config) error {
+func (d *Dma2d) Configure(config Config) error {
 	d.mutex.Lock()
 
 	// Enable the peripheral clock (AHB3) and pulse the reset line so the
@@ -211,7 +211,7 @@ func (d *_dma2d) Configure(config Config) error {
 
 // SetCompletionHandler registers the callback invoked when an interrupt-mode
 // transfer completes. Pass nil to clear it. Set it before issuing transfers.
-func (d *_dma2d) SetCompletionHandler(fn CompletionHandler) {
+func (d *Dma2d) SetCompletionHandler(fn CompletionHandler) {
 	d.mutex.Lock()
 	d.handler = fn
 	d.mutex.Unlock()
@@ -220,7 +220,7 @@ func (d *_dma2d) SetCompletionHandler(fn CompletionHandler) {
 // Fill writes a solid colour into a width×height rectangle of the destination
 // (register-to-memory mode). The colour must already be encoded in the
 // destination's pixel format, right-aligned within the 32-bit value.
-func (d *_dma2d) Fill(dst Target, width, height uint16, color uint32) corehal.Error {
+func (d *Dma2d) Fill(dst Target, width, height uint16, color uint32) corehal.Error {
 	d.mutex.Lock()
 
 	if volatile.LoadUint32(&d.busy) != 0 {
@@ -254,7 +254,7 @@ func (d *_dma2d) Fill(dst Target, width, height uint16, color uint32) corehal.Er
 // Copy performs a raw memory-to-memory copy of a width×height rectangle. The
 // source and destination formats must be identical; use Convert when they
 // differ.
-func (d *_dma2d) Copy(src Source, dst Target, width, height uint16) corehal.Error {
+func (d *Dma2d) Copy(src Source, dst Target, width, height uint16) corehal.Error {
 	d.mutex.Lock()
 
 	if volatile.LoadUint32(&d.busy) != 0 {
@@ -303,7 +303,7 @@ func (d *_dma2d) Copy(src Source, dst Target, width, height uint16) corehal.Erro
 // pixel format to the destination pixel format (memory-to-memory with PFC).
 // When the source has no alpha channel and the destination does, the output
 // alpha is forced to fully opaque by the hardware.
-func (d *_dma2d) Convert(src Source, dst Target, width, height uint16) corehal.Error {
+func (d *Dma2d) Convert(src Source, dst Target, width, height uint16) corehal.Error {
 	d.mutex.Lock()
 
 	if volatile.LoadUint32(&d.busy) != 0 {
@@ -347,7 +347,7 @@ func (d *_dma2d) Convert(src Source, dst Target, width, height uint16) corehal.E
 // Blend alpha-blends the foreground over the background into the destination
 // (memory-to-memory with blending). All three regions share the same
 // width×height geometry.
-func (d *_dma2d) Blend(fg, bg BlendSource, dst Target, width, height uint16) corehal.Error {
+func (d *Dma2d) Blend(fg, bg BlendSource, dst Target, width, height uint16) corehal.Error {
 	d.mutex.Lock()
 
 	if volatile.LoadUint32(&d.busy) != 0 {
@@ -400,7 +400,7 @@ func (d *_dma2d) Blend(fg, bg BlendSource, dst Target, width, height uint16) cor
 }
 
 // Busy reports whether a transfer is currently in flight.
-func (d *_dma2d) Busy() bool {
+func (d *Dma2d) Busy() bool {
 	return volatile.LoadUint32(&d.busy) != 0
 }
 
@@ -410,7 +410,7 @@ func (d *_dma2d) Busy() bool {
 // and then returns the recorded outcome. In polling mode it drains the
 // transfer directly. Calling Wait when no transfer is in flight returns the
 // outcome of the most recently completed transfer (nil if none ran).
-func (d *_dma2d) Wait() corehal.Error {
+func (d *Dma2d) Wait() corehal.Error {
 	if d.useInterrupt {
 		for volatile.LoadUint32(&d.busy) != 0 {
 			runtime.Gosched()
@@ -430,7 +430,7 @@ func (d *_dma2d) Wait() corehal.Error {
 }
 
 // Abort cancels an in-flight transfer. It blocks until the abort takes effect.
-func (d *_dma2d) Abort() {
+func (d *Dma2d) Abort() {
 	d.mutex.Lock()
 	dma2d.Dma2d.Cr.SetAbort(true)
 	for dma2d.Dma2d.Cr.GetAbort() {
@@ -443,7 +443,7 @@ func (d *_dma2d) Abort() {
 // launch clears stale status, programs the mode, arms interrupts when
 // configured, marks the peripheral busy, and starts the transfer. The caller
 // must hold the mutex and must have verified the peripheral is not busy.
-func (d *_dma2d) launch(mode uint8) {
+func (d *Dma2d) launch(mode uint8) {
 	clearFlags()
 
 	dma2d.Dma2d.Cr.SetMode(mode)
@@ -461,7 +461,7 @@ func (d *_dma2d) launch(mode uint8) {
 
 // finish returns immediately in interrupt mode (completion arrives via the
 // handler / Wait) and otherwise blocks until the transfer drains.
-func (d *_dma2d) finish() corehal.Error {
+func (d *Dma2d) finish() corehal.Error {
 	if d.useInterrupt {
 		return corehal.NoError
 	}

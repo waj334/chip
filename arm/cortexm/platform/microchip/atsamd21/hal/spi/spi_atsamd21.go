@@ -3,18 +3,19 @@
 package spi
 
 import (
-	"io"
+	"runtime"
 	"sync"
 
 	"pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamd21"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamd21/hal/pin"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamd21/reg/spim"
-	"pkg.si-go.dev/chip/arm/cortexm/reg/scb"
 	corehal "pkg.si-go.dev/chip/core/hal"
+
+	corespi "pkg.si-go.dev/chip/core/hal/spi"
 )
 
 var (
-	spiInstances = [6]_spi{
+	spiInstances = [6]SPI{
 		{SERCOM: 0},
 		{SERCOM: 1},
 		{SERCOM: 2},
@@ -22,72 +23,74 @@ var (
 		{SERCOM: 4},
 		{SERCOM: 5},
 	}
-	SPI0 = &spiInstances[0]
-	SPI1 = &spiInstances[1]
-	SPI2 = &spiInstances[2]
-	SPI3 = &spiInstances[3]
-	SPI4 = &spiInstances[4]
-	SPI5 = &spiInstances[5]
+	SERCOM0 = &spiInstances[0]
+	SERCOM1 = &spiInstances[1]
+	SERCOM2 = &spiInstances[2]
+	SERCOM3 = &spiInstances[3]
+	SERCOM4 = &spiInstances[4]
+	SERCOM5 = &spiInstances[5]
 )
 
-var _ io.ReadWriter = (*_spi)(nil)
+var _ corespi.SPI = (*SPI)(nil)
+
+// SPI is a SERCOM in SPI host mode. It implements core/hal/spi.SPI.
+//
+// Chip select belongs to the device driver (see core/hal/spi); the SERCOM's
+// hardware SS output is not used because it deasserts between transfers.
+type SPI struct {
+	atsamd21.SERCOM
+	enabled bool
+	mutex   sync.Mutex
+}
+
+// Mode selects the clock polarity (CPOL) and phase (CPHA).
+type Mode = corespi.Mode
 
 const (
-	HostMode   = spim.RegisterCtrlaFieldModeEnumSpi_master
-	ClientMode = spim.RegisterCtrlaFieldModeEnumSpi_slave
+	Mode0 = corespi.Mode0 // CPOL=0, CPHA=0
+	Mode1 = corespi.Mode1 // CPOL=0, CPHA=1
+	Mode2 = corespi.Mode2 // CPOL=1, CPHA=0
+	Mode3 = corespi.Mode3 // CPOL=1, CPHA=1
+)
 
+// DataOrder selects which bit is shifted first.
+type DataOrder = spim.RegisterCtrlaFieldDordEnumType
+
+const (
 	MSB = spim.RegisterCtrlaFieldDordEnumMsb
 	LSB = spim.RegisterCtrlaFieldDordEnumLsb
-
-	Frame            = spim.RegisterCtrlaFieldFormEnumSpi_frame
-	FrameWithAddress = spim.RegisterCtrlaFieldFormEnumSpi_frame_with_addr
-
-	LeadingEdge  = spim.RegisterCtrlaFieldCphaEnumLeading_edge
-	TrailingEdge = spim.RegisterCtrlaFieldCphaEnumTrailing_edge
-
-	IdleLow  = spim.RegisterCtrlaFieldCpolEnumIdle_low
-	IdleHigh = spim.RegisterCtrlaFieldCpolEnumIdle_high
 )
 
-const (
-	stateIdle uint8 = iota
-	stateReading
-	stateWriting
-	stateTransacting
-	stateDone
-)
-
-type _spi struct {
-	atsamd21.SERCOM
-	cs         pin.Pin
-	hardwareCS bool
-	mutex      sync.Mutex
-
-	rxBuffer []byte
-	txBuffer []byte
-	busMutex sync.Mutex
-	nbytes   int
-	state    uint8
-}
-
+// Config configures a SERCOM as an SPI host with 8-bit frames. Zero values
+// default to 1 MHz, Mode0, MSB-first.
 type Config struct {
-	DI  pin.Pin
-	DO  pin.Pin
+	DI  pin.Pin // MISO
+	DO  pin.Pin // MOSI
 	SCK pin.Pin
-	CS  pin.Pin
 
-	BaudHz         uint
-	CharacterSize  uint8
-	DataOrder      spim.RegisterCtrlaFieldDordEnumType
-	Form           spim.RegisterCtrlaFieldFormEnumType
-	HardwareSelect bool
-	Mode           spim.RegisterCtrlaFieldModeEnumType
-	Phase          spim.RegisterCtrlaFieldCphaEnumType
-	Polarity       spim.RegisterCtrlaFieldCpolEnumType
-	ReceiveEnabled bool
+	BaudHz    uint32
+	Mode      Mode
+	DataOrder DataOrder
 }
 
-func spiValidateDOPO(do, sck, cs int, mssen bool) (dopo spim.RegisterCtrlaFieldDopoEnumType, ok bool) {
+// baudFor returns the BAUD value giving the fastest SCK not above hz
+// (f = ref / (2 * (BAUD + 1))) and that frequency.
+func baudFor(hz uint32) (baud uint8, actual uint32, ok bool) {
+	ref := atsamd21.SercomRefFrequency
+	if hz == 0 {
+		return 0, 0, false
+	}
+	if hz >= ref/2 {
+		return 0, ref / 2, true
+	}
+	div := (ref + 2*hz - 1) / (2 * hz) // ceil(ref / 2hz) = BAUD + 1
+	if div > 256 {
+		return 0, 0, false
+	}
+	return uint8(div - 1), ref / (2 * div), true
+}
+
+func spiValidateDOPO(do, sck int) (dopo spim.RegisterCtrlaFieldDopoEnumType, ok bool) {
 	switch do {
 	case 0:
 		if sck == 1 {
@@ -97,23 +100,14 @@ func spiValidateDOPO(do, sck, cs int, mssen bool) (dopo spim.RegisterCtrlaFieldD
 		} else {
 			return 0, false
 		}
-		if mssen && cs != 2 && cs != 1 {
-			return 0, false
-		}
 		return dopo, true
 	case 2:
 		if sck != 3 {
 			return 0, false
 		}
-		if mssen && cs != 1 {
-			return 0, false
-		}
 		return spim.RegisterCtrlaFieldDopoEnumPad1, true
 	case 3:
 		if sck != 1 {
-			return 0, false
-		}
-		if mssen && cs != 2 {
 			return 0, false
 		}
 		return spim.RegisterCtrlaFieldDopoEnumPad2, true
@@ -122,22 +116,21 @@ func spiValidateDOPO(do, sck, cs int, mssen bool) (dopo spim.RegisterCtrlaFieldD
 	}
 }
 
-func (s *_spi) Configure(config Config) error {
+// Configure resets the SERCOM and starts it as an SPI host.
+func (s *SPI) Configure(config Config) error {
 	var mode pin.PMUXFunction
 	var doPad spim.RegisterCtrlaFieldDopoEnumType
 	var diPad spim.RegisterCtrlaFieldDipoEnumType
 	alt := false
 
-	if config.DO.GetSERCOM() == s.SERCOM && config.SCK.GetSERCOM() == s.SERCOM &&
-		(!config.HardwareSelect || config.CS.GetSERCOM() == s.SERCOM) {
-		if dopo, ok := spiValidateDOPO(config.DO.GetPAD(), config.SCK.GetPAD(), config.CS.GetPAD(), config.HardwareSelect); ok {
+	if config.DO.GetSERCOM() == s.SERCOM && config.SCK.GetSERCOM() == s.SERCOM {
+		if dopo, ok := spiValidateDOPO(config.DO.GetPAD(), config.SCK.GetPAD()); ok {
 			mode = pin.PMUXFunctionC
 			doPad = dopo
 		}
 	}
-	if mode == 0 && config.DO.GetAltSERCOM() == s.SERCOM && config.SCK.GetAltSERCOM() == s.SERCOM &&
-		(!config.HardwareSelect || config.CS.GetAltSERCOM() == s.SERCOM) {
-		if dopo, ok := spiValidateDOPO(config.DO.GetAltPAD(), config.SCK.GetAltPAD(), config.CS.GetAltPAD(), config.HardwareSelect); ok {
+	if mode == 0 && config.DO.GetAltSERCOM() == s.SERCOM && config.SCK.GetAltSERCOM() == s.SERCOM {
+		if dopo, ok := spiValidateDOPO(config.DO.GetAltPAD(), config.SCK.GetAltPAD()); ok {
 			mode = pin.PMUXFunctionD
 			alt = true
 			doPad = dopo
@@ -147,7 +140,7 @@ func (s *_spi) Configure(config Config) error {
 		return corehal.ErrInvalidPinout
 	}
 
-	if config.DI == pin.NoPin || config.DI == config.CS || config.DI == config.DO || config.DI == config.SCK {
+	if config.DI == pin.NoPin || config.DI == config.DO || config.DI == config.SCK {
 		return corehal.ErrInvalidPinout
 	}
 	var pad int
@@ -176,20 +169,24 @@ func (s *_spi) Configure(config Config) error {
 	}
 
 	if config.BaudHz == 0 {
+		config.BaudHz = 1_000_000
+	}
+	if config.Mode > Mode3 {
+		return corehal.ErrInvalidConfig
+	}
+	baud, _, ok := baudFor(config.BaudHz)
+	if !ok {
 		return corehal.ErrInvalidConfig
 	}
 
 	config.DI.SetPMUX(mode, true)
 	config.DO.SetPMUX(mode, true)
 	config.SCK.SetPMUX(mode, true)
-	if config.HardwareSelect {
-		config.CS.SetPMUX(mode, true)
-	} else if config.CS != pin.NoPin {
-		config.CS.SetMode(pin.Output)
-		config.CS.High()
-	}
 
-	// Enable APBC clock BEFORE touching SERCOM registers.
+	s.mutex.Lock()
+	defer s.mutex.Unlock()
+
+	// Enable the APB clock BEFORE touching SERCOM registers.
 	s.SetPMEnabled(true)
 
 	inst := spim.Instances[s.SERCOM]
@@ -197,199 +194,134 @@ func (s *_spi) Configure(config Config) error {
 	for inst.Syncbusy.GetSwrst() {
 	}
 
-	inst.Baud.SetBaud(s.Baud(config.BaudHz))
+	inst.Baud.SetBaud(baud)
+	inst.Ctrla.SetMode(spim.RegisterCtrlaFieldModeEnumSpi_master)
+	inst.Ctrla.SetForm(spim.RegisterCtrlaFieldFormEnumSpi_frame)
 	inst.Ctrla.SetDord(config.DataOrder)
-	inst.Ctrla.SetForm(config.Form)
-	if config.Mode == 0 {
-		config.Mode = HostMode
-	}
-	inst.Ctrla.SetMode(config.Mode)
-	inst.Ctrla.SetCpha(config.Phase)
-	inst.Ctrla.SetCpol(config.Polarity)
+	setMode(s.SERCOM, config.Mode)
 	inst.Ctrla.SetDipo(diPad)
 	inst.Ctrla.SetDopo(doPad)
 
-	inst.Ctrlb.SetRxen(config.ReceiveEnabled)
-	inst.Ctrlb.SetMssen(config.HardwareSelect)
-	switch config.CharacterSize {
-	case 9:
-		inst.Ctrlb.SetChsize(spim.RegisterCtrlbFieldChsizeEnumV_9_bit)
-	default:
-		inst.Ctrlb.SetChsize(spim.RegisterCtrlbFieldChsizeEnumV_8_bit)
-	}
+	inst.Ctrlb.SetChsize(spim.RegisterCtrlbFieldChsizeEnumV_8_bit)
+	inst.Ctrlb.SetRxen(true)
 	for inst.Syncbusy.GetCtrlb() {
 	}
 
-	s.SetHandler(irqHandler)
-	s.Irq().Enable()
+	s.setEnable(true)
+	s.enabled = true
+	return nil
+}
 
-	inst.Ctrla.SetEnable(true)
+// setMode writes CPOL/CPHA. The caller disables the SERCOM first.
+func setMode(sercom atsamd21.SERCOM, mode Mode) {
+	inst := spim.Instances[sercom]
+	inst.Ctrla.SetCpol(spim.RegisterCtrlaFieldCpolEnumType(mode.CPOL()))
+	inst.Ctrla.SetCpha(spim.RegisterCtrlaFieldCphaEnumType(mode.CPHA()))
+}
+
+func (s *SPI) setEnable(on bool) {
+	inst := spim.Instances[s.SERCOM]
+	inst.Ctrla.SetEnable(on)
 	for inst.Syncbusy.GetEnable() {
 	}
-
-	s.cs = config.CS
-	s.hardwareCS = config.HardwareSelect
-	s.busMutex.Lock()
-	return nil
 }
 
-func (s *_spi) Read(p []byte) (n int, err error) {
-	if len(p) == 0 {
-		return 0, nil
-	}
-	s.mutex.Lock()
+// transfer clocks max(len(tx), len(rx)) bytes, keeping at most two in flight
+// (DATA buffer plus shift register) so the receiver never overflows.
+func (s *SPI) transfer(tx, rx []byte) {
 	inst := spim.Instances[s.SERCOM]
-
-	s.rxBuffer = p
-	s.nbytes = 0
-	s.state = stateReading
-
-	inst.Intenset.SetRxc(true)
-	inst.Data.SetData(0)
-
-	s.busMutex.Lock()
-
-	inst.Intenclr.SetRxc(true)
-	s.state = stateIdle
-	s.rxBuffer = nil
-	n = s.nbytes
-	s.nbytes = 0
-
-	s.mutex.Unlock()
-	return n, nil
+	n := len(tx)
+	if len(rx) > n {
+		n = len(rx)
+	}
+	if n == 0 {
+		return
+	}
+	for inst.Intflag.GetRxc() {
+		_ = inst.Data.GetData()
+	}
+	sent, recv := 0, 0
+	for recv < n {
+		progressed := false
+		if sent < n && sent-recv < 2 && inst.Intflag.GetDre() {
+			var b byte
+			if sent < len(tx) {
+				b = tx[sent]
+			}
+			inst.Data.SetData(uint16(b))
+			sent++
+			progressed = true
+		}
+		if recv < sent && inst.Intflag.GetRxc() {
+			b := byte(inst.Data.GetData())
+			if recv < len(rx) {
+				rx[recv] = b
+			}
+			recv++
+			progressed = true
+		}
+		if !progressed {
+			runtime.Gosched()
+		}
+	}
 }
 
-func (s *_spi) Write(p []byte) (n int, err error) {
-	if len(p) == 0 {
-		return 0, nil
+// Transfer implements core/hal/spi.SPI.
+func (s *SPI) Transfer(tx, rx []byte) error {
+	if !s.enabled {
+		return corehal.ErrInvalidState
 	}
 	s.mutex.Lock()
-	inst := spim.Instances[s.SERCOM]
-
-	s.txBuffer = p
-	s.nbytes = 0
-	s.state = stateWriting
-
-	inst.Intenset.SetDre(true)
-
-	s.busMutex.Lock()
-
-	inst.Intenclr.SetDre(true)
-	s.state = stateIdle
-	s.txBuffer = nil
-	n = s.nbytes
-	s.nbytes = 0
-
-	s.mutex.Unlock()
-	return n, nil
-}
-
-func (s *_spi) Transact(rx []byte, tx []byte) error {
-	if len(rx) != len(tx) {
-		return corehal.ErrInvalidBuffer
-	}
-	if len(tx) == 0 {
-		return nil
-	}
-	s.mutex.Lock()
-	inst := spim.Instances[s.SERCOM]
-
-	s.rxBuffer = rx
-	s.txBuffer = tx
-	s.nbytes = 0
-	s.state = stateTransacting
-
-	inst.Intenset.SetDre(true)
-	inst.Intenset.SetRxc(true)
-
-	s.busMutex.Lock()
-
-	inst.Intenclr.SetDre(true)
-	inst.Intenclr.SetRxc(true)
-	s.state = stateIdle
-	s.txBuffer = nil
-	s.rxBuffer = nil
-	s.nbytes = 0
-
+	s.transfer(tx, rx)
 	s.mutex.Unlock()
 	return nil
 }
 
-func (s *_spi) Select() {
-	if !s.hardwareCS && s.cs != pin.NoPin {
-		s.cs.Low()
+// Read clocks out 0x00 bytes and fills p with what is received.
+func (s *SPI) Read(p []byte) (int, error) {
+	if err := s.Transfer(nil, p); err != nil {
+		return 0, err
 	}
+	return len(p), nil
 }
 
-func (s *_spi) Deselect() {
-	if !s.hardwareCS && s.cs != pin.NoPin {
-		s.cs.High()
+// Write sends p and discards what is received.
+func (s *SPI) Write(p []byte) (int, error) {
+	if err := s.Transfer(p, nil); err != nil {
+		return 0, err
 	}
+	return len(p), nil
 }
 
-func irqHandler() {
-	sercom := int(scb.Scb.Icsr.GetVectactive()) - 16 - int(atsamd21.IrqSercom0)
-	if sercom < 0 || sercom >= len(spiInstances) {
-		return
+// SetMode changes the clock polarity and phase.
+func (s *SPI) SetMode(mode Mode) error {
+	if mode > Mode3 {
+		return corehal.ErrInvalidParameter
 	}
-	inst := spim.Instances[sercom]
-	if inst.Intflag.GetRxc() && inst.Intenset.GetRxc() {
-		rxcHandler(sercom)
+	if !s.enabled {
+		return corehal.ErrInvalidState
 	}
-	if inst.Intflag.GetDre() && inst.Intenset.GetDre() {
-		dreHandler(sercom)
-	}
+	s.mutex.Lock()
+	s.setEnable(false)
+	setMode(s.SERCOM, mode)
+	s.setEnable(true)
+	s.mutex.Unlock()
+	return nil
 }
 
-func rxcHandler(sercom int) {
-	s := &spiInstances[sercom]
-	inst := spim.Instances[sercom]
-	if s.state == stateDone {
-		return
+// SetFrequency sets SCK to the fastest rate not above hz and returns it.
+func (s *SPI) SetFrequency(hz uint32) (uint32, error) {
+	if !s.enabled {
+		return 0, corehal.ErrInvalidState
 	}
-
-	b := byte(inst.Data.GetData())
-	if s.state == stateReading {
-		if s.nbytes < len(s.rxBuffer) {
-			s.rxBuffer[s.nbytes] = b
-		}
-		s.nbytes++
-		if s.nbytes < len(s.rxBuffer) {
-			inst.Data.SetData(0)
-		} else {
-			inst.Intenclr.SetRxc(true)
-			s.state = stateDone
-			s.busMutex.Unlock()
-		}
-	} else if s.state == stateTransacting {
-		rxIdx := s.nbytes - 1
-		if rxIdx >= 0 && rxIdx < len(s.rxBuffer) {
-			s.rxBuffer[rxIdx] = b
-		}
-		if s.nbytes >= len(s.txBuffer) {
-			inst.Intenclr.SetRxc(true)
-			s.state = stateDone
-			s.busMutex.Unlock()
-		}
+	baud, actual, ok := baudFor(hz)
+	if !ok {
+		return 0, corehal.ErrInvalidParameter
 	}
-}
-
-func dreHandler(sercom int) {
-	s := &spiInstances[sercom]
-	inst := spim.Instances[sercom]
-	if s.state == stateDone {
-		return
-	}
-
-	if s.nbytes < len(s.txBuffer) {
-		inst.Data.SetData(uint16(s.txBuffer[s.nbytes]))
-		s.nbytes++
-	}
-	if s.nbytes >= len(s.txBuffer) {
-		inst.Intenclr.SetDre(true)
-		if s.state == stateWriting {
-			s.state = stateDone
-			s.busMutex.Unlock()
-		}
-	}
+	s.mutex.Lock()
+	s.setEnable(false)
+	spim.Instances[s.SERCOM].Baud.SetBaud(baud)
+	s.setEnable(true)
+	s.mutex.Unlock()
+	return actual, nil
 }

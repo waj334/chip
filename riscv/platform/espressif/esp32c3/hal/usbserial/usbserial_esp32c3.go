@@ -10,13 +10,20 @@
 package usbserial
 
 import (
+	"runtime"
+	"sync"
 	"time"
 	"unsafe"
 	"volatile"
 
 	corehal "pkg.si-go.dev/chip/core/hal"
+	"pkg.si-go.dev/chip/core/ringbuffer"
 	"pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3"
+
+	coreuart "pkg.si-go.dev/chip/core/hal/uart"
 )
+
+var _ coreuart.UART = (*USBSerialJTAG)(nil)
 
 const (
 	base = 0x6004_3000
@@ -41,18 +48,30 @@ func reg(off uintptr) *uint32     { return (*uint32)(unsafe.Pointer(uintptr(base
 func load(off uintptr) uint32     { return volatile.LoadUint32(reg(off)) }
 func store(off uintptr, v uint32) { volatile.StoreUint32(reg(off), v) }
 
-type _usb struct {
+// USBSerialJTAG is the ESP32-C3 USB Serial/JTAG controller. It implements
+// core/hal/uart.UART.
+type USBSerialJTAG struct {
 	timeout time.Duration
 	stalled bool
+
+	// rxRing holds bytes drained from the 64-byte OUT endpoint FIFO so
+	// Buffered can report an exact count (the FIFO only reports "not empty").
+	rxMutex sync.Mutex
+	rxRing  ringbuffer.RingBuffer
+	rxStore [128]byte
 }
 
-// Serial is the USB serial port.
-var Serial = &_usb{timeout: 50 * time.Millisecond}
+var (
+	usbSerialJTAGInstance = USBSerialJTAG{timeout: 50 * time.Millisecond}
+
+	// USB_SERIAL_JTAG is the USB Serial/JTAG controller instance.
+	USB_SERIAL_JTAG = &usbSerialJTAGInstance
+)
 
 // Configure enables the controller (it is on after reset unless the eFuse
 // disables it). timeout bounds how long Write waits for the host; zero
 // keeps 50 ms.
-func (u *_usb) Configure(timeout time.Duration) error {
+func (u *USBSerialJTAG) Configure(timeout time.Duration) error {
 	if timeout > 0 {
 		u.timeout = timeout
 	}
@@ -64,35 +83,59 @@ func (u *_usb) Configure(timeout time.Duration) error {
 }
 
 // Connected reports whether a host is sending start-of-frame packets.
-func (u *_usb) Connected() bool {
+func (u *USBSerialJTAG) Connected() bool {
 	f := load(regFrame) & 0x7FF
 	esp32c3.DelayMicros(1100)
 	return load(regFrame)&0x7FF != f
 }
 
-// Buffered returns 1 if at least one byte is waiting (the FIFO does not
-// report a count).
-func (u *_usb) Buffered() int {
-	if load(regEP1Conf)&confOutAvail != 0 {
-		return 1
-	}
-	return 0
+// Buffered returns the number of received bytes waiting to be read.
+func (u *USBSerialJTAG) Buffered() int {
+	u.rxMutex.Lock()
+	u.drainRX()
+	n := u.rxRing.Len()
+	u.rxMutex.Unlock()
+	return n
 }
 
-// Read returns the bytes waiting, without blocking.
-func (u *_usb) Read(p []byte) (int, error) {
-	n := 0
-	for n < len(p) && load(regEP1Conf)&confOutAvail != 0 {
-		p[n] = byte(load(regEP1))
-		n++
+// Read implements core/hal/uart.UART. It waits (yielding to other goroutines)
+// until the host has sent at least one byte, then returns what is buffered.
+func (u *USBSerialJTAG) Read(p []byte) (int, error) {
+	if len(p) == 0 {
+		return 0, nil
 	}
-	return n, nil
+	u.rxMutex.Lock()
+	defer u.rxMutex.Unlock()
+	for {
+		u.drainRX()
+		if n := u.rxRing.Read(p); n > 0 {
+			return n, nil
+		}
+		runtime.Gosched()
+	}
 }
 
-// Write queues p for the host, flushing each full packet. Once a write has
-// timed out (no host), later writes fail fast until the host drains a
-// packet again.
-func (u *_usb) Write(p []byte) (int, error) {
+// drainRX moves bytes from the OUT endpoint FIFO into rxRing. The caller
+// holds rxMutex.
+func (u *USBSerialJTAG) drainRX() {
+	if u.rxRing.Cap() == 0 {
+		u.rxRing = ringbuffer.FromBytes(u.rxStore[:])
+	}
+	for u.rxRing.Free() > 0 && load(regEP1Conf)&confOutAvail != 0 {
+		u.rxRing.WriteByte(byte(load(regEP1)))
+	}
+}
+
+// SetBaudRate is accepted and ignored: the USB Serial/JTAG controller is a
+// fixed USB CDC-ACM device whose throughput does not depend on a baud rate.
+func (u *USBSerialJTAG) SetBaudRate(hz uint32) error {
+	if hz == 0 {
+		return corehal.ErrInvalidParameter
+	}
+	return nil
+}
+
+func (u *USBSerialJTAG) Write(p []byte) (int, error) {
 	n := 0
 	for n < len(p) {
 		if !u.waitFree() {
@@ -107,11 +150,11 @@ func (u *_usb) Write(p []byte) (int, error) {
 	return n, nil
 }
 
-func (u *_usb) WriteString(s string) (int, error) {
+func (u *USBSerialJTAG) WriteString(s string) (int, error) {
 	return u.Write(unsafe.Slice(unsafe.StringData(s), len(s)))
 }
 
-func (u *_usb) waitFree() bool {
+func (u *USBSerialJTAG) waitFree() bool {
 	if load(regEP1Conf)&confInFree != 0 {
 		u.stalled = false
 		return true
@@ -130,8 +173,12 @@ func (u *_usb) waitFree() bool {
 	return true
 }
 
-// Flush sends whatever is queued.
-func (u *_usb) Flush() error {
+// Flush sends whatever is queued and waits (up to the configured timeout)
+// until the host has collected it.
+func (u *USBSerialJTAG) Flush() error {
 	store(regEP1Conf, confWrDone)
+	if !u.waitFree() {
+		return corehal.ErrTimeout
+	}
 	return nil
 }

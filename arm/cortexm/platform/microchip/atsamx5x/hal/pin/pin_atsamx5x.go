@@ -215,30 +215,30 @@ const (
 )
 
 const (
-	Input       corepin.Mode = 0
-	Output      corepin.Mode = 1
-	AltFunction corepin.Mode = 2
-	Analog      corepin.Mode = 3
+	Input       = corepin.Input
+	Output      = corepin.Output
+	AltFunction = corepin.AltFunction
+	Analog      = corepin.Analog
 )
 
 const (
-	NoEdge      corepin.IRQMode = 0
-	RisingEdge  corepin.IRQMode = 1
-	FallingEdge corepin.IRQMode = 2
-	BothEdges   corepin.IRQMode = 3
-	HighLevel   corepin.IRQMode = 4
-	LowLevel    corepin.IRQMode = 5
+	NoEdge      = corepin.NoEdge
+	RisingEdge  = corepin.RisingEdge
+	FallingEdge = corepin.FallingEdge
+	BothEdges   = corepin.BothEdges
+	HighLevel   = corepin.HighLevel
+	LowLevel    = corepin.LowLevel
 )
 
 const (
-	NoPull   corepin.PullMode = 0
-	PullUp   corepin.PullMode = 1
-	PullDown corepin.PullMode = 2
+	PullNone = corepin.PullNone
+	PullUp   = corepin.PullUp
+	PullDown = corepin.PullDown
 )
 
 const (
-	PushPull  corepin.OutputMode = 0
-	OpenDrain corepin.OutputMode = 1
+	PushPull  = corepin.PushPull
+	OpenDrain = corepin.OpenDrain
 )
 
 const (
@@ -290,18 +290,6 @@ func (p Pin) Get() bool {
 		return portgroup.In.GetIn()&m != 0
 	}
 	return portgroup.Out.GetOut()&m != 0
-}
-
-func (p Pin) SetValue(value uint) error {
-	p.Set(value != 0)
-	return nil
-}
-
-func (p Pin) Value() (uint, error) {
-	if p.Get() {
-		return 1, nil
-	}
-	return 0, nil
 }
 
 func (p Pin) SetMode(mode corepin.Mode) {
@@ -386,7 +374,7 @@ func (p Pin) GetPullMode() corepin.PullMode {
 	portgroup := &port.Port.Group[p.group()]
 	idx := p.index()
 	if !portgroup.Pincfg[idx].GetPullen() {
-		return NoPull
+		return PullNone
 	}
 	if portgroup.Out.GetOut()&p.mask() != 0 {
 		return PullUp

@@ -36,6 +36,13 @@ PROVIDE(ets_update_cpu_frequency = 0x40000588);
 PROVIDE(rom_i2c_readReg_Mask = 0x40001958);
 PROVIDE(rom_i2c_writeReg_Mask = 0x40001960);
 
+/* Bind memory primitives to Mask ROM (zero-wait-state, flash-cache-independent,
+   and 32-bit word-aligned for APB MMIO registers such as Wi-Fi MAC crypto keys). */
+memset = 0x40000354;
+memcpy = 0x40000358;
+memmove = 0x4000035c;
+memcmp = 0x40000360;
+
 SECTIONS
 {
     /* Code that runs from SRAM: startup, the trap vector and handler,
@@ -50,6 +57,10 @@ SECTIONS
         *(.text.interrupt .text.interrupt.*)
         *(.iram1 .iram1.*)
         *(.phyiram .phyiram.*)
+        *(.high_perf_code_iram .high_perf_code_iram.*)
+        *(.isr_iram .isr_iram.*)
+        *(.conn_iram .conn_iram.*)
+        *(.sleep_iram .sleep_iram.*)
 #ifdef WIFI_FAST_PATH_IN_IRAM
         *(.wifi0iram .wifi0iram.*)
         *(.wifirxiram .wifirxiram.*)

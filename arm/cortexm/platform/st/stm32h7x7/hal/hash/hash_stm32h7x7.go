@@ -22,6 +22,8 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/rcc"
 )
 
+var _ corehash.SHA256 = (*Hash)(nil)
+
 const (
 	dataTypeBytes = 2 // Byte swapping: DIN words carry bytes in stream order.
 

@@ -106,8 +106,8 @@ func TestGamma16Properties(t *testing.T) {
 
 func TestSoftwareGroupEdgeSchedulingAndStaticIdle(t *testing.T) {
 	tmr := &mockOneShotTimer{now: 1000, res: time.Microsecond}
-	var grp SoftwareGroup[*mockPin]
-	if err := grp.Configure(SoftwareConfig{
+	var grp SoftwareGroup[*mockPin, *mockOneShotTimer]
+	if err := grp.Configure(SoftwareConfig[*mockOneShotTimer]{
 		Timer:     tmr,
 		Frequency: 500, // 2000 us period
 	}); err != nil {
@@ -203,8 +203,8 @@ func TestSoftwareGroupEdgeSchedulingAndStaticIdle(t *testing.T) {
 
 func TestSoftwareZeroAllocations(t *testing.T) {
 	tmr := &mockOneShotTimer{now: 100, res: time.Microsecond}
-	var grp SoftwareGroup[*mockPin]
-	if err := grp.Configure(SoftwareConfig{Timer: tmr, Frequency: 1000}); err != nil {
+	var grp SoftwareGroup[*mockPin, *mockOneShotTimer]
+	if err := grp.Configure(SoftwareConfig[*mockOneShotTimer]{Timer: tmr, Frequency: 1000}); err != nil {
 		t.Fatal(err)
 	}
 	p := &mockPin{}

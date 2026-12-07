@@ -1,3 +1,5 @@
+// Package timer defines the hardware counter and alarm contracts shared by
+// platform timer implementations.
 package timer
 
 import "time"
@@ -5,20 +7,24 @@ import "time"
 // AlarmFunc is invoked with the timer tick at which an alarm is serviced.
 type AlarmFunc = func(tick uint64)
 
-type Timer interface {
-	Reset(tick uint64)
-	Stop()
-
+// Counter is a free-running, monotonically increasing hardware tick counter.
+type Counter interface {
+	// Tick returns the current counter value. It never decreases.
 	Tick() uint64
-	Now() time.Time
+
+	// Resolution returns the duration of one tick.
 	Resolution() time.Duration
 }
 
-// OneShotTimer is a hardware or software timer capable of arming a single
-// replaceable one-shot callback at a target tick deadline without allocating.
-type OneShotTimer interface {
-	Tick() uint64
-	Resolution() time.Duration
+// OneShot is a Counter that can arm a single replaceable callback at a target
+// tick deadline without allocating. Arming replaces any pending alarm; a
+// deadline already in the past fires as soon as possible.
+type OneShot interface {
+	Counter
+
+	// SetOneShot arms fn to run in interrupt context once Tick() >= deadline.
 	SetOneShot(deadline uint64, fn AlarmFunc)
+
+	// CancelOneShot disarms the pending alarm, if any.
 	CancelOneShot()
 }

@@ -10,6 +10,11 @@ import (
 var _tickCount uint32
 var SysTickFrequency uint32 = 100_000_000
 
+// UseExternalTick disables Cortex-M SysTick initialization when set by a
+// platform's _postinit hook (for example on nRF52840, where SysTick halts
+// during WFE CPU sleep and an always-on hardware timer drives AdvanceTick).
+var UseExternalTick bool
+
 //sigo:extern runtime.checksleep
 func checksleep(uint64)
 
@@ -44,6 +49,10 @@ func initSysTick() {
 	}
 	scb.Scb.Shpr3.SetPri14(prioMask)
 
+	if UseExternalTick {
+		return
+	}
+
 	// One hardware priority level above PendSV.
 	scb.Scb.Shpr3.SetPri15(prioMask & (prioMask << 1))
 
@@ -63,9 +72,10 @@ func UpdateSysTickFrequency(value uint32) {
 	systick.Systick.Rvr.SetReload(reload)
 }
 
-//sigo:interrupt sysTickHandler SysTickHandler
-//sigo:interrupt sysTickHandler SysTickHandler
-func sysTickHandler() {
+// AdvanceTick advances the 1 ms runtime tick counter, wakes due sleeping
+// goroutines, and pends PendSV to run the scheduler. Platforms that set
+// UseExternalTick call AdvanceTick from an always-on 1 kHz timer ISR.
+func AdvanceTick() {
 	if CoreID() == 0 {
 		ticks := atomic.AddUint32(&_tickCount, 1)
 		now := uint64(ticks) * 1_000_000
@@ -75,6 +85,12 @@ func sysTickHandler() {
 
 	// Trigger PendSV to run the scheduler.
 	gosched()
+}
+
+//sigo:interrupt sysTickHandler SysTickHandler
+//sigo:interrupt sysTickHandler SysTickHandler
+func sysTickHandler() {
+	AdvanceTick()
 }
 
 //go:export gosched runtime.gosched

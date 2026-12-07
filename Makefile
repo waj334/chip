@@ -17,4 +17,7 @@ generate-csp:
 	$(TABLEGEN_CSP) -in=$(CURDIR)/platform/raspberrypi/rp2350/def/platform.td \
 					-out=$(CURDIR)/platform/raspberrypi/rp2350 \
 					-I=$(CURDIR)
+	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/nordic/nrf52840/def/platform.td \
+					-out=$(CURDIR)/arm/cortexm/platform/nordic/nrf52840 \
+					-I=$(CURDIR)
 

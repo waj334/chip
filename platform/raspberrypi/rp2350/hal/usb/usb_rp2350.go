@@ -7,9 +7,11 @@ import (
 	"unsafe"
 	"volatile"
 
-	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350"
 	"pkg.si-go.dev/chip/core/hal/usb"
+	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350"
 )
+
+var _ usb.DeviceController = (*UsbCtrl)(nil)
 
 const (
 	usbDPRAMBase uintptr = 0x50100000
@@ -77,16 +79,16 @@ type epTransferState struct {
 	rxScratch         [epMaxPkt]byte
 }
 
-// DeviceController implements usb.DeviceController for the RP2350 Full-Speed USB peripheral.
-type DeviceController struct {
+// UsbCtrl implements usb.DeviceController for the RP2350 Full-Speed USB peripheral.
+type UsbCtrl struct {
 	cb             usb.DeviceCallbacks
 	pendingAddr    uint8
 	hasPendingAddr bool
 	eps            [maxEndpoints]epTransferState
 }
 
-// Controller is the singleton RP2350 Full-Speed USB device controller.
-var Controller DeviceController
+// USBCTRL is the singleton RP2350 Full-Speed USB device controller.
+var USBCTRL UsbCtrl
 
 func usbReg(off uintptr) *uint32 {
 	return (*uint32)(unsafe.Pointer(usbRegsBase + off))
@@ -137,11 +139,11 @@ func writeBufCtrlAvailable(reg *uint32, valWithoutAvail uint32) {
 	volatile.StoreUint32(reg, valWithoutAvail|bufCtrlAvailable)
 }
 
-func (c *DeviceController) SetCallbacks(cb usb.DeviceCallbacks) {
+func (c *UsbCtrl) SetCallbacks(cb usb.DeviceCallbacks) {
 	c.cb = cb
 }
 
-func (c *DeviceController) Start() error {
+func (c *UsbCtrl) Start() error {
 	rp2350.ResetPeripheral(rp2350.ResetBitUSBCTRL)
 
 	// Zero DPRAM.
@@ -172,20 +174,20 @@ func (c *DeviceController) Start() error {
 	return nil
 }
 
-func (c *DeviceController) Stop() {
+func (c *UsbCtrl) Stop() {
 	rp2350.IrqUsbctrlIrq.Disable()
 	volatile.StoreUint32(usbRegClr(regSieCtrl), sieCtrlPullupEn)
 	volatile.StoreUint32(usbReg(regInte), 0)
 	volatile.StoreUint32(usbReg(regMainCtrl), 0)
 }
 
-func (c *DeviceController) SetAddress(addr uint8) {
+func (c *UsbCtrl) SetAddress(addr uint8) {
 	// Defer applying ADDR_ENDP until the SET_ADDRESS Status IN ZLP completes.
 	c.pendingAddr = addr & 0x7F
 	c.hasPendingAddr = true
 }
 
-func (c *DeviceController) ConfigureEndpoint(ep uint8, epType usb.EndpointType, inEnabled, outEnabled bool, maxPacketSize uint16) {
+func (c *UsbCtrl) ConfigureEndpoint(ep uint8, epType usb.EndpointType, inEnabled, outEnabled bool, maxPacketSize uint16) {
 	if ep >= maxEndpoints {
 		return
 	}
@@ -228,7 +230,7 @@ func (c *DeviceController) ConfigureEndpoint(ep uint8, epType usb.EndpointType, 
 	}
 }
 
-func (c *DeviceController) EnableSOF(enabled bool) {
+func (c *UsbCtrl) EnableSOF(enabled bool) {
 	if enabled {
 		volatile.StoreUint32(usbRegSet(regInte), intDevSof)
 	} else {
@@ -236,7 +238,7 @@ func (c *DeviceController) EnableSOF(enabled bool) {
 	}
 }
 
-func (c *DeviceController) armOutNow(ep uint8) {
+func (c *UsbCtrl) armOutNow(ep uint8) {
 	if ep >= maxEndpoints {
 		return
 	}
@@ -249,7 +251,7 @@ func (c *DeviceController) armOutNow(ep uint8) {
 	writeBufCtrlAvailable(epBufCtrlReg(ep, false), val)
 }
 
-func (c *DeviceController) ArmOut(ep uint8) {
+func (c *UsbCtrl) ArmOut(ep uint8) {
 	if ep >= maxEndpoints {
 		return
 	}
@@ -261,7 +263,7 @@ func (c *DeviceController) ArmOut(ep uint8) {
 	c.armOutNow(ep)
 }
 
-func (c *DeviceController) sendNextChunk(ep uint8) {
+func (c *UsbCtrl) sendNextChunk(ep uint8) {
 	st := &c.eps[ep]
 	rem := st.txTotal - st.txOffset
 	pktLen := rem
@@ -289,7 +291,7 @@ func (c *DeviceController) sendNextChunk(ep uint8) {
 	// If this was the final IN packet on EP0 and Status OUT was requested, arm EP0 OUT once IN finishes.
 }
 
-func (c *DeviceController) Send(ep uint8, data []byte, zlpIfExactMultiple bool) {
+func (c *UsbCtrl) Send(ep uint8, data []byte, zlpIfExactMultiple bool) {
 	if ep >= maxEndpoints {
 		return
 	}
@@ -308,7 +310,7 @@ func (c *DeviceController) Send(ep uint8, data []byte, zlpIfExactMultiple bool) 
 	c.sendNextChunk(ep)
 }
 
-func (c *DeviceController) SendZLP(ep uint8) {
+func (c *UsbCtrl) SendZLP(ep uint8) {
 	if ep >= maxEndpoints {
 		return
 	}
@@ -326,7 +328,7 @@ func (c *DeviceController) SendZLP(ep uint8) {
 	writeBufCtrlAvailable(epBufCtrlReg(ep, true), val)
 }
 
-func (c *DeviceController) Stall(ep uint8) {
+func (c *UsbCtrl) Stall(ep uint8) {
 	if ep >= maxEndpoints {
 		return
 	}
@@ -337,13 +339,13 @@ func (c *DeviceController) Stall(ep uint8) {
 	volatile.StoreUint32(epBufCtrlReg(ep, false), bufCtrlStall)
 }
 
-func (c *DeviceController) SerialNumber(dst []byte) int {
+func (c *UsbCtrl) SerialNumber(dst []byte) int {
 	const idStr = "RP2350-SIGO"
 	n := copy(dst, idStr)
 	return n
 }
 
-func (c *DeviceController) handleBuffStatus() {
+func (c *UsbCtrl) handleBuffStatus() {
 	for {
 		bits := volatile.LoadUint32(usbReg(regBuffStatus))
 		if bits == 0 {
@@ -407,7 +409,7 @@ func (c *DeviceController) handleBuffStatus() {
 
 //sigo:interrupt usbctrlIrqHandler UsbctrlIrqHandler
 func usbctrlIrqHandler() {
-	c := &Controller
+	c := &USBCTRL
 	ints := volatile.LoadUint32(usbReg(regInts))
 
 	if (ints & intBusReset) != 0 {

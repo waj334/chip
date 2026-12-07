@@ -30,8 +30,8 @@ const (
 type AlarmFunc = coretimer.AlarmFunc
 
 var (
-	_ coretimer.Timer        = TIMER0
-	_ coretimer.OneShotTimer = TIMER0
+	_ coretimer.Counter = TIMER0
+	_ coretimer.OneShot = TIMER0
 )
 
 const (

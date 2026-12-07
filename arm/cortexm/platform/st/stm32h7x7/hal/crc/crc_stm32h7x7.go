@@ -4,7 +4,7 @@
 //
 // The unit supports programmable 7, 8, 16 and 32-bit polynomials, so it can
 // compute CRC-32 as well as narrower CRCs such as the CryptoAuthentication
-// CRC-16. An Engine implements core/hal/crc.CRC for one algorithm; engines for
+// CRC-16. A CRC implements core/hal/crc.CRC for one algorithm; engines for
 // different algorithms share the unit, which is reconfigured on demand.
 package crc
 
@@ -20,6 +20,8 @@ import (
 	regcrc "pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/crc"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/rcc"
 )
+
+var _ corecrc.CRC = CRC{}
 
 const (
 	polySize32 = 0
@@ -43,18 +45,18 @@ var (
 	configured bool
 )
 
-// Engine computes one CRC algorithm on the CRC unit.
-type Engine struct {
+// CRC computes one CRC algorithm on the CRC unit.
+type CRC struct {
 	params   corecrc.Params
 	polySize uint8
 	mask     uint32
 }
 
-// New returns an Engine for algorithm p. The unit supports widths of 7, 8, 16
+// New returns a CRC for algorithm p. The unit supports widths of 7, 8, 16
 // and 32 bits. The first call enables the unit's clock and checks it against
 // the software implementation.
-func New(p corecrc.Params) (Engine, error) {
-	var e Engine
+func New(p corecrc.Params) (CRC, error) {
+	var e CRC
 	switch p.Width {
 	case 32:
 		e.polySize = polySize32
@@ -92,10 +94,10 @@ func New(p corecrc.Params) (Engine, error) {
 }
 
 // Params returns the engine's algorithm.
-func (e Engine) Params() corecrc.Params { return e.params }
+func (e CRC) Params() corecrc.Params { return e.params }
 
 // Checksum implements core/hal/crc.CRC.
-func (e Engine) Checksum(data []byte) uint32 {
+func (e CRC) Checksum(data []byte) uint32 {
 	mutex.Lock()
 	p := regcrc.Crc
 

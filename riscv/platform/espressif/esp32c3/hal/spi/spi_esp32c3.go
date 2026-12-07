@@ -3,12 +3,11 @@
 // Package spi drives the ESP32-C3 general-purpose SPI controller (SPI2,
 // also called FSPI) as a full-duplex master. SCK, SDO, SDI and CS reach any
 // pin through the GPIO matrix. Transfers go through the controller's
-// 64-byte buffer; CS is a GPIO driven by Select and Deselect, so a
-// transaction may span several transfers.
+// 64-byte buffer. Chip select belongs to the device driver (see
+// core/hal/spi), so a transaction may span several transfers.
 package spi
 
 import (
-	"io"
 	"sync"
 	"unsafe"
 	"volatile"
@@ -16,42 +15,47 @@ import (
 	corehal "pkg.si-go.dev/chip/core/hal"
 	"pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3"
 	"pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3/hal/pin"
+
+	corespi "pkg.si-go.dev/chip/core/hal/spi"
 )
 
 // Mode is the SPI clock mode (CPOL<<1 | CPHA).
-type Mode uint8
+type Mode = corespi.Mode
 
 const (
-	Mode0 Mode = iota // CPOL 0, CPHA 0
-	Mode1             // CPOL 0, CPHA 1
-	Mode2             // CPOL 1, CPHA 0
-	Mode3             // CPOL 1, CPHA 1
+	Mode0 = corespi.Mode0 // CPOL 0, CPHA 0
+	Mode1 = corespi.Mode1 // CPOL 0, CPHA 1
+	Mode2 = corespi.Mode2 // CPOL 1, CPHA 0
+	Mode3 = corespi.Mode3 // CPOL 1, CPHA 1
 )
 
-// Config configures the controller. Zero BaudHz means 1 MHz; SDI or CS of
-// pin.NoPin leaves them unused.
+// Config configures the controller. Zero BaudHz means 1 MHz; an SDI of
+// pin.NoPin leaves it unused.
 type Config struct {
 	SCK pin.Pin
 	SDO pin.Pin // MOSI
 	SDI pin.Pin // MISO
-	CS  pin.Pin
 
 	BaudHz   uint32
 	Mode     Mode
 	LSBFirst bool
 }
 
-type _spi struct {
+// GPSPI is the ESP32-C3 general-purpose SPI controller (GP-SPI2).
+type GPSPI struct {
 	mutex   sync.Mutex
-	cs      pin.Pin
 	baud    uint32
 	enabled bool
 }
 
-// SPI2 is the general-purpose SPI controller.
-var SPI2 = &_spi{cs: pin.NoPin}
+var (
+	spi2Instance = GPSPI{}
 
-var _ io.ReadWriter = SPI2
+	// SPI2 is the general-purpose SPI controller (GP-SPI2).
+	SPI2 = &spi2Instance
+)
+
+var _ corespi.SPI = (*GPSPI)(nil)
 
 const (
 	base = 0x6002_4000
@@ -131,7 +135,7 @@ func clockRegister(baud uint32) (uint32, uint32) {
 }
 
 // Configure sets up the controller and connects its pins.
-func (s *_spi) Configure(cfg Config) error {
+func (s *GPSPI) Configure(cfg Config) error {
 	if cfg.SCK == pin.NoPin || cfg.SDO == pin.NoPin || cfg.Mode > Mode3 {
 		return corehal.ErrInvalidPinout
 	}
@@ -151,21 +155,11 @@ func (s *_spi) Configure(cfg Config) error {
 	store(regClock, clock)
 	s.baud = hz
 
-	user := uint32(userDoutDin | userMOSI | userMISO)
-	misc := uint32(miscCSDisAll)
-	switch cfg.Mode {
-	case Mode1:
-		user |= userCkOutEdge
-	case Mode2:
-		misc |= miscCkIdleEdge
-		user |= userCkOutEdge
-	case Mode3:
-		misc |= miscCkIdleEdge
-	}
-	store(regUser, user)
+	user, misc := modeBits(cfg.Mode)
+	store(regUser, userDoutDin|userMOSI|userMISO|user)
 	store(regUser1, 0)
 	store(regUser2, 0)
-	store(regMisc, misc)
+	store(regMisc, miscCSDisAll|misc)
 	ctrl := uint32(0)
 	if cfg.LSBFirst {
 		ctrl = ctrlRdLSB | ctrlWrLSB
@@ -177,7 +171,7 @@ func (s *_spi) Configure(cfg Config) error {
 	for load(regCmd)&cmdUpdate != 0 {
 	}
 
-	if cfg.Mode >= Mode2 {
+	if cfg.Mode.CPOL() {
 		cfg.SCK.High()
 	} else {
 		cfg.SCK.Low()
@@ -189,18 +183,66 @@ func (s *_spi) Configure(cfg Config) error {
 	if cfg.SDI != pin.NoPin {
 		cfg.SDI.ConnectInput(pin.SigFSPIQ, false)
 	}
-	s.cs = cfg.CS
-	if s.cs != pin.NoPin {
-		s.cs.SetOutputMode(pin.PushPull)
-		s.cs.High()
-		s.cs.SetMode(pin.Output)
-	}
 	s.enabled = true
 	return nil
 }
 
+// modeBits returns the USER and MISC bits selecting mode. The controller's
+// output edge is inverted together with the idle level, so CPHA=0 in the
+// idle-high modes needs CK_OUT_EDGE as well.
+func modeBits(mode Mode) (user, misc uint32) {
+	if mode.CPOL() {
+		misc |= miscCkIdleEdge
+	}
+	if mode.CPOL() != mode.CPHA() {
+		user |= userCkOutEdge
+	}
+	return user, misc
+}
+
+// SetMode changes the clock polarity and phase.
+func (s *GPSPI) SetMode(mode Mode) error {
+	if mode > Mode3 {
+		return corehal.ErrInvalidParameter
+	}
+	if !s.enabled {
+		return corehal.ErrNotReady
+	}
+	user, misc := modeBits(mode)
+	s.mutex.Lock()
+	store(regUser, load(regUser)&^userCkOutEdge|user)
+	store(regMisc, load(regMisc)&^miscCkIdleEdge|misc)
+	store(regCmd, cmdUpdate)
+	for load(regCmd)&cmdUpdate != 0 {
+	}
+	s.mutex.Unlock()
+	return nil
+}
+
+// SetFrequency sets SCK to the fastest rate not above hz and returns it.
+func (s *GPSPI) SetFrequency(hz uint32) (uint32, error) {
+	if !s.enabled {
+		return 0, corehal.ErrNotReady
+	}
+	if hz == 0 {
+		return 0, corehal.ErrInvalidParameter
+	}
+	clock, actual := clockRegister(hz)
+	if actual == 0 {
+		return 0, corehal.ErrInvalidParameter
+	}
+	s.mutex.Lock()
+	store(regClock, clock)
+	store(regCmd, cmdUpdate)
+	for load(regCmd)&cmdUpdate != 0 {
+	}
+	s.baud = actual
+	s.mutex.Unlock()
+	return actual, nil
+}
+
 // Baud returns the actual SCK rate.
-func (s *_spi) Baud() uint32 { return s.baud }
+func (s *GPSPI) Baud() uint32 { return s.baud }
 
 // transfer exchanges up to bufferBytes bytes.
 func transfer(rx, tx []byte, n int) {
@@ -232,7 +274,7 @@ func transfer(rx, tx []byte, n int) {
 	}
 }
 
-func (s *_spi) exchange(rx, tx []byte, n int) {
+func (s *GPSPI) exchange(rx, tx []byte, n int) {
 	for off := 0; off < n; off += bufferBytes {
 		m := n - off
 		if m > bufferBytes {
@@ -250,7 +292,7 @@ func (s *_spi) exchange(rx, tx []byte, n int) {
 }
 
 // Read clocks out zeros and returns what the device sends.
-func (s *_spi) Read(p []byte) (int, error) {
+func (s *GPSPI) Read(p []byte) (int, error) {
 	if !s.enabled {
 		return 0, corehal.ErrNotReady
 	}
@@ -261,7 +303,7 @@ func (s *_spi) Read(p []byte) (int, error) {
 }
 
 // Write sends p, discarding what comes back.
-func (s *_spi) Write(p []byte) (int, error) {
+func (s *GPSPI) Write(p []byte) (int, error) {
 	if !s.enabled {
 		return 0, corehal.ErrNotReady
 	}
@@ -271,9 +313,9 @@ func (s *_spi) Write(p []byte) (int, error) {
 	return len(p), nil
 }
 
-// Transact sends tx and receives into rx at the same time. The shorter
-// slice is padded (zeros sent) or truncated (bytes dropped).
-func (s *_spi) Transact(rx []byte, tx []byte) error {
+// Transfer implements core/hal/spi.SPI. The shorter slice is padded (zeros
+// sent) or truncated (bytes dropped).
+func (s *GPSPI) Transfer(tx, rx []byte) error {
 	if !s.enabled {
 		return corehal.ErrNotReady
 	}
@@ -298,18 +340,4 @@ func (s *_spi) Transact(rx []byte, tx []byte) error {
 		}
 	}
 	return nil
-}
-
-// Select drives CS low.
-func (s *_spi) Select() {
-	if s.cs != pin.NoPin {
-		s.cs.Low()
-	}
-}
-
-// Deselect drives CS high.
-func (s *_spi) Deselect() {
-	if s.cs != pin.NoPin {
-		s.cs.High()
-	}
 }

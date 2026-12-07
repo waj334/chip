@@ -1,6 +1,6 @@
 # SiGo Chip & Platform Support (`pkg.si-go.dev/chip`)
 
-Architecture runtimes, peripheral register definitions, startup/linker scripts, and Hardware Abstraction Layers (HALs) for [SiGo](https://github.com/waj334/sigo). Run `sigoc targets` for the complete per-part list (110 target CPUs).
+Architecture runtimes, peripheral register definitions, startup/linker scripts, and Hardware Abstraction Layers (HALs) for [SiGo](https://github.com/waj334/sigo). Run `sigoc targets` for the complete per-part list (111 target CPUs).
 
 ## Architecture Runtimes & Portable HAL
 
@@ -25,6 +25,12 @@ Architecture runtimes, peripheral register definitions, startup/linker scripts, 
 | --- | --- | --- | --- | --- | --- |
 | **SAM D21** | 34 parts (`atsamd21e15a`–`atsamd21j18a`, incl. `g18a`, `e18a`) | ARM Cortex-M0+ (`armv6m`) | 32–256 KB Flash, 4–32 KB SRAM | [`arm/cortexm/platform/microchip/atsamd21`](arm/cortexm/platform/microchip/atsamd21) | `i2c` (SERCOM), `pin`, `spi` (SERCOM), `uart` (SERCOM), `usb` |
 | **SAM D51 / E51 / E53 / E54** | 25 parts (`atsamd51g18a`–`p20a`, `atsame51*`, `atsame53*`, `atsame54*`) | ARM Cortex-M4F (`armv7em`, `fpv4-sp-d16`) | 256 KB–1 MB Flash, 128–256 KB SRAM | [`arm/cortexm/platform/microchip/atsamx5x`](arm/cortexm/platform/microchip/atsamx5x) | `can`, `i2c` (SERCOM), `pin`, `rtc`, `spi` (SERCOM), `uart` (SERCOM) |
+
+### Nordic Semiconductor
+
+| Series | `--cpu` Targets | Core / ISA | Flash / SRAM | Platform Package | HAL Packages |
+| --- | --- | --- | --- | --- | --- |
+| **nRF52840** | `nrf52840` | 64 MHz ARM Cortex-M4F (`armv7em`, `fpv4-sp-d16`) | 1 MB Flash (+ XIP QSPI), 256 KB SRAM | [`arm/cortexm/platform/nordic/nrf52840`](arm/cortexm/platform/nordic/nrf52840) | `adc` (SAADC), `crypto` (ECB/CMAC/CCM/AAR), `i2c` (TWIM), `nfct` (13.56 MHz NFC-A), `pdm` (digital mic), `pin` (GPIO + GPIOTE), `ppi`, `pwm`, `qspi`, `radio` (2.4 GHz multi-protocol), `rng` (TRNG), `rtc`, `spi` (32 MHz SPIM), `temp`, `timer`, `uart` (UARTE), `usb` (USBD), `watchdog` |
 
 ### Raspberry Pi
 

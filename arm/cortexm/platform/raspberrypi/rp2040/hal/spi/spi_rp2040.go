@@ -4,7 +4,6 @@
 package spi
 
 import (
-	"io"
 	"runtime"
 	"sync"
 
@@ -12,49 +11,50 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/hal/pin"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/spi0"
 	corehal "pkg.si-go.dev/chip/core/hal"
+
+	corespi "pkg.si-go.dev/chip/core/hal/spi"
 )
 
-// Mode selects the SPI clock polarity (CPOL) and phase (CPHA).
-type Mode uint8
+// Mode selects the clock polarity (CPOL) and phase (CPHA).
+type Mode = corespi.Mode
 
 const (
-	Mode0 Mode = 0 // CPOL=0, CPHA=0
-	Mode1 Mode = 1 // CPOL=0, CPHA=1
-	Mode2 Mode = 2 // CPOL=1, CPHA=0
-	Mode3 Mode = 3 // CPOL=1, CPHA=1
+	Mode0 = corespi.Mode0 // CPOL=0, CPHA=0
+	Mode1 = corespi.Mode1 // CPOL=0, CPHA=1
+	Mode2 = corespi.Mode2 // CPOL=1, CPHA=0
+	Mode3 = corespi.Mode3 // CPOL=1, CPHA=1
 )
 
 // Config configures an SPI instance in host mode. Zero values default to
 // 1 MHz, Mode0, 8-bit frames.
 //
-// CS is driven as a GPIO by Select/Deselect. The PL022 hardware chip select
-// pulses between every frame in Motorola mode with CPHA=0, which most devices
-// do not tolerate, so it is never routed to the SPI function.
+// Chip select belongs to the device driver (see core/hal/spi). The PL022
+// hardware chip select pulses between every frame in Motorola mode with
+// CPHA=0, which most devices do not tolerate, so it is never used.
 type Config struct {
 	SCK pin.Pin
 	SDO pin.Pin // TX
 	SDI pin.Pin // RX
-	CS  pin.Pin
 
 	BaudHz        uint32
 	Mode          Mode
 	CharacterSize uint8 // 4..8
 }
 
-type _spi struct {
+// SPI is an RP2040 PL022 SPI controller (SPI0, SPI1).
+type SPI struct {
 	index   uint8
 	enabled bool
-	cs      pin.Pin
 	mutex   sync.Mutex
 }
 
 var (
-	spiInstances = [2]_spi{{index: 0, cs: pin.NoPin}, {index: 1, cs: pin.NoPin}}
+	spiInstances = [2]SPI{{index: 0}, {index: 1}}
 	SPI0         = &spiInstances[0]
 	SPI1         = &spiInstances[1]
 )
 
-var _ io.ReadWriter = (*_spi)(nil)
+var _ corespi.SPI = (*SPI)(nil)
 
 const (
 	cr0SPO      = spi0.RegisterSspcr0FieldSpoMask
@@ -79,7 +79,7 @@ const (
 	roleTX  = 3
 )
 
-func (s *_spi) resetMask() uint32 {
+func (s *SPI) resetMask() uint32 {
 	if s.index == 1 {
 		return rp2040.ResetBitSPI1
 	}
@@ -87,7 +87,7 @@ func (s *_spi) resetMask() uint32 {
 }
 
 // pinOK reports whether p is unused (NoPin) or GPIO n with SPI (n>>3)&1 in role n&3.
-func (s *_spi) pinOK(p pin.Pin, role uint8) bool {
+func (s *SPI) pinOK(p pin.Pin, role uint8) bool {
 	return p == pin.NoPin || (p < pin.NumPins && uint8((p>>3)&1) == s.index && uint8(p&3) == role)
 }
 
@@ -114,7 +114,7 @@ func clockDivisors(clk, baud uint32) (cpsr, scr uint32, ok bool) {
 }
 
 // Configure resets the SPI block, routes its pins and applies cfg.
-func (s *_spi) Configure(cfg Config) error {
+func (s *SPI) Configure(cfg Config) error {
 	if cfg.BaudHz == 0 {
 		cfg.BaudHz = 1_000_000
 	}
@@ -125,7 +125,7 @@ func (s *_spi) Configure(cfg Config) error {
 		return corehal.ErrInvalidConfig
 	}
 	if cfg.SCK == pin.NoPin || !s.pinOK(cfg.SCK, roleSCK) || !s.pinOK(cfg.SDO, roleTX) ||
-		!s.pinOK(cfg.SDI, roleRX) || (cfg.CS != pin.NoPin && cfg.CS >= pin.NumPins) {
+		!s.pinOK(cfg.SDI, roleRX) {
 		return corehal.ErrInvalidPinout
 	}
 	cpsr, scr, ok := clockDivisors(rp2040.PeriFrequencyHz, cfg.BaudHz)
@@ -138,10 +138,10 @@ func (s *_spi) Configure(cfg Config) error {
 	r := spi0.Instances[s.index]
 
 	cr0 := (scr << cr0SCRShift) | (uint32(cfg.CharacterSize-1) << cr0DSSShift)
-	if cfg.Mode&2 != 0 {
+	if cfg.Mode.CPOL() {
 		cr0 |= cr0SPO
 	}
-	if cfg.Mode&1 != 0 {
+	if cfg.Mode.CPHA() {
 		cr0 |= cr0SPH
 	}
 	r.Sspcpsr.Store(cpsr)
@@ -155,11 +155,6 @@ func (s *_spi) Configure(cfg Config) error {
 	if cfg.SDI != pin.NoPin {
 		cfg.SDI.SetFunction(pin.FuncSPI)
 	}
-	s.cs = cfg.CS
-	if s.cs != pin.NoPin {
-		s.cs.High()
-		s.cs.SetMode(pin.Output)
-	}
 	s.enabled = true
 	s.mutex.Unlock()
 	return nil
@@ -168,7 +163,7 @@ func (s *_spi) Configure(cfg Config) error {
 // transfer clocks max(len(rx), len(tx)) frames, sending tx (0 once exhausted)
 // and storing received frames into rx. It keeps at most fifoDepth frames in
 // flight so the RX FIFO can never overflow.
-func (s *_spi) transfer(rx, tx []byte) {
+func (s *SPI) transfer(rx, tx []byte) {
 	r := spi0.Instances[s.index]
 	n := len(rx)
 	if len(tx) > n {
@@ -209,7 +204,7 @@ func (s *_spi) transfer(rx, tx []byte) {
 }
 
 // Read clocks out zeros and fills p with the received frames.
-func (s *_spi) Read(p []byte) (int, error) {
+func (s *SPI) Read(p []byte) (int, error) {
 	if !s.enabled {
 		return 0, corehal.ErrInvalidState
 	}
@@ -220,7 +215,7 @@ func (s *_spi) Read(p []byte) (int, error) {
 }
 
 // Write sends p and discards the received frames.
-func (s *_spi) Write(p []byte) (int, error) {
+func (s *SPI) Write(p []byte) (int, error) {
 	if !s.enabled {
 		return 0, corehal.ErrInvalidState
 	}
@@ -230,8 +225,8 @@ func (s *_spi) Write(p []byte) (int, error) {
 	return len(p), nil
 }
 
-// Transact performs a full-duplex transfer of max(len(rx), len(tx)) frames.
-func (s *_spi) Transact(rx []byte, tx []byte) error {
+// Transfer implements core/hal/spi.SPI.
+func (s *SPI) Transfer(tx, rx []byte) error {
 	if !s.enabled {
 		return corehal.ErrInvalidState
 	}
@@ -241,16 +236,46 @@ func (s *_spi) Transact(rx []byte, tx []byte) error {
 	return nil
 }
 
-// Select drives CS low.
-func (s *_spi) Select() {
-	if s.cs != pin.NoPin {
-		s.cs.Low()
+// SetMode changes the clock polarity and phase.
+func (s *SPI) SetMode(mode Mode) error {
+	if mode > Mode3 {
+		return corehal.ErrInvalidParameter
 	}
+	if !s.enabled {
+		return corehal.ErrInvalidState
+	}
+	s.mutex.Lock()
+	r := spi0.Instances[s.index]
+	cr0 := r.Sspcr0.Load() &^ (cr0SPO | cr0SPH)
+	if mode.CPOL() {
+		cr0 |= cr0SPO
+	}
+	if mode.CPHA() {
+		cr0 |= cr0SPH
+	}
+	r.Sspcr1.Store(0)
+	r.Sspcr0.Store(cr0)
+	r.Sspcr1.Store(cr1SSE)
+	s.mutex.Unlock()
+	return nil
 }
 
-// Deselect drives CS high.
-func (s *_spi) Deselect() {
-	if s.cs != pin.NoPin {
-		s.cs.High()
+// SetFrequency sets SCK to the highest rate not above hz and returns it.
+func (s *SPI) SetFrequency(hz uint32) (uint32, error) {
+	if !s.enabled {
+		return 0, corehal.ErrInvalidState
 	}
+	clk := uint32(rp2040.PeriFrequencyHz)
+	cpsr, scr, ok := clockDivisors(clk, hz)
+	if !ok {
+		return 0, corehal.ErrInvalidParameter
+	}
+	s.mutex.Lock()
+	r := spi0.Instances[s.index]
+	r.Sspcr1.Store(0)
+	r.Sspcpsr.Store(cpsr)
+	r.Sspcr0.Store(r.Sspcr0.Load()&^(0xFF<<cr0SCRShift) | scr<<cr0SCRShift)
+	r.Sspcr1.Store(cr1SSE)
+	s.mutex.Unlock()
+	return clk / (cpsr * (scr + 1)), nil
 }

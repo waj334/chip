@@ -3,7 +3,6 @@
 package uart
 
 import (
-	"io"
 	"runtime"
 	"sync"
 
@@ -13,6 +12,8 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/reg/scb"
 	corehal "pkg.si-go.dev/chip/core/hal"
 	"pkg.si-go.dev/chip/core/ringbuffer"
+
+	coreuart "pkg.si-go.dev/chip/core/hal/uart"
 )
 
 const (
@@ -21,7 +22,7 @@ const (
 )
 
 var (
-	uartInstances = [6]_uart{
+	uartInstances = [6]USART{
 		{SERCOM: 0},
 		{SERCOM: 1},
 		{SERCOM: 2},
@@ -29,25 +30,24 @@ var (
 		{SERCOM: 4},
 		{SERCOM: 5},
 	}
-	UART0 = &uartInstances[0]
-	UART1 = &uartInstances[1]
-	UART2 = &uartInstances[2]
-	UART3 = &uartInstances[3]
-	UART4 = &uartInstances[4]
-	UART5 = &uartInstances[5]
+	SERCOM0 = &uartInstances[0]
+	SERCOM1 = &uartInstances[1]
+	SERCOM2 = &uartInstances[2]
+	SERCOM3 = &uartInstances[3]
+	SERCOM4 = &uartInstances[4]
+	SERCOM5 = &uartInstances[5]
 )
 
-var (
-	_ io.ReadWriter   = (*_uart)(nil)
-	_ io.StringWriter = (*_uart)(nil)
-)
+var _ coreuart.UART = (*USART)(nil)
 
-type _uart struct {
+// USART is a SERCOM in asynchronous USART mode.
+type USART struct {
 	atsamd21.SERCOM
 	txBuffer ringbuffer.RingBuffer
 	rxBuffer ringbuffer.RingBuffer
 	rxMutex  sync.Mutex
 	txMutex  sync.Mutex
+	txActive bool // bytes were queued since the last Flush
 }
 
 type Config struct {
@@ -66,7 +66,7 @@ type Config struct {
 	TXBufferSize    uintptr
 }
 
-func (u *_uart) Configure(config Config) error {
+func (u *USART) Configure(config Config) error {
 	var mode pin.PMUXFunction
 	var rxPad int
 
@@ -261,14 +261,71 @@ func dreHandler(sercom int) {
 	}
 }
 
-func (u *_uart) Read(p []byte) (n int, err error) {
+// Read implements core/hal/uart.UART. It waits (yielding to other goroutines)
+// until at least one byte has been received, then returns what is buffered.
+func (u *USART) Read(p []byte) (n int, err error) {
+	if len(p) == 0 {
+		return 0, nil
+	}
+	if u.rxBuffer.Cap() == 0 {
+		return 0, corehal.ErrInvalidState
+	}
 	u.rxMutex.Lock()
-	n = u.rxBuffer.Read(p)
-	u.rxMutex.Unlock()
-	return n, nil
+	defer u.rxMutex.Unlock()
+	for {
+		if n = u.rxBuffer.Read(p); n > 0 {
+			return n, nil
+		}
+		runtime.Gosched()
+	}
 }
 
-func (u *_uart) Write(p []byte) (n int, err error) {
+// Buffered returns the number of received bytes waiting to be read.
+func (u *USART) Buffered() int {
+	return u.rxBuffer.Len()
+}
+
+// Flush waits until every queued byte has left the transmit shift register.
+func (u *USART) Flush() error {
+	inst := usart_int.Instances[u.SERCOM]
+	for u.txBuffer.Len() > 0 {
+		runtime.Gosched()
+	}
+	// TXC sets once the last byte has been shifted out; it stays clear until
+	// something has been transmitted, so only wait after a Write.
+	if u.txActive {
+		for !inst.Intflag.GetTxc() {
+			runtime.Gosched()
+		}
+		u.txActive = false
+	}
+	return nil
+}
+
+// SetBaudRate changes the baud rate after draining the transmitter.
+func (u *USART) SetBaudRate(hz uint32) error {
+	if hz == 0 {
+		return corehal.ErrInvalidParameter
+	}
+	u.txMutex.Lock()
+	defer u.txMutex.Unlock()
+	if err := u.Flush(); err != nil {
+		return err
+	}
+	inst := usart_int.Instances[u.SERCOM]
+	inst.Ctrla.SetEnable(false)
+	for inst.Syncbusy.GetEnable() {
+	}
+	baud, fp := u.SERCOM.BaudFP(uint(hz))
+	inst.Baud.SetFracfpbaud(baud)
+	inst.Baud.SetFracfpfp(fp)
+	inst.Ctrla.SetEnable(true)
+	for inst.Syncbusy.GetEnable() {
+	}
+	return nil
+}
+
+func (u *USART) Write(p []byte) (n int, err error) {
 	if len(p) == 0 {
 		return 0, nil
 	}
@@ -276,6 +333,7 @@ func (u *_uart) Write(p []byte) (n int, err error) {
 	inst := usart_int.Instances[u.SERCOM]
 	for n < len(p) {
 		n += u.txBuffer.Write(p[n:])
+		u.txActive = true
 		inst.Intenset.SetDre(true)
 		if n < len(p) {
 			runtime.Gosched()
@@ -285,7 +343,7 @@ func (u *_uart) Write(p []byte) (n int, err error) {
 	return n, nil
 }
 
-func (u *_uart) WriteString(s string) (n int, err error) {
+func (u *USART) WriteString(s string) (n int, err error) {
 	if len(s) == 0 {
 		return 0, nil
 	}
@@ -293,6 +351,7 @@ func (u *_uart) WriteString(s string) (n int, err error) {
 	inst := usart_int.Instances[u.SERCOM]
 	for n < len(s) {
 		n += u.txBuffer.WriteString(s[n:])
+		u.txActive = true
 		inst.Intenset.SetDre(true)
 		if n < len(s) {
 			runtime.Gosched()

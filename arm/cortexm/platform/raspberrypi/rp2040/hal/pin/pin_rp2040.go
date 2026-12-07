@@ -13,7 +13,6 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/io_bank0"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/pads_bank0"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/sio"
-	corehal "pkg.si-go.dev/chip/core/hal"
 	corepin "pkg.si-go.dev/chip/core/hal/pin"
 )
 
@@ -75,30 +74,30 @@ const (
 )
 
 const (
-	Input       corepin.Mode = 0
-	Output      corepin.Mode = 1
-	AltFunction corepin.Mode = 2
-	Analog      corepin.Mode = 3
+	Input       = corepin.Input
+	Output      = corepin.Output
+	AltFunction = corepin.AltFunction
+	Analog      = corepin.Analog
 )
 
 const (
-	NoEdge      corepin.IRQMode = 0
-	RisingEdge  corepin.IRQMode = 1
-	FallingEdge corepin.IRQMode = 2
-	BothEdges   corepin.IRQMode = 3
-	HighLevel   corepin.IRQMode = 4
-	LowLevel    corepin.IRQMode = 5
+	NoEdge      = corepin.NoEdge
+	RisingEdge  = corepin.RisingEdge
+	FallingEdge = corepin.FallingEdge
+	BothEdges   = corepin.BothEdges
+	HighLevel   = corepin.HighLevel
+	LowLevel    = corepin.LowLevel
 )
 
 const (
-	NoPull   corepin.PullMode = 0
-	PullUp   corepin.PullMode = 1
-	PullDown corepin.PullMode = 2
+	PullNone = corepin.PullNone
+	PullUp   = corepin.PullUp
+	PullDown = corepin.PullDown
 )
 
 const (
-	PushPull  corepin.OutputMode = 0
-	OpenDrain corepin.OutputMode = 1
+	PushPull  = corepin.PushPull
+	OpenDrain = corepin.OpenDrain
 )
 
 // Speed modes map to pad slew rate (slow/fast).
@@ -211,24 +210,6 @@ func (p Pin) Get() bool {
 	return sio.Sio.Gpioin.Load()&p.mask() != 0
 }
 
-func (p Pin) SetValue(value uint) error {
-	if !p.valid() {
-		return corehal.ErrInvalidPinout
-	}
-	p.Set(value != 0)
-	return nil
-}
-
-func (p Pin) Value() (uint, error) {
-	if !p.valid() {
-		return 0, corehal.ErrInvalidPinout
-	}
-	if p.Get() {
-		return 1, nil
-	}
-	return 0, nil
-}
-
 func (p Pin) setOutputEnable(on bool) {
 	if on {
 		sio.Sio.Gpiooeset.Store(p.mask())
@@ -327,7 +308,7 @@ func (p Pin) SetPullMode(mode corepin.PullMode) {
 
 func (p Pin) GetPullMode() corepin.PullMode {
 	if !p.valid() {
-		return NoPull
+		return PullNone
 	}
 	v := volatile.LoadUint32(p.pad())
 	switch {
@@ -336,7 +317,7 @@ func (p Pin) GetPullMode() corepin.PullMode {
 	case v&padPDE != 0:
 		return PullDown
 	}
-	return NoPull
+	return PullNone
 }
 
 // SetDriveStrength sets the pad output drive current.

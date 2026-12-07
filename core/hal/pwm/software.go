@@ -25,10 +25,10 @@ type OutputPin interface {
 }
 
 // SoftwareConfig configures a timer-scheduled multi-pin software PWM group.
-type SoftwareConfig struct {
+type SoftwareConfig[T timer.OneShot] struct {
 	// Timer is the underlying one-shot hardware timer (for example TIM5 on
 	// STM32H7x7). Required.
-	Timer timer.OneShotTimer
+	Timer T
 
 	// Frequency sets the PWM carrier frequency in Hz (for example 250..1000 Hz
 	// for flicker-free LED dimming). Ignored if Period > 0. Defaults to 500 Hz
@@ -47,13 +47,14 @@ type SoftwareChannelConfig[P OutputPin] struct {
 }
 
 // SoftwareGroup drives up to MaxSoftwareChannels arbitrary GPIO pins with
-// edge-scheduled PWM using a single OneShotTimer.
+// edge-scheduled PWM using a single timer.OneShot.
 //
 // Only distinct channel transition edges schedule timer interrupts (at most
 // N+1 interrupts per PWM period for N active channels), and when all channels
 // are disabled or at 0% / 100% static duty, timer interrupts stop completely.
-type SoftwareGroup[P OutputPin] struct {
-	timer       timer.OneShotTimer
+type SoftwareGroup[P OutputPin, T timer.OneShot] struct {
+	timer       T
+	hasTimer    bool
 	tickRes     time.Duration
 	periodTicks uint32 // atomic; fits in softStateTicksMask
 	periodNs    int64  // atomic
@@ -64,13 +65,13 @@ type SoftwareGroup[P OutputPin] struct {
 	count       uint32 // atomic: number of registered channels
 
 	stepFn   timer.AlarmFunc
-	channels [MaxSoftwareChannels]SoftwareChannel[P]
+	channels [MaxSoftwareChannels]SoftwareChannel[P, T]
 }
 
 // SoftwareChannel is a single GPIO PWM channel belonging to a SoftwareGroup.
 // It implements Channel without heap allocation.
-type SoftwareChannel[P OutputPin] struct {
-	group *SoftwareGroup[P]
+type SoftwareChannel[P OutputPin, T timer.OneShot] struct {
+	group *SoftwareGroup[P, T]
 	pin   P
 	state uint32 // atomic: bit31=enabled, bit30=activeLow, bits[29:0]=compareTicks
 }
@@ -78,10 +79,7 @@ type SoftwareChannel[P OutputPin] struct {
 // Configure initializes the software PWM group. It binds the timer callback
 // once during Configure so subsequent Set/SetDuty/ISR steps perform zero heap
 // allocations.
-func (g *SoftwareGroup[P]) Configure(cfg SoftwareConfig) error {
-	if cfg.Timer == nil {
-		return hal.ErrInvalidConfig
-	}
+func (g *SoftwareGroup[P, T]) Configure(cfg SoftwareConfig[T]) error {
 	res := cfg.Timer.Resolution()
 	if res <= 0 {
 		return hal.ErrInvalidConfig
@@ -89,6 +87,7 @@ func (g *SoftwareGroup[P]) Configure(cfg SoftwareConfig) error {
 
 	g.Stop()
 	g.timer = cfg.Timer
+	g.hasTimer = true
 	g.tickRes = res
 	if g.stepFn == nil {
 		g.stepFn = g.step
@@ -106,9 +105,9 @@ func (g *SoftwareGroup[P]) Configure(cfg SoftwareConfig) error {
 
 // Stop halts the one-shot timer chain and drives all registered channels to
 // their inactive output level.
-func (g *SoftwareGroup[P]) Stop() {
+func (g *SoftwareGroup[P, T]) Stop() {
 	atomic.StoreUint32(&g.running, 0)
-	if g.timer != nil {
+	if g.hasTimer {
 		g.timer.CancelOneShot()
 	}
 	n := int(atomic.LoadUint32(&g.count))
@@ -122,8 +121,8 @@ func (g *SoftwareGroup[P]) Stop() {
 
 // AddChannel registers a GPIO pin on the group and returns its Channel handle.
 // The channel starts enabled at 0% duty (inactive level).
-func (g *SoftwareGroup[P]) AddChannel(cfg SoftwareChannelConfig[P]) (*SoftwareChannel[P], error) {
-	if g.timer == nil {
+func (g *SoftwareGroup[P, T]) AddChannel(cfg SoftwareChannelConfig[P]) (*SoftwareChannel[P, T], error) {
+	if !g.hasTimer {
 		return nil, hal.ErrInvalidState
 	}
 	idx := int(atomic.LoadUint32(&g.count))
@@ -148,23 +147,23 @@ func (g *SoftwareGroup[P]) AddChannel(cfg SoftwareChannelConfig[P]) (*SoftwareCh
 }
 
 // Max returns the full-scale compare tick count (100% duty).
-func (g *SoftwareGroup[P]) Max() uint32 {
+func (g *SoftwareGroup[P, T]) Max() uint32 {
 	return atomic.LoadUint32(&g.periodTicks)
 }
 
 // Frequency returns the carrier frequency in Hz.
-func (g *SoftwareGroup[P]) Frequency() uint32 {
+func (g *SoftwareGroup[P, T]) Frequency() uint32 {
 	return atomic.LoadUint32(&g.freqHz)
 }
 
 // Period returns the carrier period.
-func (g *SoftwareGroup[P]) Period() time.Duration {
+func (g *SoftwareGroup[P, T]) Period() time.Duration {
 	return time.Duration(atomic.LoadInt64(&g.periodNs))
 }
 
 // SetFrequency updates the carrier frequency in Hz while preserving each
 // channel's relative duty ratio.
-func (g *SoftwareGroup[P]) SetFrequency(hz uint32) error {
+func (g *SoftwareGroup[P, T]) SetFrequency(hz uint32) error {
 	if hz == 0 {
 		return hal.ErrInvalidParameter
 	}
@@ -177,8 +176,8 @@ func (g *SoftwareGroup[P]) SetFrequency(hz uint32) error {
 
 // SetPeriod updates the carrier period while preserving each channel's
 // relative duty ratio.
-func (g *SoftwareGroup[P]) SetPeriod(period time.Duration) error {
-	if g.timer == nil {
+func (g *SoftwareGroup[P, T]) SetPeriod(period time.Duration) error {
+	if !g.hasTimer {
 		return hal.ErrInvalidState
 	}
 	if period <= 0 || period < 2*g.tickRes {
@@ -214,15 +213,15 @@ func (g *SoftwareGroup[P]) SetPeriod(period time.Duration) error {
 	return nil
 }
 
-func (g *SoftwareGroup[P]) wakeIfNeeded() {
+func (g *SoftwareGroup[P, T]) wakeIfNeeded() {
 	if atomic.CompareAndSwapUint32(&g.running, 0, 1) {
 		g.periodStart = 0
 		g.timer.SetOneShot(g.timer.Tick(), g.stepFn)
 	}
 }
 
-func (g *SoftwareGroup[P]) step(now uint64) {
-	if g.timer == nil {
+func (g *SoftwareGroup[P, T]) step(now uint64) {
+	if !g.hasTimer {
 		return
 	}
 
@@ -316,7 +315,7 @@ func (g *SoftwareGroup[P]) step(now uint64) {
 }
 
 // Enable turns the software PWM channel on or off.
-func (c *SoftwareChannel[P]) Enable(enabled bool) {
+func (c *SoftwareChannel[P, T]) Enable(enabled bool) {
 	if c == nil || c.group == nil {
 		return
 	}
@@ -351,7 +350,7 @@ func (c *SoftwareChannel[P]) Enable(enabled bool) {
 }
 
 // Enabled reports whether the channel is enabled.
-func (c *SoftwareChannel[P]) Enabled() bool {
+func (c *SoftwareChannel[P, T]) Enabled() bool {
 	if c == nil {
 		return false
 	}
@@ -359,7 +358,7 @@ func (c *SoftwareChannel[P]) Enabled() bool {
 }
 
 // Max returns the full-scale compare value (100% duty).
-func (c *SoftwareChannel[P]) Max() uint32 {
+func (c *SoftwareChannel[P, T]) Max() uint32 {
 	if c == nil || c.group == nil {
 		return 0
 	}
@@ -367,7 +366,7 @@ func (c *SoftwareChannel[P]) Max() uint32 {
 }
 
 // Duty returns the current compare value in [0, Max()].
-func (c *SoftwareChannel[P]) Duty() uint32 {
+func (c *SoftwareChannel[P, T]) Duty() uint32 {
 	if c == nil {
 		return 0
 	}
@@ -380,7 +379,7 @@ func (c *SoftwareChannel[P]) Duty() uint32 {
 }
 
 // Set updates the channel compare value in [0, Max()].
-func (c *SoftwareChannel[P]) Set(ticks uint32) {
+func (c *SoftwareChannel[P, T]) Set(ticks uint32) {
 	if c == nil || c.group == nil {
 		return
 	}
@@ -409,7 +408,7 @@ func (c *SoftwareChannel[P]) Set(ticks uint32) {
 }
 
 // SetDuty sets the channel duty cycle as the rounded fraction num/denom.
-func (c *SoftwareChannel[P]) SetDuty(num, denom uint32) error {
+func (c *SoftwareChannel[P, T]) SetDuty(num, denom uint32) error {
 	if c == nil || c.group == nil {
 		return hal.ErrInvalidState
 	}
@@ -422,7 +421,7 @@ func (c *SoftwareChannel[P]) SetDuty(num, denom uint32) error {
 }
 
 // SetPulseWidth sets the active pulse duration within Period().
-func (c *SoftwareChannel[P]) SetPulseWidth(width time.Duration) error {
+func (c *SoftwareChannel[P, T]) SetPulseWidth(width time.Duration) error {
 	if c == nil || c.group == nil {
 		return hal.ErrInvalidState
 	}
@@ -435,7 +434,7 @@ func (c *SoftwareChannel[P]) SetPulseWidth(width time.Duration) error {
 }
 
 // Frequency returns the carrier frequency in Hz.
-func (c *SoftwareChannel[P]) Frequency() uint32 {
+func (c *SoftwareChannel[P, T]) Frequency() uint32 {
 	if c == nil || c.group == nil {
 		return 0
 	}
@@ -443,7 +442,7 @@ func (c *SoftwareChannel[P]) Frequency() uint32 {
 }
 
 // Period returns the carrier period.
-func (c *SoftwareChannel[P]) Period() time.Duration {
+func (c *SoftwareChannel[P, T]) Period() time.Duration {
 	if c == nil || c.group == nil {
 		return 0
 	}

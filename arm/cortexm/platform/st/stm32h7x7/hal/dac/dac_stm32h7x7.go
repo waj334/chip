@@ -1,5 +1,7 @@
 //go:build stm32h7x7
 
+// Package dac drives the STM32H7x7 12-bit DAC (DAC1, outputs DAC1_OUT1 on PA4
+// and DAC1_OUT2 on PA5).
 package dac
 
 import (
@@ -8,97 +10,74 @@ import (
 	corehal "pkg.si-go.dev/chip/core/hal"
 
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/dac"
+
+	coredac "pkg.si-go.dev/chip/core/hal/dac"
+)
+
+var _ coredac.DAC = DAC1
+
+// DAC identifies one STM32H7x7 DAC peripheral. It implements
+// core/hal/dac.DAC with channels numbered as in the datasheet (1 and 2).
+type DAC uint8
+
+const (
+	DAC1 DAC = 0
 )
 
 const (
-	DAC1 _dac = iota
-	DAC2
+	// Resolution is the conversion width in bits.
+	Resolution = 12
+	// NumChannels is the number of output channels per DAC.
+	NumChannels = 2
 )
 
-var (
-	mutex      [2]sync.Mutex
-	resolution = [2]Resolution{
-		Resolution12Bit,
-		Resolution12Bit,
-	}
-)
+var mutex sync.Mutex
 
-type Resolution uint8
-
-const (
-	Resolution8Bit Resolution = iota
-	Resolution12Bit
-	Resolution12BitL
-)
-
+// Config enables or disables one DAC output channel.
 type Config struct {
-	Enable     bool
-	Resolution Resolution
+	Enable bool
 }
 
-type _dac uint8
-
-func (d _dac) Configure(config Config) error {
-	// Validate the configuration.
-	if config.Resolution > Resolution12BitL {
-		return corehal.ErrInvalidConfig
+// Configure applies cfg to channel (1 or 2).
+func (d DAC) Configure(channel int, cfg Config) error {
+	if d != DAC1 {
+		return corehal.ErrInvalidParameter
 	}
-
-	if d > DAC2 {
-		return corehal.ErrInvalidPinout
+	mutex.Lock()
+	defer mutex.Unlock()
+	switch channel {
+	case 1:
+		dac.Dac.Cr.SetEn1(cfg.Enable)
+	case 2:
+		dac.Dac.Cr.SetEn2(cfg.Enable)
+	default:
+		return corehal.ErrInvalidParameter
 	}
-
-	mutex[d].Lock()
-
-	// Enable DAC channel.
-	switch d {
-	case DAC1:
-		dac.Dac.Cr.SetEn1(config.Enable)
-	case DAC2:
-		dac.Dac.Cr.SetEn2(config.Enable)
-	}
-
-	// Set the resolution for this DAC channel.
-	resolution[d] = config.Resolution
-
-	mutex[d].Unlock()
 	return nil
 }
 
-func (d _dac) Write(value uint) error {
-	mutex[d].Lock()
-	switch d {
-	case DAC1:
-		if !dac.Dac.Cr.GetEn1() {
-			mutex[d].Unlock()
-			return corehal.ErrInvalidState
-		}
-		switch resolution[d] {
-		case Resolution8Bit:
-			dac.Dac.Dhr8r1.SetDacc1dhr(uint8(value))
-		case Resolution12Bit:
-			dac.Dac.Dhr12r1.SetDacc1dhr(uint16(value & 0xFFF))
-		case Resolution12BitL:
-			dac.Dac.Dhr12l1.SetDacc1dhr(uint16(value&0xFFF) << 4)
-		default:
-			panic("unreachable")
-		}
-	case DAC2:
-		if !dac.Dac.Cr.GetEn2() {
-			mutex[d].Unlock()
-			return corehal.ErrInvalidState
-		}
-		switch resolution[d] {
-		case Resolution8Bit:
-			dac.Dac.Dhr8r2.SetDacc2dhr(uint8(value))
-		case Resolution12Bit:
-			dac.Dac.Dhr12r2.SetDacc2dhr(uint16(value & 0xFFF))
-		case Resolution12BitL:
-			dac.Dac.Dhr12l2.SetDacc2dhr(uint16(value&0xFFF) << 4)
-		default:
-			panic("unreachable")
-		}
+// Write implements core/hal/dac.DAC. value is 16-bit left-justified; the DAC
+// outputs its top 12 bits.
+func (d DAC) Write(channel int, value uint16) error {
+	if d != DAC1 {
+		return corehal.ErrInvalidParameter
 	}
-	mutex[d].Unlock()
+	code := uint16(coredac.Denormalize(value, Resolution))
+	mutex.Lock()
+	defer mutex.Unlock()
+	switch channel {
+	case 1:
+		if !dac.Dac.Cr.GetEn1() {
+			return corehal.ErrInvalidState
+		}
+		dac.Dac.Dhr12r1.SetDacc1dhr(code)
+	case 2:
+		if !dac.Dac.Cr.GetEn2() {
+			return corehal.ErrInvalidState
+		}
+		dac.Dac.Dhr12r2.SetDacc2dhr(code)
+	default:
+		return corehal.ErrInvalidParameter
+	}
 	return nil
 }

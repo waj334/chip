@@ -1,30 +1,33 @@
+// Package i2c defines the I2C host (controller) contract shared by platform
+// I2C peripherals.
 package i2c
 
 // I2C is a bus controller in host (master) mode.
 //
-// Addresses are 8-bit, left aligned: the 7-bit device address occupies bits
-// 7..1 and bit 0 (the R/W bit) is ignored, so a device at 7-bit address 0x60
-// is passed as 0xC0. Implementations must agree on this so drivers are
-// portable.
+// Addresses are 7-bit (0x00..0x7F), as printed in device datasheets: a
+// device at 0x6A is passed as 0x6A, without the R/W bit. Implementations
+// return an error for addresses above 0x7F.
 type I2C interface {
-	// SetClockFrequency changes the SCL frequency at runtime. It returns false
-	// if the frequency cannot be produced from the peripheral clock.
-	// Implementations serialize it against their own transfers.
-	SetClockFrequency(clockSpeedHz uint32) bool
+	// Tx performs one bus transaction with the device at addr:
+	//
+	//	START, addr+W, w..., repeated START, addr+R, r..., STOP
+	//
+	// The write phase is skipped when w is empty and the read phase when r
+	// is empty. Read bytes are ACKed except the last, which is NACKed. When
+	// both are empty Tx performs an address-only write (START, addr+W,
+	// STOP), which drivers use to probe for a device or to generate bus
+	// conditions such as the wake pulse of Microchip CryptoAuthentication
+	// devices. A NACK of the address or of a written byte is reported as an
+	// error.
+	Tx(addr uint16, w, r []byte) error
 
-	// GetClockFrequency returns the current SCL frequency in Hz.
-	GetClockFrequency() uint32
+	// SetFrequency changes the SCL frequency. Implementations serialize it
+	// against their own transfers.
+	SetFrequency(hz uint32) error
 
-	// WriteAddress performs START, address+W, the bytes of b, STOP. An empty b
-	// performs an address-only transaction (START, address+W, STOP), which
-	// drivers use to probe for a device or to generate bus conditions such as
-	// the wake pulse of Microchip CryptoAuthentication devices. A NACK of the
-	// address or of any byte is reported as an error.
-	WriteAddress(addr uint16, b []byte) (n int, err error)
-
-	// ReadAddress performs START, address+R, reads len(b) bytes (ACKing every
-	// byte but the last, which is NACKed), STOP. A zero-length read returns
-	// immediately without touching the bus. A NACK of the address is reported
-	// as an error.
-	ReadAddress(addr uint16, b []byte) (n int, err error)
+	// Frequency returns the current SCL frequency in Hz.
+	Frequency() uint32
 }
+
+// MaxAddress is the highest 7-bit device address.
+const MaxAddress = 0x7F

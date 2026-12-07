@@ -141,7 +141,7 @@ func (q QSpi) Configure(config Config) error {
 	}
 
 	config.CLK.SetSpeedMode(pin.VeryHighSpeed)
-	config.CLK.SetPullMode(pin.NoPull)
+	config.CLK.SetPullMode(pin.PullNone)
 
 	// Bank 1.
 	if needBank1 {
@@ -156,7 +156,7 @@ func (q QSpi) Configure(config Config) error {
 		}
 
 		config.BK1_NCS.SetSpeedMode(pin.VeryHighSpeed)
-		config.BK1_NCS.SetPullMode(pin.NoPull)
+		config.BK1_NCS.SetPullMode(pin.PullNone)
 
 		switch config.BK1_IO0 {
 		case pin.PC9, pin.PD11:
@@ -169,7 +169,7 @@ func (q QSpi) Configure(config Config) error {
 		}
 
 		config.BK1_IO0.SetSpeedMode(pin.VeryHighSpeed)
-		config.BK1_IO0.SetPullMode(pin.NoPull)
+		config.BK1_IO0.SetPullMode(pin.PullNone)
 
 		switch config.BK1_IO1 {
 		case pin.PC10, pin.PD12:
@@ -182,7 +182,7 @@ func (q QSpi) Configure(config Config) error {
 		}
 
 		config.BK1_IO1.SetSpeedMode(pin.VeryHighSpeed)
-		config.BK1_IO1.SetPullMode(pin.NoPull)
+		config.BK1_IO1.SetPullMode(pin.PullNone)
 
 		if config.BK1_IO2 != pin.NoPin {
 			switch config.BK1_IO2 {
@@ -194,7 +194,7 @@ func (q QSpi) Configure(config Config) error {
 			}
 
 			config.BK1_IO2.SetSpeedMode(pin.VeryHighSpeed)
-			config.BK1_IO2.SetPullMode(pin.NoPull)
+			config.BK1_IO2.SetPullMode(pin.PullNone)
 		}
 
 		if config.BK1_IO3 != pin.NoPin {
@@ -207,7 +207,7 @@ func (q QSpi) Configure(config Config) error {
 			}
 
 			config.BK1_IO3.SetSpeedMode(pin.VeryHighSpeed)
-			config.BK1_IO3.SetPullMode(pin.NoPull)
+			config.BK1_IO3.SetPullMode(pin.PullNone)
 		}
 	}
 
@@ -222,7 +222,7 @@ func (q QSpi) Configure(config Config) error {
 		}
 
 		config.BK2_NCS.SetSpeedMode(pin.VeryHighSpeed)
-		config.BK2_NCS.SetPullMode(pin.NoPull)
+		config.BK2_NCS.SetPullMode(pin.PullNone)
 
 		switch config.BK2_IO0 {
 		case pin.PH2:
@@ -235,7 +235,7 @@ func (q QSpi) Configure(config Config) error {
 		}
 
 		config.BK2_IO0.SetSpeedMode(pin.VeryHighSpeed)
-		config.BK2_IO0.SetPullMode(pin.NoPull)
+		config.BK2_IO0.SetPullMode(pin.PullNone)
 
 		switch config.BK2_IO1 {
 		case pin.PH3:
@@ -248,7 +248,7 @@ func (q QSpi) Configure(config Config) error {
 		}
 
 		config.BK2_IO1.SetSpeedMode(pin.VeryHighSpeed)
-		config.BK2_IO1.SetPullMode(pin.NoPull)
+		config.BK2_IO1.SetPullMode(pin.PullNone)
 
 		if config.BK2_IO2 != pin.NoPin {
 			switch config.BK2_IO2 {
@@ -262,7 +262,7 @@ func (q QSpi) Configure(config Config) error {
 			}
 
 			config.BK2_IO2.SetSpeedMode(pin.VeryHighSpeed)
-			config.BK2_IO2.SetPullMode(pin.NoPull)
+			config.BK2_IO2.SetPullMode(pin.PullNone)
 		}
 
 		if config.BK2_IO3 != pin.NoPin {
@@ -277,7 +277,7 @@ func (q QSpi) Configure(config Config) error {
 			}
 
 			config.BK2_IO3.SetSpeedMode(pin.VeryHighSpeed)
-			config.BK2_IO3.SetPullMode(pin.NoPull)
+			config.BK2_IO3.SetPullMode(pin.PullNone)
 		}
 	}
 

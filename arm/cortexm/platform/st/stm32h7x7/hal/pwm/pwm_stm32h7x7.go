@@ -149,7 +149,7 @@ type ChannelConfig struct {
 	// Speed selects the GPIO slew rate (defaults to HighSpeed if LowSpeed/zero).
 	Speed corepin.SpeedMode
 
-	// Pull configures the GPIO pull resistor (NoPull by default).
+	// Pull configures the GPIO pull resistor (PullNone by default).
 	Pull corepin.PullMode
 
 	// Disabled leaves the channel output disabled initially when true; by

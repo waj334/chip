@@ -16,17 +16,19 @@ import (
 	corerng "pkg.si-go.dev/chip/core/hal/rng"
 )
 
-type _rng struct {
+// Rosc draws random bits from the RP2040 ring oscillator (ROSC RANDOMBIT). It
+// implements core/hal/rng.RNG.
+type Rosc struct {
 	mutex sync.Mutex
 }
 
-// RNG is the ROSC random bit source.
+// ROSC is the ring-oscillator random bit source.
 var (
-	rngInstance _rng
-	RNG         = &rngInstance
+	rngInstance Rosc
+	ROSC        = &rngInstance
 )
 
-var _ corerng.RNG = (*_rng)(nil)
+var _ corerng.RNG = (*Rosc)(nil)
 
 // sampleGap is the number of extra RANDOMBIT reads between two samples, so
 // that the ROSC (~6 MHz) has moved on between them at 125 MHz clk_sys.
@@ -51,10 +53,10 @@ func bit() uint32 {
 }
 
 // Init is a no-op, kept for API parity with the RP2350 TRNG.
-func (r *_rng) Init() {}
+func (r *Rosc) Init() {}
 
 // Uint32 returns 32 random bits.
-func (r *_rng) Uint32() uint32 {
+func (r *Rosc) Uint32() uint32 {
 	r.mutex.Lock()
 	var v uint32
 	for i := 0; i < 32; i++ {
@@ -65,12 +67,12 @@ func (r *_rng) Uint32() uint32 {
 }
 
 // Uint64 returns 64 random bits.
-func (r *_rng) Uint64() uint64 {
+func (r *Rosc) Uint64() uint64 {
 	return uint64(r.Uint32())<<32 | uint64(r.Uint32())
 }
 
 // Read fills p with random bytes. It never fails.
-func (r *_rng) Read(p []byte) (int, error) {
+func (r *Rosc) Read(p []byte) (int, error) {
 	for i := 0; i < len(p); i += 4 {
 		v := r.Uint32()
 		for j := 0; j < 4 && i+j < len(p); j++ {

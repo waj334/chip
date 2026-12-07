@@ -11,10 +11,14 @@ import (
 
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/adc"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/pwr"
+
+	coreadc "pkg.si-go.dev/chip/core/hal/adc"
 )
 
+var _ coreadc.ADC = ADC1
+
 const (
-	ADC1 _adc = iota
+	ADC1 ADC = iota
 	ADC2
 	ADC3
 )
@@ -34,11 +38,22 @@ type Config struct {
 	Resolution Resolution
 }
 
-var mutex [3]sync.Mutex
+var (
+	mutex [3]sync.Mutex
+	// resBits is the conversion width of each instance (16 after reset).
+	resBits = [3]uint8{16, 16, 16}
+)
 
-type _adc uint8
+// bits returns the conversion width selected by r.
+func (r Resolution) bits() uint8 {
+	return [...]uint8{Resolution8Bit: 8, Resolution10Bit: 10, Resolution12Bit: 12, Resolution14Bit: 14, Resolution16Bit: 16}[r]
+}
 
-func (a _adc) Configure(config Config) error {
+// ADC identifies one STM32H7x7 ADC instance (ADC1..ADC3). It implements
+// core/hal/adc.ADC.
+type ADC uint8
+
+func (a ADC) Configure(config Config) error {
 	instance := adc.Instances[a]
 
 	// Validate configuration.
@@ -102,6 +117,7 @@ func (a _adc) Configure(config Config) error {
 			default:
 				panic("unreachable")
 			}
+			resBits[a] = config.Resolution.bits()
 		}
 
 		// Sample all channels.
@@ -118,10 +134,19 @@ func (a _adc) Configure(config Config) error {
 	return nil
 }
 
-func (a _adc) Read(channel int) (uint, error) {
+// Read implements core/hal/adc.ADC: one conversion on channel, left-justified
+// to 16 bits whatever the configured Resolution.
+func (a ADC) Read(channel int) (uint16, error) {
+	raw, err := a.ReadRaw(channel)
+	return coreadc.Normalize(raw, resBits[a]), err
+}
+
+// ReadRaw performs one conversion on channel and returns the code at the
+// configured Resolution.
+func (a ADC) ReadRaw(channel int) (uint32, error) {
 	instance := adc.Instances[a]
 	mutex[a].Lock()
-	// The _adc must be enabled.
+	// The ADC must be enabled.
 	if !instance.Cr.GetAden() {
 		mutex[a].Unlock()
 		return 0, corehal.ErrInvalidState
@@ -141,5 +166,5 @@ func (a _adc) Read(channel int) (uint, error) {
 	value := instance.Dr.GetRdata()
 	mutex[a].Unlock()
 
-	return uint(value), nil
+	return uint32(value), nil
 }

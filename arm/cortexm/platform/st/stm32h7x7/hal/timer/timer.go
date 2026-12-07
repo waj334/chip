@@ -10,10 +10,14 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/hal"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/rcc"
 	tim "pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/tim2_3_4_5"
+
+	coretimer "pkg.si-go.dev/chip/core/hal/timer"
 )
 
+var _ coretimer.OneShot = TIM2
+
 const (
-	TIM2 _tim32 = iota
+	TIM2 TIM = iota
 	TIM3
 	TIM4
 	TIM5
@@ -51,7 +55,8 @@ const (
 	srWritableMask = srIRQFlags | srTIF | srCC1OF | srCC2OF | srCC3OF | srCC4OF
 )
 
-type _tim32 uint8
+// TIM identifies one STM32H7x7 32-bit general-purpose timer (TIM2..TIM5).
+type TIM uint8
 
 // AlarmFunc is invoked with the extended 64-bit timer tick at which the
 // callback is serviced.
@@ -144,7 +149,7 @@ type Config struct {
 	Enable bool
 }
 
-func (t _tim32) Configure(config Config) error {
+func (t TIM) Configure(config Config) error {
 	criticalSection := sync.NewCriticalSection(nil)
 	criticalSection.Begin()
 
@@ -198,7 +203,7 @@ func (t _tim32) Configure(config Config) error {
 }
 
 // Reset changes the extended timer value and cancels every pending alarm.
-func (t _tim32) Reset(tick uint64) {
+func (t TIM) Reset(tick uint64) {
 	criticalSection := sync.NewCriticalSection(nil)
 	criticalSection.Begin()
 
@@ -220,7 +225,7 @@ func (t _tim32) Reset(tick uint64) {
 	criticalSection.End()
 }
 
-func (t _tim32) Stop() {
+func (t TIM) Stop() {
 	criticalSection := sync.NewCriticalSection(nil)
 	criticalSection.Begin()
 
@@ -232,7 +237,7 @@ func (t _tim32) Stop() {
 	criticalSection.End()
 }
 
-func (t _tim32) Tick() uint64 {
+func (t TIM) Tick() uint64 {
 	criticalSection := sync.NewCriticalSection(nil)
 	criticalSection.Begin()
 	result := t.tickLocked()
@@ -240,11 +245,11 @@ func (t _tim32) Tick() uint64 {
 	return result
 }
 
-func (t _tim32) Now() time.Time {
+func (t TIM) Now() time.Time {
 	return (time.Time{}).Add(t.Resolution() * time.Duration(t.Tick()))
 }
 
-func (t _tim32) Resolution() time.Duration {
+func (t TIM) Resolution() time.Duration {
 	return time.Microsecond
 }
 
@@ -255,7 +260,7 @@ func (t _tim32) Resolution() time.Duration {
 // the runtime sleep path: it can arm the alarm while interrupts are disabled,
 // mark the goroutine parked, and only then restore interrupts without risking
 // a synchronous wake-before-park race.
-func (t _tim32) SetOneShot(deadline uint64, fn AlarmFunc) {
+func (t TIM) SetOneShot(deadline uint64, fn AlarmFunc) {
 	criticalSection := sync.NewCriticalSection(nil)
 	criticalSection.Begin()
 
@@ -275,7 +280,7 @@ func (t _tim32) SetOneShot(deadline uint64, fn AlarmFunc) {
 	criticalSection.End()
 }
 
-func (t _tim32) CancelOneShot() {
+func (t TIM) CancelOneShot() {
 	criticalSection := sync.NewCriticalSection(nil)
 	criticalSection.Begin()
 	cancelOneShotLocked(t)
@@ -288,7 +293,7 @@ func (t _tim32) CancelOneShot() {
 //
 // The runtime sleep queue should use SetOneShot instead: its timer represents
 // one replaceable queue-head deadline, not an accumulating set of alarms.
-func (t _tim32) SetAlarm(deadline uint64, fn AlarmFunc) bool {
+func (t TIM) SetAlarm(deadline uint64, fn AlarmFunc) bool {
 	if fn == nil {
 		return false
 	}
@@ -309,7 +314,7 @@ func (t _tim32) SetAlarm(deadline uint64, fn AlarmFunc) bool {
 	return true
 }
 
-func (t _tim32) tickLocked() uint64 {
+func (t TIM) tickLocked() uint64 {
 	_t := tim.Instances[t]
 
 	// Read CNT on both sides of SR. If a wrap happens after the first counter
@@ -347,7 +352,7 @@ func tim5Handler() {
 	interrupt(TIM5)
 }
 
-func interrupt(instance _tim32) {
+func interrupt(instance TIM) {
 	criticalSection := sync.NewCriticalSection(nil)
 	criticalSection.Begin()
 
@@ -460,7 +465,7 @@ func interrupt(instance _tim32) {
 	}
 }
 
-func scheduleAlarmLocked(instance _tim32, entry *alarmEntry) {
+func scheduleAlarmLocked(instance TIM, entry *alarmEntry) {
 	// Fill a free general-purpose compare channel first.
 	for ch := firstGeneralChannel; ch <= lastGeneralChannel; ch++ {
 		if alarms[instance][ch] == nil {
@@ -492,14 +497,14 @@ func scheduleAlarmLocked(instance _tim32, entry *alarmEntry) {
 	insertQueuedAlarm(instance, entry)
 }
 
-func assignAlarmToChannelLocked(instance _tim32, channel int, entry *alarmEntry) {
+func assignAlarmToChannelLocked(instance TIM, channel int, entry *alarmEntry) {
 	entry.channel = channel
 	entry.next = nil
 	alarms[instance][channel] = entry
 	armCompare(instance, channel, entry.deadline)
 }
 
-func promoteQueuedAlarmLocked(instance _tim32, channel int) {
+func promoteQueuedAlarmLocked(instance TIM, channel int) {
 	entry := alarmQueues[instance]
 	if entry == nil {
 		return
@@ -510,7 +515,7 @@ func promoteQueuedAlarmLocked(instance _tim32, channel int) {
 	assignAlarmToChannelLocked(instance, channel, entry)
 }
 
-func insertQueuedAlarm(instance _tim32, entry *alarmEntry) {
+func insertQueuedAlarm(instance TIM, entry *alarmEntry) {
 	entry.channel = -1
 
 	head := alarmQueues[instance]
@@ -529,13 +534,13 @@ func insertQueuedAlarm(instance _tim32, entry *alarmEntry) {
 	current.next = entry
 }
 
-func cancelOneShotLocked(t _tim32) {
+func cancelOneShotLocked(t TIM) {
 	oneShots[t] = oneShotAlarm{}
 	disableCompareInterrupt(t, oneShotChannel)
 	clearStatusFlags(t, compareFlagMask(oneShotChannel))
 }
 
-func clearSoftwareState(t _tim32) {
+func clearSoftwareState(t TIM) {
 	oneShots[t] = oneShotAlarm{}
 	base[t] = 0
 
@@ -554,7 +559,7 @@ func clearSoftwareState(t _tim32) {
 	}
 }
 
-func disableAllCompareInterrupts(t _tim32) {
+func disableAllCompareInterrupts(t TIM) {
 	_t := tim.Instances[t]
 	_t.Dier.SetCc1ie(false)
 	_t.Dier.SetCc2ie(false)
@@ -562,7 +567,7 @@ func disableAllCompareInterrupts(t _tim32) {
 	_t.Dier.SetCc4ie(false)
 }
 
-func disableCompareInterrupt(t _tim32, channel int) {
+func disableCompareInterrupt(t TIM, channel int) {
 	_t := tim.Instances[t]
 	switch channel {
 	case 0:
@@ -576,7 +581,7 @@ func disableCompareInterrupt(t _tim32, channel int) {
 	}
 }
 
-func enableCompareInterrupt(t _tim32, channel int) {
+func enableCompareInterrupt(t TIM, channel int) {
 	_t := tim.Instances[t]
 	switch channel {
 	case 0:
@@ -590,7 +595,7 @@ func enableCompareInterrupt(t _tim32, channel int) {
 	}
 }
 
-func armCompare(t _tim32, channel int, deadline uint64) {
+func armCompare(t TIM, channel int, deadline uint64) {
 	_t := tim.Instances[t]
 
 	// Disable first so a stale flag cannot dispatch the replacement alarm.
@@ -620,7 +625,7 @@ func armCompare(t _tim32, channel int, deadline uint64) {
 	}
 }
 
-func generateCompareEvent(t _tim32, channel int) {
+func generateCompareEvent(t TIM, channel int) {
 	_t := tim.Instances[t]
 	switch channel {
 	case 0:
@@ -651,20 +656,20 @@ func compareFlagMask(channel int) uint32 {
 
 // clearStatusFlags clears only mask. All other writable rc_w0 status bits are
 // written as one and are therefore preserved. Reserved bits are written zero.
-func clearStatusFlags(t _tim32, mask uint32) {
+func clearStatusFlags(t TIM, mask uint32) {
 	if mask == 0 {
 		return
 	}
 	tim.Instances[t].Sr.Store(srWritableMask &^ mask)
 }
 
-func readCounter(t _tim32) uint32 {
+func readCounter(t TIM) uint32 {
 	// The register is natively 32-bit; a single Load avoids a torn high/low
 	// field read while the counter is running.
 	return tim.Instances[t].Cnt.Load()
 }
 
-func (t _tim32) disableIRQ() {
+func (t TIM) disableIRQ() {
 	switch t {
 	case TIM2:
 		stm32h7x7.IrqTim2.Disable()
@@ -677,7 +682,7 @@ func (t _tim32) disableIRQ() {
 	}
 }
 
-func (t _tim32) enableIRQ() {
+func (t TIM) enableIRQ() {
 	switch t {
 	case TIM2:
 		stm32h7x7.IrqTim2.Enable()
@@ -690,7 +695,7 @@ func (t _tim32) enableIRQ() {
 	}
 }
 
-func (t _tim32) resetPeripheral() {
+func (t TIM) resetPeripheral() {
 	switch t {
 	case TIM2:
 		rcc.Rcc.Apb1lrstr.SetTim2rst(true)
@@ -723,7 +728,7 @@ func (t _tim32) resetPeripheral() {
 	}
 }
 
-func (t _tim32) setClockEnabled(enabled bool) {
+func (t TIM) setClockEnabled(enabled bool) {
 	switch t {
 	case TIM2:
 		rcc.Rcc.Apb1lenr.SetTim2en(enabled)

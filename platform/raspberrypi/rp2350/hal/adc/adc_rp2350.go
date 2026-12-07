@@ -11,14 +11,18 @@ import (
 	"sync"
 	"sync/atomic"
 
+	corehal "pkg.si-go.dev/chip/core/hal"
 	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350"
 	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/hal/pin"
 	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/reg/adc"
 	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/reg/sysinfo"
-	corehal "pkg.si-go.dev/chip/core/hal"
+
+	coreadc "pkg.si-go.dev/chip/core/hal/adc"
 )
 
-// Resolution is the conversion width in bits; Read returns 0..MaxValue.
+var _ coreadc.ADC = (*Adc)(nil)
+
+// Resolution is the conversion width in bits; ReadRaw returns 0..MaxValue.
 const (
 	Resolution = 12
 	MaxValue   = 1<<Resolution - 1
@@ -40,14 +44,15 @@ const (
 	readyTimeoutUs = 100
 )
 
-type _adc struct {
+// Adc is the RP2350 ADC. It implements core/hal/adc.ADC.
+type Adc struct {
 	mutex   sync.Mutex
 	enabled bool
 }
 
 // ADC is the single RP2350 ADC.
 var (
-	adcInstance _adc
+	adcInstance Adc
 	ADC         = &adcInstance
 )
 
@@ -92,7 +97,7 @@ func ChannelPin(ch int) pin.Pin {
 }
 
 // Configure resets and enables the ADC. clk_adc (48 MHz) is set up at startup.
-func (a *_adc) Configure() error {
+func (a *Adc) Configure() error {
 	a.mutex.Lock()
 	rp2350.ResetPeripheral(rp2350.ResetBitADC)
 	adc.Adc.Cs.Store(csEN)
@@ -107,7 +112,7 @@ func (a *_adc) Configure() error {
 
 // ConfigureChannel switches the pad of GPIO channel ch to analog: digital
 // input, output and pulls disabled.
-func (a *_adc) ConfigureChannel(ch int) error {
+func (a *Adc) ConfigureChannel(ch int) error {
 	p := ChannelPin(ch)
 	if p == pin.NoPin {
 		return corehal.ErrInvalidParameter
@@ -126,9 +131,16 @@ func waitReady() bool {
 	return true
 }
 
-// Read performs one conversion on channel ch (0..TemperatureChannel()) and
-// returns the raw 12-bit result.
-func (a *_adc) Read(ch int) (uint, error) {
+// Read implements core/hal/adc.ADC: one conversion on channel ch
+// (0..TemperatureChannel()), left-justified to 16 bits.
+func (a *Adc) Read(ch int) (uint16, error) {
+	raw, err := a.ReadRaw(ch)
+	return coreadc.Normalize(uint32(raw), Resolution), err
+}
+
+// ReadRaw performs one conversion on channel ch (0..TemperatureChannel()) and
+// returns the raw 12-bit result (0..MaxValue).
+func (a *Adc) ReadRaw(ch int) (uint16, error) {
 	if !a.enabled {
 		return 0, corehal.ErrInvalidState
 	}
@@ -149,7 +161,7 @@ func (a *_adc) Read(ch int) (uint, error) {
 	r.Cs.Store(cs | csStartOnce)
 	ok := waitReady()
 	status := r.Cs.Load()
-	result := uint(r.Result.Load() & MaxValue)
+	result := uint16(r.Result.Load() & MaxValue)
 	r.Cs.Store(csEN) // temperature sensor back off
 	a.mutex.Unlock()
 	switch {
@@ -163,8 +175,8 @@ func (a *_adc) Read(ch int) (uint, error) {
 
 // ReadMillivolts converts channel ch and scales it to millivolts against
 // vrefMillivolts (3300 on boards that tie ADC_AVDD to 3.3 V).
-func (a *_adc) ReadMillivolts(ch int, vrefMillivolts uint32) (uint32, error) {
-	raw, err := a.Read(ch)
+func (a *Adc) ReadMillivolts(ch int, vrefMillivolts uint32) (uint32, error) {
+	raw, err := a.ReadRaw(ch)
 	if err != nil {
 		return 0, err
 	}
@@ -173,8 +185,8 @@ func (a *_adc) ReadMillivolts(ch int, vrefMillivolts uint32) (uint32, error) {
 
 // ReadTemperature returns the die temperature in millidegrees Celsius,
 // assuming a 3.3 V ADC reference: T = 27 - (V - 0.706) / 0.001721.
-func (a *_adc) ReadTemperature() (int32, error) {
-	raw, err := a.Read(TemperatureChannel())
+func (a *Adc) ReadTemperature() (int32, error) {
+	raw, err := a.ReadRaw(TemperatureChannel())
 	if err != nil {
 		return 0, err
 	}

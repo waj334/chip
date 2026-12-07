@@ -11,10 +11,10 @@ import (
 	"time"
 	"unsafe"
 
-	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350"
-	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/reg/timer0"
 	corehal "pkg.si-go.dev/chip/core/hal"
 	coretimer "pkg.si-go.dev/chip/core/hal/timer"
+	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350"
+	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/reg/timer0"
 )
 
 // Timer selects TIMER0 or TIMER1.
@@ -33,8 +33,8 @@ const NumAlarms = 4
 type AlarmFunc = coretimer.AlarmFunc
 
 var (
-	_ coretimer.Timer        = TIMER0
-	_ coretimer.OneShotTimer = TIMER0
+	_ coretimer.Counter = TIMER0
+	_ coretimer.OneShot = TIMER0
 )
 
 type alarmState struct {
@@ -170,12 +170,12 @@ func (t Timer) CancelAlarm(alarm int) {
 	lock.Unlock(state)
 }
 
-// SetOneShot implements timer.OneShotTimer on alarm 0.
+// SetOneShot implements timer.OneShot on alarm 0.
 func (t Timer) SetOneShot(deadline uint64, fn AlarmFunc) {
 	_ = t.SetAlarm(0, deadline, fn)
 }
 
-// CancelOneShot implements timer.OneShotTimer.
+// CancelOneShot implements timer.OneShot.
 func (t Timer) CancelOneShot() {
 	t.CancelAlarm(0)
 }

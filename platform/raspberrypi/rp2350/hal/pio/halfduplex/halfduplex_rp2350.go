@@ -179,7 +179,7 @@ func New(cfg Config) (*Bus, error) {
 		p.SetDriveStrength(pin.Drive12mA)
 		p.SetSpeedMode(pin.HighSpeed)
 	}
-	cfg.Data.SetPullMode(pin.NoPull)
+	cfg.Data.SetPullMode(pin.PullNone)
 	cfg.Data.SetSchmitt(true)
 	cfg.PIO.SetInputSyncBypass(cfg.Data, true)
 

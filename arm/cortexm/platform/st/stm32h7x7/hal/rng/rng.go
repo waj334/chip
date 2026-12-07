@@ -2,15 +2,21 @@ package rng
 
 import (
 	regs "pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/reg/rng"
+
+	corerng "pkg.si-go.dev/chip/core/hal/rng"
 )
+
+var _ corerng.RNG = Rng{}
 
 var (
-	RNG rng
+	RNG Rng
 )
 
-type rng struct{}
+// Rng is the STM32H7x7 RNG peripheral. It implements core/hal/rng.RNG.
+type Rng struct{}
 
-func (r rng) Init() {
+// Init enables the RNG.
+func (r Rng) Init() {
 	// Disable the RNG.
 	regs.Rng.Cr.Store(0)
 
@@ -21,18 +27,35 @@ func (r rng) Init() {
 	regs.Rng.Cr.SetRngen(true)
 }
 
-func (r rng) Uint64() uint64 {
+// Uint32 returns one 32-bit word from the generator, recovering from seed and
+// clock errors as described in the reference manual.
+func (r Rng) Uint32() uint32 {
 	for !regs.Rng.Sr.GetDrdy() {
 		if regs.Rng.Sr.GetSeis() {
 			// Seed error: clear, disable, re-enable per RM recovery.
 			regs.Rng.Sr.SetSeis(false)
 			regs.Rng.Cr.SetRngen(false)
 			regs.Rng.Cr.SetRngen(true)
-			return 0
 		}
 		if regs.Rng.Sr.GetCeis() {
 			regs.Rng.Sr.SetCeis(false)
 		}
 	}
-	return uint64(regs.Rng.Dr.GetRndata())
+	return regs.Rng.Dr.GetRndata()
+}
+
+// Uint64 returns two concatenated 32-bit words.
+func (r Rng) Uint64() uint64 {
+	return uint64(r.Uint32())<<32 | uint64(r.Uint32())
+}
+
+// Read fills p with random bytes.
+func (r Rng) Read(p []byte) (int, error) {
+	for i := 0; i < len(p); i += 4 {
+		v := r.Uint32()
+		for j := 0; j < 4 && i+j < len(p); j++ {
+			p[i+j] = byte(v >> (8 * j))
+		}
+	}
+	return len(p), nil
 }

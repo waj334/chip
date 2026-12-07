@@ -15,6 +15,8 @@ import (
 	corehal "pkg.si-go.dev/chip/core/hal"
 	"pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3"
 	"pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3/hal/pin"
+
+	coreadc "pkg.si-go.dev/chip/core/hal/adc"
 )
 
 // Attenuation sets the input range (approximate, without calibration).
@@ -56,8 +58,36 @@ var (
 	currentCode uint16 = 0xFFFF
 )
 
-// Max is the full-scale reading.
-const Max = 4095
+const (
+	// Resolution is the conversion width in bits.
+	Resolution = 12
+	// Max is the full-scale raw reading.
+	Max = 1<<Resolution - 1
+)
+
+// SARADC is the SAR ADC1 controller as a multi-channel converter. It
+// implements core/hal/adc.ADC; channel n is CHn (GPIOn) at the attenuation
+// set by CHn.Configure (11 dB by default).
+type SARADC struct{}
+
+var (
+	adc1Instance SARADC
+
+	// ADC1 is SAR ADC1.
+	ADC1 = &adc1Instance
+)
+
+var _ coreadc.ADC = ADC1
+
+// Read implements core/hal/adc.ADC: one conversion of channel (0..4),
+// left-justified to 16 bits.
+func (*SARADC) Read(channel int) (uint16, error) {
+	if channel < 0 || channel >= len(channels) {
+		return 0, corehal.ErrInvalidParameter
+	}
+	raw, err := channels[channel].Read()
+	return coreadc.Normalize(uint32(raw), Resolution), err
+}
 
 const (
 	base = 0x6004_0000
