@@ -39,8 +39,8 @@ PROVIDE(rom_i2c_writeReg_Mask = 0x40001960);
 SECTIONS
 {
     /* Code that runs from SRAM: startup, the trap vector and handler,
-       interrupt dispatch and handlers, and code marked .iram1 (it runs while
-       flash is busy or the cache is off). */
+       interrupt dispatch and handlers, and code marked .iram1 or .phyiram
+       (it runs while flash is busy or the cache is off). */
     .iram.text : ALIGN(16)
     {
         _iram_text_start = .;
@@ -49,6 +49,17 @@ SECTIONS
         *(.text.DefaultInterruptHandler .text.rv32_dispatch_interrupt)
         *(.text.interrupt .text.interrupt.*)
         *(.iram1 .iram1.*)
+        *(.phyiram .phyiram.*)
+#ifdef WIFI_FAST_PATH_IN_IRAM
+        *(.wifi0iram .wifi0iram.*)
+        *(.wifirxiram .wifirxiram.*)
+        *(.wifislprxiram .wifislprxiram.*)
+        *(.wifislpiram .wifislpiram.*)
+        *(.wifiextrairam .wifiextrairam.*)
+        *(.coexiram .coexiram.*)
+        *(.coexsleepiram .coexsleepiram.*)
+        *(.wifiorslpiram .wifiorslpiram.*)
+#endif
         . = ALIGN(16);
         _iram_text_end = .;
     } > IRAM
@@ -116,7 +127,7 @@ SECTIONS
     .rodata : ALIGN(16)
     {
         _rodata_start = .;
-        *(.rodata .rodata.*)
+        *(.rodata .rodata.* .rodata_wlog_*)
         *(.srodata .srodata.*)
 
         . = ALIGN(8);
@@ -146,6 +157,16 @@ SECTIONS
     {
         _text_start = .;
         *(.text .text.*)
+#ifndef WIFI_FAST_PATH_IN_IRAM
+        *(.wifi0iram .wifi0iram.*)
+        *(.wifirxiram .wifirxiram.*)
+        *(.wifislprxiram .wifislprxiram.*)
+        *(.wifislpiram .wifislpiram.*)
+        *(.wifiextrairam .wifiextrairam.*)
+        *(.coexiram .coexiram.*)
+        *(.coexsleepiram .coexsleepiram.*)
+        *(.wifiorslpiram .wifiorslpiram.*)
+#endif
         . = ALIGN(16);
         _text_end = .;
     } > IROM

@@ -1,1 +1,50 @@
-# SiGo Device Support Packages
+# SiGo Chip & Platform Support (`pkg.si-go.dev/chip`)
+
+Architecture runtimes, peripheral register definitions, startup/linker scripts, and Hardware Abstraction Layers (HALs) for [SiGo](https://github.com/waj334/sigo). Run `sigoc targets` for the complete per-part list (110 target CPUs).
+
+## Architecture Runtimes & Portable HAL
+
+| Package | Description |
+| --- | --- |
+| [`core/hal`](core/hal) | Portable HAL interfaces shared across ARM and RISC-V (`pin`, `uart`, `spi`, `i2c`, `adc`, `dac`, `pwm`, `timer`, `rtc`, `rng`, `crc`, `hash`, `can`, `sdio`, `usb`, `ipc`) |
+| [`core/ringbuffer`](core/ringbuffer) | Lock-free / interrupt-safe generic ring buffer for UART, USB, and driver FIFOs |
+| [`arm/cortexm`](arm/cortexm) | Bare-metal ARMv6-M, ARMv7-M/EM, and ARMv8-M runtime (vector tables, PendSV context switching, SysTick, MPU/SCB/NVIC, I-Cache/D-Cache maintenance, FPU, multicore hooks) |
+| [`riscv/rv32`](riscv/rv32) | Bare-metal 32-bit RISC-V (`rv32imc`, `rv32imac`, Hazard3) runtime (trap vector & dedicated trap stack, machine-timer/software-interrupt context switching, SMP & AMP hooks, semihosting) |
+
+## Supported Microcontrollers
+
+### Espressif
+
+| Series | `--cpu` Targets | Core / ISA | Flash / SRAM | Platform Package | HAL Packages |
+| --- | --- | --- | --- | --- | --- |
+| **ESP32-C3** | `esp32c3` | 160 MHz RISC-V (`rv32imc_zicsr_zifencei`) | Up to 8 MB XIP Flash, 400 KB SRAM | [`riscv/platform/espressif/esp32c3`](riscv/platform/espressif/esp32c3) | `adc`, `dma` (GDMA), `i2c`, `pin` (IO MUX & GPIO matrix), `pwm` (LEDC), `rmt`, `rng`, `spi`, `timer`, `uart`, `usbserial`, `watchdog` |
+
+### Microchip (Atmel SAM)
+
+| Series | `--cpu` Targets | Core / ISA | Flash / SRAM | Platform Package | HAL Packages |
+| --- | --- | --- | --- | --- | --- |
+| **SAM D21** | 34 parts (`atsamd21e15a`–`atsamd21j18a`, incl. `g18a`, `e18a`) | ARM Cortex-M0+ (`armv6m`) | 32–256 KB Flash, 4–32 KB SRAM | [`arm/cortexm/platform/microchip/atsamd21`](arm/cortexm/platform/microchip/atsamd21) | `i2c` (SERCOM), `pin`, `spi` (SERCOM), `uart` (SERCOM), `usb` |
+| **SAM D51 / E51 / E53 / E54** | 25 parts (`atsamd51g18a`–`p20a`, `atsame51*`, `atsame53*`, `atsame54*`) | ARM Cortex-M4F (`armv7em`, `fpv4-sp-d16`) | 256 KB–1 MB Flash, 128–256 KB SRAM | [`arm/cortexm/platform/microchip/atsamx5x`](arm/cortexm/platform/microchip/atsamx5x) | `can`, `i2c` (SERCOM), `pin`, `rtc`, `spi` (SERCOM), `uart` (SERCOM) |
+
+### Raspberry Pi
+
+| Series | `--cpu` Targets | Core / ISA | Flash / SRAM | Platform Package | HAL Packages |
+| --- | --- | --- | --- | --- | --- |
+| **RP2040** | `rp2040` | Dual-core ARM Cortex-M0+ (`armv6m`, single-core & SMP) | 2 MB QSPI XIP, 264 KB SRAM | [`arm/cortexm/platform/raspberrypi/rp2040`](arm/cortexm/platform/raspberrypi/rp2040) | `adc`, `dma`, `i2c`, `pin`, `pio` (incl. `pio/halfduplex`), `pwm`, `rng`, `rtc`, `spi`, `timer`, `uart`, `usb`, `watchdog` |
+| **RP2350** | `rp2350` (ARM), `rp2350-riscv` (Hazard3) | Dual-core ARM Cortex-M33 (`armv8m.main` + `fpv5-sp-d16`) **and** dual-core Hazard3 RISC-V (`rv32imac` + `Zba`/`Zbb`/`Zbs`/`Zbkb` + `Zca`/`Zcb`/`Zcmp`); supports single-core, dual-core SMP, and mixed ARM + RISC-V AMP | 4 MB QSPI XIP, 520 KB SRAM | [`platform/raspberrypi/rp2350`](platform/raspberrypi/rp2350) | `adc`, `dma`, `hash` (SHA-256), `i2c`, `pin`, `pio` (incl. `pio/halfduplex`), `pwm`, `rng` (TRNG), `rtc` (AON), `spi`, `timer`, `uart`, `usb`, `watchdog` |
+
+### STMicroelectronics
+
+| Series | `--cpu` Targets | Core / ISA | Flash / SRAM | Platform Package | HAL Packages |
+| --- | --- | --- | --- | --- | --- |
+| **STM32H747 / STM32H757** | 42 targets (`stm32h747{ag,ai,bg,bi,ig,ii,xg,xi,zi}` & `stm32h757{ai,bi,ii,xi,zi}`, plus `-cm7` and `-cm4` AMP targets) | Dual-core ARM Cortex-M7 (`fpv5-d16`) + Cortex-M4 (`fpv4-sp-d16`) | 1–2 MB Flash, ~1 MB SRAM + external QSPI & SDRAM | [`arm/cortexm/platform/st/stm32h7x7`](arm/cortexm/platform/st/stm32h7x7) | `adc`, `crc`, `dac`, `dma2d`, `dsihost` (MIPI-DSI), `hash`, `i2c`, `ltdc`, `pin`, `pwm`, `qspi`, `rng`, `rtc`, `sdio`, `sdram`, `timer`, `uart`, `usb`, plus HSEM `ipc` doorbell |
+
+## QEMU Virtual Platforms
+
+Used by `sigoc test`, `sigoc flash`, and CI language-parity suites without physical hardware:
+
+| Target (`--cpu`) | Machine | Core / ISA | Memory | Platform Package |
+| --- | --- | --- | --- | --- |
+| `mps2an500` | ARM MPS2+ AN500 | Cortex-M7 (`fpv5-d16`) | 4 MB Flash, 20 MB RAM | [`arm/cortexm/platform/qemu/mps2an500`](arm/cortexm/platform/qemu/mps2an500) |
+| `mps2an521`, `mps2an521-cpu0`, `mps2an521-cpu1` | ARM MPS2+ AN521 | Dual Cortex-M33 (`fpv5-sp-d16`, SMP & AMP) | 4 MB Flash, 19 MB RAM | [`arm/cortexm/platform/qemu/mps2an521`](arm/cortexm/platform/qemu/mps2an521) |
+| `rv32virt` | QEMU RISC-V `virt` (`-bios none`) | 32-bit RISC-V (`rv32imac`, CLINT + PLIC + semihosting) | 120 MB RAM | [`riscv/platform/qemu/rv32virt`](riscv/platform/qemu/rv32virt) |

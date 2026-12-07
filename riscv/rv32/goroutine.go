@@ -2,7 +2,6 @@ package rv32
 
 import (
 	"asm"
-	"fmt"
 	"nonstandard"
 	"unsafe"
 )
@@ -45,11 +44,39 @@ type trapFrame struct {
 
 const trapFrameSize = unsafe.Sizeof(trapFrame{})
 
+func printHex(v uintptr) {
+	const hex = "0123456789abcdef"
+	print("0x")
+	for shift := 28; shift >= 0; shift -= 4 {
+		c := (v >> uint(shift)) & 0xf
+		print(hex[c : c+1])
+	}
+}
+
 func (f *trapFrame) Dump() {
-	fmt.Printf("mepc=%#x mstatus=%#x ra=%#x\n", f.MEPC, f.MSTATUS, f.RA)
-	fmt.Printf("a0=%#x a1=%#x a2=%#x a3=%#x\n", f.A0, f.A1, f.A2, f.A3)
-	fmt.Printf("a4=%#x a5=%#x a6=%#x a7=%#x\n", f.A4, f.A5, f.A6, f.A7)
-	fmt.Printf("t0=%#x t1=%#x t2=%#x s0=%#x s1=%#x\n", f.T0, f.T1, f.T2, f.S0, f.S1)
+	print("mepc=")
+	printHex(f.MEPC)
+	print(" mstatus=")
+	printHex(f.MSTATUS)
+	print(" ra=")
+	printHex(f.RA)
+	print("\na0=")
+	printHex(f.A0)
+	print(" a1=")
+	printHex(f.A1)
+	print(" a2=")
+	printHex(f.A2)
+	print(" a3=")
+	printHex(f.A3)
+	print("\ns0=")
+	printHex(f.S0)
+	print(" s1=")
+	printHex(f.S1)
+	print(" t0=")
+	printHex(f.T0)
+	print(" t1=")
+	printHex(f.T1)
+	print("\n")
 }
 
 //go:extern removeGoroutine runtime.removeGoroutine
@@ -176,13 +203,15 @@ func trap(cause uint32, frame *trapFrame) {
 //sigo:export _rv32_interrupt
 //sigo:linkage weak
 func platformInterrupt(code uint32) {
-	fmt.Printf("unhandled interrupt %d\n", code)
+	print("unhandled interrupt ", code, "\n")
 	abort()
 }
 
 func fault(cause uint32, frame *trapFrame) {
 	allowAllocFromInterrupt = false
-	fmt.Printf("fault: mcause=%d mepc=%#x mtval=%#x\n", cause, frame.MEPC, csrMtval())
+	print("fault: mcause=", cause, " mtval=")
+	printHex(uintptr(csrMtval()))
+	print("\n")
 	frame.Dump()
 	abort()
 }
