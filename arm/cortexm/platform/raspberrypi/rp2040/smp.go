@@ -3,6 +3,8 @@
 package rp2040
 
 import (
+	"asm"
+	"asm/register"
 	"nonstandard"
 	"sync/atomic"
 	"unsafe"
@@ -15,6 +17,9 @@ import (
 //sigo:extern __isr_vector
 var __isr_vector byte
 
+//sigo:extern rp2040ParkPeerSym rp2040_bootsel_park_peer
+var rp2040ParkPeerSym byte
+
 const (
 	sioFifoStOff    uintptr = 0x050
 	sioFifoWrOff    uintptr = 0x054
@@ -23,9 +28,15 @@ const (
 
 	sioFifoStVLD uint32 = 1 << 0
 	sioFifoStRDY uint32 = 1 << 1
+
+	ipiReasonXIPPark uint32 = 1 << 30
 )
 
-var pendingIPIReason [2]uint32
+var (
+	pendingIPIReason    [2]uint32
+	secondaryCoreOnline uint32
+	xipParkDoorbell     [2]uint32 // 0 = running, 1 = park requested, 2 = parked in SRAM
+)
 
 // sioReg returns the SIO register at byte offset off.
 func sioReg(off uintptr) *uint32 {
@@ -43,7 +54,7 @@ func archCoreID() uint32 {
 //
 //sigo:export archSpinLock runtime.archSpinLock
 func archSpinLock(id uint32) {
-	lockReg := sioReg(sioSpinlock0Off+uintptr(id&31)*4)
+	lockReg := sioReg(sioSpinlock0Off + uintptr(id&31)*4)
 	for volatile.LoadUint32(lockReg) == 0 {
 	}
 	cortexm.DMB()
@@ -52,7 +63,7 @@ func archSpinLock(id uint32) {
 //sigo:export archSpinUnlock runtime.archSpinUnlock
 func archSpinUnlock(id uint32) {
 	cortexm.DMB()
-	lockReg := sioReg(sioSpinlock0Off+uintptr(id&31)*4)
+	lockReg := sioReg(sioSpinlock0Off + uintptr(id&31)*4)
 	volatile.StoreUint32(lockReg, 1)
 	cortexm.DSB()
 	cortexm.SEV()
@@ -110,6 +121,11 @@ func startSecondaryCores() {
 		}
 	}
 
+	// Wait until Core 1 finishes secondaryCorePostInit and enables its SIO FIFO
+	// IPI handler so BootSelPressed can never miss Core 1 during early startup.
+	for atomic.LoadUint32(&secondaryCoreOnline) == 0 {
+	}
+
 	// Enable Core 0's SIO FIFO receive interrupt for cross-core IPIs.
 	fifoDrain()
 	IrqSioIrqProc0.SetPriority(0x80)
@@ -121,6 +137,63 @@ func secondaryCorePostInit() {
 	fifoDrain()
 	IrqSioIrqProc1.SetPriority(0x80)
 	IrqSioIrqProc1.Enable()
+	atomic.StoreUint32(&secondaryCoreOnline, 1)
+}
+
+func xipParkPeer() uint32 {
+	if atomic.LoadUint32(&secondaryCoreOnline) == 0 {
+		return 0xFFFFFFFF
+	}
+	peer := (archCoreID() ^ 1) & 1
+	volatile.StoreUint32(&xipParkDoorbell[peer], 1)
+	cortexm.DSB()
+
+	for volatile.LoadUint32(&xipParkDoorbell[peer]) != 2 {
+		if (volatile.LoadUint32(sioReg(sioFifoStOff)) & sioFifoStRDY) != 0 {
+			volatile.StoreUint32(sioReg(sioFifoWrOff), ipiReasonXIPPark)
+			cortexm.SEV()
+		}
+	}
+	return peer
+}
+
+func xipUnparkPeer(peer uint32) {
+	if peer > 1 {
+		return
+	}
+	volatile.StoreUint32(&xipParkDoorbell[peer], 0)
+	cortexm.DSB()
+	cortexm.SEV()
+}
+
+func serviceXIPPark(core uint32) uint32 {
+	if volatile.LoadUint32(&xipParkDoorbell[core]) != 1 {
+		return 0
+	}
+	state := cortexm.DisableInterrupts()
+	doorbellAddr := uintptr(unsafe.Pointer(&xipParkDoorbell[core]))
+	fn := uintptr(unsafe.Pointer(&rp2040ParkPeerSym)) | 1
+	asm.Inline(`
+		mov r0, {{doorbellAddr}}
+		blx {{fn}}
+	`,
+		asm.In(doorbellAddr),
+		asm.In(fn),
+		asm.Clobber(register.R0),
+		asm.Clobber(register.R1),
+		asm.Clobber(register.LR),
+		asm.Clobber(register.CC),
+		asm.Clobber(register.Memory),
+	)
+	// Drain any extra FIFO words queued while parked in SRAM, preserving any
+	// non-park IPI bits for the caller.
+	var extraBits uint32
+	for (volatile.LoadUint32(sioReg(sioFifoStOff)) & sioFifoStVLD) != 0 {
+		extraBits |= volatile.LoadUint32(sioReg(sioFifoRdOff))
+	}
+	volatile.StoreUint32(sioReg(sioFifoStOff), 0xFF)
+	cortexm.EnableInterrupts(state)
+	return extraBits
 }
 
 //sigo:export archWakeCore runtime.archWakeCore
@@ -151,8 +224,11 @@ func sioIrqProc0Handler() {
 		fifoBits |= volatile.LoadUint32(sioReg(sioFifoRdOff))
 	}
 	volatile.StoreUint32(sioReg(sioFifoStOff), 0xFF)
+	fifoBits |= serviceXIPPark(0)
 	sw := atomic.SwapUint32(&pendingIPIReason[0], 0)
-	cortexm.HandleIPI(fifoBits | sw)
+	if reason := (fifoBits | sw) &^ ipiReasonXIPPark; reason != 0 {
+		cortexm.HandleIPI(reason)
+	}
 }
 
 //sigo:interrupt sioIrqProc1Handler SioIrqProc1Handler
@@ -162,6 +238,9 @@ func sioIrqProc1Handler() {
 		fifoBits |= volatile.LoadUint32(sioReg(sioFifoRdOff))
 	}
 	volatile.StoreUint32(sioReg(sioFifoStOff), 0xFF)
+	fifoBits |= serviceXIPPark(1)
 	sw := atomic.SwapUint32(&pendingIPIReason[1], 0)
-	cortexm.HandleIPI(fifoBits | sw)
+	if reason := (fifoBits | sw) &^ ipiReasonXIPPark; reason != 0 {
+		cortexm.HandleIPI(reason)
+	}
 }

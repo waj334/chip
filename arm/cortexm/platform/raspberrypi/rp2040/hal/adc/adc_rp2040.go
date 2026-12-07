@@ -121,12 +121,20 @@ func (a *Adc) ReadRaw(ch int) (uint16, error) {
 		return 0, corehal.ErrInvalidParameter
 	}
 	a.mutex.Lock()
-	cs := uint32(csEN) | (uint32(ch)<<csAinselSh)&csAinselMsk
+	r := adc.Adc
+	prevTSEN := r.Cs.Load() & csTSEN
+	cs := uint32(csEN) | prevTSEN | (uint32(ch)<<csAinselSh)&csAinselMsk
 	if ch == TemperatureChannel {
 		cs |= csTSEN
 	}
-	r := adc.Adc
 	r.Cs.Store(cs)
+	if ch == TemperatureChannel && prevTSEN == 0 {
+		// Wait ~50 µs for the internal temperature sensor bias source to settle
+		// on initial enable, then keep TS_EN enabled for subsequent reads.
+		t0 := rp2040.Micros()
+		for rp2040.Micros()-t0 < 50 {
+		}
+	}
 	if !waitReady() {
 		a.mutex.Unlock()
 		return 0, corehal.ErrTimeout
@@ -135,7 +143,6 @@ func (a *Adc) ReadRaw(ch int) (uint16, error) {
 	ok := waitReady()
 	status := r.Cs.Load()
 	result := uint16(r.Result.Load() & MaxValue)
-	r.Cs.Store(csEN) // temperature sensor back off
 	a.mutex.Unlock()
 	switch {
 	case !ok:

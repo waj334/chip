@@ -5,6 +5,7 @@ package rp2040
 import (
 	"asm"
 	"asm/register"
+	"sync/atomic"
 	"unsafe"
 	"volatile"
 
@@ -112,6 +113,23 @@ func initPLLs(cfgs [2]pllConfig) {
 //
 //sigo:export _postinit
 func postinit() {
+	// 0. Ensure Core 1 is reset back into its Bootrom FIFO sleep loop and all
+	//    32 SIO hardware spinlocks are released before Go init() or _entry
+	//    touches schedLock. An SWD AIRCR.SYSRESETREQ on RP2040 resets only
+	//    Core 0, which would otherwise leave Core 1 running or holding a
+	//    spinlock from before the reset.
+	const psmProc1Bit = psm.RegisterFrceoffFieldProc1Mask
+	volatile.StoreUint32(Alias(&psm.Psm.Frceoff, RegAliasSET), psmProc1Bit)
+	for psm.Psm.Done.GetProc1() {
+	}
+	volatile.StoreUint32(Alias(&psm.Psm.Frceoff, RegAliasCLR), psmProc1Bit)
+	for !psm.Psm.Done.GetProc1() {
+	}
+	spinlockBase := uintptr(unsafe.Pointer(sio.Sio)) + 0x100
+	for i := uintptr(0); i < 32; i++ {
+		volatile.StoreUint32((*uint32)(unsafe.Pointer(spinlockBase+i*4)), 1)
+	}
+
 	c := clocks.Clocks
 
 	// 1. Start the 12 MHz crystal oscillator (~1 ms startup delay).
@@ -188,6 +206,49 @@ func HardwareCoreID() uint32 {
 // Micros returns the low 32 bits of the free-running TIMER microsecond counter.
 func Micros() uint32 {
 	return timer.Timer.Timerawl.Load()
+}
+
+//sigo:extern rp2040ReadBootselSym rp2040_read_bootsel
+var rp2040ReadBootselSym byte
+
+var bootSelBusy uint32
+
+// BootSelPressed samples the BOOTSEL button wired to the QSPI flash chip-select
+// line (QSPI_SS). On SMP builds it first parks the peer core in SRAM, then
+// masks local interrupts and runs an SRAM-resident helper that waits for
+// XIP_SSI idle, floats QSPI_SS (OEOVER = Disable), waits for pad RC settling,
+// reads SIO.GPIO_HI_IN[1], restores QSPI_SS, and waits for /CS deselect
+// recovery before either core resumes XIP flash execution.
+func BootSelPressed() bool {
+	// Serialize callers with interrupts enabled so a peer core can still
+	// service XIP-park or GC Stop-The-World IPIs without deadlocking.
+	for !atomic.CompareAndSwapUint32(&bootSelBusy, 0, 1) {
+	}
+
+	peerToken := xipParkPeer()
+	state := cortexm.DisableInterrupts()
+	fn := uintptr(unsafe.Pointer(&rp2040ReadBootselSym)) | 1
+
+	var pressed uint32
+	asm.Inline(`
+		blx {{fn}}
+		mov {{pressed}}, r0
+	`,
+		asm.In(fn),
+		asm.Out(&pressed),
+		asm.Clobber(register.R0),
+		asm.Clobber(register.R1),
+		asm.Clobber(register.R2),
+		asm.Clobber(register.R3),
+		asm.Clobber(register.LR),
+		asm.Clobber(register.CC),
+		asm.Clobber(register.Memory),
+	)
+
+	xipUnparkPeer(peerToken)
+	cortexm.EnableInterrupts(state)
+	atomic.StoreUint32(&bootSelBusy, 0)
+	return pressed != 0
 }
 
 // ResetUSBBoot halts Core 1 cleanly and invokes the RP2040 Bootrom's
