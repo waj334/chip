@@ -94,17 +94,26 @@ type _goroutine struct {
 	stack unsafe.Pointer
 }
 
-// lx_inTrap is 1 while the core is handling a trap (set and cleared by
-// vectors.S).
+// maxCores bounds the per-core trap state (the runtime's own limit).
+const maxCores = 4
+
+// lx_inTrap[core] is 1 while that core is handling a trap (set and cleared
+// by vectors.S).
 //
 //sigo:export lx_inTrap
-var inTrap uint32
+var inTrap [maxCores]uint32
 
-// lx_switchPending asks vectors.S to run the scheduler before returning
-// from the trap.
+// lx_switchPending[core] asks vectors.S to run the scheduler before that
+// core returns from its trap.
 //
 //sigo:export lx_switchPending
-var switchPending uint32
+var switchPending [maxCores]uint32
+
+// lx_trapFrame[core] is the frame of the context that core's current trap
+// interrupted (stored by vectors.S).
+//
+//sigo:export lx_trapFrame
+var trapFrames [maxCores]uintptr
 
 // initGoroutine builds a new goroutine's first trap frame at the top of its
 // stack, so the first switch into it "returns" to the start of
@@ -162,8 +171,9 @@ func startGoroutine(g *_goroutine) {
 //go:export gosched runtime.gosched
 func gosched() {
 	state := DisableInterrupts()
-	switchPending = 1
-	canYieldNow := state == 0 && inTrap == 0
+	c := coreIndex()
+	switchPending[c] = 1
+	canYieldNow := state == 0 && inTrap[c] == 0
 	setIntLevel(state)
 	if canYieldNow {
 		syscall()

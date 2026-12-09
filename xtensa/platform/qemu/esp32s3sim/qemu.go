@@ -30,13 +30,11 @@ func init() {
 	lx.ExitHook = lx.Semihosting.Exit
 }
 
-// preinit lets S32C1I (compare-and-swap) work on the sim machine's RAM,
+// setAtomCtl lets S32C1I (compare-and-swap) work on the sim machine's RAM,
 // which QEMU maps as uncached (bypass): the reset value of ATOMCTL (0x28)
 // raises an exception there. 0x29 performs it as a read-compare-write bus
 // transaction, keeping the cached cases at the reset value.
-//
-//sigo:export _preinit
-func preinit() {
+func setAtomCtl() {
 	asm.Inline(`
 		movi a8, 0x29
 		wsr a8, atomctl
@@ -44,28 +42,48 @@ func preinit() {
 	`, asm.Clobber(register.A8))
 }
 
-var nextTick uint32
+//sigo:export _preinit
+func preinit() {
+	setAtomCtl()
+}
+
+// nextTick holds each core's next CCOMPARE0 deadline: every core has its
+// own CCOUNT and timer.
+var nextTick [2]uint32
+
+// startCoreTimer arms the calling core's 1 ms tick.
+func startCoreTimer() {
+	c := lx.CoreID()
+	nextTick[c] = lx.CycleCount() + ticksPerMillis
+	lx.SetCompare0(nextTick[c])
+	lx.EnableCoreInterrupts(1 << timer0Interrupt)
+}
 
 //sigo:export _lx_start_timer
 func startTimer() {
-	nextTick = lx.CycleCount() + ticksPerMillis
-	lx.SetCompare0(nextTick)
-	lx.EnableCoreInterrupts(1 << timer0Interrupt)
+	startCoreTimer()
 }
 
 //sigo:export _lx_interrupt
 func interrupt() {
+	c := lx.CoreID()
 	pending := lx.PendingInterrupts()
 	if pending&(1<<timer0Interrupt) != 0 {
-		nextTick += ticksPerMillis
-		if now := lx.CycleCount(); int32(nextTick-now) <= 0 {
+		nextTick[c] += ticksPerMillis
+		if now := lx.CycleCount(); int32(nextTick[c]-now) <= 0 {
 			// Skip ticks missed while interrupts were masked.
-			nextTick = now + ticksPerMillis
+			nextTick[c] = now + ticksPerMillis
 		}
 		// Writing CCOMPARE0 also clears the interrupt.
-		lx.SetCompare0(nextTick)
-		lx.Tick()
+		lx.SetCompare0(nextTick[c])
+		if c == 0 {
+			// Core 0 keeps time.
+			lx.Tick()
+		} else {
+			lx.Preempt()
+		}
 		pending &^= 1 << timer0Interrupt
+		pollIPI(c)
 	}
 	if pending != 0 {
 		lx.DisableCoreInterrupts(pending)

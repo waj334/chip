@@ -20,9 +20,9 @@
 // returns through that goroutine's saved frame. A new goroutine starts from
 // a frame built by initGoroutine (goroutine.go) in the same layout.
 
-#ifdef SIGO_SMP
-#error "SMP is not supported on Xtensa yet"
-#endif
+// With SIGO_SMP each core has its own trap stack and its own entries in
+// lx_inTrap, lx_switchPending and lx_trapFrame, indexed by the core index
+// that start-up keeps in MISC0 (see start.S).
 
 // Keep in sync with runtime.goroutine and runtime.cpuSlot (32-bit).
 .equ GOROUTINE_STACK_TOP_OFFSET,   0
@@ -254,6 +254,12 @@ _DoubleExceptionVector:
 .literal .Lcpus, runtime.cpus
 .literal .Llx_trap, lx_trap
 .literal .Lschedule, runtime.schedule
+.literal .Ltrap_frame, lx_trapFrame
+#ifdef SIGO_SMP
+.literal .Ltrap_stack_one, __trap_stack_one
+.literal .Ltrap_stack_bottom, __trap_stack_bottom
+.literal .Lcurrent_cpu_slot, runtime.currentCPUSlot
+#endif
 
 .balign 4
 .global _lx_user_exception
@@ -353,25 +359,55 @@ _lx_user_exception:
     rsync
     SPILL_ALL_WINDOWS
 
-    movi  a3, 1
+    // From here to the restore: a0 = this core's runtime.cpus slot,
+    // a2 = frame, a3 = core index * 4. The handler window's a0-a3 survive
+    // the callx4 calls below; a4 and up do not.
+#ifdef SIGO_SMP
+    rsr   a3, misc0
+    slli  a3, a3, 2
+#else
+    movi  a3, 0
+#endif
+    movi  a5, 1
     l32r  a4, .Lin_trap
-    s32i  a3, a4, 0
+    add   a4, a4, a3
+    s32i  a5, a4, 0
+    l32r  a4, .Ltrap_frame
+    add   a4, a4, a3
+    s32i  a2, a4, 0
+
+    // Run the Go code on this core's trap stack.
+    l32r  a1, .Ltrap_stack_top
+#ifdef SIGO_SMP
+    l32r  a4, .Ltrap_stack_one
+    l32r  a5, .Ltrap_stack_bottom
+    sub   a4, a4, a5
+    srli  a5, a3, 2
+1:  beqz  a5, 2f
+    sub   a1, a1, a4
+    addi  a5, a5, -1
+    j     1b
+2:  l32r  a4, .Lcurrent_cpu_slot
+    callx4 a4
+    mov   a0, a6
+#else
+    l32r  a0, .Lcpus
+#endif
 
     // Publish the outgoing context before anything can switch goroutines.
-    l32r  a4, .Lcpus
-    l32i  a5, a4, CPU_CURRENT_GOROUTINE_OFFSET
-    beqz  a5, 1f
+    l32i  a5, a0, CPU_CURRENT_GOROUTINE_OFFSET
+    beqz  a5, 3f
     s32i  a2, a5, GOROUTINE_STACK_TOP_OFFSET
-1:
-    // Run the Go handler on the trap stack. callx4 passes our a6 and a7 as
-    // the callee's a2 and a3, and returns its a2 in our a6.
-    l32r  a1, .Ltrap_stack_top
+3:
+    // callx4 passes our a6 and a7 as the callee's a2 and a3, and returns
+    // its a2 in our a6.
     l32i  a6, a2, FRAME_EXCCAUSE
     mov   a7, a2
     l32r  a4, .Llx_trap
     callx4 a4
 
     l32r  a4, .Lswitch_pending
+    add   a4, a4, a3
     l32i  a5, a4, 0
     beqz  a5, .Lrestore
     movi  a5, 0
@@ -382,17 +418,17 @@ _lx_user_exception:
     callx4 a4
     beqz  a6, .Lrestore
 
-    l32r  a4, .Lcpus
-    l32i  a5, a4, CPU_CURRENT_GOROUTINE_OFFSET
-    l32i  a6, a4, CPU_LAST_GOROUTINE_OFFSET
+    l32i  a5, a0, CPU_CURRENT_GOROUTINE_OFFSET
+    l32i  a6, a0, CPU_LAST_GOROUTINE_OFFSET
     beq   a5, a6, .Lrestore
     beqz  a5, .Lbad_context
     l32i  a2, a5, GOROUTINE_STACK_TOP_OFFSET
 
 .Lrestore:
     l32r  a4, .Lin_trap
-    movi  a3, 0
-    s32i  a3, a4, 0
+    add   a4, a4, a3
+    movi  a5, 0
+    s32i  a5, a4, 0
 
     // Interrupts and window exceptions off for the restore.
     movi  a3, PS_UM | PS_EXCM | HANDLER_INTLEVEL

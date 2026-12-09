@@ -10,7 +10,7 @@ ENTRY(_start)
 #endif
 
 #ifndef TRAP_STACK_SIZE
-#define TRAP_STACK_SIZE 4K
+#define TRAP_STACK_SIZE 8K
 #endif
 
 #define __total_stack_size ((__stack_size) * (NUM_CORES))

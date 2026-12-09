@@ -15,6 +15,13 @@ func Tick() {
 	gosched()
 }
 
+// Preempt asks the scheduler to switch goroutines on this core at the end
+// of the current interrupt: the tick of cores other than core 0, which keep
+// no time.
+func Preempt() {
+	gosched()
+}
+
 //sigo:export nanotime runtime.nanotime
 //sigo:linkage nanotime weak
 func nanotime() uint64 {

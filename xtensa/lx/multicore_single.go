@@ -13,6 +13,10 @@ func CoreID() uint32 {
 	return 0
 }
 
+func coreIndex() uint32 {
+	return 0
+}
+
 func startSecondaryCores() {}
 
 func waitForEvent() {

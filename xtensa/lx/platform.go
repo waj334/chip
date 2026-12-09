@@ -71,7 +71,8 @@ func EnableInterrupts(state uint32) {
 		setIntLevel(state)
 		return
 	}
-	needSwitch := switchPending != 0 && inTrap == 0
+	c := coreIndex()
+	needSwitch := switchPending[c] != 0 && inTrap[c] == 0
 	setIntLevel(0)
 	if needSwitch {
 		syscall()
@@ -100,7 +101,7 @@ func InterruptStatus() uint32 {
 	if readPS()&psIntLevelMask == 0 {
 		return 0
 	}
-	return inTrap
+	return inTrap[coreIndex()]
 }
 
 //sigo:export InInterrupt runtime.InInterrupt

@@ -1,11 +1,13 @@
 #ifndef _QEMU_XTENSA_SIM_TD
 #define _QEMU_XTENSA_SIM_TD
 
-// QEMU "sim" machine with an ESP32-S3 core (qemu-system-xtensa from
-// Espressif's QEMU, -machine sim -cpu esp32s3). It exists for running
+// QEMU "sim" machine with two ESP32-S3 cores (qemu-system-xtensa from
+// Espressif's QEMU, -machine sim -cpu esp32s3 -smp 2). It exists for running
 // programs headlessly: output and the exit status go through QEMU's simcall
-// semihosting, and the scheduler tick comes from the core's CCOMPARE0 timer.
-// The machine models no peripherals.
+// semihosting, and each core's scheduler tick comes from its CCOMPARE0
+// timer. The machine models no peripherals, so no cross-core interrupt
+// either: each core polls a mailbox on its tick instead. Build with the
+// nosmp tag for one core.
 
 include "base.td"
 include "xtensa/family.td"
@@ -34,7 +36,7 @@ def XtensaSimFlash : FlashConfig {
 }
 
 def ESP32S3SimVariant : Variant<"ESP32S3Sim", memories, interrupts, KB<64>, tags,
-    "QEMU sim (ESP32-S3 core)", SysRAM, SysRAM, SysRAM, SysRAM, XtensaSimFlash> {
+    "QEMU sim (2x ESP32-S3 core)", SysRAM, SysRAM, SysRAM, SysRAM, XtensaSimFlash, 2> {
   let linkerDefines = [ "RESET_VECTOR_REGION SYSROM" ];
 }
 
