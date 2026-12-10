@@ -9,9 +9,14 @@ func checksleep(uint64)
 
 // Tick advances the scheduler clock by one millisecond. The platform's timer
 // interrupt calls it.
+//
+// The clock is nanotime: by default this tick count, which loses the ticks
+// a core misses while its interrupts are masked. Platforms with a
+// free-running counter override nanotime (a strong runtime.nanotime) and
+// the tick then only wakes sleepers and preempts.
 func Tick() {
-	ticks := atomic.AddUint32(&_tickCount, 1)
-	checksleep(uint64(ticks) * 1_000_000)
+	atomic.AddUint32(&_tickCount, 1)
+	checksleep(nanotime())
 	gosched()
 }
 

@@ -6,8 +6,9 @@ import (
 	"pkg.si-go.dev/chip/xtensa/lx"
 )
 
-// Core interrupt lines the runtime uses. Both are level 1, which reaches
-// lx through the user exception vector.
+// Core interrupt lines the runtime uses. All are level 1, which reaches
+// lx through the user exception vector; deviceInterrupt (interrupts.go)
+// carries every peripheral source.
 const (
 	// timer0Interrupt is CCOMPARE0's line: each core's scheduler tick.
 	timer0Interrupt = 6
@@ -27,17 +28,20 @@ var nextTick [2]uint32
 //sigo:export _preinit
 func preinit() {
 	disableWatchdogs()
+	startSystimer()
 	mapPSRAM()
 }
 
 //sigo:export _postinit
 func postinit() {
+	raiseCPUClock()
 	ticksPerMillis = cpuFrequency() / 1000
 }
 
 // init sets up standard output. It runs as package initialization, after
 // the heap is ready: the exit hook may allocate.
 func init() {
+	lx.Controller = intmatrix{}
 	initConsole()
 }
 
@@ -52,6 +56,7 @@ func startCoreTimer() {
 //sigo:export _lx_start_timer
 func startTimer() {
 	startCoreTimer()
+	startDeviceInterrupts()
 	startIPI()
 }
 
@@ -62,6 +67,13 @@ func interrupt() {
 	if pending&(1<<ipiInterrupt) != 0 {
 		handleIPI(c)
 		pending &^= 1 << ipiInterrupt
+	}
+	if pending&(1<<deviceInterrupt) != 0 {
+		// Only core 0's matrix routes device sources.
+		if c == 0 {
+			dispatchDeviceInterrupts()
+		}
+		pending &^= 1 << deviceInterrupt
 	}
 	if pending&(1<<timer0Interrupt) != 0 {
 		nextTick[c] += ticksPerMillis

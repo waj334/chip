@@ -4,13 +4,14 @@
  *
  * The second-stage bootloader copies every RAM segment of the app image
  * (IRAM code, DRAM data) into SRAM and maps the flash segments (rodata at
- * DROM, code at IROM) through the cache MMU, then jumps to _start. So .data
- * runs where it is loaded and startup copies nothing.
+ * DROM, code at IROM) through the cache MMU, then jumps to _esp32s3_start
+ * (boot.S), which enables the instruction cache and enters _start. So
+ * .data runs where it is loaded and startup copies nothing.
  *
  * L32R reaches only backwards, up to 256 KB: each output section keeps its
  * literal pools together with its code so the linker can place them.
  */
-ENTRY(_start)
+ENTRY(_esp32s3_start)
 
 #ifndef NUM_CORES
 #define NUM_CORES 1
@@ -35,6 +36,10 @@ PROVIDE(ets_set_appcpu_boot_addr = 0x40000720);
 PROVIDE(ets_delay_us = 0x40000600);
 PROVIDE(ets_get_cpu_frequency = 0x40001a40);
 PROVIDE(ets_update_cpu_frequency = 0x40001a4c);
+PROVIDE(rom_config_instruction_cache_mode = 0x40001a1c);
+PROVIDE(Cache_Enable_ICache = 0x40001878);
+PROVIDE(rom_i2c_readReg_Mask = 0x40005d54);
+PROVIDE(rom_i2c_writeReg_Mask = 0x40005d6c);
 
 SECTIONS
 {
@@ -133,7 +138,7 @@ SECTIONS
         SHORT(0xFFFF)
         BYTE(16)
         . = _app_desc + 256;
-        *(.rodata .rodata.*)
+        *(.rodata .rodata.* .rodata_wlog_*)
 
         . = ALIGN(8);
         PROVIDE_HIDDEN(__preinit_array_start = .);
@@ -163,6 +168,19 @@ SECTIONS
         _text_start = .;
         *(.literal .text)
         *(.literal.* .text.*)
+        /* Code the Espressif radio libraries would put in SRAM runs from
+           flash: nothing runs with the flash cache off while they are in
+           use. Their literals come first, as L32R only reaches backwards. */
+        *(.phyiram.literal .phyiram.*.literal .wifi0iram.*.literal
+          .wifirxiram.*.literal .wifislprxiram.*.literal
+          .wifislpiram.*.literal .wifiextrairam.*.literal
+          .coexiram.*.literal .coexsleepiram.*.literal
+          .wifiorslpiram.*.literal)
+        *(.phyiram .phyiram.* .wifi0iram .wifi0iram.* .wifirxiram
+          .wifirxiram.* .wifislprxiram .wifislprxiram.* .wifislpiram
+          .wifislpiram.* .wifiextrairam .wifiextrairam.* .coexiram
+          .coexiram.* .coexsleepiram .coexsleepiram.* .wifiorslpiram
+          .wifiorslpiram.*)
         . = ALIGN(16);
         _text_end = .;
     } > IROM
