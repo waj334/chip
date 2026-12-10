@@ -1,0 +1,211 @@
+/*
+ * Program layout for the ESP32-S3, included by the generated
+ * linker_esp32s3.ld after MEMORY (IROM, DROM, IRAM, DRAM) and __stack_size.
+ *
+ * The second-stage bootloader copies every RAM segment of the app image
+ * (IRAM code, DRAM data) into SRAM and maps the flash segments (rodata at
+ * DROM, code at IROM) through the cache MMU, then jumps to _esp32s3_start
+ * (boot.S), which enables the instruction cache and enters _start. So
+ * .data runs where it is loaded and startup copies nothing.
+ *
+ * L32R reaches only backwards, up to 256 KB: each output section keeps its
+ * literal pools together with its code so the linker can place them.
+ */
+ENTRY(_esp32s3_start)
+
+#ifndef NUM_CORES
+#define NUM_CORES 1
+#endif
+
+#ifndef TRAP_STACK_SIZE
+#define TRAP_STACK_SIZE 8K
+#endif
+
+#define __total_stack_size ((__stack_size) * (NUM_CORES))
+#define __total_trap_stack_size ((TRAP_STACK_SIZE) * (NUM_CORES))
+
+/* The second-stage bootloader's loader code starts here (as DRAM) while it
+   copies the app's RAM segments; they must end below it. */
+__loadable_dram_end = 0x3FCDB700;
+
+/* Mask ROM routines (addresses from ESP-IDF's esp32s3.rom.ld). */
+PROVIDE(ets_printf = 0x400005d0);
+PROVIDE(uart_tx_one_char = 0x40000648);
+PROVIDE(uart_tx_flush = 0x40000690);
+PROVIDE(ets_set_appcpu_boot_addr = 0x40000720);
+PROVIDE(ets_delay_us = 0x40000600);
+PROVIDE(ets_get_cpu_frequency = 0x40001a40);
+PROVIDE(ets_update_cpu_frequency = 0x40001a4c);
+PROVIDE(rom_config_instruction_cache_mode = 0x40001a1c);
+PROVIDE(Cache_Enable_ICache = 0x40001878);
+PROVIDE(rom_i2c_readReg_Mask = 0x40005d54);
+PROVIDE(rom_i2c_writeReg_Mask = 0x40005d6c);
+
+SECTIONS
+{
+    /* Code that runs from SRAM: the vectors (VECBASE needs 1 KB
+       alignment), startup, the trap handler, core 1's entry and code
+       marked .iram1 (it runs while flash is busy or the cache is off). */
+    .iram.text : ALIGN(1024)
+    {
+        _iram_text_start = .;
+        KEEP(*(.text.vectors))
+        KEEP(*(.literal.start .text.start))
+        KEEP(*(.literal.trap .text.trap))
+        KEEP(*(.literal.lx_start_secondary .text.lx_start_secondary))
+        *(.iram1.literal .iram1 .iram1.*)
+        . = ALIGN(16);
+        _iram_text_end = .;
+    } > IRAM
+
+    /* IRAM and DRAM are the same SRAM: data starts past the IRAM code. */
+    .dram.skip (NOLOAD) :
+    {
+        . = ORIGIN(DRAM) + (_iram_text_end - ORIGIN(IRAM));
+    } > DRAM
+
+    .data : ALIGN(16)
+    {
+        __data_start = .;
+        *(.data .data.*)
+        *(.dram1 .dram1.*)
+        *(.sdata .sdata.*)
+        . = ALIGN(16);
+        __data_end = .;
+    } > DRAM
+
+    __data_source = __data_start;
+    __data_size = __data_end - __data_start;
+
+    .bss (NOLOAD) :
+    {
+        . = ALIGN(8);
+        __bss_start = .;
+        *(.sbss .sbss.*)
+        *(.bss .bss.*)
+        *(COMMON)
+        . = ALIGN(8);
+        __bss_end = .;
+    } > DRAM
+
+    __bss_size = __bss_end - __bss_start;
+
+    /* Per-core stacks for the trap handler (vectors.S); traps never nest. */
+    .trap_stack (NOLOAD) :
+    {
+        . = ALIGN(16);
+        __trap_stack_bottom = .;
+        __trap_stack_one = . + TRAP_STACK_SIZE;
+        . += __total_trap_stack_size;
+        . = ALIGN(16);
+        __trap_stack_top = .;
+    } > DRAM
+
+    /* The heap fills the rest of SRAM below the boot stacks or, when the
+       variant puts it there (HEAP_REGION), the whole of PSRAM. */
+    .heap (NOLOAD) :
+    {
+        . = ALIGN(16);
+        __heap_start = .;
+        . = (ORIGIN(HEAP) == ORIGIN(STACK))
+            ? (ORIGIN(HEAP) + LENGTH(HEAP) - __total_stack_size)
+            : (ORIGIN(HEAP) + LENGTH(HEAP));
+        . = ALIGN(16);
+        __heap_end = .;
+    } > HEAP
+
+    .stack ((ORIGIN(STACK) + LENGTH(STACK) - __total_stack_size) & ~15) (NOLOAD) :
+    {
+        __stack_bottom = .;
+        . += __total_stack_size;
+        . = ALIGN(16);
+        __stack_top = .;
+    } > STACK
+
+    /* Flash, data bus. The image's first segment starts here, 0x20 bytes
+       into the page (the image and segment headers), and opens with the
+       esp_app_desc_t the bootloader checks before it boots the app: magic,
+       eFuse block revisions 0 to 0xFFFF (any) and the 64 KB MMU page. */
+    .rodata ORIGIN(DROM) + 0x20 :
+    {
+        _rodata_start = .;
+        _app_desc = .;
+        LONG(0xABCD5432)
+        . = _app_desc + 48;
+        BYTE(0x73) BYTE(0x69) BYTE(0x67) BYTE(0x6F) /* project_name "sigo" */
+        . = _app_desc + 176;
+        SHORT(0)
+        SHORT(0xFFFF)
+        BYTE(16)
+        . = _app_desc + 256;
+        *(.rodata .rodata.* .rodata_wlog_*)
+
+        . = ALIGN(8);
+        PROVIDE_HIDDEN(__preinit_array_start = .);
+        PROVIDE_HIDDEN(__bothinit_array_start = .);
+        KEEP(*(.preinit_array))
+        PROVIDE_HIDDEN(__preinit_array_end = .);
+        PROVIDE_HIDDEN(__init_array_start = .);
+        KEEP(*(SORT_BY_INIT_PRIORITY(.init_array.*)
+               SORT_BY_INIT_PRIORITY(.ctors.*)))
+        KEEP(*(.init_array .ctors))
+        PROVIDE_HIDDEN(__init_array_end = .);
+        PROVIDE_HIDDEN(__bothinit_array_end = .);
+        . = ALIGN(16);
+        _rodata_end = .;
+    } > DROM
+
+    /* Both flash buses translate through one MMU table indexed by the
+       64 KB page within the window, so code starts on the first page past
+       the rodata pages. */
+    .irom.skip (NOLOAD) :
+    {
+        . = ORIGIN(IROM) + ALIGN(_rodata_end - ORIGIN(DROM), 0x10000);
+    } > IROM
+
+    .text : ALIGN(16)
+    {
+        _text_start = .;
+        *(.literal .text)
+        *(.literal.* .text.*)
+        /* Code the Espressif radio libraries would put in SRAM runs from
+           flash: nothing runs with the flash cache off while they are in
+           use. Their literals come first, as L32R only reaches backwards. */
+        *(.phyiram.literal .phyiram.*.literal .wifi0iram.*.literal
+          .wifirxiram.*.literal .wifislprxiram.*.literal
+          .wifislpiram.*.literal .wifiextrairam.*.literal
+          .coexiram.*.literal .coexsleepiram.*.literal
+          .wifiorslpiram.*.literal)
+        *(.phyiram .phyiram.* .wifi0iram .wifi0iram.* .wifirxiram
+          .wifirxiram.* .wifislprxiram .wifislprxiram.* .wifislpiram
+          .wifislpiram.* .wifiextrairam .wifiextrairam.* .coexiram
+          .coexiram.* .coexsleepiram .coexsleepiram.* .wifiorslpiram
+          .wifiorslpiram.*)
+        . = ALIGN(16);
+        _text_end = .;
+    } > IROM
+
+    ASSERT(__data_end <= __loadable_dram_end, "IRAM code and .data overlap the bootloader's memory")
+    ASSERT(__heap_end >= __heap_start, "DRAM overflowed")
+    ASSERT(__bss_end <= __stack_bottom, "DRAM overflowed into the boot stacks")
+    ASSERT((__stack_size & 15) == 0, "__stack_size must be 16-byte aligned")
+    ASSERT(((TRAP_STACK_SIZE) & 15) == 0, "TRAP_STACK_SIZE must be 16-byte aligned")
+    ASSERT(__dram_end == __dram_start, "the .dram region section is not supported on the ESP32-S3; use .dram1")
+    ASSERT(__iram_end == __iram_start, "the .iram region section is not loaded on the ESP32-S3; use .iram1")
+
+    __gc_scan_start = __data_start;
+    __gc_scan_end   = __bss_end;
+
+    /DISCARD/ :
+    {
+        *(.reset_vector)
+        *(.note .note.*)
+        *(.eh_frame .eh_frame.*)
+        *(.fini_array .fini_array.*)
+        *(.dtors .dtors.*)
+    }
+}
+
+__globals_start = __data_start;
+__globals_end   = __bss_end;
+__stack         = __stack_top;

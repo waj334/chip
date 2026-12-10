@@ -1,0 +1,147 @@
+#ifndef _PERIPHERALS_LEDC_TD
+#define _PERIPHERALS_LEDC_TD
+
+include "base.td"
+
+def LEDCPeripheral : PeripheralType<"LEDC", "LED Control PWM (Pulse Width Modulation)"> {
+  let accessWidth = 32;
+  let registers = [
+    RepeatingRegister<"CH_CONF0", 8, 0x0, 32, [
+      Field<"TIMER_SEL", 0, 2, ReadWrite, "This field is used to select one of timers for channel %s. 0: select timer0 1: select timer1 2: select timer2 3: select timer3">,
+      Field<"SIG_OUT_EN", 2, 1, ReadWrite, "Set this bit to enable signal output on channel %s.">,
+      Field<"IDLE_LV", 3, 1, ReadWrite, "This bit is used to control the output value when channel %s is inactive (when LEDC_SIG_OUT_EN_CH%s is 0).">,
+      Field<"PARA_UP", 4, 1, Write, "This bit is used to update LEDC_HPOINT_CH%s, LEDC_DUTY_START_CH%s, LEDC_SIG_OUT_EN_CH%s, LEDC_TIMER_SEL_CH%s, LEDC_DUTY_NUM_CH%s, LEDC_DUTY_CYCLE_CH%s, LEDC_DUTY_SCALE_CH%s, LEDC_DUTY_INC_CH%s, and LEDC_OVF_CNT_EN_CH%s fields for channel %s, and will be automatically cleared by hardware.">,
+      Field<"OVF_NUM", 5, 10, ReadWrite, "This register is used to configure the maximum times of overflow minus 1. The LEDC_OVF_CNT_CH%s_INT interrupt will be triggered when channel %s overflows for (LEDC_OVF_NUM_CH%s + 1) times.">,
+      Field<"OVF_CNT_EN", 15, 1, ReadWrite, "This bit is used to enable the ovf_cnt of channel %s.">,
+      Field<"OVF_CNT_RESET", 16, 1, Write, "Set this bit to reset the ovf_cnt of channel %s.">,
+      Field<"OVF_CNT_RESET_ST", 17, 1, ReadWrite, "This is the status bit of LEDC_OVF_CNT_RESET_CH%s.">,
+    ], "Configuration register 0 for channel %s">,
+    RepeatingRegister<"CH_HPOINT", 8, 0x4, 32, [
+      Field<"HPOINT", 0, 14, ReadWrite, "The output value changes to high when the selected timers has reached the value specified by this register.">,
+    ], "High point register for channel %s">,
+    RepeatingRegister<"CH_DUTY", 8, 0x8, 32, [
+      Field<"DUTY", 0, 19, ReadWrite, "This register is used to change the output duty by controlling the Lpoint. The output value turns to low when the selected timers has reached the Lpoint.">,
+    ], "Initial duty cycle for channel %s">,
+    RepeatingRegister<"CH_CONF1", 8, 0xc, 32, [
+      Field<"DUTY_SCALE", 0, 10, ReadWrite, "This register is used to configure the changing step scale of duty on channel %s.">,
+      Field<"DUTY_CYCLE", 10, 10, ReadWrite, "The duty will change every LEDC_DUTY_CYCLE_CH%s on channel %s.">,
+      Field<"DUTY_NUM", 20, 10, ReadWrite, "This register is used to control the number of times the duty cycle will be changed.">,
+      Field<"DUTY_INC", 30, 1, ReadWrite, "This register is used to increase or decrease the duty of output signal on channel %s. 1: Increase; 0: Decrease.">,
+      Field<"DUTY_START", 31, 1, ReadWrite, "Other configured fields in LEDC_CH%s_CONF1_REG will start to take effect when this bit is set to 1.">,
+    ], "Configuration register 1 for channel %s">,
+    RepeatingRegister<"CH_DUTY_R", 8, 0x10, 32, [
+      Field<"DUTY_R", 0, 19, Read, "This register stores the current duty of output signal on channel %s.">,
+    ], "Current duty cycle for channel %s">,
+    RepeatingRegister<"TIMER_CONF", 4, 0xa0, 32, [
+      Field<"DUTY_RES", 0, 4, ReadWrite, "This register is used to control the range of the counter in timer %s.">,
+      Field<"CLK_DIV", 4, 18, ReadWrite, "This register is used to configure the divisor for the divider in timer %s. The least significant eight bits represent the fractional part.">,
+      Field<"PAUSE", 22, 1, ReadWrite, "This bit is used to suspend the counter in timer %s.">,
+      Field<"RST", 23, 1, ReadWrite, "This bit is used to reset timer %s. The counter will show 0 after reset.">,
+      Field<"TICK_SEL", 24, 1, ReadWrite, "This bit is used to select clock for timer %s. When this bit is set to 1 LEDC_APB_CLK_SEL[1:0] should be 1, otherwise the timer clock may be not accurate. 1'h0: SLOW_CLK 1'h1: REF_TICK">,
+      Field<"PARA_UP", 25, 1, Write, "Set this bit to update LEDC_CLK_DIV_TIMER%s and LEDC_TIMER%s_DUTY_RES.">,
+    ], "Timer %s configuration">,
+    RepeatingRegister<"TIMER_VALUE", 4, 0xa4, 32, [
+      Field<"CNT", 0, 14, Read, "This register stores the current counter value of timer %s.">,
+    ], "Timer %s current counter value">,
+    Register<"INT_RAW", 0xc0, 32, [
+      Field<"TIMER0_OVF_INT_RAW", 0, 1, ReadWrite, "Triggered when the timer0 has reached its maximum counter value.">,
+      Field<"TIMER1_OVF_INT_RAW", 1, 1, ReadWrite, "Triggered when the timer1 has reached its maximum counter value.">,
+      Field<"TIMER2_OVF_INT_RAW", 2, 1, ReadWrite, "Triggered when the timer2 has reached its maximum counter value.">,
+      Field<"TIMER3_OVF_INT_RAW", 3, 1, ReadWrite, "Triggered when the timer3 has reached its maximum counter value.">,
+      Field<"DUTY_CHNG_END_CH0_INT_RAW", 4, 1, ReadWrite, "Interrupt raw bit for channel 0. Triggered when the gradual change of duty has finished.">,
+      Field<"DUTY_CHNG_END_CH1_INT_RAW", 5, 1, ReadWrite, "Interrupt raw bit for channel 1. Triggered when the gradual change of duty has finished.">,
+      Field<"DUTY_CHNG_END_CH2_INT_RAW", 6, 1, ReadWrite, "Interrupt raw bit for channel 2. Triggered when the gradual change of duty has finished.">,
+      Field<"DUTY_CHNG_END_CH3_INT_RAW", 7, 1, ReadWrite, "Interrupt raw bit for channel 3. Triggered when the gradual change of duty has finished.">,
+      Field<"DUTY_CHNG_END_CH4_INT_RAW", 8, 1, ReadWrite, "Interrupt raw bit for channel 4. Triggered when the gradual change of duty has finished.">,
+      Field<"DUTY_CHNG_END_CH5_INT_RAW", 9, 1, ReadWrite, "Interrupt raw bit for channel 5. Triggered when the gradual change of duty has finished.">,
+      Field<"DUTY_CHNG_END_CH6_INT_RAW", 10, 1, ReadWrite, "Interrupt raw bit for channel 6. Triggered when the gradual change of duty has finished.">,
+      Field<"DUTY_CHNG_END_CH7_INT_RAW", 11, 1, ReadWrite, "Interrupt raw bit for channel 7. Triggered when the gradual change of duty has finished.">,
+      Field<"OVF_CNT_CH0_INT_RAW", 12, 1, ReadWrite, "Interrupt raw bit for channel 0. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH0.">,
+      Field<"OVF_CNT_CH1_INT_RAW", 13, 1, ReadWrite, "Interrupt raw bit for channel 1. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH1.">,
+      Field<"OVF_CNT_CH2_INT_RAW", 14, 1, ReadWrite, "Interrupt raw bit for channel 2. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH2.">,
+      Field<"OVF_CNT_CH3_INT_RAW", 15, 1, ReadWrite, "Interrupt raw bit for channel 3. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH3.">,
+      Field<"OVF_CNT_CH4_INT_RAW", 16, 1, ReadWrite, "Interrupt raw bit for channel 4. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH4.">,
+      Field<"OVF_CNT_CH5_INT_RAW", 17, 1, ReadWrite, "Interrupt raw bit for channel 5. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH5.">,
+      Field<"OVF_CNT_CH6_INT_RAW", 18, 1, ReadWrite, "Interrupt raw bit for channel 6. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH6.">,
+      Field<"OVF_CNT_CH7_INT_RAW", 19, 1, ReadWrite, "Interrupt raw bit for channel 7. Triggered when the ovf_cnt has reached the value specified by LEDC_OVF_NUM_CH7.">,
+    ], "Raw interrupt status">,
+    Register<"INT_ST", 0xc4, 32, [
+      Field<"TIMER0_OVF_INT_ST", 0, 1, Read, "This is the masked interrupt status bit for the LEDC_TIMER0_OVF_INT interrupt when LEDC_TIMER0_OVF_INT_ENA is set to 1.">,
+      Field<"TIMER1_OVF_INT_ST", 1, 1, Read, "This is the masked interrupt status bit for the LEDC_TIMER1_OVF_INT interrupt when LEDC_TIMER1_OVF_INT_ENA is set to 1.">,
+      Field<"TIMER2_OVF_INT_ST", 2, 1, Read, "This is the masked interrupt status bit for the LEDC_TIMER2_OVF_INT interrupt when LEDC_TIMER2_OVF_INT_ENA is set to 1.">,
+      Field<"TIMER3_OVF_INT_ST", 3, 1, Read, "This is the masked interrupt status bit for the LEDC_TIMER3_OVF_INT interrupt when LEDC_TIMER3_OVF_INT_ENA is set to 1.">,
+      Field<"DUTY_CHNG_END_CH0_INT_ST", 4, 1, Read, "This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH0_INT interrupt when LEDC_DUTY_CHNG_END_CH0_INT_ENAIS set to 1.">,
+      Field<"DUTY_CHNG_END_CH1_INT_ST", 5, 1, Read, "This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH1_INT interrupt when LEDC_DUTY_CHNG_END_CH1_INT_ENAIS set to 1.">,
+      Field<"DUTY_CHNG_END_CH2_INT_ST", 6, 1, Read, "This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH2_INT interrupt when LEDC_DUTY_CHNG_END_CH2_INT_ENAIS set to 1.">,
+      Field<"DUTY_CHNG_END_CH3_INT_ST", 7, 1, Read, "This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH3_INT interrupt when LEDC_DUTY_CHNG_END_CH3_INT_ENAIS set to 1.">,
+      Field<"DUTY_CHNG_END_CH4_INT_ST", 8, 1, Read, "This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH4_INT interrupt when LEDC_DUTY_CHNG_END_CH4_INT_ENAIS set to 1.">,
+      Field<"DUTY_CHNG_END_CH5_INT_ST", 9, 1, Read, "This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH5_INT interrupt when LEDC_DUTY_CHNG_END_CH5_INT_ENAIS set to 1.">,
+      Field<"DUTY_CHNG_END_CH6_INT_ST", 10, 1, Read, "This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH6_INT interrupt when LEDC_DUTY_CHNG_END_CH6_INT_ENAIS set to 1.">,
+      Field<"DUTY_CHNG_END_CH7_INT_ST", 11, 1, Read, "This is the masked interrupt status bit for the LEDC_DUTY_CHNG_END_CH7_INT interrupt when LEDC_DUTY_CHNG_END_CH7_INT_ENAIS set to 1.">,
+      Field<"OVF_CNT_CH0_INT_ST", 12, 1, Read, "This is the masked interrupt status bit for the LEDC_OVF_CNT_CH0_INT interrupt when LEDC_OVF_CNT_CH0_INT_ENA is set to 1.">,
+      Field<"OVF_CNT_CH1_INT_ST", 13, 1, Read, "This is the masked interrupt status bit for the LEDC_OVF_CNT_CH1_INT interrupt when LEDC_OVF_CNT_CH1_INT_ENA is set to 1.">,
+      Field<"OVF_CNT_CH2_INT_ST", 14, 1, Read, "This is the masked interrupt status bit for the LEDC_OVF_CNT_CH2_INT interrupt when LEDC_OVF_CNT_CH2_INT_ENA is set to 1.">,
+      Field<"OVF_CNT_CH3_INT_ST", 15, 1, Read, "This is the masked interrupt status bit for the LEDC_OVF_CNT_CH3_INT interrupt when LEDC_OVF_CNT_CH3_INT_ENA is set to 1.">,
+      Field<"OVF_CNT_CH4_INT_ST", 16, 1, Read, "This is the masked interrupt status bit for the LEDC_OVF_CNT_CH4_INT interrupt when LEDC_OVF_CNT_CH4_INT_ENA is set to 1.">,
+      Field<"OVF_CNT_CH5_INT_ST", 17, 1, Read, "This is the masked interrupt status bit for the LEDC_OVF_CNT_CH5_INT interrupt when LEDC_OVF_CNT_CH5_INT_ENA is set to 1.">,
+      Field<"OVF_CNT_CH6_INT_ST", 18, 1, Read, "This is the masked interrupt status bit for the LEDC_OVF_CNT_CH6_INT interrupt when LEDC_OVF_CNT_CH6_INT_ENA is set to 1.">,
+      Field<"OVF_CNT_CH7_INT_ST", 19, 1, Read, "This is the masked interrupt status bit for the LEDC_OVF_CNT_CH7_INT interrupt when LEDC_OVF_CNT_CH7_INT_ENA is set to 1.">,
+    ], "Masked interrupt status">,
+    Register<"INT_ENA", 0xc8, 32, [
+      Field<"TIMER0_OVF_INT_ENA", 0, 1, ReadWrite, "The interrupt enable bit for the LEDC_TIMER0_OVF_INT interrupt.">,
+      Field<"TIMER1_OVF_INT_ENA", 1, 1, ReadWrite, "The interrupt enable bit for the LEDC_TIMER1_OVF_INT interrupt.">,
+      Field<"TIMER2_OVF_INT_ENA", 2, 1, ReadWrite, "The interrupt enable bit for the LEDC_TIMER2_OVF_INT interrupt.">,
+      Field<"TIMER3_OVF_INT_ENA", 3, 1, ReadWrite, "The interrupt enable bit for the LEDC_TIMER3_OVF_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH0_INT_ENA", 4, 1, ReadWrite, "The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH0_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH1_INT_ENA", 5, 1, ReadWrite, "The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH1_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH2_INT_ENA", 6, 1, ReadWrite, "The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH2_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH3_INT_ENA", 7, 1, ReadWrite, "The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH3_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH4_INT_ENA", 8, 1, ReadWrite, "The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH4_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH5_INT_ENA", 9, 1, ReadWrite, "The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH5_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH6_INT_ENA", 10, 1, ReadWrite, "The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH6_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH7_INT_ENA", 11, 1, ReadWrite, "The interrupt enable bit for the LEDC_DUTY_CHNG_END_CH7_INT interrupt.">,
+      Field<"OVF_CNT_CH0_INT_ENA", 12, 1, ReadWrite, "The interrupt enable bit for the LEDC_OVF_CNT_CH0_INT interrupt.">,
+      Field<"OVF_CNT_CH1_INT_ENA", 13, 1, ReadWrite, "The interrupt enable bit for the LEDC_OVF_CNT_CH1_INT interrupt.">,
+      Field<"OVF_CNT_CH2_INT_ENA", 14, 1, ReadWrite, "The interrupt enable bit for the LEDC_OVF_CNT_CH2_INT interrupt.">,
+      Field<"OVF_CNT_CH3_INT_ENA", 15, 1, ReadWrite, "The interrupt enable bit for the LEDC_OVF_CNT_CH3_INT interrupt.">,
+      Field<"OVF_CNT_CH4_INT_ENA", 16, 1, ReadWrite, "The interrupt enable bit for the LEDC_OVF_CNT_CH4_INT interrupt.">,
+      Field<"OVF_CNT_CH5_INT_ENA", 17, 1, ReadWrite, "The interrupt enable bit for the LEDC_OVF_CNT_CH5_INT interrupt.">,
+      Field<"OVF_CNT_CH6_INT_ENA", 18, 1, ReadWrite, "The interrupt enable bit for the LEDC_OVF_CNT_CH6_INT interrupt.">,
+      Field<"OVF_CNT_CH7_INT_ENA", 19, 1, ReadWrite, "The interrupt enable bit for the LEDC_OVF_CNT_CH7_INT interrupt.">,
+    ], "Interrupt enable bits">,
+    Register<"INT_CLR", 0xcc, 32, [
+      Field<"TIMER0_OVF_INT_CLR", 0, 1, Write, "Set this bit to clear the LEDC_TIMER0_OVF_INT interrupt.">,
+      Field<"TIMER1_OVF_INT_CLR", 1, 1, Write, "Set this bit to clear the LEDC_TIMER1_OVF_INT interrupt.">,
+      Field<"TIMER2_OVF_INT_CLR", 2, 1, Write, "Set this bit to clear the LEDC_TIMER2_OVF_INT interrupt.">,
+      Field<"TIMER3_OVF_INT_CLR", 3, 1, Write, "Set this bit to clear the LEDC_TIMER3_OVF_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH0_INT_CLR", 4, 1, Write, "Set this bit to clear the LEDC_DUTY_CHNG_END_CH0_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH1_INT_CLR", 5, 1, Write, "Set this bit to clear the LEDC_DUTY_CHNG_END_CH1_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH2_INT_CLR", 6, 1, Write, "Set this bit to clear the LEDC_DUTY_CHNG_END_CH2_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH3_INT_CLR", 7, 1, Write, "Set this bit to clear the LEDC_DUTY_CHNG_END_CH3_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH4_INT_CLR", 8, 1, Write, "Set this bit to clear the LEDC_DUTY_CHNG_END_CH4_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH5_INT_CLR", 9, 1, Write, "Set this bit to clear the LEDC_DUTY_CHNG_END_CH5_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH6_INT_CLR", 10, 1, Write, "Set this bit to clear the LEDC_DUTY_CHNG_END_CH6_INT interrupt.">,
+      Field<"DUTY_CHNG_END_CH7_INT_CLR", 11, 1, Write, "Set this bit to clear the LEDC_DUTY_CHNG_END_CH7_INT interrupt.">,
+      Field<"OVF_CNT_CH0_INT_CLR", 12, 1, Write, "Set this bit to clear the LEDC_OVF_CNT_CH0_INT interrupt.">,
+      Field<"OVF_CNT_CH1_INT_CLR", 13, 1, Write, "Set this bit to clear the LEDC_OVF_CNT_CH1_INT interrupt.">,
+      Field<"OVF_CNT_CH2_INT_CLR", 14, 1, Write, "Set this bit to clear the LEDC_OVF_CNT_CH2_INT interrupt.">,
+      Field<"OVF_CNT_CH3_INT_CLR", 15, 1, Write, "Set this bit to clear the LEDC_OVF_CNT_CH3_INT interrupt.">,
+      Field<"OVF_CNT_CH4_INT_CLR", 16, 1, Write, "Set this bit to clear the LEDC_OVF_CNT_CH4_INT interrupt.">,
+      Field<"OVF_CNT_CH5_INT_CLR", 17, 1, Write, "Set this bit to clear the LEDC_OVF_CNT_CH5_INT interrupt.">,
+      Field<"OVF_CNT_CH6_INT_CLR", 18, 1, Write, "Set this bit to clear the LEDC_OVF_CNT_CH6_INT interrupt.">,
+      Field<"OVF_CNT_CH7_INT_CLR", 19, 1, Write, "Set this bit to clear the LEDC_OVF_CNT_CH7_INT interrupt.">,
+    ], "Interrupt clear bits">,
+    Register<"CONF", 0xd0, 32, [
+      Field<"APB_CLK_SEL", 0, 2, ReadWrite, "This bit is used to select clock source for the 4 timers . 2'd1: APB_CLK 2'd2: RTC8M_CLK 2'd3: XTAL_CLK">,
+      Field<"CLK_EN", 31, 1, ReadWrite, "This bit is used to control clock. 1'b1: Force clock on for register. 1'h0: Support clock only when application writes registers.">,
+    ], "Global ledc configuration register">,
+    Register<"DATE", 0xfc, 32, [
+      Field<"DATE", 0, 32, ReadWrite, "This is the version control register.">,
+    ], "Version control register">,
+  ];
+}
+
+class LEDCInstance<string Name, int Base> : PeripheralInstance<Name, Base, LEDCPeripheral>;
+def LEDC : LEDCInstance<"LEDC", 0x60019000>;
+
+#endif // _PERIPHERALS_LEDC_TD

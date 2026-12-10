@@ -1,15 +1,16 @@
 # SiGo Chip & Platform Support (`pkg.si-go.dev/chip`)
 
-Architecture runtimes, peripheral register definitions, startup/linker scripts, and Hardware Abstraction Layers (HALs) for [SiGo](https://github.com/waj334/sigo). Run `sigoc targets` for the complete per-part list (111 target CPUs).
+Architecture runtimes, peripheral register definitions, startup/linker scripts, and Hardware Abstraction Layers (HALs) for [SiGo](https://github.com/waj334/sigo). Run `sigoc targets` for the complete per-part list.
 
 ## Architecture Runtimes & Portable HAL
 
 | Package | Description |
 | --- | --- |
-| [`core/hal`](core/hal) | Portable HAL interfaces shared across ARM and RISC-V (`pin`, `uart`, `spi`, `i2c`, `adc`, `dac`, `pwm`, `timer`, `rtc`, `rng`, `crc`, `hash`, `can`, `sdio`, `usb`, `ipc`) |
+| [`core/hal`](core/hal) | Portable HAL interfaces shared across ARM, RISC-V, and Xtensa (`pin`, `uart`, `spi`, `i2c`, `adc`, `dac`, `pwm`, `timer`, `rtc`, `rng`, `crc`, `hash`, `can`, `sdio`, `usb`, `ipc`) |
 | [`core/ringbuffer`](core/ringbuffer) | Lock-free / interrupt-safe generic ring buffer for UART, USB, and driver FIFOs |
 | [`arm/cortexm`](arm/cortexm) | Bare-metal ARMv6-M, ARMv7-M/EM, and ARMv8-M runtime (vector tables, PendSV context switching, SysTick, MPU/SCB/NVIC, I-Cache/D-Cache maintenance, FPU, multicore hooks) |
 | [`riscv/rv32`](riscv/rv32) | Bare-metal 32-bit RISC-V (`rv32imc`, `rv32imac`, Hazard3) runtime (trap vector & dedicated trap stack, machine-timer/software-interrupt context switching, SMP & AMP hooks, semihosting) |
+| [`xtensa/lx`](xtensa/lx) | Bare-metal Xtensa LX runtime for ESP32-S3 LX7 cores (exception vectors, register windows, interrupt context switching, single-core and dual-core SMP, semihosting) |
 
 ## Supported Microcontrollers
 
@@ -18,6 +19,7 @@ Architecture runtimes, peripheral register definitions, startup/linker scripts, 
 | Series | `--cpu` Targets | Core / ISA | Flash / SRAM | Platform Package | HAL Packages |
 | --- | --- | --- | --- | --- | --- |
 | **ESP32-C3** | `esp32c3` | 160 MHz RISC-V (`rv32imc_zicsr_zifencei`) | Up to 8 MB XIP Flash, 400 KB SRAM | [`riscv/platform/espressif/esp32c3`](riscv/platform/espressif/esp32c3) | `adc`, `dma` (GDMA), `i2c`, `pin` (IO MUX & GPIO matrix), `pwm` (LEDC), `rmt`, `rng`, `spi`, `timer`, `uart`, `usbserial`, `watchdog` |
+| **ESP32-S3** | `esp32s3` | Dual-core Xtensa LX7, single-core & SMP | External flash/PSRAM, 512 KB SRAM | [`xtensa/platform/espressif/esp32s3`](xtensa/platform/espressif/esp32s3) | `adc`, `dma` (GDMA), `i2c`, `pin` (IO MUX & GPIO matrix), `pwm` (LEDC), `rmt`, `rng`, `spi`, `timer`, `uart`, `usbserial`, `watchdog` |
 
 ### Microchip (Atmel SAM)
 
@@ -54,3 +56,5 @@ Used by `sigoc test`, `sigoc flash`, and CI language-parity suites without physi
 | `mps2an500` | ARM MPS2+ AN500 | Cortex-M7 (`fpv5-d16`) | 4 MB Flash, 20 MB RAM | [`arm/cortexm/platform/qemu/mps2an500`](arm/cortexm/platform/qemu/mps2an500) |
 | `mps2an521`, `mps2an521-cpu0`, `mps2an521-cpu1` | ARM MPS2+ AN521 | Dual Cortex-M33 (`fpv5-sp-d16`, SMP & AMP) | 4 MB Flash, 19 MB RAM | [`arm/cortexm/platform/qemu/mps2an521`](arm/cortexm/platform/qemu/mps2an521) |
 | `rv32virt` | QEMU RISC-V `virt` (`-bios none`) | 32-bit RISC-V (`rv32imac`, CLINT + PLIC + semihosting) | 120 MB RAM | [`riscv/platform/qemu/rv32virt`](riscv/platform/qemu/rv32virt) |
+| `esp32s3sim` | Espressif QEMU `sim` | Dual Xtensa LX7, simcall semihosting | 128 MB RAM, 64 KB ROM | [`xtensa/platform/qemu/esp32s3sim`](xtensa/platform/qemu/esp32s3sim) |
+| `esp32s3qemu` | Espressif QEMU `esp32s3` | Whole-chip ESP32-S3, dual-core SMP | Flash boot, internal SRAM, 16 MB emulated PSRAM heap | [`xtensa/platform/espressif/esp32s3`](xtensa/platform/espressif/esp32s3) |

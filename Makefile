@@ -8,6 +8,12 @@ generate-csp:
 	$(TABLEGEN_CSP) -in=$(CURDIR)/riscv/platform/qemu/rv32virt/def/platform.td \
 					-out=$(CURDIR)/riscv/platform/qemu/rv32virt \
 					-I=$(CURDIR)
+	$(TABLEGEN_CSP) -in=$(CURDIR)/xtensa/platform/qemu/esp32s3sim/def/platform.td \
+					-out=$(CURDIR)/xtensa/platform/qemu/esp32s3sim \
+					-I=$(CURDIR)
+	$(TABLEGEN_CSP) -in=$(CURDIR)/xtensa/platform/espressif/esp32s3/def/platform.td \
+					-out=$(CURDIR)/xtensa/platform/espressif/esp32s3 \
+					-I=$(CURDIR)
 	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/microchip/atsamd21/def/platform.td \
 					-out=$(CURDIR)/arm/cortexm/platform/microchip/atsamd21 \
 					-I=$(CURDIR)
