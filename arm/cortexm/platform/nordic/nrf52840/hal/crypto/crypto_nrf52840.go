@@ -16,9 +16,11 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/nordic/nrf52840/reg/ccm"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/nordic/nrf52840/reg/ecb"
 	corehal "pkg.si-go.dev/chip/core/hal"
+	"pkg.si-go.dev/chip/core/hal/aes"
 )
 
-const ErrAuthFailed corehal.Error = "crypto: CCM authentication failed"
+// ErrAuthFailed reports a CCM tag mismatch. It is aes.ErrAuthFailed.
+const ErrAuthFailed = aes.ErrAuthFailed
 
 type ecbDMA struct {
 	key        [16]byte
@@ -92,278 +94,35 @@ func EncryptECB(key, dst, src []byte) error {
 	return nil
 }
 
-func shiftLeftOneBit(in [16]byte) (out [16]byte) {
-	var carry byte
-	for i := 15; i >= 0; i-- {
-		nextCarry := in[i] >> 7
-		out[i] = (in[i] << 1) | carry
-		carry = nextCarry
-	}
-	return out
+// ECB is the NRF_ECB engine as an aes.Block, for protocol code that takes
+// its AES implementation as a type parameter. It is zero-size and safe for
+// concurrent use; calls serialize on the peripheral. Do not use it from an
+// interrupt handler.
+type ECB struct{}
+
+// EncryptBlock implements aes.Block.
+func (ECB) EncryptBlock(key, plain [16]byte) ([16]byte, error) {
+	return EncryptBlock(key, plain)
 }
 
 // AESCMAC computes the RFC 4493 16-byte AES-128-CMAC authentication tag over msg
 // using hardware NRF_ECB acceleration (zero heap allocations).
 func AESCMAC(key [16]byte, msg []byte) ([16]byte, error) {
-	var zero [16]byte
-	L, err := EncryptBlock(key, zero)
-	if err != nil {
-		return zero, err
-	}
-	K1 := shiftLeftOneBit(L)
-	if L[0]&0x80 != 0 {
-		K1[15] ^= 0x87
-	}
-	K2 := shiftLeftOneBit(K1)
-	if K1[0]&0x80 != 0 {
-		K2[15] ^= 0x87
-	}
-
-	nBlocks := (len(msg) + 15) / 16
-	complete := len(msg) > 0 && (len(msg)%16 == 0)
-	if nBlocks == 0 {
-		nBlocks = 1
-		complete = false
-	}
-
-	var X, block [16]byte
-	for i := 0; i < nBlocks-1; i++ {
-		for j := 0; j < 16; j++ {
-			block[j] = X[j] ^ msg[i*16+j]
-		}
-		X, err = EncryptBlock(key, block)
-		if err != nil {
-			return zero, err
-		}
-	}
-
-	lastOff := (nBlocks - 1) * 16
-	var last [16]byte
-	if complete {
-		copy(last[:], msg[lastOff:lastOff+16])
-		for j := 0; j < 16; j++ {
-			last[j] ^= K1[j]
-		}
-	} else {
-		rem := len(msg) - lastOff
-		if rem > 0 {
-			copy(last[:rem], msg[lastOff:])
-		}
-		last[rem] = 0x80
-		for j := 0; j < 16; j++ {
-			last[j] ^= K2[j]
-		}
-	}
-
-	for j := 0; j < 16; j++ {
-		block[j] = X[j] ^ last[j]
-	}
-	return EncryptBlock(key, block)
-}
-
-func ccmComputeCBCMAC(key [16]byte, nonce, aad, plain []byte, tagSize int) ([16]byte, error) {
-	var mac, block [16]byte
-	L := 15 - len(nonce)
-
-	// Format B_0 block (RFC 3610 §2.2).
-	var flags byte
-	if len(aad) > 0 {
-		flags |= 1 << 6
-	}
-	if tagSize > 0 {
-		flags |= byte(((tagSize-2)/2)&0x7) << 3
-	}
-	flags |= byte((L - 1) & 0x7)
-
-	block[0] = flags
-	copy(block[1:1+len(nonce)], nonce)
-	mLen := len(plain)
-	for i := 0; i < L; i++ {
-		block[15-i] = byte(mLen >> uint(i*8))
-	}
-
-	var err error
-	mac, err = EncryptBlock(key, block)
-	if err != nil {
-		return mac, err
-	}
-
-	// Process AAD (supports len(aad) < 65280, covering BLE, Mesh, 802.15.4, Thread, Zigbee).
-	if len(aad) > 0 {
-		for j := range block {
-			block[j] = 0
-		}
-		block[0] = byte(len(aad) >> 8)
-		block[1] = byte(len(aad))
-		pos := 2
-		aadOff := 0
-		for aadOff < len(aad) {
-			take := 16 - pos
-			if rem := len(aad) - aadOff; rem < take {
-				take = rem
-			}
-			copy(block[pos:pos+take], aad[aadOff:aadOff+take])
-			aadOff += take
-			pos += take
-			if pos == 16 || aadOff == len(aad) {
-				for j := 0; j < 16; j++ {
-					block[j] ^= mac[j]
-				}
-				mac, err = EncryptBlock(key, block)
-				if err != nil {
-					return mac, err
-				}
-				for j := range block {
-					block[j] = 0
-				}
-				pos = 0
-			}
-		}
-	}
-
-	// Process plaintext blocks.
-	for off := 0; off < len(plain); off += 16 {
-		for j := range block {
-			block[j] = 0
-		}
-		chunk := len(plain) - off
-		if chunk > 16 {
-			chunk = 16
-		}
-		copy(block[:chunk], plain[off:off+chunk])
-		for j := 0; j < 16; j++ {
-			block[j] ^= mac[j]
-		}
-		mac, err = EncryptBlock(key, block)
-		if err != nil {
-			return mac, err
-		}
-	}
-	return mac, nil
-}
-
-func ccmCTR(key [16]byte, nonce []byte, counter uint32) ([16]byte, error) {
-	L := 15 - len(nonce)
-	var a [16]byte
-	a[0] = byte((L - 1) & 0x7)
-	copy(a[1:1+len(nonce)], nonce)
-	for i := 0; i < L && i < 4; i++ {
-		a[15-i] = byte(counter >> uint(i*8))
-	}
-	return EncryptBlock(key, a)
-}
-
-func validCCMParams(nonce []byte, tagSize int) bool {
-	if len(nonce) < 7 || len(nonce) > 13 {
-		return false
-	}
-	switch tagSize {
-	case 0, 4, 6, 8, 10, 12, 14, 16:
-		return true
-	default:
-		return false
-	}
+	return aes.CMAC(ECB{}, key, msg)
 }
 
 // CCMEncrypt performs hardware-ECB-accelerated AES-128-CCM* authenticated
 // encryption into dst (which must have capacity >= len(plain)+tagSize; dst may
 // alias plain), returning the slice containing ciphertext || MIC.
 func CCMEncrypt(key [16]byte, nonce, aad, plain []byte, tagSize int, dst []byte) ([]byte, error) {
-	if !validCCMParams(nonce, tagSize) || len(dst) < len(plain)+tagSize {
-		return nil, corehal.ErrInvalidParameter
-	}
-
-	mac, err := ccmComputeCBCMAC(key, nonce, aad, plain, tagSize)
-	if err != nil {
-		return nil, err
-	}
-	s0, err := ccmCTR(key, nonce, 0)
-	if err != nil {
-		return nil, err
-	}
-
-	// Encrypt payload with CTR_1..CTR_m (safe when dst aliases plain).
-	for off := 0; off < len(plain); off += 16 {
-		ks, kErr := ccmCTR(key, nonce, uint32(off/16+1))
-		if kErr != nil {
-			return nil, kErr
-		}
-		chunk := len(plain) - off
-		if chunk > 16 {
-			chunk = 16
-		}
-		for j := 0; j < chunk; j++ {
-			dst[off+j] = plain[off+j] ^ ks[j]
-		}
-	}
-
-	for j := 0; j < tagSize; j++ {
-		dst[len(plain)+j] = mac[j] ^ s0[j]
-	}
-	return dst[:len(plain)+tagSize], nil
-}
-
-func constantTimeEqual(a, b []byte) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	var diff byte
-	for i := range a {
-		diff |= a[i] ^ b[i]
-	}
-	return diff == 0
+	return aes.CCMSeal(ECB{}, key, nonce, aad, plain, tagSize, dst)
 }
 
 // CCMDecrypt performs hardware-ECB-accelerated AES-128-CCM* authenticated
 // decryption of cipherAndTag into dst (which must have len >= len(cipherAndTag)-tagSize;
 // dst may alias cipherAndTag), verifying the MIC in constant time.
 func CCMDecrypt(key [16]byte, nonce, aad, cipherAndTag []byte, tagSize int, dst []byte) ([]byte, error) {
-	if !validCCMParams(nonce, tagSize) || len(cipherAndTag) < tagSize {
-		return nil, corehal.ErrInvalidParameter
-	}
-	msgLen := len(cipherAndTag) - tagSize
-	if len(dst) < msgLen {
-		return nil, corehal.ErrInvalidParameter
-	}
-
-	s0, err := ccmCTR(key, nonce, 0)
-	if err != nil {
-		return nil, err
-	}
-	var recvTag [16]byte
-	copy(recvTag[:tagSize], cipherAndTag[msgLen:])
-
-	for off := 0; off < msgLen; off += 16 {
-		ks, kErr := ccmCTR(key, nonce, uint32(off/16+1))
-		if kErr != nil {
-			return nil, kErr
-		}
-		chunk := msgLen - off
-		if chunk > 16 {
-			chunk = 16
-		}
-		for j := 0; j < chunk; j++ {
-			dst[off+j] = cipherAndTag[off+j] ^ ks[j]
-		}
-	}
-
-	if tagSize > 0 {
-		mac, mErr := ccmComputeCBCMAC(key, nonce, aad, dst[:msgLen], tagSize)
-		if mErr != nil {
-			return nil, mErr
-		}
-		var wantTag [16]byte
-		for j := 0; j < tagSize; j++ {
-			wantTag[j] = mac[j] ^ s0[j]
-		}
-		if !constantTimeEqual(recvTag[:tagSize], wantTag[:tagSize]) {
-			for i := 0; i < msgLen; i++ {
-				dst[i] = 0
-			}
-			return nil, ErrAuthFailed
-		}
-	}
-	return dst[:msgLen], nil
+	return aes.CCMOpen(ECB{}, key, nonce, aad, cipherAndTag, tagSize, dst)
 }
 
 // EncryptBLEPacketHardware encrypts a BLE Data PDU ([header, len, payload...])
