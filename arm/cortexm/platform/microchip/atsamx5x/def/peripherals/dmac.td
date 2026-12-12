@@ -7,7 +7,7 @@ def DMAC_CHANNELPeripheral : PeripheralType<"CHANNEL", ""> {
   let size = 16;
   let registers = [
     Register<"CHCTRLA", 0x0, 32, [
-      Field<"SWRST", 0, 1, ReadWrite, "Channel Software Reset">,
+      Field<"SWRST", 0, 1, ReadWriteOneToSet, "Channel Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Channel Enable">,
       Field<"RUNSTDBY", 6, 1, ReadWrite, "Channel Run in Standby">,
       Field<"TRIGSRC", 8, 7, ReadWrite, "Trigger Source", [ Enum<"DISABLE", 0, "Only software/event triggers"> ]>,
@@ -28,25 +28,25 @@ def DMAC_CHANNELPeripheral : PeripheralType<"CHANNEL", ""> {
       Field<"EVOE", 7, 1, ReadWrite, "Channel Event Output Enable">,
     ], "Channel n Event Control">,
     Register<"CHINTENCLR", 0xc, 8, [
-      Field<"TERR", 0, 1, ReadWrite, "Channel Transfer Error Interrupt Enable">,
-      Field<"TCMPL", 1, 1, ReadWrite, "Channel Transfer Complete Interrupt Enable">,
-      Field<"SUSP", 2, 1, ReadWrite, "Channel Suspend Interrupt Enable">,
+      Field<"TERR", 0, 1, ReadWriteOneToClear, "Channel Transfer Error Interrupt Enable">,
+      Field<"TCMPL", 1, 1, ReadWriteOneToClear, "Channel Transfer Complete Interrupt Enable">,
+      Field<"SUSP", 2, 1, ReadWriteOneToClear, "Channel Suspend Interrupt Enable">,
     ], "Channel n Interrupt Enable Clear">,
     Register<"CHINTENSET", 0xd, 8, [
-      Field<"TERR", 0, 1, ReadWrite, "Channel Transfer Error Interrupt Enable">,
-      Field<"TCMPL", 1, 1, ReadWrite, "Channel Transfer Complete Interrupt Enable">,
-      Field<"SUSP", 2, 1, ReadWrite, "Channel Suspend Interrupt Enable">,
+      Field<"TERR", 0, 1, ReadWriteOneToSet, "Channel Transfer Error Interrupt Enable">,
+      Field<"TCMPL", 1, 1, ReadWriteOneToSet, "Channel Transfer Complete Interrupt Enable">,
+      Field<"SUSP", 2, 1, ReadWriteOneToSet, "Channel Suspend Interrupt Enable">,
     ], "Channel n Interrupt Enable Set">,
     Register<"CHINTFLAG", 0xe, 8, [
-      Field<"TERR", 0, 1, ReadWrite, "Channel Transfer Error">,
-      Field<"TCMPL", 1, 1, ReadWrite, "Channel Transfer Complete">,
-      Field<"SUSP", 2, 1, ReadWrite, "Channel Suspend">,
+      Field<"TERR", 0, 1, ReadWriteOneToClear, "Channel Transfer Error">,
+      Field<"TCMPL", 1, 1, ReadWriteOneToClear, "Channel Transfer Complete">,
+      Field<"SUSP", 2, 1, ReadWriteOneToClear, "Channel Suspend">,
     ], "Channel n Interrupt Flag Status and Clear">,
     Register<"CHSTATUS", 0xf, 8, [
-      Field<"PEND", 0, 1, ReadWrite, "Channel Pending">,
-      Field<"BUSY", 1, 1, ReadWrite, "Channel Busy">,
-      Field<"FERR", 2, 1, ReadWrite, "Channel Fetch Error">,
-      Field<"CRCERR", 3, 1, ReadWrite, "Channel CRC Error">,
+      Field<"PEND", 0, 1, Read, "Channel Pending">,
+      Field<"BUSY", 1, 1, Read, "Channel Busy">,
+      Field<"FERR", 2, 1, Read, "Channel Fetch Error">,
+      Field<"CRCERR", 3, 1, ReadWriteOneToClear, "Channel CRC Error">,
     ], "Channel n Status">,
   ];
 }
@@ -85,7 +85,7 @@ def DMACPeripheral : PeripheralType<"DMAC", "Direct Memory Access Controller"> {
   ];
   let registers = [
     Register<"CTRL", 0x0, 16, [
-      Field<"SWRST", 0, 1, ReadWrite, "Software Reset">,
+      Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"DMAENABLE", 1, 1, ReadWrite, "DMA Enable">,
       Field<"LVLEN0", 8, 1, ReadWrite, "Priority Level 0 Enable">,
       Field<"LVLEN1", 9, 1, ReadWrite, "Priority Level 1 Enable">,
@@ -105,9 +105,9 @@ def DMACPeripheral : PeripheralType<"DMAC", "Direct Memory Access Controller"> {
       Field<"CRCCHKSUM", 0, 32, ReadWrite, "CRC Checksum">,
     ], "CRC Checksum">,
     Register<"CRCSTATUS", 0xc, 8, [
-      Field<"CRCBUSY", 0, 1, ReadWrite, "CRC Module Busy">,
-      Field<"CRCZERO", 1, 1, ReadWrite, "CRC Zero">,
-      Field<"CRCERR", 2, 1, ReadWrite, "CRC Error">,
+      Field<"CRCBUSY", 0, 1, ReadWriteOneToClear, "CRC Module Busy">,
+      Field<"CRCZERO", 1, 1, Read, "CRC Zero">,
+      Field<"CRCERR", 2, 1, Read, "CRC Error">,
     ], "CRC Status">,
     Register<"DBGCTRL", 0xd, 8, [
       Field<"DBGRUN", 0, 1, ReadWrite, "Debug Run">,
@@ -162,13 +162,13 @@ def DMACPeripheral : PeripheralType<"DMAC", "Direct Memory Access Controller"> {
     ], "Priority Control 0">,
     Register<"INTPEND", 0x20, 16, [
       Field<"ID", 0, 5, ReadWrite, "Channel ID">,
-      Field<"TERR", 8, 1, ReadWrite, "Transfer Error">,
-      Field<"TCMPL", 9, 1, ReadWrite, "Transfer Complete">,
-      Field<"SUSP", 10, 1, ReadWrite, "Channel Suspend">,
-      Field<"CRCERR", 12, 1, ReadWrite, "CRC Error">,
-      Field<"FERR", 13, 1, ReadWrite, "Fetch Error">,
-      Field<"BUSY", 14, 1, ReadWrite, "Busy">,
-      Field<"PEND", 15, 1, ReadWrite, "Pending">,
+      Field<"TERR", 8, 1, ReadWriteOneToClear, "Transfer Error">,
+      Field<"TCMPL", 9, 1, ReadWriteOneToClear, "Transfer Complete">,
+      Field<"SUSP", 10, 1, ReadWriteOneToClear, "Channel Suspend">,
+      Field<"CRCERR", 12, 1, ReadWriteOneToClear, "CRC Error">,
+      Field<"FERR", 13, 1, Read, "Fetch Error">,
+      Field<"BUSY", 14, 1, Read, "Busy">,
+      Field<"PEND", 15, 1, Read, "Pending">,
     ], "Interrupt Pending">,
     Register<"INTSTATUS", 0x24, 32, [
       Field<"CHINT0", 0, 1, ReadOnly, "Channel 0 Pending Interrupt">,

@@ -78,64 +78,64 @@ def CLOCKPeripheral : PeripheralType<"CLOCK", "Clock control"> {
       ]>,
     ], "Calibration timer has been stopped and is ready to process new tasks">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"HFCLKSTARTED", 0, 1, ReadWrite, "Write '1' to enable interrupt for event HFCLKSTARTED", [
+      Field<"HFCLKSTARTED", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event HFCLKSTARTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"LFCLKSTARTED", 1, 1, ReadWrite, "Write '1' to enable interrupt for event LFCLKSTARTED", [
+      Field<"LFCLKSTARTED", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event LFCLKSTARTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"DONE", 3, 1, ReadWrite, "Write '1' to enable interrupt for event DONE", [
+      Field<"DONE", 3, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event DONE", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CTTO", 4, 1, ReadWrite, "Write '1' to enable interrupt for event CTTO", [
+      Field<"CTTO", 4, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CTTO", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CTSTARTED", 10, 1, ReadWrite, "Write '1' to enable interrupt for event CTSTARTED", [
+      Field<"CTSTARTED", 10, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CTSTARTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CTSTOPPED", 11, 1, ReadWrite, "Write '1' to enable interrupt for event CTSTOPPED", [
+      Field<"CTSTOPPED", 11, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CTSTOPPED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"HFCLKSTARTED", 0, 1, ReadWrite, "Write '1' to disable interrupt for event HFCLKSTARTED", [
+      Field<"HFCLKSTARTED", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event HFCLKSTARTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"LFCLKSTARTED", 1, 1, ReadWrite, "Write '1' to disable interrupt for event LFCLKSTARTED", [
+      Field<"LFCLKSTARTED", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event LFCLKSTARTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"DONE", 3, 1, ReadWrite, "Write '1' to disable interrupt for event DONE", [
+      Field<"DONE", 3, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event DONE", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CTTO", 4, 1, ReadWrite, "Write '1' to disable interrupt for event CTTO", [
+      Field<"CTTO", 4, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CTTO", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CTSTARTED", 10, 1, ReadWrite, "Write '1' to disable interrupt for event CTSTARTED", [
+      Field<"CTSTARTED", 10, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CTSTARTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CTSTOPPED", 11, 1, ReadWrite, "Write '1' to disable interrupt for event CTSTOPPED", [
+      Field<"CTSTOPPED", 11, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CTSTOPPED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

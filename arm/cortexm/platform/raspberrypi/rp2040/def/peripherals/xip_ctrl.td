@@ -12,7 +12,7 @@ def XIP_CTRLPeripheral : PeripheralType<"XIP_CTRL", "QSPI flash execute-in-place
       Field<"POWER_DOWN", 3, 1, ReadWrite, "When 1, the cache memories are powered down. They retain state, but can not be accessed. This reduces static power dissipation. Writing 1 to this bit forces CTRL_EN to 0, i.e. the cache cannot be enabled when powered down. Cache-as-SRAM accesses will produce a bus error response when the cache is powered down.">,
     ], "Cache control">,
     Register<"FLUSH", 0x4, 32, [
-      Field<"FLUSH", 0, 1, ReadWrite, "Write 1 to flush the cache. This clears the tag memory, but the data memory retains its contents. (This means cache-as-SRAM contents is not affected by flush or reset.) Reading will hold the bus (stall the processor) until the flush completes. Alternatively STAT can be polled until completion.">,
+      Field<"FLUSH", 0, 1, ReadWriteOneToClear, "Write 1 to flush the cache. This clears the tag memory, but the data memory retains its contents. (This means cache-as-SRAM contents is not affected by flush or reset.) Reading will hold the bus (stall the processor) until the flush completes. Alternatively STAT can be polled until completion.">,
     ], "Cache Flush control">,
     Register<"STAT", 0x8, 32, [
       Field<"FLUSH_READY", 0, 1, Read, "Reads as 0 while a cache flush is in progress, and 1 otherwise. The cache is flushed whenever the XIP block is reset, and also when requested via the FLUSH register.">,
@@ -20,10 +20,10 @@ def XIP_CTRLPeripheral : PeripheralType<"XIP_CTRL", "QSPI flash execute-in-place
       Field<"FIFO_FULL", 2, 1, Read, "When 1, indicates the XIP streaming FIFO is completely full. The streaming FIFO is 2 entries deep, so the full and empty flag allow its level to be ascertained.">,
     ], "Cache Status">,
     Register<"CTR_HIT", 0xc, 32, [
-      Field<"CTR_HIT", 0, 32, ReadWrite, "A 32 bit saturating counter that increments upon each cache hit, i.e. when an XIP access is serviced directly from cached data. Write any value to clear.">,
+      Field<"CTR_HIT", 0, 32, ReadWriteOneToClear, "A 32 bit saturating counter that increments upon each cache hit, i.e. when an XIP access is serviced directly from cached data. Write any value to clear.">,
     ], "Cache Hit counter">,
     Register<"CTR_ACC", 0x10, 32, [
-      Field<"CTR_ACC", 0, 32, ReadWrite, "A 32 bit saturating counter that increments upon each XIP access, whether the cache is hit or not. This includes noncacheable accesses. Write any value to clear.">,
+      Field<"CTR_ACC", 0, 32, ReadWriteOneToClear, "A 32 bit saturating counter that increments upon each XIP access, whether the cache is hit or not. This includes noncacheable accesses. Write any value to clear.">,
     ], "Cache Access counter">,
     Register<"STREAM_ADDR", 0x14, 32, [
       Field<"STREAM_ADDR", 2, 30, ReadWrite, "The address of the next word to be streamed from flash to the streaming FIFO. Increments automatically after each flash access. Write the initial access address here before starting a streaming read.">,

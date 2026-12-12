@@ -653,14 +653,18 @@ func (r *RegisterSspicrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSspicrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSspicrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSspicrType) HasBits(mask uint32) bool {
@@ -678,13 +682,11 @@ func (r *RegisterSspicrType) GetRoric() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSspicrFieldRoricMask) != 0
 }
 
-// SetRoric Clears the SSPRORINTR interrupt
-func (r *RegisterSspicrType) SetRoric(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSspicrFieldRoricMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSspicrFieldRoricMask)
-	}
+// ClearRoric Clears the SSPRORINTR interrupt
+//
+// ClearRoric clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSspicrType) ClearRoric() {
+	volatile.StoreUint32((*uint32)(r), RegisterSspicrFieldRoricMask)
 }
 
 const (
@@ -697,13 +699,11 @@ func (r *RegisterSspicrType) GetRtic() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSspicrFieldRticMask) != 0
 }
 
-// SetRtic Clears the SSPRTINTR interrupt
-func (r *RegisterSspicrType) SetRtic(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSspicrFieldRticMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSspicrFieldRticMask)
-	}
+// ClearRtic Clears the SSPRTINTR interrupt
+//
+// ClearRtic clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSspicrType) ClearRtic() {
+	volatile.StoreUint32((*uint32)(r), RegisterSspicrFieldRticMask)
 }
 
 // RegisterSspdmacrType DMA control register, SSPDMACR on page 3-12

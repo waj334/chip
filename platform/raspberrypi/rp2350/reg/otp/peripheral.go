@@ -4470,14 +4470,18 @@ func (r *RegisterSbpiinstrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSbpiinstrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSbpiinstrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffff)&^mask)
 }
 
 func (r *RegisterSbpiinstrType) HasBits(mask uint32) bool {
@@ -4497,7 +4501,7 @@ func (r *RegisterSbpiinstrType) GetShortwdata() uint8 {
 
 // SetShortwdata wdata to be used only when payload_size_m1=0
 func (r *RegisterSbpiinstrType) SetShortwdata(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterSbpiinstrFieldShortwdataMask)|(uint32(value)<<RegisterSbpiinstrFieldShortwdataShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff00)|(uint32(value)<<RegisterSbpiinstrFieldShortwdataShift))
 }
 
 const (
@@ -4510,7 +4514,7 @@ func (r *RegisterSbpiinstrType) GetCmd() uint8 {
 }
 
 func (r *RegisterSbpiinstrType) SetCmd(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterSbpiinstrFieldCmdMask)|(uint32(value)<<RegisterSbpiinstrFieldCmdShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff00ff)|(uint32(value)<<RegisterSbpiinstrFieldCmdShift))
 }
 
 const (
@@ -4525,7 +4529,7 @@ func (r *RegisterSbpiinstrType) GetTarget() uint8 {
 
 // SetTarget Instruction target, it can be PMC (0x3a) or DAP (0x02)
 func (r *RegisterSbpiinstrType) SetTarget(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterSbpiinstrFieldTargetMask)|(uint32(value)<<RegisterSbpiinstrFieldTargetShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f00ffff)|(uint32(value)<<RegisterSbpiinstrFieldTargetShift))
 }
 
 const (
@@ -4540,7 +4544,7 @@ func (r *RegisterSbpiinstrType) GetPayloadsizem1() uint8 {
 
 // SetPayloadsizem1 Instruction payload size in bytes minus 1
 func (r *RegisterSbpiinstrType) SetPayloadsizem1(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterSbpiinstrFieldPayloadsizem1Mask)|(uint32(value)<<RegisterSbpiinstrFieldPayloadsizem1Shift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ffffff)|(uint32(value)<<RegisterSbpiinstrFieldPayloadsizem1Shift))
 }
 
 const (
@@ -4556,9 +4560,9 @@ func (r *RegisterSbpiinstrType) GetHaspayload() bool {
 // SetHaspayload Instruction has payload (data to be written or to be read)
 func (r *RegisterSbpiinstrType) SetHaspayload(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSbpiinstrFieldHaspayloadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2fffffff)|RegisterSbpiinstrFieldHaspayloadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSbpiinstrFieldHaspayloadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2fffffff)&^RegisterSbpiinstrFieldHaspayloadMask)
 	}
 }
 
@@ -4575,9 +4579,9 @@ func (r *RegisterSbpiinstrType) GetIswr() bool {
 // SetIswr Payload type is write
 func (r *RegisterSbpiinstrType) SetIswr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSbpiinstrFieldIswrMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fffffff)|RegisterSbpiinstrFieldIswrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSbpiinstrFieldIswrMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fffffff)&^RegisterSbpiinstrFieldIswrMask)
 	}
 }
 
@@ -4592,12 +4596,10 @@ func (r *RegisterSbpiinstrType) GetExec() bool {
 }
 
 // SetExec Execute instruction
-func (r *RegisterSbpiinstrType) SetExec(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSbpiinstrFieldExecMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSbpiinstrFieldExecMask)
-	}
+//
+// SetExec sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSbpiinstrType) SetExec() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffff)|RegisterSbpiinstrFieldExecMask)
 }
 
 // RegisterSbpiwdata0Type SBPI write payload bytes 3..0
@@ -4906,14 +4908,18 @@ func (r *RegisterSbpistatusType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSbpistatusType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSbpistatusType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSbpistatusType) HasBits(mask uint32) bool {
@@ -4931,13 +4937,11 @@ func (r *RegisterSbpistatusType) GetRdatavld() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSbpistatusFieldRdatavldMask) != 0
 }
 
-// SetRdatavld Read command has returned data
-func (r *RegisterSbpistatusType) SetRdatavld(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSbpistatusFieldRdatavldMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSbpistatusFieldRdatavldMask)
-	}
+// ClearRdatavld Read command has returned data
+//
+// ClearRdatavld clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSbpistatusType) ClearRdatavld() {
+	volatile.StoreUint32((*uint32)(r), RegisterSbpistatusFieldRdatavldMask)
 }
 
 const (
@@ -4950,13 +4954,11 @@ func (r *RegisterSbpistatusType) GetInstrdone() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSbpistatusFieldInstrdoneMask) != 0
 }
 
-// SetInstrdone Last instruction done
-func (r *RegisterSbpistatusType) SetInstrdone(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSbpistatusFieldInstrdoneMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSbpistatusFieldInstrdoneMask)
-	}
+// ClearInstrdone Last instruction done
+//
+// ClearInstrdone clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSbpistatusType) ClearInstrdone() {
+	volatile.StoreUint32((*uint32)(r), RegisterSbpistatusFieldInstrdoneMask)
 }
 
 const (
@@ -4969,13 +4971,11 @@ func (r *RegisterSbpistatusType) GetInstrmiss() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSbpistatusFieldInstrmissMask) != 0
 }
 
-// SetInstrmiss Last instruction missed (dropped), as the previous has not finished running
-func (r *RegisterSbpistatusType) SetInstrmiss(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSbpistatusFieldInstrmissMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSbpistatusFieldInstrmissMask)
-	}
+// ClearInstrmiss Last instruction missed (dropped), as the previous has not finished running
+//
+// ClearInstrmiss clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSbpistatusType) ClearInstrmiss() {
+	volatile.StoreUint32((*uint32)(r), RegisterSbpistatusFieldInstrmissMask)
 }
 
 const (
@@ -5073,14 +5073,18 @@ func (r *RegisterDbgType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDbgType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDbgType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDbgType) HasBits(mask uint32) bool {
@@ -5118,13 +5122,11 @@ func (r *RegisterDbgType) GetRoscupseen() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDbgFieldRoscupseenMask) != 0
 }
 
-// SetRoscupseen Ring oscillator was seen up and running
-func (r *RegisterDbgType) SetRoscupseen(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDbgFieldRoscupseenMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDbgFieldRoscupseenMask)
-	}
+// ClearRoscupseen Ring oscillator was seen up and running
+//
+// ClearRoscupseen clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDbgType) ClearRoscupseen() {
+	volatile.StoreUint32((*uint32)(r), RegisterDbgFieldRoscupseenMask)
 }
 
 const (
@@ -5168,14 +5170,18 @@ func (r *RegisterBistType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterBistType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fff0000)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterBistType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fff0000)&^mask)
 }
 
 func (r *RegisterBistType) HasBits(mask uint32) bool {
@@ -5205,7 +5211,7 @@ func (r *RegisterBistType) GetCntmax() uint16 {
 
 // SetCntmax The cnt_fail flag will be set if the number of leaky locations exceeds this number
 func (r *RegisterBistType) SetCntmax(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterBistFieldCntmaxMask)|(uint32(value)<<RegisterBistFieldCntmaxShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x10000000)|(uint32(value)<<RegisterBistFieldCntmaxShift))
 }
 
 const (
@@ -5221,9 +5227,9 @@ func (r *RegisterBistType) GetCntena() bool {
 // SetCntena Enable the counter before the BIST function is initiated
 func (r *RegisterBistType) SetCntena(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBistFieldCntenaMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfff0000)|RegisterBistFieldCntenaMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBistFieldCntenaMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfff0000)&^RegisterBistFieldCntenaMask)
 	}
 }
 
@@ -5238,12 +5244,10 @@ func (r *RegisterBistType) GetCntclr() bool {
 }
 
 // SetCntclr Clear counter before use
-func (r *RegisterBistType) SetCntclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBistFieldCntclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBistFieldCntclrMask)
-	}
+//
+// SetCntclr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBistType) SetCntclr() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fff0000)|RegisterBistFieldCntclrMask)
 }
 
 const (
@@ -5924,14 +5928,18 @@ func (r *RegisterBootdisType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterBootdisType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterBootdisType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2)&^mask)
 }
 
 func (r *RegisterBootdisType) HasBits(mask uint32) bool {
@@ -5949,13 +5957,11 @@ func (r *RegisterBootdisType) GetNow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterBootdisFieldNowMask) != 0
 }
 
-// SetNow When the core is powered down, the current value of BOOTDIS_NEXT is OR'd into BOOTDIS_NOW, and BOOTDIS_NEXT is cleared. The bootrom checks this flag before reading the boot scratch registers. If it is set, the bootrom clears it, and ignores the BOOT registers. This prevents Secure software from diverting the boot path before a bootloader has had the chance to soft lock OTP pages containing sensitive data.
-func (r *RegisterBootdisType) SetNow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBootdisFieldNowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBootdisFieldNowMask)
-	}
+// ClearNow When the core is powered down, the current value of BOOTDIS_NEXT is OR'd into BOOTDIS_NOW, and BOOTDIS_NEXT is cleared. The bootrom checks this flag before reading the boot scratch registers. If it is set, the bootrom clears it, and ignores the BOOT registers. This prevents Secure software from diverting the boot path before a bootloader has had the chance to soft lock OTP pages containing sensitive data.
+//
+// ClearNow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBootdisType) ClearNow() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2)|RegisterBootdisFieldNowMask)
 }
 
 const (
@@ -5971,9 +5977,9 @@ func (r *RegisterBootdisType) GetNext() bool {
 // SetNext This flag always ORs writes into its current contents. It can be set but not cleared by software. The BOOTDIS_NEXT bit is OR'd into the BOOTDIS_NOW bit when the core is powered down. Simultaneously, the BOOTDIS_NEXT bit is cleared. Setting this bit means that the boot scratch registers will be ignored following the next core power down. This flag should be set by an early boot stage that has soft-locked OTP pages, to prevent later stages from unlocking it via watchdog reset.
 func (r *RegisterBootdisType) SetNext(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBootdisFieldNextMask)
+		volatile.StoreUint32((*uint32)(r), RegisterBootdisFieldNextMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBootdisFieldNextMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -5988,14 +5994,18 @@ func (r *RegisterIntrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrType) HasBits(mask uint32) bool {
@@ -6021,12 +6031,9 @@ func (r *RegisterIntrType) GetSbpiwrfail() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldSbpiwrfailMask) != 0
 }
 
-func (r *RegisterIntrType) SetSbpiwrfail(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldSbpiwrfailMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldSbpiwrfailMask)
-	}
+// ClearSbpiwrfail clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearSbpiwrfail() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldSbpiwrfailMask)
 }
 
 const (
@@ -6038,12 +6045,9 @@ func (r *RegisterIntrType) GetApbdctrlfail() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldApbdctrlfailMask) != 0
 }
 
-func (r *RegisterIntrType) SetApbdctrlfail(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldApbdctrlfailMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldApbdctrlfailMask)
-	}
+// ClearApbdctrlfail clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearApbdctrlfail() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldApbdctrlfailMask)
 }
 
 const (
@@ -6055,12 +6059,9 @@ func (r *RegisterIntrType) GetApbrdsecfail() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldApbrdsecfailMask) != 0
 }
 
-func (r *RegisterIntrType) SetApbrdsecfail(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldApbrdsecfailMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldApbrdsecfailMask)
-	}
+// ClearApbrdsecfail clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearApbrdsecfail() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldApbrdsecfailMask)
 }
 
 const (
@@ -6072,12 +6073,9 @@ func (r *RegisterIntrType) GetApbrdnsecfail() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldApbrdnsecfailMask) != 0
 }
 
-func (r *RegisterIntrType) SetApbrdnsecfail(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldApbrdnsecfailMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldApbrdnsecfailMask)
-	}
+// ClearApbrdnsecfail clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearApbrdnsecfail() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldApbrdnsecfailMask)
 }
 
 // RegisterInteType Interrupt Enable

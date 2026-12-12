@@ -24,19 +24,19 @@ def RSAPeripheral : PeripheralType<"RSA", "RSA (Rivest Shamir Adleman) Accelerat
       Field<"QUERY_CLEAN", 0, 1, Read, "query clean">,
     ], "RSA query clean register">,
     Register<"SET_START_MODEXP", 0x80c, 32, [
-      Field<"SET_START_MODEXP", 0, 1, Write, "start modular exponentiation">,
+      Field<"SET_START_MODEXP", 0, 1, WriteOneToSet, "start modular exponentiation">,
     ], "RSA modular exponentiation trigger register.">,
     Register<"SET_START_MODMULT", 0x810, 32, [
-      Field<"SET_START_MODMULT", 0, 1, Write, "start modular multiplication">,
+      Field<"SET_START_MODMULT", 0, 1, WriteOneToSet, "start modular multiplication">,
     ], "RSA modular multiplication trigger register.">,
     Register<"SET_START_MULT", 0x814, 32, [
-      Field<"SET_START_MULT", 0, 1, Write, "start multiplicaiton">,
+      Field<"SET_START_MULT", 0, 1, WriteOneToSet, "start multiplicaiton">,
     ], "RSA normal multiplication trigger register.">,
     Register<"QUERY_IDLE", 0x818, 32, [
       Field<"QUERY_IDLE", 0, 1, Read, "query rsa idle. 1'b0: busy, 1'b1: idle">,
     ], "RSA query idle register">,
     Register<"INT_CLR", 0x81c, 32, [
-      Field<"CLEAR_INTERRUPT", 0, 1, Write, "set this bit to clear RSA interrupt.">,
+      Field<"CLEAR_INTERRUPT", 0, 1, WriteOneToClear, "set this bit to clear RSA interrupt.">,
     ], "RSA interrupt clear register">,
     Register<"CONSTANT_TIME", 0x820, 32, [
       Field<"CONSTANT_TIME", 0, 1, ReadWrite, "Configure this bit to 0 for acceleration. 0: with acceleration, 1: without acceleration(defalut).">,

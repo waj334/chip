@@ -12,13 +12,13 @@ def PMPeripheral : PeripheralType<"PM", "Power Manager"> {
       Field<"SLEEPMODE", 0, 3, ReadWrite, "Sleep Mode", [ Enum<"IDLE", 2, "CPU, AHBx, and APBx clocks are OFF">, Enum<"STANDBY", 4, "All Clocks are OFF">, Enum<"HIBERNATE", 5, "Backup domain is ON as well as some PDRAMs">, Enum<"BACKUP", 6, "Only Backup domain is powered ON">, Enum<"OFF", 7, "All power domains are powered OFF"> ]>,
     ], "Sleep Configuration">,
     Register<"INTENCLR", 0x4, 8, [
-      Field<"SLEEPRDY", 0, 1, ReadWrite, "Sleep Mode Entry Ready Enable">,
+      Field<"SLEEPRDY", 0, 1, ReadWriteOneToClear, "Sleep Mode Entry Ready Enable">,
     ], "Interrupt Enable Clear">,
     Register<"INTENSET", 0x5, 8, [
-      Field<"SLEEPRDY", 0, 1, ReadWrite, "Sleep Mode Entry Ready Enable">,
+      Field<"SLEEPRDY", 0, 1, ReadWriteOneToSet, "Sleep Mode Entry Ready Enable">,
     ], "Interrupt Enable Set">,
     Register<"INTFLAG", 0x6, 8, [
-      Field<"SLEEPRDY", 0, 1, ReadWrite, "Sleep Mode Entry Ready">,
+      Field<"SLEEPRDY", 0, 1, ReadWriteOneToClear, "Sleep Mode Entry Ready">,
     ], "Interrupt Flag Status and Clear">,
     Register<"STDBYCFG", 0x8, 8, [
       Field<"RAMCFG", 0, 2, ReadWrite, "Ram Configuration", [ Enum<"RET", 0, "All the system RAM is retained">, Enum<"PARTIAL", 1, "Only the first 32Kbytes of the system RAM is retained">, Enum<"OFF", 2, "All the system RAM is turned OFF"> ]>,

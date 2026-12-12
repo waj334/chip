@@ -286,14 +286,18 @@ func (r *RegisterCtrl1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrl1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrl1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3)&^mask)
 }
 
 func (r *RegisterCtrl1Type) HasBits(mask uint32) bool {
@@ -313,7 +317,7 @@ func (r *RegisterCtrl1Type) GetClkmode() uint8 {
 
 // SetClkmode SPI clock mode bits. 0: SPI clock is off when CS inactive 1: SPI clock is delayed one cycle after CS inactive 2: SPI clock is delayed two cycles after CS inactive 3: SPI clock is alwasy on.
 func (r *RegisterCtrl1Type) SetClkmode(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrl1FieldClkmodeMask)|(uint32(value)<<RegisterCtrl1FieldClkmodeShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterCtrl1FieldClkmodeShift))
 }
 
 const (
@@ -322,12 +326,10 @@ const (
 )
 
 // SetRxfiforst SPI0 RX FIFO reset signal.
-func (r *RegisterCtrl1Type) SetRxfiforst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrl1FieldRxfiforstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrl1FieldRxfiforstMask)
-	}
+//
+// SetRxfiforst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrl1Type) SetRxfiforst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3)|RegisterCtrl1FieldRxfiforstMask)
 }
 
 // RegisterCtrl2Type SPI0 control2 register.
@@ -341,14 +343,18 @@ func (r *RegisterCtrl2Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrl2Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e0003ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrl2Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e0003ff)&^mask)
 }
 
 func (r *RegisterCtrl2Type) HasBits(mask uint32) bool {
@@ -368,7 +374,7 @@ func (r *RegisterCtrl2Type) GetCssetuptime() uint8 {
 
 // SetCssetuptime (cycles-1) of prepare phase by spi clock this bits are combined with spi_mem_cs_setup bit.
 func (r *RegisterCtrl2Type) SetCssetuptime(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrl2FieldCssetuptimeMask)|(uint32(value)<<RegisterCtrl2FieldCssetuptimeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e0003e0)|(uint32(value)<<RegisterCtrl2FieldCssetuptimeShift))
 }
 
 const (
@@ -383,7 +389,7 @@ func (r *RegisterCtrl2Type) GetCsholdtime() uint8 {
 
 // SetCsholdtime Spi cs signal is delayed to inactive by spi clock this bits are combined with spi_mem_cs_hold bit.
 func (r *RegisterCtrl2Type) SetCsholdtime(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrl2FieldCsholdtimeMask)|(uint32(value)<<RegisterCtrl2FieldCsholdtimeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e00001f)|(uint32(value)<<RegisterCtrl2FieldCsholdtimeShift))
 }
 
 const (
@@ -398,7 +404,7 @@ func (r *RegisterCtrl2Type) GetCsholddelay() uint8 {
 
 // SetCsholddelay These bits are used to set the minimum CS high time tSHSL between SPI burst transfer when accesses to flash. tSHSL is (SPI_MEM_CS_HOLD_DELAY[5:0] + 1) MSPI core clock cycles.
 func (r *RegisterCtrl2Type) SetCsholddelay(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrl2FieldCsholddelayMask)|(uint32(value)<<RegisterCtrl2FieldCsholddelayShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff)|(uint32(value)<<RegisterCtrl2FieldCsholddelayShift))
 }
 
 const (
@@ -407,12 +413,10 @@ const (
 )
 
 // SetSyncreset The FSM will be reset.
-func (r *RegisterCtrl2Type) SetSyncreset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrl2FieldSyncresetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrl2FieldSyncresetMask)
-	}
+//
+// SetSyncreset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrl2Type) SetSyncreset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e0003ff)|RegisterCtrl2FieldSyncresetMask)
 }
 
 // RegisterClockType SPI clock division control register.

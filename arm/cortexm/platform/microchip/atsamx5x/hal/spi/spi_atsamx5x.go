@@ -148,7 +148,7 @@ func (s *SPI) Configure(config Config) error {
 	s.SetEnabled(true)
 
 	inst := spim.Instances[s.SERCOM]
-	inst.Ctrla.SetSwrst(true)
+	inst.Ctrla.SetSwrst()
 	for inst.Syncbusy.GetSwrst() {
 	}
 

@@ -112,14 +112,18 @@ func (r *RegisterCtrlType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrlType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrlType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)&^mask)
 }
 
 func (r *RegisterCtrlType) HasBits(mask uint32) bool {
@@ -139,7 +143,7 @@ func (r *RegisterCtrlType) GetSmenable() uint8 {
 
 // SetSmenable Enable/disable each of the four state machines by writing 1/0 to each of these four bits. When disabled, a state machine will cease executing instructions, except those written directly to SMx_INSTR by the system. Multiple bits can be set/cleared at once to run/halt multiple state machines simultaneously.
 func (r *RegisterCtrlType) SetSmenable(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldSmenableMask)|(uint32(value)<<RegisterCtrlFieldSmenableShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterCtrlFieldSmenableShift))
 }
 
 const (
@@ -153,8 +157,10 @@ func (r *RegisterCtrlType) GetSmrestart() uint8 {
 }
 
 // SetSmrestart Write 1 to instantly clear internal SM state which may be otherwise difficult to access and will affect future execution. Specifically, the following are cleared: input and output shift counters; the contents of the input shift register; the delay counter; the waiting-on-IRQ state; any stalled instruction written to SMx_INSTR or run by OUT/MOV EXEC; any pin write left asserted due to OUT_STICKY. The program counter, the contents of the output shift register and the X/Y scratch registers are not affected.
-func (r *RegisterCtrlType) SetSmrestart(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldSmrestartMask)|(uint32(value)<<RegisterCtrlFieldSmrestartShift))
+//
+// SetSmrestart sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCtrlType) SetSmrestart(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|((uint32(bits)<<RegisterCtrlFieldSmrestartShift)&RegisterCtrlFieldSmrestartMask))
 }
 
 const (
@@ -168,8 +174,10 @@ func (r *RegisterCtrlType) GetClkdivrestart() uint8 {
 }
 
 // SetClkdivrestart Restart a state machine's clock divider from an initial phase of 0. Clock dividers are free-running, so once started, their output (including fractional jitter) is completely determined by the integer/fractional divisor configured in SMx_CLKDIV. This means that, if multiple clock dividers with the same divisor are restarted simultaneously, by writing multiple 1 bits to this field, the execution clocks of those state machines will run in precise lockstep. Note that setting/clearing SM_ENABLE does not stop the clock divider from running, so once multiple state machines' clocks are synchronised, it is safe to disable/reenable a state machine, whilst keeping the clock dividers in sync. Note also that CLKDIV_RESTART can be written to whilst the state machine is running, and this is useful to resynchronise clock dividers after the divisors (SMx_CLKDIV) have been changed on-the-fly.
-func (r *RegisterCtrlType) SetClkdivrestart(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldClkdivrestartMask)|(uint32(value)<<RegisterCtrlFieldClkdivrestartShift))
+//
+// SetClkdivrestart sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCtrlType) SetClkdivrestart(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|((uint32(bits)<<RegisterCtrlFieldClkdivrestartShift)&RegisterCtrlFieldClkdivrestartMask))
 }
 
 // RegisterFstatType FIFO status register
@@ -249,14 +257,18 @@ func (r *RegisterFdebugType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterFdebugType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterFdebugType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterFdebugType) HasBits(mask uint32) bool {
@@ -274,9 +286,11 @@ func (r *RegisterFdebugType) GetRxstall() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterFdebugFieldRxstallMask) >> RegisterFdebugFieldRxstallShift)
 }
 
-// SetRxstall State machine has stalled on full RX FIFO during a blocking PUSH, or an IN with autopush enabled. This flag is also set when a nonblocking PUSH to a full FIFO took place, in which case the state machine has dropped data. Write 1 to clear.
-func (r *RegisterFdebugType) SetRxstall(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterFdebugFieldRxstallMask)|(uint32(value)<<RegisterFdebugFieldRxstallShift))
+// ClearRxstall State machine has stalled on full RX FIFO during a blocking PUSH, or an IN with autopush enabled. This flag is also set when a nonblocking PUSH to a full FIFO took place, in which case the state machine has dropped data. Write 1 to clear.
+//
+// ClearRxstall clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterFdebugType) ClearRxstall(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterFdebugFieldRxstallShift) & RegisterFdebugFieldRxstallMask))
 }
 
 const (
@@ -289,9 +303,11 @@ func (r *RegisterFdebugType) GetRxunder() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterFdebugFieldRxunderMask) >> RegisterFdebugFieldRxunderShift)
 }
 
-// SetRxunder RX FIFO underflow (i.e. read-on-empty by the system) has occurred. Write 1 to clear. Note that read-on-empty does not perturb the state of the FIFO in any way, but the data returned by reading from an empty FIFO is undefined, so this flag generally only becomes set due to some kind of software error.
-func (r *RegisterFdebugType) SetRxunder(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterFdebugFieldRxunderMask)|(uint32(value)<<RegisterFdebugFieldRxunderShift))
+// ClearRxunder RX FIFO underflow (i.e. read-on-empty by the system) has occurred. Write 1 to clear. Note that read-on-empty does not perturb the state of the FIFO in any way, but the data returned by reading from an empty FIFO is undefined, so this flag generally only becomes set due to some kind of software error.
+//
+// ClearRxunder clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterFdebugType) ClearRxunder(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterFdebugFieldRxunderShift) & RegisterFdebugFieldRxunderMask))
 }
 
 const (
@@ -304,9 +320,11 @@ func (r *RegisterFdebugType) GetTxover() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterFdebugFieldTxoverMask) >> RegisterFdebugFieldTxoverShift)
 }
 
-// SetTxover TX FIFO overflow (i.e. write-on-full by the system) has occurred. Write 1 to clear. Note that write-on-full does not alter the state or contents of the FIFO in any way, but the data that the system attempted to write is dropped, so if this flag is set, your software has quite likely dropped some data on the floor.
-func (r *RegisterFdebugType) SetTxover(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterFdebugFieldTxoverMask)|(uint32(value)<<RegisterFdebugFieldTxoverShift))
+// ClearTxover TX FIFO overflow (i.e. write-on-full by the system) has occurred. Write 1 to clear. Note that write-on-full does not alter the state or contents of the FIFO in any way, but the data that the system attempted to write is dropped, so if this flag is set, your software has quite likely dropped some data on the floor.
+//
+// ClearTxover clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterFdebugType) ClearTxover(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterFdebugFieldTxoverShift) & RegisterFdebugFieldTxoverMask))
 }
 
 const (
@@ -319,9 +337,11 @@ func (r *RegisterFdebugType) GetTxstall() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterFdebugFieldTxstallMask) >> RegisterFdebugFieldTxstallShift)
 }
 
-// SetTxstall State machine has stalled on empty TX FIFO during a blocking PULL, or an OUT with autopull enabled. Write 1 to clear.
-func (r *RegisterFdebugType) SetTxstall(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterFdebugFieldTxstallMask)|(uint32(value)<<RegisterFdebugFieldTxstallShift))
+// ClearTxstall State machine has stalled on empty TX FIFO during a blocking PULL, or an OUT with autopull enabled. Write 1 to clear.
+//
+// ClearTxstall clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterFdebugType) ClearTxstall(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterFdebugFieldTxstallShift) & RegisterFdebugFieldTxstallMask))
 }
 
 // RegisterFlevelType FIFO levels
@@ -713,14 +733,18 @@ func (r *RegisterIrqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIrqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIrqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIrqType) HasBits(mask uint32) bool {
@@ -737,8 +761,9 @@ func (r *RegisterIrqType) GetIrq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterIrqFieldIrqMask) >> RegisterIrqFieldIrqShift)
 }
 
-func (r *RegisterIrqType) SetIrq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIrqFieldIrqMask)|(uint32(value)<<RegisterIrqFieldIrqShift))
+// ClearIrq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIrqType) ClearIrq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterIrqFieldIrqShift) & RegisterIrqFieldIrqMask))
 }
 
 // RegisterIrqforceType Writing a 1 to each of these bits will forcibly assert the corresponding IRQ. Note this is different to the INTF register: writing here affects PIO internal state. INTF just asserts the processor-facing IRQ signal for testing ISRs, and is not visible to the state machines.

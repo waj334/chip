@@ -63,8 +63,16 @@ func (a ADC) Configure(config Config) error {
 
 	mutex[a].Lock()
 	if instance.Cr.GetAden() {
-		// Disable the instance.
-		instance.Cr.SetAden(false)
+		// Disable the instance. Writing 0 to ADEN does nothing: ADDIS
+		// disables the ADC, and the hardware then clears ADEN. ADDIS
+		// is ignored while a conversion is ongoing, so stop it first.
+		if instance.Cr.GetAdstart() {
+			instance.Cr.SetAdstp()
+			for instance.Cr.GetAdstart() {
+				runtime.Gosched()
+			}
+		}
+		instance.Cr.SetAddis()
 		for instance.Cr.GetAden() {
 			runtime.Gosched()
 		}
@@ -84,7 +92,7 @@ func (a ADC) Configure(config Config) error {
 		instance.Cr.SetDeeppwd(false)
 
 		// Start ADC calibration
-		instance.Cr.SetAdcal(true)
+		instance.Cr.SetAdcal()
 		for instance.Cr.GetAdcal() {
 			runtime.Gosched()
 		}
@@ -124,7 +132,7 @@ func (a ADC) Configure(config Config) error {
 		instance.Pcsel.SetPcsel(0xF_FFFF)
 
 		// Enable the ADC and then wait for it to become ready.
-		instance.Cr.SetAden(true)
+		instance.Cr.SetAden()
 		for !instance.Isr.GetAdrdy() {
 			runtime.Gosched()
 		}
@@ -158,7 +166,7 @@ func (a ADC) ReadRaw(channel int) (uint32, error) {
 	}
 
 	instance.Sqr1.SetSq1(uint8(channel))
-	instance.Cr.SetAdstart(true)
+	instance.Cr.SetAdstart()
 	for !instance.Isr.GetEoc() {
 		// Yield to another goroutine while waiting on the conversion to complete.
 		runtime.Gosched()

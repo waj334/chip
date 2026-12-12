@@ -23,7 +23,7 @@ def RTCPeripheral : PeripheralType<"RTC", "Register block to control RTC"> {
     Register<"CTRL", 0xc, 32, [
       Field<"RTC_ENABLE", 0, 1, ReadWrite, "Enable RTC">,
       Field<"RTC_ACTIVE", 1, 1, Read, "RTC enabled (running)">,
-      Field<"LOAD", 4, 1, ReadWrite, "Load RTC">,
+      Field<"LOAD", 4, 1, ReadWriteOneToSet, "Load RTC">,
       Field<"FORCE_NOTLEAPYEAR", 8, 1, ReadWrite, "If set, leapyear is forced off. Useful for years divisible by 100 but not by 400">,
     ], "RTC Control and status">,
     Register<"IRQ_SETUP_0", 0x10, 32, [
@@ -52,10 +52,10 @@ def RTCPeripheral : PeripheralType<"RTC", "Register block to control RTC"> {
       Field<"YEAR", 12, 12, Read, "Year">,
     ], "RTC register 1.">,
     Register<"RTC_0", 0x1c, 32, [
-      Field<"SEC", 0, 6, Read, "Seconds">,
-      Field<"MIN", 8, 6, Read, "Minutes">,
-      Field<"HOUR", 16, 5, Read, "Hours">,
-      Field<"DOTW", 24, 3, Read, "Day of the week">,
+      Field<"SEC", 0, 6, ReadClear, "Seconds">,
+      Field<"MIN", 8, 6, ReadClear, "Minutes">,
+      Field<"HOUR", 16, 5, ReadClear, "Hours">,
+      Field<"DOTW", 24, 3, ReadClear, "Day of the week">,
     ], "RTC register 0 Read this before RTC 1!">,
     Register<"INTR", 0x20, 32, [
       Field<"RTC", 0, 1, Read>,

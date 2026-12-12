@@ -29,14 +29,18 @@ func (r *RegisterCrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f6f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f6f)&^mask)
 }
 
 func (r *RegisterCrType) HasBits(mask uint32) bool {
@@ -57,9 +61,9 @@ func (r *RegisterCrType) GetSyncokie() bool {
 // SetSyncokie SYNC event OK interrupt enable
 func (r *RegisterCrType) SetSyncokie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldSyncokieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f6e)|RegisterCrFieldSyncokieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldSyncokieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f6e)&^RegisterCrFieldSyncokieMask)
 	}
 }
 
@@ -76,9 +80,9 @@ func (r *RegisterCrType) GetSyncwarnie() bool {
 // SetSyncwarnie SYNC warning interrupt enable
 func (r *RegisterCrType) SetSyncwarnie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldSyncwarnieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f6d)|RegisterCrFieldSyncwarnieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldSyncwarnieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f6d)&^RegisterCrFieldSyncwarnieMask)
 	}
 }
 
@@ -95,9 +99,9 @@ func (r *RegisterCrType) GetErrie() bool {
 // SetErrie Synchronization or trimming error interrupt enable
 func (r *RegisterCrType) SetErrie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldErrieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f6b)|RegisterCrFieldErrieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldErrieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f6b)&^RegisterCrFieldErrieMask)
 	}
 }
 
@@ -114,9 +118,9 @@ func (r *RegisterCrType) GetEsyncie() bool {
 // SetEsyncie Expected SYNC interrupt enable
 func (r *RegisterCrType) SetEsyncie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldEsyncieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f67)|RegisterCrFieldEsyncieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldEsyncieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f67)&^RegisterCrFieldEsyncieMask)
 	}
 }
 
@@ -133,9 +137,9 @@ func (r *RegisterCrType) GetCen() bool {
 // SetCen Frequency error counter enable This bit enables the oscillator clock for the frequency error counter. When this bit is set, the CRS_CFGR register is write-protected and cannot be modified.
 func (r *RegisterCrType) SetCen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldCenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f4f)|RegisterCrFieldCenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldCenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f4f)&^RegisterCrFieldCenMask)
 	}
 }
 
@@ -152,9 +156,9 @@ func (r *RegisterCrType) GetAutotrimen() bool {
 // SetAutotrimen Automatic trimming enable This bit enables the automatic hardware adjustment of TRIM bits according to the measured frequency error between two SYNC events. If this bit is set, the TRIM bits are read-only. The TRIM value can be adjusted by hardware by one or two steps at a time, depending on the measured frequency error value. Refer to Section7.3.4: Frequency error evaluation and automatic trimming for more details.
 func (r *RegisterCrType) SetAutotrimen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldAutotrimenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f2f)|RegisterCrFieldAutotrimenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldAutotrimenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f2f)&^RegisterCrFieldAutotrimenMask)
 	}
 }
 
@@ -163,9 +167,11 @@ const (
 	RegisterCrFieldSwsyncMask  = 0x80
 )
 
-// GetSwsync Generate software SYNC event This bit is set by software in order to generate a software SYNC event. It is automatically cleared by hardware.
-func (r *RegisterCrType) GetSwsync() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCrFieldSwsyncMask) != 0
+// SetSwsync Generate software SYNC event This bit is set by software in order to generate a software SYNC event. It is automatically cleared by hardware.
+//
+// SetSwsync sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCrType) SetSwsync() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f6f)|RegisterCrFieldSwsyncMask)
 }
 
 const (
@@ -180,7 +186,7 @@ func (r *RegisterCrType) GetTrim() uint8 {
 
 // SetTrim HSI48 oscillator smooth trimming These bits provide a user-programmable trimming value to the HSI48 oscillator. They can be programmed to adjust to variations in voltage and temperature that influence the frequency of the HSI48. The default value is 32, which corresponds to the middle of the trimming interval. The trimming step is around 67 kHz between two consecutive TRIM steps. A higher TRIM value corresponds to a higher output frequency. When the AUTOTRIMEN bit is set, this field is controlled by hardware and is read-only.
 func (r *RegisterCrType) SetTrim(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldTrimMask)|(uint32(value)<<RegisterCrFieldTrimShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x6f)|(uint32(value)<<RegisterCrFieldTrimShift))
 }
 
 // RegisterCfgrType This register can be written only when the frequency error counter is disabled (CEN bit is cleared in CRS_CR). When the counter is enabled, this register is write-protected.
@@ -492,14 +498,18 @@ func (r *RegisterIcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIcrType) HasBits(mask uint32) bool {
@@ -512,18 +522,11 @@ const (
 	RegisterIcrFieldSyncokcMask  = 0x1
 )
 
-// GetSyncokc SYNC event OK clear flag Writing 1 to this bit clears the SYNCOKF flag in the CRS_ISR register.
-func (r *RegisterIcrType) GetSyncokc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldSyncokcMask) != 0
-}
-
-// SetSyncokc SYNC event OK clear flag Writing 1 to this bit clears the SYNCOKF flag in the CRS_ISR register.
-func (r *RegisterIcrType) SetSyncokc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldSyncokcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldSyncokcMask)
-	}
+// ClearSyncokc SYNC event OK clear flag Writing 1 to this bit clears the SYNCOKF flag in the CRS_ISR register.
+//
+// ClearSyncokc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearSyncokc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldSyncokcMask)
 }
 
 const (
@@ -531,18 +534,11 @@ const (
 	RegisterIcrFieldSyncwarncMask  = 0x2
 )
 
-// GetSyncwarnc SYNC warning clear flag Writing 1 to this bit clears the SYNCWARNF flag in the CRS_ISR register.
-func (r *RegisterIcrType) GetSyncwarnc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldSyncwarncMask) != 0
-}
-
-// SetSyncwarnc SYNC warning clear flag Writing 1 to this bit clears the SYNCWARNF flag in the CRS_ISR register.
-func (r *RegisterIcrType) SetSyncwarnc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldSyncwarncMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldSyncwarncMask)
-	}
+// ClearSyncwarnc SYNC warning clear flag Writing 1 to this bit clears the SYNCWARNF flag in the CRS_ISR register.
+//
+// ClearSyncwarnc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearSyncwarnc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldSyncwarncMask)
 }
 
 const (
@@ -550,18 +546,11 @@ const (
 	RegisterIcrFieldErrcMask  = 0x4
 )
 
-// GetErrc Error clear flag Writing 1 to this bit clears TRIMOVF, SYNCMISS and SYNCERR bits and consequently also the ERRF flag in the CRS_ISR register.
-func (r *RegisterIcrType) GetErrc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldErrcMask) != 0
-}
-
-// SetErrc Error clear flag Writing 1 to this bit clears TRIMOVF, SYNCMISS and SYNCERR bits and consequently also the ERRF flag in the CRS_ISR register.
-func (r *RegisterIcrType) SetErrc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldErrcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldErrcMask)
-	}
+// ClearErrc Error clear flag Writing 1 to this bit clears TRIMOVF, SYNCMISS and SYNCERR bits and consequently also the ERRF flag in the CRS_ISR register.
+//
+// ClearErrc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearErrc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldErrcMask)
 }
 
 const (
@@ -569,16 +558,9 @@ const (
 	RegisterIcrFieldEsynccMask  = 0x8
 )
 
-// GetEsyncc Expected SYNC clear flag Writing 1 to this bit clears the ESYNCF flag in the CRS_ISR register.
-func (r *RegisterIcrType) GetEsyncc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldEsynccMask) != 0
-}
-
-// SetEsyncc Expected SYNC clear flag Writing 1 to this bit clears the ESYNCF flag in the CRS_ISR register.
-func (r *RegisterIcrType) SetEsyncc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldEsynccMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldEsynccMask)
-	}
+// ClearEsyncc Expected SYNC clear flag Writing 1 to this bit clears the ESYNCF flag in the CRS_ISR register.
+//
+// ClearEsyncc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearEsyncc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldEsynccMask)
 }

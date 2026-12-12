@@ -99,14 +99,18 @@ func (r *RegisterStatusType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterStatusType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterStatusType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterStatusType) HasBits(mask uint32) bool {
@@ -151,13 +155,11 @@ func (r *RegisterStatusType) GetBadwrite() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterStatusFieldBadwriteMask) != 0
 }
 
-// SetBadwrite An invalid value has been written to CTRL_ENABLE or CTRL_FREQ_RANGE or DORMANT
-func (r *RegisterStatusType) SetBadwrite(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterStatusFieldBadwriteMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterStatusFieldBadwriteMask)
-	}
+// ClearBadwrite An invalid value has been written to CTRL_ENABLE or CTRL_FREQ_RANGE or DORMANT
+//
+// ClearBadwrite clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterStatusType) ClearBadwrite() {
+	volatile.StoreUint32((*uint32)(r), RegisterStatusFieldBadwriteMask)
 }
 
 const (

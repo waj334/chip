@@ -8156,14 +8156,18 @@ func (r *RegisterIntr0Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntr0Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntr0Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntr0Type) HasBits(mask uint32) bool {
@@ -8198,12 +8202,9 @@ func (r *RegisterIntr0Type) GetGpio0edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio0edgelowMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio0edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio0edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio0edgelowMask)
-	}
+// ClearGpio0edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio0edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio0edgelowMask)
 }
 
 const (
@@ -8215,12 +8216,9 @@ func (r *RegisterIntr0Type) GetGpio0edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio0edgehighMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio0edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio0edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio0edgehighMask)
-	}
+// ClearGpio0edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio0edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio0edgehighMask)
 }
 
 const (
@@ -8250,12 +8248,9 @@ func (r *RegisterIntr0Type) GetGpio1edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio1edgelowMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio1edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio1edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio1edgelowMask)
-	}
+// ClearGpio1edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio1edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio1edgelowMask)
 }
 
 const (
@@ -8267,12 +8262,9 @@ func (r *RegisterIntr0Type) GetGpio1edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio1edgehighMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio1edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio1edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio1edgehighMask)
-	}
+// ClearGpio1edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio1edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio1edgehighMask)
 }
 
 const (
@@ -8302,12 +8294,9 @@ func (r *RegisterIntr0Type) GetGpio2edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio2edgelowMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio2edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio2edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio2edgelowMask)
-	}
+// ClearGpio2edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio2edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio2edgelowMask)
 }
 
 const (
@@ -8319,12 +8308,9 @@ func (r *RegisterIntr0Type) GetGpio2edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio2edgehighMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio2edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio2edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio2edgehighMask)
-	}
+// ClearGpio2edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio2edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio2edgehighMask)
 }
 
 const (
@@ -8354,12 +8340,9 @@ func (r *RegisterIntr0Type) GetGpio3edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio3edgelowMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio3edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio3edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio3edgelowMask)
-	}
+// ClearGpio3edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio3edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio3edgelowMask)
 }
 
 const (
@@ -8371,12 +8354,9 @@ func (r *RegisterIntr0Type) GetGpio3edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio3edgehighMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio3edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio3edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio3edgehighMask)
-	}
+// ClearGpio3edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio3edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio3edgehighMask)
 }
 
 const (
@@ -8406,12 +8386,9 @@ func (r *RegisterIntr0Type) GetGpio4edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio4edgelowMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio4edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio4edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio4edgelowMask)
-	}
+// ClearGpio4edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio4edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio4edgelowMask)
 }
 
 const (
@@ -8423,12 +8400,9 @@ func (r *RegisterIntr0Type) GetGpio4edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio4edgehighMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio4edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio4edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio4edgehighMask)
-	}
+// ClearGpio4edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio4edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio4edgehighMask)
 }
 
 const (
@@ -8458,12 +8432,9 @@ func (r *RegisterIntr0Type) GetGpio5edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio5edgelowMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio5edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio5edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio5edgelowMask)
-	}
+// ClearGpio5edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio5edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio5edgelowMask)
 }
 
 const (
@@ -8475,12 +8446,9 @@ func (r *RegisterIntr0Type) GetGpio5edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio5edgehighMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio5edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio5edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio5edgehighMask)
-	}
+// ClearGpio5edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio5edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio5edgehighMask)
 }
 
 const (
@@ -8510,12 +8478,9 @@ func (r *RegisterIntr0Type) GetGpio6edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio6edgelowMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio6edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio6edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio6edgelowMask)
-	}
+// ClearGpio6edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio6edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio6edgelowMask)
 }
 
 const (
@@ -8527,12 +8492,9 @@ func (r *RegisterIntr0Type) GetGpio6edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio6edgehighMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio6edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio6edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio6edgehighMask)
-	}
+// ClearGpio6edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio6edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio6edgehighMask)
 }
 
 const (
@@ -8562,12 +8524,9 @@ func (r *RegisterIntr0Type) GetGpio7edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio7edgelowMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio7edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio7edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio7edgelowMask)
-	}
+// ClearGpio7edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio7edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio7edgelowMask)
 }
 
 const (
@@ -8579,12 +8538,9 @@ func (r *RegisterIntr0Type) GetGpio7edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr0FieldGpio7edgehighMask) != 0
 }
 
-func (r *RegisterIntr0Type) SetGpio7edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr0FieldGpio7edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr0FieldGpio7edgehighMask)
-	}
+// ClearGpio7edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr0Type) ClearGpio7edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr0FieldGpio7edgehighMask)
 }
 
 // RegisterIntr1Type Raw Interrupts
@@ -8598,14 +8554,18 @@ func (r *RegisterIntr1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntr1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntr1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntr1Type) HasBits(mask uint32) bool {
@@ -8640,12 +8600,9 @@ func (r *RegisterIntr1Type) GetGpio8edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio8edgelowMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio8edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio8edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio8edgelowMask)
-	}
+// ClearGpio8edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio8edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio8edgelowMask)
 }
 
 const (
@@ -8657,12 +8614,9 @@ func (r *RegisterIntr1Type) GetGpio8edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio8edgehighMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio8edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio8edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio8edgehighMask)
-	}
+// ClearGpio8edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio8edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio8edgehighMask)
 }
 
 const (
@@ -8692,12 +8646,9 @@ func (r *RegisterIntr1Type) GetGpio9edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio9edgelowMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio9edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio9edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio9edgelowMask)
-	}
+// ClearGpio9edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio9edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio9edgelowMask)
 }
 
 const (
@@ -8709,12 +8660,9 @@ func (r *RegisterIntr1Type) GetGpio9edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio9edgehighMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio9edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio9edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio9edgehighMask)
-	}
+// ClearGpio9edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio9edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio9edgehighMask)
 }
 
 const (
@@ -8744,12 +8692,9 @@ func (r *RegisterIntr1Type) GetGpio10edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio10edgelowMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio10edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio10edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio10edgelowMask)
-	}
+// ClearGpio10edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio10edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio10edgelowMask)
 }
 
 const (
@@ -8761,12 +8706,9 @@ func (r *RegisterIntr1Type) GetGpio10edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio10edgehighMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio10edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio10edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio10edgehighMask)
-	}
+// ClearGpio10edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio10edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio10edgehighMask)
 }
 
 const (
@@ -8796,12 +8738,9 @@ func (r *RegisterIntr1Type) GetGpio11edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio11edgelowMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio11edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio11edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio11edgelowMask)
-	}
+// ClearGpio11edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio11edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio11edgelowMask)
 }
 
 const (
@@ -8813,12 +8752,9 @@ func (r *RegisterIntr1Type) GetGpio11edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio11edgehighMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio11edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio11edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio11edgehighMask)
-	}
+// ClearGpio11edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio11edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio11edgehighMask)
 }
 
 const (
@@ -8848,12 +8784,9 @@ func (r *RegisterIntr1Type) GetGpio12edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio12edgelowMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio12edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio12edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio12edgelowMask)
-	}
+// ClearGpio12edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio12edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio12edgelowMask)
 }
 
 const (
@@ -8865,12 +8798,9 @@ func (r *RegisterIntr1Type) GetGpio12edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio12edgehighMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio12edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio12edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio12edgehighMask)
-	}
+// ClearGpio12edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio12edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio12edgehighMask)
 }
 
 const (
@@ -8900,12 +8830,9 @@ func (r *RegisterIntr1Type) GetGpio13edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio13edgelowMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio13edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio13edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio13edgelowMask)
-	}
+// ClearGpio13edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio13edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio13edgelowMask)
 }
 
 const (
@@ -8917,12 +8844,9 @@ func (r *RegisterIntr1Type) GetGpio13edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio13edgehighMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio13edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio13edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio13edgehighMask)
-	}
+// ClearGpio13edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio13edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio13edgehighMask)
 }
 
 const (
@@ -8952,12 +8876,9 @@ func (r *RegisterIntr1Type) GetGpio14edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio14edgelowMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio14edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio14edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio14edgelowMask)
-	}
+// ClearGpio14edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio14edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio14edgelowMask)
 }
 
 const (
@@ -8969,12 +8890,9 @@ func (r *RegisterIntr1Type) GetGpio14edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio14edgehighMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio14edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio14edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio14edgehighMask)
-	}
+// ClearGpio14edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio14edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio14edgehighMask)
 }
 
 const (
@@ -9004,12 +8922,9 @@ func (r *RegisterIntr1Type) GetGpio15edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio15edgelowMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio15edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio15edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio15edgelowMask)
-	}
+// ClearGpio15edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio15edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio15edgelowMask)
 }
 
 const (
@@ -9021,12 +8936,9 @@ func (r *RegisterIntr1Type) GetGpio15edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr1FieldGpio15edgehighMask) != 0
 }
 
-func (r *RegisterIntr1Type) SetGpio15edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr1FieldGpio15edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr1FieldGpio15edgehighMask)
-	}
+// ClearGpio15edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr1Type) ClearGpio15edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr1FieldGpio15edgehighMask)
 }
 
 // RegisterIntr2Type Raw Interrupts
@@ -9040,14 +8952,18 @@ func (r *RegisterIntr2Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntr2Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntr2Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntr2Type) HasBits(mask uint32) bool {
@@ -9082,12 +8998,9 @@ func (r *RegisterIntr2Type) GetGpio16edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio16edgelowMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio16edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio16edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio16edgelowMask)
-	}
+// ClearGpio16edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio16edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio16edgelowMask)
 }
 
 const (
@@ -9099,12 +9012,9 @@ func (r *RegisterIntr2Type) GetGpio16edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio16edgehighMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio16edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio16edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio16edgehighMask)
-	}
+// ClearGpio16edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio16edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio16edgehighMask)
 }
 
 const (
@@ -9134,12 +9044,9 @@ func (r *RegisterIntr2Type) GetGpio17edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio17edgelowMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio17edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio17edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio17edgelowMask)
-	}
+// ClearGpio17edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio17edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio17edgelowMask)
 }
 
 const (
@@ -9151,12 +9058,9 @@ func (r *RegisterIntr2Type) GetGpio17edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio17edgehighMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio17edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio17edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio17edgehighMask)
-	}
+// ClearGpio17edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio17edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio17edgehighMask)
 }
 
 const (
@@ -9186,12 +9090,9 @@ func (r *RegisterIntr2Type) GetGpio18edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio18edgelowMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio18edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio18edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio18edgelowMask)
-	}
+// ClearGpio18edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio18edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio18edgelowMask)
 }
 
 const (
@@ -9203,12 +9104,9 @@ func (r *RegisterIntr2Type) GetGpio18edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio18edgehighMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio18edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio18edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio18edgehighMask)
-	}
+// ClearGpio18edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio18edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio18edgehighMask)
 }
 
 const (
@@ -9238,12 +9136,9 @@ func (r *RegisterIntr2Type) GetGpio19edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio19edgelowMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio19edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio19edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio19edgelowMask)
-	}
+// ClearGpio19edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio19edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio19edgelowMask)
 }
 
 const (
@@ -9255,12 +9150,9 @@ func (r *RegisterIntr2Type) GetGpio19edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio19edgehighMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio19edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio19edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio19edgehighMask)
-	}
+// ClearGpio19edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio19edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio19edgehighMask)
 }
 
 const (
@@ -9290,12 +9182,9 @@ func (r *RegisterIntr2Type) GetGpio20edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio20edgelowMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio20edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio20edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio20edgelowMask)
-	}
+// ClearGpio20edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio20edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio20edgelowMask)
 }
 
 const (
@@ -9307,12 +9196,9 @@ func (r *RegisterIntr2Type) GetGpio20edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio20edgehighMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio20edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio20edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio20edgehighMask)
-	}
+// ClearGpio20edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio20edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio20edgehighMask)
 }
 
 const (
@@ -9342,12 +9228,9 @@ func (r *RegisterIntr2Type) GetGpio21edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio21edgelowMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio21edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio21edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio21edgelowMask)
-	}
+// ClearGpio21edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio21edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio21edgelowMask)
 }
 
 const (
@@ -9359,12 +9242,9 @@ func (r *RegisterIntr2Type) GetGpio21edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio21edgehighMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio21edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio21edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio21edgehighMask)
-	}
+// ClearGpio21edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio21edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio21edgehighMask)
 }
 
 const (
@@ -9394,12 +9274,9 @@ func (r *RegisterIntr2Type) GetGpio22edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio22edgelowMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio22edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio22edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio22edgelowMask)
-	}
+// ClearGpio22edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio22edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio22edgelowMask)
 }
 
 const (
@@ -9411,12 +9288,9 @@ func (r *RegisterIntr2Type) GetGpio22edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio22edgehighMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio22edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio22edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio22edgehighMask)
-	}
+// ClearGpio22edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio22edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio22edgehighMask)
 }
 
 const (
@@ -9446,12 +9320,9 @@ func (r *RegisterIntr2Type) GetGpio23edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio23edgelowMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio23edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio23edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio23edgelowMask)
-	}
+// ClearGpio23edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio23edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio23edgelowMask)
 }
 
 const (
@@ -9463,12 +9334,9 @@ func (r *RegisterIntr2Type) GetGpio23edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr2FieldGpio23edgehighMask) != 0
 }
 
-func (r *RegisterIntr2Type) SetGpio23edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr2FieldGpio23edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr2FieldGpio23edgehighMask)
-	}
+// ClearGpio23edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr2Type) ClearGpio23edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr2FieldGpio23edgehighMask)
 }
 
 // RegisterIntr3Type Raw Interrupts
@@ -9482,14 +9350,18 @@ func (r *RegisterIntr3Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntr3Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntr3Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntr3Type) HasBits(mask uint32) bool {
@@ -9524,12 +9396,9 @@ func (r *RegisterIntr3Type) GetGpio24edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr3FieldGpio24edgelowMask) != 0
 }
 
-func (r *RegisterIntr3Type) SetGpio24edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr3FieldGpio24edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr3FieldGpio24edgelowMask)
-	}
+// ClearGpio24edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr3Type) ClearGpio24edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr3FieldGpio24edgelowMask)
 }
 
 const (
@@ -9541,12 +9410,9 @@ func (r *RegisterIntr3Type) GetGpio24edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr3FieldGpio24edgehighMask) != 0
 }
 
-func (r *RegisterIntr3Type) SetGpio24edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr3FieldGpio24edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr3FieldGpio24edgehighMask)
-	}
+// ClearGpio24edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr3Type) ClearGpio24edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr3FieldGpio24edgehighMask)
 }
 
 const (
@@ -9576,12 +9442,9 @@ func (r *RegisterIntr3Type) GetGpio25edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr3FieldGpio25edgelowMask) != 0
 }
 
-func (r *RegisterIntr3Type) SetGpio25edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr3FieldGpio25edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr3FieldGpio25edgelowMask)
-	}
+// ClearGpio25edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr3Type) ClearGpio25edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr3FieldGpio25edgelowMask)
 }
 
 const (
@@ -9593,12 +9456,9 @@ func (r *RegisterIntr3Type) GetGpio25edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr3FieldGpio25edgehighMask) != 0
 }
 
-func (r *RegisterIntr3Type) SetGpio25edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr3FieldGpio25edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr3FieldGpio25edgehighMask)
-	}
+// ClearGpio25edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr3Type) ClearGpio25edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr3FieldGpio25edgehighMask)
 }
 
 const (
@@ -9628,12 +9488,9 @@ func (r *RegisterIntr3Type) GetGpio26edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr3FieldGpio26edgelowMask) != 0
 }
 
-func (r *RegisterIntr3Type) SetGpio26edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr3FieldGpio26edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr3FieldGpio26edgelowMask)
-	}
+// ClearGpio26edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr3Type) ClearGpio26edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr3FieldGpio26edgelowMask)
 }
 
 const (
@@ -9645,12 +9502,9 @@ func (r *RegisterIntr3Type) GetGpio26edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr3FieldGpio26edgehighMask) != 0
 }
 
-func (r *RegisterIntr3Type) SetGpio26edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr3FieldGpio26edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr3FieldGpio26edgehighMask)
-	}
+// ClearGpio26edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr3Type) ClearGpio26edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr3FieldGpio26edgehighMask)
 }
 
 const (
@@ -9680,12 +9534,9 @@ func (r *RegisterIntr3Type) GetGpio27edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr3FieldGpio27edgelowMask) != 0
 }
 
-func (r *RegisterIntr3Type) SetGpio27edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr3FieldGpio27edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr3FieldGpio27edgelowMask)
-	}
+// ClearGpio27edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr3Type) ClearGpio27edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr3FieldGpio27edgelowMask)
 }
 
 const (
@@ -9697,12 +9548,9 @@ func (r *RegisterIntr3Type) GetGpio27edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr3FieldGpio27edgehighMask) != 0
 }
 
-func (r *RegisterIntr3Type) SetGpio27edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr3FieldGpio27edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr3FieldGpio27edgehighMask)
-	}
+// ClearGpio27edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr3Type) ClearGpio27edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr3FieldGpio27edgehighMask)
 }
 
 const (
@@ -9732,12 +9580,9 @@ func (r *RegisterIntr3Type) GetGpio28edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr3FieldGpio28edgelowMask) != 0
 }
 
-func (r *RegisterIntr3Type) SetGpio28edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr3FieldGpio28edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr3FieldGpio28edgelowMask)
-	}
+// ClearGpio28edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr3Type) ClearGpio28edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr3FieldGpio28edgelowMask)
 }
 
 const (
@@ -9749,12 +9594,9 @@ func (r *RegisterIntr3Type) GetGpio28edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr3FieldGpio28edgehighMask) != 0
 }
 
-func (r *RegisterIntr3Type) SetGpio28edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr3FieldGpio28edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr3FieldGpio28edgehighMask)
-	}
+// ClearGpio28edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr3Type) ClearGpio28edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr3FieldGpio28edgehighMask)
 }
 
 const (
@@ -9784,12 +9626,9 @@ func (r *RegisterIntr3Type) GetGpio29edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr3FieldGpio29edgelowMask) != 0
 }
 
-func (r *RegisterIntr3Type) SetGpio29edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr3FieldGpio29edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr3FieldGpio29edgelowMask)
-	}
+// ClearGpio29edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr3Type) ClearGpio29edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr3FieldGpio29edgelowMask)
 }
 
 const (
@@ -9801,12 +9640,9 @@ func (r *RegisterIntr3Type) GetGpio29edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntr3FieldGpio29edgehighMask) != 0
 }
 
-func (r *RegisterIntr3Type) SetGpio29edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntr3FieldGpio29edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntr3FieldGpio29edgehighMask)
-	}
+// ClearGpio29edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntr3Type) ClearGpio29edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntr3FieldGpio29edgehighMask)
 }
 
 // RegisterProc0inte0Type Interrupt Enable for proc0

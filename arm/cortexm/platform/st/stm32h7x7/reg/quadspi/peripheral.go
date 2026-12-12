@@ -38,14 +38,18 @@ func (r *RegisterCrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1fdd)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1fdd)&^mask)
 }
 
 func (r *RegisterCrType) HasBits(mask uint32) bool {
@@ -66,9 +70,9 @@ func (r *RegisterCrType) GetEn() bool {
 // SetEn Enable Enable the QUADSPI.
 func (r *RegisterCrType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1fdc)|RegisterCrFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1fdc)&^RegisterCrFieldEnMask)
 	}
 }
 
@@ -83,12 +87,10 @@ func (r *RegisterCrType) GetAbort() bool {
 }
 
 // SetAbort Abort request This bit aborts the on-going command sequence. It is automatically reset once the abort is complete. This bit stops the current transfer. In polling mode or memory-mapped mode, this bit also reset the APM bit or the DM bit.
-func (r *RegisterCrType) SetAbort(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldAbortMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldAbortMask)
-	}
+//
+// SetAbort sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCrType) SetAbort() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1fdd)|RegisterCrFieldAbortMask)
 }
 
 const (
@@ -104,9 +106,9 @@ func (r *RegisterCrType) GetDmaen() bool {
 // SetDmaen DMA enable In indirect mode, DMA can be used to input or output data via the QUADSPI_DR register. DMA transfers are initiated when the FIFO threshold flag, FTF, is set.
 func (r *RegisterCrType) SetDmaen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldDmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1fd9)|RegisterCrFieldDmaenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldDmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1fd9)&^RegisterCrFieldDmaenMask)
 	}
 }
 
@@ -123,9 +125,9 @@ func (r *RegisterCrType) GetTcen() bool {
 // SetTcen Timeout counter enable This bit is valid only when memory-mapped mode (FMODE = 11) is selected. Activating this bit causes the chip select (nCS) to be released (and thus reduces consumption) if there has not been an access after a certain amount of time, where this time is defined by TIMEOUT[15:0] (QUADSPI_LPTR). Enable the timeout counter. By default, the QUADSPI never stops its prefetch operation, keeping the previous read operation active with nCS maintained low, even if no access to the Flash memory occurs for a long time. Since Flash memories tend to consume more when nCS is held low, the application might want to activate the timeout counter (TCEN = 1, QUADSPI_CR[3]) so that nCS is released after a period of TIMEOUT[15:0] (QUADSPI_LPTR) cycles have elapsed without an access since when the FIFO becomes full with prefetch data. This bit can be modified only when BUSY = 0.
 func (r *RegisterCrType) SetTcen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldTcenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1fd5)|RegisterCrFieldTcenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldTcenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1fd5)&^RegisterCrFieldTcenMask)
 	}
 }
 
@@ -142,9 +144,9 @@ func (r *RegisterCrType) GetSshift() bool {
 // SetSshift Sample shift By default, the QUADSPI samples data 1/2 of a CLK cycle after the data is driven by the Flash memory. This bit allows the data is to be sampled later in order to account for external signal delays. Firmware must assure that SSHIFT = 0 when in DDR mode (when DDRM = 1). This field can be modified only when BUSY = 0.
 func (r *RegisterCrType) SetSshift(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldSshiftMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1fcd)|RegisterCrFieldSshiftMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldSshiftMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1fcd)&^RegisterCrFieldSshiftMask)
 	}
 }
 
@@ -161,9 +163,9 @@ func (r *RegisterCrType) GetDfm() bool {
 // SetDfm Dual-flash mode This bit activates dual-flash mode, where two external Flash memories are used simultaneously to double throughput and capacity. This bit can be modified only when BUSY = 0.
 func (r *RegisterCrType) SetDfm(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldDfmMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1f9d)|RegisterCrFieldDfmMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldDfmMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1f9d)&^RegisterCrFieldDfmMask)
 	}
 }
 
@@ -180,9 +182,9 @@ func (r *RegisterCrType) GetFsel() bool {
 // SetFsel Flash memory selection This bit selects the Flash memory to be addressed in single flash mode (when DFM = 0). This bit can be modified only when BUSY = 0. This bit is ignored when DFM = 1.
 func (r *RegisterCrType) SetFsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldFselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1f5d)|RegisterCrFieldFselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldFselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf1f5d)&^RegisterCrFieldFselMask)
 	}
 }
 
@@ -198,7 +200,7 @@ func (r *RegisterCrType) GetFthres() uint8 {
 
 // SetFthres FIFO threshold level Defines, in indirect mode, the threshold number of bytes in the FIFO that will cause the FIFO threshold flag (FTF, QUADSPI_SR[2]) to be set. In indirect write mode (FMODE = 00): ... In indirect read mode (FMODE = 01): ... If DMAEN = 1, then the DMA controller for the corresponding channel must be disabled before changing the FTHRES value.
 func (r *RegisterCrType) SetFthres(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldFthresMask)|(uint32(value)<<RegisterCrFieldFthresShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdf00dd)|(uint32(value)<<RegisterCrFieldFthresShift))
 }
 
 const (
@@ -214,9 +216,9 @@ func (r *RegisterCrType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit enables the transfer error interrupt.
 func (r *RegisterCrType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffde1fdd)|RegisterCrFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffde1fdd)&^RegisterCrFieldTeieMask)
 	}
 }
 
@@ -233,9 +235,9 @@ func (r *RegisterCrType) GetTcie() bool {
 // SetTcie Transfer complete interrupt enable This bit enables the transfer complete interrupt.
 func (r *RegisterCrType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdd1fdd)|RegisterCrFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdd1fdd)&^RegisterCrFieldTcieMask)
 	}
 }
 
@@ -252,9 +254,9 @@ func (r *RegisterCrType) GetFtie() bool {
 // SetFtie FIFO threshold interrupt enable This bit enables the FIFO threshold interrupt.
 func (r *RegisterCrType) SetFtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldFtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdb1fdd)|RegisterCrFieldFtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldFtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffdb1fdd)&^RegisterCrFieldFtieMask)
 	}
 }
 
@@ -271,9 +273,9 @@ func (r *RegisterCrType) GetSmie() bool {
 // SetSmie Status match interrupt enable This bit enables the status match interrupt.
 func (r *RegisterCrType) SetSmie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldSmieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffd71fdd)|RegisterCrFieldSmieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldSmieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffd71fdd)&^RegisterCrFieldSmieMask)
 	}
 }
 
@@ -290,9 +292,9 @@ func (r *RegisterCrType) GetToie() bool {
 // SetToie TimeOut interrupt enable This bit enables the TimeOut interrupt.
 func (r *RegisterCrType) SetToie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldToieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffcf1fdd)|RegisterCrFieldToieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldToieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffcf1fdd)&^RegisterCrFieldToieMask)
 	}
 }
 
@@ -309,9 +311,9 @@ func (r *RegisterCrType) GetApms() bool {
 // SetApms Automatic poll mode stop This bit determines if automatic polling is stopped after a match. This bit can be modified only when BUSY = 0.
 func (r *RegisterCrType) SetApms(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldApmsMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff9f1fdd)|RegisterCrFieldApmsMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldApmsMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff9f1fdd)&^RegisterCrFieldApmsMask)
 	}
 }
 
@@ -328,9 +330,9 @@ func (r *RegisterCrType) GetPmm() bool {
 // SetPmm Polling match mode This bit indicates which method should be used for determining a match during automatic polling mode. This bit can be modified only when BUSY = 0.
 func (r *RegisterCrType) SetPmm(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldPmmMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff5f1fdd)|RegisterCrFieldPmmMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldPmmMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff5f1fdd)&^RegisterCrFieldPmmMask)
 	}
 }
 
@@ -346,7 +348,7 @@ func (r *RegisterCrType) GetPrescaler() uint8 {
 
 // SetPrescaler clock prescaler
 func (r *RegisterCrType) SetPrescaler(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldPrescalerMask)|(uint32(value)<<RegisterCrFieldPrescalerShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xdf1fdd)|(uint32(value)<<RegisterCrFieldPrescalerShift))
 }
 
 // RegisterDcrType QUADSPI device configuration register
@@ -590,14 +592,18 @@ func (r *RegisterFcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterFcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterFcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterFcrType) HasBits(mask uint32) bool {
@@ -610,18 +616,11 @@ const (
 	RegisterFcrFieldCtefMask  = 0x1
 )
 
-// GetCtef Clear transfer error flag Writing 1 clears the TEF flag in the QUADSPI_SR register
-func (r *RegisterFcrType) GetCtef() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterFcrFieldCtefMask) != 0
-}
-
-// SetCtef Clear transfer error flag Writing 1 clears the TEF flag in the QUADSPI_SR register
-func (r *RegisterFcrType) SetCtef(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFcrFieldCtefMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFcrFieldCtefMask)
-	}
+// ClearCtef Clear transfer error flag Writing 1 clears the TEF flag in the QUADSPI_SR register
+//
+// ClearCtef clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFcrType) ClearCtef() {
+	volatile.StoreUint32((*uint32)(r), RegisterFcrFieldCtefMask)
 }
 
 const (
@@ -629,18 +628,11 @@ const (
 	RegisterFcrFieldCtcfMask  = 0x2
 )
 
-// GetCtcf Clear transfer complete flag Writing 1 clears the TCF flag in the QUADSPI_SR register
-func (r *RegisterFcrType) GetCtcf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterFcrFieldCtcfMask) != 0
-}
-
-// SetCtcf Clear transfer complete flag Writing 1 clears the TCF flag in the QUADSPI_SR register
-func (r *RegisterFcrType) SetCtcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFcrFieldCtcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFcrFieldCtcfMask)
-	}
+// ClearCtcf Clear transfer complete flag Writing 1 clears the TCF flag in the QUADSPI_SR register
+//
+// ClearCtcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFcrType) ClearCtcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterFcrFieldCtcfMask)
 }
 
 const (
@@ -648,18 +640,11 @@ const (
 	RegisterFcrFieldCsmfMask  = 0x8
 )
 
-// GetCsmf Clear status match flag Writing 1 clears the SMF flag in the QUADSPI_SR register
-func (r *RegisterFcrType) GetCsmf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterFcrFieldCsmfMask) != 0
-}
-
-// SetCsmf Clear status match flag Writing 1 clears the SMF flag in the QUADSPI_SR register
-func (r *RegisterFcrType) SetCsmf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFcrFieldCsmfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFcrFieldCsmfMask)
-	}
+// ClearCsmf Clear status match flag Writing 1 clears the SMF flag in the QUADSPI_SR register
+//
+// ClearCsmf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFcrType) ClearCsmf() {
+	volatile.StoreUint32((*uint32)(r), RegisterFcrFieldCsmfMask)
 }
 
 const (
@@ -667,18 +652,11 @@ const (
 	RegisterFcrFieldCtofMask  = 0x10
 )
 
-// GetCtof Clear timeout flag Writing 1 clears the TOF flag in the QUADSPI_SR register
-func (r *RegisterFcrType) GetCtof() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterFcrFieldCtofMask) != 0
-}
-
-// SetCtof Clear timeout flag Writing 1 clears the TOF flag in the QUADSPI_SR register
-func (r *RegisterFcrType) SetCtof(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFcrFieldCtofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFcrFieldCtofMask)
-	}
+// ClearCtof Clear timeout flag Writing 1 clears the TOF flag in the QUADSPI_SR register
+//
+// ClearCtof clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFcrType) ClearCtof() {
+	volatile.StoreUint32((*uint32)(r), RegisterFcrFieldCtofMask)
 }
 
 // RegisterDlrType QUADSPI data length register

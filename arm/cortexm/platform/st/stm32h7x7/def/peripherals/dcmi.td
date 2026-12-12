@@ -50,11 +50,11 @@ def DCMIPeripheral : PeripheralType<"DCMI", "Digital camera interface"> {
       Field<"LINE_MIS", 4, 1, ReadWrite, "Line masked interrupt status">,
     ], "masked interrupt status register">,
     Register<"ICR", 0x14, 32, [
-      Field<"FRAME_ISC", 0, 1, ReadWrite, "Capture complete interrupt status clear">,
-      Field<"OVR_ISC", 1, 1, ReadWrite, "Overrun interrupt status clear">,
-      Field<"ERR_ISC", 2, 1, ReadWrite, "Synchronization error interrupt status clear">,
-      Field<"VSYNC_ISC", 3, 1, ReadWrite, "Vertical synch interrupt status clear">,
-      Field<"LINE_ISC", 4, 1, ReadWrite, "line interrupt status clear">,
+      Field<"FRAME_ISC", 0, 1, WriteOneToClear, "Capture complete interrupt status clear">,
+      Field<"OVR_ISC", 1, 1, WriteOneToClear, "Overrun interrupt status clear">,
+      Field<"ERR_ISC", 2, 1, WriteOneToClear, "Synchronization error interrupt status clear">,
+      Field<"VSYNC_ISC", 3, 1, WriteOneToClear, "Vertical synch interrupt status clear">,
+      Field<"LINE_ISC", 4, 1, WriteOneToClear, "line interrupt status clear">,
     ], "interrupt clear register">,
     Register<"ESCR", 0x18, 32, [
       Field<"FSC", 0, 8, ReadWrite, "Frame start delimiter code">,

@@ -6,13 +6,13 @@ include "base.td"
 def MCLKPeripheral : PeripheralType<"MCLK", "Main Clock"> {
   let registers = [
     Register<"INTENCLR", 0x1, 8, [
-      Field<"CKRDY", 0, 1, ReadWrite, "Clock Ready Interrupt Enable">,
+      Field<"CKRDY", 0, 1, ReadWriteOneToClear, "Clock Ready Interrupt Enable">,
     ], "Interrupt Enable Clear">,
     Register<"INTENSET", 0x2, 8, [
-      Field<"CKRDY", 0, 1, ReadWrite, "Clock Ready Interrupt Enable">,
+      Field<"CKRDY", 0, 1, ReadWriteOneToSet, "Clock Ready Interrupt Enable">,
     ], "Interrupt Enable Set">,
     Register<"INTFLAG", 0x3, 8, [
-      Field<"CKRDY", 0, 1, ReadWrite, "Clock Ready">,
+      Field<"CKRDY", 0, 1, ReadWriteOneToClear, "Clock Ready">,
     ], "Interrupt Flag Status and Clear">,
     Register<"HSDIV", 0x4, 8, [
       Field<"DIV", 0, 8, ReadOnly, "CPU Clock Division Factor", [ Enum<"DIV1", 1, "Divide by 1"> ]>,

@@ -107,14 +107,18 @@ func (r *RegisterIntrawType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrawType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrawType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrawType) HasBits(mask uint32) bool {
@@ -132,13 +136,11 @@ func (r *RegisterIntrawType) GetRxfifofullintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRxfifofullintrawMask) != 0
 }
 
-// SetRxfifofullintraw This interrupt raw bit turns to high level when receiver receives more data than what rxfifo_full_thrhd specifies.
-func (r *RegisterIntrawType) SetRxfifofullintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldRxfifofullintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldRxfifofullintrawMask)
-	}
+// ClearRxfifofullintraw This interrupt raw bit turns to high level when receiver receives more data than what rxfifo_full_thrhd specifies.
+//
+// ClearRxfifofullintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearRxfifofullintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldRxfifofullintrawMask)
 }
 
 const (
@@ -151,13 +153,11 @@ func (r *RegisterIntrawType) GetTxfifoemptyintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTxfifoemptyintrawMask) != 0
 }
 
-// SetTxfifoemptyintraw This interrupt raw bit turns to high level when the amount of data in Tx-FIFO is less than what txfifo_empty_thrhd specifies .
-func (r *RegisterIntrawType) SetTxfifoemptyintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTxfifoemptyintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTxfifoemptyintrawMask)
-	}
+// ClearTxfifoemptyintraw This interrupt raw bit turns to high level when the amount of data in Tx-FIFO is less than what txfifo_empty_thrhd specifies .
+//
+// ClearTxfifoemptyintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTxfifoemptyintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTxfifoemptyintrawMask)
 }
 
 const (
@@ -170,13 +170,11 @@ func (r *RegisterIntrawType) GetParityerrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldParityerrintrawMask) != 0
 }
 
-// SetParityerrintraw This interrupt raw bit turns to high level when receiver detects a parity error in the data.
-func (r *RegisterIntrawType) SetParityerrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldParityerrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldParityerrintrawMask)
-	}
+// ClearParityerrintraw This interrupt raw bit turns to high level when receiver detects a parity error in the data.
+//
+// ClearParityerrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearParityerrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldParityerrintrawMask)
 }
 
 const (
@@ -189,13 +187,11 @@ func (r *RegisterIntrawType) GetFrmerrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldFrmerrintrawMask) != 0
 }
 
-// SetFrmerrintraw This interrupt raw bit turns to high level when receiver detects a data frame error .
-func (r *RegisterIntrawType) SetFrmerrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldFrmerrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldFrmerrintrawMask)
-	}
+// ClearFrmerrintraw This interrupt raw bit turns to high level when receiver detects a data frame error .
+//
+// ClearFrmerrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearFrmerrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldFrmerrintrawMask)
 }
 
 const (
@@ -208,13 +204,11 @@ func (r *RegisterIntrawType) GetRxfifoovfintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRxfifoovfintrawMask) != 0
 }
 
-// SetRxfifoovfintraw This interrupt raw bit turns to high level when receiver receives more data than the FIFO can store.
-func (r *RegisterIntrawType) SetRxfifoovfintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldRxfifoovfintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldRxfifoovfintrawMask)
-	}
+// ClearRxfifoovfintraw This interrupt raw bit turns to high level when receiver receives more data than the FIFO can store.
+//
+// ClearRxfifoovfintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearRxfifoovfintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldRxfifoovfintrawMask)
 }
 
 const (
@@ -227,13 +221,11 @@ func (r *RegisterIntrawType) GetDsrchgintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldDsrchgintrawMask) != 0
 }
 
-// SetDsrchgintraw This interrupt raw bit turns to high level when receiver detects the edge change of DSRn signal.
-func (r *RegisterIntrawType) SetDsrchgintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldDsrchgintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldDsrchgintrawMask)
-	}
+// ClearDsrchgintraw This interrupt raw bit turns to high level when receiver detects the edge change of DSRn signal.
+//
+// ClearDsrchgintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearDsrchgintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldDsrchgintrawMask)
 }
 
 const (
@@ -246,13 +238,11 @@ func (r *RegisterIntrawType) GetCtschgintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldCtschgintrawMask) != 0
 }
 
-// SetCtschgintraw This interrupt raw bit turns to high level when receiver detects the edge change of CTSn signal.
-func (r *RegisterIntrawType) SetCtschgintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldCtschgintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldCtschgintrawMask)
-	}
+// ClearCtschgintraw This interrupt raw bit turns to high level when receiver detects the edge change of CTSn signal.
+//
+// ClearCtschgintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearCtschgintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldCtschgintrawMask)
 }
 
 const (
@@ -265,13 +255,11 @@ func (r *RegisterIntrawType) GetBrkdetintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldBrkdetintrawMask) != 0
 }
 
-// SetBrkdetintraw This interrupt raw bit turns to high level when receiver detects a 0 after the stop bit.
-func (r *RegisterIntrawType) SetBrkdetintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldBrkdetintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldBrkdetintrawMask)
-	}
+// ClearBrkdetintraw This interrupt raw bit turns to high level when receiver detects a 0 after the stop bit.
+//
+// ClearBrkdetintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearBrkdetintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldBrkdetintrawMask)
 }
 
 const (
@@ -284,13 +272,11 @@ func (r *RegisterIntrawType) GetRxfifotoutintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRxfifotoutintrawMask) != 0
 }
 
-// SetRxfifotoutintraw This interrupt raw bit turns to high level when receiver takes more time than rx_tout_thrhd to receive a byte.
-func (r *RegisterIntrawType) SetRxfifotoutintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldRxfifotoutintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldRxfifotoutintrawMask)
-	}
+// ClearRxfifotoutintraw This interrupt raw bit turns to high level when receiver takes more time than rx_tout_thrhd to receive a byte.
+//
+// ClearRxfifotoutintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearRxfifotoutintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldRxfifotoutintrawMask)
 }
 
 const (
@@ -303,13 +289,11 @@ func (r *RegisterIntrawType) GetSwxonintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldSwxonintrawMask) != 0
 }
 
-// SetSwxonintraw This interrupt raw bit turns to high level when receiver recevies Xon char when uart_sw_flow_con_en is set to 1.
-func (r *RegisterIntrawType) SetSwxonintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldSwxonintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldSwxonintrawMask)
-	}
+// ClearSwxonintraw This interrupt raw bit turns to high level when receiver recevies Xon char when uart_sw_flow_con_en is set to 1.
+//
+// ClearSwxonintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearSwxonintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldSwxonintrawMask)
 }
 
 const (
@@ -322,13 +306,11 @@ func (r *RegisterIntrawType) GetSwxoffintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldSwxoffintrawMask) != 0
 }
 
-// SetSwxoffintraw This interrupt raw bit turns to high level when receiver receives Xoff char when uart_sw_flow_con_en is set to 1.
-func (r *RegisterIntrawType) SetSwxoffintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldSwxoffintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldSwxoffintrawMask)
-	}
+// ClearSwxoffintraw This interrupt raw bit turns to high level when receiver receives Xoff char when uart_sw_flow_con_en is set to 1.
+//
+// ClearSwxoffintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearSwxoffintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldSwxoffintrawMask)
 }
 
 const (
@@ -341,13 +323,11 @@ func (r *RegisterIntrawType) GetGlitchdetintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldGlitchdetintrawMask) != 0
 }
 
-// SetGlitchdetintraw This interrupt raw bit turns to high level when receiver detects a glitch in the middle of a start bit.
-func (r *RegisterIntrawType) SetGlitchdetintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldGlitchdetintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldGlitchdetintrawMask)
-	}
+// ClearGlitchdetintraw This interrupt raw bit turns to high level when receiver detects a glitch in the middle of a start bit.
+//
+// ClearGlitchdetintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearGlitchdetintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldGlitchdetintrawMask)
 }
 
 const (
@@ -360,13 +340,11 @@ func (r *RegisterIntrawType) GetTxbrkdoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTxbrkdoneintrawMask) != 0
 }
 
-// SetTxbrkdoneintraw This interrupt raw bit turns to high level when transmitter completes sending NULL characters, after all data in Tx-FIFO are sent.
-func (r *RegisterIntrawType) SetTxbrkdoneintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTxbrkdoneintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTxbrkdoneintrawMask)
-	}
+// ClearTxbrkdoneintraw This interrupt raw bit turns to high level when transmitter completes sending NULL characters, after all data in Tx-FIFO are sent.
+//
+// ClearTxbrkdoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTxbrkdoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTxbrkdoneintrawMask)
 }
 
 const (
@@ -379,13 +357,11 @@ func (r *RegisterIntrawType) GetTxbrkidledoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTxbrkidledoneintrawMask) != 0
 }
 
-// SetTxbrkidledoneintraw This interrupt raw bit turns to high level when transmitter has kept the shortest duration after sending the last data.
-func (r *RegisterIntrawType) SetTxbrkidledoneintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTxbrkidledoneintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTxbrkidledoneintrawMask)
-	}
+// ClearTxbrkidledoneintraw This interrupt raw bit turns to high level when transmitter has kept the shortest duration after sending the last data.
+//
+// ClearTxbrkidledoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTxbrkidledoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTxbrkidledoneintrawMask)
 }
 
 const (
@@ -398,13 +374,11 @@ func (r *RegisterIntrawType) GetTxdoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTxdoneintrawMask) != 0
 }
 
-// SetTxdoneintraw This interrupt raw bit turns to high level when transmitter has send out all data in FIFO.
-func (r *RegisterIntrawType) SetTxdoneintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTxdoneintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTxdoneintrawMask)
-	}
+// ClearTxdoneintraw This interrupt raw bit turns to high level when transmitter has send out all data in FIFO.
+//
+// ClearTxdoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTxdoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTxdoneintrawMask)
 }
 
 const (
@@ -417,13 +391,11 @@ func (r *RegisterIntrawType) GetRs485parityerrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRs485parityerrintrawMask) != 0
 }
 
-// SetRs485parityerrintraw This interrupt raw bit turns to high level when receiver detects a parity error from the echo of transmitter in rs485 mode.
-func (r *RegisterIntrawType) SetRs485parityerrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldRs485parityerrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldRs485parityerrintrawMask)
-	}
+// ClearRs485parityerrintraw This interrupt raw bit turns to high level when receiver detects a parity error from the echo of transmitter in rs485 mode.
+//
+// ClearRs485parityerrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearRs485parityerrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldRs485parityerrintrawMask)
 }
 
 const (
@@ -436,13 +408,11 @@ func (r *RegisterIntrawType) GetRs485frmerrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRs485frmerrintrawMask) != 0
 }
 
-// SetRs485frmerrintraw This interrupt raw bit turns to high level when receiver detects a data frame error from the echo of transmitter in rs485 mode.
-func (r *RegisterIntrawType) SetRs485frmerrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldRs485frmerrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldRs485frmerrintrawMask)
-	}
+// ClearRs485frmerrintraw This interrupt raw bit turns to high level when receiver detects a data frame error from the echo of transmitter in rs485 mode.
+//
+// ClearRs485frmerrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearRs485frmerrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldRs485frmerrintrawMask)
 }
 
 const (
@@ -455,13 +425,11 @@ func (r *RegisterIntrawType) GetRs485clashintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRs485clashintrawMask) != 0
 }
 
-// SetRs485clashintraw This interrupt raw bit turns to high level when detects a clash between transmitter and receiver in rs485 mode.
-func (r *RegisterIntrawType) SetRs485clashintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldRs485clashintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldRs485clashintrawMask)
-	}
+// ClearRs485clashintraw This interrupt raw bit turns to high level when detects a clash between transmitter and receiver in rs485 mode.
+//
+// ClearRs485clashintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearRs485clashintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldRs485clashintrawMask)
 }
 
 const (
@@ -474,13 +442,11 @@ func (r *RegisterIntrawType) GetAtcmdchardetintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldAtcmdchardetintrawMask) != 0
 }
 
-// SetAtcmdchardetintraw This interrupt raw bit turns to high level when receiver detects the configured at_cmd char.
-func (r *RegisterIntrawType) SetAtcmdchardetintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldAtcmdchardetintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldAtcmdchardetintrawMask)
-	}
+// ClearAtcmdchardetintraw This interrupt raw bit turns to high level when receiver detects the configured at_cmd char.
+//
+// ClearAtcmdchardetintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearAtcmdchardetintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldAtcmdchardetintrawMask)
 }
 
 const (
@@ -493,13 +459,11 @@ func (r *RegisterIntrawType) GetWakeupintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldWakeupintrawMask) != 0
 }
 
-// SetWakeupintraw This interrupt raw bit turns to high level when input rxd edge changes more times than what reg_active_threshold specifies in light sleeping mode.
-func (r *RegisterIntrawType) SetWakeupintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldWakeupintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldWakeupintrawMask)
-	}
+// ClearWakeupintraw This interrupt raw bit turns to high level when input rxd edge changes more times than what reg_active_threshold specifies in light sleeping mode.
+//
+// ClearWakeupintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearWakeupintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldWakeupintrawMask)
 }
 
 // RegisterIntstType Masked interrupt status
@@ -1145,14 +1109,18 @@ func (r *RegisterIntclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntclrType) HasBits(mask uint32) bool {
@@ -1165,13 +1133,11 @@ const (
 	RegisterIntclrFieldRxfifofullintclrMask  = 0x1
 )
 
-// SetRxfifofullintclr Set this bit to clear the rxfifo_full_int_raw interrupt.
-func (r *RegisterIntclrType) SetRxfifofullintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldRxfifofullintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldRxfifofullintclrMask)
-	}
+// ClearRxfifofullintclr Set this bit to clear the rxfifo_full_int_raw interrupt.
+//
+// ClearRxfifofullintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearRxfifofullintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldRxfifofullintclrMask)
 }
 
 const (
@@ -1179,13 +1145,11 @@ const (
 	RegisterIntclrFieldTxfifoemptyintclrMask  = 0x2
 )
 
-// SetTxfifoemptyintclr Set this bit to clear txfifo_empty_int_raw interrupt.
-func (r *RegisterIntclrType) SetTxfifoemptyintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTxfifoemptyintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTxfifoemptyintclrMask)
-	}
+// ClearTxfifoemptyintclr Set this bit to clear txfifo_empty_int_raw interrupt.
+//
+// ClearTxfifoemptyintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTxfifoemptyintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTxfifoemptyintclrMask)
 }
 
 const (
@@ -1193,13 +1157,11 @@ const (
 	RegisterIntclrFieldParityerrintclrMask  = 0x4
 )
 
-// SetParityerrintclr Set this bit to clear parity_err_int_raw interrupt.
-func (r *RegisterIntclrType) SetParityerrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldParityerrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldParityerrintclrMask)
-	}
+// ClearParityerrintclr Set this bit to clear parity_err_int_raw interrupt.
+//
+// ClearParityerrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearParityerrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldParityerrintclrMask)
 }
 
 const (
@@ -1207,13 +1169,11 @@ const (
 	RegisterIntclrFieldFrmerrintclrMask  = 0x8
 )
 
-// SetFrmerrintclr Set this bit to clear frm_err_int_raw interrupt.
-func (r *RegisterIntclrType) SetFrmerrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldFrmerrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldFrmerrintclrMask)
-	}
+// ClearFrmerrintclr Set this bit to clear frm_err_int_raw interrupt.
+//
+// ClearFrmerrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearFrmerrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldFrmerrintclrMask)
 }
 
 const (
@@ -1221,13 +1181,11 @@ const (
 	RegisterIntclrFieldRxfifoovfintclrMask  = 0x10
 )
 
-// SetRxfifoovfintclr Set this bit to clear rxfifo_ovf_int_raw interrupt.
-func (r *RegisterIntclrType) SetRxfifoovfintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldRxfifoovfintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldRxfifoovfintclrMask)
-	}
+// ClearRxfifoovfintclr Set this bit to clear rxfifo_ovf_int_raw interrupt.
+//
+// ClearRxfifoovfintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearRxfifoovfintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldRxfifoovfintclrMask)
 }
 
 const (
@@ -1235,13 +1193,11 @@ const (
 	RegisterIntclrFieldDsrchgintclrMask  = 0x20
 )
 
-// SetDsrchgintclr Set this bit to clear the dsr_chg_int_raw interrupt.
-func (r *RegisterIntclrType) SetDsrchgintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldDsrchgintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldDsrchgintclrMask)
-	}
+// ClearDsrchgintclr Set this bit to clear the dsr_chg_int_raw interrupt.
+//
+// ClearDsrchgintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearDsrchgintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldDsrchgintclrMask)
 }
 
 const (
@@ -1249,13 +1205,11 @@ const (
 	RegisterIntclrFieldCtschgintclrMask  = 0x40
 )
 
-// SetCtschgintclr Set this bit to clear the cts_chg_int_raw interrupt.
-func (r *RegisterIntclrType) SetCtschgintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldCtschgintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldCtschgintclrMask)
-	}
+// ClearCtschgintclr Set this bit to clear the cts_chg_int_raw interrupt.
+//
+// ClearCtschgintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearCtschgintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldCtschgintclrMask)
 }
 
 const (
@@ -1263,13 +1217,11 @@ const (
 	RegisterIntclrFieldBrkdetintclrMask  = 0x80
 )
 
-// SetBrkdetintclr Set this bit to clear the brk_det_int_raw interrupt.
-func (r *RegisterIntclrType) SetBrkdetintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldBrkdetintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldBrkdetintclrMask)
-	}
+// ClearBrkdetintclr Set this bit to clear the brk_det_int_raw interrupt.
+//
+// ClearBrkdetintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearBrkdetintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldBrkdetintclrMask)
 }
 
 const (
@@ -1277,13 +1229,11 @@ const (
 	RegisterIntclrFieldRxfifotoutintclrMask  = 0x100
 )
 
-// SetRxfifotoutintclr Set this bit to clear the rxfifo_tout_int_raw interrupt.
-func (r *RegisterIntclrType) SetRxfifotoutintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldRxfifotoutintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldRxfifotoutintclrMask)
-	}
+// ClearRxfifotoutintclr Set this bit to clear the rxfifo_tout_int_raw interrupt.
+//
+// ClearRxfifotoutintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearRxfifotoutintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldRxfifotoutintclrMask)
 }
 
 const (
@@ -1291,13 +1241,11 @@ const (
 	RegisterIntclrFieldSwxonintclrMask  = 0x200
 )
 
-// SetSwxonintclr Set this bit to clear the sw_xon_int_raw interrupt.
-func (r *RegisterIntclrType) SetSwxonintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldSwxonintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldSwxonintclrMask)
-	}
+// ClearSwxonintclr Set this bit to clear the sw_xon_int_raw interrupt.
+//
+// ClearSwxonintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearSwxonintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldSwxonintclrMask)
 }
 
 const (
@@ -1305,13 +1253,11 @@ const (
 	RegisterIntclrFieldSwxoffintclrMask  = 0x400
 )
 
-// SetSwxoffintclr Set this bit to clear the sw_xoff_int_raw interrupt.
-func (r *RegisterIntclrType) SetSwxoffintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldSwxoffintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldSwxoffintclrMask)
-	}
+// ClearSwxoffintclr Set this bit to clear the sw_xoff_int_raw interrupt.
+//
+// ClearSwxoffintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearSwxoffintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldSwxoffintclrMask)
 }
 
 const (
@@ -1319,13 +1265,11 @@ const (
 	RegisterIntclrFieldGlitchdetintclrMask  = 0x800
 )
 
-// SetGlitchdetintclr Set this bit to clear the glitch_det_int_raw interrupt.
-func (r *RegisterIntclrType) SetGlitchdetintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldGlitchdetintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldGlitchdetintclrMask)
-	}
+// ClearGlitchdetintclr Set this bit to clear the glitch_det_int_raw interrupt.
+//
+// ClearGlitchdetintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearGlitchdetintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldGlitchdetintclrMask)
 }
 
 const (
@@ -1333,13 +1277,11 @@ const (
 	RegisterIntclrFieldTxbrkdoneintclrMask  = 0x1000
 )
 
-// SetTxbrkdoneintclr Set this bit to clear the tx_brk_done_int_raw interrupt..
-func (r *RegisterIntclrType) SetTxbrkdoneintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTxbrkdoneintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTxbrkdoneintclrMask)
-	}
+// ClearTxbrkdoneintclr Set this bit to clear the tx_brk_done_int_raw interrupt..
+//
+// ClearTxbrkdoneintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTxbrkdoneintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTxbrkdoneintclrMask)
 }
 
 const (
@@ -1347,13 +1289,11 @@ const (
 	RegisterIntclrFieldTxbrkidledoneintclrMask  = 0x2000
 )
 
-// SetTxbrkidledoneintclr Set this bit to clear the tx_brk_idle_done_int_raw interrupt.
-func (r *RegisterIntclrType) SetTxbrkidledoneintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTxbrkidledoneintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTxbrkidledoneintclrMask)
-	}
+// ClearTxbrkidledoneintclr Set this bit to clear the tx_brk_idle_done_int_raw interrupt.
+//
+// ClearTxbrkidledoneintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTxbrkidledoneintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTxbrkidledoneintclrMask)
 }
 
 const (
@@ -1361,13 +1301,11 @@ const (
 	RegisterIntclrFieldTxdoneintclrMask  = 0x4000
 )
 
-// SetTxdoneintclr Set this bit to clear the tx_done_int_raw interrupt.
-func (r *RegisterIntclrType) SetTxdoneintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTxdoneintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTxdoneintclrMask)
-	}
+// ClearTxdoneintclr Set this bit to clear the tx_done_int_raw interrupt.
+//
+// ClearTxdoneintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTxdoneintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTxdoneintclrMask)
 }
 
 const (
@@ -1375,13 +1313,11 @@ const (
 	RegisterIntclrFieldRs485parityerrintclrMask  = 0x8000
 )
 
-// SetRs485parityerrintclr Set this bit to clear the rs485_parity_err_int_raw interrupt.
-func (r *RegisterIntclrType) SetRs485parityerrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldRs485parityerrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldRs485parityerrintclrMask)
-	}
+// ClearRs485parityerrintclr Set this bit to clear the rs485_parity_err_int_raw interrupt.
+//
+// ClearRs485parityerrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearRs485parityerrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldRs485parityerrintclrMask)
 }
 
 const (
@@ -1389,13 +1325,11 @@ const (
 	RegisterIntclrFieldRs485frmerrintclrMask  = 0x10000
 )
 
-// SetRs485frmerrintclr Set this bit to clear the rs485_frm_err_int_raw interrupt.
-func (r *RegisterIntclrType) SetRs485frmerrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldRs485frmerrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldRs485frmerrintclrMask)
-	}
+// ClearRs485frmerrintclr Set this bit to clear the rs485_frm_err_int_raw interrupt.
+//
+// ClearRs485frmerrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearRs485frmerrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldRs485frmerrintclrMask)
 }
 
 const (
@@ -1403,13 +1337,11 @@ const (
 	RegisterIntclrFieldRs485clashintclrMask  = 0x20000
 )
 
-// SetRs485clashintclr Set this bit to clear the rs485_clash_int_raw interrupt.
-func (r *RegisterIntclrType) SetRs485clashintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldRs485clashintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldRs485clashintclrMask)
-	}
+// ClearRs485clashintclr Set this bit to clear the rs485_clash_int_raw interrupt.
+//
+// ClearRs485clashintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearRs485clashintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldRs485clashintclrMask)
 }
 
 const (
@@ -1417,13 +1349,11 @@ const (
 	RegisterIntclrFieldAtcmdchardetintclrMask  = 0x40000
 )
 
-// SetAtcmdchardetintclr Set this bit to clear the at_cmd_char_det_int_raw interrupt.
-func (r *RegisterIntclrType) SetAtcmdchardetintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldAtcmdchardetintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldAtcmdchardetintclrMask)
-	}
+// ClearAtcmdchardetintclr Set this bit to clear the at_cmd_char_det_int_raw interrupt.
+//
+// ClearAtcmdchardetintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearAtcmdchardetintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldAtcmdchardetintclrMask)
 }
 
 const (
@@ -1431,13 +1361,11 @@ const (
 	RegisterIntclrFieldWakeupintclrMask  = 0x80000
 )
 
-// SetWakeupintclr Set this bit to clear the uart_wakeup_int_raw interrupt.
-func (r *RegisterIntclrType) SetWakeupintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldWakeupintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldWakeupintclrMask)
-	}
+// ClearWakeupintclr Set this bit to clear the uart_wakeup_int_raw interrupt.
+//
+// ClearWakeupintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearWakeupintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldWakeupintclrMask)
 }
 
 // RegisterClkdivType Clock divider configuration
@@ -3743,14 +3671,18 @@ func (r *RegisterIdType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIdType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIdType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fffffff)&^mask)
 }
 
 func (r *RegisterIdType) HasBits(mask uint32) bool {
@@ -3770,7 +3702,7 @@ func (r *RegisterIdType) GetId() uint32 {
 
 // SetId This register is used to configure the uart_id.
 func (r *RegisterIdType) SetId(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIdFieldIdMask)|(uint32(value)<<RegisterIdFieldIdShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x40000000)|(uint32(value)<<RegisterIdFieldIdShift))
 }
 
 const (
@@ -3786,9 +3718,9 @@ func (r *RegisterIdType) GetHighspeed() bool {
 // SetHighspeed This bit used to select synchronize mode. 1: Registers are auto synchronized into UART Core clock and UART core should be keep the same with APB clock. 0: After configure registers, software needs to write 1 to UART_REG_UPDATE to synchronize registers.
 func (r *RegisterIdType) SetHighspeed(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIdFieldHighspeedMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffff)|RegisterIdFieldHighspeedMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIdFieldHighspeedMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffff)&^RegisterIdFieldHighspeedMask)
 	}
 }
 
@@ -3803,10 +3735,8 @@ func (r *RegisterIdType) GetRegupdate() bool {
 }
 
 // SetRegupdate Software write 1 would synchronize registers into UART Core clock domain and would be cleared by hardware after synchronization is done.
-func (r *RegisterIdType) SetRegupdate(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIdFieldRegupdateMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIdFieldRegupdateMask)
-	}
+//
+// SetRegupdate sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIdType) SetRegupdate() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fffffff)|RegisterIdFieldRegupdateMask)
 }

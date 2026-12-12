@@ -5259,14 +5259,18 @@ func (r *RegisterCmdType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCmdType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3c)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCmdType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3c)&^mask)
 }
 
 func (r *RegisterCmdType) HasBits(mask uint32) bool {
@@ -5285,12 +5289,10 @@ func (r *RegisterCmdType) GetReadcmd() bool {
 }
 
 // SetReadcmd Set this bit to send read command.
-func (r *RegisterCmdType) SetReadcmd(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldReadcmdMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldReadcmdMask)
-	}
+//
+// SetReadcmd sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetReadcmd() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3c)|RegisterCmdFieldReadcmdMask)
 }
 
 const (
@@ -5304,12 +5306,10 @@ func (r *RegisterCmdType) GetPgmcmd() bool {
 }
 
 // SetPgmcmd Set this bit to send programming command.
-func (r *RegisterCmdType) SetPgmcmd(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldPgmcmdMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldPgmcmdMask)
-	}
+//
+// SetPgmcmd sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetPgmcmd() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3c)|RegisterCmdFieldPgmcmdMask)
 }
 
 const (
@@ -5324,7 +5324,7 @@ func (r *RegisterCmdType) GetBlknum() uint8 {
 
 // SetBlknum The serial number of the block to be programmed. Value 0-10 corresponds to block number 0-10, respectively.
 func (r *RegisterCmdType) SetBlknum(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldBlknumMask)|(uint32(value)<<RegisterCmdFieldBlknumShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterCmdFieldBlknumShift))
 }
 
 // RegisterIntrawType eFuse raw interrupt register.
@@ -5338,14 +5338,18 @@ func (r *RegisterIntrawType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrawType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrawType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrawType) HasBits(mask uint32) bool {
@@ -5363,13 +5367,11 @@ func (r *RegisterIntrawType) GetReaddoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldReaddoneintrawMask) != 0
 }
 
-// SetReaddoneintraw The raw bit signal for read_done interrupt.
-func (r *RegisterIntrawType) SetReaddoneintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldReaddoneintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldReaddoneintrawMask)
-	}
+// ClearReaddoneintraw The raw bit signal for read_done interrupt.
+//
+// ClearReaddoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearReaddoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldReaddoneintrawMask)
 }
 
 const (
@@ -5382,13 +5384,11 @@ func (r *RegisterIntrawType) GetPgmdoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldPgmdoneintrawMask) != 0
 }
 
-// SetPgmdoneintraw The raw bit signal for pgm_done interrupt.
-func (r *RegisterIntrawType) SetPgmdoneintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldPgmdoneintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldPgmdoneintrawMask)
-	}
+// ClearPgmdoneintraw The raw bit signal for pgm_done interrupt.
+//
+// ClearPgmdoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearPgmdoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldPgmdoneintrawMask)
 }
 
 // RegisterIntstType eFuse interrupt status register.

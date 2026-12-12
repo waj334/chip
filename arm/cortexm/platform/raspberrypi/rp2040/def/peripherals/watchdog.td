@@ -12,7 +12,7 @@ def WATCHDOGPeripheral : PeripheralType<"WATCHDOG"> {
       Field<"PAUSE_DBG0", 25, 1, ReadWrite, "Pause the watchdog timer when processor 0 is in debug mode">,
       Field<"PAUSE_DBG1", 26, 1, ReadWrite, "Pause the watchdog timer when processor 1 is in debug mode">,
       Field<"ENABLE", 30, 1, ReadWrite, "When not enabled the watchdog timer is paused">,
-      Field<"TRIGGER", 31, 1, ReadWrite, "Trigger a watchdog reset">,
+      Field<"TRIGGER", 31, 1, ReadWriteOneToSet, "Trigger a watchdog reset">,
     ], "Watchdog control The rst_wdsel register determines which subsystems are reset when the watchdog is triggered. The watchdog can be triggered in software.">,
     Register<"LOAD", 0x4, 32, [
       Field<"LOAD", 0, 24, Write>,

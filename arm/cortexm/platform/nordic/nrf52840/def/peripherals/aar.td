@@ -35,34 +35,34 @@ def AARPeripheral : PeripheralType<"AAR", "Accelerated Address Resolver"> {
       ]>,
     ], "Address not resolved">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"END", 0, 1, ReadWrite, "Write '1' to enable interrupt for event END", [
+      Field<"END", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event END", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"RESOLVED", 1, 1, ReadWrite, "Write '1' to enable interrupt for event RESOLVED", [
+      Field<"RESOLVED", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event RESOLVED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"NOTRESOLVED", 2, 1, ReadWrite, "Write '1' to enable interrupt for event NOTRESOLVED", [
+      Field<"NOTRESOLVED", 2, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event NOTRESOLVED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"END", 0, 1, ReadWrite, "Write '1' to disable interrupt for event END", [
+      Field<"END", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event END", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"RESOLVED", 1, 1, ReadWrite, "Write '1' to disable interrupt for event RESOLVED", [
+      Field<"RESOLVED", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event RESOLVED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"NOTRESOLVED", 2, 1, ReadWrite, "Write '1' to disable interrupt for event NOTRESOLVED", [
+      Field<"NOTRESOLVED", 2, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event NOTRESOLVED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

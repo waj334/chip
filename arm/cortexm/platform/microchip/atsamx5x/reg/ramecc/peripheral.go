@@ -32,14 +32,18 @@ func (r *RegisterIntenclrType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint8) bool {
@@ -57,13 +61,11 @@ func (r *RegisterIntenclrType) GetSinglee() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntenclrFieldSingleeMask) != 0
 }
 
-// SetSinglee Single Bit ECC Error Interrupt Enable Clear
-func (r *RegisterIntenclrType) SetSinglee(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntenclrFieldSingleeMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntenclrFieldSingleeMask)
-	}
+// ClearSinglee Single Bit ECC Error Interrupt Enable Clear
+//
+// ClearSinglee clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearSinglee() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntenclrFieldSingleeMask)
 }
 
 const (
@@ -76,13 +78,11 @@ func (r *RegisterIntenclrType) GetDuale() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntenclrFieldDualeMask) != 0
 }
 
-// SetDuale Dual Bit ECC Error Interrupt Enable Clear
-func (r *RegisterIntenclrType) SetDuale(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntenclrFieldDualeMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntenclrFieldDualeMask)
-	}
+// ClearDuale Dual Bit ECC Error Interrupt Enable Clear
+//
+// ClearDuale clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDuale() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntenclrFieldDualeMask)
 }
 
 // RegisterIntensetType Interrupt Enable Set
@@ -96,14 +96,18 @@ func (r *RegisterIntensetType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint8) bool {
@@ -122,12 +126,10 @@ func (r *RegisterIntensetType) GetSinglee() bool {
 }
 
 // SetSinglee Single Bit ECC Error Interrupt Enable Set
-func (r *RegisterIntensetType) SetSinglee(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntensetFieldSingleeMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntensetFieldSingleeMask)
-	}
+//
+// SetSinglee sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetSinglee() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntensetFieldSingleeMask)
 }
 
 const (
@@ -141,12 +143,10 @@ func (r *RegisterIntensetType) GetDuale() bool {
 }
 
 // SetDuale Dual Bit ECC Error Interrupt Enable Set
-func (r *RegisterIntensetType) SetDuale(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntensetFieldDualeMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntensetFieldDualeMask)
-	}
+//
+// SetDuale sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDuale() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntensetFieldDualeMask)
 }
 
 // RegisterIntflagType Interrupt Flag
@@ -160,14 +160,18 @@ func (r *RegisterIntflagType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntflagType) HasBits(mask uint8) bool {
@@ -185,13 +189,11 @@ func (r *RegisterIntflagType) GetSinglee() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntflagFieldSingleeMask) != 0
 }
 
-// SetSinglee Single Bit ECC Error Interrupt
-func (r *RegisterIntflagType) SetSinglee(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntflagFieldSingleeMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntflagFieldSingleeMask)
-	}
+// ClearSinglee Single Bit ECC Error Interrupt
+//
+// ClearSinglee clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearSinglee() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntflagFieldSingleeMask)
 }
 
 const (
@@ -204,13 +206,11 @@ func (r *RegisterIntflagType) GetDuale() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntflagFieldDualeMask) != 0
 }
 
-// SetDuale Dual Bit ECC Error Interrupt
-func (r *RegisterIntflagType) SetDuale(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntflagFieldDualeMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntflagFieldDualeMask)
-	}
+// ClearDuale Dual Bit ECC Error Interrupt
+//
+// ClearDuale clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDuale() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntflagFieldDualeMask)
 }
 
 // RegisterStatusType Status

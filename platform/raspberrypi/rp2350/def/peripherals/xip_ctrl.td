@@ -24,10 +24,10 @@ def XIP_CTRLPeripheral : PeripheralType<"XIP_CTRL", "QSPI flash execute-in-place
       Field<"FIFO_FULL", 2, 1, Read, "When 1, indicates the XIP streaming FIFO is completely full. The streaming FIFO is 2 entries deep, so the full and empty flag allow its level to be ascertained.">,
     ], "">,
     Register<"CTR_HIT", 0xc, 32, [
-      Field<"CTR_HIT", 0, 32, ReadWrite, "A 32 bit saturating counter that increments upon each cache hit, i.e. when an XIP access is serviced directly from cached data. Write any value to clear.">,
+      Field<"CTR_HIT", 0, 32, ReadWriteOneToClear, "A 32 bit saturating counter that increments upon each cache hit, i.e. when an XIP access is serviced directly from cached data. Write any value to clear.">,
     ], "Cache Hit counter">,
     Register<"CTR_ACC", 0x10, 32, [
-      Field<"CTR_ACC", 0, 32, ReadWrite, "A 32 bit saturating counter that increments upon each XIP access, whether the cache is hit or not. This includes noncacheable accesses. Write any value to clear.">,
+      Field<"CTR_ACC", 0, 32, ReadWriteOneToClear, "A 32 bit saturating counter that increments upon each XIP access, whether the cache is hit or not. This includes noncacheable accesses. Write any value to clear.">,
     ], "Cache Access counter">,
     Register<"STREAM_ADDR", 0x14, 32, [
       Field<"STREAM_ADDR", 2, 30, ReadWrite, "The address of the next word to be streamed from flash to the streaming FIFO. Increments automatically after each flash access. Write the initial access address here before starting a streaming read.">,

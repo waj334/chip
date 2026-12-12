@@ -7,7 +7,7 @@ def HMACPeripheral : PeripheralType<"HMAC", "HMAC (Hash-based Message Authentica
   let accessWidth = 32;
   let registers = [
     Register<"SET_START", 0x40, 32, [
-      Field<"SET_START", 0, 1, Write, "Start hmac operation.">,
+      Field<"SET_START", 0, 1, WriteOneToSet, "Start hmac operation.">,
     ], "Process control register 0.">,
     Register<"SET_PARA_PURPOSE", 0x44, 32, [
       Field<"PURPOSE_SET", 0, 4, Write, "Set hmac parameter purpose.">,
@@ -16,25 +16,25 @@ def HMACPeripheral : PeripheralType<"HMAC", "HMAC (Hash-based Message Authentica
       Field<"KEY_SET", 0, 3, Write, "Set hmac parameter key.">,
     ], "Configure key.">,
     Register<"SET_PARA_FINISH", 0x4c, 32, [
-      Field<"SET_PARA_END", 0, 1, Write, "Finish hmac configuration.">,
+      Field<"SET_PARA_END", 0, 1, WriteOneToSet, "Finish hmac configuration.">,
     ], "Finish initial configuration.">,
     Register<"SET_MESSAGE_ONE", 0x50, 32, [
-      Field<"SET_TEXT_ONE", 0, 1, Write, "Call SHA to calculate one message block.">,
+      Field<"SET_TEXT_ONE", 0, 1, WriteOneToSet, "Call SHA to calculate one message block.">,
     ], "Process control register 1.">,
     Register<"SET_MESSAGE_ING", 0x54, 32, [
-      Field<"SET_TEXT_ING", 0, 1, Write, "Continue typical hmac.">,
+      Field<"SET_TEXT_ING", 0, 1, WriteOneToSet, "Continue typical hmac.">,
     ], "Process control register 2.">,
     Register<"SET_MESSAGE_END", 0x58, 32, [
-      Field<"SET_TEXT_END", 0, 1, Write, "Start hardware padding.">,
+      Field<"SET_TEXT_END", 0, 1, WriteOneToSet, "Start hardware padding.">,
     ], "Process control register 3.">,
     Register<"SET_RESULT_FINISH", 0x5c, 32, [
-      Field<"SET_RESULT_END", 0, 1, Write, "After read result from upstream, then let hmac back to idle.">,
+      Field<"SET_RESULT_END", 0, 1, WriteOneToSet, "After read result from upstream, then let hmac back to idle.">,
     ], "Process control register 4.">,
     Register<"SET_INVALIDATE_JTAG", 0x60, 32, [
-      Field<"SET_INVALIDATE_JTAG", 0, 1, Write, "Clear result from hmac downstream JTAG.">,
+      Field<"SET_INVALIDATE_JTAG", 0, 1, WriteOneToSet, "Clear result from hmac downstream JTAG.">,
     ], "Invalidate register 0.">,
     Register<"SET_INVALIDATE_DS", 0x64, 32, [
-      Field<"SET_INVALIDATE_DS", 0, 1, Write, "Clear result from hmac downstream DS.">,
+      Field<"SET_INVALIDATE_DS", 0, 1, WriteOneToSet, "Clear result from hmac downstream DS.">,
     ], "Invalidate register 1.">,
     Register<"QUERY_ERROR", 0x68, 32, [
       Field<"QUERY_CHECK", 0, 1, Read, "Hmac configuration state. 0: key are agree with purpose. 1: error">,
@@ -47,10 +47,10 @@ def HMACPeripheral : PeripheralType<"HMAC", "HMAC (Hash-based Message Authentica
     RepeatingRegister<"RD_RESULT_MEM", 8, 0xc0, 32, [
     ], "Result from upstream.">,
     Register<"SET_MESSAGE_PAD", 0xf0, 32, [
-      Field<"SET_TEXT_PAD", 0, 1, Write, "Start software padding.">,
+      Field<"SET_TEXT_PAD", 0, 1, WriteOneToSet, "Start software padding.">,
     ], "Process control register 5.">,
     Register<"ONE_BLOCK", 0xf4, 32, [
-      Field<"SET_ONE_BLOCK", 0, 1, Write, "Don't have to do padding.">,
+      Field<"SET_ONE_BLOCK", 0, 1, WriteOneToSet, "Don't have to do padding.">,
     ], "Process control register 6.">,
     Register<"SOFT_JTAG_CTRL", 0xf8, 32, [
       Field<"SOFT_JTAG_CTRL", 0, 1, Write, "Turn on JTAG verification.">,

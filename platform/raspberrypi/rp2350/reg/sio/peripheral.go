@@ -468,14 +468,18 @@ func (r *RegisterGpiooutsetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterGpiooutsetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterGpiooutsetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterGpiooutsetType) HasBits(mask uint32) bool {
@@ -489,8 +493,10 @@ const (
 )
 
 // SetGpiooutset Perform an atomic bit-set on GPIO_OUT, i.e. `GPIO_OUT |= wdata`
-func (r *RegisterGpiooutsetType) SetGpiooutset(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterGpiooutsetFieldGpiooutsetMask)|(uint32(value)<<RegisterGpiooutsetFieldGpiooutsetShift))
+//
+// SetGpiooutset sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterGpiooutsetType) SetGpiooutset(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterGpiooutsetFieldGpiooutsetShift) & RegisterGpiooutsetFieldGpiooutsetMask))
 }
 
 // RegisterGpiohioutsetType Output value set for GPIO32..47, QSPI IOs and USB pins. Perform an atomic bit-set on GPIO_HI_OUT, i.e. `GPIO_HI_OUT |= wdata`
@@ -600,14 +606,18 @@ func (r *RegisterGpiooutclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterGpiooutclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterGpiooutclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterGpiooutclrType) HasBits(mask uint32) bool {
@@ -620,9 +630,11 @@ const (
 	RegisterGpiooutclrFieldGpiooutclrMask  = 0xffffffff
 )
 
-// SetGpiooutclr Perform an atomic bit-clear on GPIO_OUT, i.e. `GPIO_OUT &= ~wdata`
-func (r *RegisterGpiooutclrType) SetGpiooutclr(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterGpiooutclrFieldGpiooutclrMask)|(uint32(value)<<RegisterGpiooutclrFieldGpiooutclrShift))
+// ClearGpiooutclr Perform an atomic bit-clear on GPIO_OUT, i.e. `GPIO_OUT &= ~wdata`
+//
+// ClearGpiooutclr clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterGpiooutclrType) ClearGpiooutclr(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterGpiooutclrFieldGpiooutclrShift) & RegisterGpiooutclrFieldGpiooutclrMask))
 }
 
 // RegisterGpiohioutclrType Output value clear for GPIO32..47, QSPI IOs and USB pins. Perform an atomic bit-clear on GPIO_HI_OUT, i.e. `GPIO_HI_OUT &= ~wdata`
@@ -732,14 +744,18 @@ func (r *RegisterGpiooutxorType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterGpiooutxorType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterGpiooutxorType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterGpiooutxorType) HasBits(mask uint32) bool {
@@ -752,9 +768,11 @@ const (
 	RegisterGpiooutxorFieldGpiooutxorMask  = 0xffffffff
 )
 
-// SetGpiooutxor Perform an atomic bitwise XOR on GPIO_OUT, i.e. `GPIO_OUT ^= wdata`
-func (r *RegisterGpiooutxorType) SetGpiooutxor(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterGpiooutxorFieldGpiooutxorMask)|(uint32(value)<<RegisterGpiooutxorFieldGpiooutxorShift))
+// ToggleGpiooutxor Perform an atomic bitwise XOR on GPIO_OUT, i.e. `GPIO_OUT ^= wdata`
+//
+// ToggleGpiooutxor toggles the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterGpiooutxorType) ToggleGpiooutxor(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterGpiooutxorFieldGpiooutxorShift) & RegisterGpiooutxorFieldGpiooutxorMask))
 }
 
 // RegisterGpiohioutxorType Output value XOR for GPIO32..47, QSPI IOs and USB pins. Perform an atomic bitwise XOR on GPIO_HI_OUT, i.e. `GPIO_HI_OUT ^= wdata`
@@ -1037,14 +1055,18 @@ func (r *RegisterGpiooesetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterGpiooesetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterGpiooesetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterGpiooesetType) HasBits(mask uint32) bool {
@@ -1058,8 +1080,10 @@ const (
 )
 
 // SetGpiooeset Perform an atomic bit-set on GPIO_OE, i.e. `GPIO_OE |= wdata`
-func (r *RegisterGpiooesetType) SetGpiooeset(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterGpiooesetFieldGpiooesetMask)|(uint32(value)<<RegisterGpiooesetFieldGpiooesetShift))
+//
+// SetGpiooeset sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterGpiooesetType) SetGpiooeset(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterGpiooesetFieldGpiooesetShift) & RegisterGpiooesetFieldGpiooesetMask))
 }
 
 // RegisterGpiohioesetType Output enable set for GPIO32...47, QSPI IOs and USB pins. Perform an atomic bit-set on GPIO_HI_OE, i.e. `GPIO_HI_OE |= wdata`
@@ -1169,14 +1193,18 @@ func (r *RegisterGpiooeclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterGpiooeclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterGpiooeclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterGpiooeclrType) HasBits(mask uint32) bool {
@@ -1189,9 +1217,11 @@ const (
 	RegisterGpiooeclrFieldGpiooeclrMask  = 0xffffffff
 )
 
-// SetGpiooeclr Perform an atomic bit-clear on GPIO_OE, i.e. `GPIO_OE &= ~wdata`
-func (r *RegisterGpiooeclrType) SetGpiooeclr(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterGpiooeclrFieldGpiooeclrMask)|(uint32(value)<<RegisterGpiooeclrFieldGpiooeclrShift))
+// ClearGpiooeclr Perform an atomic bit-clear on GPIO_OE, i.e. `GPIO_OE &= ~wdata`
+//
+// ClearGpiooeclr clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterGpiooeclrType) ClearGpiooeclr(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterGpiooeclrFieldGpiooeclrShift) & RegisterGpiooeclrFieldGpiooeclrMask))
 }
 
 // RegisterGpiohioeclrType Output enable clear for GPIO32...47, QSPI IOs and USB pins. Perform an atomic bit-clear on GPIO_HI_OE, i.e. `GPIO_HI_OE &= ~wdata`
@@ -1301,14 +1331,18 @@ func (r *RegisterGpiooexorType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterGpiooexorType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterGpiooexorType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterGpiooexorType) HasBits(mask uint32) bool {
@@ -1321,9 +1355,11 @@ const (
 	RegisterGpiooexorFieldGpiooexorMask  = 0xffffffff
 )
 
-// SetGpiooexor Perform an atomic bitwise XOR on GPIO_OE, i.e. `GPIO_OE ^= wdata`
-func (r *RegisterGpiooexorType) SetGpiooexor(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterGpiooexorFieldGpiooexorMask)|(uint32(value)<<RegisterGpiooexorFieldGpiooexorShift))
+// ToggleGpiooexor Perform an atomic bitwise XOR on GPIO_OE, i.e. `GPIO_OE ^= wdata`
+//
+// ToggleGpiooexor toggles the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterGpiooexorType) ToggleGpiooexor(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterGpiooexorFieldGpiooexorShift) & RegisterGpiooexorFieldGpiooexorMask))
 }
 
 // RegisterGpiohioexorType Output enable XOR for GPIO32...47, QSPI IOs and USB pins. Perform an atomic bitwise XOR on GPIO_HI_OE, i.e. `GPIO_HI_OE ^= wdata`
@@ -1433,14 +1469,18 @@ func (r *RegisterFifostType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterFifostType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterFifostType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterFifostType) HasBits(mask uint32) bool {
@@ -1478,13 +1518,11 @@ func (r *RegisterFifostType) GetWof() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFifostFieldWofMask) != 0
 }
 
-// SetWof Sticky flag indicating the TX FIFO was written when full. This write was ignored by the FIFO.
-func (r *RegisterFifostType) SetWof(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFifostFieldWofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFifostFieldWofMask)
-	}
+// ClearWof Sticky flag indicating the TX FIFO was written when full. This write was ignored by the FIFO.
+//
+// ClearWof clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFifostType) ClearWof() {
+	volatile.StoreUint32((*uint32)(r), RegisterFifostFieldWofMask)
 }
 
 const (
@@ -1497,13 +1535,11 @@ func (r *RegisterFifostType) GetRoe() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFifostFieldRoeMask) != 0
 }
 
-// SetRoe Sticky flag indicating the RX FIFO was read when empty. This read was ignored by the FIFO.
-func (r *RegisterFifostType) SetRoe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFifostFieldRoeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFifostFieldRoeMask)
-	}
+// ClearRoe Sticky flag indicating the RX FIFO was read when empty. This read was ignored by the FIFO.
+//
+// ClearRoe clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFifostType) ClearRoe() {
+	volatile.StoreUint32((*uint32)(r), RegisterFifostFieldRoeMask)
 }
 
 // RegisterFifowrType Write access to this core's TX FIFO
@@ -4652,14 +4688,18 @@ func (r *RegisterDoorbelloutsetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDoorbelloutsetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDoorbelloutsetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDoorbelloutsetType) HasBits(mask uint32) bool {
@@ -4676,8 +4716,9 @@ func (r *RegisterDoorbelloutsetType) GetDoorbelloutset() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterDoorbelloutsetFieldDoorbelloutsetMask) >> RegisterDoorbelloutsetFieldDoorbelloutsetShift)
 }
 
-func (r *RegisterDoorbelloutsetType) SetDoorbelloutset(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDoorbelloutsetFieldDoorbelloutsetMask)|(uint32(value)<<RegisterDoorbelloutsetFieldDoorbelloutsetShift))
+// SetDoorbelloutset sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterDoorbelloutsetType) SetDoorbelloutset(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterDoorbelloutsetFieldDoorbelloutsetShift) & RegisterDoorbelloutsetFieldDoorbelloutsetMask))
 }
 
 // RegisterDoorbelloutclrType Clear doorbells which have been posted to the opposite core. This register is intended for debugging and initialisation purposes. Writing 1 to a bit in DOORBELL_OUT_CLR clears the corresponding bit in DOORBELL_IN on the opposite core. Clearing all bits will cause that core's doorbell interrupt to deassert. Since the usual order of events is for software to send events using DOORBELL_OUT_SET, and acknowledge incoming events by writing to DOORBELL_IN_CLR, this register should be used with caution to avoid race conditions. Reading returns the status of the doorbells currently asserted on the other core, i.e. is equivalent to that core reading its own DOORBELL_IN status.
@@ -4691,14 +4732,18 @@ func (r *RegisterDoorbelloutclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDoorbelloutclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDoorbelloutclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDoorbelloutclrType) HasBits(mask uint32) bool {
@@ -4715,8 +4760,9 @@ func (r *RegisterDoorbelloutclrType) GetDoorbelloutclr() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterDoorbelloutclrFieldDoorbelloutclrMask) >> RegisterDoorbelloutclrFieldDoorbelloutclrShift)
 }
 
-func (r *RegisterDoorbelloutclrType) SetDoorbelloutclr(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDoorbelloutclrFieldDoorbelloutclrMask)|(uint32(value)<<RegisterDoorbelloutclrFieldDoorbelloutclrShift))
+// ClearDoorbelloutclr clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterDoorbelloutclrType) ClearDoorbelloutclr(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterDoorbelloutclrFieldDoorbelloutclrShift) & RegisterDoorbelloutclrFieldDoorbelloutclrMask))
 }
 
 // RegisterDoorbellinsetType Write 1s to trigger doorbell interrupts on this core. Read to get status of doorbells currently asserted on this core.
@@ -4730,14 +4776,18 @@ func (r *RegisterDoorbellinsetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDoorbellinsetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDoorbellinsetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDoorbellinsetType) HasBits(mask uint32) bool {
@@ -4754,8 +4804,9 @@ func (r *RegisterDoorbellinsetType) GetDoorbellinset() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterDoorbellinsetFieldDoorbellinsetMask) >> RegisterDoorbellinsetFieldDoorbellinsetShift)
 }
 
-func (r *RegisterDoorbellinsetType) SetDoorbellinset(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDoorbellinsetFieldDoorbellinsetMask)|(uint32(value)<<RegisterDoorbellinsetFieldDoorbellinsetShift))
+// SetDoorbellinset sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterDoorbellinsetType) SetDoorbellinset(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterDoorbellinsetFieldDoorbellinsetShift) & RegisterDoorbellinsetFieldDoorbellinsetMask))
 }
 
 // RegisterDoorbellinclrType Check and acknowledge doorbells posted to this core. This core's doorbell interrupt is asserted when any bit in this register is 1. Write 1 to each bit to clear that bit. The doorbell interrupt deasserts once all bits are cleared. Read to get status of doorbells currently asserted on this core.
@@ -4769,14 +4820,18 @@ func (r *RegisterDoorbellinclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDoorbellinclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDoorbellinclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDoorbellinclrType) HasBits(mask uint32) bool {
@@ -4793,8 +4848,9 @@ func (r *RegisterDoorbellinclrType) GetDoorbellinclr() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterDoorbellinclrFieldDoorbellinclrMask) >> RegisterDoorbellinclrFieldDoorbellinclrShift)
 }
 
-func (r *RegisterDoorbellinclrType) SetDoorbellinclr(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDoorbellinclrFieldDoorbellinclrMask)|(uint32(value)<<RegisterDoorbellinclrFieldDoorbellinclrShift))
+// ClearDoorbellinclr clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterDoorbellinclrType) ClearDoorbellinclr(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterDoorbellinclrFieldDoorbellinclrShift) & RegisterDoorbellinclrFieldDoorbellinclrMask))
 }
 
 // RegisterPerinonsecType Detach certain core-local peripherals from Secure SIO, and attach them to Non-secure SIO, so that Non-secure software can use them. Attempting to access one of these peripherals from the Secure SIO when it is attached to the Non-secure SIO, or vice versa, will generate a bus error. This register is per-core, and is only present on the Secure SIO. Most SIO hardware is duplicated across the Secure and Non-secure SIO, so is not listed in this register.
@@ -5251,14 +5307,18 @@ func (r *RegisterTmdsctrlType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTmdsctrlType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf9fffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTmdsctrlType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf9fffff)&^mask)
 }
 
 func (r *RegisterTmdsctrlType) HasBits(mask uint32) bool {
@@ -5278,7 +5338,7 @@ func (r *RegisterTmdsctrlType) GetL0rot() uint8 {
 
 // SetL0rot Right-rotate the 16 LSBs of the colour accumulator by 0-15 bits, in order to get the MSB of the lane 0 (blue) colour data aligned with the MSB of the 8-bit encoder input. For example, for RGB565 (red most significant), blue is bits 4:0, so should be right-rotated by 13 to align with bits 7:3 of the encoder input.
 func (r *RegisterTmdsctrlType) SetL0rot(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTmdsctrlFieldL0rotMask)|(uint32(value)<<RegisterTmdsctrlFieldL0rotShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf9ffff0)|(uint32(value)<<RegisterTmdsctrlFieldL0rotShift))
 }
 
 const (
@@ -5293,7 +5353,7 @@ func (r *RegisterTmdsctrlType) GetL1rot() uint8 {
 
 // SetL1rot Right-rotate the 16 LSBs of the colour accumulator by 0-15 bits, in order to get the MSB of the lane 1 (green) colour data aligned with the MSB of the 8-bit encoder input. For example, for RGB565, green is bits 10:5, so should be right-rotated by 3 bits to align with bits 7:2 of the encoder input.
 func (r *RegisterTmdsctrlType) SetL1rot(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTmdsctrlFieldL1rotMask)|(uint32(value)<<RegisterTmdsctrlFieldL1rotShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf9fff0f)|(uint32(value)<<RegisterTmdsctrlFieldL1rotShift))
 }
 
 const (
@@ -5308,7 +5368,7 @@ func (r *RegisterTmdsctrlType) GetL2rot() uint8 {
 
 // SetL2rot Right-rotate the 16 LSBs of the colour accumulator by 0-15 bits, in order to get the MSB of the lane 2 (red) colour data aligned with the MSB of the 8-bit encoder input. For example, for RGB565 (red most significant), red is bits 15:11, so should be right-rotated by 8 bits to align with bits 7:3 of the encoder input.
 func (r *RegisterTmdsctrlType) SetL2rot(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTmdsctrlFieldL2rotMask)|(uint32(value)<<RegisterTmdsctrlFieldL2rotShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf9ff0ff)|(uint32(value)<<RegisterTmdsctrlFieldL2rotShift))
 }
 
 const (
@@ -5323,7 +5383,7 @@ func (r *RegisterTmdsctrlType) GetL0nbits() uint8 {
 
 // SetL0nbits Number of valid colour MSBs for lane 0 (1-8 bits, encoded as 0 through 7). Remaining LSBs are masked to 0 after the rotate.
 func (r *RegisterTmdsctrlType) SetL0nbits(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTmdsctrlFieldL0nbitsMask)|(uint32(value)<<RegisterTmdsctrlFieldL0nbitsShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf9f8fff)|(uint32(value)<<RegisterTmdsctrlFieldL0nbitsShift))
 }
 
 const (
@@ -5338,7 +5398,7 @@ func (r *RegisterTmdsctrlType) GetL1nbits() uint8 {
 
 // SetL1nbits Number of valid colour MSBs for lane 1 (1-8 bits, encoded as 0 through 7). Remaining LSBs are masked to 0 after the rotate.
 func (r *RegisterTmdsctrlType) SetL1nbits(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTmdsctrlFieldL1nbitsMask)|(uint32(value)<<RegisterTmdsctrlFieldL1nbitsShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf9c7fff)|(uint32(value)<<RegisterTmdsctrlFieldL1nbitsShift))
 }
 
 const (
@@ -5353,7 +5413,7 @@ func (r *RegisterTmdsctrlType) GetL2nbits() uint8 {
 
 // SetL2nbits Number of valid colour MSBs for lane 2 (1-8 bits, encoded as 0 through 7). Remaining LSBs are masked to 0 after the rotate.
 func (r *RegisterTmdsctrlType) SetL2nbits(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTmdsctrlFieldL2nbitsMask)|(uint32(value)<<RegisterTmdsctrlFieldL2nbitsShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf83ffff)|(uint32(value)<<RegisterTmdsctrlFieldL2nbitsShift))
 }
 
 const (
@@ -5369,9 +5429,9 @@ func (r *RegisterTmdsctrlType) GetInterleave() bool {
 // SetInterleave Enable lane interleaving for reads of PEEK_SINGLE/POP_SINGLE. When interleaving is disabled, each of the 3 symbols appears as a contiguous 10-bit field, with lane 0 being the least-significant and starting at bit 0 of the register. When interleaving is enabled, the symbols are packed into 5 chunks of 3 lanes times 2 bits (30 bits total). Each chunk contains two bits of a TMDS symbol per lane, with lane 0 being the least significant.
 func (r *RegisterTmdsctrlType) SetInterleave(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTmdsctrlFieldInterleaveMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fffff)|RegisterTmdsctrlFieldInterleaveMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTmdsctrlFieldInterleaveMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fffff)&^RegisterTmdsctrlFieldInterleaveMask)
 	}
 }
 
@@ -5407,7 +5467,7 @@ func (r *RegisterTmdsctrlType) GetPixshift() RegisterTmdsctrlFieldPix_shiftEnumT
 
 // SetPixshift Shift applied to the colour data register with each read of a POP alias register. Reading from the POP_SINGLE register, or reading from the POP_DOUBLE register with PIX2_NOSHIFT set (for pixel doubling), shifts by the indicated amount. Reading from a POP_DOUBLE register when PIX2_NOSHIFT is clear will shift by double the indicated amount. (Shift by 32 means no shift.)
 func (r *RegisterTmdsctrlType) SetPixshift(value RegisterTmdsctrlFieldPix_shiftEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTmdsctrlFieldPixshiftMask)|(uint32(value)<<RegisterTmdsctrlFieldPixshiftShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x89fffff)|(uint32(value)<<RegisterTmdsctrlFieldPixshiftShift))
 }
 
 const (
@@ -5423,9 +5483,9 @@ func (r *RegisterTmdsctrlType) GetPix2noshift() bool {
 // SetPix2noshift When encoding two pixels's worth of symbols in one cycle (a read of a PEEK/POP_DOUBLE register), the second encoder sees a shifted version of the colour data register. This control disables that shift, so that both encoder layers see the same pixel data. This is used for pixel doubling.
 func (r *RegisterTmdsctrlType) SetPix2noshift(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTmdsctrlFieldPix2noshiftMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x79fffff)|RegisterTmdsctrlFieldPix2noshiftMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTmdsctrlFieldPix2noshiftMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x79fffff)&^RegisterTmdsctrlFieldPix2noshiftMask)
 	}
 }
 
@@ -5440,12 +5500,10 @@ func (r *RegisterTmdsctrlType) GetClearbalance() bool {
 }
 
 // SetClearbalance Clear the running DC balance state of the TMDS encoders. This bit should be written once at the beginning of each scanline.
-func (r *RegisterTmdsctrlType) SetClearbalance(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTmdsctrlFieldClearbalanceMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTmdsctrlFieldClearbalanceMask)
-	}
+//
+// SetClearbalance sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterTmdsctrlType) SetClearbalance() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf9fffff)|RegisterTmdsctrlFieldClearbalanceMask)
 }
 
 // RegisterTmdswdataType Write-only access to the TMDS colour data register.

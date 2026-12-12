@@ -32,7 +32,7 @@ def SIOPeripheral : PeripheralType<"SIO", "Single-cycle IO block Provides core-l
       Field<"QSPI_SD", 28, 4, ReadWrite, "Output value for QSPI SD0 (MOSI), SD1 (MISO), SD2 and SD3 pins">,
     ], "Output value for GPIO32...47, QSPI IOs and USB pins. Write to set output level (1/0 -> high/low). Reading back gives the last value written, NOT the input value from the pins. If core 0 and core 1 both write to GPIO_HI_OUT simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result. In the Non-secure SIO, Secure-only GPIOs (as per ACCESSCTRL) ignore writes, and their output status reads back as zero. This is also true for SET/CLR/XOR aliases of this register.">,
     Register<"GPIO_OUT_SET", 0x18, 32, [
-      Field<"GPIO_OUT_SET", 0, 32, Write, "Perform an atomic bit-set on GPIO_OUT, i.e. `GPIO_OUT |= wdata`">,
+      Field<"GPIO_OUT_SET", 0, 32, WriteOneToSet, "Perform an atomic bit-set on GPIO_OUT, i.e. `GPIO_OUT |= wdata`">,
     ], "GPIO0...31 output value set">,
     Register<"GPIO_HI_OUT_SET", 0x1c, 32, [
       Field<"GPIO", 0, 16, Write>,
@@ -43,7 +43,7 @@ def SIOPeripheral : PeripheralType<"SIO", "Single-cycle IO block Provides core-l
       Field<"QSPI_SD", 28, 4, Write>,
     ], "Output value set for GPIO32..47, QSPI IOs and USB pins. Perform an atomic bit-set on GPIO_HI_OUT, i.e. `GPIO_HI_OUT |= wdata`">,
     Register<"GPIO_OUT_CLR", 0x20, 32, [
-      Field<"GPIO_OUT_CLR", 0, 32, Write, "Perform an atomic bit-clear on GPIO_OUT, i.e. `GPIO_OUT &= ~wdata`">,
+      Field<"GPIO_OUT_CLR", 0, 32, WriteOneToClear, "Perform an atomic bit-clear on GPIO_OUT, i.e. `GPIO_OUT &= ~wdata`">,
     ], "GPIO0...31 output value clear">,
     Register<"GPIO_HI_OUT_CLR", 0x24, 32, [
       Field<"GPIO", 0, 16, Write>,
@@ -54,7 +54,7 @@ def SIOPeripheral : PeripheralType<"SIO", "Single-cycle IO block Provides core-l
       Field<"QSPI_SD", 28, 4, Write>,
     ], "Output value clear for GPIO32..47, QSPI IOs and USB pins. Perform an atomic bit-clear on GPIO_HI_OUT, i.e. `GPIO_HI_OUT &= ~wdata`">,
     Register<"GPIO_OUT_XOR", 0x28, 32, [
-      Field<"GPIO_OUT_XOR", 0, 32, Write, "Perform an atomic bitwise XOR on GPIO_OUT, i.e. `GPIO_OUT ^= wdata`">,
+      Field<"GPIO_OUT_XOR", 0, 32, WriteOneToToggle, "Perform an atomic bitwise XOR on GPIO_OUT, i.e. `GPIO_OUT ^= wdata`">,
     ], "GPIO0...31 output value XOR">,
     Register<"GPIO_HI_OUT_XOR", 0x2c, 32, [
       Field<"GPIO", 0, 16, Write>,
@@ -76,7 +76,7 @@ def SIOPeripheral : PeripheralType<"SIO", "Single-cycle IO block Provides core-l
       Field<"QSPI_SD", 28, 4, ReadWrite, "Output enable value for QSPI SD0 (MOSI), SD1 (MISO), SD2 and SD3 pins">,
     ], "Output enable value for GPIO32...47, QSPI IOs and USB pins. Write output enable (1/0 -> output/input). Reading back gives the last value written. If core 0 and core 1 both write to GPIO_HI_OE simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result. In the Non-secure SIO, Secure-only GPIOs (as per ACCESSCTRL) ignore writes, and their output status reads back as zero. This is also true for SET/CLR/XOR aliases of this register.">,
     Register<"GPIO_OE_SET", 0x38, 32, [
-      Field<"GPIO_OE_SET", 0, 32, Write, "Perform an atomic bit-set on GPIO_OE, i.e. `GPIO_OE |= wdata`">,
+      Field<"GPIO_OE_SET", 0, 32, WriteOneToSet, "Perform an atomic bit-set on GPIO_OE, i.e. `GPIO_OE |= wdata`">,
     ], "GPIO0...31 output enable set">,
     Register<"GPIO_HI_OE_SET", 0x3c, 32, [
       Field<"GPIO", 0, 16, Write>,
@@ -87,7 +87,7 @@ def SIOPeripheral : PeripheralType<"SIO", "Single-cycle IO block Provides core-l
       Field<"QSPI_SD", 28, 4, Write>,
     ], "Output enable set for GPIO32...47, QSPI IOs and USB pins. Perform an atomic bit-set on GPIO_HI_OE, i.e. `GPIO_HI_OE |= wdata`">,
     Register<"GPIO_OE_CLR", 0x40, 32, [
-      Field<"GPIO_OE_CLR", 0, 32, Write, "Perform an atomic bit-clear on GPIO_OE, i.e. `GPIO_OE &= ~wdata`">,
+      Field<"GPIO_OE_CLR", 0, 32, WriteOneToClear, "Perform an atomic bit-clear on GPIO_OE, i.e. `GPIO_OE &= ~wdata`">,
     ], "GPIO0...31 output enable clear">,
     Register<"GPIO_HI_OE_CLR", 0x44, 32, [
       Field<"GPIO", 0, 16, Write>,
@@ -98,7 +98,7 @@ def SIOPeripheral : PeripheralType<"SIO", "Single-cycle IO block Provides core-l
       Field<"QSPI_SD", 28, 4, Write>,
     ], "Output enable clear for GPIO32...47, QSPI IOs and USB pins. Perform an atomic bit-clear on GPIO_HI_OE, i.e. `GPIO_HI_OE &= ~wdata`">,
     Register<"GPIO_OE_XOR", 0x48, 32, [
-      Field<"GPIO_OE_XOR", 0, 32, Write, "Perform an atomic bitwise XOR on GPIO_OE, i.e. `GPIO_OE ^= wdata`">,
+      Field<"GPIO_OE_XOR", 0, 32, WriteOneToToggle, "Perform an atomic bitwise XOR on GPIO_OE, i.e. `GPIO_OE ^= wdata`">,
     ], "GPIO0...31 output enable XOR">,
     Register<"GPIO_HI_OE_XOR", 0x4c, 32, [
       Field<"GPIO", 0, 16, Write>,
@@ -111,8 +111,8 @@ def SIOPeripheral : PeripheralType<"SIO", "Single-cycle IO block Provides core-l
     Register<"FIFO_ST", 0x50, 32, [
       Field<"VLD", 0, 1, Read, "Value is 1 if this core's RX FIFO is not empty (i.e. if FIFO_RD is valid)">,
       Field<"RDY", 1, 1, Read, "Value is 1 if this core's TX FIFO is not full (i.e. if FIFO_WR is ready for more data)">,
-      Field<"WOF", 2, 1, ReadWrite, "Sticky flag indicating the TX FIFO was written when full. This write was ignored by the FIFO.">,
-      Field<"ROE", 3, 1, ReadWrite, "Sticky flag indicating the RX FIFO was read when empty. This read was ignored by the FIFO.">,
+      Field<"WOF", 2, 1, ReadWriteOneToClear, "Sticky flag indicating the TX FIFO was written when full. This write was ignored by the FIFO.">,
+      Field<"ROE", 3, 1, ReadWriteOneToClear, "Sticky flag indicating the RX FIFO was read when empty. This read was ignored by the FIFO.">,
     ], "Status register for inter-core FIFOs (mailboxes). There is one FIFO in the core 0 -> core 1 direction, and one core 1 -> core 0. Both are 32 bits wide and 8 words deep. Core 0 can see the read side of the 1->0 FIFO (RX), and the write side of 0->1 FIFO (TX). Core 1 can see the read side of the 0->1 FIFO (RX), and the write side of 1->0 FIFO (TX). The SIO IRQ for each core is the logical OR of the VLD, WOF and ROE fields of its FIFO_ST register.">,
     Register<"FIFO_WR", 0x54, 32, [
       Field<"FIFO_WR", 0, 32, Write>,
@@ -352,16 +352,16 @@ def SIOPeripheral : PeripheralType<"SIO", "Single-cycle IO block Provides core-l
       Field<"SPINLOCK31", 0, 32, ReadWrite>,
     ], "Reading from a spinlock address will: - Return 0 if lock is already locked - Otherwise return nonzero, and simultaneously claim the lock Writing (any value) releases the lock. If core 0 and core 1 attempt to claim the same lock simultaneously, core 0 wins. The value returned on success is 0x1 << lock number.">,
     Register<"DOORBELL_OUT_SET", 0x180, 32, [
-      Field<"DOORBELL_OUT_SET", 0, 8, ReadWrite>,
+      Field<"DOORBELL_OUT_SET", 0, 8, ReadWriteOneToSet>,
     ], "Trigger a doorbell interrupt on the opposite core. Write 1 to a bit to set the corresponding bit in DOORBELL_IN on the opposite core. This raises the opposite core's doorbell interrupt. Read to get the status of the doorbells currently asserted on the opposite core. This is equivalent to that core reading its own DOORBELL_IN status.">,
     Register<"DOORBELL_OUT_CLR", 0x184, 32, [
-      Field<"DOORBELL_OUT_CLR", 0, 8, ReadWrite>,
+      Field<"DOORBELL_OUT_CLR", 0, 8, ReadWriteOneToClear>,
     ], "Clear doorbells which have been posted to the opposite core. This register is intended for debugging and initialisation purposes. Writing 1 to a bit in DOORBELL_OUT_CLR clears the corresponding bit in DOORBELL_IN on the opposite core. Clearing all bits will cause that core's doorbell interrupt to deassert. Since the usual order of events is for software to send events using DOORBELL_OUT_SET, and acknowledge incoming events by writing to DOORBELL_IN_CLR, this register should be used with caution to avoid race conditions. Reading returns the status of the doorbells currently asserted on the other core, i.e. is equivalent to that core reading its own DOORBELL_IN status.">,
     Register<"DOORBELL_IN_SET", 0x188, 32, [
-      Field<"DOORBELL_IN_SET", 0, 8, ReadWrite>,
+      Field<"DOORBELL_IN_SET", 0, 8, ReadWriteOneToSet>,
     ], "Write 1s to trigger doorbell interrupts on this core. Read to get status of doorbells currently asserted on this core.">,
     Register<"DOORBELL_IN_CLR", 0x18c, 32, [
-      Field<"DOORBELL_IN_CLR", 0, 8, ReadWrite>,
+      Field<"DOORBELL_IN_CLR", 0, 8, ReadWriteOneToClear>,
     ], "Check and acknowledge doorbells posted to this core. This core's doorbell interrupt is asserted when any bit in this register is 1. Write 1 to each bit to clear that bit. The doorbell interrupt deasserts once all bits are cleared. Read to get status of doorbells currently asserted on this core.">,
     Register<"PERI_NONSEC", 0x190, 32, [
       Field<"INTERP0", 0, 1, ReadWrite, "If 1, detach interpolator 0 (of this core) from the Secure SIO, and attach to the Non-secure SIO.">,
@@ -409,7 +409,7 @@ def SIOPeripheral : PeripheralType<"SIO", "Single-cycle IO block Provides core-l
         Enum<"16", 5, "Shift the colour data register by 16 bits">,
       ]>,
       Field<"PIX2_NOSHIFT", 27, 1, ReadWrite, "When encoding two pixels's worth of symbols in one cycle (a read of a PEEK/POP_DOUBLE register), the second encoder sees a shifted version of the colour data register. This control disables that shift, so that both encoder layers see the same pixel data. This is used for pixel doubling.">,
-      Field<"CLEAR_BALANCE", 28, 1, ReadWrite, "Clear the running DC balance state of the TMDS encoders. This bit should be written once at the beginning of each scanline.">,
+      Field<"CLEAR_BALANCE", 28, 1, ReadWriteOneToSet, "Clear the running DC balance state of the TMDS encoders. This bit should be written once at the beginning of each scanline.">,
     ], "Control register for TMDS encoder.">,
     Register<"TMDS_WDATA", 0x1c4, 32, [
       Field<"TMDS_WDATA", 0, 32, Write>,

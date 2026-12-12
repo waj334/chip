@@ -140,14 +140,18 @@ func (r *RegisterIntenclrType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint8) bool {
@@ -165,13 +169,11 @@ func (r *RegisterIntenclrType) GetSleeprdy() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntenclrFieldSleeprdyMask) != 0
 }
 
-// SetSleeprdy Sleep Mode Entry Ready Enable
-func (r *RegisterIntenclrType) SetSleeprdy(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntenclrFieldSleeprdyMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntenclrFieldSleeprdyMask)
-	}
+// ClearSleeprdy Sleep Mode Entry Ready Enable
+//
+// ClearSleeprdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearSleeprdy() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntenclrFieldSleeprdyMask)
 }
 
 // RegisterIntensetType Interrupt Enable Set
@@ -185,14 +187,18 @@ func (r *RegisterIntensetType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint8) bool {
@@ -211,12 +217,10 @@ func (r *RegisterIntensetType) GetSleeprdy() bool {
 }
 
 // SetSleeprdy Sleep Mode Entry Ready Enable
-func (r *RegisterIntensetType) SetSleeprdy(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntensetFieldSleeprdyMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntensetFieldSleeprdyMask)
-	}
+//
+// SetSleeprdy sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetSleeprdy() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntensetFieldSleeprdyMask)
 }
 
 // RegisterIntflagType Interrupt Flag Status and Clear
@@ -230,14 +234,18 @@ func (r *RegisterIntflagType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntflagType) HasBits(mask uint8) bool {
@@ -255,13 +263,11 @@ func (r *RegisterIntflagType) GetSleeprdy() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntflagFieldSleeprdyMask) != 0
 }
 
-// SetSleeprdy Sleep Mode Entry Ready
-func (r *RegisterIntflagType) SetSleeprdy(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntflagFieldSleeprdyMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntflagFieldSleeprdyMask)
-	}
+// ClearSleeprdy Sleep Mode Entry Ready
+//
+// ClearSleeprdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearSleeprdy() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntflagFieldSleeprdyMask)
 }
 
 // RegisterStdbycfgType Standby Configuration

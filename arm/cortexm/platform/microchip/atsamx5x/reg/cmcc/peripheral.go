@@ -593,14 +593,18 @@ func (r *RegisterMctrlType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMctrlType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMctrlType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMctrlType) HasBits(mask uint32) bool {
@@ -614,12 +618,10 @@ const (
 )
 
 // SetSwrst Cache Controller Software Reset
-func (r *RegisterMctrlType) SetSwrst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMctrlFieldSwrstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMctrlFieldSwrstMask)
-	}
+//
+// SetSwrst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMctrlType) SetSwrst() {
+	volatile.StoreUint32((*uint32)(r), RegisterMctrlFieldSwrstMask)
 }
 
 // RegisterMsrType Cache Monitor Status Register

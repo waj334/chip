@@ -2386,14 +2386,18 @@ func (r *RegisterCfrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCfrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCfrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCfrType) HasBits(mask uint32) bool {
@@ -2406,14 +2410,11 @@ const (
 	RegisterCfrFieldCsofMask  = 0xffff
 )
 
-// GetCsof Clear synchronization overrun event flag
-func (r *RegisterCfrType) GetCsof() uint16 {
-	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterCfrFieldCsofMask) >> RegisterCfrFieldCsofShift)
-}
-
-// SetCsof Clear synchronization overrun event flag
-func (r *RegisterCfrType) SetCsof(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCfrFieldCsofMask)|(uint32(value)<<RegisterCfrFieldCsofShift))
+// ClearCsof Clear synchronization overrun event flag
+//
+// ClearCsof clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCfrType) ClearCsof(bits uint16) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCfrFieldCsofShift) & RegisterCfrFieldCsofMask))
 }
 
 // RegisterRg0crType DMAMux - DMA request generator channel x control register
@@ -3340,14 +3341,18 @@ func (r *RegisterRgcfrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterRgcfrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterRgcfrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterRgcfrType) HasBits(mask uint32) bool {
@@ -3360,12 +3365,9 @@ const (
 	RegisterRgcfrFieldCofMask  = 0xff
 )
 
-// GetCof Clear trigger event overrun flag Upon setting, this bit clears the corresponding overrun flag OFx in the DMAMUX_RGCSR register.
-func (r *RegisterRgcfrType) GetCof() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterRgcfrFieldCofMask) >> RegisterRgcfrFieldCofShift)
-}
-
-// SetCof Clear trigger event overrun flag Upon setting, this bit clears the corresponding overrun flag OFx in the DMAMUX_RGCSR register.
-func (r *RegisterRgcfrType) SetCof(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterRgcfrFieldCofMask)|(uint32(value)<<RegisterRgcfrFieldCofShift))
+// ClearCof Clear trigger event overrun flag Upon setting, this bit clears the corresponding overrun flag OFx in the DMAMUX_RGCSR register.
+//
+// ClearCof clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterRgcfrType) ClearCof(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterRgcfrFieldCofShift) & RegisterRgcfrFieldCofMask))
 }

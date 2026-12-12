@@ -145,74 +145,74 @@ def PWM0Peripheral : PeripheralType<"PWM0", "Pulse width modulation unit 0"> {
       ]>,
     ], "Enable or disable interrupt">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"STOPPED", 1, 1, ReadWrite, "Write '1' to enable interrupt for event STOPPED", [
+      Field<"STOPPED", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event STOPPED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"SEQSTARTED0", 2, 1, ReadWrite, "Write '1' to enable interrupt for event SEQSTARTED[0]", [
+      Field<"SEQSTARTED0", 2, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event SEQSTARTED[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"SEQSTARTED1", 3, 1, ReadWrite, "Write '1' to enable interrupt for event SEQSTARTED[1]", [
+      Field<"SEQSTARTED1", 3, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event SEQSTARTED[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"SEQEND0", 4, 1, ReadWrite, "Write '1' to enable interrupt for event SEQEND[0]", [
+      Field<"SEQEND0", 4, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event SEQEND[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"SEQEND1", 5, 1, ReadWrite, "Write '1' to enable interrupt for event SEQEND[1]", [
+      Field<"SEQEND1", 5, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event SEQEND[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"PWMPERIODEND", 6, 1, ReadWrite, "Write '1' to enable interrupt for event PWMPERIODEND", [
+      Field<"PWMPERIODEND", 6, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event PWMPERIODEND", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"LOOPSDONE", 7, 1, ReadWrite, "Write '1' to enable interrupt for event LOOPSDONE", [
+      Field<"LOOPSDONE", 7, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event LOOPSDONE", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"STOPPED", 1, 1, ReadWrite, "Write '1' to disable interrupt for event STOPPED", [
+      Field<"STOPPED", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event STOPPED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"SEQSTARTED0", 2, 1, ReadWrite, "Write '1' to disable interrupt for event SEQSTARTED[0]", [
+      Field<"SEQSTARTED0", 2, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event SEQSTARTED[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"SEQSTARTED1", 3, 1, ReadWrite, "Write '1' to disable interrupt for event SEQSTARTED[1]", [
+      Field<"SEQSTARTED1", 3, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event SEQSTARTED[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"SEQEND0", 4, 1, ReadWrite, "Write '1' to disable interrupt for event SEQEND[0]", [
+      Field<"SEQEND0", 4, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event SEQEND[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"SEQEND1", 5, 1, ReadWrite, "Write '1' to disable interrupt for event SEQEND[1]", [
+      Field<"SEQEND1", 5, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event SEQEND[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"PWMPERIODEND", 6, 1, ReadWrite, "Write '1' to disable interrupt for event PWMPERIODEND", [
+      Field<"PWMPERIODEND", 6, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event PWMPERIODEND", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"LOOPSDONE", 7, 1, ReadWrite, "Write '1' to disable interrupt for event LOOPSDONE", [
+      Field<"LOOPSDONE", 7, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event LOOPSDONE", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

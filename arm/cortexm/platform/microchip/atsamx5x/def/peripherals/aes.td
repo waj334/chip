@@ -6,7 +6,7 @@ include "base.td"
 def AESPeripheral : PeripheralType<"AES", "Advanced Encryption Standard"> {
   let registers = [
     Register<"CTRLA", 0x0, 32, [
-      Field<"SWRST", 0, 1, ReadWrite, "Software Reset">,
+      Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"AESMODE", 2, 3, ReadWrite, "AES Modes of operation", [ Enum<"ECB", 0, "Electronic code book mode">, Enum<"CBC", 1, "Cipher block chaining mode">, Enum<"OFB", 2, "Output feedback mode">, Enum<"CFB", 3, "Cipher feedback mode">, Enum<"COUNTER", 4, "Counter mode">, Enum<"CCM", 5, "CCM mode">, Enum<"GCM", 6, "Galois counter mode"> ]>,
       Field<"CFBS", 5, 3, ReadWrite, "Cipher Feedback Block Size", [ Enum<"V_128BIT", 0, "128-bit Input data block for Encryption/Decryption in Cipher Feedback mode">, Enum<"V_64BIT", 1, "64-bit Input data block for Encryption/Decryption in Cipher Feedback mode">, Enum<"V_32BIT", 2, "32-bit Input data block for Encryption/Decryption in Cipher Feedback mode">, Enum<"V_16BIT", 3, "16-bit Input data block for Encryption/Decryption in Cipher Feedback mode">, Enum<"V_8BIT", 4, "8-bit Input data block for Encryption/Decryption in Cipher Feedback mode"> ]>,
@@ -25,16 +25,16 @@ def AESPeripheral : PeripheralType<"AES", "Advanced Encryption Standard"> {
       Field<"GFMUL", 3, 1, ReadWrite, "GF Multiplication">,
     ], "Control B">,
     Register<"INTENCLR", 0x5, 8, [
-      Field<"ENCCMP", 0, 1, ReadWrite, "Encryption Complete Interrupt Enable">,
-      Field<"GFMCMP", 1, 1, ReadWrite, "GF Multiplication Complete Interrupt Enable">,
+      Field<"ENCCMP", 0, 1, ReadWriteOneToClear, "Encryption Complete Interrupt Enable">,
+      Field<"GFMCMP", 1, 1, ReadWriteOneToClear, "GF Multiplication Complete Interrupt Enable">,
     ], "Interrupt Enable Clear">,
     Register<"INTENSET", 0x6, 8, [
-      Field<"ENCCMP", 0, 1, ReadWrite, "Encryption Complete Interrupt Enable">,
-      Field<"GFMCMP", 1, 1, ReadWrite, "GF Multiplication Complete Interrupt Enable">,
+      Field<"ENCCMP", 0, 1, ReadWriteOneToSet, "Encryption Complete Interrupt Enable">,
+      Field<"GFMCMP", 1, 1, ReadWriteOneToSet, "GF Multiplication Complete Interrupt Enable">,
     ], "Interrupt Enable Set">,
     Register<"INTFLAG", 0x7, 8, [
-      Field<"ENCCMP", 0, 1, ReadWrite, "Encryption Complete">,
-      Field<"GFMCMP", 1, 1, ReadWrite, "GF Multiplication Complete">,
+      Field<"ENCCMP", 0, 1, ReadWriteOneToClear, "Encryption Complete">,
+      Field<"GFMCMP", 1, 1, ReadWriteOneToClear, "GF Multiplication Complete">,
     ], "Interrupt Flag Status">,
     Register<"DATABUFPTR", 0x8, 8, [
       Field<"INDATAPTR", 0, 2, ReadWrite, "Input Data Pointer">,

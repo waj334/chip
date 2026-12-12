@@ -9,7 +9,7 @@ def PLL_SYSPeripheral : PeripheralType<"PLL_SYS"> {
     Register<"CS", 0x0, 32, [
       Field<"REFDIV", 0, 6, ReadWrite, "Divides the PLL input reference clock. Behaviour is undefined for div=0. PLL output will be unpredictable during refdiv changes, wait for lock=1 before using it.">,
       Field<"BYPASS", 8, 1, ReadWrite, "Passes the reference clock to the output instead of the divided VCO. The VCO continues to run so the user can switch between the reference clock and the divided VCO but the output will glitch when doing so.">,
-      Field<"LOCK_N", 30, 1, ReadWrite, "PLL is not locked Ideally this is cleared when PLL lock is seen and this should never normally be set">,
+      Field<"LOCK_N", 30, 1, ReadWriteOneToClear, "PLL is not locked Ideally this is cleared when PLL lock is seen and this should never normally be set">,
       Field<"LOCK", 31, 1, Read, "PLL is locked">,
     ], "Control and Status GENERAL CONSTRAINTS: Reference clock frequency min=5MHz, max=800MHz Feedback divider min=16, max=320 VCO frequency min=750MHz, max=1600MHz">,
     Register<"PWR", 0x4, 32, [
@@ -26,7 +26,7 @@ def PLL_SYSPeripheral : PeripheralType<"PLL_SYS"> {
       Field<"POSTDIV1", 16, 3, ReadWrite, "divide by 1-7">,
     ], "Controls the PLL post dividers for the primary output (note: this PLL does not have a secondary output) the primary output is driven from VCO divided by postdiv1*postdiv2">,
     Register<"INTR", 0x10, 32, [
-      Field<"LOCK_N_STICKY", 0, 1, ReadWrite>,
+      Field<"LOCK_N_STICKY", 0, 1, ReadWriteOneToClear>,
     ], "Raw Interrupts">,
     Register<"INTE", 0x14, 32, [
       Field<"LOCK_N_STICKY", 0, 1, ReadWrite>,

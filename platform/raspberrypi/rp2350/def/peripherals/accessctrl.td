@@ -16,7 +16,7 @@ def ACCESSCTRLPeripheral : PeripheralType<"ACCESSCTRL", "Hardware access control
       Field<"CORE1", 1, 1, ReadWrite>,
     ], "Force core 1's bus accesses to always be Non-secure, no matter the core's internal state. Useful for schemes where one core is designated as the Non-secure core, since some peripherals may filter individual registers internally based on security state but not on master ID.">,
     Register<"CFGRESET", 0x8, 32, [
-      Field<"CFGRESET", 0, 1, ReadWrite>,
+      Field<"CFGRESET", 0, 1, ReadWriteOneToClear>,
     ], "Write 1 to reset all ACCESSCTRL configuration, except for the LOCK and FORCE_CORE_NS registers. This bit is used in the RP2350 bootrom to quickly restore ACCESSCTRL to a known state during the boot path. Note that, like all registers in ACCESSCTRL, this register is not writable when the writer's corresponding LOCK bit is set, therefore a master which has been locked out of ACCESSCTRL can not use the CFGRESET register to disturb its contents.">,
     Register<"GPIO_NSMASK0", 0xc, 32, [
       Field<"GPIO_NSMASK0", 0, 32, ReadWrite>,

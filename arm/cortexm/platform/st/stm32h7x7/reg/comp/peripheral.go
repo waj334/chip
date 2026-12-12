@@ -132,14 +132,18 @@ func (r *RegisterIcfrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIcfrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIcfrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIcfrType) HasBits(mask uint32) bool {
@@ -152,18 +156,11 @@ const (
 	RegisterIcfrFieldCc1ifMask  = 0x10000
 )
 
-// GetCc1if Clear COMP channel 1 Interrupt Flag
-func (r *RegisterIcfrType) GetCc1if() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcfrFieldCc1ifMask) != 0
-}
-
-// SetCc1if Clear COMP channel 1 Interrupt Flag
-func (r *RegisterIcfrType) SetCc1if(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcfrFieldCc1ifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcfrFieldCc1ifMask)
-	}
+// ClearCc1if Clear COMP channel 1 Interrupt Flag
+//
+// ClearCc1if clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcfrType) ClearCc1if() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcfrFieldCc1ifMask)
 }
 
 const (
@@ -171,18 +168,11 @@ const (
 	RegisterIcfrFieldCc2ifMask  = 0x20000
 )
 
-// GetCc2if Clear COMP channel 2 Interrupt Flag
-func (r *RegisterIcfrType) GetCc2if() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcfrFieldCc2ifMask) != 0
-}
-
-// SetCc2if Clear COMP channel 2 Interrupt Flag
-func (r *RegisterIcfrType) SetCc2if(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcfrFieldCc2ifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcfrFieldCc2ifMask)
-	}
+// ClearCc2if Clear COMP channel 2 Interrupt Flag
+//
+// ClearCc2if clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcfrType) ClearCc2if() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcfrFieldCc2ifMask)
 }
 
 // RegisterOrType Comparator option register

@@ -474,13 +474,13 @@ def EFUSEPeripheral : PeripheralType<"EFUSE", "eFuse Controller"> {
       Field<"REPEAT_ERR_CNT", 10, 8, Read, "Indicates the number of error bits during programming BLOCK0.">,
     ], "eFuse status register.">,
     Register<"CMD", 0x1d4, 32, [
-      Field<"READ_CMD", 0, 1, ReadWrite, "Set this bit to send read command.">,
-      Field<"PGM_CMD", 1, 1, ReadWrite, "Set this bit to send programming command.">,
+      Field<"READ_CMD", 0, 1, ReadWriteOneToSet, "Set this bit to send read command.">,
+      Field<"PGM_CMD", 1, 1, ReadWriteOneToSet, "Set this bit to send programming command.">,
       Field<"BLK_NUM", 2, 4, ReadWrite, "The serial number of the block to be programmed. Value 0-10 corresponds to block number 0-10, respectively.">,
     ], "eFuse command register.">,
     Register<"INT_RAW", 0x1d8, 32, [
-      Field<"READ_DONE_INT_RAW", 0, 1, ReadWrite, "The raw bit signal for read_done interrupt.">,
-      Field<"PGM_DONE_INT_RAW", 1, 1, ReadWrite, "The raw bit signal for pgm_done interrupt.">,
+      Field<"READ_DONE_INT_RAW", 0, 1, ReadWriteOneToClear, "The raw bit signal for read_done interrupt.">,
+      Field<"PGM_DONE_INT_RAW", 1, 1, ReadWriteOneToClear, "The raw bit signal for pgm_done interrupt.">,
     ], "eFuse raw interrupt register.">,
     Register<"INT_ST", 0x1dc, 32, [
       Field<"READ_DONE_INT_ST", 0, 1, Read, "The status signal for read_done interrupt.">,

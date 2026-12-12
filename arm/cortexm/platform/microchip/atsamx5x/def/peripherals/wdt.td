@@ -18,13 +18,13 @@ def WDTPeripheral : PeripheralType<"WDT", "Watchdog Timer"> {
       Field<"EWOFFSET", 0, 4, ReadWrite, "Early Warning Interrupt Time Offset", [ Enum<"CYC8", 0, "8 clock cycles">, Enum<"CYC16", 1, "16 clock cycles">, Enum<"CYC32", 2, "32 clock cycles">, Enum<"CYC64", 3, "64 clock cycles">, Enum<"CYC128", 4, "128 clock cycles">, Enum<"CYC256", 5, "256 clock cycles">, Enum<"CYC512", 6, "512 clock cycles">, Enum<"CYC1024", 7, "1024 clock cycles">, Enum<"CYC2048", 8, "2048 clock cycles">, Enum<"CYC4096", 9, "4096 clock cycles">, Enum<"CYC8192", 10, "8192 clock cycles">, Enum<"CYC16384", 11, "16384 clock cycles"> ]>,
     ], "Early Warning Interrupt Control">,
     Register<"INTENCLR", 0x4, 8, [
-      Field<"EW", 0, 1, ReadWrite, "Early Warning Interrupt Enable">,
+      Field<"EW", 0, 1, ReadWriteOneToClear, "Early Warning Interrupt Enable">,
     ], "Interrupt Enable Clear">,
     Register<"INTENSET", 0x5, 8, [
-      Field<"EW", 0, 1, ReadWrite, "Early Warning Interrupt Enable">,
+      Field<"EW", 0, 1, ReadWriteOneToSet, "Early Warning Interrupt Enable">,
     ], "Interrupt Enable Set">,
     Register<"INTFLAG", 0x6, 8, [
-      Field<"EW", 0, 1, ReadWrite, "Early Warning">,
+      Field<"EW", 0, 1, ReadWriteOneToClear, "Early Warning">,
     ], "Interrupt Flag Status and Clear">,
     Register<"SYNCBUSY", 0x8, 32, [
       Field<"ENABLE", 1, 1, ReadOnly, "Enable Synchronization Busy">,

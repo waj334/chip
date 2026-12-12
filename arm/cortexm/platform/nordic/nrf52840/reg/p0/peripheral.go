@@ -933,14 +933,18 @@ func (r *RegisterOutsetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterOutsetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterOutsetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterOutsetType) HasBits(mask uint32) bool {
@@ -970,12 +974,10 @@ func (r *RegisterOutsetType) GetPin0() RegisterOutsetFieldPin0EnumType {
 }
 
 // SetPin0 Pin 0
-func (r *RegisterOutsetType) SetPin0(value RegisterOutsetFieldPin0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin0Mask)
-	}
+//
+// SetPin0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin0() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin0Mask)
 }
 
 type RegisterOutsetFieldPin1EnumType bool
@@ -1000,12 +1002,10 @@ func (r *RegisterOutsetType) GetPin1() RegisterOutsetFieldPin1EnumType {
 }
 
 // SetPin1 Pin 1
-func (r *RegisterOutsetType) SetPin1(value RegisterOutsetFieldPin1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin1Mask)
-	}
+//
+// SetPin1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin1() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin1Mask)
 }
 
 type RegisterOutsetFieldPin2EnumType bool
@@ -1030,12 +1030,10 @@ func (r *RegisterOutsetType) GetPin2() RegisterOutsetFieldPin2EnumType {
 }
 
 // SetPin2 Pin 2
-func (r *RegisterOutsetType) SetPin2(value RegisterOutsetFieldPin2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin2Mask)
-	}
+//
+// SetPin2 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin2() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin2Mask)
 }
 
 type RegisterOutsetFieldPin3EnumType bool
@@ -1060,12 +1058,10 @@ func (r *RegisterOutsetType) GetPin3() RegisterOutsetFieldPin3EnumType {
 }
 
 // SetPin3 Pin 3
-func (r *RegisterOutsetType) SetPin3(value RegisterOutsetFieldPin3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin3Mask)
-	}
+//
+// SetPin3 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin3() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin3Mask)
 }
 
 type RegisterOutsetFieldPin4EnumType bool
@@ -1090,12 +1086,10 @@ func (r *RegisterOutsetType) GetPin4() RegisterOutsetFieldPin4EnumType {
 }
 
 // SetPin4 Pin 4
-func (r *RegisterOutsetType) SetPin4(value RegisterOutsetFieldPin4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin4Mask)
-	}
+//
+// SetPin4 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin4() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin4Mask)
 }
 
 type RegisterOutsetFieldPin5EnumType bool
@@ -1120,12 +1114,10 @@ func (r *RegisterOutsetType) GetPin5() RegisterOutsetFieldPin5EnumType {
 }
 
 // SetPin5 Pin 5
-func (r *RegisterOutsetType) SetPin5(value RegisterOutsetFieldPin5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin5Mask)
-	}
+//
+// SetPin5 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin5() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin5Mask)
 }
 
 type RegisterOutsetFieldPin6EnumType bool
@@ -1150,12 +1142,10 @@ func (r *RegisterOutsetType) GetPin6() RegisterOutsetFieldPin6EnumType {
 }
 
 // SetPin6 Pin 6
-func (r *RegisterOutsetType) SetPin6(value RegisterOutsetFieldPin6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin6Mask)
-	}
+//
+// SetPin6 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin6() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin6Mask)
 }
 
 type RegisterOutsetFieldPin7EnumType bool
@@ -1180,12 +1170,10 @@ func (r *RegisterOutsetType) GetPin7() RegisterOutsetFieldPin7EnumType {
 }
 
 // SetPin7 Pin 7
-func (r *RegisterOutsetType) SetPin7(value RegisterOutsetFieldPin7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin7Mask)
-	}
+//
+// SetPin7 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin7() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin7Mask)
 }
 
 type RegisterOutsetFieldPin8EnumType bool
@@ -1210,12 +1198,10 @@ func (r *RegisterOutsetType) GetPin8() RegisterOutsetFieldPin8EnumType {
 }
 
 // SetPin8 Pin 8
-func (r *RegisterOutsetType) SetPin8(value RegisterOutsetFieldPin8EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin8Mask)
-	}
+//
+// SetPin8 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin8() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin8Mask)
 }
 
 type RegisterOutsetFieldPin9EnumType bool
@@ -1240,12 +1226,10 @@ func (r *RegisterOutsetType) GetPin9() RegisterOutsetFieldPin9EnumType {
 }
 
 // SetPin9 Pin 9
-func (r *RegisterOutsetType) SetPin9(value RegisterOutsetFieldPin9EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin9Mask)
-	}
+//
+// SetPin9 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin9() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin9Mask)
 }
 
 type RegisterOutsetFieldPin10EnumType bool
@@ -1270,12 +1254,10 @@ func (r *RegisterOutsetType) GetPin10() RegisterOutsetFieldPin10EnumType {
 }
 
 // SetPin10 Pin 10
-func (r *RegisterOutsetType) SetPin10(value RegisterOutsetFieldPin10EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin10Mask)
-	}
+//
+// SetPin10 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin10() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin10Mask)
 }
 
 type RegisterOutsetFieldPin11EnumType bool
@@ -1300,12 +1282,10 @@ func (r *RegisterOutsetType) GetPin11() RegisterOutsetFieldPin11EnumType {
 }
 
 // SetPin11 Pin 11
-func (r *RegisterOutsetType) SetPin11(value RegisterOutsetFieldPin11EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin11Mask)
-	}
+//
+// SetPin11 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin11() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin11Mask)
 }
 
 type RegisterOutsetFieldPin12EnumType bool
@@ -1330,12 +1310,10 @@ func (r *RegisterOutsetType) GetPin12() RegisterOutsetFieldPin12EnumType {
 }
 
 // SetPin12 Pin 12
-func (r *RegisterOutsetType) SetPin12(value RegisterOutsetFieldPin12EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin12Mask)
-	}
+//
+// SetPin12 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin12() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin12Mask)
 }
 
 type RegisterOutsetFieldPin13EnumType bool
@@ -1360,12 +1338,10 @@ func (r *RegisterOutsetType) GetPin13() RegisterOutsetFieldPin13EnumType {
 }
 
 // SetPin13 Pin 13
-func (r *RegisterOutsetType) SetPin13(value RegisterOutsetFieldPin13EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin13Mask)
-	}
+//
+// SetPin13 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin13() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin13Mask)
 }
 
 type RegisterOutsetFieldPin14EnumType bool
@@ -1390,12 +1366,10 @@ func (r *RegisterOutsetType) GetPin14() RegisterOutsetFieldPin14EnumType {
 }
 
 // SetPin14 Pin 14
-func (r *RegisterOutsetType) SetPin14(value RegisterOutsetFieldPin14EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin14Mask)
-	}
+//
+// SetPin14 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin14() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin14Mask)
 }
 
 type RegisterOutsetFieldPin15EnumType bool
@@ -1420,12 +1394,10 @@ func (r *RegisterOutsetType) GetPin15() RegisterOutsetFieldPin15EnumType {
 }
 
 // SetPin15 Pin 15
-func (r *RegisterOutsetType) SetPin15(value RegisterOutsetFieldPin15EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin15Mask)
-	}
+//
+// SetPin15 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin15() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin15Mask)
 }
 
 type RegisterOutsetFieldPin16EnumType bool
@@ -1450,12 +1422,10 @@ func (r *RegisterOutsetType) GetPin16() RegisterOutsetFieldPin16EnumType {
 }
 
 // SetPin16 Pin 16
-func (r *RegisterOutsetType) SetPin16(value RegisterOutsetFieldPin16EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin16Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin16Mask)
-	}
+//
+// SetPin16 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin16() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin16Mask)
 }
 
 type RegisterOutsetFieldPin17EnumType bool
@@ -1480,12 +1450,10 @@ func (r *RegisterOutsetType) GetPin17() RegisterOutsetFieldPin17EnumType {
 }
 
 // SetPin17 Pin 17
-func (r *RegisterOutsetType) SetPin17(value RegisterOutsetFieldPin17EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin17Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin17Mask)
-	}
+//
+// SetPin17 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin17() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin17Mask)
 }
 
 type RegisterOutsetFieldPin18EnumType bool
@@ -1510,12 +1478,10 @@ func (r *RegisterOutsetType) GetPin18() RegisterOutsetFieldPin18EnumType {
 }
 
 // SetPin18 Pin 18
-func (r *RegisterOutsetType) SetPin18(value RegisterOutsetFieldPin18EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin18Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin18Mask)
-	}
+//
+// SetPin18 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin18() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin18Mask)
 }
 
 type RegisterOutsetFieldPin19EnumType bool
@@ -1540,12 +1506,10 @@ func (r *RegisterOutsetType) GetPin19() RegisterOutsetFieldPin19EnumType {
 }
 
 // SetPin19 Pin 19
-func (r *RegisterOutsetType) SetPin19(value RegisterOutsetFieldPin19EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin19Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin19Mask)
-	}
+//
+// SetPin19 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin19() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin19Mask)
 }
 
 type RegisterOutsetFieldPin20EnumType bool
@@ -1570,12 +1534,10 @@ func (r *RegisterOutsetType) GetPin20() RegisterOutsetFieldPin20EnumType {
 }
 
 // SetPin20 Pin 20
-func (r *RegisterOutsetType) SetPin20(value RegisterOutsetFieldPin20EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin20Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin20Mask)
-	}
+//
+// SetPin20 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin20() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin20Mask)
 }
 
 type RegisterOutsetFieldPin21EnumType bool
@@ -1600,12 +1562,10 @@ func (r *RegisterOutsetType) GetPin21() RegisterOutsetFieldPin21EnumType {
 }
 
 // SetPin21 Pin 21
-func (r *RegisterOutsetType) SetPin21(value RegisterOutsetFieldPin21EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin21Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin21Mask)
-	}
+//
+// SetPin21 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin21() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin21Mask)
 }
 
 type RegisterOutsetFieldPin22EnumType bool
@@ -1630,12 +1590,10 @@ func (r *RegisterOutsetType) GetPin22() RegisterOutsetFieldPin22EnumType {
 }
 
 // SetPin22 Pin 22
-func (r *RegisterOutsetType) SetPin22(value RegisterOutsetFieldPin22EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin22Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin22Mask)
-	}
+//
+// SetPin22 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin22() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin22Mask)
 }
 
 type RegisterOutsetFieldPin23EnumType bool
@@ -1660,12 +1618,10 @@ func (r *RegisterOutsetType) GetPin23() RegisterOutsetFieldPin23EnumType {
 }
 
 // SetPin23 Pin 23
-func (r *RegisterOutsetType) SetPin23(value RegisterOutsetFieldPin23EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin23Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin23Mask)
-	}
+//
+// SetPin23 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin23() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin23Mask)
 }
 
 type RegisterOutsetFieldPin24EnumType bool
@@ -1690,12 +1646,10 @@ func (r *RegisterOutsetType) GetPin24() RegisterOutsetFieldPin24EnumType {
 }
 
 // SetPin24 Pin 24
-func (r *RegisterOutsetType) SetPin24(value RegisterOutsetFieldPin24EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin24Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin24Mask)
-	}
+//
+// SetPin24 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin24() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin24Mask)
 }
 
 type RegisterOutsetFieldPin25EnumType bool
@@ -1720,12 +1674,10 @@ func (r *RegisterOutsetType) GetPin25() RegisterOutsetFieldPin25EnumType {
 }
 
 // SetPin25 Pin 25
-func (r *RegisterOutsetType) SetPin25(value RegisterOutsetFieldPin25EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin25Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin25Mask)
-	}
+//
+// SetPin25 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin25() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin25Mask)
 }
 
 type RegisterOutsetFieldPin26EnumType bool
@@ -1750,12 +1702,10 @@ func (r *RegisterOutsetType) GetPin26() RegisterOutsetFieldPin26EnumType {
 }
 
 // SetPin26 Pin 26
-func (r *RegisterOutsetType) SetPin26(value RegisterOutsetFieldPin26EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin26Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin26Mask)
-	}
+//
+// SetPin26 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin26() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin26Mask)
 }
 
 type RegisterOutsetFieldPin27EnumType bool
@@ -1780,12 +1730,10 @@ func (r *RegisterOutsetType) GetPin27() RegisterOutsetFieldPin27EnumType {
 }
 
 // SetPin27 Pin 27
-func (r *RegisterOutsetType) SetPin27(value RegisterOutsetFieldPin27EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin27Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin27Mask)
-	}
+//
+// SetPin27 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin27() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin27Mask)
 }
 
 type RegisterOutsetFieldPin28EnumType bool
@@ -1810,12 +1758,10 @@ func (r *RegisterOutsetType) GetPin28() RegisterOutsetFieldPin28EnumType {
 }
 
 // SetPin28 Pin 28
-func (r *RegisterOutsetType) SetPin28(value RegisterOutsetFieldPin28EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin28Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin28Mask)
-	}
+//
+// SetPin28 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin28() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin28Mask)
 }
 
 type RegisterOutsetFieldPin29EnumType bool
@@ -1840,12 +1786,10 @@ func (r *RegisterOutsetType) GetPin29() RegisterOutsetFieldPin29EnumType {
 }
 
 // SetPin29 Pin 29
-func (r *RegisterOutsetType) SetPin29(value RegisterOutsetFieldPin29EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin29Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin29Mask)
-	}
+//
+// SetPin29 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin29() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin29Mask)
 }
 
 type RegisterOutsetFieldPin30EnumType bool
@@ -1870,12 +1814,10 @@ func (r *RegisterOutsetType) GetPin30() RegisterOutsetFieldPin30EnumType {
 }
 
 // SetPin30 Pin 30
-func (r *RegisterOutsetType) SetPin30(value RegisterOutsetFieldPin30EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin30Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin30Mask)
-	}
+//
+// SetPin30 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin30() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin30Mask)
 }
 
 type RegisterOutsetFieldPin31EnumType bool
@@ -1900,12 +1842,10 @@ func (r *RegisterOutsetType) GetPin31() RegisterOutsetFieldPin31EnumType {
 }
 
 // SetPin31 Pin 31
-func (r *RegisterOutsetType) SetPin31(value RegisterOutsetFieldPin31EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutsetFieldPin31Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldPin31Mask)
-	}
+//
+// SetPin31 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetPin31() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutsetFieldPin31Mask)
 }
 
 // RegisterOutclrType Clear individual bits in GPIO port
@@ -1919,14 +1859,18 @@ func (r *RegisterOutclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterOutclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterOutclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterOutclrType) HasBits(mask uint32) bool {
@@ -1955,13 +1899,11 @@ func (r *RegisterOutclrType) GetPin0() RegisterOutclrFieldPin0EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin0Mask) != 0
 }
 
-// SetPin0 Pin 0
-func (r *RegisterOutclrType) SetPin0(value RegisterOutclrFieldPin0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin0Mask)
-	}
+// ClearPin0 Pin 0
+//
+// ClearPin0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin0() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin0Mask)
 }
 
 type RegisterOutclrFieldPin1EnumType bool
@@ -1985,13 +1927,11 @@ func (r *RegisterOutclrType) GetPin1() RegisterOutclrFieldPin1EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin1Mask) != 0
 }
 
-// SetPin1 Pin 1
-func (r *RegisterOutclrType) SetPin1(value RegisterOutclrFieldPin1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin1Mask)
-	}
+// ClearPin1 Pin 1
+//
+// ClearPin1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin1() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin1Mask)
 }
 
 type RegisterOutclrFieldPin2EnumType bool
@@ -2015,13 +1955,11 @@ func (r *RegisterOutclrType) GetPin2() RegisterOutclrFieldPin2EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin2Mask) != 0
 }
 
-// SetPin2 Pin 2
-func (r *RegisterOutclrType) SetPin2(value RegisterOutclrFieldPin2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin2Mask)
-	}
+// ClearPin2 Pin 2
+//
+// ClearPin2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin2() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin2Mask)
 }
 
 type RegisterOutclrFieldPin3EnumType bool
@@ -2045,13 +1983,11 @@ func (r *RegisterOutclrType) GetPin3() RegisterOutclrFieldPin3EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin3Mask) != 0
 }
 
-// SetPin3 Pin 3
-func (r *RegisterOutclrType) SetPin3(value RegisterOutclrFieldPin3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin3Mask)
-	}
+// ClearPin3 Pin 3
+//
+// ClearPin3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin3() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin3Mask)
 }
 
 type RegisterOutclrFieldPin4EnumType bool
@@ -2075,13 +2011,11 @@ func (r *RegisterOutclrType) GetPin4() RegisterOutclrFieldPin4EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin4Mask) != 0
 }
 
-// SetPin4 Pin 4
-func (r *RegisterOutclrType) SetPin4(value RegisterOutclrFieldPin4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin4Mask)
-	}
+// ClearPin4 Pin 4
+//
+// ClearPin4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin4() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin4Mask)
 }
 
 type RegisterOutclrFieldPin5EnumType bool
@@ -2105,13 +2039,11 @@ func (r *RegisterOutclrType) GetPin5() RegisterOutclrFieldPin5EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin5Mask) != 0
 }
 
-// SetPin5 Pin 5
-func (r *RegisterOutclrType) SetPin5(value RegisterOutclrFieldPin5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin5Mask)
-	}
+// ClearPin5 Pin 5
+//
+// ClearPin5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin5() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin5Mask)
 }
 
 type RegisterOutclrFieldPin6EnumType bool
@@ -2135,13 +2067,11 @@ func (r *RegisterOutclrType) GetPin6() RegisterOutclrFieldPin6EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin6Mask) != 0
 }
 
-// SetPin6 Pin 6
-func (r *RegisterOutclrType) SetPin6(value RegisterOutclrFieldPin6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin6Mask)
-	}
+// ClearPin6 Pin 6
+//
+// ClearPin6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin6() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin6Mask)
 }
 
 type RegisterOutclrFieldPin7EnumType bool
@@ -2165,13 +2095,11 @@ func (r *RegisterOutclrType) GetPin7() RegisterOutclrFieldPin7EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin7Mask) != 0
 }
 
-// SetPin7 Pin 7
-func (r *RegisterOutclrType) SetPin7(value RegisterOutclrFieldPin7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin7Mask)
-	}
+// ClearPin7 Pin 7
+//
+// ClearPin7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin7() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin7Mask)
 }
 
 type RegisterOutclrFieldPin8EnumType bool
@@ -2195,13 +2123,11 @@ func (r *RegisterOutclrType) GetPin8() RegisterOutclrFieldPin8EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin8Mask) != 0
 }
 
-// SetPin8 Pin 8
-func (r *RegisterOutclrType) SetPin8(value RegisterOutclrFieldPin8EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin8Mask)
-	}
+// ClearPin8 Pin 8
+//
+// ClearPin8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin8() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin8Mask)
 }
 
 type RegisterOutclrFieldPin9EnumType bool
@@ -2225,13 +2151,11 @@ func (r *RegisterOutclrType) GetPin9() RegisterOutclrFieldPin9EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin9Mask) != 0
 }
 
-// SetPin9 Pin 9
-func (r *RegisterOutclrType) SetPin9(value RegisterOutclrFieldPin9EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin9Mask)
-	}
+// ClearPin9 Pin 9
+//
+// ClearPin9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin9() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin9Mask)
 }
 
 type RegisterOutclrFieldPin10EnumType bool
@@ -2255,13 +2179,11 @@ func (r *RegisterOutclrType) GetPin10() RegisterOutclrFieldPin10EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin10Mask) != 0
 }
 
-// SetPin10 Pin 10
-func (r *RegisterOutclrType) SetPin10(value RegisterOutclrFieldPin10EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin10Mask)
-	}
+// ClearPin10 Pin 10
+//
+// ClearPin10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin10() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin10Mask)
 }
 
 type RegisterOutclrFieldPin11EnumType bool
@@ -2285,13 +2207,11 @@ func (r *RegisterOutclrType) GetPin11() RegisterOutclrFieldPin11EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin11Mask) != 0
 }
 
-// SetPin11 Pin 11
-func (r *RegisterOutclrType) SetPin11(value RegisterOutclrFieldPin11EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin11Mask)
-	}
+// ClearPin11 Pin 11
+//
+// ClearPin11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin11() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin11Mask)
 }
 
 type RegisterOutclrFieldPin12EnumType bool
@@ -2315,13 +2235,11 @@ func (r *RegisterOutclrType) GetPin12() RegisterOutclrFieldPin12EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin12Mask) != 0
 }
 
-// SetPin12 Pin 12
-func (r *RegisterOutclrType) SetPin12(value RegisterOutclrFieldPin12EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin12Mask)
-	}
+// ClearPin12 Pin 12
+//
+// ClearPin12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin12() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin12Mask)
 }
 
 type RegisterOutclrFieldPin13EnumType bool
@@ -2345,13 +2263,11 @@ func (r *RegisterOutclrType) GetPin13() RegisterOutclrFieldPin13EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin13Mask) != 0
 }
 
-// SetPin13 Pin 13
-func (r *RegisterOutclrType) SetPin13(value RegisterOutclrFieldPin13EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin13Mask)
-	}
+// ClearPin13 Pin 13
+//
+// ClearPin13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin13() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin13Mask)
 }
 
 type RegisterOutclrFieldPin14EnumType bool
@@ -2375,13 +2291,11 @@ func (r *RegisterOutclrType) GetPin14() RegisterOutclrFieldPin14EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin14Mask) != 0
 }
 
-// SetPin14 Pin 14
-func (r *RegisterOutclrType) SetPin14(value RegisterOutclrFieldPin14EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin14Mask)
-	}
+// ClearPin14 Pin 14
+//
+// ClearPin14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin14() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin14Mask)
 }
 
 type RegisterOutclrFieldPin15EnumType bool
@@ -2405,13 +2319,11 @@ func (r *RegisterOutclrType) GetPin15() RegisterOutclrFieldPin15EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin15Mask) != 0
 }
 
-// SetPin15 Pin 15
-func (r *RegisterOutclrType) SetPin15(value RegisterOutclrFieldPin15EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin15Mask)
-	}
+// ClearPin15 Pin 15
+//
+// ClearPin15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin15() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin15Mask)
 }
 
 type RegisterOutclrFieldPin16EnumType bool
@@ -2435,13 +2347,11 @@ func (r *RegisterOutclrType) GetPin16() RegisterOutclrFieldPin16EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin16Mask) != 0
 }
 
-// SetPin16 Pin 16
-func (r *RegisterOutclrType) SetPin16(value RegisterOutclrFieldPin16EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin16Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin16Mask)
-	}
+// ClearPin16 Pin 16
+//
+// ClearPin16 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin16() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin16Mask)
 }
 
 type RegisterOutclrFieldPin17EnumType bool
@@ -2465,13 +2375,11 @@ func (r *RegisterOutclrType) GetPin17() RegisterOutclrFieldPin17EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin17Mask) != 0
 }
 
-// SetPin17 Pin 17
-func (r *RegisterOutclrType) SetPin17(value RegisterOutclrFieldPin17EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin17Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin17Mask)
-	}
+// ClearPin17 Pin 17
+//
+// ClearPin17 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin17() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin17Mask)
 }
 
 type RegisterOutclrFieldPin18EnumType bool
@@ -2495,13 +2403,11 @@ func (r *RegisterOutclrType) GetPin18() RegisterOutclrFieldPin18EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin18Mask) != 0
 }
 
-// SetPin18 Pin 18
-func (r *RegisterOutclrType) SetPin18(value RegisterOutclrFieldPin18EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin18Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin18Mask)
-	}
+// ClearPin18 Pin 18
+//
+// ClearPin18 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin18() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin18Mask)
 }
 
 type RegisterOutclrFieldPin19EnumType bool
@@ -2525,13 +2431,11 @@ func (r *RegisterOutclrType) GetPin19() RegisterOutclrFieldPin19EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin19Mask) != 0
 }
 
-// SetPin19 Pin 19
-func (r *RegisterOutclrType) SetPin19(value RegisterOutclrFieldPin19EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin19Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin19Mask)
-	}
+// ClearPin19 Pin 19
+//
+// ClearPin19 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin19() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin19Mask)
 }
 
 type RegisterOutclrFieldPin20EnumType bool
@@ -2555,13 +2459,11 @@ func (r *RegisterOutclrType) GetPin20() RegisterOutclrFieldPin20EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin20Mask) != 0
 }
 
-// SetPin20 Pin 20
-func (r *RegisterOutclrType) SetPin20(value RegisterOutclrFieldPin20EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin20Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin20Mask)
-	}
+// ClearPin20 Pin 20
+//
+// ClearPin20 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin20() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin20Mask)
 }
 
 type RegisterOutclrFieldPin21EnumType bool
@@ -2585,13 +2487,11 @@ func (r *RegisterOutclrType) GetPin21() RegisterOutclrFieldPin21EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin21Mask) != 0
 }
 
-// SetPin21 Pin 21
-func (r *RegisterOutclrType) SetPin21(value RegisterOutclrFieldPin21EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin21Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin21Mask)
-	}
+// ClearPin21 Pin 21
+//
+// ClearPin21 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin21() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin21Mask)
 }
 
 type RegisterOutclrFieldPin22EnumType bool
@@ -2615,13 +2515,11 @@ func (r *RegisterOutclrType) GetPin22() RegisterOutclrFieldPin22EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin22Mask) != 0
 }
 
-// SetPin22 Pin 22
-func (r *RegisterOutclrType) SetPin22(value RegisterOutclrFieldPin22EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin22Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin22Mask)
-	}
+// ClearPin22 Pin 22
+//
+// ClearPin22 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin22() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin22Mask)
 }
 
 type RegisterOutclrFieldPin23EnumType bool
@@ -2645,13 +2543,11 @@ func (r *RegisterOutclrType) GetPin23() RegisterOutclrFieldPin23EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin23Mask) != 0
 }
 
-// SetPin23 Pin 23
-func (r *RegisterOutclrType) SetPin23(value RegisterOutclrFieldPin23EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin23Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin23Mask)
-	}
+// ClearPin23 Pin 23
+//
+// ClearPin23 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin23() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin23Mask)
 }
 
 type RegisterOutclrFieldPin24EnumType bool
@@ -2675,13 +2571,11 @@ func (r *RegisterOutclrType) GetPin24() RegisterOutclrFieldPin24EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin24Mask) != 0
 }
 
-// SetPin24 Pin 24
-func (r *RegisterOutclrType) SetPin24(value RegisterOutclrFieldPin24EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin24Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin24Mask)
-	}
+// ClearPin24 Pin 24
+//
+// ClearPin24 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin24() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin24Mask)
 }
 
 type RegisterOutclrFieldPin25EnumType bool
@@ -2705,13 +2599,11 @@ func (r *RegisterOutclrType) GetPin25() RegisterOutclrFieldPin25EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin25Mask) != 0
 }
 
-// SetPin25 Pin 25
-func (r *RegisterOutclrType) SetPin25(value RegisterOutclrFieldPin25EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin25Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin25Mask)
-	}
+// ClearPin25 Pin 25
+//
+// ClearPin25 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin25() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin25Mask)
 }
 
 type RegisterOutclrFieldPin26EnumType bool
@@ -2735,13 +2627,11 @@ func (r *RegisterOutclrType) GetPin26() RegisterOutclrFieldPin26EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin26Mask) != 0
 }
 
-// SetPin26 Pin 26
-func (r *RegisterOutclrType) SetPin26(value RegisterOutclrFieldPin26EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin26Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin26Mask)
-	}
+// ClearPin26 Pin 26
+//
+// ClearPin26 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin26() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin26Mask)
 }
 
 type RegisterOutclrFieldPin27EnumType bool
@@ -2765,13 +2655,11 @@ func (r *RegisterOutclrType) GetPin27() RegisterOutclrFieldPin27EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin27Mask) != 0
 }
 
-// SetPin27 Pin 27
-func (r *RegisterOutclrType) SetPin27(value RegisterOutclrFieldPin27EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin27Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin27Mask)
-	}
+// ClearPin27 Pin 27
+//
+// ClearPin27 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin27() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin27Mask)
 }
 
 type RegisterOutclrFieldPin28EnumType bool
@@ -2795,13 +2683,11 @@ func (r *RegisterOutclrType) GetPin28() RegisterOutclrFieldPin28EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin28Mask) != 0
 }
 
-// SetPin28 Pin 28
-func (r *RegisterOutclrType) SetPin28(value RegisterOutclrFieldPin28EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin28Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin28Mask)
-	}
+// ClearPin28 Pin 28
+//
+// ClearPin28 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin28() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin28Mask)
 }
 
 type RegisterOutclrFieldPin29EnumType bool
@@ -2825,13 +2711,11 @@ func (r *RegisterOutclrType) GetPin29() RegisterOutclrFieldPin29EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin29Mask) != 0
 }
 
-// SetPin29 Pin 29
-func (r *RegisterOutclrType) SetPin29(value RegisterOutclrFieldPin29EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin29Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin29Mask)
-	}
+// ClearPin29 Pin 29
+//
+// ClearPin29 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin29() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin29Mask)
 }
 
 type RegisterOutclrFieldPin30EnumType bool
@@ -2855,13 +2739,11 @@ func (r *RegisterOutclrType) GetPin30() RegisterOutclrFieldPin30EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin30Mask) != 0
 }
 
-// SetPin30 Pin 30
-func (r *RegisterOutclrType) SetPin30(value RegisterOutclrFieldPin30EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin30Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin30Mask)
-	}
+// ClearPin30 Pin 30
+//
+// ClearPin30 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin30() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin30Mask)
 }
 
 type RegisterOutclrFieldPin31EnumType bool
@@ -2885,13 +2767,11 @@ func (r *RegisterOutclrType) GetPin31() RegisterOutclrFieldPin31EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldPin31Mask) != 0
 }
 
-// SetPin31 Pin 31
-func (r *RegisterOutclrType) SetPin31(value RegisterOutclrFieldPin31EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutclrFieldPin31Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldPin31Mask)
-	}
+// ClearPin31 Pin 31
+//
+// ClearPin31 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearPin31() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutclrFieldPin31Mask)
 }
 
 // RegisterInType Read GPIO port
@@ -4397,14 +4277,18 @@ func (r *RegisterDirsetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDirsetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDirsetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDirsetType) HasBits(mask uint32) bool {
@@ -4434,12 +4318,10 @@ func (r *RegisterDirsetType) GetPin0() RegisterDirsetFieldPin0EnumType {
 }
 
 // SetPin0 Set as output pin 0
-func (r *RegisterDirsetType) SetPin0(value RegisterDirsetFieldPin0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin0Mask)
-	}
+//
+// SetPin0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin0() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin0Mask)
 }
 
 type RegisterDirsetFieldPin1EnumType bool
@@ -4464,12 +4346,10 @@ func (r *RegisterDirsetType) GetPin1() RegisterDirsetFieldPin1EnumType {
 }
 
 // SetPin1 Set as output pin 1
-func (r *RegisterDirsetType) SetPin1(value RegisterDirsetFieldPin1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin1Mask)
-	}
+//
+// SetPin1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin1() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin1Mask)
 }
 
 type RegisterDirsetFieldPin2EnumType bool
@@ -4494,12 +4374,10 @@ func (r *RegisterDirsetType) GetPin2() RegisterDirsetFieldPin2EnumType {
 }
 
 // SetPin2 Set as output pin 2
-func (r *RegisterDirsetType) SetPin2(value RegisterDirsetFieldPin2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin2Mask)
-	}
+//
+// SetPin2 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin2() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin2Mask)
 }
 
 type RegisterDirsetFieldPin3EnumType bool
@@ -4524,12 +4402,10 @@ func (r *RegisterDirsetType) GetPin3() RegisterDirsetFieldPin3EnumType {
 }
 
 // SetPin3 Set as output pin 3
-func (r *RegisterDirsetType) SetPin3(value RegisterDirsetFieldPin3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin3Mask)
-	}
+//
+// SetPin3 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin3() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin3Mask)
 }
 
 type RegisterDirsetFieldPin4EnumType bool
@@ -4554,12 +4430,10 @@ func (r *RegisterDirsetType) GetPin4() RegisterDirsetFieldPin4EnumType {
 }
 
 // SetPin4 Set as output pin 4
-func (r *RegisterDirsetType) SetPin4(value RegisterDirsetFieldPin4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin4Mask)
-	}
+//
+// SetPin4 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin4() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin4Mask)
 }
 
 type RegisterDirsetFieldPin5EnumType bool
@@ -4584,12 +4458,10 @@ func (r *RegisterDirsetType) GetPin5() RegisterDirsetFieldPin5EnumType {
 }
 
 // SetPin5 Set as output pin 5
-func (r *RegisterDirsetType) SetPin5(value RegisterDirsetFieldPin5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin5Mask)
-	}
+//
+// SetPin5 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin5() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin5Mask)
 }
 
 type RegisterDirsetFieldPin6EnumType bool
@@ -4614,12 +4486,10 @@ func (r *RegisterDirsetType) GetPin6() RegisterDirsetFieldPin6EnumType {
 }
 
 // SetPin6 Set as output pin 6
-func (r *RegisterDirsetType) SetPin6(value RegisterDirsetFieldPin6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin6Mask)
-	}
+//
+// SetPin6 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin6() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin6Mask)
 }
 
 type RegisterDirsetFieldPin7EnumType bool
@@ -4644,12 +4514,10 @@ func (r *RegisterDirsetType) GetPin7() RegisterDirsetFieldPin7EnumType {
 }
 
 // SetPin7 Set as output pin 7
-func (r *RegisterDirsetType) SetPin7(value RegisterDirsetFieldPin7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin7Mask)
-	}
+//
+// SetPin7 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin7() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin7Mask)
 }
 
 type RegisterDirsetFieldPin8EnumType bool
@@ -4674,12 +4542,10 @@ func (r *RegisterDirsetType) GetPin8() RegisterDirsetFieldPin8EnumType {
 }
 
 // SetPin8 Set as output pin 8
-func (r *RegisterDirsetType) SetPin8(value RegisterDirsetFieldPin8EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin8Mask)
-	}
+//
+// SetPin8 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin8() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin8Mask)
 }
 
 type RegisterDirsetFieldPin9EnumType bool
@@ -4704,12 +4570,10 @@ func (r *RegisterDirsetType) GetPin9() RegisterDirsetFieldPin9EnumType {
 }
 
 // SetPin9 Set as output pin 9
-func (r *RegisterDirsetType) SetPin9(value RegisterDirsetFieldPin9EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin9Mask)
-	}
+//
+// SetPin9 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin9() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin9Mask)
 }
 
 type RegisterDirsetFieldPin10EnumType bool
@@ -4734,12 +4598,10 @@ func (r *RegisterDirsetType) GetPin10() RegisterDirsetFieldPin10EnumType {
 }
 
 // SetPin10 Set as output pin 10
-func (r *RegisterDirsetType) SetPin10(value RegisterDirsetFieldPin10EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin10Mask)
-	}
+//
+// SetPin10 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin10() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin10Mask)
 }
 
 type RegisterDirsetFieldPin11EnumType bool
@@ -4764,12 +4626,10 @@ func (r *RegisterDirsetType) GetPin11() RegisterDirsetFieldPin11EnumType {
 }
 
 // SetPin11 Set as output pin 11
-func (r *RegisterDirsetType) SetPin11(value RegisterDirsetFieldPin11EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin11Mask)
-	}
+//
+// SetPin11 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin11() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin11Mask)
 }
 
 type RegisterDirsetFieldPin12EnumType bool
@@ -4794,12 +4654,10 @@ func (r *RegisterDirsetType) GetPin12() RegisterDirsetFieldPin12EnumType {
 }
 
 // SetPin12 Set as output pin 12
-func (r *RegisterDirsetType) SetPin12(value RegisterDirsetFieldPin12EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin12Mask)
-	}
+//
+// SetPin12 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin12() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin12Mask)
 }
 
 type RegisterDirsetFieldPin13EnumType bool
@@ -4824,12 +4682,10 @@ func (r *RegisterDirsetType) GetPin13() RegisterDirsetFieldPin13EnumType {
 }
 
 // SetPin13 Set as output pin 13
-func (r *RegisterDirsetType) SetPin13(value RegisterDirsetFieldPin13EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin13Mask)
-	}
+//
+// SetPin13 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin13() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin13Mask)
 }
 
 type RegisterDirsetFieldPin14EnumType bool
@@ -4854,12 +4710,10 @@ func (r *RegisterDirsetType) GetPin14() RegisterDirsetFieldPin14EnumType {
 }
 
 // SetPin14 Set as output pin 14
-func (r *RegisterDirsetType) SetPin14(value RegisterDirsetFieldPin14EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin14Mask)
-	}
+//
+// SetPin14 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin14() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin14Mask)
 }
 
 type RegisterDirsetFieldPin15EnumType bool
@@ -4884,12 +4738,10 @@ func (r *RegisterDirsetType) GetPin15() RegisterDirsetFieldPin15EnumType {
 }
 
 // SetPin15 Set as output pin 15
-func (r *RegisterDirsetType) SetPin15(value RegisterDirsetFieldPin15EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin15Mask)
-	}
+//
+// SetPin15 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin15() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin15Mask)
 }
 
 type RegisterDirsetFieldPin16EnumType bool
@@ -4914,12 +4766,10 @@ func (r *RegisterDirsetType) GetPin16() RegisterDirsetFieldPin16EnumType {
 }
 
 // SetPin16 Set as output pin 16
-func (r *RegisterDirsetType) SetPin16(value RegisterDirsetFieldPin16EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin16Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin16Mask)
-	}
+//
+// SetPin16 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin16() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin16Mask)
 }
 
 type RegisterDirsetFieldPin17EnumType bool
@@ -4944,12 +4794,10 @@ func (r *RegisterDirsetType) GetPin17() RegisterDirsetFieldPin17EnumType {
 }
 
 // SetPin17 Set as output pin 17
-func (r *RegisterDirsetType) SetPin17(value RegisterDirsetFieldPin17EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin17Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin17Mask)
-	}
+//
+// SetPin17 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin17() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin17Mask)
 }
 
 type RegisterDirsetFieldPin18EnumType bool
@@ -4974,12 +4822,10 @@ func (r *RegisterDirsetType) GetPin18() RegisterDirsetFieldPin18EnumType {
 }
 
 // SetPin18 Set as output pin 18
-func (r *RegisterDirsetType) SetPin18(value RegisterDirsetFieldPin18EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin18Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin18Mask)
-	}
+//
+// SetPin18 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin18() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin18Mask)
 }
 
 type RegisterDirsetFieldPin19EnumType bool
@@ -5004,12 +4850,10 @@ func (r *RegisterDirsetType) GetPin19() RegisterDirsetFieldPin19EnumType {
 }
 
 // SetPin19 Set as output pin 19
-func (r *RegisterDirsetType) SetPin19(value RegisterDirsetFieldPin19EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin19Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin19Mask)
-	}
+//
+// SetPin19 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin19() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin19Mask)
 }
 
 type RegisterDirsetFieldPin20EnumType bool
@@ -5034,12 +4878,10 @@ func (r *RegisterDirsetType) GetPin20() RegisterDirsetFieldPin20EnumType {
 }
 
 // SetPin20 Set as output pin 20
-func (r *RegisterDirsetType) SetPin20(value RegisterDirsetFieldPin20EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin20Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin20Mask)
-	}
+//
+// SetPin20 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin20() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin20Mask)
 }
 
 type RegisterDirsetFieldPin21EnumType bool
@@ -5064,12 +4906,10 @@ func (r *RegisterDirsetType) GetPin21() RegisterDirsetFieldPin21EnumType {
 }
 
 // SetPin21 Set as output pin 21
-func (r *RegisterDirsetType) SetPin21(value RegisterDirsetFieldPin21EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin21Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin21Mask)
-	}
+//
+// SetPin21 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin21() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin21Mask)
 }
 
 type RegisterDirsetFieldPin22EnumType bool
@@ -5094,12 +4934,10 @@ func (r *RegisterDirsetType) GetPin22() RegisterDirsetFieldPin22EnumType {
 }
 
 // SetPin22 Set as output pin 22
-func (r *RegisterDirsetType) SetPin22(value RegisterDirsetFieldPin22EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin22Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin22Mask)
-	}
+//
+// SetPin22 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin22() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin22Mask)
 }
 
 type RegisterDirsetFieldPin23EnumType bool
@@ -5124,12 +4962,10 @@ func (r *RegisterDirsetType) GetPin23() RegisterDirsetFieldPin23EnumType {
 }
 
 // SetPin23 Set as output pin 23
-func (r *RegisterDirsetType) SetPin23(value RegisterDirsetFieldPin23EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin23Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin23Mask)
-	}
+//
+// SetPin23 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin23() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin23Mask)
 }
 
 type RegisterDirsetFieldPin24EnumType bool
@@ -5154,12 +4990,10 @@ func (r *RegisterDirsetType) GetPin24() RegisterDirsetFieldPin24EnumType {
 }
 
 // SetPin24 Set as output pin 24
-func (r *RegisterDirsetType) SetPin24(value RegisterDirsetFieldPin24EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin24Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin24Mask)
-	}
+//
+// SetPin24 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin24() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin24Mask)
 }
 
 type RegisterDirsetFieldPin25EnumType bool
@@ -5184,12 +5018,10 @@ func (r *RegisterDirsetType) GetPin25() RegisterDirsetFieldPin25EnumType {
 }
 
 // SetPin25 Set as output pin 25
-func (r *RegisterDirsetType) SetPin25(value RegisterDirsetFieldPin25EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin25Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin25Mask)
-	}
+//
+// SetPin25 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin25() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin25Mask)
 }
 
 type RegisterDirsetFieldPin26EnumType bool
@@ -5214,12 +5046,10 @@ func (r *RegisterDirsetType) GetPin26() RegisterDirsetFieldPin26EnumType {
 }
 
 // SetPin26 Set as output pin 26
-func (r *RegisterDirsetType) SetPin26(value RegisterDirsetFieldPin26EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin26Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin26Mask)
-	}
+//
+// SetPin26 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin26() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin26Mask)
 }
 
 type RegisterDirsetFieldPin27EnumType bool
@@ -5244,12 +5074,10 @@ func (r *RegisterDirsetType) GetPin27() RegisterDirsetFieldPin27EnumType {
 }
 
 // SetPin27 Set as output pin 27
-func (r *RegisterDirsetType) SetPin27(value RegisterDirsetFieldPin27EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin27Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin27Mask)
-	}
+//
+// SetPin27 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin27() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin27Mask)
 }
 
 type RegisterDirsetFieldPin28EnumType bool
@@ -5274,12 +5102,10 @@ func (r *RegisterDirsetType) GetPin28() RegisterDirsetFieldPin28EnumType {
 }
 
 // SetPin28 Set as output pin 28
-func (r *RegisterDirsetType) SetPin28(value RegisterDirsetFieldPin28EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin28Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin28Mask)
-	}
+//
+// SetPin28 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin28() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin28Mask)
 }
 
 type RegisterDirsetFieldPin29EnumType bool
@@ -5304,12 +5130,10 @@ func (r *RegisterDirsetType) GetPin29() RegisterDirsetFieldPin29EnumType {
 }
 
 // SetPin29 Set as output pin 29
-func (r *RegisterDirsetType) SetPin29(value RegisterDirsetFieldPin29EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin29Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin29Mask)
-	}
+//
+// SetPin29 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin29() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin29Mask)
 }
 
 type RegisterDirsetFieldPin30EnumType bool
@@ -5334,12 +5158,10 @@ func (r *RegisterDirsetType) GetPin30() RegisterDirsetFieldPin30EnumType {
 }
 
 // SetPin30 Set as output pin 30
-func (r *RegisterDirsetType) SetPin30(value RegisterDirsetFieldPin30EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin30Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin30Mask)
-	}
+//
+// SetPin30 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin30() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin30Mask)
 }
 
 type RegisterDirsetFieldPin31EnumType bool
@@ -5364,12 +5186,10 @@ func (r *RegisterDirsetType) GetPin31() RegisterDirsetFieldPin31EnumType {
 }
 
 // SetPin31 Set as output pin 31
-func (r *RegisterDirsetType) SetPin31(value RegisterDirsetFieldPin31EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirsetFieldPin31Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldPin31Mask)
-	}
+//
+// SetPin31 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetPin31() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirsetFieldPin31Mask)
 }
 
 // RegisterDirclrType DIR clear register
@@ -5383,14 +5203,18 @@ func (r *RegisterDirclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDirclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDirclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDirclrType) HasBits(mask uint32) bool {
@@ -5419,13 +5243,11 @@ func (r *RegisterDirclrType) GetPin0() RegisterDirclrFieldPin0EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin0Mask) != 0
 }
 
-// SetPin0 Set as input pin 0
-func (r *RegisterDirclrType) SetPin0(value RegisterDirclrFieldPin0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin0Mask)
-	}
+// ClearPin0 Set as input pin 0
+//
+// ClearPin0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin0() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin0Mask)
 }
 
 type RegisterDirclrFieldPin1EnumType bool
@@ -5449,13 +5271,11 @@ func (r *RegisterDirclrType) GetPin1() RegisterDirclrFieldPin1EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin1Mask) != 0
 }
 
-// SetPin1 Set as input pin 1
-func (r *RegisterDirclrType) SetPin1(value RegisterDirclrFieldPin1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin1Mask)
-	}
+// ClearPin1 Set as input pin 1
+//
+// ClearPin1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin1() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin1Mask)
 }
 
 type RegisterDirclrFieldPin2EnumType bool
@@ -5479,13 +5299,11 @@ func (r *RegisterDirclrType) GetPin2() RegisterDirclrFieldPin2EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin2Mask) != 0
 }
 
-// SetPin2 Set as input pin 2
-func (r *RegisterDirclrType) SetPin2(value RegisterDirclrFieldPin2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin2Mask)
-	}
+// ClearPin2 Set as input pin 2
+//
+// ClearPin2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin2() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin2Mask)
 }
 
 type RegisterDirclrFieldPin3EnumType bool
@@ -5509,13 +5327,11 @@ func (r *RegisterDirclrType) GetPin3() RegisterDirclrFieldPin3EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin3Mask) != 0
 }
 
-// SetPin3 Set as input pin 3
-func (r *RegisterDirclrType) SetPin3(value RegisterDirclrFieldPin3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin3Mask)
-	}
+// ClearPin3 Set as input pin 3
+//
+// ClearPin3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin3() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin3Mask)
 }
 
 type RegisterDirclrFieldPin4EnumType bool
@@ -5539,13 +5355,11 @@ func (r *RegisterDirclrType) GetPin4() RegisterDirclrFieldPin4EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin4Mask) != 0
 }
 
-// SetPin4 Set as input pin 4
-func (r *RegisterDirclrType) SetPin4(value RegisterDirclrFieldPin4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin4Mask)
-	}
+// ClearPin4 Set as input pin 4
+//
+// ClearPin4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin4() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin4Mask)
 }
 
 type RegisterDirclrFieldPin5EnumType bool
@@ -5569,13 +5383,11 @@ func (r *RegisterDirclrType) GetPin5() RegisterDirclrFieldPin5EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin5Mask) != 0
 }
 
-// SetPin5 Set as input pin 5
-func (r *RegisterDirclrType) SetPin5(value RegisterDirclrFieldPin5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin5Mask)
-	}
+// ClearPin5 Set as input pin 5
+//
+// ClearPin5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin5() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin5Mask)
 }
 
 type RegisterDirclrFieldPin6EnumType bool
@@ -5599,13 +5411,11 @@ func (r *RegisterDirclrType) GetPin6() RegisterDirclrFieldPin6EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin6Mask) != 0
 }
 
-// SetPin6 Set as input pin 6
-func (r *RegisterDirclrType) SetPin6(value RegisterDirclrFieldPin6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin6Mask)
-	}
+// ClearPin6 Set as input pin 6
+//
+// ClearPin6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin6() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin6Mask)
 }
 
 type RegisterDirclrFieldPin7EnumType bool
@@ -5629,13 +5439,11 @@ func (r *RegisterDirclrType) GetPin7() RegisterDirclrFieldPin7EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin7Mask) != 0
 }
 
-// SetPin7 Set as input pin 7
-func (r *RegisterDirclrType) SetPin7(value RegisterDirclrFieldPin7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin7Mask)
-	}
+// ClearPin7 Set as input pin 7
+//
+// ClearPin7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin7() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin7Mask)
 }
 
 type RegisterDirclrFieldPin8EnumType bool
@@ -5659,13 +5467,11 @@ func (r *RegisterDirclrType) GetPin8() RegisterDirclrFieldPin8EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin8Mask) != 0
 }
 
-// SetPin8 Set as input pin 8
-func (r *RegisterDirclrType) SetPin8(value RegisterDirclrFieldPin8EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin8Mask)
-	}
+// ClearPin8 Set as input pin 8
+//
+// ClearPin8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin8() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin8Mask)
 }
 
 type RegisterDirclrFieldPin9EnumType bool
@@ -5689,13 +5495,11 @@ func (r *RegisterDirclrType) GetPin9() RegisterDirclrFieldPin9EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin9Mask) != 0
 }
 
-// SetPin9 Set as input pin 9
-func (r *RegisterDirclrType) SetPin9(value RegisterDirclrFieldPin9EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin9Mask)
-	}
+// ClearPin9 Set as input pin 9
+//
+// ClearPin9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin9() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin9Mask)
 }
 
 type RegisterDirclrFieldPin10EnumType bool
@@ -5719,13 +5523,11 @@ func (r *RegisterDirclrType) GetPin10() RegisterDirclrFieldPin10EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin10Mask) != 0
 }
 
-// SetPin10 Set as input pin 10
-func (r *RegisterDirclrType) SetPin10(value RegisterDirclrFieldPin10EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin10Mask)
-	}
+// ClearPin10 Set as input pin 10
+//
+// ClearPin10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin10() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin10Mask)
 }
 
 type RegisterDirclrFieldPin11EnumType bool
@@ -5749,13 +5551,11 @@ func (r *RegisterDirclrType) GetPin11() RegisterDirclrFieldPin11EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin11Mask) != 0
 }
 
-// SetPin11 Set as input pin 11
-func (r *RegisterDirclrType) SetPin11(value RegisterDirclrFieldPin11EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin11Mask)
-	}
+// ClearPin11 Set as input pin 11
+//
+// ClearPin11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin11() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin11Mask)
 }
 
 type RegisterDirclrFieldPin12EnumType bool
@@ -5779,13 +5579,11 @@ func (r *RegisterDirclrType) GetPin12() RegisterDirclrFieldPin12EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin12Mask) != 0
 }
 
-// SetPin12 Set as input pin 12
-func (r *RegisterDirclrType) SetPin12(value RegisterDirclrFieldPin12EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin12Mask)
-	}
+// ClearPin12 Set as input pin 12
+//
+// ClearPin12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin12() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin12Mask)
 }
 
 type RegisterDirclrFieldPin13EnumType bool
@@ -5809,13 +5607,11 @@ func (r *RegisterDirclrType) GetPin13() RegisterDirclrFieldPin13EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin13Mask) != 0
 }
 
-// SetPin13 Set as input pin 13
-func (r *RegisterDirclrType) SetPin13(value RegisterDirclrFieldPin13EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin13Mask)
-	}
+// ClearPin13 Set as input pin 13
+//
+// ClearPin13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin13() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin13Mask)
 }
 
 type RegisterDirclrFieldPin14EnumType bool
@@ -5839,13 +5635,11 @@ func (r *RegisterDirclrType) GetPin14() RegisterDirclrFieldPin14EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin14Mask) != 0
 }
 
-// SetPin14 Set as input pin 14
-func (r *RegisterDirclrType) SetPin14(value RegisterDirclrFieldPin14EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin14Mask)
-	}
+// ClearPin14 Set as input pin 14
+//
+// ClearPin14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin14() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin14Mask)
 }
 
 type RegisterDirclrFieldPin15EnumType bool
@@ -5869,13 +5663,11 @@ func (r *RegisterDirclrType) GetPin15() RegisterDirclrFieldPin15EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin15Mask) != 0
 }
 
-// SetPin15 Set as input pin 15
-func (r *RegisterDirclrType) SetPin15(value RegisterDirclrFieldPin15EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin15Mask)
-	}
+// ClearPin15 Set as input pin 15
+//
+// ClearPin15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin15() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin15Mask)
 }
 
 type RegisterDirclrFieldPin16EnumType bool
@@ -5899,13 +5691,11 @@ func (r *RegisterDirclrType) GetPin16() RegisterDirclrFieldPin16EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin16Mask) != 0
 }
 
-// SetPin16 Set as input pin 16
-func (r *RegisterDirclrType) SetPin16(value RegisterDirclrFieldPin16EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin16Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin16Mask)
-	}
+// ClearPin16 Set as input pin 16
+//
+// ClearPin16 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin16() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin16Mask)
 }
 
 type RegisterDirclrFieldPin17EnumType bool
@@ -5929,13 +5719,11 @@ func (r *RegisterDirclrType) GetPin17() RegisterDirclrFieldPin17EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin17Mask) != 0
 }
 
-// SetPin17 Set as input pin 17
-func (r *RegisterDirclrType) SetPin17(value RegisterDirclrFieldPin17EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin17Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin17Mask)
-	}
+// ClearPin17 Set as input pin 17
+//
+// ClearPin17 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin17() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin17Mask)
 }
 
 type RegisterDirclrFieldPin18EnumType bool
@@ -5959,13 +5747,11 @@ func (r *RegisterDirclrType) GetPin18() RegisterDirclrFieldPin18EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin18Mask) != 0
 }
 
-// SetPin18 Set as input pin 18
-func (r *RegisterDirclrType) SetPin18(value RegisterDirclrFieldPin18EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin18Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin18Mask)
-	}
+// ClearPin18 Set as input pin 18
+//
+// ClearPin18 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin18() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin18Mask)
 }
 
 type RegisterDirclrFieldPin19EnumType bool
@@ -5989,13 +5775,11 @@ func (r *RegisterDirclrType) GetPin19() RegisterDirclrFieldPin19EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin19Mask) != 0
 }
 
-// SetPin19 Set as input pin 19
-func (r *RegisterDirclrType) SetPin19(value RegisterDirclrFieldPin19EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin19Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin19Mask)
-	}
+// ClearPin19 Set as input pin 19
+//
+// ClearPin19 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin19() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin19Mask)
 }
 
 type RegisterDirclrFieldPin20EnumType bool
@@ -6019,13 +5803,11 @@ func (r *RegisterDirclrType) GetPin20() RegisterDirclrFieldPin20EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin20Mask) != 0
 }
 
-// SetPin20 Set as input pin 20
-func (r *RegisterDirclrType) SetPin20(value RegisterDirclrFieldPin20EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin20Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin20Mask)
-	}
+// ClearPin20 Set as input pin 20
+//
+// ClearPin20 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin20() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin20Mask)
 }
 
 type RegisterDirclrFieldPin21EnumType bool
@@ -6049,13 +5831,11 @@ func (r *RegisterDirclrType) GetPin21() RegisterDirclrFieldPin21EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin21Mask) != 0
 }
 
-// SetPin21 Set as input pin 21
-func (r *RegisterDirclrType) SetPin21(value RegisterDirclrFieldPin21EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin21Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin21Mask)
-	}
+// ClearPin21 Set as input pin 21
+//
+// ClearPin21 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin21() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin21Mask)
 }
 
 type RegisterDirclrFieldPin22EnumType bool
@@ -6079,13 +5859,11 @@ func (r *RegisterDirclrType) GetPin22() RegisterDirclrFieldPin22EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin22Mask) != 0
 }
 
-// SetPin22 Set as input pin 22
-func (r *RegisterDirclrType) SetPin22(value RegisterDirclrFieldPin22EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin22Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin22Mask)
-	}
+// ClearPin22 Set as input pin 22
+//
+// ClearPin22 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin22() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin22Mask)
 }
 
 type RegisterDirclrFieldPin23EnumType bool
@@ -6109,13 +5887,11 @@ func (r *RegisterDirclrType) GetPin23() RegisterDirclrFieldPin23EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin23Mask) != 0
 }
 
-// SetPin23 Set as input pin 23
-func (r *RegisterDirclrType) SetPin23(value RegisterDirclrFieldPin23EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin23Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin23Mask)
-	}
+// ClearPin23 Set as input pin 23
+//
+// ClearPin23 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin23() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin23Mask)
 }
 
 type RegisterDirclrFieldPin24EnumType bool
@@ -6139,13 +5915,11 @@ func (r *RegisterDirclrType) GetPin24() RegisterDirclrFieldPin24EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin24Mask) != 0
 }
 
-// SetPin24 Set as input pin 24
-func (r *RegisterDirclrType) SetPin24(value RegisterDirclrFieldPin24EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin24Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin24Mask)
-	}
+// ClearPin24 Set as input pin 24
+//
+// ClearPin24 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin24() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin24Mask)
 }
 
 type RegisterDirclrFieldPin25EnumType bool
@@ -6169,13 +5943,11 @@ func (r *RegisterDirclrType) GetPin25() RegisterDirclrFieldPin25EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin25Mask) != 0
 }
 
-// SetPin25 Set as input pin 25
-func (r *RegisterDirclrType) SetPin25(value RegisterDirclrFieldPin25EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin25Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin25Mask)
-	}
+// ClearPin25 Set as input pin 25
+//
+// ClearPin25 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin25() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin25Mask)
 }
 
 type RegisterDirclrFieldPin26EnumType bool
@@ -6199,13 +5971,11 @@ func (r *RegisterDirclrType) GetPin26() RegisterDirclrFieldPin26EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin26Mask) != 0
 }
 
-// SetPin26 Set as input pin 26
-func (r *RegisterDirclrType) SetPin26(value RegisterDirclrFieldPin26EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin26Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin26Mask)
-	}
+// ClearPin26 Set as input pin 26
+//
+// ClearPin26 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin26() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin26Mask)
 }
 
 type RegisterDirclrFieldPin27EnumType bool
@@ -6229,13 +5999,11 @@ func (r *RegisterDirclrType) GetPin27() RegisterDirclrFieldPin27EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin27Mask) != 0
 }
 
-// SetPin27 Set as input pin 27
-func (r *RegisterDirclrType) SetPin27(value RegisterDirclrFieldPin27EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin27Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin27Mask)
-	}
+// ClearPin27 Set as input pin 27
+//
+// ClearPin27 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin27() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin27Mask)
 }
 
 type RegisterDirclrFieldPin28EnumType bool
@@ -6259,13 +6027,11 @@ func (r *RegisterDirclrType) GetPin28() RegisterDirclrFieldPin28EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin28Mask) != 0
 }
 
-// SetPin28 Set as input pin 28
-func (r *RegisterDirclrType) SetPin28(value RegisterDirclrFieldPin28EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin28Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin28Mask)
-	}
+// ClearPin28 Set as input pin 28
+//
+// ClearPin28 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin28() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin28Mask)
 }
 
 type RegisterDirclrFieldPin29EnumType bool
@@ -6289,13 +6055,11 @@ func (r *RegisterDirclrType) GetPin29() RegisterDirclrFieldPin29EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin29Mask) != 0
 }
 
-// SetPin29 Set as input pin 29
-func (r *RegisterDirclrType) SetPin29(value RegisterDirclrFieldPin29EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin29Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin29Mask)
-	}
+// ClearPin29 Set as input pin 29
+//
+// ClearPin29 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin29() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin29Mask)
 }
 
 type RegisterDirclrFieldPin30EnumType bool
@@ -6319,13 +6083,11 @@ func (r *RegisterDirclrType) GetPin30() RegisterDirclrFieldPin30EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin30Mask) != 0
 }
 
-// SetPin30 Set as input pin 30
-func (r *RegisterDirclrType) SetPin30(value RegisterDirclrFieldPin30EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin30Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin30Mask)
-	}
+// ClearPin30 Set as input pin 30
+//
+// ClearPin30 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin30() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin30Mask)
 }
 
 type RegisterDirclrFieldPin31EnumType bool
@@ -6349,13 +6111,11 @@ func (r *RegisterDirclrType) GetPin31() RegisterDirclrFieldPin31EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldPin31Mask) != 0
 }
 
-// SetPin31 Set as input pin 31
-func (r *RegisterDirclrType) SetPin31(value RegisterDirclrFieldPin31EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDirclrFieldPin31Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldPin31Mask)
-	}
+// ClearPin31 Set as input pin 31
+//
+// ClearPin31 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearPin31() {
+	volatile.StoreUint32((*uint32)(r), RegisterDirclrFieldPin31Mask)
 }
 
 // RegisterLatchType Latch register indicating what GPIO pins that have met the criteria set in the PIN_CNF[n].SENSE registers
@@ -6369,14 +6129,18 @@ func (r *RegisterLatchType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterLatchType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterLatchType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterLatchType) HasBits(mask uint32) bool {
@@ -6402,13 +6166,11 @@ func (r *RegisterLatchType) GetPin0() RegisterLatchFieldPin0EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin0Mask) != 0
 }
 
-// SetPin0 Status on whether PIN0 has met criteria set in PIN_CNF0.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin0(value RegisterLatchFieldPin0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin0Mask)
-	}
+// ClearPin0 Status on whether PIN0 has met criteria set in PIN_CNF0.SENSE register. Write '1' to clear.
+//
+// ClearPin0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin0() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin0Mask)
 }
 
 type RegisterLatchFieldPin1EnumType bool
@@ -6429,13 +6191,11 @@ func (r *RegisterLatchType) GetPin1() RegisterLatchFieldPin1EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin1Mask) != 0
 }
 
-// SetPin1 Status on whether PIN1 has met criteria set in PIN_CNF1.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin1(value RegisterLatchFieldPin1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin1Mask)
-	}
+// ClearPin1 Status on whether PIN1 has met criteria set in PIN_CNF1.SENSE register. Write '1' to clear.
+//
+// ClearPin1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin1() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin1Mask)
 }
 
 type RegisterLatchFieldPin2EnumType bool
@@ -6456,13 +6216,11 @@ func (r *RegisterLatchType) GetPin2() RegisterLatchFieldPin2EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin2Mask) != 0
 }
 
-// SetPin2 Status on whether PIN2 has met criteria set in PIN_CNF2.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin2(value RegisterLatchFieldPin2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin2Mask)
-	}
+// ClearPin2 Status on whether PIN2 has met criteria set in PIN_CNF2.SENSE register. Write '1' to clear.
+//
+// ClearPin2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin2() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin2Mask)
 }
 
 type RegisterLatchFieldPin3EnumType bool
@@ -6483,13 +6241,11 @@ func (r *RegisterLatchType) GetPin3() RegisterLatchFieldPin3EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin3Mask) != 0
 }
 
-// SetPin3 Status on whether PIN3 has met criteria set in PIN_CNF3.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin3(value RegisterLatchFieldPin3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin3Mask)
-	}
+// ClearPin3 Status on whether PIN3 has met criteria set in PIN_CNF3.SENSE register. Write '1' to clear.
+//
+// ClearPin3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin3() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin3Mask)
 }
 
 type RegisterLatchFieldPin4EnumType bool
@@ -6510,13 +6266,11 @@ func (r *RegisterLatchType) GetPin4() RegisterLatchFieldPin4EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin4Mask) != 0
 }
 
-// SetPin4 Status on whether PIN4 has met criteria set in PIN_CNF4.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin4(value RegisterLatchFieldPin4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin4Mask)
-	}
+// ClearPin4 Status on whether PIN4 has met criteria set in PIN_CNF4.SENSE register. Write '1' to clear.
+//
+// ClearPin4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin4() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin4Mask)
 }
 
 type RegisterLatchFieldPin5EnumType bool
@@ -6537,13 +6291,11 @@ func (r *RegisterLatchType) GetPin5() RegisterLatchFieldPin5EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin5Mask) != 0
 }
 
-// SetPin5 Status on whether PIN5 has met criteria set in PIN_CNF5.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin5(value RegisterLatchFieldPin5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin5Mask)
-	}
+// ClearPin5 Status on whether PIN5 has met criteria set in PIN_CNF5.SENSE register. Write '1' to clear.
+//
+// ClearPin5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin5() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin5Mask)
 }
 
 type RegisterLatchFieldPin6EnumType bool
@@ -6564,13 +6316,11 @@ func (r *RegisterLatchType) GetPin6() RegisterLatchFieldPin6EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin6Mask) != 0
 }
 
-// SetPin6 Status on whether PIN6 has met criteria set in PIN_CNF6.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin6(value RegisterLatchFieldPin6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin6Mask)
-	}
+// ClearPin6 Status on whether PIN6 has met criteria set in PIN_CNF6.SENSE register. Write '1' to clear.
+//
+// ClearPin6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin6() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin6Mask)
 }
 
 type RegisterLatchFieldPin7EnumType bool
@@ -6591,13 +6341,11 @@ func (r *RegisterLatchType) GetPin7() RegisterLatchFieldPin7EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin7Mask) != 0
 }
 
-// SetPin7 Status on whether PIN7 has met criteria set in PIN_CNF7.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin7(value RegisterLatchFieldPin7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin7Mask)
-	}
+// ClearPin7 Status on whether PIN7 has met criteria set in PIN_CNF7.SENSE register. Write '1' to clear.
+//
+// ClearPin7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin7() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin7Mask)
 }
 
 type RegisterLatchFieldPin8EnumType bool
@@ -6618,13 +6366,11 @@ func (r *RegisterLatchType) GetPin8() RegisterLatchFieldPin8EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin8Mask) != 0
 }
 
-// SetPin8 Status on whether PIN8 has met criteria set in PIN_CNF8.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin8(value RegisterLatchFieldPin8EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin8Mask)
-	}
+// ClearPin8 Status on whether PIN8 has met criteria set in PIN_CNF8.SENSE register. Write '1' to clear.
+//
+// ClearPin8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin8() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin8Mask)
 }
 
 type RegisterLatchFieldPin9EnumType bool
@@ -6645,13 +6391,11 @@ func (r *RegisterLatchType) GetPin9() RegisterLatchFieldPin9EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin9Mask) != 0
 }
 
-// SetPin9 Status on whether PIN9 has met criteria set in PIN_CNF9.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin9(value RegisterLatchFieldPin9EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin9Mask)
-	}
+// ClearPin9 Status on whether PIN9 has met criteria set in PIN_CNF9.SENSE register. Write '1' to clear.
+//
+// ClearPin9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin9() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin9Mask)
 }
 
 type RegisterLatchFieldPin10EnumType bool
@@ -6672,13 +6416,11 @@ func (r *RegisterLatchType) GetPin10() RegisterLatchFieldPin10EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin10Mask) != 0
 }
 
-// SetPin10 Status on whether PIN10 has met criteria set in PIN_CNF10.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin10(value RegisterLatchFieldPin10EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin10Mask)
-	}
+// ClearPin10 Status on whether PIN10 has met criteria set in PIN_CNF10.SENSE register. Write '1' to clear.
+//
+// ClearPin10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin10() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin10Mask)
 }
 
 type RegisterLatchFieldPin11EnumType bool
@@ -6699,13 +6441,11 @@ func (r *RegisterLatchType) GetPin11() RegisterLatchFieldPin11EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin11Mask) != 0
 }
 
-// SetPin11 Status on whether PIN11 has met criteria set in PIN_CNF11.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin11(value RegisterLatchFieldPin11EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin11Mask)
-	}
+// ClearPin11 Status on whether PIN11 has met criteria set in PIN_CNF11.SENSE register. Write '1' to clear.
+//
+// ClearPin11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin11() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin11Mask)
 }
 
 type RegisterLatchFieldPin12EnumType bool
@@ -6726,13 +6466,11 @@ func (r *RegisterLatchType) GetPin12() RegisterLatchFieldPin12EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin12Mask) != 0
 }
 
-// SetPin12 Status on whether PIN12 has met criteria set in PIN_CNF12.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin12(value RegisterLatchFieldPin12EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin12Mask)
-	}
+// ClearPin12 Status on whether PIN12 has met criteria set in PIN_CNF12.SENSE register. Write '1' to clear.
+//
+// ClearPin12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin12() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin12Mask)
 }
 
 type RegisterLatchFieldPin13EnumType bool
@@ -6753,13 +6491,11 @@ func (r *RegisterLatchType) GetPin13() RegisterLatchFieldPin13EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin13Mask) != 0
 }
 
-// SetPin13 Status on whether PIN13 has met criteria set in PIN_CNF13.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin13(value RegisterLatchFieldPin13EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin13Mask)
-	}
+// ClearPin13 Status on whether PIN13 has met criteria set in PIN_CNF13.SENSE register. Write '1' to clear.
+//
+// ClearPin13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin13() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin13Mask)
 }
 
 type RegisterLatchFieldPin14EnumType bool
@@ -6780,13 +6516,11 @@ func (r *RegisterLatchType) GetPin14() RegisterLatchFieldPin14EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin14Mask) != 0
 }
 
-// SetPin14 Status on whether PIN14 has met criteria set in PIN_CNF14.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin14(value RegisterLatchFieldPin14EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin14Mask)
-	}
+// ClearPin14 Status on whether PIN14 has met criteria set in PIN_CNF14.SENSE register. Write '1' to clear.
+//
+// ClearPin14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin14() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin14Mask)
 }
 
 type RegisterLatchFieldPin15EnumType bool
@@ -6807,13 +6541,11 @@ func (r *RegisterLatchType) GetPin15() RegisterLatchFieldPin15EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin15Mask) != 0
 }
 
-// SetPin15 Status on whether PIN15 has met criteria set in PIN_CNF15.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin15(value RegisterLatchFieldPin15EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin15Mask)
-	}
+// ClearPin15 Status on whether PIN15 has met criteria set in PIN_CNF15.SENSE register. Write '1' to clear.
+//
+// ClearPin15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin15() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin15Mask)
 }
 
 type RegisterLatchFieldPin16EnumType bool
@@ -6834,13 +6566,11 @@ func (r *RegisterLatchType) GetPin16() RegisterLatchFieldPin16EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin16Mask) != 0
 }
 
-// SetPin16 Status on whether PIN16 has met criteria set in PIN_CNF16.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin16(value RegisterLatchFieldPin16EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin16Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin16Mask)
-	}
+// ClearPin16 Status on whether PIN16 has met criteria set in PIN_CNF16.SENSE register. Write '1' to clear.
+//
+// ClearPin16 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin16() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin16Mask)
 }
 
 type RegisterLatchFieldPin17EnumType bool
@@ -6861,13 +6591,11 @@ func (r *RegisterLatchType) GetPin17() RegisterLatchFieldPin17EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin17Mask) != 0
 }
 
-// SetPin17 Status on whether PIN17 has met criteria set in PIN_CNF17.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin17(value RegisterLatchFieldPin17EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin17Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin17Mask)
-	}
+// ClearPin17 Status on whether PIN17 has met criteria set in PIN_CNF17.SENSE register. Write '1' to clear.
+//
+// ClearPin17 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin17() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin17Mask)
 }
 
 type RegisterLatchFieldPin18EnumType bool
@@ -6888,13 +6616,11 @@ func (r *RegisterLatchType) GetPin18() RegisterLatchFieldPin18EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin18Mask) != 0
 }
 
-// SetPin18 Status on whether PIN18 has met criteria set in PIN_CNF18.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin18(value RegisterLatchFieldPin18EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin18Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin18Mask)
-	}
+// ClearPin18 Status on whether PIN18 has met criteria set in PIN_CNF18.SENSE register. Write '1' to clear.
+//
+// ClearPin18 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin18() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin18Mask)
 }
 
 type RegisterLatchFieldPin19EnumType bool
@@ -6915,13 +6641,11 @@ func (r *RegisterLatchType) GetPin19() RegisterLatchFieldPin19EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin19Mask) != 0
 }
 
-// SetPin19 Status on whether PIN19 has met criteria set in PIN_CNF19.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin19(value RegisterLatchFieldPin19EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin19Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin19Mask)
-	}
+// ClearPin19 Status on whether PIN19 has met criteria set in PIN_CNF19.SENSE register. Write '1' to clear.
+//
+// ClearPin19 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin19() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin19Mask)
 }
 
 type RegisterLatchFieldPin20EnumType bool
@@ -6942,13 +6666,11 @@ func (r *RegisterLatchType) GetPin20() RegisterLatchFieldPin20EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin20Mask) != 0
 }
 
-// SetPin20 Status on whether PIN20 has met criteria set in PIN_CNF20.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin20(value RegisterLatchFieldPin20EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin20Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin20Mask)
-	}
+// ClearPin20 Status on whether PIN20 has met criteria set in PIN_CNF20.SENSE register. Write '1' to clear.
+//
+// ClearPin20 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin20() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin20Mask)
 }
 
 type RegisterLatchFieldPin21EnumType bool
@@ -6969,13 +6691,11 @@ func (r *RegisterLatchType) GetPin21() RegisterLatchFieldPin21EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin21Mask) != 0
 }
 
-// SetPin21 Status on whether PIN21 has met criteria set in PIN_CNF21.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin21(value RegisterLatchFieldPin21EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin21Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin21Mask)
-	}
+// ClearPin21 Status on whether PIN21 has met criteria set in PIN_CNF21.SENSE register. Write '1' to clear.
+//
+// ClearPin21 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin21() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin21Mask)
 }
 
 type RegisterLatchFieldPin22EnumType bool
@@ -6996,13 +6716,11 @@ func (r *RegisterLatchType) GetPin22() RegisterLatchFieldPin22EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin22Mask) != 0
 }
 
-// SetPin22 Status on whether PIN22 has met criteria set in PIN_CNF22.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin22(value RegisterLatchFieldPin22EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin22Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin22Mask)
-	}
+// ClearPin22 Status on whether PIN22 has met criteria set in PIN_CNF22.SENSE register. Write '1' to clear.
+//
+// ClearPin22 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin22() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin22Mask)
 }
 
 type RegisterLatchFieldPin23EnumType bool
@@ -7023,13 +6741,11 @@ func (r *RegisterLatchType) GetPin23() RegisterLatchFieldPin23EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin23Mask) != 0
 }
 
-// SetPin23 Status on whether PIN23 has met criteria set in PIN_CNF23.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin23(value RegisterLatchFieldPin23EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin23Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin23Mask)
-	}
+// ClearPin23 Status on whether PIN23 has met criteria set in PIN_CNF23.SENSE register. Write '1' to clear.
+//
+// ClearPin23 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin23() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin23Mask)
 }
 
 type RegisterLatchFieldPin24EnumType bool
@@ -7050,13 +6766,11 @@ func (r *RegisterLatchType) GetPin24() RegisterLatchFieldPin24EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin24Mask) != 0
 }
 
-// SetPin24 Status on whether PIN24 has met criteria set in PIN_CNF24.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin24(value RegisterLatchFieldPin24EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin24Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin24Mask)
-	}
+// ClearPin24 Status on whether PIN24 has met criteria set in PIN_CNF24.SENSE register. Write '1' to clear.
+//
+// ClearPin24 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin24() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin24Mask)
 }
 
 type RegisterLatchFieldPin25EnumType bool
@@ -7077,13 +6791,11 @@ func (r *RegisterLatchType) GetPin25() RegisterLatchFieldPin25EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin25Mask) != 0
 }
 
-// SetPin25 Status on whether PIN25 has met criteria set in PIN_CNF25.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin25(value RegisterLatchFieldPin25EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin25Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin25Mask)
-	}
+// ClearPin25 Status on whether PIN25 has met criteria set in PIN_CNF25.SENSE register. Write '1' to clear.
+//
+// ClearPin25 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin25() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin25Mask)
 }
 
 type RegisterLatchFieldPin26EnumType bool
@@ -7104,13 +6816,11 @@ func (r *RegisterLatchType) GetPin26() RegisterLatchFieldPin26EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin26Mask) != 0
 }
 
-// SetPin26 Status on whether PIN26 has met criteria set in PIN_CNF26.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin26(value RegisterLatchFieldPin26EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin26Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin26Mask)
-	}
+// ClearPin26 Status on whether PIN26 has met criteria set in PIN_CNF26.SENSE register. Write '1' to clear.
+//
+// ClearPin26 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin26() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin26Mask)
 }
 
 type RegisterLatchFieldPin27EnumType bool
@@ -7131,13 +6841,11 @@ func (r *RegisterLatchType) GetPin27() RegisterLatchFieldPin27EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin27Mask) != 0
 }
 
-// SetPin27 Status on whether PIN27 has met criteria set in PIN_CNF27.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin27(value RegisterLatchFieldPin27EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin27Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin27Mask)
-	}
+// ClearPin27 Status on whether PIN27 has met criteria set in PIN_CNF27.SENSE register. Write '1' to clear.
+//
+// ClearPin27 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin27() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin27Mask)
 }
 
 type RegisterLatchFieldPin28EnumType bool
@@ -7158,13 +6866,11 @@ func (r *RegisterLatchType) GetPin28() RegisterLatchFieldPin28EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin28Mask) != 0
 }
 
-// SetPin28 Status on whether PIN28 has met criteria set in PIN_CNF28.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin28(value RegisterLatchFieldPin28EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin28Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin28Mask)
-	}
+// ClearPin28 Status on whether PIN28 has met criteria set in PIN_CNF28.SENSE register. Write '1' to clear.
+//
+// ClearPin28 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin28() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin28Mask)
 }
 
 type RegisterLatchFieldPin29EnumType bool
@@ -7185,13 +6891,11 @@ func (r *RegisterLatchType) GetPin29() RegisterLatchFieldPin29EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin29Mask) != 0
 }
 
-// SetPin29 Status on whether PIN29 has met criteria set in PIN_CNF29.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin29(value RegisterLatchFieldPin29EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin29Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin29Mask)
-	}
+// ClearPin29 Status on whether PIN29 has met criteria set in PIN_CNF29.SENSE register. Write '1' to clear.
+//
+// ClearPin29 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin29() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin29Mask)
 }
 
 type RegisterLatchFieldPin30EnumType bool
@@ -7212,13 +6916,11 @@ func (r *RegisterLatchType) GetPin30() RegisterLatchFieldPin30EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin30Mask) != 0
 }
 
-// SetPin30 Status on whether PIN30 has met criteria set in PIN_CNF30.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin30(value RegisterLatchFieldPin30EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin30Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin30Mask)
-	}
+// ClearPin30 Status on whether PIN30 has met criteria set in PIN_CNF30.SENSE register. Write '1' to clear.
+//
+// ClearPin30 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin30() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin30Mask)
 }
 
 type RegisterLatchFieldPin31EnumType bool
@@ -7239,13 +6941,11 @@ func (r *RegisterLatchType) GetPin31() RegisterLatchFieldPin31EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterLatchFieldPin31Mask) != 0
 }
 
-// SetPin31 Status on whether PIN31 has met criteria set in PIN_CNF31.SENSE register. Write '1' to clear.
-func (r *RegisterLatchType) SetPin31(value RegisterLatchFieldPin31EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLatchFieldPin31Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLatchFieldPin31Mask)
-	}
+// ClearPin31 Status on whether PIN31 has met criteria set in PIN_CNF31.SENSE register. Write '1' to clear.
+//
+// ClearPin31 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLatchType) ClearPin31() {
+	volatile.StoreUint32((*uint32)(r), RegisterLatchFieldPin31Mask)
 }
 
 // RegisterDetectmodeType Select between default DETECT signal behavior and LDETECT mode

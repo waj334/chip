@@ -182,324 +182,324 @@ def PPIPeripheral : PeripheralType<"PPI", "Programmable Peripheral Interconnect"
       ]>,
     ], "Channel enable register">,
     Register<"CHENSET", 0x504, 32, [
-      Field<"CH0", 0, 1, ReadWrite, "Channel 0 enable set register. Writing '0' has no effect.", [
+      Field<"CH0", 0, 1, ReadWriteOneToSet, "Channel 0 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH1", 1, 1, ReadWrite, "Channel 1 enable set register. Writing '0' has no effect.", [
+      Field<"CH1", 1, 1, ReadWriteOneToSet, "Channel 1 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH2", 2, 1, ReadWrite, "Channel 2 enable set register. Writing '0' has no effect.", [
+      Field<"CH2", 2, 1, ReadWriteOneToSet, "Channel 2 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH3", 3, 1, ReadWrite, "Channel 3 enable set register. Writing '0' has no effect.", [
+      Field<"CH3", 3, 1, ReadWriteOneToSet, "Channel 3 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH4", 4, 1, ReadWrite, "Channel 4 enable set register. Writing '0' has no effect.", [
+      Field<"CH4", 4, 1, ReadWriteOneToSet, "Channel 4 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH5", 5, 1, ReadWrite, "Channel 5 enable set register. Writing '0' has no effect.", [
+      Field<"CH5", 5, 1, ReadWriteOneToSet, "Channel 5 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH6", 6, 1, ReadWrite, "Channel 6 enable set register. Writing '0' has no effect.", [
+      Field<"CH6", 6, 1, ReadWriteOneToSet, "Channel 6 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH7", 7, 1, ReadWrite, "Channel 7 enable set register. Writing '0' has no effect.", [
+      Field<"CH7", 7, 1, ReadWriteOneToSet, "Channel 7 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH8", 8, 1, ReadWrite, "Channel 8 enable set register. Writing '0' has no effect.", [
+      Field<"CH8", 8, 1, ReadWriteOneToSet, "Channel 8 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH9", 9, 1, ReadWrite, "Channel 9 enable set register. Writing '0' has no effect.", [
+      Field<"CH9", 9, 1, ReadWriteOneToSet, "Channel 9 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH10", 10, 1, ReadWrite, "Channel 10 enable set register. Writing '0' has no effect.", [
+      Field<"CH10", 10, 1, ReadWriteOneToSet, "Channel 10 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH11", 11, 1, ReadWrite, "Channel 11 enable set register. Writing '0' has no effect.", [
+      Field<"CH11", 11, 1, ReadWriteOneToSet, "Channel 11 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH12", 12, 1, ReadWrite, "Channel 12 enable set register. Writing '0' has no effect.", [
+      Field<"CH12", 12, 1, ReadWriteOneToSet, "Channel 12 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH13", 13, 1, ReadWrite, "Channel 13 enable set register. Writing '0' has no effect.", [
+      Field<"CH13", 13, 1, ReadWriteOneToSet, "Channel 13 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH14", 14, 1, ReadWrite, "Channel 14 enable set register. Writing '0' has no effect.", [
+      Field<"CH14", 14, 1, ReadWriteOneToSet, "Channel 14 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH15", 15, 1, ReadWrite, "Channel 15 enable set register. Writing '0' has no effect.", [
+      Field<"CH15", 15, 1, ReadWriteOneToSet, "Channel 15 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH16", 16, 1, ReadWrite, "Channel 16 enable set register. Writing '0' has no effect.", [
+      Field<"CH16", 16, 1, ReadWriteOneToSet, "Channel 16 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH17", 17, 1, ReadWrite, "Channel 17 enable set register. Writing '0' has no effect.", [
+      Field<"CH17", 17, 1, ReadWriteOneToSet, "Channel 17 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH18", 18, 1, ReadWrite, "Channel 18 enable set register. Writing '0' has no effect.", [
+      Field<"CH18", 18, 1, ReadWriteOneToSet, "Channel 18 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH19", 19, 1, ReadWrite, "Channel 19 enable set register. Writing '0' has no effect.", [
+      Field<"CH19", 19, 1, ReadWriteOneToSet, "Channel 19 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH20", 20, 1, ReadWrite, "Channel 20 enable set register. Writing '0' has no effect.", [
+      Field<"CH20", 20, 1, ReadWriteOneToSet, "Channel 20 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH21", 21, 1, ReadWrite, "Channel 21 enable set register. Writing '0' has no effect.", [
+      Field<"CH21", 21, 1, ReadWriteOneToSet, "Channel 21 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH22", 22, 1, ReadWrite, "Channel 22 enable set register. Writing '0' has no effect.", [
+      Field<"CH22", 22, 1, ReadWriteOneToSet, "Channel 22 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH23", 23, 1, ReadWrite, "Channel 23 enable set register. Writing '0' has no effect.", [
+      Field<"CH23", 23, 1, ReadWriteOneToSet, "Channel 23 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH24", 24, 1, ReadWrite, "Channel 24 enable set register. Writing '0' has no effect.", [
+      Field<"CH24", 24, 1, ReadWriteOneToSet, "Channel 24 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH25", 25, 1, ReadWrite, "Channel 25 enable set register. Writing '0' has no effect.", [
+      Field<"CH25", 25, 1, ReadWriteOneToSet, "Channel 25 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH26", 26, 1, ReadWrite, "Channel 26 enable set register. Writing '0' has no effect.", [
+      Field<"CH26", 26, 1, ReadWriteOneToSet, "Channel 26 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH27", 27, 1, ReadWrite, "Channel 27 enable set register. Writing '0' has no effect.", [
+      Field<"CH27", 27, 1, ReadWriteOneToSet, "Channel 27 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH28", 28, 1, ReadWrite, "Channel 28 enable set register. Writing '0' has no effect.", [
+      Field<"CH28", 28, 1, ReadWriteOneToSet, "Channel 28 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH29", 29, 1, ReadWrite, "Channel 29 enable set register. Writing '0' has no effect.", [
+      Field<"CH29", 29, 1, ReadWriteOneToSet, "Channel 29 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH30", 30, 1, ReadWrite, "Channel 30 enable set register. Writing '0' has no effect.", [
+      Field<"CH30", 30, 1, ReadWriteOneToSet, "Channel 30 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
-      Field<"CH31", 31, 1, ReadWrite, "Channel 31 enable set register. Writing '0' has no effect.", [
+      Field<"CH31", 31, 1, ReadWriteOneToSet, "Channel 31 enable set register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Set", 1, "Write: Enable channel">,
       ]>,
     ], "Channel enable set register">,
     Register<"CHENCLR", 0x508, 32, [
-      Field<"CH0", 0, 1, ReadWrite, "Channel 0 enable clear register. Writing '0' has no effect.", [
+      Field<"CH0", 0, 1, ReadWriteOneToClear, "Channel 0 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH1", 1, 1, ReadWrite, "Channel 1 enable clear register. Writing '0' has no effect.", [
+      Field<"CH1", 1, 1, ReadWriteOneToClear, "Channel 1 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH2", 2, 1, ReadWrite, "Channel 2 enable clear register. Writing '0' has no effect.", [
+      Field<"CH2", 2, 1, ReadWriteOneToClear, "Channel 2 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH3", 3, 1, ReadWrite, "Channel 3 enable clear register. Writing '0' has no effect.", [
+      Field<"CH3", 3, 1, ReadWriteOneToClear, "Channel 3 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH4", 4, 1, ReadWrite, "Channel 4 enable clear register. Writing '0' has no effect.", [
+      Field<"CH4", 4, 1, ReadWriteOneToClear, "Channel 4 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH5", 5, 1, ReadWrite, "Channel 5 enable clear register. Writing '0' has no effect.", [
+      Field<"CH5", 5, 1, ReadWriteOneToClear, "Channel 5 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH6", 6, 1, ReadWrite, "Channel 6 enable clear register. Writing '0' has no effect.", [
+      Field<"CH6", 6, 1, ReadWriteOneToClear, "Channel 6 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH7", 7, 1, ReadWrite, "Channel 7 enable clear register. Writing '0' has no effect.", [
+      Field<"CH7", 7, 1, ReadWriteOneToClear, "Channel 7 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH8", 8, 1, ReadWrite, "Channel 8 enable clear register. Writing '0' has no effect.", [
+      Field<"CH8", 8, 1, ReadWriteOneToClear, "Channel 8 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH9", 9, 1, ReadWrite, "Channel 9 enable clear register. Writing '0' has no effect.", [
+      Field<"CH9", 9, 1, ReadWriteOneToClear, "Channel 9 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH10", 10, 1, ReadWrite, "Channel 10 enable clear register. Writing '0' has no effect.", [
+      Field<"CH10", 10, 1, ReadWriteOneToClear, "Channel 10 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH11", 11, 1, ReadWrite, "Channel 11 enable clear register. Writing '0' has no effect.", [
+      Field<"CH11", 11, 1, ReadWriteOneToClear, "Channel 11 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH12", 12, 1, ReadWrite, "Channel 12 enable clear register. Writing '0' has no effect.", [
+      Field<"CH12", 12, 1, ReadWriteOneToClear, "Channel 12 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH13", 13, 1, ReadWrite, "Channel 13 enable clear register. Writing '0' has no effect.", [
+      Field<"CH13", 13, 1, ReadWriteOneToClear, "Channel 13 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH14", 14, 1, ReadWrite, "Channel 14 enable clear register. Writing '0' has no effect.", [
+      Field<"CH14", 14, 1, ReadWriteOneToClear, "Channel 14 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH15", 15, 1, ReadWrite, "Channel 15 enable clear register. Writing '0' has no effect.", [
+      Field<"CH15", 15, 1, ReadWriteOneToClear, "Channel 15 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH16", 16, 1, ReadWrite, "Channel 16 enable clear register. Writing '0' has no effect.", [
+      Field<"CH16", 16, 1, ReadWriteOneToClear, "Channel 16 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH17", 17, 1, ReadWrite, "Channel 17 enable clear register. Writing '0' has no effect.", [
+      Field<"CH17", 17, 1, ReadWriteOneToClear, "Channel 17 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH18", 18, 1, ReadWrite, "Channel 18 enable clear register. Writing '0' has no effect.", [
+      Field<"CH18", 18, 1, ReadWriteOneToClear, "Channel 18 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH19", 19, 1, ReadWrite, "Channel 19 enable clear register. Writing '0' has no effect.", [
+      Field<"CH19", 19, 1, ReadWriteOneToClear, "Channel 19 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH20", 20, 1, ReadWrite, "Channel 20 enable clear register. Writing '0' has no effect.", [
+      Field<"CH20", 20, 1, ReadWriteOneToClear, "Channel 20 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH21", 21, 1, ReadWrite, "Channel 21 enable clear register. Writing '0' has no effect.", [
+      Field<"CH21", 21, 1, ReadWriteOneToClear, "Channel 21 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH22", 22, 1, ReadWrite, "Channel 22 enable clear register. Writing '0' has no effect.", [
+      Field<"CH22", 22, 1, ReadWriteOneToClear, "Channel 22 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH23", 23, 1, ReadWrite, "Channel 23 enable clear register. Writing '0' has no effect.", [
+      Field<"CH23", 23, 1, ReadWriteOneToClear, "Channel 23 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH24", 24, 1, ReadWrite, "Channel 24 enable clear register. Writing '0' has no effect.", [
+      Field<"CH24", 24, 1, ReadWriteOneToClear, "Channel 24 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH25", 25, 1, ReadWrite, "Channel 25 enable clear register. Writing '0' has no effect.", [
+      Field<"CH25", 25, 1, ReadWriteOneToClear, "Channel 25 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH26", 26, 1, ReadWrite, "Channel 26 enable clear register. Writing '0' has no effect.", [
+      Field<"CH26", 26, 1, ReadWriteOneToClear, "Channel 26 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH27", 27, 1, ReadWrite, "Channel 27 enable clear register. Writing '0' has no effect.", [
+      Field<"CH27", 27, 1, ReadWriteOneToClear, "Channel 27 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH28", 28, 1, ReadWrite, "Channel 28 enable clear register. Writing '0' has no effect.", [
+      Field<"CH28", 28, 1, ReadWriteOneToClear, "Channel 28 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH29", 29, 1, ReadWrite, "Channel 29 enable clear register. Writing '0' has no effect.", [
+      Field<"CH29", 29, 1, ReadWriteOneToClear, "Channel 29 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH30", 30, 1, ReadWrite, "Channel 30 enable clear register. Writing '0' has no effect.", [
+      Field<"CH30", 30, 1, ReadWriteOneToClear, "Channel 30 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,
       ]>,
-      Field<"CH31", 31, 1, ReadWrite, "Channel 31 enable clear register. Writing '0' has no effect.", [
+      Field<"CH31", 31, 1, ReadWriteOneToClear, "Channel 31 enable clear register. Writing '0' has no effect.", [
         Enum<"Disabled", 0, "Read: channel disabled">,
         Enum<"Enabled", 1, "Read: channel enabled">,
         Enum<"Clear", 1, "Write: disable channel">,

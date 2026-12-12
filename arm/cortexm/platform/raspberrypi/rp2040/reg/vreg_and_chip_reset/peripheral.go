@@ -177,14 +177,18 @@ func (r *RegisterChipresetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterChipresetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterChipresetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterChipresetType) HasBits(mask uint32) bool {
@@ -232,11 +236,9 @@ func (r *RegisterChipresetType) GetPsmrestartflag() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChipresetFieldPsmrestartflagMask) != 0
 }
 
-// SetPsmrestartflag This is set by psm_restart from the debugger. Its purpose is to branch bootcode to a safe mode when the debugger has issued a psm_restart in order to recover from a boot lock-up. In the safe mode the debugger can repair the boot code, clear this flag then reboot the processor.
-func (r *RegisterChipresetType) SetPsmrestartflag(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChipresetFieldPsmrestartflagMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChipresetFieldPsmrestartflagMask)
-	}
+// ClearPsmrestartflag This is set by psm_restart from the debugger. Its purpose is to branch bootcode to a safe mode when the debugger has issued a psm_restart in order to recover from a boot lock-up. In the safe mode the debugger can repair the boot code, clear this flag then reboot the processor.
+//
+// ClearPsmrestartflag clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChipresetType) ClearPsmrestartflag() {
+	volatile.StoreUint32((*uint32)(r), RegisterChipresetFieldPsmrestartflagMask)
 }

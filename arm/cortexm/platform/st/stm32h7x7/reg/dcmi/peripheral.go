@@ -781,14 +781,18 @@ func (r *RegisterIcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIcrType) HasBits(mask uint32) bool {
@@ -801,18 +805,11 @@ const (
 	RegisterIcrFieldFrameiscMask  = 0x1
 )
 
-// GetFrameisc Capture complete interrupt status clear
-func (r *RegisterIcrType) GetFrameisc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldFrameiscMask) != 0
-}
-
-// SetFrameisc Capture complete interrupt status clear
-func (r *RegisterIcrType) SetFrameisc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldFrameiscMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldFrameiscMask)
-	}
+// ClearFrameisc Capture complete interrupt status clear
+//
+// ClearFrameisc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearFrameisc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldFrameiscMask)
 }
 
 const (
@@ -820,18 +817,11 @@ const (
 	RegisterIcrFieldOvriscMask  = 0x2
 )
 
-// GetOvrisc Overrun interrupt status clear
-func (r *RegisterIcrType) GetOvrisc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldOvriscMask) != 0
-}
-
-// SetOvrisc Overrun interrupt status clear
-func (r *RegisterIcrType) SetOvrisc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldOvriscMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldOvriscMask)
-	}
+// ClearOvrisc Overrun interrupt status clear
+//
+// ClearOvrisc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearOvrisc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldOvriscMask)
 }
 
 const (
@@ -839,18 +829,11 @@ const (
 	RegisterIcrFieldErriscMask  = 0x4
 )
 
-// GetErrisc Synchronization error interrupt status clear
-func (r *RegisterIcrType) GetErrisc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldErriscMask) != 0
-}
-
-// SetErrisc Synchronization error interrupt status clear
-func (r *RegisterIcrType) SetErrisc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldErriscMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldErriscMask)
-	}
+// ClearErrisc Synchronization error interrupt status clear
+//
+// ClearErrisc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearErrisc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldErriscMask)
 }
 
 const (
@@ -858,18 +841,11 @@ const (
 	RegisterIcrFieldVsynciscMask  = 0x8
 )
 
-// GetVsyncisc Vertical synch interrupt status clear
-func (r *RegisterIcrType) GetVsyncisc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldVsynciscMask) != 0
-}
-
-// SetVsyncisc Vertical synch interrupt status clear
-func (r *RegisterIcrType) SetVsyncisc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldVsynciscMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldVsynciscMask)
-	}
+// ClearVsyncisc Vertical synch interrupt status clear
+//
+// ClearVsyncisc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearVsyncisc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldVsynciscMask)
 }
 
 const (
@@ -877,18 +853,11 @@ const (
 	RegisterIcrFieldLineiscMask  = 0x10
 )
 
-// GetLineisc line interrupt status clear
-func (r *RegisterIcrType) GetLineisc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldLineiscMask) != 0
-}
-
-// SetLineisc line interrupt status clear
-func (r *RegisterIcrType) SetLineisc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldLineiscMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldLineiscMask)
-	}
+// ClearLineisc line interrupt status clear
+//
+// ClearLineisc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearLineisc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldLineiscMask)
 }
 
 // RegisterEscrType embedded synchronization code register

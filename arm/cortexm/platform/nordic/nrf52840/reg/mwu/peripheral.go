@@ -425,14 +425,18 @@ func (r *RegisterIntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint32) bool {
@@ -462,12 +466,10 @@ func (r *RegisterIntensetType) GetRegion0wa() RegisterIntensetFieldRegion0waEnum
 }
 
 // SetRegion0wa Write '1' to enable interrupt for event REGION0WA
-func (r *RegisterIntensetType) SetRegion0wa(value RegisterIntensetFieldRegion0waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldRegion0waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldRegion0waMask)
-	}
+//
+// SetRegion0wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetRegion0wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldRegion0waMask)
 }
 
 type RegisterIntensetFieldRegion0raEnumType bool
@@ -492,12 +494,10 @@ func (r *RegisterIntensetType) GetRegion0ra() RegisterIntensetFieldRegion0raEnum
 }
 
 // SetRegion0ra Write '1' to enable interrupt for event REGION0RA
-func (r *RegisterIntensetType) SetRegion0ra(value RegisterIntensetFieldRegion0raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldRegion0raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldRegion0raMask)
-	}
+//
+// SetRegion0ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetRegion0ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldRegion0raMask)
 }
 
 type RegisterIntensetFieldRegion1waEnumType bool
@@ -522,12 +522,10 @@ func (r *RegisterIntensetType) GetRegion1wa() RegisterIntensetFieldRegion1waEnum
 }
 
 // SetRegion1wa Write '1' to enable interrupt for event REGION1WA
-func (r *RegisterIntensetType) SetRegion1wa(value RegisterIntensetFieldRegion1waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldRegion1waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldRegion1waMask)
-	}
+//
+// SetRegion1wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetRegion1wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldRegion1waMask)
 }
 
 type RegisterIntensetFieldRegion1raEnumType bool
@@ -552,12 +550,10 @@ func (r *RegisterIntensetType) GetRegion1ra() RegisterIntensetFieldRegion1raEnum
 }
 
 // SetRegion1ra Write '1' to enable interrupt for event REGION1RA
-func (r *RegisterIntensetType) SetRegion1ra(value RegisterIntensetFieldRegion1raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldRegion1raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldRegion1raMask)
-	}
+//
+// SetRegion1ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetRegion1ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldRegion1raMask)
 }
 
 type RegisterIntensetFieldRegion2waEnumType bool
@@ -582,12 +578,10 @@ func (r *RegisterIntensetType) GetRegion2wa() RegisterIntensetFieldRegion2waEnum
 }
 
 // SetRegion2wa Write '1' to enable interrupt for event REGION2WA
-func (r *RegisterIntensetType) SetRegion2wa(value RegisterIntensetFieldRegion2waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldRegion2waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldRegion2waMask)
-	}
+//
+// SetRegion2wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetRegion2wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldRegion2waMask)
 }
 
 type RegisterIntensetFieldRegion2raEnumType bool
@@ -612,12 +606,10 @@ func (r *RegisterIntensetType) GetRegion2ra() RegisterIntensetFieldRegion2raEnum
 }
 
 // SetRegion2ra Write '1' to enable interrupt for event REGION2RA
-func (r *RegisterIntensetType) SetRegion2ra(value RegisterIntensetFieldRegion2raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldRegion2raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldRegion2raMask)
-	}
+//
+// SetRegion2ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetRegion2ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldRegion2raMask)
 }
 
 type RegisterIntensetFieldRegion3waEnumType bool
@@ -642,12 +634,10 @@ func (r *RegisterIntensetType) GetRegion3wa() RegisterIntensetFieldRegion3waEnum
 }
 
 // SetRegion3wa Write '1' to enable interrupt for event REGION3WA
-func (r *RegisterIntensetType) SetRegion3wa(value RegisterIntensetFieldRegion3waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldRegion3waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldRegion3waMask)
-	}
+//
+// SetRegion3wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetRegion3wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldRegion3waMask)
 }
 
 type RegisterIntensetFieldRegion3raEnumType bool
@@ -672,12 +662,10 @@ func (r *RegisterIntensetType) GetRegion3ra() RegisterIntensetFieldRegion3raEnum
 }
 
 // SetRegion3ra Write '1' to enable interrupt for event REGION3RA
-func (r *RegisterIntensetType) SetRegion3ra(value RegisterIntensetFieldRegion3raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldRegion3raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldRegion3raMask)
-	}
+//
+// SetRegion3ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetRegion3ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldRegion3raMask)
 }
 
 type RegisterIntensetFieldPregion0waEnumType bool
@@ -702,12 +690,10 @@ func (r *RegisterIntensetType) GetPregion0wa() RegisterIntensetFieldPregion0waEn
 }
 
 // SetPregion0wa Write '1' to enable interrupt for event PREGION0WA
-func (r *RegisterIntensetType) SetPregion0wa(value RegisterIntensetFieldPregion0waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldPregion0waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldPregion0waMask)
-	}
+//
+// SetPregion0wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetPregion0wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldPregion0waMask)
 }
 
 type RegisterIntensetFieldPregion0raEnumType bool
@@ -732,12 +718,10 @@ func (r *RegisterIntensetType) GetPregion0ra() RegisterIntensetFieldPregion0raEn
 }
 
 // SetPregion0ra Write '1' to enable interrupt for event PREGION0RA
-func (r *RegisterIntensetType) SetPregion0ra(value RegisterIntensetFieldPregion0raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldPregion0raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldPregion0raMask)
-	}
+//
+// SetPregion0ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetPregion0ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldPregion0raMask)
 }
 
 type RegisterIntensetFieldPregion1waEnumType bool
@@ -762,12 +746,10 @@ func (r *RegisterIntensetType) GetPregion1wa() RegisterIntensetFieldPregion1waEn
 }
 
 // SetPregion1wa Write '1' to enable interrupt for event PREGION1WA
-func (r *RegisterIntensetType) SetPregion1wa(value RegisterIntensetFieldPregion1waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldPregion1waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldPregion1waMask)
-	}
+//
+// SetPregion1wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetPregion1wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldPregion1waMask)
 }
 
 type RegisterIntensetFieldPregion1raEnumType bool
@@ -792,12 +774,10 @@ func (r *RegisterIntensetType) GetPregion1ra() RegisterIntensetFieldPregion1raEn
 }
 
 // SetPregion1ra Write '1' to enable interrupt for event PREGION1RA
-func (r *RegisterIntensetType) SetPregion1ra(value RegisterIntensetFieldPregion1raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldPregion1raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldPregion1raMask)
-	}
+//
+// SetPregion1ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetPregion1ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldPregion1raMask)
 }
 
 // RegisterIntenclrType Disable interrupt
@@ -811,14 +791,18 @@ func (r *RegisterIntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint32) bool {
@@ -847,13 +831,11 @@ func (r *RegisterIntenclrType) GetRegion0wa() RegisterIntenclrFieldRegion0waEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldRegion0waMask) != 0
 }
 
-// SetRegion0wa Write '1' to disable interrupt for event REGION0WA
-func (r *RegisterIntenclrType) SetRegion0wa(value RegisterIntenclrFieldRegion0waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldRegion0waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldRegion0waMask)
-	}
+// ClearRegion0wa Write '1' to disable interrupt for event REGION0WA
+//
+// ClearRegion0wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearRegion0wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldRegion0waMask)
 }
 
 type RegisterIntenclrFieldRegion0raEnumType bool
@@ -877,13 +859,11 @@ func (r *RegisterIntenclrType) GetRegion0ra() RegisterIntenclrFieldRegion0raEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldRegion0raMask) != 0
 }
 
-// SetRegion0ra Write '1' to disable interrupt for event REGION0RA
-func (r *RegisterIntenclrType) SetRegion0ra(value RegisterIntenclrFieldRegion0raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldRegion0raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldRegion0raMask)
-	}
+// ClearRegion0ra Write '1' to disable interrupt for event REGION0RA
+//
+// ClearRegion0ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearRegion0ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldRegion0raMask)
 }
 
 type RegisterIntenclrFieldRegion1waEnumType bool
@@ -907,13 +887,11 @@ func (r *RegisterIntenclrType) GetRegion1wa() RegisterIntenclrFieldRegion1waEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldRegion1waMask) != 0
 }
 
-// SetRegion1wa Write '1' to disable interrupt for event REGION1WA
-func (r *RegisterIntenclrType) SetRegion1wa(value RegisterIntenclrFieldRegion1waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldRegion1waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldRegion1waMask)
-	}
+// ClearRegion1wa Write '1' to disable interrupt for event REGION1WA
+//
+// ClearRegion1wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearRegion1wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldRegion1waMask)
 }
 
 type RegisterIntenclrFieldRegion1raEnumType bool
@@ -937,13 +915,11 @@ func (r *RegisterIntenclrType) GetRegion1ra() RegisterIntenclrFieldRegion1raEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldRegion1raMask) != 0
 }
 
-// SetRegion1ra Write '1' to disable interrupt for event REGION1RA
-func (r *RegisterIntenclrType) SetRegion1ra(value RegisterIntenclrFieldRegion1raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldRegion1raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldRegion1raMask)
-	}
+// ClearRegion1ra Write '1' to disable interrupt for event REGION1RA
+//
+// ClearRegion1ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearRegion1ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldRegion1raMask)
 }
 
 type RegisterIntenclrFieldRegion2waEnumType bool
@@ -967,13 +943,11 @@ func (r *RegisterIntenclrType) GetRegion2wa() RegisterIntenclrFieldRegion2waEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldRegion2waMask) != 0
 }
 
-// SetRegion2wa Write '1' to disable interrupt for event REGION2WA
-func (r *RegisterIntenclrType) SetRegion2wa(value RegisterIntenclrFieldRegion2waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldRegion2waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldRegion2waMask)
-	}
+// ClearRegion2wa Write '1' to disable interrupt for event REGION2WA
+//
+// ClearRegion2wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearRegion2wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldRegion2waMask)
 }
 
 type RegisterIntenclrFieldRegion2raEnumType bool
@@ -997,13 +971,11 @@ func (r *RegisterIntenclrType) GetRegion2ra() RegisterIntenclrFieldRegion2raEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldRegion2raMask) != 0
 }
 
-// SetRegion2ra Write '1' to disable interrupt for event REGION2RA
-func (r *RegisterIntenclrType) SetRegion2ra(value RegisterIntenclrFieldRegion2raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldRegion2raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldRegion2raMask)
-	}
+// ClearRegion2ra Write '1' to disable interrupt for event REGION2RA
+//
+// ClearRegion2ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearRegion2ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldRegion2raMask)
 }
 
 type RegisterIntenclrFieldRegion3waEnumType bool
@@ -1027,13 +999,11 @@ func (r *RegisterIntenclrType) GetRegion3wa() RegisterIntenclrFieldRegion3waEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldRegion3waMask) != 0
 }
 
-// SetRegion3wa Write '1' to disable interrupt for event REGION3WA
-func (r *RegisterIntenclrType) SetRegion3wa(value RegisterIntenclrFieldRegion3waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldRegion3waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldRegion3waMask)
-	}
+// ClearRegion3wa Write '1' to disable interrupt for event REGION3WA
+//
+// ClearRegion3wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearRegion3wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldRegion3waMask)
 }
 
 type RegisterIntenclrFieldRegion3raEnumType bool
@@ -1057,13 +1027,11 @@ func (r *RegisterIntenclrType) GetRegion3ra() RegisterIntenclrFieldRegion3raEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldRegion3raMask) != 0
 }
 
-// SetRegion3ra Write '1' to disable interrupt for event REGION3RA
-func (r *RegisterIntenclrType) SetRegion3ra(value RegisterIntenclrFieldRegion3raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldRegion3raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldRegion3raMask)
-	}
+// ClearRegion3ra Write '1' to disable interrupt for event REGION3RA
+//
+// ClearRegion3ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearRegion3ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldRegion3raMask)
 }
 
 type RegisterIntenclrFieldPregion0waEnumType bool
@@ -1087,13 +1055,11 @@ func (r *RegisterIntenclrType) GetPregion0wa() RegisterIntenclrFieldPregion0waEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldPregion0waMask) != 0
 }
 
-// SetPregion0wa Write '1' to disable interrupt for event PREGION0WA
-func (r *RegisterIntenclrType) SetPregion0wa(value RegisterIntenclrFieldPregion0waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldPregion0waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldPregion0waMask)
-	}
+// ClearPregion0wa Write '1' to disable interrupt for event PREGION0WA
+//
+// ClearPregion0wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearPregion0wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldPregion0waMask)
 }
 
 type RegisterIntenclrFieldPregion0raEnumType bool
@@ -1117,13 +1083,11 @@ func (r *RegisterIntenclrType) GetPregion0ra() RegisterIntenclrFieldPregion0raEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldPregion0raMask) != 0
 }
 
-// SetPregion0ra Write '1' to disable interrupt for event PREGION0RA
-func (r *RegisterIntenclrType) SetPregion0ra(value RegisterIntenclrFieldPregion0raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldPregion0raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldPregion0raMask)
-	}
+// ClearPregion0ra Write '1' to disable interrupt for event PREGION0RA
+//
+// ClearPregion0ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearPregion0ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldPregion0raMask)
 }
 
 type RegisterIntenclrFieldPregion1waEnumType bool
@@ -1147,13 +1111,11 @@ func (r *RegisterIntenclrType) GetPregion1wa() RegisterIntenclrFieldPregion1waEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldPregion1waMask) != 0
 }
 
-// SetPregion1wa Write '1' to disable interrupt for event PREGION1WA
-func (r *RegisterIntenclrType) SetPregion1wa(value RegisterIntenclrFieldPregion1waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldPregion1waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldPregion1waMask)
-	}
+// ClearPregion1wa Write '1' to disable interrupt for event PREGION1WA
+//
+// ClearPregion1wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearPregion1wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldPregion1waMask)
 }
 
 type RegisterIntenclrFieldPregion1raEnumType bool
@@ -1177,13 +1139,11 @@ func (r *RegisterIntenclrType) GetPregion1ra() RegisterIntenclrFieldPregion1raEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldPregion1raMask) != 0
 }
 
-// SetPregion1ra Write '1' to disable interrupt for event PREGION1RA
-func (r *RegisterIntenclrType) SetPregion1ra(value RegisterIntenclrFieldPregion1raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldPregion1raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldPregion1raMask)
-	}
+// ClearPregion1ra Write '1' to disable interrupt for event PREGION1RA
+//
+// ClearPregion1ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearPregion1ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldPregion1raMask)
 }
 
 // RegisterNmienType Enable or disable interrupt
@@ -1547,14 +1507,18 @@ func (r *RegisterNmiensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterNmiensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterNmiensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterNmiensetType) HasBits(mask uint32) bool {
@@ -1584,12 +1548,10 @@ func (r *RegisterNmiensetType) GetRegion0wa() RegisterNmiensetFieldRegion0waEnum
 }
 
 // SetRegion0wa Write '1' to enable interrupt for event REGION0WA
-func (r *RegisterNmiensetType) SetRegion0wa(value RegisterNmiensetFieldRegion0waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmiensetFieldRegion0waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmiensetFieldRegion0waMask)
-	}
+//
+// SetRegion0wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmiensetType) SetRegion0wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmiensetFieldRegion0waMask)
 }
 
 type RegisterNmiensetFieldRegion0raEnumType bool
@@ -1614,12 +1576,10 @@ func (r *RegisterNmiensetType) GetRegion0ra() RegisterNmiensetFieldRegion0raEnum
 }
 
 // SetRegion0ra Write '1' to enable interrupt for event REGION0RA
-func (r *RegisterNmiensetType) SetRegion0ra(value RegisterNmiensetFieldRegion0raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmiensetFieldRegion0raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmiensetFieldRegion0raMask)
-	}
+//
+// SetRegion0ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmiensetType) SetRegion0ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmiensetFieldRegion0raMask)
 }
 
 type RegisterNmiensetFieldRegion1waEnumType bool
@@ -1644,12 +1604,10 @@ func (r *RegisterNmiensetType) GetRegion1wa() RegisterNmiensetFieldRegion1waEnum
 }
 
 // SetRegion1wa Write '1' to enable interrupt for event REGION1WA
-func (r *RegisterNmiensetType) SetRegion1wa(value RegisterNmiensetFieldRegion1waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmiensetFieldRegion1waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmiensetFieldRegion1waMask)
-	}
+//
+// SetRegion1wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmiensetType) SetRegion1wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmiensetFieldRegion1waMask)
 }
 
 type RegisterNmiensetFieldRegion1raEnumType bool
@@ -1674,12 +1632,10 @@ func (r *RegisterNmiensetType) GetRegion1ra() RegisterNmiensetFieldRegion1raEnum
 }
 
 // SetRegion1ra Write '1' to enable interrupt for event REGION1RA
-func (r *RegisterNmiensetType) SetRegion1ra(value RegisterNmiensetFieldRegion1raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmiensetFieldRegion1raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmiensetFieldRegion1raMask)
-	}
+//
+// SetRegion1ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmiensetType) SetRegion1ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmiensetFieldRegion1raMask)
 }
 
 type RegisterNmiensetFieldRegion2waEnumType bool
@@ -1704,12 +1660,10 @@ func (r *RegisterNmiensetType) GetRegion2wa() RegisterNmiensetFieldRegion2waEnum
 }
 
 // SetRegion2wa Write '1' to enable interrupt for event REGION2WA
-func (r *RegisterNmiensetType) SetRegion2wa(value RegisterNmiensetFieldRegion2waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmiensetFieldRegion2waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmiensetFieldRegion2waMask)
-	}
+//
+// SetRegion2wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmiensetType) SetRegion2wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmiensetFieldRegion2waMask)
 }
 
 type RegisterNmiensetFieldRegion2raEnumType bool
@@ -1734,12 +1688,10 @@ func (r *RegisterNmiensetType) GetRegion2ra() RegisterNmiensetFieldRegion2raEnum
 }
 
 // SetRegion2ra Write '1' to enable interrupt for event REGION2RA
-func (r *RegisterNmiensetType) SetRegion2ra(value RegisterNmiensetFieldRegion2raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmiensetFieldRegion2raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmiensetFieldRegion2raMask)
-	}
+//
+// SetRegion2ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmiensetType) SetRegion2ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmiensetFieldRegion2raMask)
 }
 
 type RegisterNmiensetFieldRegion3waEnumType bool
@@ -1764,12 +1716,10 @@ func (r *RegisterNmiensetType) GetRegion3wa() RegisterNmiensetFieldRegion3waEnum
 }
 
 // SetRegion3wa Write '1' to enable interrupt for event REGION3WA
-func (r *RegisterNmiensetType) SetRegion3wa(value RegisterNmiensetFieldRegion3waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmiensetFieldRegion3waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmiensetFieldRegion3waMask)
-	}
+//
+// SetRegion3wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmiensetType) SetRegion3wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmiensetFieldRegion3waMask)
 }
 
 type RegisterNmiensetFieldRegion3raEnumType bool
@@ -1794,12 +1744,10 @@ func (r *RegisterNmiensetType) GetRegion3ra() RegisterNmiensetFieldRegion3raEnum
 }
 
 // SetRegion3ra Write '1' to enable interrupt for event REGION3RA
-func (r *RegisterNmiensetType) SetRegion3ra(value RegisterNmiensetFieldRegion3raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmiensetFieldRegion3raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmiensetFieldRegion3raMask)
-	}
+//
+// SetRegion3ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmiensetType) SetRegion3ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmiensetFieldRegion3raMask)
 }
 
 type RegisterNmiensetFieldPregion0waEnumType bool
@@ -1824,12 +1772,10 @@ func (r *RegisterNmiensetType) GetPregion0wa() RegisterNmiensetFieldPregion0waEn
 }
 
 // SetPregion0wa Write '1' to enable interrupt for event PREGION0WA
-func (r *RegisterNmiensetType) SetPregion0wa(value RegisterNmiensetFieldPregion0waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmiensetFieldPregion0waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmiensetFieldPregion0waMask)
-	}
+//
+// SetPregion0wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmiensetType) SetPregion0wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmiensetFieldPregion0waMask)
 }
 
 type RegisterNmiensetFieldPregion0raEnumType bool
@@ -1854,12 +1800,10 @@ func (r *RegisterNmiensetType) GetPregion0ra() RegisterNmiensetFieldPregion0raEn
 }
 
 // SetPregion0ra Write '1' to enable interrupt for event PREGION0RA
-func (r *RegisterNmiensetType) SetPregion0ra(value RegisterNmiensetFieldPregion0raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmiensetFieldPregion0raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmiensetFieldPregion0raMask)
-	}
+//
+// SetPregion0ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmiensetType) SetPregion0ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmiensetFieldPregion0raMask)
 }
 
 type RegisterNmiensetFieldPregion1waEnumType bool
@@ -1884,12 +1828,10 @@ func (r *RegisterNmiensetType) GetPregion1wa() RegisterNmiensetFieldPregion1waEn
 }
 
 // SetPregion1wa Write '1' to enable interrupt for event PREGION1WA
-func (r *RegisterNmiensetType) SetPregion1wa(value RegisterNmiensetFieldPregion1waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmiensetFieldPregion1waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmiensetFieldPregion1waMask)
-	}
+//
+// SetPregion1wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmiensetType) SetPregion1wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmiensetFieldPregion1waMask)
 }
 
 type RegisterNmiensetFieldPregion1raEnumType bool
@@ -1914,12 +1856,10 @@ func (r *RegisterNmiensetType) GetPregion1ra() RegisterNmiensetFieldPregion1raEn
 }
 
 // SetPregion1ra Write '1' to enable interrupt for event PREGION1RA
-func (r *RegisterNmiensetType) SetPregion1ra(value RegisterNmiensetFieldPregion1raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmiensetFieldPregion1raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmiensetFieldPregion1raMask)
-	}
+//
+// SetPregion1ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmiensetType) SetPregion1ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmiensetFieldPregion1raMask)
 }
 
 // RegisterNmienclrType Disable interrupt
@@ -1933,14 +1873,18 @@ func (r *RegisterNmienclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterNmienclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterNmienclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterNmienclrType) HasBits(mask uint32) bool {
@@ -1969,13 +1913,11 @@ func (r *RegisterNmienclrType) GetRegion0wa() RegisterNmienclrFieldRegion0waEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterNmienclrFieldRegion0waMask) != 0
 }
 
-// SetRegion0wa Write '1' to disable interrupt for event REGION0WA
-func (r *RegisterNmienclrType) SetRegion0wa(value RegisterNmienclrFieldRegion0waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmienclrFieldRegion0waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmienclrFieldRegion0waMask)
-	}
+// ClearRegion0wa Write '1' to disable interrupt for event REGION0WA
+//
+// ClearRegion0wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmienclrType) ClearRegion0wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmienclrFieldRegion0waMask)
 }
 
 type RegisterNmienclrFieldRegion0raEnumType bool
@@ -1999,13 +1941,11 @@ func (r *RegisterNmienclrType) GetRegion0ra() RegisterNmienclrFieldRegion0raEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterNmienclrFieldRegion0raMask) != 0
 }
 
-// SetRegion0ra Write '1' to disable interrupt for event REGION0RA
-func (r *RegisterNmienclrType) SetRegion0ra(value RegisterNmienclrFieldRegion0raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmienclrFieldRegion0raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmienclrFieldRegion0raMask)
-	}
+// ClearRegion0ra Write '1' to disable interrupt for event REGION0RA
+//
+// ClearRegion0ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmienclrType) ClearRegion0ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmienclrFieldRegion0raMask)
 }
 
 type RegisterNmienclrFieldRegion1waEnumType bool
@@ -2029,13 +1969,11 @@ func (r *RegisterNmienclrType) GetRegion1wa() RegisterNmienclrFieldRegion1waEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterNmienclrFieldRegion1waMask) != 0
 }
 
-// SetRegion1wa Write '1' to disable interrupt for event REGION1WA
-func (r *RegisterNmienclrType) SetRegion1wa(value RegisterNmienclrFieldRegion1waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmienclrFieldRegion1waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmienclrFieldRegion1waMask)
-	}
+// ClearRegion1wa Write '1' to disable interrupt for event REGION1WA
+//
+// ClearRegion1wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmienclrType) ClearRegion1wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmienclrFieldRegion1waMask)
 }
 
 type RegisterNmienclrFieldRegion1raEnumType bool
@@ -2059,13 +1997,11 @@ func (r *RegisterNmienclrType) GetRegion1ra() RegisterNmienclrFieldRegion1raEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterNmienclrFieldRegion1raMask) != 0
 }
 
-// SetRegion1ra Write '1' to disable interrupt for event REGION1RA
-func (r *RegisterNmienclrType) SetRegion1ra(value RegisterNmienclrFieldRegion1raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmienclrFieldRegion1raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmienclrFieldRegion1raMask)
-	}
+// ClearRegion1ra Write '1' to disable interrupt for event REGION1RA
+//
+// ClearRegion1ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmienclrType) ClearRegion1ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmienclrFieldRegion1raMask)
 }
 
 type RegisterNmienclrFieldRegion2waEnumType bool
@@ -2089,13 +2025,11 @@ func (r *RegisterNmienclrType) GetRegion2wa() RegisterNmienclrFieldRegion2waEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterNmienclrFieldRegion2waMask) != 0
 }
 
-// SetRegion2wa Write '1' to disable interrupt for event REGION2WA
-func (r *RegisterNmienclrType) SetRegion2wa(value RegisterNmienclrFieldRegion2waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmienclrFieldRegion2waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmienclrFieldRegion2waMask)
-	}
+// ClearRegion2wa Write '1' to disable interrupt for event REGION2WA
+//
+// ClearRegion2wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmienclrType) ClearRegion2wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmienclrFieldRegion2waMask)
 }
 
 type RegisterNmienclrFieldRegion2raEnumType bool
@@ -2119,13 +2053,11 @@ func (r *RegisterNmienclrType) GetRegion2ra() RegisterNmienclrFieldRegion2raEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterNmienclrFieldRegion2raMask) != 0
 }
 
-// SetRegion2ra Write '1' to disable interrupt for event REGION2RA
-func (r *RegisterNmienclrType) SetRegion2ra(value RegisterNmienclrFieldRegion2raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmienclrFieldRegion2raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmienclrFieldRegion2raMask)
-	}
+// ClearRegion2ra Write '1' to disable interrupt for event REGION2RA
+//
+// ClearRegion2ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmienclrType) ClearRegion2ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmienclrFieldRegion2raMask)
 }
 
 type RegisterNmienclrFieldRegion3waEnumType bool
@@ -2149,13 +2081,11 @@ func (r *RegisterNmienclrType) GetRegion3wa() RegisterNmienclrFieldRegion3waEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterNmienclrFieldRegion3waMask) != 0
 }
 
-// SetRegion3wa Write '1' to disable interrupt for event REGION3WA
-func (r *RegisterNmienclrType) SetRegion3wa(value RegisterNmienclrFieldRegion3waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmienclrFieldRegion3waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmienclrFieldRegion3waMask)
-	}
+// ClearRegion3wa Write '1' to disable interrupt for event REGION3WA
+//
+// ClearRegion3wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmienclrType) ClearRegion3wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmienclrFieldRegion3waMask)
 }
 
 type RegisterNmienclrFieldRegion3raEnumType bool
@@ -2179,13 +2109,11 @@ func (r *RegisterNmienclrType) GetRegion3ra() RegisterNmienclrFieldRegion3raEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterNmienclrFieldRegion3raMask) != 0
 }
 
-// SetRegion3ra Write '1' to disable interrupt for event REGION3RA
-func (r *RegisterNmienclrType) SetRegion3ra(value RegisterNmienclrFieldRegion3raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmienclrFieldRegion3raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmienclrFieldRegion3raMask)
-	}
+// ClearRegion3ra Write '1' to disable interrupt for event REGION3RA
+//
+// ClearRegion3ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmienclrType) ClearRegion3ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmienclrFieldRegion3raMask)
 }
 
 type RegisterNmienclrFieldPregion0waEnumType bool
@@ -2209,13 +2137,11 @@ func (r *RegisterNmienclrType) GetPregion0wa() RegisterNmienclrFieldPregion0waEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterNmienclrFieldPregion0waMask) != 0
 }
 
-// SetPregion0wa Write '1' to disable interrupt for event PREGION0WA
-func (r *RegisterNmienclrType) SetPregion0wa(value RegisterNmienclrFieldPregion0waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmienclrFieldPregion0waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmienclrFieldPregion0waMask)
-	}
+// ClearPregion0wa Write '1' to disable interrupt for event PREGION0WA
+//
+// ClearPregion0wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmienclrType) ClearPregion0wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmienclrFieldPregion0waMask)
 }
 
 type RegisterNmienclrFieldPregion0raEnumType bool
@@ -2239,13 +2165,11 @@ func (r *RegisterNmienclrType) GetPregion0ra() RegisterNmienclrFieldPregion0raEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterNmienclrFieldPregion0raMask) != 0
 }
 
-// SetPregion0ra Write '1' to disable interrupt for event PREGION0RA
-func (r *RegisterNmienclrType) SetPregion0ra(value RegisterNmienclrFieldPregion0raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmienclrFieldPregion0raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmienclrFieldPregion0raMask)
-	}
+// ClearPregion0ra Write '1' to disable interrupt for event PREGION0RA
+//
+// ClearPregion0ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmienclrType) ClearPregion0ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmienclrFieldPregion0raMask)
 }
 
 type RegisterNmienclrFieldPregion1waEnumType bool
@@ -2269,13 +2193,11 @@ func (r *RegisterNmienclrType) GetPregion1wa() RegisterNmienclrFieldPregion1waEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterNmienclrFieldPregion1waMask) != 0
 }
 
-// SetPregion1wa Write '1' to disable interrupt for event PREGION1WA
-func (r *RegisterNmienclrType) SetPregion1wa(value RegisterNmienclrFieldPregion1waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmienclrFieldPregion1waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmienclrFieldPregion1waMask)
-	}
+// ClearPregion1wa Write '1' to disable interrupt for event PREGION1WA
+//
+// ClearPregion1wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmienclrType) ClearPregion1wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmienclrFieldPregion1waMask)
 }
 
 type RegisterNmienclrFieldPregion1raEnumType bool
@@ -2299,13 +2221,11 @@ func (r *RegisterNmienclrType) GetPregion1ra() RegisterNmienclrFieldPregion1raEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterNmienclrFieldPregion1raMask) != 0
 }
 
-// SetPregion1ra Write '1' to disable interrupt for event PREGION1RA
-func (r *RegisterNmienclrType) SetPregion1ra(value RegisterNmienclrFieldPregion1raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterNmienclrFieldPregion1raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterNmienclrFieldPregion1raMask)
-	}
+// ClearPregion1ra Write '1' to disable interrupt for event PREGION1RA
+//
+// ClearPregion1ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmienclrType) ClearPregion1ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterNmienclrFieldPregion1raMask)
 }
 
 // RegisterRegionenType Enable/disable regions watch
@@ -2669,14 +2589,18 @@ func (r *RegisterRegionensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterRegionensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterRegionensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterRegionensetType) HasBits(mask uint32) bool {
@@ -2706,12 +2630,10 @@ func (r *RegisterRegionensetType) GetRgn0wa() RegisterRegionensetFieldRgn0waEnum
 }
 
 // SetRgn0wa Enable write access watch in region[0]
-func (r *RegisterRegionensetType) SetRgn0wa(value RegisterRegionensetFieldRgn0waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionensetFieldRgn0waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionensetFieldRgn0waMask)
-	}
+//
+// SetRgn0wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionensetType) SetRgn0wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionensetFieldRgn0waMask)
 }
 
 type RegisterRegionensetFieldRgn0raEnumType bool
@@ -2736,12 +2658,10 @@ func (r *RegisterRegionensetType) GetRgn0ra() RegisterRegionensetFieldRgn0raEnum
 }
 
 // SetRgn0ra Enable read access watch in region[0]
-func (r *RegisterRegionensetType) SetRgn0ra(value RegisterRegionensetFieldRgn0raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionensetFieldRgn0raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionensetFieldRgn0raMask)
-	}
+//
+// SetRgn0ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionensetType) SetRgn0ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionensetFieldRgn0raMask)
 }
 
 type RegisterRegionensetFieldRgn1waEnumType bool
@@ -2766,12 +2686,10 @@ func (r *RegisterRegionensetType) GetRgn1wa() RegisterRegionensetFieldRgn1waEnum
 }
 
 // SetRgn1wa Enable write access watch in region[1]
-func (r *RegisterRegionensetType) SetRgn1wa(value RegisterRegionensetFieldRgn1waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionensetFieldRgn1waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionensetFieldRgn1waMask)
-	}
+//
+// SetRgn1wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionensetType) SetRgn1wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionensetFieldRgn1waMask)
 }
 
 type RegisterRegionensetFieldRgn1raEnumType bool
@@ -2796,12 +2714,10 @@ func (r *RegisterRegionensetType) GetRgn1ra() RegisterRegionensetFieldRgn1raEnum
 }
 
 // SetRgn1ra Enable read access watch in region[1]
-func (r *RegisterRegionensetType) SetRgn1ra(value RegisterRegionensetFieldRgn1raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionensetFieldRgn1raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionensetFieldRgn1raMask)
-	}
+//
+// SetRgn1ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionensetType) SetRgn1ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionensetFieldRgn1raMask)
 }
 
 type RegisterRegionensetFieldRgn2waEnumType bool
@@ -2826,12 +2742,10 @@ func (r *RegisterRegionensetType) GetRgn2wa() RegisterRegionensetFieldRgn2waEnum
 }
 
 // SetRgn2wa Enable write access watch in region[2]
-func (r *RegisterRegionensetType) SetRgn2wa(value RegisterRegionensetFieldRgn2waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionensetFieldRgn2waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionensetFieldRgn2waMask)
-	}
+//
+// SetRgn2wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionensetType) SetRgn2wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionensetFieldRgn2waMask)
 }
 
 type RegisterRegionensetFieldRgn2raEnumType bool
@@ -2856,12 +2770,10 @@ func (r *RegisterRegionensetType) GetRgn2ra() RegisterRegionensetFieldRgn2raEnum
 }
 
 // SetRgn2ra Enable read access watch in region[2]
-func (r *RegisterRegionensetType) SetRgn2ra(value RegisterRegionensetFieldRgn2raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionensetFieldRgn2raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionensetFieldRgn2raMask)
-	}
+//
+// SetRgn2ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionensetType) SetRgn2ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionensetFieldRgn2raMask)
 }
 
 type RegisterRegionensetFieldRgn3waEnumType bool
@@ -2886,12 +2798,10 @@ func (r *RegisterRegionensetType) GetRgn3wa() RegisterRegionensetFieldRgn3waEnum
 }
 
 // SetRgn3wa Enable write access watch in region[3]
-func (r *RegisterRegionensetType) SetRgn3wa(value RegisterRegionensetFieldRgn3waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionensetFieldRgn3waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionensetFieldRgn3waMask)
-	}
+//
+// SetRgn3wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionensetType) SetRgn3wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionensetFieldRgn3waMask)
 }
 
 type RegisterRegionensetFieldRgn3raEnumType bool
@@ -2916,12 +2826,10 @@ func (r *RegisterRegionensetType) GetRgn3ra() RegisterRegionensetFieldRgn3raEnum
 }
 
 // SetRgn3ra Enable read access watch in region[3]
-func (r *RegisterRegionensetType) SetRgn3ra(value RegisterRegionensetFieldRgn3raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionensetFieldRgn3raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionensetFieldRgn3raMask)
-	}
+//
+// SetRgn3ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionensetType) SetRgn3ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionensetFieldRgn3raMask)
 }
 
 type RegisterRegionensetFieldPrgn0waEnumType bool
@@ -2946,12 +2854,10 @@ func (r *RegisterRegionensetType) GetPrgn0wa() RegisterRegionensetFieldPrgn0waEn
 }
 
 // SetPrgn0wa Enable write access watch in PREGION[0]
-func (r *RegisterRegionensetType) SetPrgn0wa(value RegisterRegionensetFieldPrgn0waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionensetFieldPrgn0waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionensetFieldPrgn0waMask)
-	}
+//
+// SetPrgn0wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionensetType) SetPrgn0wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionensetFieldPrgn0waMask)
 }
 
 type RegisterRegionensetFieldPrgn0raEnumType bool
@@ -2976,12 +2882,10 @@ func (r *RegisterRegionensetType) GetPrgn0ra() RegisterRegionensetFieldPrgn0raEn
 }
 
 // SetPrgn0ra Enable read access watch in PREGION[0]
-func (r *RegisterRegionensetType) SetPrgn0ra(value RegisterRegionensetFieldPrgn0raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionensetFieldPrgn0raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionensetFieldPrgn0raMask)
-	}
+//
+// SetPrgn0ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionensetType) SetPrgn0ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionensetFieldPrgn0raMask)
 }
 
 type RegisterRegionensetFieldPrgn1waEnumType bool
@@ -3006,12 +2910,10 @@ func (r *RegisterRegionensetType) GetPrgn1wa() RegisterRegionensetFieldPrgn1waEn
 }
 
 // SetPrgn1wa Enable write access watch in PREGION[1]
-func (r *RegisterRegionensetType) SetPrgn1wa(value RegisterRegionensetFieldPrgn1waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionensetFieldPrgn1waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionensetFieldPrgn1waMask)
-	}
+//
+// SetPrgn1wa sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionensetType) SetPrgn1wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionensetFieldPrgn1waMask)
 }
 
 type RegisterRegionensetFieldPrgn1raEnumType bool
@@ -3036,12 +2938,10 @@ func (r *RegisterRegionensetType) GetPrgn1ra() RegisterRegionensetFieldPrgn1raEn
 }
 
 // SetPrgn1ra Enable read access watch in PREGION[1]
-func (r *RegisterRegionensetType) SetPrgn1ra(value RegisterRegionensetFieldPrgn1raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionensetFieldPrgn1raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionensetFieldPrgn1raMask)
-	}
+//
+// SetPrgn1ra sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionensetType) SetPrgn1ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionensetFieldPrgn1raMask)
 }
 
 // RegisterRegionenclrType Disable regions watch
@@ -3055,14 +2955,18 @@ func (r *RegisterRegionenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterRegionenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterRegionenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterRegionenclrType) HasBits(mask uint32) bool {
@@ -3091,13 +2995,11 @@ func (r *RegisterRegionenclrType) GetRgn0wa() RegisterRegionenclrFieldRgn0waEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRegionenclrFieldRgn0waMask) != 0
 }
 
-// SetRgn0wa Disable write access watch in region[0]
-func (r *RegisterRegionenclrType) SetRgn0wa(value RegisterRegionenclrFieldRgn0waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionenclrFieldRgn0waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionenclrFieldRgn0waMask)
-	}
+// ClearRgn0wa Disable write access watch in region[0]
+//
+// ClearRgn0wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionenclrType) ClearRgn0wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionenclrFieldRgn0waMask)
 }
 
 type RegisterRegionenclrFieldRgn0raEnumType bool
@@ -3121,13 +3023,11 @@ func (r *RegisterRegionenclrType) GetRgn0ra() RegisterRegionenclrFieldRgn0raEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRegionenclrFieldRgn0raMask) != 0
 }
 
-// SetRgn0ra Disable read access watch in region[0]
-func (r *RegisterRegionenclrType) SetRgn0ra(value RegisterRegionenclrFieldRgn0raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionenclrFieldRgn0raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionenclrFieldRgn0raMask)
-	}
+// ClearRgn0ra Disable read access watch in region[0]
+//
+// ClearRgn0ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionenclrType) ClearRgn0ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionenclrFieldRgn0raMask)
 }
 
 type RegisterRegionenclrFieldRgn1waEnumType bool
@@ -3151,13 +3051,11 @@ func (r *RegisterRegionenclrType) GetRgn1wa() RegisterRegionenclrFieldRgn1waEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRegionenclrFieldRgn1waMask) != 0
 }
 
-// SetRgn1wa Disable write access watch in region[1]
-func (r *RegisterRegionenclrType) SetRgn1wa(value RegisterRegionenclrFieldRgn1waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionenclrFieldRgn1waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionenclrFieldRgn1waMask)
-	}
+// ClearRgn1wa Disable write access watch in region[1]
+//
+// ClearRgn1wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionenclrType) ClearRgn1wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionenclrFieldRgn1waMask)
 }
 
 type RegisterRegionenclrFieldRgn1raEnumType bool
@@ -3181,13 +3079,11 @@ func (r *RegisterRegionenclrType) GetRgn1ra() RegisterRegionenclrFieldRgn1raEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRegionenclrFieldRgn1raMask) != 0
 }
 
-// SetRgn1ra Disable read access watch in region[1]
-func (r *RegisterRegionenclrType) SetRgn1ra(value RegisterRegionenclrFieldRgn1raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionenclrFieldRgn1raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionenclrFieldRgn1raMask)
-	}
+// ClearRgn1ra Disable read access watch in region[1]
+//
+// ClearRgn1ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionenclrType) ClearRgn1ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionenclrFieldRgn1raMask)
 }
 
 type RegisterRegionenclrFieldRgn2waEnumType bool
@@ -3211,13 +3107,11 @@ func (r *RegisterRegionenclrType) GetRgn2wa() RegisterRegionenclrFieldRgn2waEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRegionenclrFieldRgn2waMask) != 0
 }
 
-// SetRgn2wa Disable write access watch in region[2]
-func (r *RegisterRegionenclrType) SetRgn2wa(value RegisterRegionenclrFieldRgn2waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionenclrFieldRgn2waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionenclrFieldRgn2waMask)
-	}
+// ClearRgn2wa Disable write access watch in region[2]
+//
+// ClearRgn2wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionenclrType) ClearRgn2wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionenclrFieldRgn2waMask)
 }
 
 type RegisterRegionenclrFieldRgn2raEnumType bool
@@ -3241,13 +3135,11 @@ func (r *RegisterRegionenclrType) GetRgn2ra() RegisterRegionenclrFieldRgn2raEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRegionenclrFieldRgn2raMask) != 0
 }
 
-// SetRgn2ra Disable read access watch in region[2]
-func (r *RegisterRegionenclrType) SetRgn2ra(value RegisterRegionenclrFieldRgn2raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionenclrFieldRgn2raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionenclrFieldRgn2raMask)
-	}
+// ClearRgn2ra Disable read access watch in region[2]
+//
+// ClearRgn2ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionenclrType) ClearRgn2ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionenclrFieldRgn2raMask)
 }
 
 type RegisterRegionenclrFieldRgn3waEnumType bool
@@ -3271,13 +3163,11 @@ func (r *RegisterRegionenclrType) GetRgn3wa() RegisterRegionenclrFieldRgn3waEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRegionenclrFieldRgn3waMask) != 0
 }
 
-// SetRgn3wa Disable write access watch in region[3]
-func (r *RegisterRegionenclrType) SetRgn3wa(value RegisterRegionenclrFieldRgn3waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionenclrFieldRgn3waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionenclrFieldRgn3waMask)
-	}
+// ClearRgn3wa Disable write access watch in region[3]
+//
+// ClearRgn3wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionenclrType) ClearRgn3wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionenclrFieldRgn3waMask)
 }
 
 type RegisterRegionenclrFieldRgn3raEnumType bool
@@ -3301,13 +3191,11 @@ func (r *RegisterRegionenclrType) GetRgn3ra() RegisterRegionenclrFieldRgn3raEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRegionenclrFieldRgn3raMask) != 0
 }
 
-// SetRgn3ra Disable read access watch in region[3]
-func (r *RegisterRegionenclrType) SetRgn3ra(value RegisterRegionenclrFieldRgn3raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionenclrFieldRgn3raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionenclrFieldRgn3raMask)
-	}
+// ClearRgn3ra Disable read access watch in region[3]
+//
+// ClearRgn3ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionenclrType) ClearRgn3ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionenclrFieldRgn3raMask)
 }
 
 type RegisterRegionenclrFieldPrgn0waEnumType bool
@@ -3331,13 +3219,11 @@ func (r *RegisterRegionenclrType) GetPrgn0wa() RegisterRegionenclrFieldPrgn0waEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRegionenclrFieldPrgn0waMask) != 0
 }
 
-// SetPrgn0wa Disable write access watch in PREGION[0]
-func (r *RegisterRegionenclrType) SetPrgn0wa(value RegisterRegionenclrFieldPrgn0waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionenclrFieldPrgn0waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionenclrFieldPrgn0waMask)
-	}
+// ClearPrgn0wa Disable write access watch in PREGION[0]
+//
+// ClearPrgn0wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionenclrType) ClearPrgn0wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionenclrFieldPrgn0waMask)
 }
 
 type RegisterRegionenclrFieldPrgn0raEnumType bool
@@ -3361,13 +3247,11 @@ func (r *RegisterRegionenclrType) GetPrgn0ra() RegisterRegionenclrFieldPrgn0raEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRegionenclrFieldPrgn0raMask) != 0
 }
 
-// SetPrgn0ra Disable read access watch in PREGION[0]
-func (r *RegisterRegionenclrType) SetPrgn0ra(value RegisterRegionenclrFieldPrgn0raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionenclrFieldPrgn0raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionenclrFieldPrgn0raMask)
-	}
+// ClearPrgn0ra Disable read access watch in PREGION[0]
+//
+// ClearPrgn0ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionenclrType) ClearPrgn0ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionenclrFieldPrgn0raMask)
 }
 
 type RegisterRegionenclrFieldPrgn1waEnumType bool
@@ -3391,13 +3275,11 @@ func (r *RegisterRegionenclrType) GetPrgn1wa() RegisterRegionenclrFieldPrgn1waEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRegionenclrFieldPrgn1waMask) != 0
 }
 
-// SetPrgn1wa Disable write access watch in PREGION[1]
-func (r *RegisterRegionenclrType) SetPrgn1wa(value RegisterRegionenclrFieldPrgn1waEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionenclrFieldPrgn1waMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionenclrFieldPrgn1waMask)
-	}
+// ClearPrgn1wa Disable write access watch in PREGION[1]
+//
+// ClearPrgn1wa clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionenclrType) ClearPrgn1wa() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionenclrFieldPrgn1waMask)
 }
 
 type RegisterRegionenclrFieldPrgn1raEnumType bool
@@ -3421,13 +3303,11 @@ func (r *RegisterRegionenclrType) GetPrgn1ra() RegisterRegionenclrFieldPrgn1raEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRegionenclrFieldPrgn1raMask) != 0
 }
 
-// SetPrgn1ra Disable read access watch in PREGION[1]
-func (r *RegisterRegionenclrType) SetPrgn1ra(value RegisterRegionenclrFieldPrgn1raEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRegionenclrFieldPrgn1raMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRegionenclrFieldPrgn1raMask)
-	}
+// ClearPrgn1ra Disable read access watch in PREGION[1]
+//
+// ClearPrgn1ra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRegionenclrType) ClearPrgn1ra() {
+	volatile.StoreUint32((*uint32)(r), RegisterRegionenclrFieldPrgn1raMask)
 }
 
 // RegisterWaType Description cluster: Write access to region n detected
@@ -3547,14 +3427,18 @@ func (r *RegisterSubstatwaType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSubstatwaType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSubstatwaType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSubstatwaType) HasBits(mask uint32) bool {
@@ -3580,13 +3464,11 @@ func (r *RegisterSubstatwaType) GetSr0() RegisterSubstatwaFieldSr0EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr0Mask) != 0
 }
 
-// SetSr0 Subregion 0 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr0(value RegisterSubstatwaFieldSr0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr0Mask)
-	}
+// ClearSr0 Subregion 0 in region n (write '1' to clear)
+//
+// ClearSr0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr0() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr0Mask)
 }
 
 type RegisterSubstatwaFieldSr1EnumType bool
@@ -3607,13 +3489,11 @@ func (r *RegisterSubstatwaType) GetSr1() RegisterSubstatwaFieldSr1EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr1Mask) != 0
 }
 
-// SetSr1 Subregion 1 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr1(value RegisterSubstatwaFieldSr1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr1Mask)
-	}
+// ClearSr1 Subregion 1 in region n (write '1' to clear)
+//
+// ClearSr1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr1() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr1Mask)
 }
 
 type RegisterSubstatwaFieldSr2EnumType bool
@@ -3634,13 +3514,11 @@ func (r *RegisterSubstatwaType) GetSr2() RegisterSubstatwaFieldSr2EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr2Mask) != 0
 }
 
-// SetSr2 Subregion 2 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr2(value RegisterSubstatwaFieldSr2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr2Mask)
-	}
+// ClearSr2 Subregion 2 in region n (write '1' to clear)
+//
+// ClearSr2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr2() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr2Mask)
 }
 
 type RegisterSubstatwaFieldSr3EnumType bool
@@ -3661,13 +3539,11 @@ func (r *RegisterSubstatwaType) GetSr3() RegisterSubstatwaFieldSr3EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr3Mask) != 0
 }
 
-// SetSr3 Subregion 3 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr3(value RegisterSubstatwaFieldSr3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr3Mask)
-	}
+// ClearSr3 Subregion 3 in region n (write '1' to clear)
+//
+// ClearSr3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr3() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr3Mask)
 }
 
 type RegisterSubstatwaFieldSr4EnumType bool
@@ -3688,13 +3564,11 @@ func (r *RegisterSubstatwaType) GetSr4() RegisterSubstatwaFieldSr4EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr4Mask) != 0
 }
 
-// SetSr4 Subregion 4 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr4(value RegisterSubstatwaFieldSr4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr4Mask)
-	}
+// ClearSr4 Subregion 4 in region n (write '1' to clear)
+//
+// ClearSr4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr4() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr4Mask)
 }
 
 type RegisterSubstatwaFieldSr5EnumType bool
@@ -3715,13 +3589,11 @@ func (r *RegisterSubstatwaType) GetSr5() RegisterSubstatwaFieldSr5EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr5Mask) != 0
 }
 
-// SetSr5 Subregion 5 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr5(value RegisterSubstatwaFieldSr5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr5Mask)
-	}
+// ClearSr5 Subregion 5 in region n (write '1' to clear)
+//
+// ClearSr5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr5() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr5Mask)
 }
 
 type RegisterSubstatwaFieldSr6EnumType bool
@@ -3742,13 +3614,11 @@ func (r *RegisterSubstatwaType) GetSr6() RegisterSubstatwaFieldSr6EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr6Mask) != 0
 }
 
-// SetSr6 Subregion 6 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr6(value RegisterSubstatwaFieldSr6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr6Mask)
-	}
+// ClearSr6 Subregion 6 in region n (write '1' to clear)
+//
+// ClearSr6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr6() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr6Mask)
 }
 
 type RegisterSubstatwaFieldSr7EnumType bool
@@ -3769,13 +3639,11 @@ func (r *RegisterSubstatwaType) GetSr7() RegisterSubstatwaFieldSr7EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr7Mask) != 0
 }
 
-// SetSr7 Subregion 7 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr7(value RegisterSubstatwaFieldSr7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr7Mask)
-	}
+// ClearSr7 Subregion 7 in region n (write '1' to clear)
+//
+// ClearSr7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr7() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr7Mask)
 }
 
 type RegisterSubstatwaFieldSr8EnumType bool
@@ -3796,13 +3664,11 @@ func (r *RegisterSubstatwaType) GetSr8() RegisterSubstatwaFieldSr8EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr8Mask) != 0
 }
 
-// SetSr8 Subregion 8 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr8(value RegisterSubstatwaFieldSr8EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr8Mask)
-	}
+// ClearSr8 Subregion 8 in region n (write '1' to clear)
+//
+// ClearSr8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr8() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr8Mask)
 }
 
 type RegisterSubstatwaFieldSr9EnumType bool
@@ -3823,13 +3689,11 @@ func (r *RegisterSubstatwaType) GetSr9() RegisterSubstatwaFieldSr9EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr9Mask) != 0
 }
 
-// SetSr9 Subregion 9 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr9(value RegisterSubstatwaFieldSr9EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr9Mask)
-	}
+// ClearSr9 Subregion 9 in region n (write '1' to clear)
+//
+// ClearSr9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr9() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr9Mask)
 }
 
 type RegisterSubstatwaFieldSr10EnumType bool
@@ -3850,13 +3714,11 @@ func (r *RegisterSubstatwaType) GetSr10() RegisterSubstatwaFieldSr10EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr10Mask) != 0
 }
 
-// SetSr10 Subregion 10 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr10(value RegisterSubstatwaFieldSr10EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr10Mask)
-	}
+// ClearSr10 Subregion 10 in region n (write '1' to clear)
+//
+// ClearSr10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr10() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr10Mask)
 }
 
 type RegisterSubstatwaFieldSr11EnumType bool
@@ -3877,13 +3739,11 @@ func (r *RegisterSubstatwaType) GetSr11() RegisterSubstatwaFieldSr11EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr11Mask) != 0
 }
 
-// SetSr11 Subregion 11 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr11(value RegisterSubstatwaFieldSr11EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr11Mask)
-	}
+// ClearSr11 Subregion 11 in region n (write '1' to clear)
+//
+// ClearSr11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr11() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr11Mask)
 }
 
 type RegisterSubstatwaFieldSr12EnumType bool
@@ -3904,13 +3764,11 @@ func (r *RegisterSubstatwaType) GetSr12() RegisterSubstatwaFieldSr12EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr12Mask) != 0
 }
 
-// SetSr12 Subregion 12 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr12(value RegisterSubstatwaFieldSr12EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr12Mask)
-	}
+// ClearSr12 Subregion 12 in region n (write '1' to clear)
+//
+// ClearSr12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr12() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr12Mask)
 }
 
 type RegisterSubstatwaFieldSr13EnumType bool
@@ -3931,13 +3789,11 @@ func (r *RegisterSubstatwaType) GetSr13() RegisterSubstatwaFieldSr13EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr13Mask) != 0
 }
 
-// SetSr13 Subregion 13 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr13(value RegisterSubstatwaFieldSr13EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr13Mask)
-	}
+// ClearSr13 Subregion 13 in region n (write '1' to clear)
+//
+// ClearSr13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr13() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr13Mask)
 }
 
 type RegisterSubstatwaFieldSr14EnumType bool
@@ -3958,13 +3814,11 @@ func (r *RegisterSubstatwaType) GetSr14() RegisterSubstatwaFieldSr14EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr14Mask) != 0
 }
 
-// SetSr14 Subregion 14 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr14(value RegisterSubstatwaFieldSr14EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr14Mask)
-	}
+// ClearSr14 Subregion 14 in region n (write '1' to clear)
+//
+// ClearSr14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr14() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr14Mask)
 }
 
 type RegisterSubstatwaFieldSr15EnumType bool
@@ -3985,13 +3839,11 @@ func (r *RegisterSubstatwaType) GetSr15() RegisterSubstatwaFieldSr15EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr15Mask) != 0
 }
 
-// SetSr15 Subregion 15 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr15(value RegisterSubstatwaFieldSr15EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr15Mask)
-	}
+// ClearSr15 Subregion 15 in region n (write '1' to clear)
+//
+// ClearSr15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr15() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr15Mask)
 }
 
 type RegisterSubstatwaFieldSr16EnumType bool
@@ -4012,13 +3864,11 @@ func (r *RegisterSubstatwaType) GetSr16() RegisterSubstatwaFieldSr16EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr16Mask) != 0
 }
 
-// SetSr16 Subregion 16 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr16(value RegisterSubstatwaFieldSr16EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr16Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr16Mask)
-	}
+// ClearSr16 Subregion 16 in region n (write '1' to clear)
+//
+// ClearSr16 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr16() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr16Mask)
 }
 
 type RegisterSubstatwaFieldSr17EnumType bool
@@ -4039,13 +3889,11 @@ func (r *RegisterSubstatwaType) GetSr17() RegisterSubstatwaFieldSr17EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr17Mask) != 0
 }
 
-// SetSr17 Subregion 17 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr17(value RegisterSubstatwaFieldSr17EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr17Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr17Mask)
-	}
+// ClearSr17 Subregion 17 in region n (write '1' to clear)
+//
+// ClearSr17 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr17() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr17Mask)
 }
 
 type RegisterSubstatwaFieldSr18EnumType bool
@@ -4066,13 +3914,11 @@ func (r *RegisterSubstatwaType) GetSr18() RegisterSubstatwaFieldSr18EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr18Mask) != 0
 }
 
-// SetSr18 Subregion 18 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr18(value RegisterSubstatwaFieldSr18EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr18Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr18Mask)
-	}
+// ClearSr18 Subregion 18 in region n (write '1' to clear)
+//
+// ClearSr18 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr18() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr18Mask)
 }
 
 type RegisterSubstatwaFieldSr19EnumType bool
@@ -4093,13 +3939,11 @@ func (r *RegisterSubstatwaType) GetSr19() RegisterSubstatwaFieldSr19EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr19Mask) != 0
 }
 
-// SetSr19 Subregion 19 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr19(value RegisterSubstatwaFieldSr19EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr19Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr19Mask)
-	}
+// ClearSr19 Subregion 19 in region n (write '1' to clear)
+//
+// ClearSr19 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr19() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr19Mask)
 }
 
 type RegisterSubstatwaFieldSr20EnumType bool
@@ -4120,13 +3964,11 @@ func (r *RegisterSubstatwaType) GetSr20() RegisterSubstatwaFieldSr20EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr20Mask) != 0
 }
 
-// SetSr20 Subregion 20 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr20(value RegisterSubstatwaFieldSr20EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr20Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr20Mask)
-	}
+// ClearSr20 Subregion 20 in region n (write '1' to clear)
+//
+// ClearSr20 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr20() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr20Mask)
 }
 
 type RegisterSubstatwaFieldSr21EnumType bool
@@ -4147,13 +3989,11 @@ func (r *RegisterSubstatwaType) GetSr21() RegisterSubstatwaFieldSr21EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr21Mask) != 0
 }
 
-// SetSr21 Subregion 21 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr21(value RegisterSubstatwaFieldSr21EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr21Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr21Mask)
-	}
+// ClearSr21 Subregion 21 in region n (write '1' to clear)
+//
+// ClearSr21 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr21() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr21Mask)
 }
 
 type RegisterSubstatwaFieldSr22EnumType bool
@@ -4174,13 +4014,11 @@ func (r *RegisterSubstatwaType) GetSr22() RegisterSubstatwaFieldSr22EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr22Mask) != 0
 }
 
-// SetSr22 Subregion 22 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr22(value RegisterSubstatwaFieldSr22EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr22Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr22Mask)
-	}
+// ClearSr22 Subregion 22 in region n (write '1' to clear)
+//
+// ClearSr22 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr22() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr22Mask)
 }
 
 type RegisterSubstatwaFieldSr23EnumType bool
@@ -4201,13 +4039,11 @@ func (r *RegisterSubstatwaType) GetSr23() RegisterSubstatwaFieldSr23EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr23Mask) != 0
 }
 
-// SetSr23 Subregion 23 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr23(value RegisterSubstatwaFieldSr23EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr23Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr23Mask)
-	}
+// ClearSr23 Subregion 23 in region n (write '1' to clear)
+//
+// ClearSr23 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr23() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr23Mask)
 }
 
 type RegisterSubstatwaFieldSr24EnumType bool
@@ -4228,13 +4064,11 @@ func (r *RegisterSubstatwaType) GetSr24() RegisterSubstatwaFieldSr24EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr24Mask) != 0
 }
 
-// SetSr24 Subregion 24 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr24(value RegisterSubstatwaFieldSr24EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr24Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr24Mask)
-	}
+// ClearSr24 Subregion 24 in region n (write '1' to clear)
+//
+// ClearSr24 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr24() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr24Mask)
 }
 
 type RegisterSubstatwaFieldSr25EnumType bool
@@ -4255,13 +4089,11 @@ func (r *RegisterSubstatwaType) GetSr25() RegisterSubstatwaFieldSr25EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr25Mask) != 0
 }
 
-// SetSr25 Subregion 25 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr25(value RegisterSubstatwaFieldSr25EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr25Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr25Mask)
-	}
+// ClearSr25 Subregion 25 in region n (write '1' to clear)
+//
+// ClearSr25 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr25() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr25Mask)
 }
 
 type RegisterSubstatwaFieldSr26EnumType bool
@@ -4282,13 +4114,11 @@ func (r *RegisterSubstatwaType) GetSr26() RegisterSubstatwaFieldSr26EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr26Mask) != 0
 }
 
-// SetSr26 Subregion 26 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr26(value RegisterSubstatwaFieldSr26EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr26Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr26Mask)
-	}
+// ClearSr26 Subregion 26 in region n (write '1' to clear)
+//
+// ClearSr26 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr26() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr26Mask)
 }
 
 type RegisterSubstatwaFieldSr27EnumType bool
@@ -4309,13 +4139,11 @@ func (r *RegisterSubstatwaType) GetSr27() RegisterSubstatwaFieldSr27EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr27Mask) != 0
 }
 
-// SetSr27 Subregion 27 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr27(value RegisterSubstatwaFieldSr27EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr27Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr27Mask)
-	}
+// ClearSr27 Subregion 27 in region n (write '1' to clear)
+//
+// ClearSr27 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr27() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr27Mask)
 }
 
 type RegisterSubstatwaFieldSr28EnumType bool
@@ -4336,13 +4164,11 @@ func (r *RegisterSubstatwaType) GetSr28() RegisterSubstatwaFieldSr28EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr28Mask) != 0
 }
 
-// SetSr28 Subregion 28 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr28(value RegisterSubstatwaFieldSr28EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr28Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr28Mask)
-	}
+// ClearSr28 Subregion 28 in region n (write '1' to clear)
+//
+// ClearSr28 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr28() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr28Mask)
 }
 
 type RegisterSubstatwaFieldSr29EnumType bool
@@ -4363,13 +4189,11 @@ func (r *RegisterSubstatwaType) GetSr29() RegisterSubstatwaFieldSr29EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr29Mask) != 0
 }
 
-// SetSr29 Subregion 29 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr29(value RegisterSubstatwaFieldSr29EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr29Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr29Mask)
-	}
+// ClearSr29 Subregion 29 in region n (write '1' to clear)
+//
+// ClearSr29 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr29() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr29Mask)
 }
 
 type RegisterSubstatwaFieldSr30EnumType bool
@@ -4390,13 +4214,11 @@ func (r *RegisterSubstatwaType) GetSr30() RegisterSubstatwaFieldSr30EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr30Mask) != 0
 }
 
-// SetSr30 Subregion 30 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr30(value RegisterSubstatwaFieldSr30EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr30Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr30Mask)
-	}
+// ClearSr30 Subregion 30 in region n (write '1' to clear)
+//
+// ClearSr30 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr30() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr30Mask)
 }
 
 type RegisterSubstatwaFieldSr31EnumType bool
@@ -4417,13 +4239,11 @@ func (r *RegisterSubstatwaType) GetSr31() RegisterSubstatwaFieldSr31EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatwaFieldSr31Mask) != 0
 }
 
-// SetSr31 Subregion 31 in region n (write '1' to clear)
-func (r *RegisterSubstatwaType) SetSr31(value RegisterSubstatwaFieldSr31EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatwaFieldSr31Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatwaFieldSr31Mask)
-	}
+// ClearSr31 Subregion 31 in region n (write '1' to clear)
+//
+// ClearSr31 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatwaType) ClearSr31() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatwaFieldSr31Mask)
 }
 
 // RegisterSubstatraType Description cluster: Source of event/interrupt in region n, read access detected while corresponding subregion was enabled for watching
@@ -4437,14 +4257,18 @@ func (r *RegisterSubstatraType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSubstatraType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSubstatraType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSubstatraType) HasBits(mask uint32) bool {
@@ -4470,13 +4294,11 @@ func (r *RegisterSubstatraType) GetSr0() RegisterSubstatraFieldSr0EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr0Mask) != 0
 }
 
-// SetSr0 Subregion 0 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr0(value RegisterSubstatraFieldSr0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr0Mask)
-	}
+// ClearSr0 Subregion 0 in region n (write '1' to clear)
+//
+// ClearSr0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr0() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr0Mask)
 }
 
 type RegisterSubstatraFieldSr1EnumType bool
@@ -4497,13 +4319,11 @@ func (r *RegisterSubstatraType) GetSr1() RegisterSubstatraFieldSr1EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr1Mask) != 0
 }
 
-// SetSr1 Subregion 1 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr1(value RegisterSubstatraFieldSr1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr1Mask)
-	}
+// ClearSr1 Subregion 1 in region n (write '1' to clear)
+//
+// ClearSr1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr1() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr1Mask)
 }
 
 type RegisterSubstatraFieldSr2EnumType bool
@@ -4524,13 +4344,11 @@ func (r *RegisterSubstatraType) GetSr2() RegisterSubstatraFieldSr2EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr2Mask) != 0
 }
 
-// SetSr2 Subregion 2 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr2(value RegisterSubstatraFieldSr2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr2Mask)
-	}
+// ClearSr2 Subregion 2 in region n (write '1' to clear)
+//
+// ClearSr2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr2() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr2Mask)
 }
 
 type RegisterSubstatraFieldSr3EnumType bool
@@ -4551,13 +4369,11 @@ func (r *RegisterSubstatraType) GetSr3() RegisterSubstatraFieldSr3EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr3Mask) != 0
 }
 
-// SetSr3 Subregion 3 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr3(value RegisterSubstatraFieldSr3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr3Mask)
-	}
+// ClearSr3 Subregion 3 in region n (write '1' to clear)
+//
+// ClearSr3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr3() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr3Mask)
 }
 
 type RegisterSubstatraFieldSr4EnumType bool
@@ -4578,13 +4394,11 @@ func (r *RegisterSubstatraType) GetSr4() RegisterSubstatraFieldSr4EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr4Mask) != 0
 }
 
-// SetSr4 Subregion 4 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr4(value RegisterSubstatraFieldSr4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr4Mask)
-	}
+// ClearSr4 Subregion 4 in region n (write '1' to clear)
+//
+// ClearSr4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr4() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr4Mask)
 }
 
 type RegisterSubstatraFieldSr5EnumType bool
@@ -4605,13 +4419,11 @@ func (r *RegisterSubstatraType) GetSr5() RegisterSubstatraFieldSr5EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr5Mask) != 0
 }
 
-// SetSr5 Subregion 5 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr5(value RegisterSubstatraFieldSr5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr5Mask)
-	}
+// ClearSr5 Subregion 5 in region n (write '1' to clear)
+//
+// ClearSr5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr5() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr5Mask)
 }
 
 type RegisterSubstatraFieldSr6EnumType bool
@@ -4632,13 +4444,11 @@ func (r *RegisterSubstatraType) GetSr6() RegisterSubstatraFieldSr6EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr6Mask) != 0
 }
 
-// SetSr6 Subregion 6 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr6(value RegisterSubstatraFieldSr6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr6Mask)
-	}
+// ClearSr6 Subregion 6 in region n (write '1' to clear)
+//
+// ClearSr6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr6() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr6Mask)
 }
 
 type RegisterSubstatraFieldSr7EnumType bool
@@ -4659,13 +4469,11 @@ func (r *RegisterSubstatraType) GetSr7() RegisterSubstatraFieldSr7EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr7Mask) != 0
 }
 
-// SetSr7 Subregion 7 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr7(value RegisterSubstatraFieldSr7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr7Mask)
-	}
+// ClearSr7 Subregion 7 in region n (write '1' to clear)
+//
+// ClearSr7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr7() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr7Mask)
 }
 
 type RegisterSubstatraFieldSr8EnumType bool
@@ -4686,13 +4494,11 @@ func (r *RegisterSubstatraType) GetSr8() RegisterSubstatraFieldSr8EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr8Mask) != 0
 }
 
-// SetSr8 Subregion 8 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr8(value RegisterSubstatraFieldSr8EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr8Mask)
-	}
+// ClearSr8 Subregion 8 in region n (write '1' to clear)
+//
+// ClearSr8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr8() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr8Mask)
 }
 
 type RegisterSubstatraFieldSr9EnumType bool
@@ -4713,13 +4519,11 @@ func (r *RegisterSubstatraType) GetSr9() RegisterSubstatraFieldSr9EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr9Mask) != 0
 }
 
-// SetSr9 Subregion 9 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr9(value RegisterSubstatraFieldSr9EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr9Mask)
-	}
+// ClearSr9 Subregion 9 in region n (write '1' to clear)
+//
+// ClearSr9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr9() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr9Mask)
 }
 
 type RegisterSubstatraFieldSr10EnumType bool
@@ -4740,13 +4544,11 @@ func (r *RegisterSubstatraType) GetSr10() RegisterSubstatraFieldSr10EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr10Mask) != 0
 }
 
-// SetSr10 Subregion 10 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr10(value RegisterSubstatraFieldSr10EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr10Mask)
-	}
+// ClearSr10 Subregion 10 in region n (write '1' to clear)
+//
+// ClearSr10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr10() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr10Mask)
 }
 
 type RegisterSubstatraFieldSr11EnumType bool
@@ -4767,13 +4569,11 @@ func (r *RegisterSubstatraType) GetSr11() RegisterSubstatraFieldSr11EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr11Mask) != 0
 }
 
-// SetSr11 Subregion 11 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr11(value RegisterSubstatraFieldSr11EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr11Mask)
-	}
+// ClearSr11 Subregion 11 in region n (write '1' to clear)
+//
+// ClearSr11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr11() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr11Mask)
 }
 
 type RegisterSubstatraFieldSr12EnumType bool
@@ -4794,13 +4594,11 @@ func (r *RegisterSubstatraType) GetSr12() RegisterSubstatraFieldSr12EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr12Mask) != 0
 }
 
-// SetSr12 Subregion 12 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr12(value RegisterSubstatraFieldSr12EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr12Mask)
-	}
+// ClearSr12 Subregion 12 in region n (write '1' to clear)
+//
+// ClearSr12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr12() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr12Mask)
 }
 
 type RegisterSubstatraFieldSr13EnumType bool
@@ -4821,13 +4619,11 @@ func (r *RegisterSubstatraType) GetSr13() RegisterSubstatraFieldSr13EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr13Mask) != 0
 }
 
-// SetSr13 Subregion 13 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr13(value RegisterSubstatraFieldSr13EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr13Mask)
-	}
+// ClearSr13 Subregion 13 in region n (write '1' to clear)
+//
+// ClearSr13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr13() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr13Mask)
 }
 
 type RegisterSubstatraFieldSr14EnumType bool
@@ -4848,13 +4644,11 @@ func (r *RegisterSubstatraType) GetSr14() RegisterSubstatraFieldSr14EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr14Mask) != 0
 }
 
-// SetSr14 Subregion 14 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr14(value RegisterSubstatraFieldSr14EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr14Mask)
-	}
+// ClearSr14 Subregion 14 in region n (write '1' to clear)
+//
+// ClearSr14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr14() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr14Mask)
 }
 
 type RegisterSubstatraFieldSr15EnumType bool
@@ -4875,13 +4669,11 @@ func (r *RegisterSubstatraType) GetSr15() RegisterSubstatraFieldSr15EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr15Mask) != 0
 }
 
-// SetSr15 Subregion 15 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr15(value RegisterSubstatraFieldSr15EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr15Mask)
-	}
+// ClearSr15 Subregion 15 in region n (write '1' to clear)
+//
+// ClearSr15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr15() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr15Mask)
 }
 
 type RegisterSubstatraFieldSr16EnumType bool
@@ -4902,13 +4694,11 @@ func (r *RegisterSubstatraType) GetSr16() RegisterSubstatraFieldSr16EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr16Mask) != 0
 }
 
-// SetSr16 Subregion 16 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr16(value RegisterSubstatraFieldSr16EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr16Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr16Mask)
-	}
+// ClearSr16 Subregion 16 in region n (write '1' to clear)
+//
+// ClearSr16 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr16() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr16Mask)
 }
 
 type RegisterSubstatraFieldSr17EnumType bool
@@ -4929,13 +4719,11 @@ func (r *RegisterSubstatraType) GetSr17() RegisterSubstatraFieldSr17EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr17Mask) != 0
 }
 
-// SetSr17 Subregion 17 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr17(value RegisterSubstatraFieldSr17EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr17Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr17Mask)
-	}
+// ClearSr17 Subregion 17 in region n (write '1' to clear)
+//
+// ClearSr17 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr17() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr17Mask)
 }
 
 type RegisterSubstatraFieldSr18EnumType bool
@@ -4956,13 +4744,11 @@ func (r *RegisterSubstatraType) GetSr18() RegisterSubstatraFieldSr18EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr18Mask) != 0
 }
 
-// SetSr18 Subregion 18 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr18(value RegisterSubstatraFieldSr18EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr18Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr18Mask)
-	}
+// ClearSr18 Subregion 18 in region n (write '1' to clear)
+//
+// ClearSr18 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr18() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr18Mask)
 }
 
 type RegisterSubstatraFieldSr19EnumType bool
@@ -4983,13 +4769,11 @@ func (r *RegisterSubstatraType) GetSr19() RegisterSubstatraFieldSr19EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr19Mask) != 0
 }
 
-// SetSr19 Subregion 19 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr19(value RegisterSubstatraFieldSr19EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr19Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr19Mask)
-	}
+// ClearSr19 Subregion 19 in region n (write '1' to clear)
+//
+// ClearSr19 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr19() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr19Mask)
 }
 
 type RegisterSubstatraFieldSr20EnumType bool
@@ -5010,13 +4794,11 @@ func (r *RegisterSubstatraType) GetSr20() RegisterSubstatraFieldSr20EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr20Mask) != 0
 }
 
-// SetSr20 Subregion 20 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr20(value RegisterSubstatraFieldSr20EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr20Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr20Mask)
-	}
+// ClearSr20 Subregion 20 in region n (write '1' to clear)
+//
+// ClearSr20 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr20() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr20Mask)
 }
 
 type RegisterSubstatraFieldSr21EnumType bool
@@ -5037,13 +4819,11 @@ func (r *RegisterSubstatraType) GetSr21() RegisterSubstatraFieldSr21EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr21Mask) != 0
 }
 
-// SetSr21 Subregion 21 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr21(value RegisterSubstatraFieldSr21EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr21Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr21Mask)
-	}
+// ClearSr21 Subregion 21 in region n (write '1' to clear)
+//
+// ClearSr21 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr21() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr21Mask)
 }
 
 type RegisterSubstatraFieldSr22EnumType bool
@@ -5064,13 +4844,11 @@ func (r *RegisterSubstatraType) GetSr22() RegisterSubstatraFieldSr22EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr22Mask) != 0
 }
 
-// SetSr22 Subregion 22 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr22(value RegisterSubstatraFieldSr22EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr22Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr22Mask)
-	}
+// ClearSr22 Subregion 22 in region n (write '1' to clear)
+//
+// ClearSr22 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr22() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr22Mask)
 }
 
 type RegisterSubstatraFieldSr23EnumType bool
@@ -5091,13 +4869,11 @@ func (r *RegisterSubstatraType) GetSr23() RegisterSubstatraFieldSr23EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr23Mask) != 0
 }
 
-// SetSr23 Subregion 23 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr23(value RegisterSubstatraFieldSr23EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr23Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr23Mask)
-	}
+// ClearSr23 Subregion 23 in region n (write '1' to clear)
+//
+// ClearSr23 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr23() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr23Mask)
 }
 
 type RegisterSubstatraFieldSr24EnumType bool
@@ -5118,13 +4894,11 @@ func (r *RegisterSubstatraType) GetSr24() RegisterSubstatraFieldSr24EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr24Mask) != 0
 }
 
-// SetSr24 Subregion 24 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr24(value RegisterSubstatraFieldSr24EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr24Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr24Mask)
-	}
+// ClearSr24 Subregion 24 in region n (write '1' to clear)
+//
+// ClearSr24 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr24() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr24Mask)
 }
 
 type RegisterSubstatraFieldSr25EnumType bool
@@ -5145,13 +4919,11 @@ func (r *RegisterSubstatraType) GetSr25() RegisterSubstatraFieldSr25EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr25Mask) != 0
 }
 
-// SetSr25 Subregion 25 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr25(value RegisterSubstatraFieldSr25EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr25Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr25Mask)
-	}
+// ClearSr25 Subregion 25 in region n (write '1' to clear)
+//
+// ClearSr25 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr25() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr25Mask)
 }
 
 type RegisterSubstatraFieldSr26EnumType bool
@@ -5172,13 +4944,11 @@ func (r *RegisterSubstatraType) GetSr26() RegisterSubstatraFieldSr26EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr26Mask) != 0
 }
 
-// SetSr26 Subregion 26 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr26(value RegisterSubstatraFieldSr26EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr26Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr26Mask)
-	}
+// ClearSr26 Subregion 26 in region n (write '1' to clear)
+//
+// ClearSr26 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr26() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr26Mask)
 }
 
 type RegisterSubstatraFieldSr27EnumType bool
@@ -5199,13 +4969,11 @@ func (r *RegisterSubstatraType) GetSr27() RegisterSubstatraFieldSr27EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr27Mask) != 0
 }
 
-// SetSr27 Subregion 27 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr27(value RegisterSubstatraFieldSr27EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr27Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr27Mask)
-	}
+// ClearSr27 Subregion 27 in region n (write '1' to clear)
+//
+// ClearSr27 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr27() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr27Mask)
 }
 
 type RegisterSubstatraFieldSr28EnumType bool
@@ -5226,13 +4994,11 @@ func (r *RegisterSubstatraType) GetSr28() RegisterSubstatraFieldSr28EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr28Mask) != 0
 }
 
-// SetSr28 Subregion 28 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr28(value RegisterSubstatraFieldSr28EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr28Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr28Mask)
-	}
+// ClearSr28 Subregion 28 in region n (write '1' to clear)
+//
+// ClearSr28 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr28() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr28Mask)
 }
 
 type RegisterSubstatraFieldSr29EnumType bool
@@ -5253,13 +5019,11 @@ func (r *RegisterSubstatraType) GetSr29() RegisterSubstatraFieldSr29EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr29Mask) != 0
 }
 
-// SetSr29 Subregion 29 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr29(value RegisterSubstatraFieldSr29EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr29Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr29Mask)
-	}
+// ClearSr29 Subregion 29 in region n (write '1' to clear)
+//
+// ClearSr29 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr29() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr29Mask)
 }
 
 type RegisterSubstatraFieldSr30EnumType bool
@@ -5280,13 +5044,11 @@ func (r *RegisterSubstatraType) GetSr30() RegisterSubstatraFieldSr30EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr30Mask) != 0
 }
 
-// SetSr30 Subregion 30 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr30(value RegisterSubstatraFieldSr30EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr30Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr30Mask)
-	}
+// ClearSr30 Subregion 30 in region n (write '1' to clear)
+//
+// ClearSr30 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr30() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr30Mask)
 }
 
 type RegisterSubstatraFieldSr31EnumType bool
@@ -5307,13 +5069,11 @@ func (r *RegisterSubstatraType) GetSr31() RegisterSubstatraFieldSr31EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSubstatraFieldSr31Mask) != 0
 }
 
-// SetSr31 Subregion 31 in region n (write '1' to clear)
-func (r *RegisterSubstatraType) SetSr31(value RegisterSubstatraFieldSr31EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSubstatraFieldSr31Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSubstatraFieldSr31Mask)
-	}
+// ClearSr31 Subregion 31 in region n (write '1' to clear)
+//
+// ClearSr31 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSubstatraType) ClearSr31() {
+	volatile.StoreUint32((*uint32)(r), RegisterSubstatraFieldSr31Mask)
 }
 
 // RegisterRegionstartType Description cluster: Start address for region n

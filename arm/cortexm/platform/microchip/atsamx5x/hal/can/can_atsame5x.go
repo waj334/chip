@@ -529,9 +529,9 @@ func (c CAN) _onNewMessage(fifo FIFO) {
 		st.onNewMessage(fifo)
 	}
 	if fifo == FIFO0 {
-		mod.Ir.SetRf0n(true)
+		mod.Ir.ClearRf0n()
 	} else {
-		mod.Ir.SetRf1n(true)
+		mod.Ir.ClearRf1n()
 	}
 }
 
@@ -542,9 +542,9 @@ func (c CAN) _onMessageLost(fifo FIFO) {
 		st.onMessageLost(fifo)
 	}
 	if fifo == FIFO0 {
-		mod.Ir.SetRf0l(true)
+		mod.Ir.ClearRf0l()
 	} else {
-		mod.Ir.SetRf1l(true)
+		mod.Ir.ClearRf1l()
 	}
 }
 
@@ -555,10 +555,10 @@ func (c CAN) _onProtocolError() {
 		st.onProtocolError()
 	}
 	if mod.Ir.GetPed() {
-		mod.Ir.SetPed(true)
+		mod.Ir.ClearPed()
 	}
 	if mod.Ir.GetPea() {
-		mod.Ir.SetPea(true)
+		mod.Ir.ClearPea()
 	}
 }
 

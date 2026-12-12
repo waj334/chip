@@ -6,7 +6,7 @@ include "base.td"
 def ADCPeripheral : PeripheralType<"ADC", "Analog Digital Converter"> {
   let registers = [
     Register<"CTRLA", 0x0, 16, [
-      Field<"SWRST", 0, 1, ReadWrite, "Software Reset">,
+      Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"DUALSEL", 3, 2, ReadWrite, "Dual Mode Trigger Selection", [ Enum<"BOTH", 0, "Start event or software trigger will start a conversion on both ADCs">, Enum<"INTERLEAVE", 1, "START event or software trigger will alternatingly start a conversion on ADC0 and ADC1"> ]>,
       Field<"SLAVEEN", 5, 1, ReadWrite, "Slave Enable">,
@@ -69,19 +69,19 @@ def ADCPeripheral : PeripheralType<"ADC", "Analog Digital Converter"> {
       Field<"START", 1, 1, ReadWrite, "Start ADC Conversion">,
     ], "Software Trigger">,
     Register<"INTENCLR", 0x2c, 8, [
-      Field<"RESRDY", 0, 1, ReadWrite, "Result Ready Interrupt Disable">,
-      Field<"OVERRUN", 1, 1, ReadWrite, "Overrun Interrupt Disable">,
-      Field<"WINMON", 2, 1, ReadWrite, "Window Monitor Interrupt Disable">,
+      Field<"RESRDY", 0, 1, ReadWriteOneToClear, "Result Ready Interrupt Disable">,
+      Field<"OVERRUN", 1, 1, ReadWriteOneToClear, "Overrun Interrupt Disable">,
+      Field<"WINMON", 2, 1, ReadWriteOneToClear, "Window Monitor Interrupt Disable">,
     ], "Interrupt Enable Clear">,
     Register<"INTENSET", 0x2d, 8, [
-      Field<"RESRDY", 0, 1, ReadWrite, "Result Ready Interrupt Enable">,
-      Field<"OVERRUN", 1, 1, ReadWrite, "Overrun Interrupt Enable">,
-      Field<"WINMON", 2, 1, ReadWrite, "Window Monitor Interrupt Enable">,
+      Field<"RESRDY", 0, 1, ReadWriteOneToSet, "Result Ready Interrupt Enable">,
+      Field<"OVERRUN", 1, 1, ReadWriteOneToSet, "Overrun Interrupt Enable">,
+      Field<"WINMON", 2, 1, ReadWriteOneToSet, "Window Monitor Interrupt Enable">,
     ], "Interrupt Enable Set">,
     Register<"INTFLAG", 0x2e, 8, [
-      Field<"RESRDY", 0, 1, ReadWrite, "Result Ready Interrupt Flag">,
-      Field<"OVERRUN", 1, 1, ReadWrite, "Overrun Interrupt Flag">,
-      Field<"WINMON", 2, 1, ReadWrite, "Window Monitor Interrupt Flag">,
+      Field<"RESRDY", 0, 1, ReadWriteOneToClear, "Result Ready Interrupt Flag">,
+      Field<"OVERRUN", 1, 1, ReadWriteOneToClear, "Overrun Interrupt Flag">,
+      Field<"WINMON", 2, 1, ReadWriteOneToClear, "Window Monitor Interrupt Flag">,
     ], "Interrupt Flag Status and Clear">,
     Register<"STATUS", 0x2f, 8, [
       Field<"ADCBUSY", 0, 1, ReadOnly, "ADC Busy Status">,

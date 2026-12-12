@@ -19,7 +19,7 @@ def AESPeripheral : PeripheralType<"AES", "AES (Advanced Encryption Standard) Ac
       Field<"MODE", 0, 3, ReadWrite, "Defines the key length and the encryption/decryption of the AES accelerator.">,
     ], "AES Mode register">,
     Register<"TRIGGER", 0x48, 32, [
-      Field<"TRIGGER", 0, 1, Write, "Set this bit to 1 to start AES calculation.">,
+      Field<"TRIGGER", 0, 1, WriteOneToSet, "Set this bit to 1 to start AES calculation.">,
     ], "AES trigger register">,
     Register<"STATE", 0x4c, 32, [
       Field<"STATE", 0, 2, Read, "Stores the working status of the AES accelerator. For typical AES, 0: idle, 1: busy. For DMA-AES, 0: idle, 1: busy, 2: calculation_done.">,
@@ -51,10 +51,10 @@ def AESPeripheral : PeripheralType<"AES", "AES (Advanced Encryption Standard) Ac
       Field<"REMAINDER_BIT_NUM", 0, 7, ReadWrite, "Those bits stores the number of remainder bit.">,
     ], "AES remainder bit number register">,
     Register<"CONTINUE", 0xa8, 32, [
-      Field<"CONTINUE", 0, 1, Write, "Set this bit to 1 to continue GCM operation.">,
+      Field<"CONTINUE", 0, 1, WriteOneToSet, "Set this bit to 1 to continue GCM operation.">,
     ], "AES continue register">,
     Register<"INT_CLR", 0xac, 32, [
-      Field<"INT_CLEAR", 0, 1, Write, "Set this bit to 1 to clear AES interrupt.">,
+      Field<"INT_CLEAR", 0, 1, WriteOneToClear, "Set this bit to 1 to clear AES interrupt.">,
     ], "AES Interrupt clear register">,
     Register<"INT_ENA", 0xb0, 32, [
       Field<"INT_ENA", 0, 1, ReadWrite, "Set this bit to 1 to enable AES interrupt and 0 to disable interrupt. This field is only effective for DMA-AES operation.">,
@@ -63,7 +63,7 @@ def AESPeripheral : PeripheralType<"AES", "AES (Advanced Encryption Standard) Ac
       Field<"DATE", 0, 30, ReadWrite, "This bits stores the version information of AES.">,
     ], "AES version control register">,
     Register<"DMA_EXIT", 0xb8, 32, [
-      Field<"DMA_EXIT", 0, 1, Write, "Set this bit to 1 to exit AES operation. This field is only effective for DMA-AES operation.">,
+      Field<"DMA_EXIT", 0, 1, WriteOneToSet, "Set this bit to 1 to exit AES operation. This field is only effective for DMA-AES operation.">,
     ], "AES-DMA exit config">,
   ];
 }

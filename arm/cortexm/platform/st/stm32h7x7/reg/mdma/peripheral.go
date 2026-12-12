@@ -736,14 +736,18 @@ func (r *RegisterMdmac0ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac0ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac0ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac0ifcrType) HasBits(mask uint32) bool {
@@ -756,18 +760,11 @@ const (
 	RegisterMdmac0ifcrFieldCteif0Mask  = 0x1
 )
 
-// GetCteif0 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac0ifcrType) GetCteif0() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac0ifcrFieldCteif0Mask) != 0
-}
-
-// SetCteif0 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac0ifcrType) SetCteif0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0ifcrFieldCteif0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0ifcrFieldCteif0Mask)
-	}
+// ClearCteif0 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac0ifcrType) ClearCteif0() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac0ifcrFieldCteif0Mask)
 }
 
 const (
@@ -775,18 +772,11 @@ const (
 	RegisterMdmac0ifcrFieldCctcif0Mask  = 0x2
 )
 
-// GetCctcif0 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac0ifcrType) GetCctcif0() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac0ifcrFieldCctcif0Mask) != 0
-}
-
-// SetCctcif0 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac0ifcrType) SetCctcif0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0ifcrFieldCctcif0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0ifcrFieldCctcif0Mask)
-	}
+// ClearCctcif0 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac0ifcrType) ClearCctcif0() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac0ifcrFieldCctcif0Mask)
 }
 
 const (
@@ -794,18 +784,11 @@ const (
 	RegisterMdmac0ifcrFieldCbrtif0Mask  = 0x4
 )
 
-// GetCbrtif0 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac0ifcrType) GetCbrtif0() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac0ifcrFieldCbrtif0Mask) != 0
-}
-
-// SetCbrtif0 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac0ifcrType) SetCbrtif0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0ifcrFieldCbrtif0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0ifcrFieldCbrtif0Mask)
-	}
+// ClearCbrtif0 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac0ifcrType) ClearCbrtif0() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac0ifcrFieldCbrtif0Mask)
 }
 
 const (
@@ -813,18 +796,11 @@ const (
 	RegisterMdmac0ifcrFieldCbtif0Mask  = 0x8
 )
 
-// GetCbtif0 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac0ifcrType) GetCbtif0() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac0ifcrFieldCbtif0Mask) != 0
-}
-
-// SetCbtif0 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac0ifcrType) SetCbtif0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0ifcrFieldCbtif0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0ifcrFieldCbtif0Mask)
-	}
+// ClearCbtif0 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac0ifcrType) ClearCbtif0() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac0ifcrFieldCbtif0Mask)
 }
 
 const (
@@ -832,18 +808,11 @@ const (
 	RegisterMdmac0ifcrFieldCltcif0Mask  = 0x10
 )
 
-// GetCltcif0 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac0ifcrType) GetCltcif0() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac0ifcrFieldCltcif0Mask) != 0
-}
-
-// SetCltcif0 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac0ifcrType) SetCltcif0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0ifcrFieldCltcif0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0ifcrFieldCltcif0Mask)
-	}
+// ClearCltcif0 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac0ifcrType) ClearCltcif0() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac0ifcrFieldCltcif0Mask)
 }
 
 // RegisterMdmac0esrType MDMA Channel x error status register
@@ -993,14 +962,18 @@ func (r *RegisterMdmac0crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac0crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac0crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac0crType) HasBits(mask uint32) bool {
@@ -1021,9 +994,9 @@ func (r *RegisterMdmac0crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac0crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac0crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac0crFieldEnMask)
 	}
 }
 
@@ -1040,9 +1013,9 @@ func (r *RegisterMdmac0crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac0crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac0crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac0crFieldTeieMask)
 	}
 }
 
@@ -1059,9 +1032,9 @@ func (r *RegisterMdmac0crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac0crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac0crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac0crFieldCtcieMask)
 	}
 }
 
@@ -1078,9 +1051,9 @@ func (r *RegisterMdmac0crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac0crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac0crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac0crFieldBrtieMask)
 	}
 }
 
@@ -1097,9 +1070,9 @@ func (r *RegisterMdmac0crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac0crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac0crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac0crFieldBtieMask)
 	}
 }
 
@@ -1116,9 +1089,9 @@ func (r *RegisterMdmac0crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac0crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac0crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac0crFieldTcieMask)
 	}
 }
 
@@ -1134,7 +1107,7 @@ func (r *RegisterMdmac0crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac0crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0crFieldPlMask)|(uint32(value)<<RegisterMdmac0crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac0crFieldPlShift))
 }
 
 const (
@@ -1150,9 +1123,9 @@ func (r *RegisterMdmac0crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac0crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac0crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac0crFieldBexMask)
 	}
 }
 
@@ -1169,9 +1142,9 @@ func (r *RegisterMdmac0crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac0crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac0crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac0crFieldHexMask)
 	}
 }
 
@@ -1188,9 +1161,9 @@ func (r *RegisterMdmac0crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac0crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac0crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac0crFieldWexMask)
 	}
 }
 
@@ -1200,12 +1173,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac0crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac0crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac0crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac0crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac0crFieldSwrqMask)
 }
 
 // RegisterMdmac0tcrType This register is used to configure the concerned channel.
@@ -2041,14 +2012,18 @@ func (r *RegisterMdmac1ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac1ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac1ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac1ifcrType) HasBits(mask uint32) bool {
@@ -2061,18 +2036,11 @@ const (
 	RegisterMdmac1ifcrFieldCteif1Mask  = 0x1
 )
 
-// GetCteif1 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac1ifcrType) GetCteif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac1ifcrFieldCteif1Mask) != 0
-}
-
-// SetCteif1 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac1ifcrType) SetCteif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1ifcrFieldCteif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1ifcrFieldCteif1Mask)
-	}
+// ClearCteif1 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac1ifcrType) ClearCteif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac1ifcrFieldCteif1Mask)
 }
 
 const (
@@ -2080,18 +2048,11 @@ const (
 	RegisterMdmac1ifcrFieldCctcif1Mask  = 0x2
 )
 
-// GetCctcif1 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac1ifcrType) GetCctcif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac1ifcrFieldCctcif1Mask) != 0
-}
-
-// SetCctcif1 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac1ifcrType) SetCctcif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1ifcrFieldCctcif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1ifcrFieldCctcif1Mask)
-	}
+// ClearCctcif1 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac1ifcrType) ClearCctcif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac1ifcrFieldCctcif1Mask)
 }
 
 const (
@@ -2099,18 +2060,11 @@ const (
 	RegisterMdmac1ifcrFieldCbrtif1Mask  = 0x4
 )
 
-// GetCbrtif1 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac1ifcrType) GetCbrtif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac1ifcrFieldCbrtif1Mask) != 0
-}
-
-// SetCbrtif1 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac1ifcrType) SetCbrtif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1ifcrFieldCbrtif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1ifcrFieldCbrtif1Mask)
-	}
+// ClearCbrtif1 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac1ifcrType) ClearCbrtif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac1ifcrFieldCbrtif1Mask)
 }
 
 const (
@@ -2118,18 +2072,11 @@ const (
 	RegisterMdmac1ifcrFieldCbtif1Mask  = 0x8
 )
 
-// GetCbtif1 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac1ifcrType) GetCbtif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac1ifcrFieldCbtif1Mask) != 0
-}
-
-// SetCbtif1 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac1ifcrType) SetCbtif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1ifcrFieldCbtif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1ifcrFieldCbtif1Mask)
-	}
+// ClearCbtif1 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac1ifcrType) ClearCbtif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac1ifcrFieldCbtif1Mask)
 }
 
 const (
@@ -2137,18 +2084,11 @@ const (
 	RegisterMdmac1ifcrFieldCltcif1Mask  = 0x10
 )
 
-// GetCltcif1 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac1ifcrType) GetCltcif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac1ifcrFieldCltcif1Mask) != 0
-}
-
-// SetCltcif1 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac1ifcrType) SetCltcif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1ifcrFieldCltcif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1ifcrFieldCltcif1Mask)
-	}
+// ClearCltcif1 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac1ifcrType) ClearCltcif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac1ifcrFieldCltcif1Mask)
 }
 
 // RegisterMdmac1esrType MDMA Channel x error status register
@@ -2298,14 +2238,18 @@ func (r *RegisterMdmac1crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac1crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac1crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac1crType) HasBits(mask uint32) bool {
@@ -2326,9 +2270,9 @@ func (r *RegisterMdmac1crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac1crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac1crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac1crFieldEnMask)
 	}
 }
 
@@ -2345,9 +2289,9 @@ func (r *RegisterMdmac1crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac1crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac1crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac1crFieldTeieMask)
 	}
 }
 
@@ -2364,9 +2308,9 @@ func (r *RegisterMdmac1crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac1crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac1crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac1crFieldCtcieMask)
 	}
 }
 
@@ -2383,9 +2327,9 @@ func (r *RegisterMdmac1crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac1crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac1crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac1crFieldBrtieMask)
 	}
 }
 
@@ -2402,9 +2346,9 @@ func (r *RegisterMdmac1crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac1crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac1crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac1crFieldBtieMask)
 	}
 }
 
@@ -2421,9 +2365,9 @@ func (r *RegisterMdmac1crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac1crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac1crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac1crFieldTcieMask)
 	}
 }
 
@@ -2439,7 +2383,7 @@ func (r *RegisterMdmac1crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac1crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1crFieldPlMask)|(uint32(value)<<RegisterMdmac1crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac1crFieldPlShift))
 }
 
 const (
@@ -2455,9 +2399,9 @@ func (r *RegisterMdmac1crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac1crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac1crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac1crFieldBexMask)
 	}
 }
 
@@ -2474,9 +2418,9 @@ func (r *RegisterMdmac1crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac1crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac1crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac1crFieldHexMask)
 	}
 }
 
@@ -2493,9 +2437,9 @@ func (r *RegisterMdmac1crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac1crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac1crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac1crFieldWexMask)
 	}
 }
 
@@ -2505,12 +2449,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac1crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac1crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac1crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac1crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac1crFieldSwrqMask)
 }
 
 // RegisterMdmac1tcrType This register is used to configure the concerned channel.
@@ -3346,14 +3288,18 @@ func (r *RegisterMdmac2ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac2ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac2ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac2ifcrType) HasBits(mask uint32) bool {
@@ -3366,18 +3312,11 @@ const (
 	RegisterMdmac2ifcrFieldCteif2Mask  = 0x1
 )
 
-// GetCteif2 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac2ifcrType) GetCteif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac2ifcrFieldCteif2Mask) != 0
-}
-
-// SetCteif2 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac2ifcrType) SetCteif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2ifcrFieldCteif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2ifcrFieldCteif2Mask)
-	}
+// ClearCteif2 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac2ifcrType) ClearCteif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac2ifcrFieldCteif2Mask)
 }
 
 const (
@@ -3385,18 +3324,11 @@ const (
 	RegisterMdmac2ifcrFieldCctcif2Mask  = 0x2
 )
 
-// GetCctcif2 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac2ifcrType) GetCctcif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac2ifcrFieldCctcif2Mask) != 0
-}
-
-// SetCctcif2 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac2ifcrType) SetCctcif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2ifcrFieldCctcif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2ifcrFieldCctcif2Mask)
-	}
+// ClearCctcif2 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac2ifcrType) ClearCctcif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac2ifcrFieldCctcif2Mask)
 }
 
 const (
@@ -3404,18 +3336,11 @@ const (
 	RegisterMdmac2ifcrFieldCbrtif2Mask  = 0x4
 )
 
-// GetCbrtif2 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac2ifcrType) GetCbrtif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac2ifcrFieldCbrtif2Mask) != 0
-}
-
-// SetCbrtif2 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac2ifcrType) SetCbrtif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2ifcrFieldCbrtif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2ifcrFieldCbrtif2Mask)
-	}
+// ClearCbrtif2 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac2ifcrType) ClearCbrtif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac2ifcrFieldCbrtif2Mask)
 }
 
 const (
@@ -3423,18 +3348,11 @@ const (
 	RegisterMdmac2ifcrFieldCbtif2Mask  = 0x8
 )
 
-// GetCbtif2 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac2ifcrType) GetCbtif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac2ifcrFieldCbtif2Mask) != 0
-}
-
-// SetCbtif2 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac2ifcrType) SetCbtif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2ifcrFieldCbtif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2ifcrFieldCbtif2Mask)
-	}
+// ClearCbtif2 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac2ifcrType) ClearCbtif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac2ifcrFieldCbtif2Mask)
 }
 
 const (
@@ -3442,18 +3360,11 @@ const (
 	RegisterMdmac2ifcrFieldCltcif2Mask  = 0x10
 )
 
-// GetCltcif2 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac2ifcrType) GetCltcif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac2ifcrFieldCltcif2Mask) != 0
-}
-
-// SetCltcif2 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac2ifcrType) SetCltcif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2ifcrFieldCltcif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2ifcrFieldCltcif2Mask)
-	}
+// ClearCltcif2 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac2ifcrType) ClearCltcif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac2ifcrFieldCltcif2Mask)
 }
 
 // RegisterMdmac2esrType MDMA Channel x error status register
@@ -3603,14 +3514,18 @@ func (r *RegisterMdmac2crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac2crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac2crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac2crType) HasBits(mask uint32) bool {
@@ -3631,9 +3546,9 @@ func (r *RegisterMdmac2crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac2crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac2crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac2crFieldEnMask)
 	}
 }
 
@@ -3650,9 +3565,9 @@ func (r *RegisterMdmac2crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac2crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac2crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac2crFieldTeieMask)
 	}
 }
 
@@ -3669,9 +3584,9 @@ func (r *RegisterMdmac2crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac2crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac2crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac2crFieldCtcieMask)
 	}
 }
 
@@ -3688,9 +3603,9 @@ func (r *RegisterMdmac2crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac2crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac2crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac2crFieldBrtieMask)
 	}
 }
 
@@ -3707,9 +3622,9 @@ func (r *RegisterMdmac2crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac2crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac2crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac2crFieldBtieMask)
 	}
 }
 
@@ -3726,9 +3641,9 @@ func (r *RegisterMdmac2crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac2crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac2crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac2crFieldTcieMask)
 	}
 }
 
@@ -3744,7 +3659,7 @@ func (r *RegisterMdmac2crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac2crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2crFieldPlMask)|(uint32(value)<<RegisterMdmac2crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac2crFieldPlShift))
 }
 
 const (
@@ -3760,9 +3675,9 @@ func (r *RegisterMdmac2crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac2crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac2crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac2crFieldBexMask)
 	}
 }
 
@@ -3779,9 +3694,9 @@ func (r *RegisterMdmac2crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac2crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac2crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac2crFieldHexMask)
 	}
 }
 
@@ -3798,9 +3713,9 @@ func (r *RegisterMdmac2crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac2crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac2crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac2crFieldWexMask)
 	}
 }
 
@@ -3810,12 +3725,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac2crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac2crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac2crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac2crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac2crFieldSwrqMask)
 }
 
 // RegisterMdmac2tcrType This register is used to configure the concerned channel.
@@ -4651,14 +4564,18 @@ func (r *RegisterMdmac3ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac3ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac3ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac3ifcrType) HasBits(mask uint32) bool {
@@ -4671,18 +4588,11 @@ const (
 	RegisterMdmac3ifcrFieldCteif3Mask  = 0x1
 )
 
-// GetCteif3 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac3ifcrType) GetCteif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac3ifcrFieldCteif3Mask) != 0
-}
-
-// SetCteif3 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac3ifcrType) SetCteif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3ifcrFieldCteif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3ifcrFieldCteif3Mask)
-	}
+// ClearCteif3 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac3ifcrType) ClearCteif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac3ifcrFieldCteif3Mask)
 }
 
 const (
@@ -4690,18 +4600,11 @@ const (
 	RegisterMdmac3ifcrFieldCctcif3Mask  = 0x2
 )
 
-// GetCctcif3 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac3ifcrType) GetCctcif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac3ifcrFieldCctcif3Mask) != 0
-}
-
-// SetCctcif3 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac3ifcrType) SetCctcif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3ifcrFieldCctcif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3ifcrFieldCctcif3Mask)
-	}
+// ClearCctcif3 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac3ifcrType) ClearCctcif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac3ifcrFieldCctcif3Mask)
 }
 
 const (
@@ -4709,18 +4612,11 @@ const (
 	RegisterMdmac3ifcrFieldCbrtif3Mask  = 0x4
 )
 
-// GetCbrtif3 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac3ifcrType) GetCbrtif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac3ifcrFieldCbrtif3Mask) != 0
-}
-
-// SetCbrtif3 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac3ifcrType) SetCbrtif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3ifcrFieldCbrtif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3ifcrFieldCbrtif3Mask)
-	}
+// ClearCbrtif3 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac3ifcrType) ClearCbrtif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac3ifcrFieldCbrtif3Mask)
 }
 
 const (
@@ -4728,18 +4624,11 @@ const (
 	RegisterMdmac3ifcrFieldCbtif3Mask  = 0x8
 )
 
-// GetCbtif3 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac3ifcrType) GetCbtif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac3ifcrFieldCbtif3Mask) != 0
-}
-
-// SetCbtif3 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac3ifcrType) SetCbtif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3ifcrFieldCbtif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3ifcrFieldCbtif3Mask)
-	}
+// ClearCbtif3 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac3ifcrType) ClearCbtif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac3ifcrFieldCbtif3Mask)
 }
 
 const (
@@ -4747,18 +4636,11 @@ const (
 	RegisterMdmac3ifcrFieldCltcif3Mask  = 0x10
 )
 
-// GetCltcif3 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac3ifcrType) GetCltcif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac3ifcrFieldCltcif3Mask) != 0
-}
-
-// SetCltcif3 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac3ifcrType) SetCltcif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3ifcrFieldCltcif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3ifcrFieldCltcif3Mask)
-	}
+// ClearCltcif3 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac3ifcrType) ClearCltcif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac3ifcrFieldCltcif3Mask)
 }
 
 // RegisterMdmac3esrType MDMA Channel x error status register
@@ -4908,14 +4790,18 @@ func (r *RegisterMdmac3crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac3crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac3crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac3crType) HasBits(mask uint32) bool {
@@ -4936,9 +4822,9 @@ func (r *RegisterMdmac3crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac3crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac3crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac3crFieldEnMask)
 	}
 }
 
@@ -4955,9 +4841,9 @@ func (r *RegisterMdmac3crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac3crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac3crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac3crFieldTeieMask)
 	}
 }
 
@@ -4974,9 +4860,9 @@ func (r *RegisterMdmac3crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac3crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac3crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac3crFieldCtcieMask)
 	}
 }
 
@@ -4993,9 +4879,9 @@ func (r *RegisterMdmac3crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac3crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac3crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac3crFieldBrtieMask)
 	}
 }
 
@@ -5012,9 +4898,9 @@ func (r *RegisterMdmac3crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac3crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac3crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac3crFieldBtieMask)
 	}
 }
 
@@ -5031,9 +4917,9 @@ func (r *RegisterMdmac3crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac3crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac3crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac3crFieldTcieMask)
 	}
 }
 
@@ -5049,7 +4935,7 @@ func (r *RegisterMdmac3crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac3crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3crFieldPlMask)|(uint32(value)<<RegisterMdmac3crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac3crFieldPlShift))
 }
 
 const (
@@ -5065,9 +4951,9 @@ func (r *RegisterMdmac3crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac3crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac3crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac3crFieldBexMask)
 	}
 }
 
@@ -5084,9 +4970,9 @@ func (r *RegisterMdmac3crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac3crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac3crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac3crFieldHexMask)
 	}
 }
 
@@ -5103,9 +4989,9 @@ func (r *RegisterMdmac3crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac3crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac3crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac3crFieldWexMask)
 	}
 }
 
@@ -5115,12 +5001,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac3crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac3crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac3crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac3crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac3crFieldSwrqMask)
 }
 
 // RegisterMdmac3tcrType This register is used to configure the concerned channel.
@@ -5956,14 +5840,18 @@ func (r *RegisterMdmac4ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac4ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac4ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac4ifcrType) HasBits(mask uint32) bool {
@@ -5976,18 +5864,11 @@ const (
 	RegisterMdmac4ifcrFieldCteif4Mask  = 0x1
 )
 
-// GetCteif4 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac4ifcrType) GetCteif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac4ifcrFieldCteif4Mask) != 0
-}
-
-// SetCteif4 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac4ifcrType) SetCteif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4ifcrFieldCteif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4ifcrFieldCteif4Mask)
-	}
+// ClearCteif4 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac4ifcrType) ClearCteif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac4ifcrFieldCteif4Mask)
 }
 
 const (
@@ -5995,18 +5876,11 @@ const (
 	RegisterMdmac4ifcrFieldCctcif4Mask  = 0x2
 )
 
-// GetCctcif4 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac4ifcrType) GetCctcif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac4ifcrFieldCctcif4Mask) != 0
-}
-
-// SetCctcif4 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac4ifcrType) SetCctcif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4ifcrFieldCctcif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4ifcrFieldCctcif4Mask)
-	}
+// ClearCctcif4 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac4ifcrType) ClearCctcif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac4ifcrFieldCctcif4Mask)
 }
 
 const (
@@ -6014,18 +5888,11 @@ const (
 	RegisterMdmac4ifcrFieldCbrtif4Mask  = 0x4
 )
 
-// GetCbrtif4 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac4ifcrType) GetCbrtif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac4ifcrFieldCbrtif4Mask) != 0
-}
-
-// SetCbrtif4 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac4ifcrType) SetCbrtif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4ifcrFieldCbrtif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4ifcrFieldCbrtif4Mask)
-	}
+// ClearCbrtif4 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac4ifcrType) ClearCbrtif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac4ifcrFieldCbrtif4Mask)
 }
 
 const (
@@ -6033,18 +5900,11 @@ const (
 	RegisterMdmac4ifcrFieldCbtif4Mask  = 0x8
 )
 
-// GetCbtif4 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac4ifcrType) GetCbtif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac4ifcrFieldCbtif4Mask) != 0
-}
-
-// SetCbtif4 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac4ifcrType) SetCbtif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4ifcrFieldCbtif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4ifcrFieldCbtif4Mask)
-	}
+// ClearCbtif4 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac4ifcrType) ClearCbtif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac4ifcrFieldCbtif4Mask)
 }
 
 const (
@@ -6052,18 +5912,11 @@ const (
 	RegisterMdmac4ifcrFieldCltcif4Mask  = 0x10
 )
 
-// GetCltcif4 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac4ifcrType) GetCltcif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac4ifcrFieldCltcif4Mask) != 0
-}
-
-// SetCltcif4 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac4ifcrType) SetCltcif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4ifcrFieldCltcif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4ifcrFieldCltcif4Mask)
-	}
+// ClearCltcif4 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac4ifcrType) ClearCltcif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac4ifcrFieldCltcif4Mask)
 }
 
 // RegisterMdmac4esrType MDMA Channel x error status register
@@ -6213,14 +6066,18 @@ func (r *RegisterMdmac4crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac4crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac4crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac4crType) HasBits(mask uint32) bool {
@@ -6241,9 +6098,9 @@ func (r *RegisterMdmac4crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac4crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac4crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac4crFieldEnMask)
 	}
 }
 
@@ -6260,9 +6117,9 @@ func (r *RegisterMdmac4crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac4crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac4crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac4crFieldTeieMask)
 	}
 }
 
@@ -6279,9 +6136,9 @@ func (r *RegisterMdmac4crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac4crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac4crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac4crFieldCtcieMask)
 	}
 }
 
@@ -6298,9 +6155,9 @@ func (r *RegisterMdmac4crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac4crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac4crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac4crFieldBrtieMask)
 	}
 }
 
@@ -6317,9 +6174,9 @@ func (r *RegisterMdmac4crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac4crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac4crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac4crFieldBtieMask)
 	}
 }
 
@@ -6336,9 +6193,9 @@ func (r *RegisterMdmac4crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac4crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac4crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac4crFieldTcieMask)
 	}
 }
 
@@ -6354,7 +6211,7 @@ func (r *RegisterMdmac4crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac4crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4crFieldPlMask)|(uint32(value)<<RegisterMdmac4crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac4crFieldPlShift))
 }
 
 const (
@@ -6370,9 +6227,9 @@ func (r *RegisterMdmac4crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac4crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac4crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac4crFieldBexMask)
 	}
 }
 
@@ -6389,9 +6246,9 @@ func (r *RegisterMdmac4crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac4crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac4crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac4crFieldHexMask)
 	}
 }
 
@@ -6408,9 +6265,9 @@ func (r *RegisterMdmac4crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac4crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac4crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac4crFieldWexMask)
 	}
 }
 
@@ -6420,12 +6277,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac4crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac4crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac4crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac4crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac4crFieldSwrqMask)
 }
 
 // RegisterMdmac4tcrType This register is used to configure the concerned channel.
@@ -7261,14 +7116,18 @@ func (r *RegisterMdmac5ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac5ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac5ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac5ifcrType) HasBits(mask uint32) bool {
@@ -7281,18 +7140,11 @@ const (
 	RegisterMdmac5ifcrFieldCteif5Mask  = 0x1
 )
 
-// GetCteif5 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac5ifcrType) GetCteif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac5ifcrFieldCteif5Mask) != 0
-}
-
-// SetCteif5 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac5ifcrType) SetCteif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5ifcrFieldCteif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5ifcrFieldCteif5Mask)
-	}
+// ClearCteif5 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac5ifcrType) ClearCteif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac5ifcrFieldCteif5Mask)
 }
 
 const (
@@ -7300,18 +7152,11 @@ const (
 	RegisterMdmac5ifcrFieldCctcif5Mask  = 0x2
 )
 
-// GetCctcif5 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac5ifcrType) GetCctcif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac5ifcrFieldCctcif5Mask) != 0
-}
-
-// SetCctcif5 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac5ifcrType) SetCctcif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5ifcrFieldCctcif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5ifcrFieldCctcif5Mask)
-	}
+// ClearCctcif5 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac5ifcrType) ClearCctcif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac5ifcrFieldCctcif5Mask)
 }
 
 const (
@@ -7319,18 +7164,11 @@ const (
 	RegisterMdmac5ifcrFieldCbrtif5Mask  = 0x4
 )
 
-// GetCbrtif5 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac5ifcrType) GetCbrtif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac5ifcrFieldCbrtif5Mask) != 0
-}
-
-// SetCbrtif5 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac5ifcrType) SetCbrtif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5ifcrFieldCbrtif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5ifcrFieldCbrtif5Mask)
-	}
+// ClearCbrtif5 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac5ifcrType) ClearCbrtif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac5ifcrFieldCbrtif5Mask)
 }
 
 const (
@@ -7338,18 +7176,11 @@ const (
 	RegisterMdmac5ifcrFieldCbtif5Mask  = 0x8
 )
 
-// GetCbtif5 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac5ifcrType) GetCbtif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac5ifcrFieldCbtif5Mask) != 0
-}
-
-// SetCbtif5 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac5ifcrType) SetCbtif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5ifcrFieldCbtif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5ifcrFieldCbtif5Mask)
-	}
+// ClearCbtif5 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac5ifcrType) ClearCbtif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac5ifcrFieldCbtif5Mask)
 }
 
 const (
@@ -7357,18 +7188,11 @@ const (
 	RegisterMdmac5ifcrFieldCltcif5Mask  = 0x10
 )
 
-// GetCltcif5 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac5ifcrType) GetCltcif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac5ifcrFieldCltcif5Mask) != 0
-}
-
-// SetCltcif5 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac5ifcrType) SetCltcif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5ifcrFieldCltcif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5ifcrFieldCltcif5Mask)
-	}
+// ClearCltcif5 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac5ifcrType) ClearCltcif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac5ifcrFieldCltcif5Mask)
 }
 
 // RegisterMdmac5esrType MDMA Channel x error status register
@@ -7518,14 +7342,18 @@ func (r *RegisterMdmac5crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac5crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac5crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac5crType) HasBits(mask uint32) bool {
@@ -7546,9 +7374,9 @@ func (r *RegisterMdmac5crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac5crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac5crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac5crFieldEnMask)
 	}
 }
 
@@ -7565,9 +7393,9 @@ func (r *RegisterMdmac5crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac5crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac5crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac5crFieldTeieMask)
 	}
 }
 
@@ -7584,9 +7412,9 @@ func (r *RegisterMdmac5crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac5crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac5crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac5crFieldCtcieMask)
 	}
 }
 
@@ -7603,9 +7431,9 @@ func (r *RegisterMdmac5crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac5crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac5crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac5crFieldBrtieMask)
 	}
 }
 
@@ -7622,9 +7450,9 @@ func (r *RegisterMdmac5crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac5crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac5crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac5crFieldBtieMask)
 	}
 }
 
@@ -7641,9 +7469,9 @@ func (r *RegisterMdmac5crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac5crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac5crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac5crFieldTcieMask)
 	}
 }
 
@@ -7659,7 +7487,7 @@ func (r *RegisterMdmac5crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac5crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5crFieldPlMask)|(uint32(value)<<RegisterMdmac5crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac5crFieldPlShift))
 }
 
 const (
@@ -7675,9 +7503,9 @@ func (r *RegisterMdmac5crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac5crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac5crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac5crFieldBexMask)
 	}
 }
 
@@ -7694,9 +7522,9 @@ func (r *RegisterMdmac5crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac5crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac5crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac5crFieldHexMask)
 	}
 }
 
@@ -7713,9 +7541,9 @@ func (r *RegisterMdmac5crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac5crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac5crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac5crFieldWexMask)
 	}
 }
 
@@ -7725,12 +7553,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac5crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac5crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac5crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac5crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac5crFieldSwrqMask)
 }
 
 // RegisterMdmac5tcrType This register is used to configure the concerned channel.
@@ -8566,14 +8392,18 @@ func (r *RegisterMdmac6ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac6ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac6ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac6ifcrType) HasBits(mask uint32) bool {
@@ -8586,18 +8416,11 @@ const (
 	RegisterMdmac6ifcrFieldCteif6Mask  = 0x1
 )
 
-// GetCteif6 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac6ifcrType) GetCteif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac6ifcrFieldCteif6Mask) != 0
-}
-
-// SetCteif6 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac6ifcrType) SetCteif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6ifcrFieldCteif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6ifcrFieldCteif6Mask)
-	}
+// ClearCteif6 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac6ifcrType) ClearCteif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac6ifcrFieldCteif6Mask)
 }
 
 const (
@@ -8605,18 +8428,11 @@ const (
 	RegisterMdmac6ifcrFieldCctcif6Mask  = 0x2
 )
 
-// GetCctcif6 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac6ifcrType) GetCctcif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac6ifcrFieldCctcif6Mask) != 0
-}
-
-// SetCctcif6 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac6ifcrType) SetCctcif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6ifcrFieldCctcif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6ifcrFieldCctcif6Mask)
-	}
+// ClearCctcif6 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac6ifcrType) ClearCctcif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac6ifcrFieldCctcif6Mask)
 }
 
 const (
@@ -8624,18 +8440,11 @@ const (
 	RegisterMdmac6ifcrFieldCbrtif6Mask  = 0x4
 )
 
-// GetCbrtif6 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac6ifcrType) GetCbrtif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac6ifcrFieldCbrtif6Mask) != 0
-}
-
-// SetCbrtif6 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac6ifcrType) SetCbrtif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6ifcrFieldCbrtif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6ifcrFieldCbrtif6Mask)
-	}
+// ClearCbrtif6 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac6ifcrType) ClearCbrtif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac6ifcrFieldCbrtif6Mask)
 }
 
 const (
@@ -8643,18 +8452,11 @@ const (
 	RegisterMdmac6ifcrFieldCbtif6Mask  = 0x8
 )
 
-// GetCbtif6 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac6ifcrType) GetCbtif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac6ifcrFieldCbtif6Mask) != 0
-}
-
-// SetCbtif6 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac6ifcrType) SetCbtif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6ifcrFieldCbtif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6ifcrFieldCbtif6Mask)
-	}
+// ClearCbtif6 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac6ifcrType) ClearCbtif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac6ifcrFieldCbtif6Mask)
 }
 
 const (
@@ -8662,18 +8464,11 @@ const (
 	RegisterMdmac6ifcrFieldCltcif6Mask  = 0x10
 )
 
-// GetCltcif6 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac6ifcrType) GetCltcif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac6ifcrFieldCltcif6Mask) != 0
-}
-
-// SetCltcif6 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac6ifcrType) SetCltcif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6ifcrFieldCltcif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6ifcrFieldCltcif6Mask)
-	}
+// ClearCltcif6 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac6ifcrType) ClearCltcif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac6ifcrFieldCltcif6Mask)
 }
 
 // RegisterMdmac6esrType MDMA Channel x error status register
@@ -8823,14 +8618,18 @@ func (r *RegisterMdmac6crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac6crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac6crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac6crType) HasBits(mask uint32) bool {
@@ -8851,9 +8650,9 @@ func (r *RegisterMdmac6crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac6crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac6crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac6crFieldEnMask)
 	}
 }
 
@@ -8870,9 +8669,9 @@ func (r *RegisterMdmac6crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac6crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac6crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac6crFieldTeieMask)
 	}
 }
 
@@ -8889,9 +8688,9 @@ func (r *RegisterMdmac6crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac6crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac6crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac6crFieldCtcieMask)
 	}
 }
 
@@ -8908,9 +8707,9 @@ func (r *RegisterMdmac6crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac6crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac6crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac6crFieldBrtieMask)
 	}
 }
 
@@ -8927,9 +8726,9 @@ func (r *RegisterMdmac6crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac6crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac6crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac6crFieldBtieMask)
 	}
 }
 
@@ -8946,9 +8745,9 @@ func (r *RegisterMdmac6crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac6crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac6crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac6crFieldTcieMask)
 	}
 }
 
@@ -8964,7 +8763,7 @@ func (r *RegisterMdmac6crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac6crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6crFieldPlMask)|(uint32(value)<<RegisterMdmac6crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac6crFieldPlShift))
 }
 
 const (
@@ -8980,9 +8779,9 @@ func (r *RegisterMdmac6crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac6crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac6crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac6crFieldBexMask)
 	}
 }
 
@@ -8999,9 +8798,9 @@ func (r *RegisterMdmac6crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac6crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac6crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac6crFieldHexMask)
 	}
 }
 
@@ -9018,9 +8817,9 @@ func (r *RegisterMdmac6crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac6crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac6crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac6crFieldWexMask)
 	}
 }
 
@@ -9030,12 +8829,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac6crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac6crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac6crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac6crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac6crFieldSwrqMask)
 }
 
 // RegisterMdmac6tcrType This register is used to configure the concerned channel.
@@ -9871,14 +9668,18 @@ func (r *RegisterMdmac7ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac7ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac7ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac7ifcrType) HasBits(mask uint32) bool {
@@ -9891,18 +9692,11 @@ const (
 	RegisterMdmac7ifcrFieldCteif7Mask  = 0x1
 )
 
-// GetCteif7 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac7ifcrType) GetCteif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac7ifcrFieldCteif7Mask) != 0
-}
-
-// SetCteif7 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac7ifcrType) SetCteif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7ifcrFieldCteif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7ifcrFieldCteif7Mask)
-	}
+// ClearCteif7 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac7ifcrType) ClearCteif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac7ifcrFieldCteif7Mask)
 }
 
 const (
@@ -9910,18 +9704,11 @@ const (
 	RegisterMdmac7ifcrFieldCctcif7Mask  = 0x2
 )
 
-// GetCctcif7 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac7ifcrType) GetCctcif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac7ifcrFieldCctcif7Mask) != 0
-}
-
-// SetCctcif7 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac7ifcrType) SetCctcif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7ifcrFieldCctcif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7ifcrFieldCctcif7Mask)
-	}
+// ClearCctcif7 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac7ifcrType) ClearCctcif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac7ifcrFieldCctcif7Mask)
 }
 
 const (
@@ -9929,18 +9716,11 @@ const (
 	RegisterMdmac7ifcrFieldCbrtif7Mask  = 0x4
 )
 
-// GetCbrtif7 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac7ifcrType) GetCbrtif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac7ifcrFieldCbrtif7Mask) != 0
-}
-
-// SetCbrtif7 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac7ifcrType) SetCbrtif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7ifcrFieldCbrtif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7ifcrFieldCbrtif7Mask)
-	}
+// ClearCbrtif7 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac7ifcrType) ClearCbrtif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac7ifcrFieldCbrtif7Mask)
 }
 
 const (
@@ -9948,18 +9728,11 @@ const (
 	RegisterMdmac7ifcrFieldCbtif7Mask  = 0x8
 )
 
-// GetCbtif7 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac7ifcrType) GetCbtif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac7ifcrFieldCbtif7Mask) != 0
-}
-
-// SetCbtif7 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac7ifcrType) SetCbtif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7ifcrFieldCbtif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7ifcrFieldCbtif7Mask)
-	}
+// ClearCbtif7 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac7ifcrType) ClearCbtif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac7ifcrFieldCbtif7Mask)
 }
 
 const (
@@ -9967,18 +9740,11 @@ const (
 	RegisterMdmac7ifcrFieldCltcif7Mask  = 0x10
 )
 
-// GetCltcif7 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac7ifcrType) GetCltcif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac7ifcrFieldCltcif7Mask) != 0
-}
-
-// SetCltcif7 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac7ifcrType) SetCltcif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7ifcrFieldCltcif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7ifcrFieldCltcif7Mask)
-	}
+// ClearCltcif7 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac7ifcrType) ClearCltcif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac7ifcrFieldCltcif7Mask)
 }
 
 // RegisterMdmac7esrType MDMA Channel x error status register
@@ -10128,14 +9894,18 @@ func (r *RegisterMdmac7crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac7crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac7crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac7crType) HasBits(mask uint32) bool {
@@ -10156,9 +9926,9 @@ func (r *RegisterMdmac7crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac7crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac7crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac7crFieldEnMask)
 	}
 }
 
@@ -10175,9 +9945,9 @@ func (r *RegisterMdmac7crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac7crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac7crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac7crFieldTeieMask)
 	}
 }
 
@@ -10194,9 +9964,9 @@ func (r *RegisterMdmac7crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac7crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac7crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac7crFieldCtcieMask)
 	}
 }
 
@@ -10213,9 +9983,9 @@ func (r *RegisterMdmac7crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac7crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac7crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac7crFieldBrtieMask)
 	}
 }
 
@@ -10232,9 +10002,9 @@ func (r *RegisterMdmac7crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac7crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac7crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac7crFieldBtieMask)
 	}
 }
 
@@ -10251,9 +10021,9 @@ func (r *RegisterMdmac7crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac7crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac7crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac7crFieldTcieMask)
 	}
 }
 
@@ -10269,7 +10039,7 @@ func (r *RegisterMdmac7crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac7crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7crFieldPlMask)|(uint32(value)<<RegisterMdmac7crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac7crFieldPlShift))
 }
 
 const (
@@ -10285,9 +10055,9 @@ func (r *RegisterMdmac7crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac7crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac7crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac7crFieldBexMask)
 	}
 }
 
@@ -10304,9 +10074,9 @@ func (r *RegisterMdmac7crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac7crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac7crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac7crFieldHexMask)
 	}
 }
 
@@ -10323,9 +10093,9 @@ func (r *RegisterMdmac7crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac7crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac7crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac7crFieldWexMask)
 	}
 }
 
@@ -10335,12 +10105,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac7crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac7crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac7crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac7crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac7crFieldSwrqMask)
 }
 
 // RegisterMdmac7tcrType This register is used to configure the concerned channel.
@@ -11176,14 +10944,18 @@ func (r *RegisterMdmac8ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac8ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac8ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac8ifcrType) HasBits(mask uint32) bool {
@@ -11196,18 +10968,11 @@ const (
 	RegisterMdmac8ifcrFieldCteif8Mask  = 0x1
 )
 
-// GetCteif8 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac8ifcrType) GetCteif8() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac8ifcrFieldCteif8Mask) != 0
-}
-
-// SetCteif8 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac8ifcrType) SetCteif8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8ifcrFieldCteif8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8ifcrFieldCteif8Mask)
-	}
+// ClearCteif8 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac8ifcrType) ClearCteif8() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac8ifcrFieldCteif8Mask)
 }
 
 const (
@@ -11215,18 +10980,11 @@ const (
 	RegisterMdmac8ifcrFieldCctcif8Mask  = 0x2
 )
 
-// GetCctcif8 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac8ifcrType) GetCctcif8() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac8ifcrFieldCctcif8Mask) != 0
-}
-
-// SetCctcif8 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac8ifcrType) SetCctcif8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8ifcrFieldCctcif8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8ifcrFieldCctcif8Mask)
-	}
+// ClearCctcif8 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac8ifcrType) ClearCctcif8() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac8ifcrFieldCctcif8Mask)
 }
 
 const (
@@ -11234,18 +10992,11 @@ const (
 	RegisterMdmac8ifcrFieldCbrtif8Mask  = 0x4
 )
 
-// GetCbrtif8 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac8ifcrType) GetCbrtif8() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac8ifcrFieldCbrtif8Mask) != 0
-}
-
-// SetCbrtif8 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac8ifcrType) SetCbrtif8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8ifcrFieldCbrtif8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8ifcrFieldCbrtif8Mask)
-	}
+// ClearCbrtif8 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac8ifcrType) ClearCbrtif8() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac8ifcrFieldCbrtif8Mask)
 }
 
 const (
@@ -11253,18 +11004,11 @@ const (
 	RegisterMdmac8ifcrFieldCbtif8Mask  = 0x8
 )
 
-// GetCbtif8 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac8ifcrType) GetCbtif8() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac8ifcrFieldCbtif8Mask) != 0
-}
-
-// SetCbtif8 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac8ifcrType) SetCbtif8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8ifcrFieldCbtif8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8ifcrFieldCbtif8Mask)
-	}
+// ClearCbtif8 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac8ifcrType) ClearCbtif8() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac8ifcrFieldCbtif8Mask)
 }
 
 const (
@@ -11272,18 +11016,11 @@ const (
 	RegisterMdmac8ifcrFieldCltcif8Mask  = 0x10
 )
 
-// GetCltcif8 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac8ifcrType) GetCltcif8() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac8ifcrFieldCltcif8Mask) != 0
-}
-
-// SetCltcif8 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac8ifcrType) SetCltcif8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8ifcrFieldCltcif8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8ifcrFieldCltcif8Mask)
-	}
+// ClearCltcif8 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac8ifcrType) ClearCltcif8() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac8ifcrFieldCltcif8Mask)
 }
 
 // RegisterMdmac8esrType MDMA Channel x error status register
@@ -11433,14 +11170,18 @@ func (r *RegisterMdmac8crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac8crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac8crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac8crType) HasBits(mask uint32) bool {
@@ -11461,9 +11202,9 @@ func (r *RegisterMdmac8crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac8crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac8crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac8crFieldEnMask)
 	}
 }
 
@@ -11480,9 +11221,9 @@ func (r *RegisterMdmac8crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac8crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac8crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac8crFieldTeieMask)
 	}
 }
 
@@ -11499,9 +11240,9 @@ func (r *RegisterMdmac8crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac8crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac8crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac8crFieldCtcieMask)
 	}
 }
 
@@ -11518,9 +11259,9 @@ func (r *RegisterMdmac8crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac8crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac8crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac8crFieldBrtieMask)
 	}
 }
 
@@ -11537,9 +11278,9 @@ func (r *RegisterMdmac8crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac8crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac8crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac8crFieldBtieMask)
 	}
 }
 
@@ -11556,9 +11297,9 @@ func (r *RegisterMdmac8crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac8crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac8crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac8crFieldTcieMask)
 	}
 }
 
@@ -11574,7 +11315,7 @@ func (r *RegisterMdmac8crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac8crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8crFieldPlMask)|(uint32(value)<<RegisterMdmac8crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac8crFieldPlShift))
 }
 
 const (
@@ -11590,9 +11331,9 @@ func (r *RegisterMdmac8crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac8crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac8crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac8crFieldBexMask)
 	}
 }
 
@@ -11609,9 +11350,9 @@ func (r *RegisterMdmac8crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac8crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac8crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac8crFieldHexMask)
 	}
 }
 
@@ -11628,9 +11369,9 @@ func (r *RegisterMdmac8crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac8crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac8crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac8crFieldWexMask)
 	}
 }
 
@@ -11640,12 +11381,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac8crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac8crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac8crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac8crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac8crFieldSwrqMask)
 }
 
 // RegisterMdmac8tcrType This register is used to configure the concerned channel.
@@ -12481,14 +12220,18 @@ func (r *RegisterMdmac9ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac9ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac9ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac9ifcrType) HasBits(mask uint32) bool {
@@ -12501,18 +12244,11 @@ const (
 	RegisterMdmac9ifcrFieldCteif9Mask  = 0x1
 )
 
-// GetCteif9 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac9ifcrType) GetCteif9() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac9ifcrFieldCteif9Mask) != 0
-}
-
-// SetCteif9 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac9ifcrType) SetCteif9(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9ifcrFieldCteif9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9ifcrFieldCteif9Mask)
-	}
+// ClearCteif9 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac9ifcrType) ClearCteif9() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac9ifcrFieldCteif9Mask)
 }
 
 const (
@@ -12520,18 +12256,11 @@ const (
 	RegisterMdmac9ifcrFieldCctcif9Mask  = 0x2
 )
 
-// GetCctcif9 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac9ifcrType) GetCctcif9() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac9ifcrFieldCctcif9Mask) != 0
-}
-
-// SetCctcif9 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac9ifcrType) SetCctcif9(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9ifcrFieldCctcif9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9ifcrFieldCctcif9Mask)
-	}
+// ClearCctcif9 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac9ifcrType) ClearCctcif9() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac9ifcrFieldCctcif9Mask)
 }
 
 const (
@@ -12539,18 +12268,11 @@ const (
 	RegisterMdmac9ifcrFieldCbrtif9Mask  = 0x4
 )
 
-// GetCbrtif9 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac9ifcrType) GetCbrtif9() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac9ifcrFieldCbrtif9Mask) != 0
-}
-
-// SetCbrtif9 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac9ifcrType) SetCbrtif9(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9ifcrFieldCbrtif9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9ifcrFieldCbrtif9Mask)
-	}
+// ClearCbrtif9 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac9ifcrType) ClearCbrtif9() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac9ifcrFieldCbrtif9Mask)
 }
 
 const (
@@ -12558,18 +12280,11 @@ const (
 	RegisterMdmac9ifcrFieldCbtif9Mask  = 0x8
 )
 
-// GetCbtif9 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac9ifcrType) GetCbtif9() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac9ifcrFieldCbtif9Mask) != 0
-}
-
-// SetCbtif9 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac9ifcrType) SetCbtif9(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9ifcrFieldCbtif9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9ifcrFieldCbtif9Mask)
-	}
+// ClearCbtif9 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac9ifcrType) ClearCbtif9() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac9ifcrFieldCbtif9Mask)
 }
 
 const (
@@ -12577,18 +12292,11 @@ const (
 	RegisterMdmac9ifcrFieldCltcif9Mask  = 0x10
 )
 
-// GetCltcif9 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac9ifcrType) GetCltcif9() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac9ifcrFieldCltcif9Mask) != 0
-}
-
-// SetCltcif9 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac9ifcrType) SetCltcif9(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9ifcrFieldCltcif9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9ifcrFieldCltcif9Mask)
-	}
+// ClearCltcif9 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac9ifcrType) ClearCltcif9() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac9ifcrFieldCltcif9Mask)
 }
 
 // RegisterMdmac9esrType MDMA Channel x error status register
@@ -12738,14 +12446,18 @@ func (r *RegisterMdmac9crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac9crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac9crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac9crType) HasBits(mask uint32) bool {
@@ -12766,9 +12478,9 @@ func (r *RegisterMdmac9crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac9crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac9crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac9crFieldEnMask)
 	}
 }
 
@@ -12785,9 +12497,9 @@ func (r *RegisterMdmac9crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac9crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac9crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac9crFieldTeieMask)
 	}
 }
 
@@ -12804,9 +12516,9 @@ func (r *RegisterMdmac9crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac9crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac9crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac9crFieldCtcieMask)
 	}
 }
 
@@ -12823,9 +12535,9 @@ func (r *RegisterMdmac9crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac9crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac9crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac9crFieldBrtieMask)
 	}
 }
 
@@ -12842,9 +12554,9 @@ func (r *RegisterMdmac9crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac9crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac9crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac9crFieldBtieMask)
 	}
 }
 
@@ -12861,9 +12573,9 @@ func (r *RegisterMdmac9crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac9crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac9crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac9crFieldTcieMask)
 	}
 }
 
@@ -12879,7 +12591,7 @@ func (r *RegisterMdmac9crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac9crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9crFieldPlMask)|(uint32(value)<<RegisterMdmac9crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac9crFieldPlShift))
 }
 
 const (
@@ -12895,9 +12607,9 @@ func (r *RegisterMdmac9crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac9crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac9crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac9crFieldBexMask)
 	}
 }
 
@@ -12914,9 +12626,9 @@ func (r *RegisterMdmac9crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac9crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac9crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac9crFieldHexMask)
 	}
 }
 
@@ -12933,9 +12645,9 @@ func (r *RegisterMdmac9crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac9crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac9crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac9crFieldWexMask)
 	}
 }
 
@@ -12945,12 +12657,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac9crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac9crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac9crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac9crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac9crFieldSwrqMask)
 }
 
 // RegisterMdmac9tcrType This register is used to configure the concerned channel.
@@ -13786,14 +13496,18 @@ func (r *RegisterMdmac10ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac10ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac10ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac10ifcrType) HasBits(mask uint32) bool {
@@ -13806,18 +13520,11 @@ const (
 	RegisterMdmac10ifcrFieldCteif10Mask  = 0x1
 )
 
-// GetCteif10 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac10ifcrType) GetCteif10() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac10ifcrFieldCteif10Mask) != 0
-}
-
-// SetCteif10 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac10ifcrType) SetCteif10(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10ifcrFieldCteif10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10ifcrFieldCteif10Mask)
-	}
+// ClearCteif10 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac10ifcrType) ClearCteif10() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac10ifcrFieldCteif10Mask)
 }
 
 const (
@@ -13825,18 +13532,11 @@ const (
 	RegisterMdmac10ifcrFieldCctcif10Mask  = 0x2
 )
 
-// GetCctcif10 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac10ifcrType) GetCctcif10() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac10ifcrFieldCctcif10Mask) != 0
-}
-
-// SetCctcif10 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac10ifcrType) SetCctcif10(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10ifcrFieldCctcif10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10ifcrFieldCctcif10Mask)
-	}
+// ClearCctcif10 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac10ifcrType) ClearCctcif10() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac10ifcrFieldCctcif10Mask)
 }
 
 const (
@@ -13844,18 +13544,11 @@ const (
 	RegisterMdmac10ifcrFieldCbrtif10Mask  = 0x4
 )
 
-// GetCbrtif10 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac10ifcrType) GetCbrtif10() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac10ifcrFieldCbrtif10Mask) != 0
-}
-
-// SetCbrtif10 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac10ifcrType) SetCbrtif10(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10ifcrFieldCbrtif10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10ifcrFieldCbrtif10Mask)
-	}
+// ClearCbrtif10 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac10ifcrType) ClearCbrtif10() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac10ifcrFieldCbrtif10Mask)
 }
 
 const (
@@ -13863,18 +13556,11 @@ const (
 	RegisterMdmac10ifcrFieldCbtif10Mask  = 0x8
 )
 
-// GetCbtif10 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac10ifcrType) GetCbtif10() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac10ifcrFieldCbtif10Mask) != 0
-}
-
-// SetCbtif10 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac10ifcrType) SetCbtif10(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10ifcrFieldCbtif10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10ifcrFieldCbtif10Mask)
-	}
+// ClearCbtif10 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac10ifcrType) ClearCbtif10() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac10ifcrFieldCbtif10Mask)
 }
 
 const (
@@ -13882,18 +13568,11 @@ const (
 	RegisterMdmac10ifcrFieldCltcif10Mask  = 0x10
 )
 
-// GetCltcif10 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac10ifcrType) GetCltcif10() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac10ifcrFieldCltcif10Mask) != 0
-}
-
-// SetCltcif10 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac10ifcrType) SetCltcif10(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10ifcrFieldCltcif10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10ifcrFieldCltcif10Mask)
-	}
+// ClearCltcif10 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac10ifcrType) ClearCltcif10() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac10ifcrFieldCltcif10Mask)
 }
 
 // RegisterMdmac10esrType MDMA Channel x error status register
@@ -14043,14 +13722,18 @@ func (r *RegisterMdmac10crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac10crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac10crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac10crType) HasBits(mask uint32) bool {
@@ -14071,9 +13754,9 @@ func (r *RegisterMdmac10crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac10crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac10crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac10crFieldEnMask)
 	}
 }
 
@@ -14090,9 +13773,9 @@ func (r *RegisterMdmac10crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac10crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac10crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac10crFieldTeieMask)
 	}
 }
 
@@ -14109,9 +13792,9 @@ func (r *RegisterMdmac10crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac10crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac10crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac10crFieldCtcieMask)
 	}
 }
 
@@ -14128,9 +13811,9 @@ func (r *RegisterMdmac10crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac10crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac10crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac10crFieldBrtieMask)
 	}
 }
 
@@ -14147,9 +13830,9 @@ func (r *RegisterMdmac10crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac10crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac10crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac10crFieldBtieMask)
 	}
 }
 
@@ -14166,9 +13849,9 @@ func (r *RegisterMdmac10crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac10crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac10crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac10crFieldTcieMask)
 	}
 }
 
@@ -14184,7 +13867,7 @@ func (r *RegisterMdmac10crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac10crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10crFieldPlMask)|(uint32(value)<<RegisterMdmac10crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac10crFieldPlShift))
 }
 
 const (
@@ -14200,9 +13883,9 @@ func (r *RegisterMdmac10crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac10crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac10crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac10crFieldBexMask)
 	}
 }
 
@@ -14219,9 +13902,9 @@ func (r *RegisterMdmac10crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac10crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac10crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac10crFieldHexMask)
 	}
 }
 
@@ -14238,9 +13921,9 @@ func (r *RegisterMdmac10crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac10crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac10crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac10crFieldWexMask)
 	}
 }
 
@@ -14250,12 +13933,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac10crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac10crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac10crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac10crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac10crFieldSwrqMask)
 }
 
 // RegisterMdmac10tcrType This register is used to configure the concerned channel.
@@ -15091,14 +14772,18 @@ func (r *RegisterMdmac11ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac11ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac11ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac11ifcrType) HasBits(mask uint32) bool {
@@ -15111,18 +14796,11 @@ const (
 	RegisterMdmac11ifcrFieldCteif11Mask  = 0x1
 )
 
-// GetCteif11 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac11ifcrType) GetCteif11() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac11ifcrFieldCteif11Mask) != 0
-}
-
-// SetCteif11 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac11ifcrType) SetCteif11(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11ifcrFieldCteif11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11ifcrFieldCteif11Mask)
-	}
+// ClearCteif11 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac11ifcrType) ClearCteif11() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac11ifcrFieldCteif11Mask)
 }
 
 const (
@@ -15130,18 +14808,11 @@ const (
 	RegisterMdmac11ifcrFieldCctcif11Mask  = 0x2
 )
 
-// GetCctcif11 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac11ifcrType) GetCctcif11() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac11ifcrFieldCctcif11Mask) != 0
-}
-
-// SetCctcif11 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac11ifcrType) SetCctcif11(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11ifcrFieldCctcif11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11ifcrFieldCctcif11Mask)
-	}
+// ClearCctcif11 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac11ifcrType) ClearCctcif11() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac11ifcrFieldCctcif11Mask)
 }
 
 const (
@@ -15149,18 +14820,11 @@ const (
 	RegisterMdmac11ifcrFieldCbrtif11Mask  = 0x4
 )
 
-// GetCbrtif11 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac11ifcrType) GetCbrtif11() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac11ifcrFieldCbrtif11Mask) != 0
-}
-
-// SetCbrtif11 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac11ifcrType) SetCbrtif11(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11ifcrFieldCbrtif11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11ifcrFieldCbrtif11Mask)
-	}
+// ClearCbrtif11 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac11ifcrType) ClearCbrtif11() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac11ifcrFieldCbrtif11Mask)
 }
 
 const (
@@ -15168,18 +14832,11 @@ const (
 	RegisterMdmac11ifcrFieldCbtif11Mask  = 0x8
 )
 
-// GetCbtif11 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac11ifcrType) GetCbtif11() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac11ifcrFieldCbtif11Mask) != 0
-}
-
-// SetCbtif11 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac11ifcrType) SetCbtif11(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11ifcrFieldCbtif11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11ifcrFieldCbtif11Mask)
-	}
+// ClearCbtif11 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac11ifcrType) ClearCbtif11() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac11ifcrFieldCbtif11Mask)
 }
 
 const (
@@ -15187,18 +14844,11 @@ const (
 	RegisterMdmac11ifcrFieldCltcif11Mask  = 0x10
 )
 
-// GetCltcif11 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac11ifcrType) GetCltcif11() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac11ifcrFieldCltcif11Mask) != 0
-}
-
-// SetCltcif11 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac11ifcrType) SetCltcif11(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11ifcrFieldCltcif11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11ifcrFieldCltcif11Mask)
-	}
+// ClearCltcif11 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac11ifcrType) ClearCltcif11() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac11ifcrFieldCltcif11Mask)
 }
 
 // RegisterMdmac11esrType MDMA Channel x error status register
@@ -15348,14 +14998,18 @@ func (r *RegisterMdmac11crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac11crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac11crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac11crType) HasBits(mask uint32) bool {
@@ -15376,9 +15030,9 @@ func (r *RegisterMdmac11crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac11crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac11crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac11crFieldEnMask)
 	}
 }
 
@@ -15395,9 +15049,9 @@ func (r *RegisterMdmac11crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac11crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac11crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac11crFieldTeieMask)
 	}
 }
 
@@ -15414,9 +15068,9 @@ func (r *RegisterMdmac11crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac11crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac11crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac11crFieldCtcieMask)
 	}
 }
 
@@ -15433,9 +15087,9 @@ func (r *RegisterMdmac11crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac11crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac11crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac11crFieldBrtieMask)
 	}
 }
 
@@ -15452,9 +15106,9 @@ func (r *RegisterMdmac11crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac11crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac11crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac11crFieldBtieMask)
 	}
 }
 
@@ -15471,9 +15125,9 @@ func (r *RegisterMdmac11crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac11crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac11crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac11crFieldTcieMask)
 	}
 }
 
@@ -15489,7 +15143,7 @@ func (r *RegisterMdmac11crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac11crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11crFieldPlMask)|(uint32(value)<<RegisterMdmac11crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac11crFieldPlShift))
 }
 
 const (
@@ -15505,9 +15159,9 @@ func (r *RegisterMdmac11crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac11crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac11crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac11crFieldBexMask)
 	}
 }
 
@@ -15524,9 +15178,9 @@ func (r *RegisterMdmac11crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac11crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac11crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac11crFieldHexMask)
 	}
 }
 
@@ -15543,9 +15197,9 @@ func (r *RegisterMdmac11crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac11crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac11crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac11crFieldWexMask)
 	}
 }
 
@@ -15555,12 +15209,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac11crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac11crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac11crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac11crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac11crFieldSwrqMask)
 }
 
 // RegisterMdmac11tcrType This register is used to configure the concerned channel.
@@ -16396,14 +16048,18 @@ func (r *RegisterMdmac12ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac12ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac12ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac12ifcrType) HasBits(mask uint32) bool {
@@ -16416,18 +16072,11 @@ const (
 	RegisterMdmac12ifcrFieldCteif12Mask  = 0x1
 )
 
-// GetCteif12 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac12ifcrType) GetCteif12() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac12ifcrFieldCteif12Mask) != 0
-}
-
-// SetCteif12 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac12ifcrType) SetCteif12(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12ifcrFieldCteif12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12ifcrFieldCteif12Mask)
-	}
+// ClearCteif12 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac12ifcrType) ClearCteif12() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac12ifcrFieldCteif12Mask)
 }
 
 const (
@@ -16435,18 +16084,11 @@ const (
 	RegisterMdmac12ifcrFieldCctcif12Mask  = 0x2
 )
 
-// GetCctcif12 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac12ifcrType) GetCctcif12() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac12ifcrFieldCctcif12Mask) != 0
-}
-
-// SetCctcif12 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac12ifcrType) SetCctcif12(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12ifcrFieldCctcif12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12ifcrFieldCctcif12Mask)
-	}
+// ClearCctcif12 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac12ifcrType) ClearCctcif12() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac12ifcrFieldCctcif12Mask)
 }
 
 const (
@@ -16454,18 +16096,11 @@ const (
 	RegisterMdmac12ifcrFieldCbrtif12Mask  = 0x4
 )
 
-// GetCbrtif12 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac12ifcrType) GetCbrtif12() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac12ifcrFieldCbrtif12Mask) != 0
-}
-
-// SetCbrtif12 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac12ifcrType) SetCbrtif12(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12ifcrFieldCbrtif12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12ifcrFieldCbrtif12Mask)
-	}
+// ClearCbrtif12 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac12ifcrType) ClearCbrtif12() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac12ifcrFieldCbrtif12Mask)
 }
 
 const (
@@ -16473,18 +16108,11 @@ const (
 	RegisterMdmac12ifcrFieldCbtif12Mask  = 0x8
 )
 
-// GetCbtif12 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac12ifcrType) GetCbtif12() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac12ifcrFieldCbtif12Mask) != 0
-}
-
-// SetCbtif12 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac12ifcrType) SetCbtif12(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12ifcrFieldCbtif12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12ifcrFieldCbtif12Mask)
-	}
+// ClearCbtif12 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac12ifcrType) ClearCbtif12() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac12ifcrFieldCbtif12Mask)
 }
 
 const (
@@ -16492,18 +16120,11 @@ const (
 	RegisterMdmac12ifcrFieldCltcif12Mask  = 0x10
 )
 
-// GetCltcif12 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac12ifcrType) GetCltcif12() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac12ifcrFieldCltcif12Mask) != 0
-}
-
-// SetCltcif12 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac12ifcrType) SetCltcif12(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12ifcrFieldCltcif12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12ifcrFieldCltcif12Mask)
-	}
+// ClearCltcif12 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac12ifcrType) ClearCltcif12() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac12ifcrFieldCltcif12Mask)
 }
 
 // RegisterMdmac12esrType MDMA Channel x error status register
@@ -16653,14 +16274,18 @@ func (r *RegisterMdmac12crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac12crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac12crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac12crType) HasBits(mask uint32) bool {
@@ -16681,9 +16306,9 @@ func (r *RegisterMdmac12crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac12crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac12crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac12crFieldEnMask)
 	}
 }
 
@@ -16700,9 +16325,9 @@ func (r *RegisterMdmac12crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac12crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac12crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac12crFieldTeieMask)
 	}
 }
 
@@ -16719,9 +16344,9 @@ func (r *RegisterMdmac12crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac12crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac12crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac12crFieldCtcieMask)
 	}
 }
 
@@ -16738,9 +16363,9 @@ func (r *RegisterMdmac12crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac12crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac12crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac12crFieldBrtieMask)
 	}
 }
 
@@ -16757,9 +16382,9 @@ func (r *RegisterMdmac12crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac12crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac12crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac12crFieldBtieMask)
 	}
 }
 
@@ -16776,9 +16401,9 @@ func (r *RegisterMdmac12crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac12crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac12crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac12crFieldTcieMask)
 	}
 }
 
@@ -16794,7 +16419,7 @@ func (r *RegisterMdmac12crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac12crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12crFieldPlMask)|(uint32(value)<<RegisterMdmac12crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac12crFieldPlShift))
 }
 
 const (
@@ -16810,9 +16435,9 @@ func (r *RegisterMdmac12crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac12crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac12crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac12crFieldBexMask)
 	}
 }
 
@@ -16829,9 +16454,9 @@ func (r *RegisterMdmac12crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac12crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac12crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac12crFieldHexMask)
 	}
 }
 
@@ -16848,9 +16473,9 @@ func (r *RegisterMdmac12crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac12crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac12crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac12crFieldWexMask)
 	}
 }
 
@@ -16860,12 +16485,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac12crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac12crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac12crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac12crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac12crFieldSwrqMask)
 }
 
 // RegisterMdmac12tcrType This register is used to configure the concerned channel.
@@ -17701,14 +17324,18 @@ func (r *RegisterMdmac13ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac13ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac13ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac13ifcrType) HasBits(mask uint32) bool {
@@ -17721,18 +17348,11 @@ const (
 	RegisterMdmac13ifcrFieldCteif13Mask  = 0x1
 )
 
-// GetCteif13 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac13ifcrType) GetCteif13() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac13ifcrFieldCteif13Mask) != 0
-}
-
-// SetCteif13 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac13ifcrType) SetCteif13(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13ifcrFieldCteif13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13ifcrFieldCteif13Mask)
-	}
+// ClearCteif13 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac13ifcrType) ClearCteif13() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac13ifcrFieldCteif13Mask)
 }
 
 const (
@@ -17740,18 +17360,11 @@ const (
 	RegisterMdmac13ifcrFieldCctcif13Mask  = 0x2
 )
 
-// GetCctcif13 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac13ifcrType) GetCctcif13() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac13ifcrFieldCctcif13Mask) != 0
-}
-
-// SetCctcif13 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac13ifcrType) SetCctcif13(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13ifcrFieldCctcif13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13ifcrFieldCctcif13Mask)
-	}
+// ClearCctcif13 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac13ifcrType) ClearCctcif13() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac13ifcrFieldCctcif13Mask)
 }
 
 const (
@@ -17759,18 +17372,11 @@ const (
 	RegisterMdmac13ifcrFieldCbrtif13Mask  = 0x4
 )
 
-// GetCbrtif13 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac13ifcrType) GetCbrtif13() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac13ifcrFieldCbrtif13Mask) != 0
-}
-
-// SetCbrtif13 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac13ifcrType) SetCbrtif13(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13ifcrFieldCbrtif13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13ifcrFieldCbrtif13Mask)
-	}
+// ClearCbrtif13 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac13ifcrType) ClearCbrtif13() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac13ifcrFieldCbrtif13Mask)
 }
 
 const (
@@ -17778,18 +17384,11 @@ const (
 	RegisterMdmac13ifcrFieldCbtif13Mask  = 0x8
 )
 
-// GetCbtif13 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac13ifcrType) GetCbtif13() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac13ifcrFieldCbtif13Mask) != 0
-}
-
-// SetCbtif13 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac13ifcrType) SetCbtif13(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13ifcrFieldCbtif13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13ifcrFieldCbtif13Mask)
-	}
+// ClearCbtif13 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac13ifcrType) ClearCbtif13() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac13ifcrFieldCbtif13Mask)
 }
 
 const (
@@ -17797,18 +17396,11 @@ const (
 	RegisterMdmac13ifcrFieldCltcif13Mask  = 0x10
 )
 
-// GetCltcif13 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac13ifcrType) GetCltcif13() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac13ifcrFieldCltcif13Mask) != 0
-}
-
-// SetCltcif13 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac13ifcrType) SetCltcif13(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13ifcrFieldCltcif13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13ifcrFieldCltcif13Mask)
-	}
+// ClearCltcif13 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac13ifcrType) ClearCltcif13() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac13ifcrFieldCltcif13Mask)
 }
 
 // RegisterMdmac13esrType MDMA Channel x error status register
@@ -17958,14 +17550,18 @@ func (r *RegisterMdmac13crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac13crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac13crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac13crType) HasBits(mask uint32) bool {
@@ -17986,9 +17582,9 @@ func (r *RegisterMdmac13crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac13crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac13crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac13crFieldEnMask)
 	}
 }
 
@@ -18005,9 +17601,9 @@ func (r *RegisterMdmac13crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac13crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac13crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac13crFieldTeieMask)
 	}
 }
 
@@ -18024,9 +17620,9 @@ func (r *RegisterMdmac13crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac13crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac13crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac13crFieldCtcieMask)
 	}
 }
 
@@ -18043,9 +17639,9 @@ func (r *RegisterMdmac13crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac13crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac13crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac13crFieldBrtieMask)
 	}
 }
 
@@ -18062,9 +17658,9 @@ func (r *RegisterMdmac13crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac13crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac13crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac13crFieldBtieMask)
 	}
 }
 
@@ -18081,9 +17677,9 @@ func (r *RegisterMdmac13crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac13crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac13crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac13crFieldTcieMask)
 	}
 }
 
@@ -18099,7 +17695,7 @@ func (r *RegisterMdmac13crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac13crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13crFieldPlMask)|(uint32(value)<<RegisterMdmac13crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac13crFieldPlShift))
 }
 
 const (
@@ -18115,9 +17711,9 @@ func (r *RegisterMdmac13crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac13crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac13crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac13crFieldBexMask)
 	}
 }
 
@@ -18134,9 +17730,9 @@ func (r *RegisterMdmac13crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac13crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac13crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac13crFieldHexMask)
 	}
 }
 
@@ -18153,9 +17749,9 @@ func (r *RegisterMdmac13crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac13crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac13crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac13crFieldWexMask)
 	}
 }
 
@@ -18165,12 +17761,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac13crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac13crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac13crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac13crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac13crFieldSwrqMask)
 }
 
 // RegisterMdmac13tcrType This register is used to configure the concerned channel.
@@ -19006,14 +18600,18 @@ func (r *RegisterMdmac14ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac14ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac14ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac14ifcrType) HasBits(mask uint32) bool {
@@ -19026,18 +18624,11 @@ const (
 	RegisterMdmac14ifcrFieldCteif14Mask  = 0x1
 )
 
-// GetCteif14 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac14ifcrType) GetCteif14() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac14ifcrFieldCteif14Mask) != 0
-}
-
-// SetCteif14 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac14ifcrType) SetCteif14(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14ifcrFieldCteif14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14ifcrFieldCteif14Mask)
-	}
+// ClearCteif14 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac14ifcrType) ClearCteif14() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac14ifcrFieldCteif14Mask)
 }
 
 const (
@@ -19045,18 +18636,11 @@ const (
 	RegisterMdmac14ifcrFieldCctcif14Mask  = 0x2
 )
 
-// GetCctcif14 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac14ifcrType) GetCctcif14() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac14ifcrFieldCctcif14Mask) != 0
-}
-
-// SetCctcif14 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac14ifcrType) SetCctcif14(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14ifcrFieldCctcif14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14ifcrFieldCctcif14Mask)
-	}
+// ClearCctcif14 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac14ifcrType) ClearCctcif14() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac14ifcrFieldCctcif14Mask)
 }
 
 const (
@@ -19064,18 +18648,11 @@ const (
 	RegisterMdmac14ifcrFieldCbrtif14Mask  = 0x4
 )
 
-// GetCbrtif14 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac14ifcrType) GetCbrtif14() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac14ifcrFieldCbrtif14Mask) != 0
-}
-
-// SetCbrtif14 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac14ifcrType) SetCbrtif14(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14ifcrFieldCbrtif14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14ifcrFieldCbrtif14Mask)
-	}
+// ClearCbrtif14 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac14ifcrType) ClearCbrtif14() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac14ifcrFieldCbrtif14Mask)
 }
 
 const (
@@ -19083,18 +18660,11 @@ const (
 	RegisterMdmac14ifcrFieldCbtif14Mask  = 0x8
 )
 
-// GetCbtif14 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac14ifcrType) GetCbtif14() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac14ifcrFieldCbtif14Mask) != 0
-}
-
-// SetCbtif14 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac14ifcrType) SetCbtif14(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14ifcrFieldCbtif14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14ifcrFieldCbtif14Mask)
-	}
+// ClearCbtif14 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac14ifcrType) ClearCbtif14() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac14ifcrFieldCbtif14Mask)
 }
 
 const (
@@ -19102,18 +18672,11 @@ const (
 	RegisterMdmac14ifcrFieldCltcif14Mask  = 0x10
 )
 
-// GetCltcif14 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac14ifcrType) GetCltcif14() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac14ifcrFieldCltcif14Mask) != 0
-}
-
-// SetCltcif14 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac14ifcrType) SetCltcif14(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14ifcrFieldCltcif14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14ifcrFieldCltcif14Mask)
-	}
+// ClearCltcif14 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac14ifcrType) ClearCltcif14() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac14ifcrFieldCltcif14Mask)
 }
 
 // RegisterMdmac14esrType MDMA Channel x error status register
@@ -19263,14 +18826,18 @@ func (r *RegisterMdmac14crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac14crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac14crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac14crType) HasBits(mask uint32) bool {
@@ -19291,9 +18858,9 @@ func (r *RegisterMdmac14crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac14crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac14crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac14crFieldEnMask)
 	}
 }
 
@@ -19310,9 +18877,9 @@ func (r *RegisterMdmac14crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac14crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac14crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac14crFieldTeieMask)
 	}
 }
 
@@ -19329,9 +18896,9 @@ func (r *RegisterMdmac14crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac14crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac14crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac14crFieldCtcieMask)
 	}
 }
 
@@ -19348,9 +18915,9 @@ func (r *RegisterMdmac14crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac14crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac14crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac14crFieldBrtieMask)
 	}
 }
 
@@ -19367,9 +18934,9 @@ func (r *RegisterMdmac14crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac14crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac14crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac14crFieldBtieMask)
 	}
 }
 
@@ -19386,9 +18953,9 @@ func (r *RegisterMdmac14crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac14crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac14crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac14crFieldTcieMask)
 	}
 }
 
@@ -19404,7 +18971,7 @@ func (r *RegisterMdmac14crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac14crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14crFieldPlMask)|(uint32(value)<<RegisterMdmac14crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac14crFieldPlShift))
 }
 
 const (
@@ -19420,9 +18987,9 @@ func (r *RegisterMdmac14crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac14crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac14crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac14crFieldBexMask)
 	}
 }
 
@@ -19439,9 +19006,9 @@ func (r *RegisterMdmac14crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac14crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac14crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac14crFieldHexMask)
 	}
 }
 
@@ -19458,9 +19025,9 @@ func (r *RegisterMdmac14crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac14crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac14crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac14crFieldWexMask)
 	}
 }
 
@@ -19470,12 +19037,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac14crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac14crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac14crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac14crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac14crFieldSwrqMask)
 }
 
 // RegisterMdmac14tcrType This register is used to configure the concerned channel.
@@ -20311,14 +19876,18 @@ func (r *RegisterMdmac15ifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac15ifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac15ifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdmac15ifcrType) HasBits(mask uint32) bool {
@@ -20331,18 +19900,11 @@ const (
 	RegisterMdmac15ifcrFieldCteif15Mask  = 0x1
 )
 
-// GetCteif15 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac15ifcrType) GetCteif15() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac15ifcrFieldCteif15Mask) != 0
-}
-
-// SetCteif15 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
-func (r *RegisterMdmac15ifcrType) SetCteif15(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15ifcrFieldCteif15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15ifcrFieldCteif15Mask)
-	}
+// ClearCteif15 Channel x clear transfer error interrupt flag Writing a 1 into this bit clears TEIFx in the MDMA_ISRy register
+//
+// ClearCteif15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac15ifcrType) ClearCteif15() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac15ifcrFieldCteif15Mask)
 }
 
 const (
@@ -20350,18 +19912,11 @@ const (
 	RegisterMdmac15ifcrFieldCctcif15Mask  = 0x2
 )
 
-// GetCctcif15 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac15ifcrType) GetCctcif15() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac15ifcrFieldCctcif15Mask) != 0
-}
-
-// SetCctcif15 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac15ifcrType) SetCctcif15(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15ifcrFieldCctcif15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15ifcrFieldCctcif15Mask)
-	}
+// ClearCctcif15 Clear Channel transfer complete interrupt flag for channel x Writing a 1 into this bit clears CTCIFx in the MDMA_ISRy register
+//
+// ClearCctcif15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac15ifcrType) ClearCctcif15() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac15ifcrFieldCctcif15Mask)
 }
 
 const (
@@ -20369,18 +19924,11 @@ const (
 	RegisterMdmac15ifcrFieldCbrtif15Mask  = 0x4
 )
 
-// GetCbrtif15 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac15ifcrType) GetCbrtif15() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac15ifcrFieldCbrtif15Mask) != 0
-}
-
-// SetCbrtif15 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac15ifcrType) SetCbrtif15(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15ifcrFieldCbrtif15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15ifcrFieldCbrtif15Mask)
-	}
+// ClearCbrtif15 Channel x clear block repeat transfer complete interrupt flag Writing a 1 into this bit clears BRTIFx in the MDMA_ISRy register
+//
+// ClearCbrtif15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac15ifcrType) ClearCbrtif15() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac15ifcrFieldCbrtif15Mask)
 }
 
 const (
@@ -20388,18 +19936,11 @@ const (
 	RegisterMdmac15ifcrFieldCbtif15Mask  = 0x8
 )
 
-// GetCbtif15 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac15ifcrType) GetCbtif15() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac15ifcrFieldCbtif15Mask) != 0
-}
-
-// SetCbtif15 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
-func (r *RegisterMdmac15ifcrType) SetCbtif15(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15ifcrFieldCbtif15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15ifcrFieldCbtif15Mask)
-	}
+// ClearCbtif15 Channel x Clear block transfer complete interrupt flag Writing a 1 into this bit clears BTIFx in the MDMA_ISRy register
+//
+// ClearCbtif15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac15ifcrType) ClearCbtif15() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac15ifcrFieldCbtif15Mask)
 }
 
 const (
@@ -20407,18 +19948,11 @@ const (
 	RegisterMdmac15ifcrFieldCltcif15Mask  = 0x10
 )
 
-// GetCltcif15 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac15ifcrType) GetCltcif15() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdmac15ifcrFieldCltcif15Mask) != 0
-}
-
-// SetCltcif15 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
-func (r *RegisterMdmac15ifcrType) SetCltcif15(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15ifcrFieldCltcif15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15ifcrFieldCltcif15Mask)
-	}
+// ClearCltcif15 CLear buffer Transfer Complete Interrupt Flag for channel x Writing a 1 into this bit clears TCIFx in the MDMA_ISRy register
+//
+// ClearCltcif15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac15ifcrType) ClearCltcif15() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdmac15ifcrFieldCltcif15Mask)
 }
 
 // RegisterMdmac15esrType MDMA Channel x error status register
@@ -20568,14 +20102,18 @@ func (r *RegisterMdmac15crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdmac15crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdmac15crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)&^mask)
 }
 
 func (r *RegisterMdmac15crType) HasBits(mask uint32) bool {
@@ -20596,9 +20134,9 @@ func (r *RegisterMdmac15crType) GetEn() bool {
 // SetEn channel enable
 func (r *RegisterMdmac15crType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)|RegisterMdmac15crFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15crFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fe)&^RegisterMdmac15crFieldEnMask)
 	}
 }
 
@@ -20615,9 +20153,9 @@ func (r *RegisterMdmac15crType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac15crType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)|RegisterMdmac15crFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15crFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fd)&^RegisterMdmac15crFieldTeieMask)
 	}
 }
 
@@ -20634,9 +20172,9 @@ func (r *RegisterMdmac15crType) GetCtcie() bool {
 // SetCtcie Channel Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac15crType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)|RegisterMdmac15crFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15crFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70fb)&^RegisterMdmac15crFieldCtcieMask)
 	}
 }
 
@@ -20653,9 +20191,9 @@ func (r *RegisterMdmac15crType) GetBrtie() bool {
 // SetBrtie Block Repeat transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac15crType) SetBrtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)|RegisterMdmac15crFieldBrtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15crFieldBrtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f7)&^RegisterMdmac15crFieldBrtieMask)
 	}
 }
 
@@ -20672,9 +20210,9 @@ func (r *RegisterMdmac15crType) GetBtie() bool {
 // SetBtie Block Transfer interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac15crType) SetBtie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)|RegisterMdmac15crFieldBtieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15crFieldBtieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ef)&^RegisterMdmac15crFieldBtieMask)
 	}
 }
 
@@ -20691,9 +20229,9 @@ func (r *RegisterMdmac15crType) GetTcie() bool {
 // SetTcie buffer Transfer Complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterMdmac15crType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)|RegisterMdmac15crFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15crFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70df)&^RegisterMdmac15crFieldTcieMask)
 	}
 }
 
@@ -20709,7 +20247,7 @@ func (r *RegisterMdmac15crType) GetPl() uint8 {
 
 // SetPl Priority level These bits are set and cleared by software. These bits are protected and can be written only if EN is 0.
 func (r *RegisterMdmac15crType) SetPl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15crFieldPlMask)|(uint32(value)<<RegisterMdmac15crFieldPlShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x703f)|(uint32(value)<<RegisterMdmac15crFieldPlShift))
 }
 
 const (
@@ -20725,9 +20263,9 @@ func (r *RegisterMdmac15crType) GetBex() bool {
 // SetBex byte Endianness exchange
 func (r *RegisterMdmac15crType) SetBex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)|RegisterMdmac15crFieldBexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15crFieldBexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x60ff)&^RegisterMdmac15crFieldBexMask)
 	}
 }
 
@@ -20744,9 +20282,9 @@ func (r *RegisterMdmac15crType) GetHex() bool {
 // SetHex Half word Endianes exchange
 func (r *RegisterMdmac15crType) SetHex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)|RegisterMdmac15crFieldHexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15crFieldHexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x50ff)&^RegisterMdmac15crFieldHexMask)
 	}
 }
 
@@ -20763,9 +20301,9 @@ func (r *RegisterMdmac15crType) GetWex() bool {
 // SetWex Word Endianness exchange
 func (r *RegisterMdmac15crType) SetWex(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)|RegisterMdmac15crFieldWexMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15crFieldWexMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x30ff)&^RegisterMdmac15crFieldWexMask)
 	}
 }
 
@@ -20775,12 +20313,10 @@ const (
 )
 
 // SetSwrq SW ReQuest Writing a 1 into this bit sets the CRQAx in MDMA_ISRy register, activating the request on Channel x Note: Either the whole CxCR register or the 8-bit/16-bit register @ Address offset: 0x4E + 0x40 chn may be used for SWRQ activation. In case of a SW request, acknowledge is not generated (neither HW signal, nor CxMAR write access).
-func (r *RegisterMdmac15crType) SetSwrq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdmac15crFieldSwrqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdmac15crFieldSwrqMask)
-	}
+//
+// SetSwrq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdmac15crType) SetSwrq() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff)|RegisterMdmac15crFieldSwrqMask)
 }
 
 // RegisterMdmac15tcrType This register is used to configure the concerned channel.

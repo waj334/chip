@@ -75,14 +75,18 @@ func (r *RegisterCmdType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCmdType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCmdType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCmdType) HasBits(mask uint32) bool {
@@ -101,12 +105,10 @@ func (r *RegisterCmdType) GetFlashpe() bool {
 }
 
 // SetFlashpe In user mode, it is set to indicate that program/erase operation will be triggered. The bit is combined with SPI_MEM_USR bit. The bit will be cleared once the operation done.1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashpe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashpeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashpeMask)
-	}
+//
+// SetFlashpe sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashpe() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashpeMask)
 }
 
 const (
@@ -120,12 +122,10 @@ func (r *RegisterCmdType) GetUsr() bool {
 }
 
 // SetUsr User define command enable. An operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.
-func (r *RegisterCmdType) SetUsr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldUsrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldUsrMask)
-	}
+//
+// SetUsr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetUsr() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldUsrMask)
 }
 
 const (
@@ -139,12 +139,10 @@ func (r *RegisterCmdType) GetFlashhpm() bool {
 }
 
 // SetFlashhpm Drive Flash into high performance mode. The bit will be cleared once the operation done.1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashhpm(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashhpmMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashhpmMask)
-	}
+//
+// SetFlashhpm sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashhpm() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashhpmMask)
 }
 
 const (
@@ -158,12 +156,10 @@ func (r *RegisterCmdType) GetFlashres() bool {
 }
 
 // SetFlashres This bit combined with SPI_MEM_RESANDRES bit releases Flash from the power-down state or high performance mode and obtains the devices ID. The bit will be cleared once the operation done.1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashres(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashresMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashresMask)
-	}
+//
+// SetFlashres sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashres() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashresMask)
 }
 
 const (
@@ -177,12 +173,10 @@ func (r *RegisterCmdType) GetFlashdp() bool {
 }
 
 // SetFlashdp Drive Flash into power down. An operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashdp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashdpMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashdpMask)
-	}
+//
+// SetFlashdp sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashdp() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashdpMask)
 }
 
 const (
@@ -196,12 +190,10 @@ func (r *RegisterCmdType) GetFlashce() bool {
 }
 
 // SetFlashce Chip erase enable. Chip erase operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashce(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashceMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashceMask)
-	}
+//
+// SetFlashce sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashce() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashceMask)
 }
 
 const (
@@ -215,12 +207,10 @@ func (r *RegisterCmdType) GetFlashbe() bool {
 }
 
 // SetFlashbe Block erase enable(32KB) . Block erase operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashbe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashbeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashbeMask)
-	}
+//
+// SetFlashbe sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashbe() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashbeMask)
 }
 
 const (
@@ -234,12 +224,10 @@ func (r *RegisterCmdType) GetFlashse() bool {
 }
 
 // SetFlashse Sector erase enable(4KB). Sector erase operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashse(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashseMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashseMask)
-	}
+//
+// SetFlashse sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashse() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashseMask)
 }
 
 const (
@@ -253,12 +241,10 @@ func (r *RegisterCmdType) GetFlashpp() bool {
 }
 
 // SetFlashpp Page program enable(1 byte ~64 bytes data to be programmed). Page program operation will be triggered when the bit is set. The bit will be cleared once the operation done .1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashpp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashppMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashppMask)
-	}
+//
+// SetFlashpp sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashpp() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashppMask)
 }
 
 const (
@@ -272,12 +258,10 @@ func (r *RegisterCmdType) GetFlashwrsr() bool {
 }
 
 // SetFlashwrsr Write status register enable. Write status operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashwrsr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashwrsrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashwrsrMask)
-	}
+//
+// SetFlashwrsr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashwrsr() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashwrsrMask)
 }
 
 const (
@@ -291,12 +275,10 @@ func (r *RegisterCmdType) GetFlashrdsr() bool {
 }
 
 // SetFlashrdsr Read status register-1. Read status operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashrdsr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashrdsrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashrdsrMask)
-	}
+//
+// SetFlashrdsr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashrdsr() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashrdsrMask)
 }
 
 const (
@@ -310,12 +292,10 @@ func (r *RegisterCmdType) GetFlashrdid() bool {
 }
 
 // SetFlashrdid Read JEDEC ID . Read ID command will be sent when the bit is set. The bit will be cleared once the operation done. 1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashrdid(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashrdidMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashrdidMask)
-	}
+//
+// SetFlashrdid sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashrdid() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashrdidMask)
 }
 
 const (
@@ -329,12 +309,10 @@ func (r *RegisterCmdType) GetFlashwrdi() bool {
 }
 
 // SetFlashwrdi Write flash disable. Write disable command will be sent when the bit is set. The bit will be cleared once the operation done. 1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashwrdi(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashwrdiMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashwrdiMask)
-	}
+//
+// SetFlashwrdi sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashwrdi() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashwrdiMask)
 }
 
 const (
@@ -348,12 +326,10 @@ func (r *RegisterCmdType) GetFlashwren() bool {
 }
 
 // SetFlashwren Write flash enable. Write enable command will be sent when the bit is set. The bit will be cleared once the operation done. 1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashwren(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashwrenMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashwrenMask)
-	}
+//
+// SetFlashwren sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashwren() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashwrenMask)
 }
 
 const (
@@ -367,12 +343,10 @@ func (r *RegisterCmdType) GetFlashread() bool {
 }
 
 // SetFlashread Read flash enable. Read flash operation will be triggered when the bit is set. The bit will be cleared once the operation done. 1: enable 0: disable.
-func (r *RegisterCmdType) SetFlashread(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldFlashreadMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldFlashreadMask)
-	}
+//
+// SetFlashread sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetFlashread() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldFlashreadMask)
 }
 
 // RegisterAddrType SPI1 address register
@@ -870,14 +844,18 @@ func (r *RegisterCtrl2Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrl2Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrl2Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCtrl2Type) HasBits(mask uint32) bool {
@@ -896,12 +874,10 @@ func (r *RegisterCtrl2Type) GetSyncreset() bool {
 }
 
 // SetSyncreset The FSM will be reset.
-func (r *RegisterCtrl2Type) SetSyncreset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrl2FieldSyncresetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrl2FieldSyncresetMask)
-	}
+//
+// SetSyncreset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrl2Type) SetSyncreset() {
+	volatile.StoreUint32((*uint32)(r), RegisterCtrl2FieldSyncresetMask)
 }
 
 // RegisterClockType SPI_CLK clock division register when SPI1 accesses to flash or Ext_RAM.
@@ -3555,14 +3531,18 @@ func (r *RegisterIntclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntclrType) HasBits(mask uint32) bool {
@@ -3575,13 +3555,11 @@ const (
 	RegisterIntclrFieldPerendintclrMask  = 0x1
 )
 
-// SetPerendintclr The clear bit for SPI_MEM_PER_END_INT interrupt.
-func (r *RegisterIntclrType) SetPerendintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldPerendintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldPerendintclrMask)
-	}
+// ClearPerendintclr The clear bit for SPI_MEM_PER_END_INT interrupt.
+//
+// ClearPerendintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearPerendintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldPerendintclrMask)
 }
 
 const (
@@ -3589,13 +3567,11 @@ const (
 	RegisterIntclrFieldPesendintclrMask  = 0x2
 )
 
-// SetPesendintclr The clear bit for SPI_MEM_PES_END_INT interrupt.
-func (r *RegisterIntclrType) SetPesendintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldPesendintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldPesendintclrMask)
-	}
+// ClearPesendintclr The clear bit for SPI_MEM_PES_END_INT interrupt.
+//
+// ClearPesendintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearPesendintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldPesendintclrMask)
 }
 
 const (
@@ -3603,13 +3579,11 @@ const (
 	RegisterIntclrFieldTotaltransendintclrMask  = 0x4
 )
 
-// SetTotaltransendintclr The clear bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt.
-func (r *RegisterIntclrType) SetTotaltransendintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTotaltransendintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTotaltransendintclrMask)
-	}
+// ClearTotaltransendintclr The clear bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt.
+//
+// ClearTotaltransendintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTotaltransendintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTotaltransendintclrMask)
 }
 
 const (
@@ -3617,13 +3591,11 @@ const (
 	RegisterIntclrFieldBrownoutintclrMask  = 0x8
 )
 
-// SetBrownoutintclr The status bit for SPI_MEM_BROWN_OUT_INT interrupt.
-func (r *RegisterIntclrType) SetBrownoutintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldBrownoutintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldBrownoutintclrMask)
-	}
+// ClearBrownoutintclr The status bit for SPI_MEM_BROWN_OUT_INT interrupt.
+//
+// ClearBrownoutintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearBrownoutintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldBrownoutintclrMask)
 }
 
 // RegisterIntrawType SPI1 interrupt raw register
@@ -3637,14 +3609,18 @@ func (r *RegisterIntrawType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrawType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrawType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrawType) HasBits(mask uint32) bool {
@@ -3662,13 +3638,11 @@ func (r *RegisterIntrawType) GetPerendintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldPerendintrawMask) != 0
 }
 
-// SetPerendintraw The raw bit for SPI_MEM_PER_END_INT interrupt. 1: Triggered when Auto Resume command (0x7A) is sent and flash is resumed successfully. 0: Others.
-func (r *RegisterIntrawType) SetPerendintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldPerendintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldPerendintrawMask)
-	}
+// ClearPerendintraw The raw bit for SPI_MEM_PER_END_INT interrupt. 1: Triggered when Auto Resume command (0x7A) is sent and flash is resumed successfully. 0: Others.
+//
+// ClearPerendintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearPerendintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldPerendintrawMask)
 }
 
 const (
@@ -3681,13 +3655,11 @@ func (r *RegisterIntrawType) GetPesendintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldPesendintrawMask) != 0
 }
 
-// SetPesendintraw The raw bit for SPI_MEM_PES_END_INT interrupt.1: Triggered when Auto Suspend command (0x75) is sent and flash is suspended successfully. 0: Others.
-func (r *RegisterIntrawType) SetPesendintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldPesendintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldPesendintrawMask)
-	}
+// ClearPesendintraw The raw bit for SPI_MEM_PES_END_INT interrupt.1: Triggered when Auto Suspend command (0x75) is sent and flash is suspended successfully. 0: Others.
+//
+// ClearPesendintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearPesendintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldPesendintrawMask)
 }
 
 const (
@@ -3700,13 +3672,11 @@ func (r *RegisterIntrawType) GetTotaltransendintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTotaltransendintrawMask) != 0
 }
 
-// SetTotaltransendintraw The raw bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt. 1: Triggered when SPI1 transfer is done and flash is already idle. When WRSR/PP/SE/BE/CE is sent and PES/PER command is sent, this bit is set when WRSR/PP/SE/BE/CE is success. 0: Others.
-func (r *RegisterIntrawType) SetTotaltransendintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTotaltransendintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTotaltransendintrawMask)
-	}
+// ClearTotaltransendintraw The raw bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt. 1: Triggered when SPI1 transfer is done and flash is already idle. When WRSR/PP/SE/BE/CE is sent and PES/PER command is sent, this bit is set when WRSR/PP/SE/BE/CE is success. 0: Others.
+//
+// ClearTotaltransendintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTotaltransendintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTotaltransendintrawMask)
 }
 
 const (
@@ -3719,13 +3689,11 @@ func (r *RegisterIntrawType) GetBrownoutintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldBrownoutintrawMask) != 0
 }
 
-// SetBrownoutintraw The raw bit for SPI_MEM_BROWN_OUT_INT interrupt. 1: Triggered condition is that chip is loosing power and RTC module sends out brown out close flash request to SPI1. After SPI1 sends out suspend command to flash, this interrupt is triggered and MSPI returns to idle state. 0: Others.
-func (r *RegisterIntrawType) SetBrownoutintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldBrownoutintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldBrownoutintrawMask)
-	}
+// ClearBrownoutintraw The raw bit for SPI_MEM_BROWN_OUT_INT interrupt. 1: Triggered condition is that chip is loosing power and RTC module sends out brown out close flash request to SPI1. After SPI1 sends out suspend command to flash, this interrupt is triggered and MSPI returns to idle state. 0: Others.
+//
+// ClearBrownoutintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearBrownoutintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldBrownoutintrawMask)
 }
 
 // RegisterIntstType SPI1 interrupt status register

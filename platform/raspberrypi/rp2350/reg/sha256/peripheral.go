@@ -35,14 +35,18 @@ func (r *RegisterCsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1300)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1300)&^mask)
 }
 
 func (r *RegisterCsrType) HasBits(mask uint32) bool {
@@ -61,12 +65,10 @@ func (r *RegisterCsrType) GetStart() bool {
 }
 
 // SetStart Write 1 to prepare the SHA-256 core for a new checksum. The SUMx registers are initialised to the proper values (fractional bits of square roots of first 8 primes) and internal counters are cleared. This immediately forces WDATA_RDY and SUM_VLD high. START must be written before initiating a DMA transfer to the SHA-256 core, because the core will always request 16 transfers at a time (1 512-bit block). Additionally, the DMA channel should be configured for a multiple of 16 32-bit transfers.
-func (r *RegisterCsrType) SetStart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsrFieldStartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCsrFieldStartMask)
-	}
+//
+// SetStart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCsrType) SetStart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1300)|RegisterCsrFieldStartMask)
 }
 
 const (
@@ -99,13 +101,11 @@ func (r *RegisterCsrType) GetErrwdatanotrdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCsrFieldErrwdatanotrdyMask) != 0
 }
 
-// SetErrwdatanotrdy Set when a write occurs whilst the SHA-256 core is not ready for data (WDATA_RDY is low). Write one to clear.
-func (r *RegisterCsrType) SetErrwdatanotrdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsrFieldErrwdatanotrdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCsrFieldErrwdatanotrdyMask)
-	}
+// ClearErrwdatanotrdy Set when a write occurs whilst the SHA-256 core is not ready for data (WDATA_RDY is low). Write one to clear.
+//
+// ClearErrwdatanotrdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCsrType) ClearErrwdatanotrdy() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1300)|RegisterCsrFieldErrwdatanotrdyMask)
 }
 
 type RegisterCsrFieldDma_sizeEnumType uint8
@@ -126,7 +126,7 @@ func (r *RegisterCsrType) GetDmasize() RegisterCsrFieldDma_sizeEnumType {
 
 // SetDmasize Configure DREQ logic for the correct DMA data size. Must be configured before the DMA channel is triggered. The SHA-256 core's DREQ logic requests one entire block of data at once, since there is no FIFO, and data goes straight into the core's message schedule and digest hardware. Therefore, when transferring data with DMA, CSR_DMA_SIZE must be configured in advance so that the correct number of transfers can be requested per block.
 func (r *RegisterCsrType) SetDmasize(value RegisterCsrFieldDma_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCsrFieldDmasizeMask)|(uint32(value)<<RegisterCsrFieldDmasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1000)|(uint32(value)<<RegisterCsrFieldDmasizeShift))
 }
 
 const (
@@ -142,9 +142,9 @@ func (r *RegisterCsrType) GetBswap() bool {
 // SetBswap Enable byte swapping of 32-bit values at the point they are committed to the SHA message scheduler. This block's bus interface assembles byte/halfword data into message words in little-endian order, so that DMAing the same buffer with different transfer sizes always gives the same result on a little-endian system like RP2350. However, when marshalling bytes into blocks, SHA expects that the first byte is the *most significant* in each message word. To resolve this, once the bus interface has accumulated 32 bits of data (either a word write, two halfword writes in little-endian order, or four byte writes in little-endian order) the final value can be byte-swapped before passing to the actual SHA core. This feature is enabled by default because using the SHA core to checksum byte buffers is expected to be more common than having preformatted SHA message words lying around.
 func (r *RegisterCsrType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsrFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x300)|RegisterCsrFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCsrFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x300)&^RegisterCsrFieldBswapMask)
 	}
 }
 

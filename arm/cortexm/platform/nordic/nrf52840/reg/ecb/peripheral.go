@@ -231,14 +231,18 @@ func (r *RegisterIntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint32) bool {
@@ -268,12 +272,10 @@ func (r *RegisterIntensetType) GetEndecb() RegisterIntensetFieldEndecbEnumType {
 }
 
 // SetEndecb Write '1' to enable interrupt for event ENDECB
-func (r *RegisterIntensetType) SetEndecb(value RegisterIntensetFieldEndecbEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndecbMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndecbMask)
-	}
+//
+// SetEndecb sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndecb() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndecbMask)
 }
 
 type RegisterIntensetFieldErrorecbEnumType bool
@@ -298,12 +300,10 @@ func (r *RegisterIntensetType) GetErrorecb() RegisterIntensetFieldErrorecbEnumTy
 }
 
 // SetErrorecb Write '1' to enable interrupt for event ERRORECB
-func (r *RegisterIntensetType) SetErrorecb(value RegisterIntensetFieldErrorecbEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldErrorecbMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldErrorecbMask)
-	}
+//
+// SetErrorecb sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetErrorecb() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldErrorecbMask)
 }
 
 // RegisterIntenclrType Disable interrupt
@@ -317,14 +317,18 @@ func (r *RegisterIntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint32) bool {
@@ -353,13 +357,11 @@ func (r *RegisterIntenclrType) GetEndecb() RegisterIntenclrFieldEndecbEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndecbMask) != 0
 }
 
-// SetEndecb Write '1' to disable interrupt for event ENDECB
-func (r *RegisterIntenclrType) SetEndecb(value RegisterIntenclrFieldEndecbEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndecbMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndecbMask)
-	}
+// ClearEndecb Write '1' to disable interrupt for event ENDECB
+//
+// ClearEndecb clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndecb() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndecbMask)
 }
 
 type RegisterIntenclrFieldErrorecbEnumType bool
@@ -383,13 +385,11 @@ func (r *RegisterIntenclrType) GetErrorecb() RegisterIntenclrFieldErrorecbEnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldErrorecbMask) != 0
 }
 
-// SetErrorecb Write '1' to disable interrupt for event ERRORECB
-func (r *RegisterIntenclrType) SetErrorecb(value RegisterIntenclrFieldErrorecbEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldErrorecbMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldErrorecbMask)
-	}
+// ClearErrorecb Write '1' to disable interrupt for event ERRORECB
+//
+// ClearErrorecb clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearErrorecb() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldErrorecbMask)
 }
 
 // RegisterEcbdataptrType ECB block encrypt memory pointers

@@ -6,7 +6,7 @@ include "base.td"
 def MODE2Peripheral : PeripheralType<"MODE2", "Real-Time Counter - Clock/Calendar with Alarm"> {
   let registers = [
     Register<"CTRL", 0x0, 16, [
-      Field<"SWRST", 0, 1, ReadWrite, "Software Reset">,
+      Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"MODE", 2, 2, ReadWrite, "Operating Mode", [ Enum<"COUNT32", 0, "Mode 0: 32-bit Counter">, Enum<"COUNT16", 1, "Mode 1: 16-bit Counter">, Enum<"CLOCK", 2, "Mode 2: Clock/Calendar"> ]>,
       Field<"CLKREP", 6, 1, ReadWrite, "Clock Representation">,
@@ -31,19 +31,19 @@ def MODE2Peripheral : PeripheralType<"MODE2", "Real-Time Counter - Clock/Calenda
       Field<"OVFEO", 15, 1, ReadWrite, "Overflow Event Output Enable">,
     ], "MODE2 Event Control">,
     Register<"INTENCLR", 0x6, 8, [
-      Field<"ALARM0", 0, 1, ReadWrite, "Alarm 0 Interrupt Enable">,
-      Field<"SYNCRDY", 6, 1, ReadWrite, "Synchronization Ready Interrupt Enable">,
-      Field<"OVF", 7, 1, ReadWrite, "Overflow Interrupt Enable">,
+      Field<"ALARM0", 0, 1, ReadWriteOneToClear, "Alarm 0 Interrupt Enable">,
+      Field<"SYNCRDY", 6, 1, ReadWriteOneToClear, "Synchronization Ready Interrupt Enable">,
+      Field<"OVF", 7, 1, ReadWriteOneToClear, "Overflow Interrupt Enable">,
     ], "MODE2 Interrupt Enable Clear">,
     Register<"INTENSET", 0x7, 8, [
-      Field<"ALARM0", 0, 1, ReadWrite, "Alarm 0 Interrupt Enable">,
-      Field<"SYNCRDY", 6, 1, ReadWrite, "Synchronization Ready Interrupt Enable">,
-      Field<"OVF", 7, 1, ReadWrite, "Overflow Interrupt Enable">,
+      Field<"ALARM0", 0, 1, ReadWriteOneToSet, "Alarm 0 Interrupt Enable">,
+      Field<"SYNCRDY", 6, 1, ReadWriteOneToSet, "Synchronization Ready Interrupt Enable">,
+      Field<"OVF", 7, 1, ReadWriteOneToSet, "Overflow Interrupt Enable">,
     ], "MODE2 Interrupt Enable Set">,
     Register<"INTFLAG", 0x8, 8, [
-      Field<"ALARM0", 0, 1, ReadWrite, "Alarm 0">,
-      Field<"SYNCRDY", 6, 1, ReadWrite, "Synchronization Ready">,
-      Field<"OVF", 7, 1, ReadWrite, "Overflow">,
+      Field<"ALARM0", 0, 1, ReadWriteOneToClear, "Alarm 0">,
+      Field<"SYNCRDY", 6, 1, ReadWriteOneToClear, "Synchronization Ready">,
+      Field<"OVF", 7, 1, ReadWriteOneToClear, "Overflow">,
     ], "MODE2 Interrupt Flag Status and Clear">,
     Register<"STATUS", 0xa, 8, [
       Field<"SYNCBUSY", 7, 1, ReadWrite, "Synchronization Busy">,

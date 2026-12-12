@@ -176,9 +176,9 @@ func disableHostAndWrapper() {
 }
 
 func clearWrapperInterruptFlags() {
-	regdsi.Dsihost.Dsiwifcr.SetCteif(true)
-	regdsi.Dsihost.Dsiwifcr.SetCerif(true)
-	regdsi.Dsihost.Dsiwifcr.SetCplllif(true)
-	regdsi.Dsihost.Dsiwifcr.SetCplluif(true)
-	regdsi.Dsihost.Dsiwifcr.SetCrrif(true)
+	regdsi.Dsihost.Dsiwifcr.ClearCteif()
+	regdsi.Dsihost.Dsiwifcr.ClearCerif()
+	regdsi.Dsihost.Dsiwifcr.ClearCplllif()
+	regdsi.Dsihost.Dsiwifcr.ClearCplluif()
+	regdsi.Dsihost.Dsiwifcr.ClearCrrif()
 }

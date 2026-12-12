@@ -1451,14 +1451,18 @@ func (r *RegisterFdcanirType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterFdcanirType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterFdcanirType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterFdcanirType) HasBits(mask uint32) bool {
@@ -1476,13 +1480,11 @@ func (r *RegisterFdcanirType) GetRf0n() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldRf0nMask) != 0
 }
 
-// SetRf0n Rx FIFO 0 New Message
-func (r *RegisterFdcanirType) SetRf0n(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldRf0nMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldRf0nMask)
-	}
+// ClearRf0n Rx FIFO 0 New Message
+//
+// ClearRf0n clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearRf0n() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldRf0nMask)
 }
 
 const (
@@ -1495,13 +1497,11 @@ func (r *RegisterFdcanirType) GetRf0w() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldRf0wMask) != 0
 }
 
-// SetRf0w Rx FIFO 0 Full
-func (r *RegisterFdcanirType) SetRf0w(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldRf0wMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldRf0wMask)
-	}
+// ClearRf0w Rx FIFO 0 Full
+//
+// ClearRf0w clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearRf0w() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldRf0wMask)
 }
 
 const (
@@ -1514,13 +1514,11 @@ func (r *RegisterFdcanirType) GetRf0f() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldRf0fMask) != 0
 }
 
-// SetRf0f Rx FIFO 0 Full
-func (r *RegisterFdcanirType) SetRf0f(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldRf0fMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldRf0fMask)
-	}
+// ClearRf0f Rx FIFO 0 Full
+//
+// ClearRf0f clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearRf0f() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldRf0fMask)
 }
 
 const (
@@ -1533,13 +1531,11 @@ func (r *RegisterFdcanirType) GetRf0l() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldRf0lMask) != 0
 }
 
-// SetRf0l Rx FIFO 0 Message Lost
-func (r *RegisterFdcanirType) SetRf0l(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldRf0lMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldRf0lMask)
-	}
+// ClearRf0l Rx FIFO 0 Message Lost
+//
+// ClearRf0l clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearRf0l() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldRf0lMask)
 }
 
 const (
@@ -1552,13 +1548,11 @@ func (r *RegisterFdcanirType) GetRf1n() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldRf1nMask) != 0
 }
 
-// SetRf1n Rx FIFO 1 New Message
-func (r *RegisterFdcanirType) SetRf1n(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldRf1nMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldRf1nMask)
-	}
+// ClearRf1n Rx FIFO 1 New Message
+//
+// ClearRf1n clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearRf1n() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldRf1nMask)
 }
 
 const (
@@ -1571,13 +1565,11 @@ func (r *RegisterFdcanirType) GetRf1w() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldRf1wMask) != 0
 }
 
-// SetRf1w Rx FIFO 1 Watermark Reached
-func (r *RegisterFdcanirType) SetRf1w(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldRf1wMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldRf1wMask)
-	}
+// ClearRf1w Rx FIFO 1 Watermark Reached
+//
+// ClearRf1w clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearRf1w() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldRf1wMask)
 }
 
 const (
@@ -1590,13 +1582,11 @@ func (r *RegisterFdcanirType) GetRf1f() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldRf1fMask) != 0
 }
 
-// SetRf1f Rx FIFO 1 Watermark Reached
-func (r *RegisterFdcanirType) SetRf1f(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldRf1fMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldRf1fMask)
-	}
+// ClearRf1f Rx FIFO 1 Watermark Reached
+//
+// ClearRf1f clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearRf1f() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldRf1fMask)
 }
 
 const (
@@ -1609,13 +1599,11 @@ func (r *RegisterFdcanirType) GetRf1l() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldRf1lMask) != 0
 }
 
-// SetRf1l Rx FIFO 1 Message Lost
-func (r *RegisterFdcanirType) SetRf1l(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldRf1lMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldRf1lMask)
-	}
+// ClearRf1l Rx FIFO 1 Message Lost
+//
+// ClearRf1l clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearRf1l() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldRf1lMask)
 }
 
 const (
@@ -1628,13 +1616,11 @@ func (r *RegisterFdcanirType) GetHpm() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldHpmMask) != 0
 }
 
-// SetHpm High Priority Message
-func (r *RegisterFdcanirType) SetHpm(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldHpmMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldHpmMask)
-	}
+// ClearHpm High Priority Message
+//
+// ClearHpm clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearHpm() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldHpmMask)
 }
 
 const (
@@ -1647,13 +1633,11 @@ func (r *RegisterFdcanirType) GetTc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldTcMask) != 0
 }
 
-// SetTc Transmission Completed
-func (r *RegisterFdcanirType) SetTc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldTcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldTcMask)
-	}
+// ClearTc Transmission Completed
+//
+// ClearTc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearTc() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldTcMask)
 }
 
 const (
@@ -1666,13 +1650,11 @@ func (r *RegisterFdcanirType) GetTcf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldTcfMask) != 0
 }
 
-// SetTcf Transmission Cancellation Finished
-func (r *RegisterFdcanirType) SetTcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldTcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldTcfMask)
-	}
+// ClearTcf Transmission Cancellation Finished
+//
+// ClearTcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearTcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldTcfMask)
 }
 
 const (
@@ -1685,13 +1667,11 @@ func (r *RegisterFdcanirType) GetTef() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldTefMask) != 0
 }
 
-// SetTef Tx FIFO Empty
-func (r *RegisterFdcanirType) SetTef(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldTefMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldTefMask)
-	}
+// ClearTef Tx FIFO Empty
+//
+// ClearTef clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearTef() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldTefMask)
 }
 
 const (
@@ -1704,13 +1684,11 @@ func (r *RegisterFdcanirType) GetTefn() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldTefnMask) != 0
 }
 
-// SetTefn Tx Event FIFO New Entry
-func (r *RegisterFdcanirType) SetTefn(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldTefnMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldTefnMask)
-	}
+// ClearTefn Tx Event FIFO New Entry
+//
+// ClearTefn clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearTefn() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldTefnMask)
 }
 
 const (
@@ -1723,13 +1701,11 @@ func (r *RegisterFdcanirType) GetTefw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldTefwMask) != 0
 }
 
-// SetTefw Tx Event FIFO Watermark Reached
-func (r *RegisterFdcanirType) SetTefw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldTefwMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldTefwMask)
-	}
+// ClearTefw Tx Event FIFO Watermark Reached
+//
+// ClearTefw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearTefw() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldTefwMask)
 }
 
 const (
@@ -1742,13 +1718,11 @@ func (r *RegisterFdcanirType) GetTeff() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldTeffMask) != 0
 }
 
-// SetTeff Tx Event FIFO Full
-func (r *RegisterFdcanirType) SetTeff(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldTeffMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldTeffMask)
-	}
+// ClearTeff Tx Event FIFO Full
+//
+// ClearTeff clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearTeff() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldTeffMask)
 }
 
 const (
@@ -1761,13 +1735,11 @@ func (r *RegisterFdcanirType) GetTefl() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldTeflMask) != 0
 }
 
-// SetTefl Tx Event FIFO Element Lost
-func (r *RegisterFdcanirType) SetTefl(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldTeflMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldTeflMask)
-	}
+// ClearTefl Tx Event FIFO Element Lost
+//
+// ClearTefl clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearTefl() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldTeflMask)
 }
 
 const (
@@ -1780,13 +1752,11 @@ func (r *RegisterFdcanirType) GetTsw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldTswMask) != 0
 }
 
-// SetTsw Timestamp Wraparound
-func (r *RegisterFdcanirType) SetTsw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldTswMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldTswMask)
-	}
+// ClearTsw Timestamp Wraparound
+//
+// ClearTsw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearTsw() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldTswMask)
 }
 
 const (
@@ -1799,13 +1769,11 @@ func (r *RegisterFdcanirType) GetMraf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldMrafMask) != 0
 }
 
-// SetMraf Message RAM Access Failure
-func (r *RegisterFdcanirType) SetMraf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldMrafMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldMrafMask)
-	}
+// ClearMraf Message RAM Access Failure
+//
+// ClearMraf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearMraf() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldMrafMask)
 }
 
 const (
@@ -1818,13 +1786,11 @@ func (r *RegisterFdcanirType) GetToo() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldTooMask) != 0
 }
 
-// SetToo Timeout Occurred
-func (r *RegisterFdcanirType) SetToo(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldTooMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldTooMask)
-	}
+// ClearToo Timeout Occurred
+//
+// ClearToo clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearToo() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldTooMask)
 }
 
 const (
@@ -1837,13 +1803,11 @@ func (r *RegisterFdcanirType) GetDrx() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldDrxMask) != 0
 }
 
-// SetDrx Message stored to Dedicated Rx Buffer
-func (r *RegisterFdcanirType) SetDrx(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldDrxMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldDrxMask)
-	}
+// ClearDrx Message stored to Dedicated Rx Buffer
+//
+// ClearDrx clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearDrx() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldDrxMask)
 }
 
 const (
@@ -1856,13 +1820,11 @@ func (r *RegisterFdcanirType) GetElo() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldEloMask) != 0
 }
 
-// SetElo Error Logging Overflow
-func (r *RegisterFdcanirType) SetElo(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldEloMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldEloMask)
-	}
+// ClearElo Error Logging Overflow
+//
+// ClearElo clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearElo() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldEloMask)
 }
 
 const (
@@ -1875,13 +1837,11 @@ func (r *RegisterFdcanirType) GetEp() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldEpMask) != 0
 }
 
-// SetEp Error Passive
-func (r *RegisterFdcanirType) SetEp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldEpMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldEpMask)
-	}
+// ClearEp Error Passive
+//
+// ClearEp clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearEp() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldEpMask)
 }
 
 const (
@@ -1894,13 +1854,11 @@ func (r *RegisterFdcanirType) GetEw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldEwMask) != 0
 }
 
-// SetEw Warning Status
-func (r *RegisterFdcanirType) SetEw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldEwMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldEwMask)
-	}
+// ClearEw Warning Status
+//
+// ClearEw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearEw() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldEwMask)
 }
 
 const (
@@ -1913,13 +1871,11 @@ func (r *RegisterFdcanirType) GetBo() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldBoMask) != 0
 }
 
-// SetBo Bus_Off Status
-func (r *RegisterFdcanirType) SetBo(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldBoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldBoMask)
-	}
+// ClearBo Bus_Off Status
+//
+// ClearBo clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearBo() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldBoMask)
 }
 
 const (
@@ -1932,13 +1888,11 @@ func (r *RegisterFdcanirType) GetWdi() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldWdiMask) != 0
 }
 
-// SetWdi Watchdog Interrupt
-func (r *RegisterFdcanirType) SetWdi(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldWdiMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldWdiMask)
-	}
+// ClearWdi Watchdog Interrupt
+//
+// ClearWdi clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearWdi() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldWdiMask)
 }
 
 const (
@@ -1951,13 +1905,11 @@ func (r *RegisterFdcanirType) GetPea() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldPeaMask) != 0
 }
 
-// SetPea Protocol Error in Arbitration Phase (Nominal Bit Time is used)
-func (r *RegisterFdcanirType) SetPea(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldPeaMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldPeaMask)
-	}
+// ClearPea Protocol Error in Arbitration Phase (Nominal Bit Time is used)
+//
+// ClearPea clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearPea() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldPeaMask)
 }
 
 const (
@@ -1970,13 +1922,11 @@ func (r *RegisterFdcanirType) GetPed() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldPedMask) != 0
 }
 
-// SetPed Protocol Error in Data Phase (Data Bit Time is used)
-func (r *RegisterFdcanirType) SetPed(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldPedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldPedMask)
-	}
+// ClearPed Protocol Error in Data Phase (Data Bit Time is used)
+//
+// ClearPed clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearPed() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldPedMask)
 }
 
 const (
@@ -1989,13 +1939,11 @@ func (r *RegisterFdcanirType) GetAra() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanirFieldAraMask) != 0
 }
 
-// SetAra Access to Reserved Address
-func (r *RegisterFdcanirType) SetAra(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanirFieldAraMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanirFieldAraMask)
-	}
+// ClearAra Access to Reserved Address
+//
+// ClearAra clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanirType) ClearAra() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanirFieldAraMask)
 }
 
 // RegisterFdcanieType FDCAN Interrupt Enable Register
@@ -3602,14 +3550,18 @@ func (r *RegisterFdcanndat1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterFdcanndat1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterFdcanndat1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterFdcanndat1Type) HasBits(mask uint32) bool {
@@ -3627,13 +3579,11 @@ func (r *RegisterFdcanndat1Type) GetNd0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd0Mask) != 0
 }
 
-// SetNd0 New data
-func (r *RegisterFdcanndat1Type) SetNd0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd0Mask)
-	}
+// ClearNd0 New data
+//
+// ClearNd0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd0() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd0Mask)
 }
 
 const (
@@ -3646,13 +3596,11 @@ func (r *RegisterFdcanndat1Type) GetNd1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd1Mask) != 0
 }
 
-// SetNd1 New data
-func (r *RegisterFdcanndat1Type) SetNd1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd1Mask)
-	}
+// ClearNd1 New data
+//
+// ClearNd1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd1() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd1Mask)
 }
 
 const (
@@ -3665,13 +3613,11 @@ func (r *RegisterFdcanndat1Type) GetNd2() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd2Mask) != 0
 }
 
-// SetNd2 New data
-func (r *RegisterFdcanndat1Type) SetNd2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd2Mask)
-	}
+// ClearNd2 New data
+//
+// ClearNd2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd2() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd2Mask)
 }
 
 const (
@@ -3684,13 +3630,11 @@ func (r *RegisterFdcanndat1Type) GetNd3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd3Mask) != 0
 }
 
-// SetNd3 New data
-func (r *RegisterFdcanndat1Type) SetNd3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd3Mask)
-	}
+// ClearNd3 New data
+//
+// ClearNd3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd3() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd3Mask)
 }
 
 const (
@@ -3703,13 +3647,11 @@ func (r *RegisterFdcanndat1Type) GetNd4() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd4Mask) != 0
 }
 
-// SetNd4 New data
-func (r *RegisterFdcanndat1Type) SetNd4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd4Mask)
-	}
+// ClearNd4 New data
+//
+// ClearNd4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd4() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd4Mask)
 }
 
 const (
@@ -3722,13 +3664,11 @@ func (r *RegisterFdcanndat1Type) GetNd5() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd5Mask) != 0
 }
 
-// SetNd5 New data
-func (r *RegisterFdcanndat1Type) SetNd5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd5Mask)
-	}
+// ClearNd5 New data
+//
+// ClearNd5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd5() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd5Mask)
 }
 
 const (
@@ -3741,13 +3681,11 @@ func (r *RegisterFdcanndat1Type) GetNd6() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd6Mask) != 0
 }
 
-// SetNd6 New data
-func (r *RegisterFdcanndat1Type) SetNd6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd6Mask)
-	}
+// ClearNd6 New data
+//
+// ClearNd6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd6() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd6Mask)
 }
 
 const (
@@ -3760,13 +3698,11 @@ func (r *RegisterFdcanndat1Type) GetNd7() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd7Mask) != 0
 }
 
-// SetNd7 New data
-func (r *RegisterFdcanndat1Type) SetNd7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd7Mask)
-	}
+// ClearNd7 New data
+//
+// ClearNd7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd7() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd7Mask)
 }
 
 const (
@@ -3779,13 +3715,11 @@ func (r *RegisterFdcanndat1Type) GetNd8() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd8Mask) != 0
 }
 
-// SetNd8 New data
-func (r *RegisterFdcanndat1Type) SetNd8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd8Mask)
-	}
+// ClearNd8 New data
+//
+// ClearNd8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd8() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd8Mask)
 }
 
 const (
@@ -3798,13 +3732,11 @@ func (r *RegisterFdcanndat1Type) GetNd9() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd9Mask) != 0
 }
 
-// SetNd9 New data
-func (r *RegisterFdcanndat1Type) SetNd9(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd9Mask)
-	}
+// ClearNd9 New data
+//
+// ClearNd9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd9() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd9Mask)
 }
 
 const (
@@ -3817,13 +3749,11 @@ func (r *RegisterFdcanndat1Type) GetNd10() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd10Mask) != 0
 }
 
-// SetNd10 New data
-func (r *RegisterFdcanndat1Type) SetNd10(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd10Mask)
-	}
+// ClearNd10 New data
+//
+// ClearNd10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd10() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd10Mask)
 }
 
 const (
@@ -3836,13 +3766,11 @@ func (r *RegisterFdcanndat1Type) GetNd11() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd11Mask) != 0
 }
 
-// SetNd11 New data
-func (r *RegisterFdcanndat1Type) SetNd11(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd11Mask)
-	}
+// ClearNd11 New data
+//
+// ClearNd11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd11() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd11Mask)
 }
 
 const (
@@ -3855,13 +3783,11 @@ func (r *RegisterFdcanndat1Type) GetNd12() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd12Mask) != 0
 }
 
-// SetNd12 New data
-func (r *RegisterFdcanndat1Type) SetNd12(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd12Mask)
-	}
+// ClearNd12 New data
+//
+// ClearNd12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd12() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd12Mask)
 }
 
 const (
@@ -3874,13 +3800,11 @@ func (r *RegisterFdcanndat1Type) GetNd13() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd13Mask) != 0
 }
 
-// SetNd13 New data
-func (r *RegisterFdcanndat1Type) SetNd13(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd13Mask)
-	}
+// ClearNd13 New data
+//
+// ClearNd13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd13() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd13Mask)
 }
 
 const (
@@ -3893,13 +3817,11 @@ func (r *RegisterFdcanndat1Type) GetNd14() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd14Mask) != 0
 }
 
-// SetNd14 New data
-func (r *RegisterFdcanndat1Type) SetNd14(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd14Mask)
-	}
+// ClearNd14 New data
+//
+// ClearNd14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd14() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd14Mask)
 }
 
 const (
@@ -3912,13 +3834,11 @@ func (r *RegisterFdcanndat1Type) GetNd15() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd15Mask) != 0
 }
 
-// SetNd15 New data
-func (r *RegisterFdcanndat1Type) SetNd15(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd15Mask)
-	}
+// ClearNd15 New data
+//
+// ClearNd15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd15() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd15Mask)
 }
 
 const (
@@ -3931,13 +3851,11 @@ func (r *RegisterFdcanndat1Type) GetNd16() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd16Mask) != 0
 }
 
-// SetNd16 New data
-func (r *RegisterFdcanndat1Type) SetNd16(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd16Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd16Mask)
-	}
+// ClearNd16 New data
+//
+// ClearNd16 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd16() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd16Mask)
 }
 
 const (
@@ -3950,13 +3868,11 @@ func (r *RegisterFdcanndat1Type) GetNd17() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd17Mask) != 0
 }
 
-// SetNd17 New data
-func (r *RegisterFdcanndat1Type) SetNd17(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd17Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd17Mask)
-	}
+// ClearNd17 New data
+//
+// ClearNd17 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd17() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd17Mask)
 }
 
 const (
@@ -3969,13 +3885,11 @@ func (r *RegisterFdcanndat1Type) GetNd18() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd18Mask) != 0
 }
 
-// SetNd18 New data
-func (r *RegisterFdcanndat1Type) SetNd18(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd18Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd18Mask)
-	}
+// ClearNd18 New data
+//
+// ClearNd18 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd18() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd18Mask)
 }
 
 const (
@@ -3988,13 +3902,11 @@ func (r *RegisterFdcanndat1Type) GetNd19() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd19Mask) != 0
 }
 
-// SetNd19 New data
-func (r *RegisterFdcanndat1Type) SetNd19(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd19Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd19Mask)
-	}
+// ClearNd19 New data
+//
+// ClearNd19 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd19() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd19Mask)
 }
 
 const (
@@ -4007,13 +3919,11 @@ func (r *RegisterFdcanndat1Type) GetNd20() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd20Mask) != 0
 }
 
-// SetNd20 New data
-func (r *RegisterFdcanndat1Type) SetNd20(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd20Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd20Mask)
-	}
+// ClearNd20 New data
+//
+// ClearNd20 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd20() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd20Mask)
 }
 
 const (
@@ -4026,13 +3936,11 @@ func (r *RegisterFdcanndat1Type) GetNd21() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd21Mask) != 0
 }
 
-// SetNd21 New data
-func (r *RegisterFdcanndat1Type) SetNd21(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd21Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd21Mask)
-	}
+// ClearNd21 New data
+//
+// ClearNd21 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd21() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd21Mask)
 }
 
 const (
@@ -4045,13 +3953,11 @@ func (r *RegisterFdcanndat1Type) GetNd22() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd22Mask) != 0
 }
 
-// SetNd22 New data
-func (r *RegisterFdcanndat1Type) SetNd22(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd22Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd22Mask)
-	}
+// ClearNd22 New data
+//
+// ClearNd22 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd22() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd22Mask)
 }
 
 const (
@@ -4064,13 +3970,11 @@ func (r *RegisterFdcanndat1Type) GetNd23() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd23Mask) != 0
 }
 
-// SetNd23 New data
-func (r *RegisterFdcanndat1Type) SetNd23(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd23Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd23Mask)
-	}
+// ClearNd23 New data
+//
+// ClearNd23 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd23() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd23Mask)
 }
 
 const (
@@ -4083,13 +3987,11 @@ func (r *RegisterFdcanndat1Type) GetNd24() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd24Mask) != 0
 }
 
-// SetNd24 New data
-func (r *RegisterFdcanndat1Type) SetNd24(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd24Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd24Mask)
-	}
+// ClearNd24 New data
+//
+// ClearNd24 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd24() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd24Mask)
 }
 
 const (
@@ -4102,13 +4004,11 @@ func (r *RegisterFdcanndat1Type) GetNd25() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd25Mask) != 0
 }
 
-// SetNd25 New data
-func (r *RegisterFdcanndat1Type) SetNd25(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd25Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd25Mask)
-	}
+// ClearNd25 New data
+//
+// ClearNd25 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd25() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd25Mask)
 }
 
 const (
@@ -4121,13 +4021,11 @@ func (r *RegisterFdcanndat1Type) GetNd26() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd26Mask) != 0
 }
 
-// SetNd26 New data
-func (r *RegisterFdcanndat1Type) SetNd26(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd26Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd26Mask)
-	}
+// ClearNd26 New data
+//
+// ClearNd26 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd26() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd26Mask)
 }
 
 const (
@@ -4140,13 +4038,11 @@ func (r *RegisterFdcanndat1Type) GetNd27() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd27Mask) != 0
 }
 
-// SetNd27 New data
-func (r *RegisterFdcanndat1Type) SetNd27(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd27Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd27Mask)
-	}
+// ClearNd27 New data
+//
+// ClearNd27 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd27() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd27Mask)
 }
 
 const (
@@ -4159,13 +4055,11 @@ func (r *RegisterFdcanndat1Type) GetNd28() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd28Mask) != 0
 }
 
-// SetNd28 New data
-func (r *RegisterFdcanndat1Type) SetNd28(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd28Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd28Mask)
-	}
+// ClearNd28 New data
+//
+// ClearNd28 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd28() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd28Mask)
 }
 
 const (
@@ -4178,13 +4072,11 @@ func (r *RegisterFdcanndat1Type) GetNd29() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd29Mask) != 0
 }
 
-// SetNd29 New data
-func (r *RegisterFdcanndat1Type) SetNd29(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd29Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd29Mask)
-	}
+// ClearNd29 New data
+//
+// ClearNd29 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd29() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd29Mask)
 }
 
 const (
@@ -4197,13 +4089,11 @@ func (r *RegisterFdcanndat1Type) GetNd30() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd30Mask) != 0
 }
 
-// SetNd30 New data
-func (r *RegisterFdcanndat1Type) SetNd30(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd30Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd30Mask)
-	}
+// ClearNd30 New data
+//
+// ClearNd30 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd30() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd30Mask)
 }
 
 const (
@@ -4216,13 +4106,11 @@ func (r *RegisterFdcanndat1Type) GetNd31() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat1FieldNd31Mask) != 0
 }
 
-// SetNd31 New data
-func (r *RegisterFdcanndat1Type) SetNd31(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat1FieldNd31Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat1FieldNd31Mask)
-	}
+// ClearNd31 New data
+//
+// ClearNd31 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat1Type) ClearNd31() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat1FieldNd31Mask)
 }
 
 // RegisterFdcanndat2Type FDCAN New Data 2 Register
@@ -4236,14 +4124,18 @@ func (r *RegisterFdcanndat2Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterFdcanndat2Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterFdcanndat2Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterFdcanndat2Type) HasBits(mask uint32) bool {
@@ -4261,13 +4153,11 @@ func (r *RegisterFdcanndat2Type) GetNd32() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd32Mask) != 0
 }
 
-// SetNd32 New data
-func (r *RegisterFdcanndat2Type) SetNd32(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd32Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd32Mask)
-	}
+// ClearNd32 New data
+//
+// ClearNd32 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd32() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd32Mask)
 }
 
 const (
@@ -4280,13 +4170,11 @@ func (r *RegisterFdcanndat2Type) GetNd33() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd33Mask) != 0
 }
 
-// SetNd33 New data
-func (r *RegisterFdcanndat2Type) SetNd33(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd33Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd33Mask)
-	}
+// ClearNd33 New data
+//
+// ClearNd33 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd33() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd33Mask)
 }
 
 const (
@@ -4299,13 +4187,11 @@ func (r *RegisterFdcanndat2Type) GetNd34() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd34Mask) != 0
 }
 
-// SetNd34 New data
-func (r *RegisterFdcanndat2Type) SetNd34(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd34Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd34Mask)
-	}
+// ClearNd34 New data
+//
+// ClearNd34 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd34() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd34Mask)
 }
 
 const (
@@ -4318,13 +4204,11 @@ func (r *RegisterFdcanndat2Type) GetNd35() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd35Mask) != 0
 }
 
-// SetNd35 New data
-func (r *RegisterFdcanndat2Type) SetNd35(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd35Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd35Mask)
-	}
+// ClearNd35 New data
+//
+// ClearNd35 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd35() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd35Mask)
 }
 
 const (
@@ -4337,13 +4221,11 @@ func (r *RegisterFdcanndat2Type) GetNd36() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd36Mask) != 0
 }
 
-// SetNd36 New data
-func (r *RegisterFdcanndat2Type) SetNd36(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd36Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd36Mask)
-	}
+// ClearNd36 New data
+//
+// ClearNd36 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd36() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd36Mask)
 }
 
 const (
@@ -4356,13 +4238,11 @@ func (r *RegisterFdcanndat2Type) GetNd37() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd37Mask) != 0
 }
 
-// SetNd37 New data
-func (r *RegisterFdcanndat2Type) SetNd37(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd37Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd37Mask)
-	}
+// ClearNd37 New data
+//
+// ClearNd37 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd37() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd37Mask)
 }
 
 const (
@@ -4375,13 +4255,11 @@ func (r *RegisterFdcanndat2Type) GetNd38() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd38Mask) != 0
 }
 
-// SetNd38 New data
-func (r *RegisterFdcanndat2Type) SetNd38(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd38Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd38Mask)
-	}
+// ClearNd38 New data
+//
+// ClearNd38 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd38() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd38Mask)
 }
 
 const (
@@ -4394,13 +4272,11 @@ func (r *RegisterFdcanndat2Type) GetNd39() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd39Mask) != 0
 }
 
-// SetNd39 New data
-func (r *RegisterFdcanndat2Type) SetNd39(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd39Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd39Mask)
-	}
+// ClearNd39 New data
+//
+// ClearNd39 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd39() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd39Mask)
 }
 
 const (
@@ -4413,13 +4289,11 @@ func (r *RegisterFdcanndat2Type) GetNd40() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd40Mask) != 0
 }
 
-// SetNd40 New data
-func (r *RegisterFdcanndat2Type) SetNd40(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd40Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd40Mask)
-	}
+// ClearNd40 New data
+//
+// ClearNd40 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd40() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd40Mask)
 }
 
 const (
@@ -4432,13 +4306,11 @@ func (r *RegisterFdcanndat2Type) GetNd41() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd41Mask) != 0
 }
 
-// SetNd41 New data
-func (r *RegisterFdcanndat2Type) SetNd41(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd41Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd41Mask)
-	}
+// ClearNd41 New data
+//
+// ClearNd41 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd41() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd41Mask)
 }
 
 const (
@@ -4451,13 +4323,11 @@ func (r *RegisterFdcanndat2Type) GetNd42() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd42Mask) != 0
 }
 
-// SetNd42 New data
-func (r *RegisterFdcanndat2Type) SetNd42(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd42Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd42Mask)
-	}
+// ClearNd42 New data
+//
+// ClearNd42 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd42() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd42Mask)
 }
 
 const (
@@ -4470,13 +4340,11 @@ func (r *RegisterFdcanndat2Type) GetNd43() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd43Mask) != 0
 }
 
-// SetNd43 New data
-func (r *RegisterFdcanndat2Type) SetNd43(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd43Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd43Mask)
-	}
+// ClearNd43 New data
+//
+// ClearNd43 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd43() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd43Mask)
 }
 
 const (
@@ -4489,13 +4357,11 @@ func (r *RegisterFdcanndat2Type) GetNd44() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd44Mask) != 0
 }
 
-// SetNd44 New data
-func (r *RegisterFdcanndat2Type) SetNd44(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd44Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd44Mask)
-	}
+// ClearNd44 New data
+//
+// ClearNd44 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd44() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd44Mask)
 }
 
 const (
@@ -4508,13 +4374,11 @@ func (r *RegisterFdcanndat2Type) GetNd45() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd45Mask) != 0
 }
 
-// SetNd45 New data
-func (r *RegisterFdcanndat2Type) SetNd45(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd45Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd45Mask)
-	}
+// ClearNd45 New data
+//
+// ClearNd45 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd45() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd45Mask)
 }
 
 const (
@@ -4527,13 +4391,11 @@ func (r *RegisterFdcanndat2Type) GetNd46() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd46Mask) != 0
 }
 
-// SetNd46 New data
-func (r *RegisterFdcanndat2Type) SetNd46(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd46Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd46Mask)
-	}
+// ClearNd46 New data
+//
+// ClearNd46 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd46() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd46Mask)
 }
 
 const (
@@ -4546,13 +4408,11 @@ func (r *RegisterFdcanndat2Type) GetNd47() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd47Mask) != 0
 }
 
-// SetNd47 New data
-func (r *RegisterFdcanndat2Type) SetNd47(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd47Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd47Mask)
-	}
+// ClearNd47 New data
+//
+// ClearNd47 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd47() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd47Mask)
 }
 
 const (
@@ -4565,13 +4425,11 @@ func (r *RegisterFdcanndat2Type) GetNd48() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd48Mask) != 0
 }
 
-// SetNd48 New data
-func (r *RegisterFdcanndat2Type) SetNd48(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd48Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd48Mask)
-	}
+// ClearNd48 New data
+//
+// ClearNd48 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd48() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd48Mask)
 }
 
 const (
@@ -4584,13 +4442,11 @@ func (r *RegisterFdcanndat2Type) GetNd49() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd49Mask) != 0
 }
 
-// SetNd49 New data
-func (r *RegisterFdcanndat2Type) SetNd49(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd49Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd49Mask)
-	}
+// ClearNd49 New data
+//
+// ClearNd49 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd49() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd49Mask)
 }
 
 const (
@@ -4603,13 +4459,11 @@ func (r *RegisterFdcanndat2Type) GetNd50() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd50Mask) != 0
 }
 
-// SetNd50 New data
-func (r *RegisterFdcanndat2Type) SetNd50(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd50Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd50Mask)
-	}
+// ClearNd50 New data
+//
+// ClearNd50 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd50() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd50Mask)
 }
 
 const (
@@ -4622,13 +4476,11 @@ func (r *RegisterFdcanndat2Type) GetNd51() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd51Mask) != 0
 }
 
-// SetNd51 New data
-func (r *RegisterFdcanndat2Type) SetNd51(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd51Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd51Mask)
-	}
+// ClearNd51 New data
+//
+// ClearNd51 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd51() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd51Mask)
 }
 
 const (
@@ -4641,13 +4493,11 @@ func (r *RegisterFdcanndat2Type) GetNd52() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd52Mask) != 0
 }
 
-// SetNd52 New data
-func (r *RegisterFdcanndat2Type) SetNd52(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd52Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd52Mask)
-	}
+// ClearNd52 New data
+//
+// ClearNd52 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd52() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd52Mask)
 }
 
 const (
@@ -4660,13 +4510,11 @@ func (r *RegisterFdcanndat2Type) GetNd53() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd53Mask) != 0
 }
 
-// SetNd53 New data
-func (r *RegisterFdcanndat2Type) SetNd53(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd53Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd53Mask)
-	}
+// ClearNd53 New data
+//
+// ClearNd53 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd53() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd53Mask)
 }
 
 const (
@@ -4679,13 +4527,11 @@ func (r *RegisterFdcanndat2Type) GetNd54() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd54Mask) != 0
 }
 
-// SetNd54 New data
-func (r *RegisterFdcanndat2Type) SetNd54(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd54Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd54Mask)
-	}
+// ClearNd54 New data
+//
+// ClearNd54 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd54() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd54Mask)
 }
 
 const (
@@ -4698,13 +4544,11 @@ func (r *RegisterFdcanndat2Type) GetNd55() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd55Mask) != 0
 }
 
-// SetNd55 New data
-func (r *RegisterFdcanndat2Type) SetNd55(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd55Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd55Mask)
-	}
+// ClearNd55 New data
+//
+// ClearNd55 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd55() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd55Mask)
 }
 
 const (
@@ -4717,13 +4561,11 @@ func (r *RegisterFdcanndat2Type) GetNd56() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd56Mask) != 0
 }
 
-// SetNd56 New data
-func (r *RegisterFdcanndat2Type) SetNd56(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd56Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd56Mask)
-	}
+// ClearNd56 New data
+//
+// ClearNd56 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd56() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd56Mask)
 }
 
 const (
@@ -4736,13 +4578,11 @@ func (r *RegisterFdcanndat2Type) GetNd57() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd57Mask) != 0
 }
 
-// SetNd57 New data
-func (r *RegisterFdcanndat2Type) SetNd57(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd57Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd57Mask)
-	}
+// ClearNd57 New data
+//
+// ClearNd57 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd57() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd57Mask)
 }
 
 const (
@@ -4755,13 +4595,11 @@ func (r *RegisterFdcanndat2Type) GetNd58() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd58Mask) != 0
 }
 
-// SetNd58 New data
-func (r *RegisterFdcanndat2Type) SetNd58(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd58Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd58Mask)
-	}
+// ClearNd58 New data
+//
+// ClearNd58 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd58() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd58Mask)
 }
 
 const (
@@ -4774,13 +4612,11 @@ func (r *RegisterFdcanndat2Type) GetNd59() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd59Mask) != 0
 }
 
-// SetNd59 New data
-func (r *RegisterFdcanndat2Type) SetNd59(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd59Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd59Mask)
-	}
+// ClearNd59 New data
+//
+// ClearNd59 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd59() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd59Mask)
 }
 
 const (
@@ -4793,13 +4629,11 @@ func (r *RegisterFdcanndat2Type) GetNd60() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd60Mask) != 0
 }
 
-// SetNd60 New data
-func (r *RegisterFdcanndat2Type) SetNd60(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd60Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd60Mask)
-	}
+// ClearNd60 New data
+//
+// ClearNd60 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd60() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd60Mask)
 }
 
 const (
@@ -4812,13 +4646,11 @@ func (r *RegisterFdcanndat2Type) GetNd61() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd61Mask) != 0
 }
 
-// SetNd61 New data
-func (r *RegisterFdcanndat2Type) SetNd61(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd61Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd61Mask)
-	}
+// ClearNd61 New data
+//
+// ClearNd61 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd61() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd61Mask)
 }
 
 const (
@@ -4831,13 +4663,11 @@ func (r *RegisterFdcanndat2Type) GetNd62() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd62Mask) != 0
 }
 
-// SetNd62 New data
-func (r *RegisterFdcanndat2Type) SetNd62(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd62Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd62Mask)
-	}
+// ClearNd62 New data
+//
+// ClearNd62 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd62() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd62Mask)
 }
 
 const (
@@ -4850,13 +4680,11 @@ func (r *RegisterFdcanndat2Type) GetNd63() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFdcanndat2FieldNd63Mask) != 0
 }
 
-// SetNd63 New data
-func (r *RegisterFdcanndat2Type) SetNd63(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFdcanndat2FieldNd63Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFdcanndat2FieldNd63Mask)
-	}
+// ClearNd63 New data
+//
+// ClearNd63 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFdcanndat2Type) ClearNd63() {
+	volatile.StoreUint32((*uint32)(r), RegisterFdcanndat2FieldNd63Mask)
 }
 
 // RegisterFdcanrxf0cType FDCAN Rx FIFO 0 Configuration Register
@@ -5701,14 +5529,18 @@ func (r *RegisterFdcantxbarType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterFdcantxbarType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterFdcantxbarType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterFdcantxbarType) HasBits(mask uint32) bool {
@@ -5727,8 +5559,10 @@ func (r *RegisterFdcantxbarType) GetAr() uint32 {
 }
 
 // SetAr Add Request
-func (r *RegisterFdcantxbarType) SetAr(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterFdcantxbarFieldArMask)|(uint32(value)<<RegisterFdcantxbarFieldArShift))
+//
+// SetAr sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterFdcantxbarType) SetAr(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterFdcantxbarFieldArShift) & RegisterFdcantxbarFieldArMask))
 }
 
 // RegisterFdcantxbcrType FDCAN Tx Buffer Cancellation Request Register
@@ -5742,14 +5576,18 @@ func (r *RegisterFdcantxbcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterFdcantxbcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterFdcantxbcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterFdcantxbcrType) HasBits(mask uint32) bool {
@@ -5768,8 +5606,10 @@ func (r *RegisterFdcantxbcrType) GetCr() uint32 {
 }
 
 // SetCr Cancellation Request
-func (r *RegisterFdcantxbcrType) SetCr(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterFdcantxbcrFieldCrMask)|(uint32(value)<<RegisterFdcantxbcrFieldCrShift))
+//
+// SetCr sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterFdcantxbcrType) SetCr(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterFdcantxbcrFieldCrShift) & RegisterFdcantxbcrFieldCrMask))
 }
 
 // RegisterFdcantxbtoType FDCAN Tx Buffer Transmission Occurred Register

@@ -106,14 +106,18 @@ func (r *RegisterEpstatusclrType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEpstatusclrType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEpstatusclrType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterEpstatusclrType) HasBits(mask uint8) bool {
@@ -126,13 +130,11 @@ const (
 	RegisterEpstatusclrFieldDtgloutMask  = 0x1
 )
 
-// SetDtglout Data Toggle OUT Clear
-func (r *RegisterEpstatusclrType) SetDtglout(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatusclrFieldDtgloutMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatusclrFieldDtgloutMask)
-	}
+// ClearDtglout Data Toggle OUT Clear
+//
+// ClearDtglout clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusclrType) ClearDtglout() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatusclrFieldDtgloutMask)
 }
 
 const (
@@ -140,13 +142,11 @@ const (
 	RegisterEpstatusclrFieldDtglinMask  = 0x2
 )
 
-// SetDtglin Data Toggle IN Clear
-func (r *RegisterEpstatusclrType) SetDtglin(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatusclrFieldDtglinMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatusclrFieldDtglinMask)
-	}
+// ClearDtglin Data Toggle IN Clear
+//
+// ClearDtglin clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusclrType) ClearDtglin() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatusclrFieldDtglinMask)
 }
 
 const (
@@ -154,13 +154,11 @@ const (
 	RegisterEpstatusclrFieldCurbkMask  = 0x4
 )
 
-// SetCurbk Current Bank Clear
-func (r *RegisterEpstatusclrType) SetCurbk(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatusclrFieldCurbkMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatusclrFieldCurbkMask)
-	}
+// ClearCurbk Current Bank Clear
+//
+// ClearCurbk clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusclrType) ClearCurbk() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatusclrFieldCurbkMask)
 }
 
 const (
@@ -168,13 +166,11 @@ const (
 	RegisterEpstatusclrFieldStallrq0Mask  = 0x10
 )
 
-// SetStallrq0 Stall 0 Request Clear
-func (r *RegisterEpstatusclrType) SetStallrq0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatusclrFieldStallrq0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatusclrFieldStallrq0Mask)
-	}
+// ClearStallrq0 Stall 0 Request Clear
+//
+// ClearStallrq0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusclrType) ClearStallrq0() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatusclrFieldStallrq0Mask)
 }
 
 const (
@@ -182,13 +178,11 @@ const (
 	RegisterEpstatusclrFieldStallrq1Mask  = 0x20
 )
 
-// SetStallrq1 Stall 1 Request Clear
-func (r *RegisterEpstatusclrType) SetStallrq1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatusclrFieldStallrq1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatusclrFieldStallrq1Mask)
-	}
+// ClearStallrq1 Stall 1 Request Clear
+//
+// ClearStallrq1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusclrType) ClearStallrq1() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatusclrFieldStallrq1Mask)
 }
 
 const (
@@ -196,13 +190,11 @@ const (
 	RegisterEpstatusclrFieldBk0rdyMask  = 0x40
 )
 
-// SetBk0rdy Bank 0 Ready Clear
-func (r *RegisterEpstatusclrType) SetBk0rdy(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatusclrFieldBk0rdyMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatusclrFieldBk0rdyMask)
-	}
+// ClearBk0rdy Bank 0 Ready Clear
+//
+// ClearBk0rdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusclrType) ClearBk0rdy() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatusclrFieldBk0rdyMask)
 }
 
 const (
@@ -210,13 +202,11 @@ const (
 	RegisterEpstatusclrFieldBk1rdyMask  = 0x80
 )
 
-// SetBk1rdy Bank 1 Ready Clear
-func (r *RegisterEpstatusclrType) SetBk1rdy(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatusclrFieldBk1rdyMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatusclrFieldBk1rdyMask)
-	}
+// ClearBk1rdy Bank 1 Ready Clear
+//
+// ClearBk1rdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusclrType) ClearBk1rdy() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatusclrFieldBk1rdyMask)
 }
 
 // RegisterEpstatussetType Device End Point Pipe Status Set
@@ -230,14 +220,18 @@ func (r *RegisterEpstatussetType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEpstatussetType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEpstatussetType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterEpstatussetType) HasBits(mask uint8) bool {
@@ -251,12 +245,10 @@ const (
 )
 
 // SetDtglout Data Toggle OUT Set
-func (r *RegisterEpstatussetType) SetDtglout(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatussetFieldDtgloutMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatussetFieldDtgloutMask)
-	}
+//
+// SetDtglout sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatussetType) SetDtglout() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatussetFieldDtgloutMask)
 }
 
 const (
@@ -265,12 +257,10 @@ const (
 )
 
 // SetDtglin Data Toggle IN Set
-func (r *RegisterEpstatussetType) SetDtglin(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatussetFieldDtglinMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatussetFieldDtglinMask)
-	}
+//
+// SetDtglin sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatussetType) SetDtglin() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatussetFieldDtglinMask)
 }
 
 const (
@@ -279,12 +269,10 @@ const (
 )
 
 // SetCurbk Current Bank Set
-func (r *RegisterEpstatussetType) SetCurbk(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatussetFieldCurbkMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatussetFieldCurbkMask)
-	}
+//
+// SetCurbk sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatussetType) SetCurbk() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatussetFieldCurbkMask)
 }
 
 const (
@@ -293,12 +281,10 @@ const (
 )
 
 // SetStallrq0 Stall 0 Request Set
-func (r *RegisterEpstatussetType) SetStallrq0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatussetFieldStallrq0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatussetFieldStallrq0Mask)
-	}
+//
+// SetStallrq0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatussetType) SetStallrq0() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatussetFieldStallrq0Mask)
 }
 
 const (
@@ -307,12 +293,10 @@ const (
 )
 
 // SetStallrq1 Stall 1 Request Set
-func (r *RegisterEpstatussetType) SetStallrq1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatussetFieldStallrq1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatussetFieldStallrq1Mask)
-	}
+//
+// SetStallrq1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatussetType) SetStallrq1() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatussetFieldStallrq1Mask)
 }
 
 const (
@@ -321,12 +305,10 @@ const (
 )
 
 // SetBk0rdy Bank 0 Ready Set
-func (r *RegisterEpstatussetType) SetBk0rdy(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatussetFieldBk0rdyMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatussetFieldBk0rdyMask)
-	}
+//
+// SetBk0rdy sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatussetType) SetBk0rdy() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatussetFieldBk0rdyMask)
 }
 
 const (
@@ -335,12 +317,10 @@ const (
 )
 
 // SetBk1rdy Bank 1 Ready Set
-func (r *RegisterEpstatussetType) SetBk1rdy(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpstatussetFieldBk1rdyMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpstatussetFieldBk1rdyMask)
-	}
+//
+// SetBk1rdy sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatussetType) SetBk1rdy() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpstatussetFieldBk1rdyMask)
 }
 
 // RegisterEpstatusType Device End Point Pipe Status
@@ -450,14 +430,18 @@ func (r *RegisterEpintflagType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEpintflagType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEpintflagType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterEpintflagType) HasBits(mask uint8) bool {
@@ -475,13 +459,11 @@ func (r *RegisterEpintflagType) GetTrcpt0() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintflagFieldTrcpt0Mask) != 0
 }
 
-// SetTrcpt0 Transfer Complete 0
-func (r *RegisterEpintflagType) SetTrcpt0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintflagFieldTrcpt0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintflagFieldTrcpt0Mask)
-	}
+// ClearTrcpt0 Transfer Complete 0
+//
+// ClearTrcpt0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintflagType) ClearTrcpt0() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintflagFieldTrcpt0Mask)
 }
 
 const (
@@ -494,13 +476,11 @@ func (r *RegisterEpintflagType) GetTrcpt1() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintflagFieldTrcpt1Mask) != 0
 }
 
-// SetTrcpt1 Transfer Complete 1
-func (r *RegisterEpintflagType) SetTrcpt1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintflagFieldTrcpt1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintflagFieldTrcpt1Mask)
-	}
+// ClearTrcpt1 Transfer Complete 1
+//
+// ClearTrcpt1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintflagType) ClearTrcpt1() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintflagFieldTrcpt1Mask)
 }
 
 const (
@@ -513,13 +493,11 @@ func (r *RegisterEpintflagType) GetTrfail0() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintflagFieldTrfail0Mask) != 0
 }
 
-// SetTrfail0 Error Flow 0
-func (r *RegisterEpintflagType) SetTrfail0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintflagFieldTrfail0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintflagFieldTrfail0Mask)
-	}
+// ClearTrfail0 Error Flow 0
+//
+// ClearTrfail0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintflagType) ClearTrfail0() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintflagFieldTrfail0Mask)
 }
 
 const (
@@ -532,13 +510,11 @@ func (r *RegisterEpintflagType) GetTrfail1() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintflagFieldTrfail1Mask) != 0
 }
 
-// SetTrfail1 Error Flow 1
-func (r *RegisterEpintflagType) SetTrfail1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintflagFieldTrfail1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintflagFieldTrfail1Mask)
-	}
+// ClearTrfail1 Error Flow 1
+//
+// ClearTrfail1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintflagType) ClearTrfail1() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintflagFieldTrfail1Mask)
 }
 
 const (
@@ -551,13 +527,11 @@ func (r *RegisterEpintflagType) GetRxstp() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintflagFieldRxstpMask) != 0
 }
 
-// SetRxstp Received Setup
-func (r *RegisterEpintflagType) SetRxstp(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintflagFieldRxstpMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintflagFieldRxstpMask)
-	}
+// ClearRxstp Received Setup
+//
+// ClearRxstp clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintflagType) ClearRxstp() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintflagFieldRxstpMask)
 }
 
 const (
@@ -570,13 +544,11 @@ func (r *RegisterEpintflagType) GetStall0() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintflagFieldStall0Mask) != 0
 }
 
-// SetStall0 Stall 0 In/Out
-func (r *RegisterEpintflagType) SetStall0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintflagFieldStall0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintflagFieldStall0Mask)
-	}
+// ClearStall0 Stall 0 In/Out
+//
+// ClearStall0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintflagType) ClearStall0() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintflagFieldStall0Mask)
 }
 
 const (
@@ -589,13 +561,11 @@ func (r *RegisterEpintflagType) GetStall1() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintflagFieldStall1Mask) != 0
 }
 
-// SetStall1 Stall 1 In/Out
-func (r *RegisterEpintflagType) SetStall1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintflagFieldStall1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintflagFieldStall1Mask)
-	}
+// ClearStall1 Stall 1 In/Out
+//
+// ClearStall1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintflagType) ClearStall1() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintflagFieldStall1Mask)
 }
 
 // RegisterEpintenclrType Device End Point Interrupt Clear Enable
@@ -609,14 +579,18 @@ func (r *RegisterEpintenclrType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEpintenclrType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEpintenclrType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterEpintenclrType) HasBits(mask uint8) bool {
@@ -634,13 +608,11 @@ func (r *RegisterEpintenclrType) GetTrcpt0() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintenclrFieldTrcpt0Mask) != 0
 }
 
-// SetTrcpt0 Transfer Complete 0 Interrupt Disable
-func (r *RegisterEpintenclrType) SetTrcpt0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintenclrFieldTrcpt0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintenclrFieldTrcpt0Mask)
-	}
+// ClearTrcpt0 Transfer Complete 0 Interrupt Disable
+//
+// ClearTrcpt0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintenclrType) ClearTrcpt0() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintenclrFieldTrcpt0Mask)
 }
 
 const (
@@ -653,13 +625,11 @@ func (r *RegisterEpintenclrType) GetTrcpt1() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintenclrFieldTrcpt1Mask) != 0
 }
 
-// SetTrcpt1 Transfer Complete 1 Interrupt Disable
-func (r *RegisterEpintenclrType) SetTrcpt1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintenclrFieldTrcpt1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintenclrFieldTrcpt1Mask)
-	}
+// ClearTrcpt1 Transfer Complete 1 Interrupt Disable
+//
+// ClearTrcpt1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintenclrType) ClearTrcpt1() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintenclrFieldTrcpt1Mask)
 }
 
 const (
@@ -672,13 +642,11 @@ func (r *RegisterEpintenclrType) GetTrfail0() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintenclrFieldTrfail0Mask) != 0
 }
 
-// SetTrfail0 Error Flow 0 Interrupt Disable
-func (r *RegisterEpintenclrType) SetTrfail0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintenclrFieldTrfail0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintenclrFieldTrfail0Mask)
-	}
+// ClearTrfail0 Error Flow 0 Interrupt Disable
+//
+// ClearTrfail0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintenclrType) ClearTrfail0() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintenclrFieldTrfail0Mask)
 }
 
 const (
@@ -691,13 +659,11 @@ func (r *RegisterEpintenclrType) GetTrfail1() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintenclrFieldTrfail1Mask) != 0
 }
 
-// SetTrfail1 Error Flow 1 Interrupt Disable
-func (r *RegisterEpintenclrType) SetTrfail1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintenclrFieldTrfail1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintenclrFieldTrfail1Mask)
-	}
+// ClearTrfail1 Error Flow 1 Interrupt Disable
+//
+// ClearTrfail1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintenclrType) ClearTrfail1() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintenclrFieldTrfail1Mask)
 }
 
 const (
@@ -710,13 +676,11 @@ func (r *RegisterEpintenclrType) GetRxstp() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintenclrFieldRxstpMask) != 0
 }
 
-// SetRxstp Received Setup Interrupt Disable
-func (r *RegisterEpintenclrType) SetRxstp(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintenclrFieldRxstpMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintenclrFieldRxstpMask)
-	}
+// ClearRxstp Received Setup Interrupt Disable
+//
+// ClearRxstp clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintenclrType) ClearRxstp() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintenclrFieldRxstpMask)
 }
 
 const (
@@ -729,13 +693,11 @@ func (r *RegisterEpintenclrType) GetStall0() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintenclrFieldStall0Mask) != 0
 }
 
-// SetStall0 Stall 0 Interrupt Disable
-func (r *RegisterEpintenclrType) SetStall0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintenclrFieldStall0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintenclrFieldStall0Mask)
-	}
+// ClearStall0 Stall 0 Interrupt Disable
+//
+// ClearStall0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintenclrType) ClearStall0() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintenclrFieldStall0Mask)
 }
 
 const (
@@ -748,13 +710,11 @@ func (r *RegisterEpintenclrType) GetStall1() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterEpintenclrFieldStall1Mask) != 0
 }
 
-// SetStall1 Stall 1 Interrupt Disable
-func (r *RegisterEpintenclrType) SetStall1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintenclrFieldStall1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintenclrFieldStall1Mask)
-	}
+// ClearStall1 Stall 1 Interrupt Disable
+//
+// ClearStall1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintenclrType) ClearStall1() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintenclrFieldStall1Mask)
 }
 
 // RegisterEpintensetType Device End Point Interrupt Set Enable
@@ -768,14 +728,18 @@ func (r *RegisterEpintensetType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEpintensetType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEpintensetType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterEpintensetType) HasBits(mask uint8) bool {
@@ -794,12 +758,10 @@ func (r *RegisterEpintensetType) GetTrcpt0() bool {
 }
 
 // SetTrcpt0 Transfer Complete 0 Interrupt Enable
-func (r *RegisterEpintensetType) SetTrcpt0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintensetFieldTrcpt0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintensetFieldTrcpt0Mask)
-	}
+//
+// SetTrcpt0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintensetType) SetTrcpt0() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintensetFieldTrcpt0Mask)
 }
 
 const (
@@ -813,12 +775,10 @@ func (r *RegisterEpintensetType) GetTrcpt1() bool {
 }
 
 // SetTrcpt1 Transfer Complete 1 Interrupt Enable
-func (r *RegisterEpintensetType) SetTrcpt1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintensetFieldTrcpt1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintensetFieldTrcpt1Mask)
-	}
+//
+// SetTrcpt1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintensetType) SetTrcpt1() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintensetFieldTrcpt1Mask)
 }
 
 const (
@@ -832,12 +792,10 @@ func (r *RegisterEpintensetType) GetTrfail0() bool {
 }
 
 // SetTrfail0 Error Flow 0 Interrupt Enable
-func (r *RegisterEpintensetType) SetTrfail0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintensetFieldTrfail0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintensetFieldTrfail0Mask)
-	}
+//
+// SetTrfail0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintensetType) SetTrfail0() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintensetFieldTrfail0Mask)
 }
 
 const (
@@ -851,12 +809,10 @@ func (r *RegisterEpintensetType) GetTrfail1() bool {
 }
 
 // SetTrfail1 Error Flow 1 Interrupt Enable
-func (r *RegisterEpintensetType) SetTrfail1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintensetFieldTrfail1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintensetFieldTrfail1Mask)
-	}
+//
+// SetTrfail1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintensetType) SetTrfail1() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintensetFieldTrfail1Mask)
 }
 
 const (
@@ -870,12 +826,10 @@ func (r *RegisterEpintensetType) GetRxstp() bool {
 }
 
 // SetRxstp Received Setup Interrupt Enable
-func (r *RegisterEpintensetType) SetRxstp(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintensetFieldRxstpMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintensetFieldRxstpMask)
-	}
+//
+// SetRxstp sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintensetType) SetRxstp() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintensetFieldRxstpMask)
 }
 
 const (
@@ -889,12 +843,10 @@ func (r *RegisterEpintensetType) GetStall0() bool {
 }
 
 // SetStall0 Stall 0 Interrupt Enable
-func (r *RegisterEpintensetType) SetStall0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintensetFieldStall0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintensetFieldStall0Mask)
-	}
+//
+// SetStall0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintensetType) SetStall0() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintensetFieldStall0Mask)
 }
 
 const (
@@ -908,10 +860,8 @@ func (r *RegisterEpintensetType) GetStall1() bool {
 }
 
 // SetStall1 Stall 1 Interrupt Enable
-func (r *RegisterEpintensetType) SetStall1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterEpintensetFieldStall1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterEpintensetFieldStall1Mask)
-	}
+//
+// SetStall1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpintensetType) SetStall1() {
+	volatile.StoreUint8((*uint8)(r), RegisterEpintensetFieldStall1Mask)
 }

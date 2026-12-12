@@ -3028,14 +3028,18 @@ func (r *RegisterCicrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCicrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCicrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCicrType) HasBits(mask uint32) bool {
@@ -3048,18 +3052,11 @@ const (
 	RegisterCicrFieldLsirdycMask  = 0x1
 )
 
-// GetLsirdyc LSI ready Interrupt Clear
-func (r *RegisterCicrType) GetLsirdyc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCicrFieldLsirdycMask) != 0
-}
-
-// SetLsirdyc LSI ready Interrupt Clear
-func (r *RegisterCicrType) SetLsirdyc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCicrFieldLsirdycMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCicrFieldLsirdycMask)
-	}
+// ClearLsirdyc LSI ready Interrupt Clear
+//
+// ClearLsirdyc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCicrType) ClearLsirdyc() {
+	volatile.StoreUint32((*uint32)(r), RegisterCicrFieldLsirdycMask)
 }
 
 const (
@@ -3067,18 +3064,11 @@ const (
 	RegisterCicrFieldLserdycMask  = 0x2
 )
 
-// GetLserdyc LSE ready Interrupt Clear
-func (r *RegisterCicrType) GetLserdyc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCicrFieldLserdycMask) != 0
-}
-
-// SetLserdyc LSE ready Interrupt Clear
-func (r *RegisterCicrType) SetLserdyc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCicrFieldLserdycMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCicrFieldLserdycMask)
-	}
+// ClearLserdyc LSE ready Interrupt Clear
+//
+// ClearLserdyc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCicrType) ClearLserdyc() {
+	volatile.StoreUint32((*uint32)(r), RegisterCicrFieldLserdycMask)
 }
 
 const (
@@ -3086,18 +3076,11 @@ const (
 	RegisterCicrFieldHsirdycMask  = 0x4
 )
 
-// GetHsirdyc HSI ready Interrupt Clear
-func (r *RegisterCicrType) GetHsirdyc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCicrFieldHsirdycMask) != 0
-}
-
-// SetHsirdyc HSI ready Interrupt Clear
-func (r *RegisterCicrType) SetHsirdyc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCicrFieldHsirdycMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCicrFieldHsirdycMask)
-	}
+// ClearHsirdyc HSI ready Interrupt Clear
+//
+// ClearHsirdyc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCicrType) ClearHsirdyc() {
+	volatile.StoreUint32((*uint32)(r), RegisterCicrFieldHsirdycMask)
 }
 
 const (
@@ -3105,18 +3088,11 @@ const (
 	RegisterCicrFieldHserdycMask  = 0x8
 )
 
-// GetHserdyc HSE ready Interrupt Clear
-func (r *RegisterCicrType) GetHserdyc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCicrFieldHserdycMask) != 0
-}
-
-// SetHserdyc HSE ready Interrupt Clear
-func (r *RegisterCicrType) SetHserdyc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCicrFieldHserdycMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCicrFieldHserdycMask)
-	}
+// ClearHserdyc HSE ready Interrupt Clear
+//
+// ClearHserdyc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCicrType) ClearHserdyc() {
+	volatile.StoreUint32((*uint32)(r), RegisterCicrFieldHserdycMask)
 }
 
 const (
@@ -3124,18 +3100,11 @@ const (
 	RegisterCicrFieldHsereadyinterruptclearMask  = 0x10
 )
 
-// GetHsereadyinterruptclear CSI ready Interrupt Clear
-func (r *RegisterCicrType) GetHsereadyinterruptclear() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCicrFieldHsereadyinterruptclearMask) != 0
-}
-
-// SetHsereadyinterruptclear CSI ready Interrupt Clear
-func (r *RegisterCicrType) SetHsereadyinterruptclear(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCicrFieldHsereadyinterruptclearMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCicrFieldHsereadyinterruptclearMask)
-	}
+// ClearHsereadyinterruptclear CSI ready Interrupt Clear
+//
+// ClearHsereadyinterruptclear clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCicrType) ClearHsereadyinterruptclear() {
+	volatile.StoreUint32((*uint32)(r), RegisterCicrFieldHsereadyinterruptclearMask)
 }
 
 const (
@@ -3143,18 +3112,11 @@ const (
 	RegisterCicrFieldRc48rdycMask  = 0x20
 )
 
-// GetRc48rdyc RC48 ready Interrupt Clear
-func (r *RegisterCicrType) GetRc48rdyc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCicrFieldRc48rdycMask) != 0
-}
-
-// SetRc48rdyc RC48 ready Interrupt Clear
-func (r *RegisterCicrType) SetRc48rdyc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCicrFieldRc48rdycMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCicrFieldRc48rdycMask)
-	}
+// ClearRc48rdyc RC48 ready Interrupt Clear
+//
+// ClearRc48rdyc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCicrType) ClearRc48rdyc() {
+	volatile.StoreUint32((*uint32)(r), RegisterCicrFieldRc48rdycMask)
 }
 
 const (
@@ -3162,18 +3124,11 @@ const (
 	RegisterCicrFieldPll1rdycMask  = 0x40
 )
 
-// GetPll1rdyc PLL1 ready Interrupt Clear
-func (r *RegisterCicrType) GetPll1rdyc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCicrFieldPll1rdycMask) != 0
-}
-
-// SetPll1rdyc PLL1 ready Interrupt Clear
-func (r *RegisterCicrType) SetPll1rdyc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCicrFieldPll1rdycMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCicrFieldPll1rdycMask)
-	}
+// ClearPll1rdyc PLL1 ready Interrupt Clear
+//
+// ClearPll1rdyc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCicrType) ClearPll1rdyc() {
+	volatile.StoreUint32((*uint32)(r), RegisterCicrFieldPll1rdycMask)
 }
 
 const (
@@ -3181,18 +3136,11 @@ const (
 	RegisterCicrFieldPll2rdycMask  = 0x80
 )
 
-// GetPll2rdyc PLL2 ready Interrupt Clear
-func (r *RegisterCicrType) GetPll2rdyc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCicrFieldPll2rdycMask) != 0
-}
-
-// SetPll2rdyc PLL2 ready Interrupt Clear
-func (r *RegisterCicrType) SetPll2rdyc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCicrFieldPll2rdycMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCicrFieldPll2rdycMask)
-	}
+// ClearPll2rdyc PLL2 ready Interrupt Clear
+//
+// ClearPll2rdyc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCicrType) ClearPll2rdyc() {
+	volatile.StoreUint32((*uint32)(r), RegisterCicrFieldPll2rdycMask)
 }
 
 const (
@@ -3200,18 +3148,11 @@ const (
 	RegisterCicrFieldPll3rdycMask  = 0x100
 )
 
-// GetPll3rdyc PLL3 ready Interrupt Clear
-func (r *RegisterCicrType) GetPll3rdyc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCicrFieldPll3rdycMask) != 0
-}
-
-// SetPll3rdyc PLL3 ready Interrupt Clear
-func (r *RegisterCicrType) SetPll3rdyc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCicrFieldPll3rdycMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCicrFieldPll3rdycMask)
-	}
+// ClearPll3rdyc PLL3 ready Interrupt Clear
+//
+// ClearPll3rdyc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCicrType) ClearPll3rdyc() {
+	volatile.StoreUint32((*uint32)(r), RegisterCicrFieldPll3rdycMask)
 }
 
 const (
@@ -3219,18 +3160,11 @@ const (
 	RegisterCicrFieldLsecsscMask  = 0x200
 )
 
-// GetLsecssc LSE clock security system Interrupt Clear
-func (r *RegisterCicrType) GetLsecssc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCicrFieldLsecsscMask) != 0
-}
-
-// SetLsecssc LSE clock security system Interrupt Clear
-func (r *RegisterCicrType) SetLsecssc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCicrFieldLsecsscMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCicrFieldLsecsscMask)
-	}
+// ClearLsecssc LSE clock security system Interrupt Clear
+//
+// ClearLsecssc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCicrType) ClearLsecssc() {
+	volatile.StoreUint32((*uint32)(r), RegisterCicrFieldLsecsscMask)
 }
 
 const (
@@ -3238,18 +3172,11 @@ const (
 	RegisterCicrFieldHsecsscMask  = 0x400
 )
 
-// GetHsecssc HSE clock security system Interrupt Clear
-func (r *RegisterCicrType) GetHsecssc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCicrFieldHsecsscMask) != 0
-}
-
-// SetHsecssc HSE clock security system Interrupt Clear
-func (r *RegisterCicrType) SetHsecssc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCicrFieldHsecsscMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCicrFieldHsecsscMask)
-	}
+// ClearHsecssc HSE clock security system Interrupt Clear
+//
+// ClearHsecssc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCicrType) ClearHsecssc() {
+	volatile.StoreUint32((*uint32)(r), RegisterCicrFieldHsecsscMask)
 }
 
 // RegisterBdcrType RCC Backup Domain Control Register

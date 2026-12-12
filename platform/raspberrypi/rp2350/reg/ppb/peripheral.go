@@ -5627,11 +5627,15 @@ const (
 )
 
 // GetEnable Enable SysTick counter: 0 = Counter disabled. 1 = Counter enabled.
+//
+// Reading the register clears Countflag.
 func (r *RegisterSystcsrType) GetEnable() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSystcsrFieldEnableMask) != 0
 }
 
 // SetEnable Enable SysTick counter: 0 = Counter disabled. 1 = Counter enabled.
+//
+// Reading the register clears Countflag.
 func (r *RegisterSystcsrType) SetEnable(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSystcsrFieldEnableMask)
@@ -5646,11 +5650,15 @@ const (
 )
 
 // GetTickint Enables SysTick exception request: 0 = Counting down to zero does not assert the SysTick exception request. 1 = Counting down to zero to asserts the SysTick exception request.
+//
+// Reading the register clears Countflag.
 func (r *RegisterSystcsrType) GetTickint() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSystcsrFieldTickintMask) != 0
 }
 
 // SetTickint Enables SysTick exception request: 0 = Counting down to zero does not assert the SysTick exception request. 1 = Counting down to zero to asserts the SysTick exception request.
+//
+// Reading the register clears Countflag.
 func (r *RegisterSystcsrType) SetTickint(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSystcsrFieldTickintMask)
@@ -5665,11 +5673,15 @@ const (
 )
 
 // GetClksource SysTick clock source. Always reads as one if SYST_CALIB reports NOREF. Selects the SysTick timer clock source: 0 = External reference clock. 1 = Processor clock.
+//
+// Reading the register clears Countflag.
 func (r *RegisterSystcsrType) GetClksource() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSystcsrFieldClksourceMask) != 0
 }
 
 // SetClksource SysTick clock source. Always reads as one if SYST_CALIB reports NOREF. Selects the SysTick timer clock source: 0 = External reference clock. 1 = Processor clock.
+//
+// Reading the register clears Countflag.
 func (r *RegisterSystcsrType) SetClksource(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSystcsrFieldClksourceMask)
@@ -5684,6 +5696,8 @@ const (
 )
 
 // GetCountflag Returns 1 if timer counted to 0 since last time this was read. Clears on read by application or debugger.
+//
+// Reading the register clears Countflag.
 func (r *RegisterSystcsrType) GetCountflag() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSystcsrFieldCountflagMask) != 0
 }
@@ -5837,14 +5851,18 @@ func (r *RegisterNviciser0Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterNviciser0Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterNviciser0Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterNviciser0Type) HasBits(mask uint32) bool {
@@ -5863,8 +5881,10 @@ func (r *RegisterNviciser0Type) GetSetena() uint32 {
 }
 
 // SetSetena For SETENA[m] in NVIC_ISER*n, indicates whether interrupt 32*n + m is enabled
-func (r *RegisterNviciser0Type) SetSetena(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterNviciser0FieldSetenaMask)|(uint32(value)<<RegisterNviciser0FieldSetenaShift))
+//
+// SetSetena sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterNviciser0Type) SetSetena(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterNviciser0FieldSetenaShift) & RegisterNviciser0FieldSetenaMask))
 }
 
 // RegisterNviciser1Type Enables or reads the enabled state of each group of 32 interrupts
@@ -5878,14 +5898,18 @@ func (r *RegisterNviciser1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterNviciser1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterNviciser1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterNviciser1Type) HasBits(mask uint32) bool {
@@ -5904,8 +5928,10 @@ func (r *RegisterNviciser1Type) GetSetena() uint32 {
 }
 
 // SetSetena For SETENA[m] in NVIC_ISER*n, indicates whether interrupt 32*n + m is enabled
-func (r *RegisterNviciser1Type) SetSetena(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterNviciser1FieldSetenaMask)|(uint32(value)<<RegisterNviciser1FieldSetenaShift))
+//
+// SetSetena sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterNviciser1Type) SetSetena(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterNviciser1FieldSetenaShift) & RegisterNviciser1FieldSetenaMask))
 }
 
 // RegisterNvicicer0Type Clears or reads the enabled state of each group of 32 interrupts
@@ -5919,14 +5945,18 @@ func (r *RegisterNvicicer0Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterNvicicer0Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterNvicicer0Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterNvicicer0Type) HasBits(mask uint32) bool {
@@ -5944,9 +5974,11 @@ func (r *RegisterNvicicer0Type) GetClrena() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterNvicicer0FieldClrenaMask) >> RegisterNvicicer0FieldClrenaShift)
 }
 
-// SetClrena For CLRENA[m] in NVIC_ICER*n, indicates whether interrupt 32*n + m is enabled
-func (r *RegisterNvicicer0Type) SetClrena(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterNvicicer0FieldClrenaMask)|(uint32(value)<<RegisterNvicicer0FieldClrenaShift))
+// ClearClrena For CLRENA[m] in NVIC_ICER*n, indicates whether interrupt 32*n + m is enabled
+//
+// ClearClrena clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterNvicicer0Type) ClearClrena(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterNvicicer0FieldClrenaShift) & RegisterNvicicer0FieldClrenaMask))
 }
 
 // RegisterNvicicer1Type Clears or reads the enabled state of each group of 32 interrupts
@@ -5960,14 +5992,18 @@ func (r *RegisterNvicicer1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterNvicicer1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterNvicicer1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterNvicicer1Type) HasBits(mask uint32) bool {
@@ -5985,9 +6021,11 @@ func (r *RegisterNvicicer1Type) GetClrena() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterNvicicer1FieldClrenaMask) >> RegisterNvicicer1FieldClrenaShift)
 }
 
-// SetClrena For CLRENA[m] in NVIC_ICER*n, indicates whether interrupt 32*n + m is enabled
-func (r *RegisterNvicicer1Type) SetClrena(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterNvicicer1FieldClrenaMask)|(uint32(value)<<RegisterNvicicer1FieldClrenaShift))
+// ClearClrena For CLRENA[m] in NVIC_ICER*n, indicates whether interrupt 32*n + m is enabled
+//
+// ClearClrena clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterNvicicer1Type) ClearClrena(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterNvicicer1FieldClrenaShift) & RegisterNvicicer1FieldClrenaMask))
 }
 
 // RegisterNvicispr0Type Enables or reads the pending state of each group of 32 interrupts
@@ -6001,14 +6039,18 @@ func (r *RegisterNvicispr0Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterNvicispr0Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterNvicispr0Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterNvicispr0Type) HasBits(mask uint32) bool {
@@ -6027,8 +6069,10 @@ func (r *RegisterNvicispr0Type) GetSetpend() uint32 {
 }
 
 // SetSetpend For SETPEND[m] in NVIC_ISPR*n, indicates whether interrupt 32*n + m is pending
-func (r *RegisterNvicispr0Type) SetSetpend(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterNvicispr0FieldSetpendMask)|(uint32(value)<<RegisterNvicispr0FieldSetpendShift))
+//
+// SetSetpend sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterNvicispr0Type) SetSetpend(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterNvicispr0FieldSetpendShift) & RegisterNvicispr0FieldSetpendMask))
 }
 
 // RegisterNvicispr1Type Enables or reads the pending state of each group of 32 interrupts
@@ -6042,14 +6086,18 @@ func (r *RegisterNvicispr1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterNvicispr1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterNvicispr1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterNvicispr1Type) HasBits(mask uint32) bool {
@@ -6068,8 +6116,10 @@ func (r *RegisterNvicispr1Type) GetSetpend() uint32 {
 }
 
 // SetSetpend For SETPEND[m] in NVIC_ISPR*n, indicates whether interrupt 32*n + m is pending
-func (r *RegisterNvicispr1Type) SetSetpend(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterNvicispr1FieldSetpendMask)|(uint32(value)<<RegisterNvicispr1FieldSetpendShift))
+//
+// SetSetpend sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterNvicispr1Type) SetSetpend(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterNvicispr1FieldSetpendShift) & RegisterNvicispr1FieldSetpendMask))
 }
 
 // RegisterNvicicpr0Type Clears or reads the pending state of each group of 32 interrupts
@@ -6083,14 +6133,18 @@ func (r *RegisterNvicicpr0Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterNvicicpr0Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterNvicicpr0Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterNvicicpr0Type) HasBits(mask uint32) bool {
@@ -6108,9 +6162,11 @@ func (r *RegisterNvicicpr0Type) GetClrpend() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterNvicicpr0FieldClrpendMask) >> RegisterNvicicpr0FieldClrpendShift)
 }
 
-// SetClrpend For CLRPEND[m] in NVIC_ICPR*n, indicates whether interrupt 32*n + m is pending
-func (r *RegisterNvicicpr0Type) SetClrpend(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterNvicicpr0FieldClrpendMask)|(uint32(value)<<RegisterNvicicpr0FieldClrpendShift))
+// ClearClrpend For CLRPEND[m] in NVIC_ICPR*n, indicates whether interrupt 32*n + m is pending
+//
+// ClearClrpend clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterNvicicpr0Type) ClearClrpend(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterNvicicpr0FieldClrpendShift) & RegisterNvicicpr0FieldClrpendMask))
 }
 
 // RegisterNvicicpr1Type Clears or reads the pending state of each group of 32 interrupts
@@ -6124,14 +6180,18 @@ func (r *RegisterNvicicpr1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterNvicicpr1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterNvicicpr1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterNvicicpr1Type) HasBits(mask uint32) bool {
@@ -6149,9 +6209,11 @@ func (r *RegisterNvicicpr1Type) GetClrpend() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterNvicicpr1FieldClrpendMask) >> RegisterNvicicpr1FieldClrpendShift)
 }
 
-// SetClrpend For CLRPEND[m] in NVIC_ICPR*n, indicates whether interrupt 32*n + m is pending
-func (r *RegisterNvicicpr1Type) SetClrpend(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterNvicicpr1FieldClrpendMask)|(uint32(value)<<RegisterNvicicpr1FieldClrpendShift))
+// ClearClrpend For CLRPEND[m] in NVIC_ICPR*n, indicates whether interrupt 32*n + m is pending
+//
+// ClearClrpend clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterNvicicpr1Type) ClearClrpend(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterNvicicpr1FieldClrpendShift) & RegisterNvicicpr1FieldClrpendMask))
 }
 
 // RegisterNviciabr0Type For each group of 32 interrupts, shows the active state of each interrupt
@@ -7781,14 +7843,18 @@ func (r *RegisterIcsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIcsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1000000)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIcsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1000000)&^mask)
 }
 
 func (r *RegisterIcsrType) HasBits(mask uint32) bool {
@@ -7859,9 +7925,9 @@ func (r *RegisterIcsrType) GetSttns() bool {
 // SetSttns Controls whether in a single SysTick implementation, the SysTick is Secure or Non-secure
 func (r *RegisterIcsrType) SetSttns(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcsrFieldSttnsMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIcsrFieldSttnsMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldSttnsMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -7870,18 +7936,11 @@ const (
 	RegisterIcsrFieldPendstclrMask  = 0x2000000
 )
 
-// GetPendstclr Allows the SysTick exception pend state to be cleared `FTSSS
-func (r *RegisterIcsrType) GetPendstclr() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldPendstclrMask) != 0
-}
-
-// SetPendstclr Allows the SysTick exception pend state to be cleared `FTSSS
-func (r *RegisterIcsrType) SetPendstclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcsrFieldPendstclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldPendstclrMask)
-	}
+// ClearPendstclr Allows the SysTick exception pend state to be cleared `FTSSS
+//
+// ClearPendstclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcsrType) ClearPendstclr() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1000000)|RegisterIcsrFieldPendstclrMask)
 }
 
 const (
@@ -7894,23 +7953,23 @@ func (r *RegisterIcsrType) GetPendstset() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldPendstsetMask) != 0
 }
 
+// SetPendstset Indicates whether the SysTick `FTSSS exception is pending
+//
+// SetPendstset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcsrType) SetPendstset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1000000)|RegisterIcsrFieldPendstsetMask)
+}
+
 const (
 	RegisterIcsrFieldPendsvclrShift = 27
 	RegisterIcsrFieldPendsvclrMask  = 0x8000000
 )
 
-// GetPendsvclr Allows the PendSV exception pend state to be cleared `FTSSS
-func (r *RegisterIcsrType) GetPendsvclr() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldPendsvclrMask) != 0
-}
-
-// SetPendsvclr Allows the PendSV exception pend state to be cleared `FTSSS
-func (r *RegisterIcsrType) SetPendsvclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcsrFieldPendsvclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldPendsvclrMask)
-	}
+// ClearPendsvclr Allows the PendSV exception pend state to be cleared `FTSSS
+//
+// ClearPendsvclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcsrType) ClearPendsvclr() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1000000)|RegisterIcsrFieldPendsvclrMask)
 }
 
 const (
@@ -7923,23 +7982,23 @@ func (r *RegisterIcsrType) GetPendsvset() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldPendsvsetMask) != 0
 }
 
+// SetPendsvset Indicates whether the PendSV `FTSSS exception is pending
+//
+// SetPendsvset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcsrType) SetPendsvset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1000000)|RegisterIcsrFieldPendsvsetMask)
+}
+
 const (
 	RegisterIcsrFieldPendnmiclrShift = 30
 	RegisterIcsrFieldPendnmiclrMask  = 0x40000000
 )
 
-// GetPendnmiclr Allows the NMI exception pend state to be cleared
-func (r *RegisterIcsrType) GetPendnmiclr() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldPendnmiclrMask) != 0
-}
-
-// SetPendnmiclr Allows the NMI exception pend state to be cleared
-func (r *RegisterIcsrType) SetPendnmiclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcsrFieldPendnmiclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldPendnmiclrMask)
-	}
+// ClearPendnmiclr Allows the NMI exception pend state to be cleared
+//
+// ClearPendnmiclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcsrType) ClearPendnmiclr() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1000000)|RegisterIcsrFieldPendnmiclrMask)
 }
 
 const (
@@ -7950,6 +8009,13 @@ const (
 // GetPendnmiset Indicates whether the NMI exception is pending
 func (r *RegisterIcsrType) GetPendnmiset() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldPendnmisetMask) != 0
+}
+
+// SetPendnmiset Indicates whether the NMI exception is pending
+//
+// SetPendnmiset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcsrType) SetPendnmiset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1000000)|RegisterIcsrFieldPendnmisetMask)
 }
 
 // RegisterVtorType The VTOR indicates the offset of the vector table base address from memory address 0x00000000.
@@ -9082,14 +9148,18 @@ func (r *RegisterCfsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCfsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCfsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCfsrType) HasBits(mask uint32) bool {
@@ -9107,9 +9177,11 @@ func (r *RegisterCfsrType) GetMmfsr() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldMmfsrMask) >> RegisterCfsrFieldMmfsrShift)
 }
 
-// SetMmfsr Provides information on MemManage exceptions
-func (r *RegisterCfsrType) SetMmfsr(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldMmfsrMask)|(uint32(value)<<RegisterCfsrFieldMmfsrShift))
+// ClearMmfsr Provides information on MemManage exceptions
+//
+// ClearMmfsr clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearMmfsr(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCfsrFieldMmfsrShift) & RegisterCfsrFieldMmfsrMask))
 }
 
 const (
@@ -9122,13 +9194,11 @@ func (r *RegisterCfsrType) GetBfsribuserr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldBfsribuserrMask) != 0
 }
 
-// SetBfsribuserr Records whether a BusFault on an instruction prefetch has occurred
-func (r *RegisterCfsrType) SetBfsribuserr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldBfsribuserrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldBfsribuserrMask)
-	}
+// ClearBfsribuserr Records whether a BusFault on an instruction prefetch has occurred
+//
+// ClearBfsribuserr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearBfsribuserr() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldBfsribuserrMask)
 }
 
 const (
@@ -9141,13 +9211,11 @@ func (r *RegisterCfsrType) GetBfsrpreciserr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldBfsrpreciserrMask) != 0
 }
 
-// SetBfsrpreciserr Records whether a precise data access error has occurred
-func (r *RegisterCfsrType) SetBfsrpreciserr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldBfsrpreciserrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldBfsrpreciserrMask)
-	}
+// ClearBfsrpreciserr Records whether a precise data access error has occurred
+//
+// ClearBfsrpreciserr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearBfsrpreciserr() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldBfsrpreciserrMask)
 }
 
 const (
@@ -9160,13 +9228,11 @@ func (r *RegisterCfsrType) GetBfsrimpreciserr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldBfsrimpreciserrMask) != 0
 }
 
-// SetBfsrimpreciserr Records whether an imprecise data access error has occurred
-func (r *RegisterCfsrType) SetBfsrimpreciserr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldBfsrimpreciserrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldBfsrimpreciserrMask)
-	}
+// ClearBfsrimpreciserr Records whether an imprecise data access error has occurred
+//
+// ClearBfsrimpreciserr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearBfsrimpreciserr() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldBfsrimpreciserrMask)
 }
 
 const (
@@ -9179,13 +9245,11 @@ func (r *RegisterCfsrType) GetBfsrunstkerr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldBfsrunstkerrMask) != 0
 }
 
-// SetBfsrunstkerr Records whether a derived BusFault occurred during exception return unstacking
-func (r *RegisterCfsrType) SetBfsrunstkerr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldBfsrunstkerrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldBfsrunstkerrMask)
-	}
+// ClearBfsrunstkerr Records whether a derived BusFault occurred during exception return unstacking
+//
+// ClearBfsrunstkerr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearBfsrunstkerr() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldBfsrunstkerrMask)
 }
 
 const (
@@ -9198,13 +9262,11 @@ func (r *RegisterCfsrType) GetBfsrstkerr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldBfsrstkerrMask) != 0
 }
 
-// SetBfsrstkerr Records whether a derived BusFault occurred during exception entry stacking
-func (r *RegisterCfsrType) SetBfsrstkerr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldBfsrstkerrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldBfsrstkerrMask)
-	}
+// ClearBfsrstkerr Records whether a derived BusFault occurred during exception entry stacking
+//
+// ClearBfsrstkerr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearBfsrstkerr() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldBfsrstkerrMask)
 }
 
 const (
@@ -9217,13 +9279,11 @@ func (r *RegisterCfsrType) GetBfsrlsperr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldBfsrlsperrMask) != 0
 }
 
-// SetBfsrlsperr Records whether a BusFault occurred during FP lazy state preservation
-func (r *RegisterCfsrType) SetBfsrlsperr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldBfsrlsperrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldBfsrlsperrMask)
-	}
+// ClearBfsrlsperr Records whether a BusFault occurred during FP lazy state preservation
+//
+// ClearBfsrlsperr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearBfsrlsperr() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldBfsrlsperrMask)
 }
 
 const (
@@ -9236,13 +9296,11 @@ func (r *RegisterCfsrType) GetBfsrbfarvalid() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldBfsrbfarvalidMask) != 0
 }
 
-// SetBfsrbfarvalid Indicates validity of the contents of the BFAR register
-func (r *RegisterCfsrType) SetBfsrbfarvalid(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldBfsrbfarvalidMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldBfsrbfarvalidMask)
-	}
+// ClearBfsrbfarvalid Indicates validity of the contents of the BFAR register
+//
+// ClearBfsrbfarvalid clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearBfsrbfarvalid() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldBfsrbfarvalidMask)
 }
 
 const (
@@ -9255,13 +9313,11 @@ func (r *RegisterCfsrType) GetUfsrundefinstr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldUfsrundefinstrMask) != 0
 }
 
-// SetUfsrundefinstr Sticky flag indicating whether an undefined instruction error has occurred
-func (r *RegisterCfsrType) SetUfsrundefinstr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldUfsrundefinstrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldUfsrundefinstrMask)
-	}
+// ClearUfsrundefinstr Sticky flag indicating whether an undefined instruction error has occurred
+//
+// ClearUfsrundefinstr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearUfsrundefinstr() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldUfsrundefinstrMask)
 }
 
 const (
@@ -9274,13 +9330,11 @@ func (r *RegisterCfsrType) GetUfsrinvstate() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldUfsrinvstateMask) != 0
 }
 
-// SetUfsrinvstate Sticky flag indicating whether an EPSR.T or EPSR.IT validity error has occurred
-func (r *RegisterCfsrType) SetUfsrinvstate(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldUfsrinvstateMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldUfsrinvstateMask)
-	}
+// ClearUfsrinvstate Sticky flag indicating whether an EPSR.T or EPSR.IT validity error has occurred
+//
+// ClearUfsrinvstate clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearUfsrinvstate() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldUfsrinvstateMask)
 }
 
 const (
@@ -9293,13 +9347,11 @@ func (r *RegisterCfsrType) GetUfsrinvpc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldUfsrinvpcMask) != 0
 }
 
-// SetUfsrinvpc Sticky flag indicating whether an integrity check error has occurred
-func (r *RegisterCfsrType) SetUfsrinvpc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldUfsrinvpcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldUfsrinvpcMask)
-	}
+// ClearUfsrinvpc Sticky flag indicating whether an integrity check error has occurred
+//
+// ClearUfsrinvpc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearUfsrinvpc() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldUfsrinvpcMask)
 }
 
 const (
@@ -9312,13 +9364,11 @@ func (r *RegisterCfsrType) GetUfsrnocp() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldUfsrnocpMask) != 0
 }
 
-// SetUfsrnocp Sticky flag indicating whether a coprocessor disabled or not present error has occurred
-func (r *RegisterCfsrType) SetUfsrnocp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldUfsrnocpMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldUfsrnocpMask)
-	}
+// ClearUfsrnocp Sticky flag indicating whether a coprocessor disabled or not present error has occurred
+//
+// ClearUfsrnocp clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearUfsrnocp() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldUfsrnocpMask)
 }
 
 const (
@@ -9331,13 +9381,11 @@ func (r *RegisterCfsrType) GetUfsrstkof() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldUfsrstkofMask) != 0
 }
 
-// SetUfsrstkof Sticky flag indicating whether a stack overflow error has occurred
-func (r *RegisterCfsrType) SetUfsrstkof(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldUfsrstkofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldUfsrstkofMask)
-	}
+// ClearUfsrstkof Sticky flag indicating whether a stack overflow error has occurred
+//
+// ClearUfsrstkof clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearUfsrstkof() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldUfsrstkofMask)
 }
 
 const (
@@ -9350,13 +9398,11 @@ func (r *RegisterCfsrType) GetUfsrunaligned() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldUfsrunalignedMask) != 0
 }
 
-// SetUfsrunaligned Sticky flag indicating whether an unaligned access error has occurred
-func (r *RegisterCfsrType) SetUfsrunaligned(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldUfsrunalignedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldUfsrunalignedMask)
-	}
+// ClearUfsrunaligned Sticky flag indicating whether an unaligned access error has occurred
+//
+// ClearUfsrunaligned clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearUfsrunaligned() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldUfsrunalignedMask)
 }
 
 const (
@@ -9369,13 +9415,11 @@ func (r *RegisterCfsrType) GetUfsrdivbyzero() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldUfsrdivbyzeroMask) != 0
 }
 
-// SetUfsrdivbyzero Sticky flag indicating whether an integer division by zero error has occurred
-func (r *RegisterCfsrType) SetUfsrdivbyzero(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfsrFieldUfsrdivbyzeroMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldUfsrdivbyzeroMask)
-	}
+// ClearUfsrdivbyzero Sticky flag indicating whether an integer division by zero error has occurred
+//
+// ClearUfsrdivbyzero clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearUfsrdivbyzero() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfsrFieldUfsrdivbyzeroMask)
 }
 
 // RegisterHfsrType Shows the cause of any HardFaults
@@ -9389,14 +9433,18 @@ func (r *RegisterHfsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterHfsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterHfsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterHfsrType) HasBits(mask uint32) bool {
@@ -9414,13 +9462,11 @@ func (r *RegisterHfsrType) GetVecttbl() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterHfsrFieldVecttblMask) != 0
 }
 
-// SetVecttbl Indicates when a fault has occurred because of a vector table read error on exception processing
-func (r *RegisterHfsrType) SetVecttbl(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHfsrFieldVecttblMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHfsrFieldVecttblMask)
-	}
+// ClearVecttbl Indicates when a fault has occurred because of a vector table read error on exception processing
+//
+// ClearVecttbl clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHfsrType) ClearVecttbl() {
+	volatile.StoreUint32((*uint32)(r), RegisterHfsrFieldVecttblMask)
 }
 
 const (
@@ -9433,13 +9479,11 @@ func (r *RegisterHfsrType) GetForced() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterHfsrFieldForcedMask) != 0
 }
 
-// SetForced Indicates that a fault with configurable priority has been escalated to a HardFault exception, because it could not be made active, because of priority, or because it was disabled
-func (r *RegisterHfsrType) SetForced(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHfsrFieldForcedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHfsrFieldForcedMask)
-	}
+// ClearForced Indicates that a fault with configurable priority has been escalated to a HardFault exception, because it could not be made active, because of priority, or because it was disabled
+//
+// ClearForced clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHfsrType) ClearForced() {
+	volatile.StoreUint32((*uint32)(r), RegisterHfsrFieldForcedMask)
 }
 
 const (
@@ -9452,13 +9496,11 @@ func (r *RegisterHfsrType) GetDebugevt() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterHfsrFieldDebugevtMask) != 0
 }
 
-// SetDebugevt Indicates when a Debug event has occurred
-func (r *RegisterHfsrType) SetDebugevt(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHfsrFieldDebugevtMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHfsrFieldDebugevtMask)
-	}
+// ClearDebugevt Indicates when a Debug event has occurred
+//
+// ClearDebugevt clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHfsrType) ClearDebugevt() {
+	volatile.StoreUint32((*uint32)(r), RegisterHfsrFieldDebugevtMask)
 }
 
 // RegisterDfsrType Shows which debug event occurred
@@ -9472,14 +9514,18 @@ func (r *RegisterDfsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDfsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDfsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDfsrType) HasBits(mask uint32) bool {
@@ -9497,13 +9543,11 @@ func (r *RegisterDfsrType) GetHalted() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsrFieldHaltedMask) != 0
 }
 
-// SetHalted Sticky flag indicating that a Halt request debug event or Step debug event has occurred
-func (r *RegisterDfsrType) SetHalted(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsrFieldHaltedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsrFieldHaltedMask)
-	}
+// ClearHalted Sticky flag indicating that a Halt request debug event or Step debug event has occurred
+//
+// ClearHalted clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsrType) ClearHalted() {
+	volatile.StoreUint32((*uint32)(r), RegisterDfsrFieldHaltedMask)
 }
 
 const (
@@ -9516,13 +9560,11 @@ func (r *RegisterDfsrType) GetBkpt() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsrFieldBkptMask) != 0
 }
 
-// SetBkpt Sticky flag indicating whether a Breakpoint debug event has occurred
-func (r *RegisterDfsrType) SetBkpt(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsrFieldBkptMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsrFieldBkptMask)
-	}
+// ClearBkpt Sticky flag indicating whether a Breakpoint debug event has occurred
+//
+// ClearBkpt clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsrType) ClearBkpt() {
+	volatile.StoreUint32((*uint32)(r), RegisterDfsrFieldBkptMask)
 }
 
 const (
@@ -9535,13 +9577,11 @@ func (r *RegisterDfsrType) GetDwttrap() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsrFieldDwttrapMask) != 0
 }
 
-// SetDwttrap Sticky flag indicating whether a Watchpoint debug event has occurred
-func (r *RegisterDfsrType) SetDwttrap(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsrFieldDwttrapMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsrFieldDwttrapMask)
-	}
+// ClearDwttrap Sticky flag indicating whether a Watchpoint debug event has occurred
+//
+// ClearDwttrap clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsrType) ClearDwttrap() {
+	volatile.StoreUint32((*uint32)(r), RegisterDfsrFieldDwttrapMask)
 }
 
 const (
@@ -9554,13 +9594,11 @@ func (r *RegisterDfsrType) GetVcatch() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsrFieldVcatchMask) != 0
 }
 
-// SetVcatch Sticky flag indicating whether a Vector catch debug event has occurred
-func (r *RegisterDfsrType) SetVcatch(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsrFieldVcatchMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsrFieldVcatchMask)
-	}
+// ClearVcatch Sticky flag indicating whether a Vector catch debug event has occurred
+//
+// ClearVcatch clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsrType) ClearVcatch() {
+	volatile.StoreUint32((*uint32)(r), RegisterDfsrFieldVcatchMask)
 }
 
 const (
@@ -9573,13 +9611,11 @@ func (r *RegisterDfsrType) GetExternal() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsrFieldExternalMask) != 0
 }
 
-// SetExternal Sticky flag indicating whether an External debug request debug event has occurred
-func (r *RegisterDfsrType) SetExternal(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsrFieldExternalMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsrFieldExternalMask)
-	}
+// ClearExternal Sticky flag indicating whether an External debug request debug event has occurred
+//
+// ClearExternal clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsrType) ClearExternal() {
+	volatile.StoreUint32((*uint32)(r), RegisterDfsrFieldExternalMask)
 }
 
 // RegisterMmfarType Shows the address of the memory location that caused an MPU fault
@@ -12260,14 +12296,18 @@ func (r *RegisterSfsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSfsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSfsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSfsrType) HasBits(mask uint32) bool {
@@ -12285,13 +12325,11 @@ func (r *RegisterSfsrType) GetInvep() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldInvepMask) != 0
 }
 
-// SetInvep This bit is set if a function call from the Non-secure state or exception targets a non-SG instruction in the Secure state. This bit is also set if the target address is a SG instruction, but there is no matching SAU/IDAU region with the NSC flag set
-func (r *RegisterSfsrType) SetInvep(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldInvepMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldInvepMask)
-	}
+// ClearInvep This bit is set if a function call from the Non-secure state or exception targets a non-SG instruction in the Secure state. This bit is also set if the target address is a SG instruction, but there is no matching SAU/IDAU region with the NSC flag set
+//
+// ClearInvep clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearInvep() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldInvepMask)
 }
 
 const (
@@ -12304,13 +12342,11 @@ func (r *RegisterSfsrType) GetInvis() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldInvisMask) != 0
 }
 
-// SetInvis This bit is set if the integrity signature in an exception stack frame is found to be invalid during the unstacking operation
-func (r *RegisterSfsrType) SetInvis(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldInvisMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldInvisMask)
-	}
+// ClearInvis This bit is set if the integrity signature in an exception stack frame is found to be invalid during the unstacking operation
+//
+// ClearInvis clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearInvis() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldInvisMask)
 }
 
 const (
@@ -12323,13 +12359,11 @@ func (r *RegisterSfsrType) GetInver() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldInverMask) != 0
 }
 
-// SetInver This can be caused by EXC_RETURN.DCRS being set to 0 when returning from an exception in the Non-secure state, or by EXC_RETURN.ES being set to 1 when returning from an exception in the Non-secure state
-func (r *RegisterSfsrType) SetInver(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldInverMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldInverMask)
-	}
+// ClearInver This can be caused by EXC_RETURN.DCRS being set to 0 when returning from an exception in the Non-secure state, or by EXC_RETURN.ES being set to 1 when returning from an exception in the Non-secure state
+//
+// ClearInver clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearInver() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldInverMask)
 }
 
 const (
@@ -12342,13 +12376,11 @@ func (r *RegisterSfsrType) GetAuviol() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldAuviolMask) != 0
 }
 
-// SetAuviol Sticky flag indicating that an attempt was made to access parts of the address space that are marked as Secure with NS-Req for the transaction set to Non-secure. This bit is not set if the violation occurred during lazy state preservation. See LSPERR
-func (r *RegisterSfsrType) SetAuviol(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldAuviolMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldAuviolMask)
-	}
+// ClearAuviol Sticky flag indicating that an attempt was made to access parts of the address space that are marked as Secure with NS-Req for the transaction set to Non-secure. This bit is not set if the violation occurred during lazy state preservation. See LSPERR
+//
+// ClearAuviol clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearAuviol() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldAuviolMask)
 }
 
 const (
@@ -12361,13 +12393,11 @@ func (r *RegisterSfsrType) GetInvtran() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldInvtranMask) != 0
 }
 
-// SetInvtran Sticky flag indicating that an exception was raised due to a branch that was not flagged as being domain crossing causing a transition from Secure to Non-secure memory
-func (r *RegisterSfsrType) SetInvtran(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldInvtranMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldInvtranMask)
-	}
+// ClearInvtran Sticky flag indicating that an exception was raised due to a branch that was not flagged as being domain crossing causing a transition from Secure to Non-secure memory
+//
+// ClearInvtran clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearInvtran() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldInvtranMask)
 }
 
 const (
@@ -12380,13 +12410,11 @@ func (r *RegisterSfsrType) GetLsperr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldLsperrMask) != 0
 }
 
-// SetLsperr Stick flag indicating that an SAU or IDAU violation occurred during the lazy preservation of floating-point state
-func (r *RegisterSfsrType) SetLsperr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldLsperrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldLsperrMask)
-	}
+// ClearLsperr Stick flag indicating that an SAU or IDAU violation occurred during the lazy preservation of floating-point state
+//
+// ClearLsperr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearLsperr() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldLsperrMask)
 }
 
 const (
@@ -12399,13 +12427,11 @@ func (r *RegisterSfsrType) GetSfarvalid() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldSfarvalidMask) != 0
 }
 
-// SetSfarvalid This bit is set when the SFAR register contains a valid value. As with similar fields, such as BFSR.BFARVALID and MMFSR.MMARVALID, this bit can be cleared by other exceptions, such as BusFault
-func (r *RegisterSfsrType) SetSfarvalid(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldSfarvalidMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldSfarvalidMask)
-	}
+// ClearSfarvalid This bit is set when the SFAR register contains a valid value. As with similar fields, such as BFSR.BFARVALID and MMFSR.MMARVALID, this bit can be cleared by other exceptions, such as BusFault
+//
+// ClearSfarvalid clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearSfarvalid() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldSfarvalidMask)
 }
 
 const (
@@ -12418,13 +12444,11 @@ func (r *RegisterSfsrType) GetLserr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldLserrMask) != 0
 }
 
-// SetLserr Sticky flag indicating that an error occurred during lazy state activation or deactivation
-func (r *RegisterSfsrType) SetLserr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldLserrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldLserrMask)
-	}
+// ClearLserr Sticky flag indicating that an error occurred during lazy state activation or deactivation
+//
+// ClearLserr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearLserr() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldLserrMask)
 }
 
 // RegisterSfarType Shows the address of the memory location that caused a Security violation

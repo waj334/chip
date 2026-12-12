@@ -73,14 +73,18 @@ func (r *RegisterCtrlType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrlType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfd0)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrlType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfd0)&^mask)
 }
 
 func (r *RegisterCtrlType) HasBits(mask uint32) bool {
@@ -99,12 +103,10 @@ func (r *RegisterCtrlType) GetControllerreset() bool {
 }
 
 // SetControllerreset To reset controller, firmware should set this bit. This bit is auto-cleared after two AHB and two sdhost_cclk_in clock cycles.
-func (r *RegisterCtrlType) SetControllerreset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldControllerresetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldControllerresetMask)
-	}
+//
+// SetControllerreset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlType) SetControllerreset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfd0)|RegisterCtrlFieldControllerresetMask)
 }
 
 const (
@@ -118,12 +120,10 @@ func (r *RegisterCtrlType) GetFiforeset() bool {
 }
 
 // SetFiforeset To reset FIFO, firmware should set bit to 1. This bit is auto-cleared after completion of reset operation. Note: FIFO pointers will be out of reset after 2 cycles of system clocks in addition to synchronization delay (2 cycles of card clock), after the fifo_reset is cleared.
-func (r *RegisterCtrlType) SetFiforeset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldFiforesetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldFiforesetMask)
-	}
+//
+// SetFiforeset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlType) SetFiforeset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfd0)|RegisterCtrlFieldFiforesetMask)
 }
 
 const (
@@ -137,12 +137,10 @@ func (r *RegisterCtrlType) GetDmareset() bool {
 }
 
 // SetDmareset To reset DMA interface, firmware should set bit to 1. This bit is auto-cleared after two AHB clocks.
-func (r *RegisterCtrlType) SetDmareset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldDmaresetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldDmaresetMask)
-	}
+//
+// SetDmareset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlType) SetDmareset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfd0)|RegisterCtrlFieldDmaresetMask)
 }
 
 const (
@@ -158,9 +156,9 @@ func (r *RegisterCtrlType) GetIntenable() bool {
 // SetIntenable Global interrupt enable/disable bit. 0: Disable; 1: Enable.
 func (r *RegisterCtrlType) SetIntenable(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldIntenableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfc0)|RegisterCtrlFieldIntenableMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldIntenableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfc0)&^RegisterCtrlFieldIntenableMask)
 	}
 }
 
@@ -177,9 +175,9 @@ func (r *RegisterCtrlType) GetReadwait() bool {
 // SetReadwait For sending read-wait to SDIO cards.
 func (r *RegisterCtrlType) SetReadwait(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldReadwaitMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf90)|RegisterCtrlFieldReadwaitMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldReadwaitMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf90)&^RegisterCtrlFieldReadwaitMask)
 	}
 }
 
@@ -196,9 +194,9 @@ func (r *RegisterCtrlType) GetSendirqresponse() bool {
 // SetSendirqresponse Bit automatically clears once response is sent. To wait for MMC card interrupts, host issues CMD40 and waits for interrupt response from MMC card(s). In the meantime, if host wants SD/MMC to exit waiting for interrupt state, it can set this bit, at which time SD/MMC command state-machine sends CMD40 response on bus and returns to idle state.
 func (r *RegisterCtrlType) SetSendirqresponse(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldSendirqresponseMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf50)|RegisterCtrlFieldSendirqresponseMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldSendirqresponseMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf50)&^RegisterCtrlFieldSendirqresponseMask)
 	}
 }
 
@@ -215,9 +213,9 @@ func (r *RegisterCtrlType) GetAbortreaddata() bool {
 // SetAbortreaddata After a suspend-command is issued during a read-operation, software polls the card to find when the suspend-event occurred. Once the suspend-event has occurred, software sets the bit which will reset the data state machine that is waiting for the next block of data. This bit is automatically cleared once the data state machine is reset to idle.
 func (r *RegisterCtrlType) SetAbortreaddata(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldAbortreaddataMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xed0)|RegisterCtrlFieldAbortreaddataMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldAbortreaddataMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xed0)&^RegisterCtrlFieldAbortreaddataMask)
 	}
 }
 
@@ -234,9 +232,9 @@ func (r *RegisterCtrlType) GetSendccsd() bool {
 // SetSendccsd When set, SD/MMC sends CCSD to the CE-ATA device. Software sets this bit only if the current command is expecting CCS (that is, RW_BLK), and if interrupts are enabled for the CE-ATA device. Once the CCSD pattern is sent to the device, SD/MMC automatically clears the SDHOST_SEND_CCSD bit. It also sets the Command Done (CD) bit in the SDHOST_RINTSTS_REG register, and generates an interrupt for the host, in case the Command Done interrupt is not masked. NOTE: Once the SDHOST_SEND_CCSD bit is set, it takes two card clock cycles to drive the CCSD on the CMD line. Due to this, within the boundary conditions the CCSD may be sent to the CE-ATA device, even if the device has signalled CCS.
 func (r *RegisterCtrlType) SetSendccsd(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldSendccsdMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xdd0)|RegisterCtrlFieldSendccsdMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldSendccsdMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xdd0)&^RegisterCtrlFieldSendccsdMask)
 	}
 }
 
@@ -253,9 +251,9 @@ func (r *RegisterCtrlType) GetSendautostopccsd() bool {
 // SetSendautostopccsd Always Set SDHOST_SEND_AUTO_STOP_CCSD and SDHOST_SEND_CCSD bits together; SDHOST_SEND_AUTO_STOP_CCSD should not be set independently of send_ccsd. When set, SD/MMC automatically sends an internally-generated STOP command (CMD12) to the CE-ATA device. After sending this internally-generated STOP command, the Auto Command Done (ACD) bit in SDHOST_RINTSTS_REG is set and an interrupt is generated for the host, in case the ACD interrupt is not masked. After sending the Command Completion Signal Disable (CCSD), SD/MMC automatically clears the SDHOST_SEND_AUTO_STOP_CCSD bit.
 func (r *RegisterCtrlType) SetSendautostopccsd(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldSendautostopccsdMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xbd0)|RegisterCtrlFieldSendautostopccsdMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldSendautostopccsdMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xbd0)&^RegisterCtrlFieldSendautostopccsdMask)
 	}
 }
 
@@ -272,9 +270,9 @@ func (r *RegisterCtrlType) GetCeatadeviceinterruptstatus() bool {
 // SetCeatadeviceinterruptstatus Software should appropriately write to this bit after the power-on reset or any other reset to the CE-ATA device. After reset, the CE-ATA device's interrupt is usually disabled (nIEN = 1). If the host enables the CE-ATA device's interrupt, then software should set this bit.
 func (r *RegisterCtrlType) SetCeatadeviceinterruptstatus(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldCeatadeviceinterruptstatusMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7d0)|RegisterCtrlFieldCeatadeviceinterruptstatusMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldCeatadeviceinterruptstatusMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7d0)&^RegisterCtrlFieldCeatadeviceinterruptstatusMask)
 	}
 }
 
@@ -763,14 +761,18 @@ func (r *RegisterCmdType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCmdType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCmdType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffffff)&^mask)
 }
 
 func (r *RegisterCmdType) HasBits(mask uint32) bool {
@@ -790,7 +792,7 @@ func (r *RegisterCmdType) GetIndex() uint8 {
 
 // SetIndex Command index.
 func (r *RegisterCmdType) SetIndex(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldIndexMask)|(uint32(value)<<RegisterCmdFieldIndexShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffffc0)|(uint32(value)<<RegisterCmdFieldIndexShift))
 }
 
 const (
@@ -806,9 +808,9 @@ func (r *RegisterCmdType) GetResponseexpect() bool {
 // SetResponseexpect 0: No response expected from card; 1: Response expected from card.
 func (r *RegisterCmdType) SetResponseexpect(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldResponseexpectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffffbf)|RegisterCmdFieldResponseexpectMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldResponseexpectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffffbf)&^RegisterCmdFieldResponseexpectMask)
 	}
 }
 
@@ -825,9 +827,9 @@ func (r *RegisterCmdType) GetResponselength() bool {
 // SetResponselength 0: Short response expected from card; 1: Long response expected from card.
 func (r *RegisterCmdType) SetResponselength(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldResponselengthMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffff7f)|RegisterCmdFieldResponselengthMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldResponselengthMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffff7f)&^RegisterCmdFieldResponselengthMask)
 	}
 }
 
@@ -844,9 +846,9 @@ func (r *RegisterCmdType) GetCheckresponsecrc() bool {
 // SetCheckresponsecrc 0: Do not check; 1: Check response CRC. Some of command responses do not return valid CRC bits. Software should disable CRC checks for those commands in order to disable CRC checking by controller.
 func (r *RegisterCmdType) SetCheckresponsecrc(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldCheckresponsecrcMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20fffeff)|RegisterCmdFieldCheckresponsecrcMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldCheckresponsecrcMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20fffeff)&^RegisterCmdFieldCheckresponsecrcMask)
 	}
 }
 
@@ -863,9 +865,9 @@ func (r *RegisterCmdType) GetDataexpected() bool {
 // SetDataexpected 0: No data transfer expected; 1: Data transfer expected.
 func (r *RegisterCmdType) SetDataexpected(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldDataexpectedMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20fffdff)|RegisterCmdFieldDataexpectedMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldDataexpectedMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20fffdff)&^RegisterCmdFieldDataexpectedMask)
 	}
 }
 
@@ -882,9 +884,9 @@ func (r *RegisterCmdType) GetReadwrite() bool {
 // SetReadwrite 0: Read from card; 1: Write to card. Don't care if no data is expected from card.
 func (r *RegisterCmdType) SetReadwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldReadwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20fffbff)|RegisterCmdFieldReadwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldReadwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20fffbff)&^RegisterCmdFieldReadwriteMask)
 	}
 }
 
@@ -901,9 +903,9 @@ func (r *RegisterCmdType) GetTransfermode() bool {
 // SetTransfermode 0: Block data transfer command; 1: Stream data transfer command. Don't care if no data expected.
 func (r *RegisterCmdType) SetTransfermode(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldTransfermodeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20fff7ff)|RegisterCmdFieldTransfermodeMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldTransfermodeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20fff7ff)&^RegisterCmdFieldTransfermodeMask)
 	}
 }
 
@@ -920,9 +922,9 @@ func (r *RegisterCmdType) GetSendautostop() bool {
 // SetSendautostop 0: No stop command is sent at the end of data transfer; 1: Send stop command at the end of data transfer.
 func (r *RegisterCmdType) SetSendautostop(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldSendautostopMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffefff)|RegisterCmdFieldSendautostopMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldSendautostopMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffefff)&^RegisterCmdFieldSendautostopMask)
 	}
 }
 
@@ -939,9 +941,9 @@ func (r *RegisterCmdType) GetWaitprvdatacomplete() bool {
 // SetWaitprvdatacomplete 0: Send command at once, even if previous data transfer has not completed; 1: Wait for previous data transfer to complete before sending Command. The SDHOST_WAIT_PRVDATA_COMPLETE] = 0 option is typically used to query status of card during data transfer or to stop current data transfer. SDHOST_CARD_NUMBERr should be same as in previous command.
 func (r *RegisterCmdType) SetWaitprvdatacomplete(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldWaitprvdatacompleteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffdfff)|RegisterCmdFieldWaitprvdatacompleteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldWaitprvdatacompleteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffdfff)&^RegisterCmdFieldWaitprvdatacompleteMask)
 	}
 }
 
@@ -958,9 +960,9 @@ func (r *RegisterCmdType) GetStopabortcmd() bool {
 // SetStopabortcmd 0: Neither stop nor abort command can stop current data transfer. If abort is sent to function-number currently selected or not in data-transfer mode, then bit should be set to 0; 1: Stop or abort command intended to stop current data transfer in progress. When open-ended or predefined data transfer is in progress, and host issues stop or abort command to stop data transfer, bit should be set so that command/data state-machines of CIU can return correctly to idle state.
 func (r *RegisterCmdType) SetStopabortcmd(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldStopabortcmdMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffbfff)|RegisterCmdFieldStopabortcmdMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldStopabortcmdMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffbfff)&^RegisterCmdFieldStopabortcmdMask)
 	}
 }
 
@@ -977,9 +979,9 @@ func (r *RegisterCmdType) GetSendinitialization() bool {
 // SetSendinitialization 0: Do not send initialization sequence (80 clocks of 1) before sending this command; 1: Send initialization sequence before sending this command. After powered on, 80 clocks must be sent to card for initialization before sending any commands to card. Bit should be set while sending first command to card so that controller will initialize clocks before sending command to card.
 func (r *RegisterCmdType) SetSendinitialization(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldSendinitializationMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ff7fff)|RegisterCmdFieldSendinitializationMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldSendinitializationMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ff7fff)&^RegisterCmdFieldSendinitializationMask)
 	}
 }
 
@@ -995,7 +997,7 @@ func (r *RegisterCmdType) GetCardnumber() uint8 {
 
 // SetCardnumber Card number in use. Represents physical slot number of card being accessed. In SD-only mode, up to two cards are supported.
 func (r *RegisterCmdType) SetCardnumber(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldCardnumberMask)|(uint32(value)<<RegisterCmdFieldCardnumberShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20e0ffff)|(uint32(value)<<RegisterCmdFieldCardnumberShift))
 }
 
 const (
@@ -1011,9 +1013,9 @@ func (r *RegisterCmdType) GetUpdateclockregistersonly() bool {
 // SetUpdateclockregistersonly 0: Normal command sequence; 1: Do not send commands, just update clock register value into card clock domain. Following register values are transferred into card clock domain: CLKDIV, CLRSRC, and CLKENA. Changes card clocks (change frequency, truncate off or on, and set low-frequency mode). This is provided in order to change clock frequency or stop clock without having to send command to cards. During normal command sequence, when sdhost_update_clock_registers_only = 0, following control registers are transferred from BIU to CIU: CMD, CMDARG, TMOUT, CTYPE, BLKSIZ, and BYTCNT. CIU uses new register values for new command sequence to card(s). When bit is set, there are no Command Done interrupts because no command is sent to SD_MMC_CEATA cards.
 func (r *RegisterCmdType) SetUpdateclockregistersonly(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldUpdateclockregistersonlyMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20dfffff)|RegisterCmdFieldUpdateclockregistersonlyMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldUpdateclockregistersonlyMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20dfffff)&^RegisterCmdFieldUpdateclockregistersonlyMask)
 	}
 }
 
@@ -1030,9 +1032,9 @@ func (r *RegisterCmdType) GetReadceatadevice() bool {
 // SetReadceatadevice Read access flag. 0: Host is not performing read access (RW_REG or RW_BLK)towards CE-ATA device; 1: Host is performing read access (RW_REG or RW_BLK) towards CE-ATA device. Software should set this bit to indicate that CE-ATA device is being accessed for read transfer. This bit is used to disable read data timeout indication while performing CE-ATA read transfers. Maximum value of I/O transmission delay can be no less than 10 seconds. SD/MMC should not indicate read data timeout while waiting for data from CE-ATA device.
 func (r *RegisterCmdType) SetReadceatadevice(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldReadceatadeviceMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20bfffff)|RegisterCmdFieldReadceatadeviceMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldReadceatadeviceMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20bfffff)&^RegisterCmdFieldReadceatadeviceMask)
 	}
 }
 
@@ -1049,9 +1051,9 @@ func (r *RegisterCmdType) GetCcsexpected() bool {
 // SetCcsexpected Expected Command Completion Signal (CCS) configuration. 0: Interrupts are not enabled in CE-ATA device (nIEN = 1 in ATA control register), or command does not expect CCS from device; 1: Interrupts are enabled in CE-ATA device (nIEN = 0), and RW_BLK command expects command completion signal from CE-ATA device. If the command expects Command Completion Signal (CCS) from the CE-ATA device, the software should set this control bit. SD/MMC sets Data Transfer Over (DTO) bit in RINTSTS register and generates interrupt to host if Data Transfer Over interrupt is not masked.
 func (r *RegisterCmdType) SetCcsexpected(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldCcsexpectedMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x207fffff)|RegisterCmdFieldCcsexpectedMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldCcsexpectedMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x207fffff)&^RegisterCmdFieldCcsexpectedMask)
 	}
 }
 
@@ -1068,9 +1070,9 @@ func (r *RegisterCmdType) GetUsehole() bool {
 // SetUsehole Use Hold Register. 0: CMD and DATA sent to card bypassing HOLD Register; 1: CMD and DATA sent to card through the HOLD Register.
 func (r *RegisterCmdType) SetUsehole(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldUseholeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffffff)|RegisterCmdFieldUseholeMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldUseholeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffffff)&^RegisterCmdFieldUseholeMask)
 	}
 }
 
@@ -1085,12 +1087,10 @@ func (r *RegisterCmdType) GetStartcmd() bool {
 }
 
 // SetStartcmd Start command. Once command is served by the CIU, this bit is automatically cleared. When this bit is set, host should not attempt to write to any command registers. If a write is attempted, hardware lock error is set in raw interrupt register. Once command is sent and a response is received from SD_MMC_CEATA cards, Command Done bit is set in the raw interrupt Register.
-func (r *RegisterCmdType) SetStartcmd(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldStartcmdMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldStartcmdMask)
-	}
+//
+// SetStartcmd sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetStartcmd() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x20ffffff)|RegisterCmdFieldStartcmdMask)
 }
 
 // RegisterResp0Type Response data register
@@ -1294,14 +1294,18 @@ func (r *RegisterRintstsType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterRintstsType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterRintstsType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterRintstsType) HasBits(mask uint32) bool {
@@ -1319,9 +1323,11 @@ func (r *RegisterRintstsType) GetIntstatusraw() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterRintstsFieldIntstatusrawMask) >> RegisterRintstsFieldIntstatusrawShift)
 }
 
-// SetIntstatusraw Setting a bit clears the corresponding interrupt and writing 0 has no effect. Bits are logged regardless of interrupt mask status. Bit 15 (EBE): End-bit error/no CRC error; Bit 14 (ACD): Auto command done; Bit 13 (SBE/BCI): RX Start Bit Error; Bit 12 (HLE): Hardware locked write error; Bit 11 (FRUN): FIFO underrun/overrun error; Bit 10 (HTO): Data starvation by host timeout (HTO); Bit 9 (DTRO): Data read timeout; Bit 8 (RTO): Response timeout; Bit 7 (DCRC): Data CRC error; Bit 6 (RCRC): Response CRC error; Bit 5 (RXDR): Receive FIFO data request; Bit 4 (TXDR): Transmit FIFO data request; Bit 3 (DTO): Data transfer over; Bit 2 (CD): Command done; Bit 1 (RE): Response error; Bit 0 (CD): Card detect.
-func (r *RegisterRintstsType) SetIntstatusraw(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterRintstsFieldIntstatusrawMask)|(uint32(value)<<RegisterRintstsFieldIntstatusrawShift))
+// ClearIntstatusraw Setting a bit clears the corresponding interrupt and writing 0 has no effect. Bits are logged regardless of interrupt mask status. Bit 15 (EBE): End-bit error/no CRC error; Bit 14 (ACD): Auto command done; Bit 13 (SBE/BCI): RX Start Bit Error; Bit 12 (HLE): Hardware locked write error; Bit 11 (FRUN): FIFO underrun/overrun error; Bit 10 (HTO): Data starvation by host timeout (HTO); Bit 9 (DTRO): Data read timeout; Bit 8 (RTO): Response timeout; Bit 7 (DCRC): Data CRC error; Bit 6 (RCRC): Response CRC error; Bit 5 (RXDR): Receive FIFO data request; Bit 4 (TXDR): Transmit FIFO data request; Bit 3 (DTO): Data transfer over; Bit 2 (CD): Command done; Bit 1 (RE): Response error; Bit 0 (CD): Card detect.
+//
+// ClearIntstatusraw clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterRintstsType) ClearIntstatusraw(bits uint16) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterRintstsFieldIntstatusrawShift) & RegisterRintstsFieldIntstatusrawMask))
 }
 
 const (
@@ -1334,9 +1340,11 @@ func (r *RegisterRintstsType) GetSdiointerruptraw() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterRintstsFieldSdiointerruptrawMask) >> RegisterRintstsFieldSdiointerruptrawShift)
 }
 
-// SetSdiointerruptraw Interrupt from SDIO card, one bit for each card. Bit[17:16] correspond to card1 and card0, respectively. Setting a bit clears the corresponding interrupt bit and writing 0 has no effect. 0: No SDIO interrupt from card; 1: SDIO interrupt from card.
-func (r *RegisterRintstsType) SetSdiointerruptraw(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterRintstsFieldSdiointerruptrawMask)|(uint32(value)<<RegisterRintstsFieldSdiointerruptrawShift))
+// ClearSdiointerruptraw Interrupt from SDIO card, one bit for each card. Bit[17:16] correspond to card1 and card0, respectively. Setting a bit clears the corresponding interrupt bit and writing 0 has no effect. 0: No SDIO interrupt from card; 1: SDIO interrupt from card.
+//
+// ClearSdiointerruptraw clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterRintstsType) ClearSdiointerruptraw(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterRintstsFieldSdiointerruptrawShift) & RegisterRintstsFieldSdiointerruptrawMask))
 }
 
 // RegisterStatusType SD/MMC status register
@@ -2007,14 +2015,18 @@ func (r *RegisterBmodType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterBmodType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x782)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterBmodType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x782)&^mask)
 }
 
 func (r *RegisterBmodType) HasBits(mask uint32) bool {
@@ -2033,12 +2045,10 @@ func (r *RegisterBmodType) GetSwr() bool {
 }
 
 // SetSwr Software Reset. When set, the DMA Controller resets all its internal registers. It is automatically cleared after one clock cycle.
-func (r *RegisterBmodType) SetSwr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBmodFieldSwrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBmodFieldSwrMask)
-	}
+//
+// SetSwr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBmodType) SetSwr() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x782)|RegisterBmodFieldSwrMask)
 }
 
 const (
@@ -2054,9 +2064,9 @@ func (r *RegisterBmodType) GetFb() bool {
 // SetFb Fixed Burst. Controls whether the AHB Master interface performs fixed burst transfers or not. When set, the AHB will use only SINGLE, INCR4, INCR8 or INCR16 during start of normal burst transfers. When reset, the AHB will use SINGLE and INCR burst transfer operations.
 func (r *RegisterBmodType) SetFb(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBmodFieldFbMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x780)|RegisterBmodFieldFbMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBmodFieldFbMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x780)&^RegisterBmodFieldFbMask)
 	}
 }
 
@@ -2073,9 +2083,9 @@ func (r *RegisterBmodType) GetDe() bool {
 // SetDe IDMAC Enable. When set, the IDMAC is enabled.
 func (r *RegisterBmodType) SetDe(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBmodFieldDeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x702)|RegisterBmodFieldDeMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBmodFieldDeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x702)&^RegisterBmodFieldDeMask)
 	}
 }
 
@@ -2091,7 +2101,7 @@ func (r *RegisterBmodType) GetPbl() uint8 {
 
 // SetPbl Programmable Burst Length. These bits indicate the maximum number of beats to be performed in one IDMAC???Internal DMA Control???transaction. The IDMAC will always attempt to burst as specified in PBL each time it starts a burst transfer on the host bus. The permissible values are 1, 4, 8, 16, 32, 64, 128 and 256. This value is the mirror of MSIZE of FIFOTH register. In order to change this value, write the required value to FIFOTH register. This is an encode value as follows: 000: 1-byte transfer; 001: 4-byte transfer; 010: 8-byte transfer; 011: 16-byte transfer; 100: 32-byte transfer; 101: 64-byte transfer; 110: 128-byte transfer; 111: 256-byte transfer. PBL is a read-only value and is applicable only for data access, it does not apply to descriptor access.
 func (r *RegisterBmodType) SetPbl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterBmodFieldPblMask)|(uint32(value)<<RegisterBmodFieldPblShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x82)|(uint32(value)<<RegisterBmodFieldPblShift))
 }
 
 // RegisterPldmndType Poll demand configuration register
@@ -2182,14 +2192,18 @@ func (r *RegisterIdstsType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIdstsType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1e000)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIdstsType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1e000)&^mask)
 }
 
 func (r *RegisterIdstsType) HasBits(mask uint32) bool {
@@ -2207,13 +2221,11 @@ func (r *RegisterIdstsType) GetTi() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIdstsFieldTiMask) != 0
 }
 
-// SetTi Transmit Interrupt. Indicates that data transmission is finished for a descriptor. Writing 1 clears this bit.
-func (r *RegisterIdstsType) SetTi(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIdstsFieldTiMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIdstsFieldTiMask)
-	}
+// ClearTi Transmit Interrupt. Indicates that data transmission is finished for a descriptor. Writing 1 clears this bit.
+//
+// ClearTi clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIdstsType) ClearTi() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1e000)|RegisterIdstsFieldTiMask)
 }
 
 const (
@@ -2226,13 +2238,11 @@ func (r *RegisterIdstsType) GetRi() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIdstsFieldRiMask) != 0
 }
 
-// SetRi Receive Interrupt. Indicates the completion of data reception for a descriptor. Writing 1 clears this bit.
-func (r *RegisterIdstsType) SetRi(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIdstsFieldRiMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIdstsFieldRiMask)
-	}
+// ClearRi Receive Interrupt. Indicates the completion of data reception for a descriptor. Writing 1 clears this bit.
+//
+// ClearRi clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIdstsType) ClearRi() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1e000)|RegisterIdstsFieldRiMask)
 }
 
 const (
@@ -2245,13 +2255,11 @@ func (r *RegisterIdstsType) GetFbe() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIdstsFieldFbeMask) != 0
 }
 
-// SetFbe Fatal Bus Error Interrupt. Indicates that a Bus Error occurred (IDSTS[12:10]) . When this bit is set, the DMA disables all its bus accesses. Writing 1 clears this bit.
-func (r *RegisterIdstsType) SetFbe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIdstsFieldFbeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIdstsFieldFbeMask)
-	}
+// ClearFbe Fatal Bus Error Interrupt. Indicates that a Bus Error occurred (IDSTS[12:10]) . When this bit is set, the DMA disables all its bus accesses. Writing 1 clears this bit.
+//
+// ClearFbe clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIdstsType) ClearFbe() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1e000)|RegisterIdstsFieldFbeMask)
 }
 
 const (
@@ -2264,13 +2272,11 @@ func (r *RegisterIdstsType) GetDu() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIdstsFieldDuMask) != 0
 }
 
-// SetDu Descriptor Unavailable Interrupt. This bit is set when the descriptor is unavailable due to OWNER bit = 0 (DES0[31] = 0). Writing 1 clears this bit.
-func (r *RegisterIdstsType) SetDu(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIdstsFieldDuMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIdstsFieldDuMask)
-	}
+// ClearDu Descriptor Unavailable Interrupt. This bit is set when the descriptor is unavailable due to OWNER bit = 0 (DES0[31] = 0). Writing 1 clears this bit.
+//
+// ClearDu clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIdstsType) ClearDu() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1e000)|RegisterIdstsFieldDuMask)
 }
 
 const (
@@ -2283,13 +2289,11 @@ func (r *RegisterIdstsType) GetCes() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIdstsFieldCesMask) != 0
 }
 
-// SetCes Card Error Summary. Indicates the status of the transaction to/from the card, also present in RINTSTS. Indicates the logical OR of the following bits: EBE : End Bit Error; RTO : Response Timeout/Boot Ack Timeout; RCRC : Response CRC; SBE : Start Bit Error; DRTO : Data Read Timeout/BDS timeout; DCRC : Data CRC for Receive; RE : Response Error. Writing 1 clears this bit. The abort condition of the IDMAC depends on the setting of this CES bit. If the CES bit is enabled, then the IDMAC aborts on a response error.
-func (r *RegisterIdstsType) SetCes(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIdstsFieldCesMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIdstsFieldCesMask)
-	}
+// ClearCes Card Error Summary. Indicates the status of the transaction to/from the card, also present in RINTSTS. Indicates the logical OR of the following bits: EBE : End Bit Error; RTO : Response Timeout/Boot Ack Timeout; RCRC : Response CRC; SBE : Start Bit Error; DRTO : Data Read Timeout/BDS timeout; DCRC : Data CRC for Receive; RE : Response Error. Writing 1 clears this bit. The abort condition of the IDMAC depends on the setting of this CES bit. If the CES bit is enabled, then the IDMAC aborts on a response error.
+//
+// ClearCes clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIdstsType) ClearCes() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1e000)|RegisterIdstsFieldCesMask)
 }
 
 const (
@@ -2302,13 +2306,11 @@ func (r *RegisterIdstsType) GetNis() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIdstsFieldNisMask) != 0
 }
 
-// SetNis Normal Interrupt Summary. Logical OR of the following: IDSTS[0] : Transmit Interrupt, IDSTS[1] : Receive Interrupt. Only unmasked bits affect this bit. This is a sticky bit and must be cleared each time a corresponding bit that causes NIS to be set is cleared. Writing 1 clears this bit.
-func (r *RegisterIdstsType) SetNis(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIdstsFieldNisMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIdstsFieldNisMask)
-	}
+// ClearNis Normal Interrupt Summary. Logical OR of the following: IDSTS[0] : Transmit Interrupt, IDSTS[1] : Receive Interrupt. Only unmasked bits affect this bit. This is a sticky bit and must be cleared each time a corresponding bit that causes NIS to be set is cleared. Writing 1 clears this bit.
+//
+// ClearNis clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIdstsType) ClearNis() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1e000)|RegisterIdstsFieldNisMask)
 }
 
 const (
@@ -2321,13 +2323,11 @@ func (r *RegisterIdstsType) GetAis() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIdstsFieldAisMask) != 0
 }
 
-// SetAis Abnormal Interrupt Summary. Logical OR of the following: IDSTS[2] : Fatal Bus Interrupt, IDSTS[4] : DU bit Interrupt. Only unmasked bits affect this bit. This is a sticky bit and must be cleared each time a corresponding bit that causes AIS to be set is cleared. Writing 1 clears this bit.
-func (r *RegisterIdstsType) SetAis(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIdstsFieldAisMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIdstsFieldAisMask)
-	}
+// ClearAis Abnormal Interrupt Summary. Logical OR of the following: IDSTS[2] : Fatal Bus Interrupt, IDSTS[4] : DU bit Interrupt. Only unmasked bits affect this bit. This is a sticky bit and must be cleared each time a corresponding bit that causes AIS to be set is cleared. Writing 1 clears this bit.
+//
+// ClearAis clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIdstsType) ClearAis() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1e000)|RegisterIdstsFieldAisMask)
 }
 
 const (
@@ -2340,9 +2340,11 @@ func (r *RegisterIdstsType) GetFbecode() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterIdstsFieldFbecodeMask) >> RegisterIdstsFieldFbecodeShift)
 }
 
-// SetFbecode Fatal Bus Error Code. Indicates the type of error that caused a Bus Error. Valid only when the Fatal Bus Error bit IDSTS[2] is set. This field does not generate an interrupt. 001: Host Abort received during transmission; 010: Host Abort received during reception; Others: Reserved.
-func (r *RegisterIdstsType) SetFbecode(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIdstsFieldFbecodeMask)|(uint32(value)<<RegisterIdstsFieldFbecodeShift))
+// ClearFbecode Fatal Bus Error Code. Indicates the type of error that caused a Bus Error. Valid only when the Fatal Bus Error bit IDSTS[2] is set. This field does not generate an interrupt. 001: Host Abort received during transmission; 010: Host Abort received during reception; Others: Reserved.
+//
+// ClearFbecode clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIdstsType) ClearFbecode(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1e000)|((uint32(bits)<<RegisterIdstsFieldFbecodeShift)&RegisterIdstsFieldFbecodeMask))
 }
 
 const (
@@ -2357,7 +2359,7 @@ func (r *RegisterIdstsType) GetFsm() uint8 {
 
 // SetFsm DMAC FSM present state. 0: DMA_IDLE (idle state); 1: DMA_SUSPEND (suspend state); 2: DESC_RD (descriptor reading state); 3: DESC_CHK (descriptor checking state); 4: DMA_RD_REQ_WAIT (read-data request waiting state); 5: DMA_WR_REQ_WAIT (write-data request waiting state); 6: DMA_RD (data-read state); 7: DMA_WR (data-write state); 8: DESC_CLOSE (descriptor close state).
 func (r *RegisterIdstsType) SetFsm(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIdstsFieldFsmMask)|(uint32(value)<<RegisterIdstsFieldFsmShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterIdstsFieldFsmShift))
 }
 
 // RegisterIdintenType IDMAC interrupt enable register

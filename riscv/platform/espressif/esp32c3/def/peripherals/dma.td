@@ -7,19 +7,19 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA (Direct Memory Access) Controller
   let accessWidth = 32;
   let registers = [
     RepeatingRegister<"INT_RAW_CH", 3, 0x0, 32, [
-      Field<"IN_DONE", 0, 1, ReadWrite, "The raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received for Rx channel 0.">,
-      Field<"IN_SUC_EOF", 1, 1, ReadWrite, "The raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received for Rx channel 0. For UHCI0, the raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received and no data error is detected for Rx channel 0.">,
-      Field<"IN_ERR_EOF", 2, 1, ReadWrite, "The raw interrupt bit turns to high level when data error is detected only in the case that the peripheral is UHCI0 for Rx channel 0. For other peripherals, this raw interrupt is reserved.">,
-      Field<"OUT_DONE", 3, 1, ReadWrite, "The raw interrupt bit turns to high level when the last data pointed by one outlink descriptor has been transmitted to peripherals for Tx channel 0.">,
-      Field<"OUT_EOF", 4, 1, ReadWrite, "The raw interrupt bit turns to high level when the last data pointed by one outlink descriptor has been read from memory for Tx channel 0.">,
-      Field<"IN_DSCR_ERR", 5, 1, ReadWrite, "The raw interrupt bit turns to high level when detecting inlink descriptor error, including owner error, the second and third word error of inlink descriptor for Rx channel 0.">,
-      Field<"OUT_DSCR_ERR", 6, 1, ReadWrite, "The raw interrupt bit turns to high level when detecting outlink descriptor error, including owner error, the second and third word error of outlink descriptor for Tx channel 0.">,
-      Field<"IN_DSCR_EMPTY", 7, 1, ReadWrite, "The raw interrupt bit turns to high level when Rx buffer pointed by inlink is full and receiving data is not completed, but there is no more inlink for Rx channel 0.">,
-      Field<"OUT_TOTAL_EOF", 8, 1, ReadWrite, "The raw interrupt bit turns to high level when data corresponding a outlink (includes one link descriptor or few link descriptors) is transmitted out for Tx channel 0.">,
-      Field<"INFIFO_OVF", 9, 1, ReadWrite, "This raw interrupt bit turns to high level when level 1 fifo of Rx channel 0 is overflow.">,
-      Field<"INFIFO_UDF", 10, 1, ReadWrite, "This raw interrupt bit turns to high level when level 1 fifo of Rx channel 0 is underflow.">,
-      Field<"OUTFIFO_OVF", 11, 1, ReadWrite, "This raw interrupt bit turns to high level when level 1 fifo of Tx channel 0 is overflow.">,
-      Field<"OUTFIFO_UDF", 12, 1, ReadWrite, "This raw interrupt bit turns to high level when level 1 fifo of Tx channel 0 is underflow.">,
+      Field<"IN_DONE", 0, 1, ReadWriteOneToClear, "The raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received for Rx channel 0.">,
+      Field<"IN_SUC_EOF", 1, 1, ReadWriteOneToClear, "The raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received for Rx channel 0. For UHCI0, the raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received and no data error is detected for Rx channel 0.">,
+      Field<"IN_ERR_EOF", 2, 1, ReadWriteOneToClear, "The raw interrupt bit turns to high level when data error is detected only in the case that the peripheral is UHCI0 for Rx channel 0. For other peripherals, this raw interrupt is reserved.">,
+      Field<"OUT_DONE", 3, 1, ReadWriteOneToClear, "The raw interrupt bit turns to high level when the last data pointed by one outlink descriptor has been transmitted to peripherals for Tx channel 0.">,
+      Field<"OUT_EOF", 4, 1, ReadWriteOneToClear, "The raw interrupt bit turns to high level when the last data pointed by one outlink descriptor has been read from memory for Tx channel 0.">,
+      Field<"IN_DSCR_ERR", 5, 1, ReadWriteOneToClear, "The raw interrupt bit turns to high level when detecting inlink descriptor error, including owner error, the second and third word error of inlink descriptor for Rx channel 0.">,
+      Field<"OUT_DSCR_ERR", 6, 1, ReadWriteOneToClear, "The raw interrupt bit turns to high level when detecting outlink descriptor error, including owner error, the second and third word error of outlink descriptor for Tx channel 0.">,
+      Field<"IN_DSCR_EMPTY", 7, 1, ReadWriteOneToClear, "The raw interrupt bit turns to high level when Rx buffer pointed by inlink is full and receiving data is not completed, but there is no more inlink for Rx channel 0.">,
+      Field<"OUT_TOTAL_EOF", 8, 1, ReadWriteOneToClear, "The raw interrupt bit turns to high level when data corresponding a outlink (includes one link descriptor or few link descriptors) is transmitted out for Tx channel 0.">,
+      Field<"INFIFO_OVF", 9, 1, ReadWriteOneToClear, "This raw interrupt bit turns to high level when level 1 fifo of Rx channel 0 is overflow.">,
+      Field<"INFIFO_UDF", 10, 1, ReadWriteOneToClear, "This raw interrupt bit turns to high level when level 1 fifo of Rx channel 0 is underflow.">,
+      Field<"OUTFIFO_OVF", 11, 1, ReadWriteOneToClear, "This raw interrupt bit turns to high level when level 1 fifo of Tx channel 0 is overflow.">,
+      Field<"OUTFIFO_UDF", 12, 1, ReadWriteOneToClear, "This raw interrupt bit turns to high level when level 1 fifo of Tx channel 0 is underflow.">,
     ], "DMA_INT_RAW_CH%s_REG.">,
     Register<"INT_ST_CH0", 0x4, 32, [
       Field<"IN_DONE", 0, 1, Read, "The raw interrupt status bit for the IN_DONE_CH_INT interrupt.">,
@@ -52,19 +52,19 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA (Direct Memory Access) Controller
       Field<"OUTFIFO_UDF", 12, 1, ReadWrite, "The interrupt enable bit for the OUTFIFO_UDF_L1_CH_INT interrupt.">,
     ], "DMA_INT_ENA_CH%s_REG.">,
     RepeatingRegister<"INT_CLR_CH", 3, 0xc, 32, [
-      Field<"IN_DONE", 0, 1, Write, "Set this bit to clear the IN_DONE_CH_INT interrupt.">,
-      Field<"IN_SUC_EOF", 1, 1, Write, "Set this bit to clear the IN_SUC_EOF_CH_INT interrupt.">,
-      Field<"IN_ERR_EOF", 2, 1, Write, "Set this bit to clear the IN_ERR_EOF_CH_INT interrupt.">,
-      Field<"OUT_DONE", 3, 1, Write, "Set this bit to clear the OUT_DONE_CH_INT interrupt.">,
-      Field<"OUT_EOF", 4, 1, Write, "Set this bit to clear the OUT_EOF_CH_INT interrupt.">,
-      Field<"IN_DSCR_ERR", 5, 1, Write, "Set this bit to clear the IN_DSCR_ERR_CH_INT interrupt.">,
-      Field<"OUT_DSCR_ERR", 6, 1, Write, "Set this bit to clear the OUT_DSCR_ERR_CH_INT interrupt.">,
-      Field<"IN_DSCR_EMPTY", 7, 1, Write, "Set this bit to clear the IN_DSCR_EMPTY_CH_INT interrupt.">,
-      Field<"OUT_TOTAL_EOF", 8, 1, Write, "Set this bit to clear the OUT_TOTAL_EOF_CH_INT interrupt.">,
-      Field<"INFIFO_OVF", 9, 1, Write, "Set this bit to clear the INFIFO_OVF_L1_CH_INT interrupt.">,
-      Field<"INFIFO_UDF", 10, 1, Write, "Set this bit to clear the INFIFO_UDF_L1_CH_INT interrupt.">,
-      Field<"OUTFIFO_OVF", 11, 1, Write, "Set this bit to clear the OUTFIFO_OVF_L1_CH_INT interrupt.">,
-      Field<"OUTFIFO_UDF", 12, 1, Write, "Set this bit to clear the OUTFIFO_UDF_L1_CH_INT interrupt.">,
+      Field<"IN_DONE", 0, 1, WriteOneToSet, "Set this bit to clear the IN_DONE_CH_INT interrupt.">,
+      Field<"IN_SUC_EOF", 1, 1, WriteOneToSet, "Set this bit to clear the IN_SUC_EOF_CH_INT interrupt.">,
+      Field<"IN_ERR_EOF", 2, 1, WriteOneToSet, "Set this bit to clear the IN_ERR_EOF_CH_INT interrupt.">,
+      Field<"OUT_DONE", 3, 1, WriteOneToSet, "Set this bit to clear the OUT_DONE_CH_INT interrupt.">,
+      Field<"OUT_EOF", 4, 1, WriteOneToSet, "Set this bit to clear the OUT_EOF_CH_INT interrupt.">,
+      Field<"IN_DSCR_ERR", 5, 1, WriteOneToSet, "Set this bit to clear the IN_DSCR_ERR_CH_INT interrupt.">,
+      Field<"OUT_DSCR_ERR", 6, 1, WriteOneToSet, "Set this bit to clear the OUT_DSCR_ERR_CH_INT interrupt.">,
+      Field<"IN_DSCR_EMPTY", 7, 1, WriteOneToSet, "Set this bit to clear the IN_DSCR_EMPTY_CH_INT interrupt.">,
+      Field<"OUT_TOTAL_EOF", 8, 1, WriteOneToSet, "Set this bit to clear the OUT_TOTAL_EOF_CH_INT interrupt.">,
+      Field<"INFIFO_OVF", 9, 1, WriteOneToSet, "Set this bit to clear the INFIFO_OVF_L1_CH_INT interrupt.">,
+      Field<"INFIFO_UDF", 10, 1, WriteOneToSet, "Set this bit to clear the INFIFO_UDF_L1_CH_INT interrupt.">,
+      Field<"OUTFIFO_OVF", 11, 1, WriteOneToSet, "Set this bit to clear the OUTFIFO_OVF_L1_CH_INT interrupt.">,
+      Field<"OUTFIFO_UDF", 12, 1, WriteOneToSet, "Set this bit to clear the OUTFIFO_UDF_L1_CH_INT interrupt.">,
     ], "DMA_INT_CLR_CH%s_REG.">,
     Register<"INT_ST_CH1", 0x14, 32, [
       Field<"IN_DONE", 0, 1, Read, "The raw interrupt status bit for the IN_DONE_CH_INT interrupt.">,
@@ -130,14 +130,14 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA (Direct Memory Access) Controller
     ], "DMA_INFIFO_STATUS_CH0_REG.">,
     Register<"IN_POP_CH0", 0x7c, 32, [
       Field<"INFIFO_RDATA", 0, 12, Read, "This register stores the data popping from DMA FIFO.">,
-      Field<"INFIFO_POP", 12, 1, ReadWrite, "Set this bit to pop data from DMA FIFO.">,
+      Field<"INFIFO_POP", 12, 1, ReadWriteOneToSet, "Set this bit to pop data from DMA FIFO.">,
     ], "DMA_IN_POP_CH0_REG.">,
     RepeatingRegister<"IN_LINK_CH", 3, 0x80, 32, [
       Field<"INLINK_ADDR", 0, 20, ReadWrite, "This register stores the 20 least significant bits of the first inlink descriptor's address.">,
       Field<"INLINK_AUTO_RET", 20, 1, ReadWrite, "Set this bit to return to current inlink descriptor's address, when there are some errors in current receiving data.">,
-      Field<"INLINK_STOP", 21, 1, ReadWrite, "Set this bit to stop dealing with the inlink descriptors.">,
-      Field<"INLINK_START", 22, 1, ReadWrite, "Set this bit to start dealing with the inlink descriptors.">,
-      Field<"INLINK_RESTART", 23, 1, ReadWrite, "Set this bit to mount a new inlink descriptor.">,
+      Field<"INLINK_STOP", 21, 1, ReadWriteOneToSet, "Set this bit to stop dealing with the inlink descriptors.">,
+      Field<"INLINK_START", 22, 1, ReadWriteOneToSet, "Set this bit to start dealing with the inlink descriptors.">,
+      Field<"INLINK_RESTART", 23, 1, ReadWriteOneToSet, "Set this bit to mount a new inlink descriptor.">,
       Field<"INLINK_PARK", 24, 1, Read, "1: the inlink descriptor's FSM is in idle state. 0: the inlink descriptor's FSM is working.">,
     ], "DMA_IN_LINK_CH%s_REG.">,
     Register<"IN_STATE_CH0", 0x84, 32, [
@@ -188,13 +188,13 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA (Direct Memory Access) Controller
     ], "DMA_OUTFIFO_STATUS_CH0_REG.">,
     Register<"OUT_PUSH_CH0", 0xdc, 32, [
       Field<"OUTFIFO_WDATA", 0, 9, ReadWrite, "This register stores the data that need to be pushed into DMA FIFO.">,
-      Field<"OUTFIFO_PUSH", 9, 1, ReadWrite, "Set this bit to push data into DMA FIFO.">,
+      Field<"OUTFIFO_PUSH", 9, 1, ReadWriteOneToSet, "Set this bit to push data into DMA FIFO.">,
     ], "DMA_OUT_PUSH_CH0_REG.">,
     RepeatingRegister<"OUT_LINK_CH", 3, 0xe0, 32, [
       Field<"OUTLINK_ADDR", 0, 20, ReadWrite, "This register stores the 20 least significant bits of the first outlink descriptor's address.">,
-      Field<"OUTLINK_STOP", 20, 1, ReadWrite, "Set this bit to stop dealing with the outlink descriptors.">,
-      Field<"OUTLINK_START", 21, 1, ReadWrite, "Set this bit to start dealing with the outlink descriptors.">,
-      Field<"OUTLINK_RESTART", 22, 1, ReadWrite, "Set this bit to restart a new outlink from the last address.">,
+      Field<"OUTLINK_STOP", 20, 1, ReadWriteOneToSet, "Set this bit to stop dealing with the outlink descriptors.">,
+      Field<"OUTLINK_START", 21, 1, ReadWriteOneToSet, "Set this bit to start dealing with the outlink descriptors.">,
+      Field<"OUTLINK_RESTART", 22, 1, ReadWriteOneToSet, "Set this bit to restart a new outlink from the last address.">,
       Field<"OUTLINK_PARK", 23, 1, Read, "1: the outlink descriptor's FSM is in idle state. 0: the outlink descriptor's FSM is working.">,
     ], "DMA_OUT_LINK_CH%s_REG.">,
     Register<"OUT_STATE_CH0", 0xe4, 32, [
@@ -238,7 +238,7 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA (Direct Memory Access) Controller
     ], "DMA_INFIFO_STATUS_CH1_REG.">,
     Register<"IN_POP_CH1", 0x13c, 32, [
       Field<"INFIFO_RDATA", 0, 12, Read, "This register stores the data popping from DMA FIFO.">,
-      Field<"INFIFO_POP", 12, 1, ReadWrite, "Set this bit to pop data from DMA FIFO.">,
+      Field<"INFIFO_POP", 12, 1, ReadWriteOneToSet, "Set this bit to pop data from DMA FIFO.">,
     ], "DMA_IN_POP_CH1_REG.">,
     Register<"IN_STATE_CH1", 0x144, 32, [
       Field<"INLINK_DSCR_ADDR", 0, 18, Read, "This register stores the current inlink descriptor's address.">,
@@ -268,7 +268,7 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA (Direct Memory Access) Controller
     ], "DMA_OUTFIFO_STATUS_CH1_REG.">,
     Register<"OUT_PUSH_CH1", 0x19c, 32, [
       Field<"OUTFIFO_WDATA", 0, 9, ReadWrite, "This register stores the data that need to be pushed into DMA FIFO.">,
-      Field<"OUTFIFO_PUSH", 9, 1, ReadWrite, "Set this bit to push data into DMA FIFO.">,
+      Field<"OUTFIFO_PUSH", 9, 1, ReadWriteOneToSet, "Set this bit to push data into DMA FIFO.">,
     ], "DMA_OUT_PUSH_CH1_REG.">,
     Register<"OUT_STATE_CH1", 0x1a4, 32, [
       Field<"OUTLINK_DSCR_ADDR", 0, 18, Read, "This register stores the current outlink descriptor's address.">,
@@ -302,7 +302,7 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA (Direct Memory Access) Controller
     ], "DMA_INFIFO_STATUS_CH2_REG.">,
     Register<"IN_POP_CH2", 0x1fc, 32, [
       Field<"INFIFO_RDATA", 0, 12, Read, "This register stores the data popping from DMA FIFO.">,
-      Field<"INFIFO_POP", 12, 1, ReadWrite, "Set this bit to pop data from DMA FIFO.">,
+      Field<"INFIFO_POP", 12, 1, ReadWriteOneToSet, "Set this bit to pop data from DMA FIFO.">,
     ], "DMA_IN_POP_CH2_REG.">,
     Register<"IN_STATE_CH2", 0x204, 32, [
       Field<"INLINK_DSCR_ADDR", 0, 18, Read, "This register stores the current inlink descriptor's address.">,
@@ -332,7 +332,7 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA (Direct Memory Access) Controller
     ], "DMA_OUTFIFO_STATUS_CH2_REG.">,
     Register<"OUT_PUSH_CH2", 0x25c, 32, [
       Field<"OUTFIFO_WDATA", 0, 9, ReadWrite, "This register stores the data that need to be pushed into DMA FIFO.">,
-      Field<"OUTFIFO_PUSH", 9, 1, ReadWrite, "Set this bit to push data into DMA FIFO.">,
+      Field<"OUTFIFO_PUSH", 9, 1, ReadWriteOneToSet, "Set this bit to push data into DMA FIFO.">,
     ], "DMA_OUT_PUSH_CH2_REG.">,
     Register<"OUT_STATE_CH2", 0x264, 32, [
       Field<"OUTLINK_DSCR_ADDR", 0, 18, Read, "This register stores the current outlink descriptor's address.">,

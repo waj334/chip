@@ -7,7 +7,7 @@ def JPEGPeripheral : PeripheralType<"JPEG", "JPEG"> {
   let accessWidth = 32;
   let registers = [
     Register<"CONFR0", 0x0, 32, [
-      Field<"START", 0, 1, ReadWrite, "Start This bit start or stop the encoding or decoding process. Read this register always return 0.">,
+      Field<"START", 0, 1, ReadWriteOneToSet, "Start This bit start or stop the encoding or decoding process. Read this register always return 0.">,
     ], "JPEG codec control register">,
     Register<"CONFR1", 0x4, 32, [
       Field<"NF", 0, 2, ReadWrite, "Number of color components This field defines the number of color components minus 1.">,
@@ -78,8 +78,8 @@ def JPEGPeripheral : PeripheralType<"JPEG", "JPEG"> {
       Field<"COF", 7, 1, ReadWrite, "Codec Operation Flag This bit is set when when a JPEG codec operation is on going (encoding or decoding).">,
     ], "JPEG status register">,
     Register<"CFR", 0x38, 32, [
-      Field<"CEOCF", 5, 1, ReadWrite, "Clear End of Conversion Flag Writing 1 clears the End of Conversion Flag of the JPEG Status Register.">,
-      Field<"CHPDF", 6, 1, ReadWrite, "Clear Header Parsing Done Flag Writing 1 clears the Header Parsing Done Flag of the JPEG Status Register.">,
+      Field<"CEOCF", 5, 1, WriteOneToClear, "Clear End of Conversion Flag Writing 1 clears the End of Conversion Flag of the JPEG Status Register.">,
+      Field<"CHPDF", 6, 1, WriteOneToClear, "Clear Header Parsing Done Flag Writing 1 clears the Header Parsing Done Flag of the JPEG Status Register.">,
     ], "JPEG clear flag register">,
     Register<"DIR", 0x40, 32, [
       Field<"DATAIN", 0, 32, ReadWrite, "Data Input FIFO Input FIFO data register.">,

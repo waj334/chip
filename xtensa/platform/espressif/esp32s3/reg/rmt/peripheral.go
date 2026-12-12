@@ -88,14 +88,18 @@ func (r *RegisterChtxconf0Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterChtxconf0Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff78)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterChtxconf0Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff78)&^mask)
 }
 
 func (r *RegisterChtxconf0Type) HasBits(mask uint32) bool {
@@ -109,12 +113,10 @@ const (
 )
 
 // SetTxstart Set this bit to start sending data on CHANNEL%s.
-func (r *RegisterChtxconf0Type) SetTxstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldTxstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldTxstartMask)
-	}
+//
+// SetTxstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxconf0Type) SetTxstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff78)|RegisterChtxconf0FieldTxstartMask)
 }
 
 const (
@@ -123,12 +125,10 @@ const (
 )
 
 // SetMemrdrst Set this bit to reset read ram address for CHANNEL%s by accessing transmitter.
-func (r *RegisterChtxconf0Type) SetMemrdrst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldMemrdrstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldMemrdrstMask)
-	}
+//
+// SetMemrdrst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxconf0Type) SetMemrdrst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff78)|RegisterChtxconf0FieldMemrdrstMask)
 }
 
 const (
@@ -137,12 +137,10 @@ const (
 )
 
 // SetApbmemrst Set this bit to reset W/R ram address for CHANNEL%s by accessing apb fifo.
-func (r *RegisterChtxconf0Type) SetApbmemrst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldApbmemrstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldApbmemrstMask)
-	}
+//
+// SetApbmemrst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxconf0Type) SetApbmemrst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff78)|RegisterChtxconf0FieldApbmemrstMask)
 }
 
 const (
@@ -158,9 +156,9 @@ func (r *RegisterChtxconf0Type) GetTxcontimode() bool {
 // SetTxcontimode Set this bit to restart transmission from the first data to the last data in CHANNEL%s.
 func (r *RegisterChtxconf0Type) SetTxcontimode(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldTxcontimodeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff70)|RegisterChtxconf0FieldTxcontimodeMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldTxcontimodeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff70)&^RegisterChtxconf0FieldTxcontimodeMask)
 	}
 }
 
@@ -177,9 +175,9 @@ func (r *RegisterChtxconf0Type) GetMemtxwrapen() bool {
 // SetMemtxwrapen This is the channel %s enable bit for wraparound mode: it will resume sending at the start when the data to be sent is more than its memory size.
 func (r *RegisterChtxconf0Type) SetMemtxwrapen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldMemtxwrapenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff68)|RegisterChtxconf0FieldMemtxwrapenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldMemtxwrapenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff68)&^RegisterChtxconf0FieldMemtxwrapenMask)
 	}
 }
 
@@ -196,9 +194,9 @@ func (r *RegisterChtxconf0Type) GetIdleoutlv() bool {
 // SetIdleoutlv This bit configures the level of output signal in CHANNEL%s when the latter is in IDLE state.
 func (r *RegisterChtxconf0Type) SetIdleoutlv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldIdleoutlvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff58)|RegisterChtxconf0FieldIdleoutlvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldIdleoutlvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff58)&^RegisterChtxconf0FieldIdleoutlvMask)
 	}
 }
 
@@ -215,9 +213,9 @@ func (r *RegisterChtxconf0Type) GetIdleouten() bool {
 // SetIdleouten This is the output enable-control bit for CHANNEL%s in IDLE state.
 func (r *RegisterChtxconf0Type) SetIdleouten(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldIdleoutenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff38)|RegisterChtxconf0FieldIdleoutenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldIdleoutenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff38)&^RegisterChtxconf0FieldIdleoutenMask)
 	}
 }
 
@@ -232,12 +230,10 @@ func (r *RegisterChtxconf0Type) GetTxstop() bool {
 }
 
 // SetTxstop Set this bit to stop the transmitter of CHANNEL%s sending data out.
-func (r *RegisterChtxconf0Type) SetTxstop(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldTxstopMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldTxstopMask)
-	}
+//
+// SetTxstop sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxconf0Type) SetTxstop() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff78)|RegisterChtxconf0FieldTxstopMask)
 }
 
 const (
@@ -252,7 +248,7 @@ func (r *RegisterChtxconf0Type) GetDivcnt() uint8 {
 
 // SetDivcnt This register is used to configure the divider for clock of CHANNEL%s.
 func (r *RegisterChtxconf0Type) SetDivcnt(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldDivcntMask)|(uint32(value)<<RegisterChtxconf0FieldDivcntShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7f0078)|(uint32(value)<<RegisterChtxconf0FieldDivcntShift))
 }
 
 const (
@@ -267,7 +263,7 @@ func (r *RegisterChtxconf0Type) GetMemsize() uint8 {
 
 // SetMemsize This register is used to configure the maximum size of memory allocated to CHANNEL%s.
 func (r *RegisterChtxconf0Type) SetMemsize(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldMemsizeMask)|(uint32(value)<<RegisterChtxconf0FieldMemsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff78)|(uint32(value)<<RegisterChtxconf0FieldMemsizeShift))
 }
 
 const (
@@ -283,9 +279,9 @@ func (r *RegisterChtxconf0Type) GetCarriereffen() bool {
 // SetCarriereffen 1: Add carrier modulation on the output signal only at the send data state for CHANNEL%s. 0: Add carrier modulation on the output signal at all state for CHANNEL%s. Only valid when RMT_CARRIER_EN_CH%s is 1.
 func (r *RegisterChtxconf0Type) SetCarriereffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldCarriereffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x6fff78)|RegisterChtxconf0FieldCarriereffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldCarriereffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x6fff78)&^RegisterChtxconf0FieldCarriereffenMask)
 	}
 }
 
@@ -302,9 +298,9 @@ func (r *RegisterChtxconf0Type) GetCarrieren() bool {
 // SetCarrieren This is the carrier modulation enable-control bit for CHANNEL%s. 1: Add carrier modulation in the output signal. 0: No carrier modulation in sig_out.
 func (r *RegisterChtxconf0Type) SetCarrieren(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldCarrierenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x5fff78)|RegisterChtxconf0FieldCarrierenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldCarrierenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x5fff78)&^RegisterChtxconf0FieldCarrierenMask)
 	}
 }
 
@@ -321,9 +317,9 @@ func (r *RegisterChtxconf0Type) GetCarrieroutlv() bool {
 // SetCarrieroutlv This bit is used to configure the position of carrier wave for CHANNEL%s. 1'h0: add carrier wave on low level. 1'h1: add carrier wave on high level.
 func (r *RegisterChtxconf0Type) SetCarrieroutlv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldCarrieroutlvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff78)|RegisterChtxconf0FieldCarrieroutlvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldCarrieroutlvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff78)&^RegisterChtxconf0FieldCarrieroutlvMask)
 	}
 }
 
@@ -333,12 +329,10 @@ const (
 )
 
 // SetAfiforst Reserved
-func (r *RegisterChtxconf0Type) SetAfiforst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldAfiforstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldAfiforstMask)
-	}
+//
+// SetAfiforst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxconf0Type) SetAfiforst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff78)|RegisterChtxconf0FieldAfiforstMask)
 }
 
 const (
@@ -347,12 +341,10 @@ const (
 )
 
 // SetConfupdate synchronization bit for CHANNEL%s
-func (r *RegisterChtxconf0Type) SetConfupdate(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldConfupdateMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldConfupdateMask)
-	}
+//
+// SetConfupdate sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxconf0Type) SetConfupdate() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff78)|RegisterChtxconf0FieldConfupdateMask)
 }
 
 // RegisterChrxconf0Type Channel %s configure register 0
@@ -475,14 +467,18 @@ func (r *RegisterChrxconf1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterChrxconf1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterChrxconf1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)&^mask)
 }
 
 func (r *RegisterChrxconf1Type) HasBits(mask uint32) bool {
@@ -503,9 +499,9 @@ func (r *RegisterChrxconf1Type) GetRxen() bool {
 // SetRxen Set this bit to enable receiver to receive data on CHANNEL%s.
 func (r *RegisterChrxconf1Type) SetRxen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldRxenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff0)|RegisterChrxconf1FieldRxenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldRxenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff0)&^RegisterChrxconf1FieldRxenMask)
 	}
 }
 
@@ -515,12 +511,10 @@ const (
 )
 
 // SetMemwrrst Set this bit to reset write ram address for CHANNEL%s by accessing receiver.
-func (r *RegisterChrxconf1Type) SetMemwrrst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldMemwrrstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldMemwrrstMask)
-	}
+//
+// SetMemwrrst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChrxconf1Type) SetMemwrrst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)|RegisterChrxconf1FieldMemwrrstMask)
 }
 
 const (
@@ -529,12 +523,10 @@ const (
 )
 
 // SetApbmemrst Set this bit to reset W/R ram address for CHANNEL%s by accessing apb fifo.
-func (r *RegisterChrxconf1Type) SetApbmemrst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldApbmemrstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldApbmemrstMask)
-	}
+//
+// SetApbmemrst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChrxconf1Type) SetApbmemrst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)|RegisterChrxconf1FieldApbmemrstMask)
 }
 
 const (
@@ -548,12 +540,10 @@ func (r *RegisterChrxconf1Type) GetMemowner() bool {
 }
 
 // SetMemowner This register marks the ownership of CHANNEL%s's ram block. 1'h1: Receiver is using the ram. 1'h0: APB bus is using the ram.
-func (r *RegisterChrxconf1Type) SetMemowner(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldMemownerMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldMemownerMask)
-	}
+//
+// SetMemowner sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChrxconf1Type) SetMemowner() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)|RegisterChrxconf1FieldMemownerMask)
 }
 
 const (
@@ -569,9 +559,9 @@ func (r *RegisterChrxconf1Type) GetRxfilteren() bool {
 // SetRxfilteren This is the receive filter's enable bit for CHANNEL%s.
 func (r *RegisterChrxconf1Type) SetRxfilteren(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldRxfilterenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1)|RegisterChrxconf1FieldRxfilterenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldRxfilterenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1)&^RegisterChrxconf1FieldRxfilterenMask)
 	}
 }
 
@@ -587,7 +577,7 @@ func (r *RegisterChrxconf1Type) GetRxfilterthres() uint8 {
 
 // SetRxfilterthres Ignores the input pulse when its width is smaller than this register value in APB clock periods (in receive mode).
 func (r *RegisterChrxconf1Type) SetRxfilterthres(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldRxfilterthresMask)|(uint32(value)<<RegisterChrxconf1FieldRxfilterthresShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2011)|(uint32(value)<<RegisterChrxconf1FieldRxfilterthresShift))
 }
 
 const (
@@ -603,9 +593,9 @@ func (r *RegisterChrxconf1Type) GetMemrxwrapen() bool {
 // SetMemrxwrapen This is the channel %s enable bit for wraparound mode: it will resume receiving at the start when the data to be received is more than its memory size.
 func (r *RegisterChrxconf1Type) SetMemrxwrapen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldMemrxwrapenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff1)|RegisterChrxconf1FieldMemrxwrapenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldMemrxwrapenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff1)&^RegisterChrxconf1FieldMemrxwrapenMask)
 	}
 }
 
@@ -615,12 +605,10 @@ const (
 )
 
 // SetAfiforst Reserved
-func (r *RegisterChrxconf1Type) SetAfiforst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldAfiforstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldAfiforstMask)
-	}
+//
+// SetAfiforst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChrxconf1Type) SetAfiforst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)|RegisterChrxconf1FieldAfiforstMask)
 }
 
 const (
@@ -629,12 +617,10 @@ const (
 )
 
 // SetConfupdate synchronization bit for CHANNEL%s
-func (r *RegisterChrxconf1Type) SetConfupdate(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldConfupdateMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldConfupdateMask)
-	}
+//
+// SetConfupdate sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChrxconf1Type) SetConfupdate() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)|RegisterChrxconf1FieldConfupdateMask)
 }
 
 // RegisterChtxstatusType Channel %s status register
@@ -1584,14 +1570,18 @@ func (r *RegisterChtxlimType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterChtxlimType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2fffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterChtxlimType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2fffff)&^mask)
 }
 
 func (r *RegisterChtxlimType) HasBits(mask uint32) bool {
@@ -1611,7 +1601,7 @@ func (r *RegisterChtxlimType) GetTxlim() uint16 {
 
 // SetTxlim This register is used to configure the maximum entries that CHANNEL%s can send out.
 func (r *RegisterChtxlimType) SetTxlim(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterChtxlimFieldTxlimMask)|(uint32(value)<<RegisterChtxlimFieldTxlimShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffe00)|(uint32(value)<<RegisterChtxlimFieldTxlimShift))
 }
 
 const (
@@ -1626,7 +1616,7 @@ func (r *RegisterChtxlimType) GetTxloopnum() uint16 {
 
 // SetTxloopnum This register is used to configure the maximum loop count when tx_conti_mode is valid.
 func (r *RegisterChtxlimType) SetTxloopnum(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterChtxlimFieldTxloopnumMask)|(uint32(value)<<RegisterChtxlimFieldTxloopnumShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2801ff)|(uint32(value)<<RegisterChtxlimFieldTxloopnumShift))
 }
 
 const (
@@ -1642,9 +1632,9 @@ func (r *RegisterChtxlimType) GetTxloopcnten() bool {
 // SetTxloopcnten This register is the enabled bit for loop count.
 func (r *RegisterChtxlimType) SetTxloopcnten(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxlimFieldTxloopcntenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x27ffff)|RegisterChtxlimFieldTxloopcntenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxlimFieldTxloopcntenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x27ffff)&^RegisterChtxlimFieldTxloopcntenMask)
 	}
 }
 
@@ -1654,12 +1644,10 @@ const (
 )
 
 // SetLoopcountreset This register is used to reset the loop count when tx_conti_mode is valid.
-func (r *RegisterChtxlimType) SetLoopcountreset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxlimFieldLoopcountresetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxlimFieldLoopcountresetMask)
-	}
+//
+// SetLoopcountreset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxlimType) SetLoopcountreset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2fffff)|RegisterChtxlimFieldLoopcountresetMask)
 }
 
 const (
@@ -1675,9 +1663,9 @@ func (r *RegisterChtxlimType) GetLoopstopen() bool {
 // SetLoopstopen This bit is used to enable the loop send stop function after the loop counter counts to loop number for CHANNEL%s.
 func (r *RegisterChtxlimType) SetLoopstopen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxlimFieldLoopstopenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfffff)|RegisterChtxlimFieldLoopstopenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxlimFieldLoopstopenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfffff)&^RegisterChtxlimFieldLoopstopenMask)
 	}
 }
 
@@ -2054,14 +2042,18 @@ func (r *RegisterRefcntrstType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterRefcntrstType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterRefcntrstType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterRefcntrstType) HasBits(mask uint32) bool {
@@ -2075,12 +2067,10 @@ const (
 )
 
 // SetCh This register is used to reset the clock divider of CHANNEL%s.
-func (r *RegisterRefcntrstType) SetCh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRefcntrstFieldChMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRefcntrstFieldChMask)
-	}
+//
+// SetCh sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRefcntrstType) SetCh() {
+	volatile.StoreUint32((*uint32)(r), RegisterRefcntrstFieldChMask)
 }
 
 // RegisterDateType RMT version register

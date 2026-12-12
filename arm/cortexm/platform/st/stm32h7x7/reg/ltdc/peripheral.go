@@ -466,14 +466,18 @@ func (r *RegisterSrcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSrcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSrcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSrcrType) HasBits(mask uint32) bool {
@@ -492,12 +496,10 @@ func (r *RegisterSrcrType) GetImr() bool {
 }
 
 // SetImr Immediate Reload
-func (r *RegisterSrcrType) SetImr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrcrFieldImrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrcrFieldImrMask)
-	}
+//
+// SetImr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrcrType) SetImr() {
+	volatile.StoreUint32((*uint32)(r), RegisterSrcrFieldImrMask)
 }
 
 const (
@@ -511,12 +513,10 @@ func (r *RegisterSrcrType) GetVbr() bool {
 }
 
 // SetVbr Vertical Blanking Reload
-func (r *RegisterSrcrType) SetVbr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrcrFieldVbrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrcrFieldVbrMask)
-	}
+//
+// SetVbr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrcrType) SetVbr() {
+	volatile.StoreUint32((*uint32)(r), RegisterSrcrFieldVbrMask)
 }
 
 // RegisterBccrType Background Color Configuration Register
@@ -805,14 +805,18 @@ func (r *RegisterIcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIcrType) HasBits(mask uint32) bool {
@@ -825,18 +829,11 @@ const (
 	RegisterIcrFieldClifMask  = 0x1
 )
 
-// GetClif Clears the Line Interrupt Flag
-func (r *RegisterIcrType) GetClif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldClifMask) != 0
-}
-
-// SetClif Clears the Line Interrupt Flag
-func (r *RegisterIcrType) SetClif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldClifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldClifMask)
-	}
+// ClearClif Clears the Line Interrupt Flag
+//
+// ClearClif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearClif() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldClifMask)
 }
 
 const (
@@ -844,18 +841,11 @@ const (
 	RegisterIcrFieldCfuifMask  = 0x2
 )
 
-// GetCfuif Clears the FIFO Underrun Interrupt flag
-func (r *RegisterIcrType) GetCfuif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCfuifMask) != 0
-}
-
-// SetCfuif Clears the FIFO Underrun Interrupt flag
-func (r *RegisterIcrType) SetCfuif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCfuifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCfuifMask)
-	}
+// ClearCfuif Clears the FIFO Underrun Interrupt flag
+//
+// ClearCfuif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCfuif() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCfuifMask)
 }
 
 const (
@@ -863,18 +853,11 @@ const (
 	RegisterIcrFieldCterrifMask  = 0x4
 )
 
-// GetCterrif Clears the Transfer Error Interrupt Flag
-func (r *RegisterIcrType) GetCterrif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCterrifMask) != 0
-}
-
-// SetCterrif Clears the Transfer Error Interrupt Flag
-func (r *RegisterIcrType) SetCterrif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCterrifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCterrifMask)
-	}
+// ClearCterrif Clears the Transfer Error Interrupt Flag
+//
+// ClearCterrif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCterrif() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCterrifMask)
 }
 
 const (
@@ -882,18 +865,11 @@ const (
 	RegisterIcrFieldCrrifMask  = 0x8
 )
 
-// GetCrrif Clears Register Reload Interrupt Flag
-func (r *RegisterIcrType) GetCrrif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCrrifMask) != 0
-}
-
-// SetCrrif Clears Register Reload Interrupt Flag
-func (r *RegisterIcrType) SetCrrif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCrrifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCrrifMask)
-	}
+// ClearCrrif Clears Register Reload Interrupt Flag
+//
+// ClearCrrif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCrrif() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCrrifMask)
 }
 
 // RegisterLipcrType Line Interrupt Position Configuration Register

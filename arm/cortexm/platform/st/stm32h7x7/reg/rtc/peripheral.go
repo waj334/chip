@@ -754,14 +754,18 @@ func (r *RegisterRtcisrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterRtcisrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x80)|0x2ff20)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterRtcisrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x80)|0x2ff20)&^mask)
 }
 
 func (r *RegisterRtcisrType) HasBits(mask uint32) bool {
@@ -829,13 +833,11 @@ func (r *RegisterRtcisrType) GetRsf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtcisrFieldRsfMask) != 0
 }
 
-// SetRsf Registers synchronization flag This bit is set by hardware each time the calendar registers are copied into the shadow registers (RTC_SSRx, RTC_TRx and RTC_DRx). This bit is cleared by hardware in initialization mode, while a shift operation is pending (SHPF=1), or when in bypass shadow register mode (BYPSHAD=1). This bit can also be cleared by software. It is cleared either by software or by hardware in initialization mode.
-func (r *RegisterRtcisrType) SetRsf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtcisrFieldRsfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtcisrFieldRsfMask)
-	}
+// ClearRsf Registers synchronization flag This bit is set by hardware each time the calendar registers are copied into the shadow registers (RTC_SSRx, RTC_TRx and RTC_DRx). This bit is cleared by hardware in initialization mode, while a shift operation is pending (SHPF=1), or when in bypass shadow register mode (BYPSHAD=1). This bit can also be cleared by software. It is cleared either by software or by hardware in initialization mode.
+//
+// ClearRsf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRtcisrType) ClearRsf() {
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x80)|0x2ff20)&^RegisterRtcisrFieldRsfMask)
 }
 
 const (
@@ -861,9 +863,9 @@ func (r *RegisterRtcisrType) GetInit() bool {
 // SetInit Initialization mode
 func (r *RegisterRtcisrType) SetInit(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtcisrFieldInitMask)
+		volatile.StoreUint32((*uint32)(r), uint32(0x2ff20)|RegisterRtcisrFieldInitMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtcisrFieldInitMask)
+		volatile.StoreUint32((*uint32)(r), uint32(0x2ff20)&^RegisterRtcisrFieldInitMask)
 	}
 }
 
@@ -877,13 +879,11 @@ func (r *RegisterRtcisrType) GetAlraf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtcisrFieldAlrafMask) != 0
 }
 
-// SetAlraf Alarm A flag This flag is set by hardware when the time/date registers (RTC_TR and RTC_DR) match the Alarm A register (RTC_ALRMAR). This flag is cleared by software by writing 0.
-func (r *RegisterRtcisrType) SetAlraf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtcisrFieldAlrafMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtcisrFieldAlrafMask)
-	}
+// ClearAlraf Alarm A flag This flag is set by hardware when the time/date registers (RTC_TR and RTC_DR) match the Alarm A register (RTC_ALRMAR). This flag is cleared by software by writing 0.
+//
+// ClearAlraf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRtcisrType) ClearAlraf() {
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x80)|0x2ff20)&^RegisterRtcisrFieldAlrafMask)
 }
 
 const (
@@ -896,13 +896,11 @@ func (r *RegisterRtcisrType) GetAlrbf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtcisrFieldAlrbfMask) != 0
 }
 
-// SetAlrbf Alarm B flag This flag is set by hardware when the time/date registers (RTC_TR and RTC_DR) match the Alarm B register (RTC_ALRMBR). This flag is cleared by software by writing 0.
-func (r *RegisterRtcisrType) SetAlrbf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtcisrFieldAlrbfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtcisrFieldAlrbfMask)
-	}
+// ClearAlrbf Alarm B flag This flag is set by hardware when the time/date registers (RTC_TR and RTC_DR) match the Alarm B register (RTC_ALRMBR). This flag is cleared by software by writing 0.
+//
+// ClearAlrbf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRtcisrType) ClearAlrbf() {
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x80)|0x2ff20)&^RegisterRtcisrFieldAlrbfMask)
 }
 
 const (
@@ -915,13 +913,11 @@ func (r *RegisterRtcisrType) GetWutf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtcisrFieldWutfMask) != 0
 }
 
-// SetWutf Wakeup timer flag This flag is set by hardware when the wakeup auto-reload counter reaches 0. This flag is cleared by software by writing 0. This flag must be cleared by software at least 1.5 RTCCLK periods before WUTF is set to 1 again.
-func (r *RegisterRtcisrType) SetWutf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtcisrFieldWutfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtcisrFieldWutfMask)
-	}
+// ClearWutf Wakeup timer flag This flag is set by hardware when the wakeup auto-reload counter reaches 0. This flag is cleared by software by writing 0. This flag must be cleared by software at least 1.5 RTCCLK periods before WUTF is set to 1 again.
+//
+// ClearWutf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRtcisrType) ClearWutf() {
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x80)|0x2ff20)&^RegisterRtcisrFieldWutfMask)
 }
 
 const (
@@ -934,13 +930,11 @@ func (r *RegisterRtcisrType) GetTsf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtcisrFieldTsfMask) != 0
 }
 
-// SetTsf Time-stamp flag This flag is set by hardware when a time-stamp event occurs. This flag is cleared by software by writing 0.
-func (r *RegisterRtcisrType) SetTsf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtcisrFieldTsfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtcisrFieldTsfMask)
-	}
+// ClearTsf Time-stamp flag This flag is set by hardware when a time-stamp event occurs. This flag is cleared by software by writing 0.
+//
+// ClearTsf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRtcisrType) ClearTsf() {
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x80)|0x2ff20)&^RegisterRtcisrFieldTsfMask)
 }
 
 const (
@@ -953,13 +947,11 @@ func (r *RegisterRtcisrType) GetTsovf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtcisrFieldTsovfMask) != 0
 }
 
-// SetTsovf Time-stamp overflow flag This flag is set by hardware when a time-stamp event occurs while TSF is already set. This flag is cleared by software by writing 0. It is recommended to check and then clear TSOVF only after clearing the TSF bit. Otherwise, an overflow might not be noticed if a time-stamp event occurs immediately before the TSF bit is cleared.
-func (r *RegisterRtcisrType) SetTsovf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtcisrFieldTsovfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtcisrFieldTsovfMask)
-	}
+// ClearTsovf Time-stamp overflow flag This flag is set by hardware when a time-stamp event occurs while TSF is already set. This flag is cleared by software by writing 0. It is recommended to check and then clear TSOVF only after clearing the TSF bit. Otherwise, an overflow might not be noticed if a time-stamp event occurs immediately before the TSF bit is cleared.
+//
+// ClearTsovf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRtcisrType) ClearTsovf() {
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x80)|0x2ff20)&^RegisterRtcisrFieldTsovfMask)
 }
 
 const (
@@ -972,13 +964,11 @@ func (r *RegisterRtcisrType) GetTamp1f() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtcisrFieldTamp1fMask) != 0
 }
 
-// SetTamp1f RTC_TAMP1 detection flag This flag is set by hardware when a tamper detection event is detected on the RTC_TAMP1 input. It is cleared by software writing 0
-func (r *RegisterRtcisrType) SetTamp1f(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtcisrFieldTamp1fMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtcisrFieldTamp1fMask)
-	}
+// ClearTamp1f RTC_TAMP1 detection flag This flag is set by hardware when a tamper detection event is detected on the RTC_TAMP1 input. It is cleared by software writing 0
+//
+// ClearTamp1f clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRtcisrType) ClearTamp1f() {
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x80)|0x2ff20)&^RegisterRtcisrFieldTamp1fMask)
 }
 
 const (
@@ -991,13 +981,11 @@ func (r *RegisterRtcisrType) GetTamp2f() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtcisrFieldTamp2fMask) != 0
 }
 
-// SetTamp2f RTC_TAMP2 detection flag This flag is set by hardware when a tamper detection event is detected on the RTC_TAMP2 input. It is cleared by software writing 0
-func (r *RegisterRtcisrType) SetTamp2f(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtcisrFieldTamp2fMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtcisrFieldTamp2fMask)
-	}
+// ClearTamp2f RTC_TAMP2 detection flag This flag is set by hardware when a tamper detection event is detected on the RTC_TAMP2 input. It is cleared by software writing 0
+//
+// ClearTamp2f clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRtcisrType) ClearTamp2f() {
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x80)|0x2ff20)&^RegisterRtcisrFieldTamp2fMask)
 }
 
 const (
@@ -1010,13 +998,11 @@ func (r *RegisterRtcisrType) GetTamp3f() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtcisrFieldTamp3fMask) != 0
 }
 
-// SetTamp3f RTC_TAMP3 detection flag This flag is set by hardware when a tamper detection event is detected on the RTC_TAMP3 input. It is cleared by software writing 0
-func (r *RegisterRtcisrType) SetTamp3f(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtcisrFieldTamp3fMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtcisrFieldTamp3fMask)
-	}
+// ClearTamp3f RTC_TAMP3 detection flag This flag is set by hardware when a tamper detection event is detected on the RTC_TAMP3 input. It is cleared by software writing 0
+//
+// ClearTamp3f clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRtcisrType) ClearTamp3f() {
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x80)|0x2ff20)&^RegisterRtcisrFieldTamp3fMask)
 }
 
 const (
@@ -1039,13 +1025,11 @@ func (r *RegisterRtcisrType) GetItsf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtcisrFieldItsfMask) != 0
 }
 
-// SetItsf Internal tTime-stamp flag
-func (r *RegisterRtcisrType) SetItsf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtcisrFieldItsfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtcisrFieldItsfMask)
-	}
+// ClearItsf Internal tTime-stamp flag
+//
+// ClearItsf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRtcisrType) ClearItsf() {
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x80)|0x2ff20)&^RegisterRtcisrFieldItsfMask)
 }
 
 // RegisterRtcprerType This register must be written in initialization mode only. The initialization must be performed in two separate write accesses. Refer to Calendar initialization and configuration on page9.This register is write protected. The write access procedure is described in RTC register write protection on page9.

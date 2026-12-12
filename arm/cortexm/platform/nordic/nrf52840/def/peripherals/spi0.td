@@ -46,14 +46,14 @@ def SPI0Peripheral : PeripheralType<"SPI0", "Serial Peripheral Interface 0"> {
       ]>,
     ], "TXD byte sent and RXD byte received">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"READY", 2, 1, ReadWrite, "Write '1' to enable interrupt for event READY", [
+      Field<"READY", 2, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event READY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"READY", 2, 1, ReadWrite, "Write '1' to disable interrupt for event READY", [
+      Field<"READY", 2, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event READY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

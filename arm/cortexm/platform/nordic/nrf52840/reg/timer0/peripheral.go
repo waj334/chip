@@ -731,14 +731,18 @@ func (r *RegisterIntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint32) bool {
@@ -768,12 +772,10 @@ func (r *RegisterIntensetType) GetCompare0() RegisterIntensetFieldCompare0EnumTy
 }
 
 // SetCompare0 Write '1' to enable interrupt for event COMPARE[0]
-func (r *RegisterIntensetType) SetCompare0(value RegisterIntensetFieldCompare0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldCompare0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldCompare0Mask)
-	}
+//
+// SetCompare0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetCompare0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldCompare0Mask)
 }
 
 type RegisterIntensetFieldCompare1EnumType bool
@@ -798,12 +800,10 @@ func (r *RegisterIntensetType) GetCompare1() RegisterIntensetFieldCompare1EnumTy
 }
 
 // SetCompare1 Write '1' to enable interrupt for event COMPARE[1]
-func (r *RegisterIntensetType) SetCompare1(value RegisterIntensetFieldCompare1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldCompare1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldCompare1Mask)
-	}
+//
+// SetCompare1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetCompare1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldCompare1Mask)
 }
 
 type RegisterIntensetFieldCompare2EnumType bool
@@ -828,12 +828,10 @@ func (r *RegisterIntensetType) GetCompare2() RegisterIntensetFieldCompare2EnumTy
 }
 
 // SetCompare2 Write '1' to enable interrupt for event COMPARE[2]
-func (r *RegisterIntensetType) SetCompare2(value RegisterIntensetFieldCompare2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldCompare2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldCompare2Mask)
-	}
+//
+// SetCompare2 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetCompare2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldCompare2Mask)
 }
 
 type RegisterIntensetFieldCompare3EnumType bool
@@ -858,12 +856,10 @@ func (r *RegisterIntensetType) GetCompare3() RegisterIntensetFieldCompare3EnumTy
 }
 
 // SetCompare3 Write '1' to enable interrupt for event COMPARE[3]
-func (r *RegisterIntensetType) SetCompare3(value RegisterIntensetFieldCompare3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldCompare3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldCompare3Mask)
-	}
+//
+// SetCompare3 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetCompare3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldCompare3Mask)
 }
 
 type RegisterIntensetFieldCompare4EnumType bool
@@ -888,12 +884,10 @@ func (r *RegisterIntensetType) GetCompare4() RegisterIntensetFieldCompare4EnumTy
 }
 
 // SetCompare4 Write '1' to enable interrupt for event COMPARE[4]
-func (r *RegisterIntensetType) SetCompare4(value RegisterIntensetFieldCompare4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldCompare4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldCompare4Mask)
-	}
+//
+// SetCompare4 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetCompare4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldCompare4Mask)
 }
 
 type RegisterIntensetFieldCompare5EnumType bool
@@ -918,12 +912,10 @@ func (r *RegisterIntensetType) GetCompare5() RegisterIntensetFieldCompare5EnumTy
 }
 
 // SetCompare5 Write '1' to enable interrupt for event COMPARE[5]
-func (r *RegisterIntensetType) SetCompare5(value RegisterIntensetFieldCompare5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldCompare5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldCompare5Mask)
-	}
+//
+// SetCompare5 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetCompare5() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldCompare5Mask)
 }
 
 // RegisterIntenclrType Disable interrupt
@@ -937,14 +929,18 @@ func (r *RegisterIntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint32) bool {
@@ -973,13 +969,11 @@ func (r *RegisterIntenclrType) GetCompare0() RegisterIntenclrFieldCompare0EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldCompare0Mask) != 0
 }
 
-// SetCompare0 Write '1' to disable interrupt for event COMPARE[0]
-func (r *RegisterIntenclrType) SetCompare0(value RegisterIntenclrFieldCompare0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldCompare0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldCompare0Mask)
-	}
+// ClearCompare0 Write '1' to disable interrupt for event COMPARE[0]
+//
+// ClearCompare0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearCompare0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldCompare0Mask)
 }
 
 type RegisterIntenclrFieldCompare1EnumType bool
@@ -1003,13 +997,11 @@ func (r *RegisterIntenclrType) GetCompare1() RegisterIntenclrFieldCompare1EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldCompare1Mask) != 0
 }
 
-// SetCompare1 Write '1' to disable interrupt for event COMPARE[1]
-func (r *RegisterIntenclrType) SetCompare1(value RegisterIntenclrFieldCompare1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldCompare1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldCompare1Mask)
-	}
+// ClearCompare1 Write '1' to disable interrupt for event COMPARE[1]
+//
+// ClearCompare1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearCompare1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldCompare1Mask)
 }
 
 type RegisterIntenclrFieldCompare2EnumType bool
@@ -1033,13 +1025,11 @@ func (r *RegisterIntenclrType) GetCompare2() RegisterIntenclrFieldCompare2EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldCompare2Mask) != 0
 }
 
-// SetCompare2 Write '1' to disable interrupt for event COMPARE[2]
-func (r *RegisterIntenclrType) SetCompare2(value RegisterIntenclrFieldCompare2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldCompare2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldCompare2Mask)
-	}
+// ClearCompare2 Write '1' to disable interrupt for event COMPARE[2]
+//
+// ClearCompare2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearCompare2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldCompare2Mask)
 }
 
 type RegisterIntenclrFieldCompare3EnumType bool
@@ -1063,13 +1053,11 @@ func (r *RegisterIntenclrType) GetCompare3() RegisterIntenclrFieldCompare3EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldCompare3Mask) != 0
 }
 
-// SetCompare3 Write '1' to disable interrupt for event COMPARE[3]
-func (r *RegisterIntenclrType) SetCompare3(value RegisterIntenclrFieldCompare3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldCompare3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldCompare3Mask)
-	}
+// ClearCompare3 Write '1' to disable interrupt for event COMPARE[3]
+//
+// ClearCompare3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearCompare3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldCompare3Mask)
 }
 
 type RegisterIntenclrFieldCompare4EnumType bool
@@ -1093,13 +1081,11 @@ func (r *RegisterIntenclrType) GetCompare4() RegisterIntenclrFieldCompare4EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldCompare4Mask) != 0
 }
 
-// SetCompare4 Write '1' to disable interrupt for event COMPARE[4]
-func (r *RegisterIntenclrType) SetCompare4(value RegisterIntenclrFieldCompare4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldCompare4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldCompare4Mask)
-	}
+// ClearCompare4 Write '1' to disable interrupt for event COMPARE[4]
+//
+// ClearCompare4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearCompare4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldCompare4Mask)
 }
 
 type RegisterIntenclrFieldCompare5EnumType bool
@@ -1123,13 +1109,11 @@ func (r *RegisterIntenclrType) GetCompare5() RegisterIntenclrFieldCompare5EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldCompare5Mask) != 0
 }
 
-// SetCompare5 Write '1' to disable interrupt for event COMPARE[5]
-func (r *RegisterIntenclrType) SetCompare5(value RegisterIntenclrFieldCompare5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldCompare5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldCompare5Mask)
-	}
+// ClearCompare5 Write '1' to disable interrupt for event COMPARE[5]
+//
+// ClearCompare5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearCompare5() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldCompare5Mask)
 }
 
 // RegisterModeType Timer mode selection

@@ -44,7 +44,7 @@ def ICMPeripheral : PeripheralType<"ICM", "Integrity Check Monitor"> {
     Register<"CTRL", 0x4, 32, [
       Field<"ENABLE", 0, 1, WriteOnly, "ICM Enable">,
       Field<"DISABLE", 1, 1, WriteOnly, "ICM Disable Register">,
-      Field<"SWRST", 2, 1, WriteOnly, "Software Reset">,
+      Field<"SWRST", 2, 1, WriteOneToSet, "Software Reset">,
       Field<"REHASH", 4, 4, WriteOnly, "Recompute Internal Hash">,
       Field<"RMDIS", 8, 4, WriteOnly, "Region Monitoring Disable">,
       Field<"RMEN", 12, 4, WriteOnly, "Region Monitoring Enable">,

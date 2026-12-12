@@ -23,14 +23,14 @@ def TEMPPeripheral : PeripheralType<"TEMP", "Temperature Sensor"> {
       ]>,
     ], "Temperature measurement complete, data ready">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"DATARDY", 0, 1, ReadWrite, "Write '1' to enable interrupt for event DATARDY", [
+      Field<"DATARDY", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event DATARDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"DATARDY", 0, 1, ReadWrite, "Write '1' to disable interrupt for event DATARDY", [
+      Field<"DATARDY", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event DATARDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

@@ -67,14 +67,18 @@ func (r *RegisterCmdType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCmdType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCmdType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff)&^mask)
 }
 
 func (r *RegisterCmdType) HasBits(mask uint32) bool {
@@ -94,7 +98,7 @@ func (r *RegisterCmdType) GetConfbitlen() uint32 {
 
 // SetConfbitlen Define the APB cycles of SPI_CONF state. Can be configured in CONF state.
 func (r *RegisterCmdType) SetConfbitlen(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldConfbitlenMask)|(uint32(value)<<RegisterCmdFieldConfbitlenShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterCmdFieldConfbitlenShift))
 }
 
 const (
@@ -108,12 +112,10 @@ func (r *RegisterCmdType) GetUpdate() bool {
 }
 
 // SetUpdate Set this bit to synchronize SPI registers from APB clock domain into SPI module clock domain, which is only used in SPI master mode.
-func (r *RegisterCmdType) SetUpdate(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldUpdateMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldUpdateMask)
-	}
+//
+// SetUpdate sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetUpdate() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff)|RegisterCmdFieldUpdateMask)
 }
 
 const (
@@ -127,12 +129,10 @@ func (r *RegisterCmdType) GetUsr() bool {
 }
 
 // SetUsr User define command enable. An operation will be triggered when the bit is set. The bit will be cleared once the operation done.1: enable 0: disable. Can not be changed by CONF_buf.
-func (r *RegisterCmdType) SetUsr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldUsrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldUsrMask)
-	}
+//
+// SetUsr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetUsr() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff)|RegisterCmdFieldUsrMask)
 }
 
 // RegisterAddrType Address value register
@@ -2113,14 +2113,18 @@ func (r *RegisterDmaconfType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDmaconfType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x183c0000)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDmaconfType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x183c0000)&^mask)
 }
 
 func (r *RegisterDmaconfType) HasBits(mask uint32) bool {
@@ -2161,9 +2165,9 @@ func (r *RegisterDmaconfType) GetDmaslvsegtransen() bool {
 // SetDmaslvsegtransen Enable dma segment transfer in spi dma half slave mode. 1: enable. 0: disable.
 func (r *RegisterDmaconfType) SetDmaslvsegtransen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaconfFieldDmaslvsegtransenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18380000)|RegisterDmaconfFieldDmaslvsegtransenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaconfFieldDmaslvsegtransenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18380000)&^RegisterDmaconfFieldDmaslvsegtransenMask)
 	}
 }
 
@@ -2180,9 +2184,9 @@ func (r *RegisterDmaconfType) GetSlvrxsegtransclren() bool {
 // SetSlvrxsegtransclren 1: spi_dma_infifo_full_vld is cleared by spi slave cmd 5. 0: spi_dma_infifo_full_vld is cleared by spi_trans_done.
 func (r *RegisterDmaconfType) SetSlvrxsegtransclren(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaconfFieldSlvrxsegtransclrenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18340000)|RegisterDmaconfFieldSlvrxsegtransclrenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaconfFieldSlvrxsegtransclrenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18340000)&^RegisterDmaconfFieldSlvrxsegtransclrenMask)
 	}
 }
 
@@ -2199,9 +2203,9 @@ func (r *RegisterDmaconfType) GetSlvtxsegtransclren() bool {
 // SetSlvtxsegtransclren 1: spi_dma_outfifo_empty_vld is cleared by spi slave cmd 6. 0: spi_dma_outfifo_empty_vld is cleared by spi_trans_done.
 func (r *RegisterDmaconfType) SetSlvtxsegtransclren(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaconfFieldSlvtxsegtransclrenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x182c0000)|RegisterDmaconfFieldSlvtxsegtransclrenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaconfFieldSlvtxsegtransclrenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x182c0000)&^RegisterDmaconfFieldSlvtxsegtransclrenMask)
 	}
 }
 
@@ -2218,9 +2222,9 @@ func (r *RegisterDmaconfType) GetRxeofen() bool {
 // SetRxeofen 1: spi_dma_inlink_eof is set when the number of dma pushed data bytes is equal to the value of spi_slv/mst_dma_rd_bytelen[19:0] in spi dma transition. 0: spi_dma_inlink_eof is set by spi_trans_done in non-seg-trans or spi_dma_seg_trans_done in seg-trans.
 func (r *RegisterDmaconfType) SetRxeofen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaconfFieldRxeofenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x181c0000)|RegisterDmaconfFieldRxeofenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaconfFieldRxeofenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x181c0000)&^RegisterDmaconfFieldRxeofenMask)
 	}
 }
 
@@ -2237,9 +2241,9 @@ func (r *RegisterDmaconfType) GetDmarxena() bool {
 // SetDmarxena Set this bit to enable SPI DMA controlled receive data mode.
 func (r *RegisterDmaconfType) SetDmarxena(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaconfFieldDmarxenaMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x103c0000)|RegisterDmaconfFieldDmarxenaMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaconfFieldDmarxenaMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x103c0000)&^RegisterDmaconfFieldDmarxenaMask)
 	}
 }
 
@@ -2256,9 +2260,9 @@ func (r *RegisterDmaconfType) GetDmatxena() bool {
 // SetDmatxena Set this bit to enable SPI DMA controlled send data mode.
 func (r *RegisterDmaconfType) SetDmatxena(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaconfFieldDmatxenaMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x83c0000)|RegisterDmaconfFieldDmatxenaMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaconfFieldDmatxenaMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x83c0000)&^RegisterDmaconfFieldDmatxenaMask)
 	}
 }
 
@@ -2268,12 +2272,10 @@ const (
 )
 
 // SetRxafiforst Set this bit to reset RX AFIFO, which is used to receive data in SPI master and slave mode transfer.
-func (r *RegisterDmaconfType) SetRxafiforst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaconfFieldRxafiforstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaconfFieldRxafiforstMask)
-	}
+//
+// SetRxafiforst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaconfType) SetRxafiforst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x183c0000)|RegisterDmaconfFieldRxafiforstMask)
 }
 
 const (
@@ -2282,12 +2284,10 @@ const (
 )
 
 // SetBufafiforst Set this bit to reset BUF TX AFIFO, which is used send data out in SPI slave CPU controlled mode transfer and master mode transfer.
-func (r *RegisterDmaconfType) SetBufafiforst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaconfFieldBufafiforstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaconfFieldBufafiforstMask)
-	}
+//
+// SetBufafiforst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaconfType) SetBufafiforst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x183c0000)|RegisterDmaconfFieldBufafiforstMask)
 }
 
 const (
@@ -2296,12 +2296,10 @@ const (
 )
 
 // SetDmaafiforst Set this bit to reset DMA TX AFIFO, which is used to send data out in SPI slave DMA controlled mode transfer.
-func (r *RegisterDmaconfType) SetDmaafiforst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaconfFieldDmaafiforstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaconfFieldDmaafiforstMask)
-	}
+//
+// SetDmaafiforst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaconfType) SetDmaafiforst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x183c0000)|RegisterDmaconfFieldDmaafiforstMask)
 }
 
 // RegisterDmaintenaType SPI interrupt enable register
@@ -2740,14 +2738,18 @@ func (r *RegisterDmaintclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDmaintclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDmaintclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDmaintclrType) HasBits(mask uint32) bool {
@@ -2760,13 +2762,11 @@ const (
 	RegisterDmaintclrFieldDmainfifofullerrintclrMask  = 0x1
 )
 
-// SetDmainfifofullerrintclr The clear bit for SPI_DMA_INFIFO_FULL_ERR_INT interrupt.
-func (r *RegisterDmaintclrType) SetDmainfifofullerrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldDmainfifofullerrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldDmainfifofullerrintclrMask)
-	}
+// ClearDmainfifofullerrintclr The clear bit for SPI_DMA_INFIFO_FULL_ERR_INT interrupt.
+//
+// ClearDmainfifofullerrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearDmainfifofullerrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldDmainfifofullerrintclrMask)
 }
 
 const (
@@ -2774,13 +2774,11 @@ const (
 	RegisterDmaintclrFieldDmaoutfifoemptyerrintclrMask  = 0x2
 )
 
-// SetDmaoutfifoemptyerrintclr The clear bit for SPI_DMA_OUTFIFO_EMPTY_ERR_INT interrupt.
-func (r *RegisterDmaintclrType) SetDmaoutfifoemptyerrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldDmaoutfifoemptyerrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldDmaoutfifoemptyerrintclrMask)
-	}
+// ClearDmaoutfifoemptyerrintclr The clear bit for SPI_DMA_OUTFIFO_EMPTY_ERR_INT interrupt.
+//
+// ClearDmaoutfifoemptyerrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearDmaoutfifoemptyerrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldDmaoutfifoemptyerrintclrMask)
 }
 
 const (
@@ -2788,13 +2786,11 @@ const (
 	RegisterDmaintclrFieldSlvexqpiintclrMask  = 0x4
 )
 
-// SetSlvexqpiintclr The clear bit for SPI slave Ex_QPI interrupt.
-func (r *RegisterDmaintclrType) SetSlvexqpiintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldSlvexqpiintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldSlvexqpiintclrMask)
-	}
+// ClearSlvexqpiintclr The clear bit for SPI slave Ex_QPI interrupt.
+//
+// ClearSlvexqpiintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearSlvexqpiintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldSlvexqpiintclrMask)
 }
 
 const (
@@ -2802,13 +2798,11 @@ const (
 	RegisterDmaintclrFieldSlvenqpiintclrMask  = 0x8
 )
 
-// SetSlvenqpiintclr The clear bit for SPI slave En_QPI interrupt.
-func (r *RegisterDmaintclrType) SetSlvenqpiintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldSlvenqpiintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldSlvenqpiintclrMask)
-	}
+// ClearSlvenqpiintclr The clear bit for SPI slave En_QPI interrupt.
+//
+// ClearSlvenqpiintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearSlvenqpiintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldSlvenqpiintclrMask)
 }
 
 const (
@@ -2816,13 +2810,11 @@ const (
 	RegisterDmaintclrFieldSlvcmd7intclrMask  = 0x10
 )
 
-// SetSlvcmd7intclr The clear bit for SPI slave CMD7 interrupt.
-func (r *RegisterDmaintclrType) SetSlvcmd7intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldSlvcmd7intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldSlvcmd7intclrMask)
-	}
+// ClearSlvcmd7intclr The clear bit for SPI slave CMD7 interrupt.
+//
+// ClearSlvcmd7intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearSlvcmd7intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldSlvcmd7intclrMask)
 }
 
 const (
@@ -2830,13 +2822,11 @@ const (
 	RegisterDmaintclrFieldSlvcmd8intclrMask  = 0x20
 )
 
-// SetSlvcmd8intclr The clear bit for SPI slave CMD8 interrupt.
-func (r *RegisterDmaintclrType) SetSlvcmd8intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldSlvcmd8intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldSlvcmd8intclrMask)
-	}
+// ClearSlvcmd8intclr The clear bit for SPI slave CMD8 interrupt.
+//
+// ClearSlvcmd8intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearSlvcmd8intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldSlvcmd8intclrMask)
 }
 
 const (
@@ -2844,13 +2834,11 @@ const (
 	RegisterDmaintclrFieldSlvcmd9intclrMask  = 0x40
 )
 
-// SetSlvcmd9intclr The clear bit for SPI slave CMD9 interrupt.
-func (r *RegisterDmaintclrType) SetSlvcmd9intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldSlvcmd9intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldSlvcmd9intclrMask)
-	}
+// ClearSlvcmd9intclr The clear bit for SPI slave CMD9 interrupt.
+//
+// ClearSlvcmd9intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearSlvcmd9intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldSlvcmd9intclrMask)
 }
 
 const (
@@ -2858,13 +2846,11 @@ const (
 	RegisterDmaintclrFieldSlvcmdaintclrMask  = 0x80
 )
 
-// SetSlvcmdaintclr The clear bit for SPI slave CMDA interrupt.
-func (r *RegisterDmaintclrType) SetSlvcmdaintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldSlvcmdaintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldSlvcmdaintclrMask)
-	}
+// ClearSlvcmdaintclr The clear bit for SPI slave CMDA interrupt.
+//
+// ClearSlvcmdaintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearSlvcmdaintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldSlvcmdaintclrMask)
 }
 
 const (
@@ -2872,13 +2858,11 @@ const (
 	RegisterDmaintclrFieldSlvrddmadoneintclrMask  = 0x100
 )
 
-// SetSlvrddmadoneintclr The clear bit for SPI_SLV_RD_DMA_DONE_INT interrupt.
-func (r *RegisterDmaintclrType) SetSlvrddmadoneintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldSlvrddmadoneintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldSlvrddmadoneintclrMask)
-	}
+// ClearSlvrddmadoneintclr The clear bit for SPI_SLV_RD_DMA_DONE_INT interrupt.
+//
+// ClearSlvrddmadoneintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearSlvrddmadoneintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldSlvrddmadoneintclrMask)
 }
 
 const (
@@ -2886,13 +2870,11 @@ const (
 	RegisterDmaintclrFieldSlvwrdmadoneintclrMask  = 0x200
 )
 
-// SetSlvwrdmadoneintclr The clear bit for SPI_SLV_WR_DMA_DONE_INT interrupt.
-func (r *RegisterDmaintclrType) SetSlvwrdmadoneintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldSlvwrdmadoneintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldSlvwrdmadoneintclrMask)
-	}
+// ClearSlvwrdmadoneintclr The clear bit for SPI_SLV_WR_DMA_DONE_INT interrupt.
+//
+// ClearSlvwrdmadoneintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearSlvwrdmadoneintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldSlvwrdmadoneintclrMask)
 }
 
 const (
@@ -2900,13 +2882,11 @@ const (
 	RegisterDmaintclrFieldSlvrdbufdoneintclrMask  = 0x400
 )
 
-// SetSlvrdbufdoneintclr The clear bit for SPI_SLV_RD_BUF_DONE_INT interrupt.
-func (r *RegisterDmaintclrType) SetSlvrdbufdoneintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldSlvrdbufdoneintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldSlvrdbufdoneintclrMask)
-	}
+// ClearSlvrdbufdoneintclr The clear bit for SPI_SLV_RD_BUF_DONE_INT interrupt.
+//
+// ClearSlvrdbufdoneintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearSlvrdbufdoneintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldSlvrdbufdoneintclrMask)
 }
 
 const (
@@ -2914,13 +2894,11 @@ const (
 	RegisterDmaintclrFieldSlvwrbufdoneintclrMask  = 0x800
 )
 
-// SetSlvwrbufdoneintclr The clear bit for SPI_SLV_WR_BUF_DONE_INT interrupt.
-func (r *RegisterDmaintclrType) SetSlvwrbufdoneintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldSlvwrbufdoneintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldSlvwrbufdoneintclrMask)
-	}
+// ClearSlvwrbufdoneintclr The clear bit for SPI_SLV_WR_BUF_DONE_INT interrupt.
+//
+// ClearSlvwrbufdoneintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearSlvwrbufdoneintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldSlvwrbufdoneintclrMask)
 }
 
 const (
@@ -2928,13 +2906,11 @@ const (
 	RegisterDmaintclrFieldTransdoneintclrMask  = 0x1000
 )
 
-// SetTransdoneintclr The clear bit for SPI_TRANS_DONE_INT interrupt.
-func (r *RegisterDmaintclrType) SetTransdoneintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldTransdoneintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldTransdoneintclrMask)
-	}
+// ClearTransdoneintclr The clear bit for SPI_TRANS_DONE_INT interrupt.
+//
+// ClearTransdoneintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearTransdoneintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldTransdoneintclrMask)
 }
 
 const (
@@ -2942,13 +2918,11 @@ const (
 	RegisterDmaintclrFieldDmasegtransdoneintclrMask  = 0x2000
 )
 
-// SetDmasegtransdoneintclr The clear bit for SPI_DMA_SEG_TRANS_DONE_INT interrupt.
-func (r *RegisterDmaintclrType) SetDmasegtransdoneintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldDmasegtransdoneintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldDmasegtransdoneintclrMask)
-	}
+// ClearDmasegtransdoneintclr The clear bit for SPI_DMA_SEG_TRANS_DONE_INT interrupt.
+//
+// ClearDmasegtransdoneintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearDmasegtransdoneintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldDmasegtransdoneintclrMask)
 }
 
 const (
@@ -2956,13 +2930,11 @@ const (
 	RegisterDmaintclrFieldSegmagicerrintclrMask  = 0x4000
 )
 
-// SetSegmagicerrintclr The clear bit for SPI_SEG_MAGIC_ERR_INT interrupt.
-func (r *RegisterDmaintclrType) SetSegmagicerrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldSegmagicerrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldSegmagicerrintclrMask)
-	}
+// ClearSegmagicerrintclr The clear bit for SPI_SEG_MAGIC_ERR_INT interrupt.
+//
+// ClearSegmagicerrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearSegmagicerrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldSegmagicerrintclrMask)
 }
 
 const (
@@ -2970,13 +2942,11 @@ const (
 	RegisterDmaintclrFieldSlvbufaddrerrintclrMask  = 0x8000
 )
 
-// SetSlvbufaddrerrintclr The clear bit for SPI_SLV_BUF_ADDR_ERR_INT interrupt.
-func (r *RegisterDmaintclrType) SetSlvbufaddrerrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldSlvbufaddrerrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldSlvbufaddrerrintclrMask)
-	}
+// ClearSlvbufaddrerrintclr The clear bit for SPI_SLV_BUF_ADDR_ERR_INT interrupt.
+//
+// ClearSlvbufaddrerrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearSlvbufaddrerrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldSlvbufaddrerrintclrMask)
 }
 
 const (
@@ -2984,13 +2954,11 @@ const (
 	RegisterDmaintclrFieldSlvcmderrintclrMask  = 0x10000
 )
 
-// SetSlvcmderrintclr The clear bit for SPI_SLV_CMD_ERR_INT interrupt.
-func (r *RegisterDmaintclrType) SetSlvcmderrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldSlvcmderrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldSlvcmderrintclrMask)
-	}
+// ClearSlvcmderrintclr The clear bit for SPI_SLV_CMD_ERR_INT interrupt.
+//
+// ClearSlvcmderrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearSlvcmderrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldSlvcmderrintclrMask)
 }
 
 const (
@@ -2998,13 +2966,11 @@ const (
 	RegisterDmaintclrFieldMstrxafifowfullerrintclrMask  = 0x20000
 )
 
-// SetMstrxafifowfullerrintclr The clear bit for SPI_MST_RX_AFIFO_WFULL_ERR_INT interrupt.
-func (r *RegisterDmaintclrType) SetMstrxafifowfullerrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldMstrxafifowfullerrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldMstrxafifowfullerrintclrMask)
-	}
+// ClearMstrxafifowfullerrintclr The clear bit for SPI_MST_RX_AFIFO_WFULL_ERR_INT interrupt.
+//
+// ClearMstrxafifowfullerrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearMstrxafifowfullerrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldMstrxafifowfullerrintclrMask)
 }
 
 const (
@@ -3012,13 +2978,11 @@ const (
 	RegisterDmaintclrFieldMsttxafiforemptyerrintclrMask  = 0x40000
 )
 
-// SetMsttxafiforemptyerrintclr The clear bit for SPI_MST_TX_AFIFO_REMPTY_ERR_INT interrupt.
-func (r *RegisterDmaintclrType) SetMsttxafiforemptyerrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldMsttxafiforemptyerrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldMsttxafiforemptyerrintclrMask)
-	}
+// ClearMsttxafiforemptyerrintclr The clear bit for SPI_MST_TX_AFIFO_REMPTY_ERR_INT interrupt.
+//
+// ClearMsttxafiforemptyerrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearMsttxafiforemptyerrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldMsttxafiforemptyerrintclrMask)
 }
 
 const (
@@ -3026,13 +2990,11 @@ const (
 	RegisterDmaintclrFieldApp2intclrMask  = 0x80000
 )
 
-// SetApp2intclr The clear bit for SPI_APP2_INT interrupt.
-func (r *RegisterDmaintclrType) SetApp2intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldApp2intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldApp2intclrMask)
-	}
+// ClearApp2intclr The clear bit for SPI_APP2_INT interrupt.
+//
+// ClearApp2intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearApp2intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldApp2intclrMask)
 }
 
 const (
@@ -3040,13 +3002,11 @@ const (
 	RegisterDmaintclrFieldApp1intclrMask  = 0x100000
 )
 
-// SetApp1intclr The clear bit for SPI_APP1_INT interrupt.
-func (r *RegisterDmaintclrType) SetApp1intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintclrFieldApp1intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintclrFieldApp1intclrMask)
-	}
+// ClearApp1intclr The clear bit for SPI_APP1_INT interrupt.
+//
+// ClearApp1intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintclrType) ClearApp1intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintclrFieldApp1intclrMask)
 }
 
 // RegisterDmaintrawType SPI interrupt raw register
@@ -3060,14 +3020,18 @@ func (r *RegisterDmaintrawType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDmaintrawType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDmaintrawType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDmaintrawType) HasBits(mask uint32) bool {
@@ -3085,13 +3049,11 @@ func (r *RegisterDmaintrawType) GetDmainfifofullerrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldDmainfifofullerrintrawMask) != 0
 }
 
-// SetDmainfifofullerrintraw 1: The current data rate of DMA Rx is smaller than that of SPI, which will lose the receive data. 0: Others.
-func (r *RegisterDmaintrawType) SetDmainfifofullerrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldDmainfifofullerrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldDmainfifofullerrintrawMask)
-	}
+// ClearDmainfifofullerrintraw 1: The current data rate of DMA Rx is smaller than that of SPI, which will lose the receive data. 0: Others.
+//
+// ClearDmainfifofullerrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearDmainfifofullerrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldDmainfifofullerrintrawMask)
 }
 
 const (
@@ -3104,13 +3066,11 @@ func (r *RegisterDmaintrawType) GetDmaoutfifoemptyerrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldDmaoutfifoemptyerrintrawMask) != 0
 }
 
-// SetDmaoutfifoemptyerrintraw 1: The current data rate of DMA TX is smaller than that of SPI. SPI will stop in master mode and send out all 0 in slave mode. 0: Others.
-func (r *RegisterDmaintrawType) SetDmaoutfifoemptyerrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldDmaoutfifoemptyerrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldDmaoutfifoemptyerrintrawMask)
-	}
+// ClearDmaoutfifoemptyerrintraw 1: The current data rate of DMA TX is smaller than that of SPI. SPI will stop in master mode and send out all 0 in slave mode. 0: Others.
+//
+// ClearDmaoutfifoemptyerrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearDmaoutfifoemptyerrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldDmaoutfifoemptyerrintrawMask)
 }
 
 const (
@@ -3123,13 +3083,11 @@ func (r *RegisterDmaintrawType) GetSlvexqpiintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldSlvexqpiintrawMask) != 0
 }
 
-// SetSlvexqpiintraw The raw bit for SPI slave Ex_QPI interrupt. 1: SPI slave mode Ex_QPI transmission is ended. 0: Others.
-func (r *RegisterDmaintrawType) SetSlvexqpiintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldSlvexqpiintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldSlvexqpiintrawMask)
-	}
+// ClearSlvexqpiintraw The raw bit for SPI slave Ex_QPI interrupt. 1: SPI slave mode Ex_QPI transmission is ended. 0: Others.
+//
+// ClearSlvexqpiintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearSlvexqpiintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldSlvexqpiintrawMask)
 }
 
 const (
@@ -3142,13 +3100,11 @@ func (r *RegisterDmaintrawType) GetSlvenqpiintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldSlvenqpiintrawMask) != 0
 }
 
-// SetSlvenqpiintraw The raw bit for SPI slave En_QPI interrupt. 1: SPI slave mode En_QPI transmission is ended. 0: Others.
-func (r *RegisterDmaintrawType) SetSlvenqpiintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldSlvenqpiintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldSlvenqpiintrawMask)
-	}
+// ClearSlvenqpiintraw The raw bit for SPI slave En_QPI interrupt. 1: SPI slave mode En_QPI transmission is ended. 0: Others.
+//
+// ClearSlvenqpiintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearSlvenqpiintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldSlvenqpiintrawMask)
 }
 
 const (
@@ -3161,13 +3117,11 @@ func (r *RegisterDmaintrawType) GetSlvcmd7intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldSlvcmd7intrawMask) != 0
 }
 
-// SetSlvcmd7intraw The raw bit for SPI slave CMD7 interrupt. 1: SPI slave mode CMD7 transmission is ended. 0: Others.
-func (r *RegisterDmaintrawType) SetSlvcmd7intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldSlvcmd7intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldSlvcmd7intrawMask)
-	}
+// ClearSlvcmd7intraw The raw bit for SPI slave CMD7 interrupt. 1: SPI slave mode CMD7 transmission is ended. 0: Others.
+//
+// ClearSlvcmd7intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearSlvcmd7intraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldSlvcmd7intrawMask)
 }
 
 const (
@@ -3180,13 +3134,11 @@ func (r *RegisterDmaintrawType) GetSlvcmd8intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldSlvcmd8intrawMask) != 0
 }
 
-// SetSlvcmd8intraw The raw bit for SPI slave CMD8 interrupt. 1: SPI slave mode CMD8 transmission is ended. 0: Others.
-func (r *RegisterDmaintrawType) SetSlvcmd8intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldSlvcmd8intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldSlvcmd8intrawMask)
-	}
+// ClearSlvcmd8intraw The raw bit for SPI slave CMD8 interrupt. 1: SPI slave mode CMD8 transmission is ended. 0: Others.
+//
+// ClearSlvcmd8intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearSlvcmd8intraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldSlvcmd8intrawMask)
 }
 
 const (
@@ -3199,13 +3151,11 @@ func (r *RegisterDmaintrawType) GetSlvcmd9intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldSlvcmd9intrawMask) != 0
 }
 
-// SetSlvcmd9intraw The raw bit for SPI slave CMD9 interrupt. 1: SPI slave mode CMD9 transmission is ended. 0: Others.
-func (r *RegisterDmaintrawType) SetSlvcmd9intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldSlvcmd9intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldSlvcmd9intrawMask)
-	}
+// ClearSlvcmd9intraw The raw bit for SPI slave CMD9 interrupt. 1: SPI slave mode CMD9 transmission is ended. 0: Others.
+//
+// ClearSlvcmd9intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearSlvcmd9intraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldSlvcmd9intrawMask)
 }
 
 const (
@@ -3218,13 +3168,11 @@ func (r *RegisterDmaintrawType) GetSlvcmdaintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldSlvcmdaintrawMask) != 0
 }
 
-// SetSlvcmdaintraw The raw bit for SPI slave CMDA interrupt. 1: SPI slave mode CMDA transmission is ended. 0: Others.
-func (r *RegisterDmaintrawType) SetSlvcmdaintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldSlvcmdaintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldSlvcmdaintrawMask)
-	}
+// ClearSlvcmdaintraw The raw bit for SPI slave CMDA interrupt. 1: SPI slave mode CMDA transmission is ended. 0: Others.
+//
+// ClearSlvcmdaintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearSlvcmdaintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldSlvcmdaintrawMask)
 }
 
 const (
@@ -3237,13 +3185,11 @@ func (r *RegisterDmaintrawType) GetSlvrddmadoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldSlvrddmadoneintrawMask) != 0
 }
 
-// SetSlvrddmadoneintraw The raw bit for SPI_SLV_RD_DMA_DONE_INT interrupt. 1: SPI slave mode Rd_DMA transmission is ended. 0: Others.
-func (r *RegisterDmaintrawType) SetSlvrddmadoneintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldSlvrddmadoneintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldSlvrddmadoneintrawMask)
-	}
+// ClearSlvrddmadoneintraw The raw bit for SPI_SLV_RD_DMA_DONE_INT interrupt. 1: SPI slave mode Rd_DMA transmission is ended. 0: Others.
+//
+// ClearSlvrddmadoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearSlvrddmadoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldSlvrddmadoneintrawMask)
 }
 
 const (
@@ -3256,13 +3202,11 @@ func (r *RegisterDmaintrawType) GetSlvwrdmadoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldSlvwrdmadoneintrawMask) != 0
 }
 
-// SetSlvwrdmadoneintraw The raw bit for SPI_SLV_WR_DMA_DONE_INT interrupt. 1: SPI slave mode Wr_DMA transmission is ended. 0: Others.
-func (r *RegisterDmaintrawType) SetSlvwrdmadoneintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldSlvwrdmadoneintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldSlvwrdmadoneintrawMask)
-	}
+// ClearSlvwrdmadoneintraw The raw bit for SPI_SLV_WR_DMA_DONE_INT interrupt. 1: SPI slave mode Wr_DMA transmission is ended. 0: Others.
+//
+// ClearSlvwrdmadoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearSlvwrdmadoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldSlvwrdmadoneintrawMask)
 }
 
 const (
@@ -3275,13 +3219,11 @@ func (r *RegisterDmaintrawType) GetSlvrdbufdoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldSlvrdbufdoneintrawMask) != 0
 }
 
-// SetSlvrdbufdoneintraw The raw bit for SPI_SLV_RD_BUF_DONE_INT interrupt. 1: SPI slave mode Rd_BUF transmission is ended. 0: Others.
-func (r *RegisterDmaintrawType) SetSlvrdbufdoneintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldSlvrdbufdoneintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldSlvrdbufdoneintrawMask)
-	}
+// ClearSlvrdbufdoneintraw The raw bit for SPI_SLV_RD_BUF_DONE_INT interrupt. 1: SPI slave mode Rd_BUF transmission is ended. 0: Others.
+//
+// ClearSlvrdbufdoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearSlvrdbufdoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldSlvrdbufdoneintrawMask)
 }
 
 const (
@@ -3294,13 +3236,11 @@ func (r *RegisterDmaintrawType) GetSlvwrbufdoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldSlvwrbufdoneintrawMask) != 0
 }
 
-// SetSlvwrbufdoneintraw The raw bit for SPI_SLV_WR_BUF_DONE_INT interrupt. 1: SPI slave mode Wr_BUF transmission is ended. 0: Others.
-func (r *RegisterDmaintrawType) SetSlvwrbufdoneintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldSlvwrbufdoneintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldSlvwrbufdoneintrawMask)
-	}
+// ClearSlvwrbufdoneintraw The raw bit for SPI_SLV_WR_BUF_DONE_INT interrupt. 1: SPI slave mode Wr_BUF transmission is ended. 0: Others.
+//
+// ClearSlvwrbufdoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearSlvwrbufdoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldSlvwrbufdoneintrawMask)
 }
 
 const (
@@ -3313,13 +3253,11 @@ func (r *RegisterDmaintrawType) GetTransdoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldTransdoneintrawMask) != 0
 }
 
-// SetTransdoneintraw The raw bit for SPI_TRANS_DONE_INT interrupt. 1: SPI master mode transmission is ended. 0: others.
-func (r *RegisterDmaintrawType) SetTransdoneintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldTransdoneintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldTransdoneintrawMask)
-	}
+// ClearTransdoneintraw The raw bit for SPI_TRANS_DONE_INT interrupt. 1: SPI master mode transmission is ended. 0: others.
+//
+// ClearTransdoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearTransdoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldTransdoneintrawMask)
 }
 
 const (
@@ -3332,13 +3270,11 @@ func (r *RegisterDmaintrawType) GetDmasegtransdoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldDmasegtransdoneintrawMask) != 0
 }
 
-// SetDmasegtransdoneintraw The raw bit for SPI_DMA_SEG_TRANS_DONE_INT interrupt. 1: spi master DMA full-duplex/half-duplex seg-conf-trans ends or slave half-duplex seg-trans ends. And data has been pushed to corresponding memory. 0: seg-conf-trans or seg-trans is not ended or not occurred.
-func (r *RegisterDmaintrawType) SetDmasegtransdoneintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldDmasegtransdoneintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldDmasegtransdoneintrawMask)
-	}
+// ClearDmasegtransdoneintraw The raw bit for SPI_DMA_SEG_TRANS_DONE_INT interrupt. 1: spi master DMA full-duplex/half-duplex seg-conf-trans ends or slave half-duplex seg-trans ends. And data has been pushed to corresponding memory. 0: seg-conf-trans or seg-trans is not ended or not occurred.
+//
+// ClearDmasegtransdoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearDmasegtransdoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldDmasegtransdoneintrawMask)
 }
 
 const (
@@ -3351,13 +3287,11 @@ func (r *RegisterDmaintrawType) GetSegmagicerrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldSegmagicerrintrawMask) != 0
 }
 
-// SetSegmagicerrintraw The raw bit for SPI_SEG_MAGIC_ERR_INT interrupt. 1: The magic value in CONF buffer is error in the DMA seg-conf-trans. 0: others.
-func (r *RegisterDmaintrawType) SetSegmagicerrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldSegmagicerrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldSegmagicerrintrawMask)
-	}
+// ClearSegmagicerrintraw The raw bit for SPI_SEG_MAGIC_ERR_INT interrupt. 1: The magic value in CONF buffer is error in the DMA seg-conf-trans. 0: others.
+//
+// ClearSegmagicerrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearSegmagicerrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldSegmagicerrintrawMask)
 }
 
 const (
@@ -3370,13 +3304,11 @@ func (r *RegisterDmaintrawType) GetSlvbufaddrerrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldSlvbufaddrerrintrawMask) != 0
 }
 
-// SetSlvbufaddrerrintraw The raw bit for SPI_SLV_BUF_ADDR_ERR_INT interrupt. 1: The accessing data address of the current SPI slave mode CPU controlled FD, Wr_BUF or Rd_BUF transmission is bigger than 63. 0: Others.
-func (r *RegisterDmaintrawType) SetSlvbufaddrerrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldSlvbufaddrerrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldSlvbufaddrerrintrawMask)
-	}
+// ClearSlvbufaddrerrintraw The raw bit for SPI_SLV_BUF_ADDR_ERR_INT interrupt. 1: The accessing data address of the current SPI slave mode CPU controlled FD, Wr_BUF or Rd_BUF transmission is bigger than 63. 0: Others.
+//
+// ClearSlvbufaddrerrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearSlvbufaddrerrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldSlvbufaddrerrintrawMask)
 }
 
 const (
@@ -3389,13 +3321,11 @@ func (r *RegisterDmaintrawType) GetSlvcmderrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldSlvcmderrintrawMask) != 0
 }
 
-// SetSlvcmderrintraw The raw bit for SPI_SLV_CMD_ERR_INT interrupt. 1: The slave command value in the current SPI slave HD mode transmission is not supported. 0: Others.
-func (r *RegisterDmaintrawType) SetSlvcmderrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldSlvcmderrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldSlvcmderrintrawMask)
-	}
+// ClearSlvcmderrintraw The raw bit for SPI_SLV_CMD_ERR_INT interrupt. 1: The slave command value in the current SPI slave HD mode transmission is not supported. 0: Others.
+//
+// ClearSlvcmderrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearSlvcmderrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldSlvcmderrintrawMask)
 }
 
 const (
@@ -3408,13 +3338,11 @@ func (r *RegisterDmaintrawType) GetMstrxafifowfullerrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldMstrxafifowfullerrintrawMask) != 0
 }
 
-// SetMstrxafifowfullerrintraw The raw bit for SPI_MST_RX_AFIFO_WFULL_ERR_INT interrupt. 1: There is a RX AFIFO write-full error when SPI inputs data in master mode. 0: Others.
-func (r *RegisterDmaintrawType) SetMstrxafifowfullerrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldMstrxafifowfullerrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldMstrxafifowfullerrintrawMask)
-	}
+// ClearMstrxafifowfullerrintraw The raw bit for SPI_MST_RX_AFIFO_WFULL_ERR_INT interrupt. 1: There is a RX AFIFO write-full error when SPI inputs data in master mode. 0: Others.
+//
+// ClearMstrxafifowfullerrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearMstrxafifowfullerrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldMstrxafifowfullerrintrawMask)
 }
 
 const (
@@ -3427,13 +3355,11 @@ func (r *RegisterDmaintrawType) GetMsttxafiforemptyerrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldMsttxafiforemptyerrintrawMask) != 0
 }
 
-// SetMsttxafiforemptyerrintraw The raw bit for SPI_MST_TX_AFIFO_REMPTY_ERR_INT interrupt. 1: There is a TX BUF AFIFO read-empty error when SPI outputs data in master mode. 0: Others.
-func (r *RegisterDmaintrawType) SetMsttxafiforemptyerrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldMsttxafiforemptyerrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldMsttxafiforemptyerrintrawMask)
-	}
+// ClearMsttxafiforemptyerrintraw The raw bit for SPI_MST_TX_AFIFO_REMPTY_ERR_INT interrupt. 1: There is a TX BUF AFIFO read-empty error when SPI outputs data in master mode. 0: Others.
+//
+// ClearMsttxafiforemptyerrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearMsttxafiforemptyerrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldMsttxafiforemptyerrintrawMask)
 }
 
 const (
@@ -3446,13 +3372,11 @@ func (r *RegisterDmaintrawType) GetApp2intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldApp2intrawMask) != 0
 }
 
-// SetApp2intraw The raw bit for SPI_APP2_INT interrupt. The value is only controlled by software.
-func (r *RegisterDmaintrawType) SetApp2intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldApp2intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldApp2intrawMask)
-	}
+// ClearApp2intraw The raw bit for SPI_APP2_INT interrupt. The value is only controlled by software.
+//
+// ClearApp2intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearApp2intraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldApp2intrawMask)
 }
 
 const (
@@ -3465,13 +3389,11 @@ func (r *RegisterDmaintrawType) GetApp1intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaintrawFieldApp1intrawMask) != 0
 }
 
-// SetApp1intraw The raw bit for SPI_APP1_INT interrupt. The value is only controlled by software.
-func (r *RegisterDmaintrawType) SetApp1intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintrawFieldApp1intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintrawFieldApp1intrawMask)
-	}
+// ClearApp1intraw The raw bit for SPI_APP1_INT interrupt. The value is only controlled by software.
+//
+// ClearApp1intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintrawType) ClearApp1intraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintrawFieldApp1intrawMask)
 }
 
 // RegisterDmaintstType SPI interrupt status register
@@ -3721,14 +3643,18 @@ func (r *RegisterDmaintsetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDmaintsetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDmaintsetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDmaintsetType) HasBits(mask uint32) bool {
@@ -3742,12 +3668,10 @@ const (
 )
 
 // SetDmainfifofullerrintset The software set bit for SPI_DMA_INFIFO_FULL_ERR_INT interrupt.
-func (r *RegisterDmaintsetType) SetDmainfifofullerrintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldDmainfifofullerrintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldDmainfifofullerrintsetMask)
-	}
+//
+// SetDmainfifofullerrintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetDmainfifofullerrintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldDmainfifofullerrintsetMask)
 }
 
 const (
@@ -3756,12 +3680,10 @@ const (
 )
 
 // SetDmaoutfifoemptyerrintset The software set bit for SPI_DMA_OUTFIFO_EMPTY_ERR_INT interrupt.
-func (r *RegisterDmaintsetType) SetDmaoutfifoemptyerrintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldDmaoutfifoemptyerrintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldDmaoutfifoemptyerrintsetMask)
-	}
+//
+// SetDmaoutfifoemptyerrintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetDmaoutfifoemptyerrintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldDmaoutfifoemptyerrintsetMask)
 }
 
 const (
@@ -3770,12 +3692,10 @@ const (
 )
 
 // SetSlvexqpiintset The software set bit for SPI slave Ex_QPI interrupt.
-func (r *RegisterDmaintsetType) SetSlvexqpiintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldSlvexqpiintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldSlvexqpiintsetMask)
-	}
+//
+// SetSlvexqpiintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetSlvexqpiintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldSlvexqpiintsetMask)
 }
 
 const (
@@ -3784,12 +3704,10 @@ const (
 )
 
 // SetSlvenqpiintset The software set bit for SPI slave En_QPI interrupt.
-func (r *RegisterDmaintsetType) SetSlvenqpiintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldSlvenqpiintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldSlvenqpiintsetMask)
-	}
+//
+// SetSlvenqpiintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetSlvenqpiintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldSlvenqpiintsetMask)
 }
 
 const (
@@ -3798,12 +3716,10 @@ const (
 )
 
 // SetSlvcmd7intset The software set bit for SPI slave CMD7 interrupt.
-func (r *RegisterDmaintsetType) SetSlvcmd7intset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldSlvcmd7intsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldSlvcmd7intsetMask)
-	}
+//
+// SetSlvcmd7intset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetSlvcmd7intset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldSlvcmd7intsetMask)
 }
 
 const (
@@ -3812,12 +3728,10 @@ const (
 )
 
 // SetSlvcmd8intset The software set bit for SPI slave CMD8 interrupt.
-func (r *RegisterDmaintsetType) SetSlvcmd8intset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldSlvcmd8intsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldSlvcmd8intsetMask)
-	}
+//
+// SetSlvcmd8intset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetSlvcmd8intset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldSlvcmd8intsetMask)
 }
 
 const (
@@ -3826,12 +3740,10 @@ const (
 )
 
 // SetSlvcmd9intset The software set bit for SPI slave CMD9 interrupt.
-func (r *RegisterDmaintsetType) SetSlvcmd9intset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldSlvcmd9intsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldSlvcmd9intsetMask)
-	}
+//
+// SetSlvcmd9intset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetSlvcmd9intset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldSlvcmd9intsetMask)
 }
 
 const (
@@ -3840,12 +3752,10 @@ const (
 )
 
 // SetSlvcmdaintset The software set bit for SPI slave CMDA interrupt.
-func (r *RegisterDmaintsetType) SetSlvcmdaintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldSlvcmdaintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldSlvcmdaintsetMask)
-	}
+//
+// SetSlvcmdaintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetSlvcmdaintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldSlvcmdaintsetMask)
 }
 
 const (
@@ -3854,12 +3764,10 @@ const (
 )
 
 // SetSlvrddmadoneintset The software set bit for SPI_SLV_RD_DMA_DONE_INT interrupt.
-func (r *RegisterDmaintsetType) SetSlvrddmadoneintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldSlvrddmadoneintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldSlvrddmadoneintsetMask)
-	}
+//
+// SetSlvrddmadoneintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetSlvrddmadoneintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldSlvrddmadoneintsetMask)
 }
 
 const (
@@ -3868,12 +3776,10 @@ const (
 )
 
 // SetSlvwrdmadoneintset The software set bit for SPI_SLV_WR_DMA_DONE_INT interrupt.
-func (r *RegisterDmaintsetType) SetSlvwrdmadoneintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldSlvwrdmadoneintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldSlvwrdmadoneintsetMask)
-	}
+//
+// SetSlvwrdmadoneintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetSlvwrdmadoneintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldSlvwrdmadoneintsetMask)
 }
 
 const (
@@ -3882,12 +3788,10 @@ const (
 )
 
 // SetSlvrdbufdoneintset The software set bit for SPI_SLV_RD_BUF_DONE_INT interrupt.
-func (r *RegisterDmaintsetType) SetSlvrdbufdoneintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldSlvrdbufdoneintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldSlvrdbufdoneintsetMask)
-	}
+//
+// SetSlvrdbufdoneintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetSlvrdbufdoneintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldSlvrdbufdoneintsetMask)
 }
 
 const (
@@ -3896,12 +3800,10 @@ const (
 )
 
 // SetSlvwrbufdoneintset The software set bit for SPI_SLV_WR_BUF_DONE_INT interrupt.
-func (r *RegisterDmaintsetType) SetSlvwrbufdoneintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldSlvwrbufdoneintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldSlvwrbufdoneintsetMask)
-	}
+//
+// SetSlvwrbufdoneintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetSlvwrbufdoneintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldSlvwrbufdoneintsetMask)
 }
 
 const (
@@ -3910,12 +3812,10 @@ const (
 )
 
 // SetTransdoneintset The software set bit for SPI_TRANS_DONE_INT interrupt.
-func (r *RegisterDmaintsetType) SetTransdoneintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldTransdoneintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldTransdoneintsetMask)
-	}
+//
+// SetTransdoneintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetTransdoneintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldTransdoneintsetMask)
 }
 
 const (
@@ -3924,12 +3824,10 @@ const (
 )
 
 // SetDmasegtransdoneintset The software set bit for SPI_DMA_SEG_TRANS_DONE_INT interrupt.
-func (r *RegisterDmaintsetType) SetDmasegtransdoneintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldDmasegtransdoneintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldDmasegtransdoneintsetMask)
-	}
+//
+// SetDmasegtransdoneintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetDmasegtransdoneintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldDmasegtransdoneintsetMask)
 }
 
 const (
@@ -3938,12 +3836,10 @@ const (
 )
 
 // SetSegmagicerrintset The software set bit for SPI_SEG_MAGIC_ERR_INT interrupt.
-func (r *RegisterDmaintsetType) SetSegmagicerrintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldSegmagicerrintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldSegmagicerrintsetMask)
-	}
+//
+// SetSegmagicerrintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetSegmagicerrintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldSegmagicerrintsetMask)
 }
 
 const (
@@ -3952,12 +3848,10 @@ const (
 )
 
 // SetSlvbufaddrerrintset The software set bit for SPI_SLV_BUF_ADDR_ERR_INT interrupt.
-func (r *RegisterDmaintsetType) SetSlvbufaddrerrintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldSlvbufaddrerrintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldSlvbufaddrerrintsetMask)
-	}
+//
+// SetSlvbufaddrerrintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetSlvbufaddrerrintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldSlvbufaddrerrintsetMask)
 }
 
 const (
@@ -3966,12 +3860,10 @@ const (
 )
 
 // SetSlvcmderrintset The software set bit for SPI_SLV_CMD_ERR_INT interrupt.
-func (r *RegisterDmaintsetType) SetSlvcmderrintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldSlvcmderrintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldSlvcmderrintsetMask)
-	}
+//
+// SetSlvcmderrintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetSlvcmderrintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldSlvcmderrintsetMask)
 }
 
 const (
@@ -3980,12 +3872,10 @@ const (
 )
 
 // SetMstrxafifowfullerrintset The software set bit for SPI_MST_RX_AFIFO_WFULL_ERR_INT interrupt.
-func (r *RegisterDmaintsetType) SetMstrxafifowfullerrintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldMstrxafifowfullerrintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldMstrxafifowfullerrintsetMask)
-	}
+//
+// SetMstrxafifowfullerrintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetMstrxafifowfullerrintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldMstrxafifowfullerrintsetMask)
 }
 
 const (
@@ -3994,12 +3884,10 @@ const (
 )
 
 // SetMsttxafiforemptyerrintset The software set bit for SPI_MST_TX_AFIFO_REMPTY_ERR_INT interrupt.
-func (r *RegisterDmaintsetType) SetMsttxafiforemptyerrintset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldMsttxafiforemptyerrintsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldMsttxafiforemptyerrintsetMask)
-	}
+//
+// SetMsttxafiforemptyerrintset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetMsttxafiforemptyerrintset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldMsttxafiforemptyerrintsetMask)
 }
 
 const (
@@ -4008,12 +3896,10 @@ const (
 )
 
 // SetApp2intset The software set bit for SPI_APP2_INT interrupt.
-func (r *RegisterDmaintsetType) SetApp2intset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldApp2intsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldApp2intsetMask)
-	}
+//
+// SetApp2intset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetApp2intset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldApp2intsetMask)
 }
 
 const (
@@ -4022,12 +3908,10 @@ const (
 )
 
 // SetApp1intset The software set bit for SPI_APP1_INT interrupt.
-func (r *RegisterDmaintsetType) SetApp1intset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaintsetFieldApp1intsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaintsetFieldApp1intsetMask)
-	}
+//
+// SetApp1intset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaintsetType) SetApp1intset() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaintsetFieldApp1intsetMask)
 }
 
 // RegisterW0Type SPI CPU-controlled buffer0
@@ -4697,14 +4581,18 @@ func (r *RegisterSlaveType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSlaveType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00f0f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSlaveType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00f0f)&^mask)
 }
 
 func (r *RegisterSlaveType) HasBits(mask uint32) bool {
@@ -4724,7 +4612,7 @@ func (r *RegisterSlaveType) GetClkmode() uint8 {
 
 // SetClkmode SPI clock mode bits. 0: SPI clock is off when CS inactive 1: SPI clock is delayed one cycle after CS inactive 2: SPI clock is delayed two cycles after CS inactive 3: SPI clock is alwasy on. Can be configured in CONF state.
 func (r *RegisterSlaveType) SetClkmode(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterSlaveFieldClkmodeMask)|(uint32(value)<<RegisterSlaveFieldClkmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00f0c)|(uint32(value)<<RegisterSlaveFieldClkmodeShift))
 }
 
 const (
@@ -4740,9 +4628,9 @@ func (r *RegisterSlaveType) GetClkmode13() bool {
 // SetClkmode13 {CPOL, CPHA},1: support spi clk mode 1 and 3, first edge output data B[0]/B[7]. 0: support spi clk mode 0 and 2, first edge output data B[1]/B[6].
 func (r *RegisterSlaveType) SetClkmode13(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSlaveFieldClkmode13Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00f0b)|RegisterSlaveFieldClkmode13Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSlaveFieldClkmode13Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00f0b)&^RegisterSlaveFieldClkmode13Mask)
 	}
 }
 
@@ -4759,9 +4647,9 @@ func (r *RegisterSlaveType) GetRsckdataout() bool {
 // SetRsckdataout It saves half a cycle when tsck is the same as rsck. 1: output data at rsck posedge 0: output data at tsck posedge
 func (r *RegisterSlaveType) SetRsckdataout(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSlaveFieldRsckdataoutMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00f07)|RegisterSlaveFieldRsckdataoutMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSlaveFieldRsckdataoutMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00f07)&^RegisterSlaveFieldRsckdataoutMask)
 	}
 }
 
@@ -4778,9 +4666,9 @@ func (r *RegisterSlaveType) GetSlvrddmabitlenen() bool {
 // SetSlvrddmabitlenen 1: SPI_SLV_DATA_BITLEN stores data bit length of master-read-slave data length in DMA controlled mode(Rd_DMA). 0: others
 func (r *RegisterSlaveType) SetSlvrddmabitlenen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSlaveFieldSlvrddmabitlenenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00e0f)|RegisterSlaveFieldSlvrddmabitlenenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSlaveFieldSlvrddmabitlenenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00e0f)&^RegisterSlaveFieldSlvrddmabitlenenMask)
 	}
 }
 
@@ -4797,9 +4685,9 @@ func (r *RegisterSlaveType) GetSlvwrdmabitlenen() bool {
 // SetSlvwrdmabitlenen 1: SPI_SLV_DATA_BITLEN stores data bit length of master-write-to-slave data length in DMA controlled mode(Wr_DMA). 0: others
 func (r *RegisterSlaveType) SetSlvwrdmabitlenen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSlaveFieldSlvwrdmabitlenenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00d0f)|RegisterSlaveFieldSlvwrdmabitlenenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSlaveFieldSlvwrdmabitlenenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00d0f)&^RegisterSlaveFieldSlvwrdmabitlenenMask)
 	}
 }
 
@@ -4816,9 +4704,9 @@ func (r *RegisterSlaveType) GetSlvrdbufbitlenen() bool {
 // SetSlvrdbufbitlenen 1: SPI_SLV_DATA_BITLEN stores data bit length of master-read-slave data length in CPU controlled mode(Rd_BUF). 0: others
 func (r *RegisterSlaveType) SetSlvrdbufbitlenen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSlaveFieldSlvrdbufbitlenenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00b0f)|RegisterSlaveFieldSlvrdbufbitlenenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSlaveFieldSlvrdbufbitlenenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00b0f)&^RegisterSlaveFieldSlvrdbufbitlenenMask)
 	}
 }
 
@@ -4835,9 +4723,9 @@ func (r *RegisterSlaveType) GetSlvwrbufbitlenen() bool {
 // SetSlvwrbufbitlenen 1: SPI_SLV_DATA_BITLEN stores data bit length of master-write-to-slave data length in CPU controlled mode(Wr_BUF). 0: others
 func (r *RegisterSlaveType) SetSlvwrbufbitlenen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSlaveFieldSlvwrbufbitlenenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c0070f)|RegisterSlaveFieldSlvwrbufbitlenenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSlaveFieldSlvwrbufbitlenenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c0070f)&^RegisterSlaveFieldSlvwrbufbitlenenMask)
 	}
 }
 
@@ -4853,7 +4741,7 @@ func (r *RegisterSlaveType) GetDmasegmagicvalue() uint8 {
 
 // SetDmasegmagicvalue The magic value of BM table in master DMA seg-trans.
 func (r *RegisterSlaveType) SetDmasegmagicvalue(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterSlaveFieldDmasegmagicvalueMask)|(uint32(value)<<RegisterSlaveFieldDmasegmagicvalueShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x14000f0f)|(uint32(value)<<RegisterSlaveFieldDmasegmagicvalueShift))
 }
 
 const (
@@ -4869,9 +4757,9 @@ func (r *RegisterSlaveType) GetMode() bool {
 // SetMode Set SPI work mode. 1: slave mode 0: master mode.
 func (r *RegisterSlaveType) SetMode(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSlaveFieldModeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x13c00f0f)|RegisterSlaveFieldModeMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSlaveFieldModeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x13c00f0f)&^RegisterSlaveFieldModeMask)
 	}
 }
 
@@ -4881,12 +4769,10 @@ const (
 )
 
 // SetSoftreset Software reset enable, reset the spi clock line cs line and data lines. Can be configured in CONF state.
-func (r *RegisterSlaveType) SetSoftreset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSlaveFieldSoftresetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSlaveFieldSoftresetMask)
-	}
+//
+// SetSoftreset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSlaveType) SetSoftreset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17c00f0f)|RegisterSlaveFieldSoftresetMask)
 }
 
 const (
@@ -4902,9 +4788,9 @@ func (r *RegisterSlaveType) GetUsrconf() bool {
 // SetUsrconf 1: Enable the DMA CONF phase of current seg-trans operation, which means seg-trans will start. 0: This is not seg-trans mode.
 func (r *RegisterSlaveType) SetUsrconf(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSlaveFieldUsrconfMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7c00f0f)|RegisterSlaveFieldUsrconfMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSlaveFieldUsrconfMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7c00f0f)&^RegisterSlaveFieldUsrconfMask)
 	}
 }
 

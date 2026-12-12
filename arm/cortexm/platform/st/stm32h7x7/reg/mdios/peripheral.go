@@ -479,14 +479,18 @@ func (r *RegisterMdiosclrfrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMdiosclrfrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMdiosclrfrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMdiosclrfrType) HasBits(mask uint32) bool {
@@ -499,18 +503,11 @@ const (
 	RegisterMdiosclrfrFieldCperfMask  = 0x1
 )
 
-// GetCperf Clear the preamble error flag
-func (r *RegisterMdiosclrfrType) GetCperf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdiosclrfrFieldCperfMask) != 0
-}
-
-// SetCperf Clear the preamble error flag
-func (r *RegisterMdiosclrfrType) SetCperf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdiosclrfrFieldCperfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdiosclrfrFieldCperfMask)
-	}
+// ClearCperf Clear the preamble error flag
+//
+// ClearCperf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdiosclrfrType) ClearCperf() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdiosclrfrFieldCperfMask)
 }
 
 const (
@@ -518,18 +515,11 @@ const (
 	RegisterMdiosclrfrFieldCserfMask  = 0x2
 )
 
-// GetCserf Clear the start error flag
-func (r *RegisterMdiosclrfrType) GetCserf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdiosclrfrFieldCserfMask) != 0
-}
-
-// SetCserf Clear the start error flag
-func (r *RegisterMdiosclrfrType) SetCserf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdiosclrfrFieldCserfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdiosclrfrFieldCserfMask)
-	}
+// ClearCserf Clear the start error flag
+//
+// ClearCserf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdiosclrfrType) ClearCserf() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdiosclrfrFieldCserfMask)
 }
 
 const (
@@ -537,18 +527,11 @@ const (
 	RegisterMdiosclrfrFieldCterfMask  = 0x4
 )
 
-// GetCterf Clear the turnaround error flag
-func (r *RegisterMdiosclrfrType) GetCterf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMdiosclrfrFieldCterfMask) != 0
-}
-
-// SetCterf Clear the turnaround error flag
-func (r *RegisterMdiosclrfrType) SetCterf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMdiosclrfrFieldCterfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMdiosclrfrFieldCterfMask)
-	}
+// ClearCterf Clear the turnaround error flag
+//
+// ClearCterf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMdiosclrfrType) ClearCterf() {
+	volatile.StoreUint32((*uint32)(r), RegisterMdiosclrfrFieldCterfMask)
 }
 
 // RegisterMdiosdinr0Type MDIOS input data register 0

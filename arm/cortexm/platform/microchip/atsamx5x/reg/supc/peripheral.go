@@ -36,14 +36,18 @@ func (r *RegisterIntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint32) bool {
@@ -61,13 +65,11 @@ func (r *RegisterIntenclrType) GetBod33rdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldBod33rdyMask) != 0
 }
 
-// SetBod33rdy BOD33 Ready
-func (r *RegisterIntenclrType) SetBod33rdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldBod33rdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldBod33rdyMask)
-	}
+// ClearBod33rdy BOD33 Ready
+//
+// ClearBod33rdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearBod33rdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldBod33rdyMask)
 }
 
 const (
@@ -80,13 +82,11 @@ func (r *RegisterIntenclrType) GetBod33det() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldBod33detMask) != 0
 }
 
-// SetBod33det BOD33 Detection
-func (r *RegisterIntenclrType) SetBod33det(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldBod33detMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldBod33detMask)
-	}
+// ClearBod33det BOD33 Detection
+//
+// ClearBod33det clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearBod33det() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldBod33detMask)
 }
 
 const (
@@ -99,13 +99,11 @@ func (r *RegisterIntenclrType) GetB33srdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldB33srdyMask) != 0
 }
 
-// SetB33srdy BOD33 Synchronization Ready
-func (r *RegisterIntenclrType) SetB33srdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldB33srdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldB33srdyMask)
-	}
+// ClearB33srdy BOD33 Synchronization Ready
+//
+// ClearB33srdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearB33srdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldB33srdyMask)
 }
 
 const (
@@ -118,13 +116,11 @@ func (r *RegisterIntenclrType) GetVregrdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldVregrdyMask) != 0
 }
 
-// SetVregrdy Voltage Regulator Ready
-func (r *RegisterIntenclrType) SetVregrdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldVregrdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldVregrdyMask)
-	}
+// ClearVregrdy Voltage Regulator Ready
+//
+// ClearVregrdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearVregrdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldVregrdyMask)
 }
 
 const (
@@ -137,13 +133,11 @@ func (r *RegisterIntenclrType) GetVcorerdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldVcorerdyMask) != 0
 }
 
-// SetVcorerdy VDDCORE Ready
-func (r *RegisterIntenclrType) SetVcorerdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldVcorerdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldVcorerdyMask)
-	}
+// ClearVcorerdy VDDCORE Ready
+//
+// ClearVcorerdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearVcorerdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldVcorerdyMask)
 }
 
 // RegisterIntensetType Interrupt Enable Set
@@ -157,14 +151,18 @@ func (r *RegisterIntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint32) bool {
@@ -183,12 +181,10 @@ func (r *RegisterIntensetType) GetBod33rdy() bool {
 }
 
 // SetBod33rdy BOD33 Ready
-func (r *RegisterIntensetType) SetBod33rdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldBod33rdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldBod33rdyMask)
-	}
+//
+// SetBod33rdy sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetBod33rdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldBod33rdyMask)
 }
 
 const (
@@ -202,12 +198,10 @@ func (r *RegisterIntensetType) GetBod33det() bool {
 }
 
 // SetBod33det BOD33 Detection
-func (r *RegisterIntensetType) SetBod33det(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldBod33detMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldBod33detMask)
-	}
+//
+// SetBod33det sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetBod33det() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldBod33detMask)
 }
 
 const (
@@ -221,12 +215,10 @@ func (r *RegisterIntensetType) GetB33srdy() bool {
 }
 
 // SetB33srdy BOD33 Synchronization Ready
-func (r *RegisterIntensetType) SetB33srdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldB33srdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldB33srdyMask)
-	}
+//
+// SetB33srdy sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetB33srdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldB33srdyMask)
 }
 
 const (
@@ -240,12 +232,10 @@ func (r *RegisterIntensetType) GetVregrdy() bool {
 }
 
 // SetVregrdy Voltage Regulator Ready
-func (r *RegisterIntensetType) SetVregrdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldVregrdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldVregrdyMask)
-	}
+//
+// SetVregrdy sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetVregrdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldVregrdyMask)
 }
 
 const (
@@ -259,12 +249,10 @@ func (r *RegisterIntensetType) GetVcorerdy() bool {
 }
 
 // SetVcorerdy VDDCORE Ready
-func (r *RegisterIntensetType) SetVcorerdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldVcorerdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldVcorerdyMask)
-	}
+//
+// SetVcorerdy sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetVcorerdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldVcorerdyMask)
 }
 
 // RegisterIntflagType Interrupt Flag Status and Clear
@@ -278,14 +266,18 @@ func (r *RegisterIntflagType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntflagType) HasBits(mask uint32) bool {
@@ -303,13 +295,11 @@ func (r *RegisterIntflagType) GetBod33rdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldBod33rdyMask) != 0
 }
 
-// SetBod33rdy BOD33 Ready
-func (r *RegisterIntflagType) SetBod33rdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldBod33rdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldBod33rdyMask)
-	}
+// ClearBod33rdy BOD33 Ready
+//
+// ClearBod33rdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearBod33rdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldBod33rdyMask)
 }
 
 const (
@@ -322,13 +312,11 @@ func (r *RegisterIntflagType) GetBod33det() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldBod33detMask) != 0
 }
 
-// SetBod33det BOD33 Detection
-func (r *RegisterIntflagType) SetBod33det(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldBod33detMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldBod33detMask)
-	}
+// ClearBod33det BOD33 Detection
+//
+// ClearBod33det clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearBod33det() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldBod33detMask)
 }
 
 const (
@@ -341,13 +329,11 @@ func (r *RegisterIntflagType) GetB33srdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldB33srdyMask) != 0
 }
 
-// SetB33srdy BOD33 Synchronization Ready
-func (r *RegisterIntflagType) SetB33srdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldB33srdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldB33srdyMask)
-	}
+// ClearB33srdy BOD33 Synchronization Ready
+//
+// ClearB33srdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearB33srdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldB33srdyMask)
 }
 
 const (
@@ -360,13 +346,11 @@ func (r *RegisterIntflagType) GetVregrdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldVregrdyMask) != 0
 }
 
-// SetVregrdy Voltage Regulator Ready
-func (r *RegisterIntflagType) SetVregrdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldVregrdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldVregrdyMask)
-	}
+// ClearVregrdy Voltage Regulator Ready
+//
+// ClearVregrdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearVregrdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldVregrdyMask)
 }
 
 const (
@@ -379,13 +363,11 @@ func (r *RegisterIntflagType) GetVcorerdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldVcorerdyMask) != 0
 }
 
-// SetVcorerdy VDDCORE Ready
-func (r *RegisterIntflagType) SetVcorerdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldVcorerdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldVcorerdyMask)
-	}
+// ClearVcorerdy VDDCORE Ready
+//
+// ClearVcorerdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearVcorerdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldVcorerdyMask)
 }
 
 // RegisterStatusType Power and Clocks Status

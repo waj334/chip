@@ -84,164 +84,164 @@ def EGU0Peripheral : PeripheralType<"EGU0", "Event generator unit 0"> {
       ]>,
     ], "Enable or disable interrupt">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"TRIGGERED0", 0, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[0]", [
+      Field<"TRIGGERED0", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED1", 1, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[1]", [
+      Field<"TRIGGERED1", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED2", 2, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[2]", [
+      Field<"TRIGGERED2", 2, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED3", 3, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[3]", [
+      Field<"TRIGGERED3", 3, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED4", 4, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[4]", [
+      Field<"TRIGGERED4", 4, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[4]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED5", 5, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[5]", [
+      Field<"TRIGGERED5", 5, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[5]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED6", 6, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[6]", [
+      Field<"TRIGGERED6", 6, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[6]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED7", 7, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[7]", [
+      Field<"TRIGGERED7", 7, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[7]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED8", 8, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[8]", [
+      Field<"TRIGGERED8", 8, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[8]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED9", 9, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[9]", [
+      Field<"TRIGGERED9", 9, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[9]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED10", 10, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[10]", [
+      Field<"TRIGGERED10", 10, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[10]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED11", 11, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[11]", [
+      Field<"TRIGGERED11", 11, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[11]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED12", 12, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[12]", [
+      Field<"TRIGGERED12", 12, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[12]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED13", 13, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[13]", [
+      Field<"TRIGGERED13", 13, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[13]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED14", 14, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[14]", [
+      Field<"TRIGGERED14", 14, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[14]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TRIGGERED15", 15, 1, ReadWrite, "Write '1' to enable interrupt for event TRIGGERED[15]", [
+      Field<"TRIGGERED15", 15, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TRIGGERED[15]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"TRIGGERED0", 0, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[0]", [
+      Field<"TRIGGERED0", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED1", 1, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[1]", [
+      Field<"TRIGGERED1", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED2", 2, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[2]", [
+      Field<"TRIGGERED2", 2, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED3", 3, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[3]", [
+      Field<"TRIGGERED3", 3, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED4", 4, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[4]", [
+      Field<"TRIGGERED4", 4, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[4]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED5", 5, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[5]", [
+      Field<"TRIGGERED5", 5, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[5]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED6", 6, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[6]", [
+      Field<"TRIGGERED6", 6, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[6]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED7", 7, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[7]", [
+      Field<"TRIGGERED7", 7, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[7]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED8", 8, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[8]", [
+      Field<"TRIGGERED8", 8, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[8]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED9", 9, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[9]", [
+      Field<"TRIGGERED9", 9, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[9]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED10", 10, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[10]", [
+      Field<"TRIGGERED10", 10, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[10]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED11", 11, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[11]", [
+      Field<"TRIGGERED11", 11, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[11]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED12", 12, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[12]", [
+      Field<"TRIGGERED12", 12, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[12]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED13", 13, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[13]", [
+      Field<"TRIGGERED13", 13, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[13]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED14", 14, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[14]", [
+      Field<"TRIGGERED14", 14, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[14]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TRIGGERED15", 15, 1, ReadWrite, "Write '1' to disable interrupt for event TRIGGERED[15]", [
+      Field<"TRIGGERED15", 15, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TRIGGERED[15]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

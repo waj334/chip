@@ -157,14 +157,18 @@ func (r *RegisterCmdType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCmdType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCmdType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCmdType) HasBits(mask uint32) bool {
@@ -178,12 +182,10 @@ const (
 )
 
 // SetTxreq Set the bit to 1 to allow the driving nodes start transmission.
-func (r *RegisterCmdType) SetTxreq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldTxreqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldTxreqMask)
-	}
+//
+// SetTxreq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetTxreq() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldTxreqMask)
 }
 
 const (
@@ -192,12 +194,10 @@ const (
 )
 
 // SetAborttx Set the bit to 1 to cancel a pending transmission request.
-func (r *RegisterCmdType) SetAborttx(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldAborttxMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldAborttxMask)
-	}
+//
+// SetAborttx sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetAborttx() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldAborttxMask)
 }
 
 const (
@@ -206,12 +206,10 @@ const (
 )
 
 // SetReleasebuf Set the bit to 1 to release the RX buffer.
-func (r *RegisterCmdType) SetReleasebuf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldReleasebufMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldReleasebufMask)
-	}
+//
+// SetReleasebuf sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetReleasebuf() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldReleasebufMask)
 }
 
 const (
@@ -219,13 +217,11 @@ const (
 	RegisterCmdFieldClroverrunMask  = 0x8
 )
 
-// SetClroverrun Set the bit to 1 to clear the data overrun status bit.
-func (r *RegisterCmdType) SetClroverrun(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldClroverrunMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldClroverrunMask)
-	}
+// ClearClroverrun Set the bit to 1 to clear the data overrun status bit.
+//
+// ClearClroverrun clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) ClearClroverrun() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldClroverrunMask)
 }
 
 const (
@@ -234,12 +230,10 @@ const (
 )
 
 // SetSelfrxreq Self reception request command. Set the bit to 1 to allow a message be transmitted and received simultaneously.
-func (r *RegisterCmdType) SetSelfrxreq(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCmdFieldSelfrxreqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCmdFieldSelfrxreqMask)
-	}
+//
+// SetSelfrxreq sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCmdType) SetSelfrxreq() {
+	volatile.StoreUint32((*uint32)(r), RegisterCmdFieldSelfrxreqMask)
 }
 
 // RegisterStatusType Status register
@@ -390,6 +384,8 @@ const (
 )
 
 // GetRxintst Receive interrupt. If this bit is set to 1, it indicates there are messages to be handled in the RX FIFO.
+//
+// Reading the register clears Rxintst, Txintst, Errwarnintst, Overrunintst, Errpassiveintst, Arblostintst, Buserrintst.
 func (r *RegisterIntrawType) GetRxintst() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRxintstMask) != 0
 }
@@ -400,6 +396,8 @@ const (
 )
 
 // GetTxintst Transmit interrupt. If this bit is set to 1, it indicates the message transmitting mis- sion is finished and a new transmission is able to execute.
+//
+// Reading the register clears Rxintst, Txintst, Errwarnintst, Overrunintst, Errpassiveintst, Arblostintst, Buserrintst.
 func (r *RegisterIntrawType) GetTxintst() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTxintstMask) != 0
 }
@@ -410,6 +408,8 @@ const (
 )
 
 // GetErrwarnintst Error warning interrupt. If this bit is set to 1, it indicates the error status signal and the bus-off status signal of Status register have changed (e.g., switched from 0 to 1 or from 1 to 0).
+//
+// Reading the register clears Rxintst, Txintst, Errwarnintst, Overrunintst, Errpassiveintst, Arblostintst, Buserrintst.
 func (r *RegisterIntrawType) GetErrwarnintst() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldErrwarnintstMask) != 0
 }
@@ -420,6 +420,8 @@ const (
 )
 
 // GetOverrunintst Data overrun interrupt. If this bit is set to 1, it indicates a data overrun interrupt is generated in the RX FIFO.
+//
+// Reading the register clears Rxintst, Txintst, Errwarnintst, Overrunintst, Errpassiveintst, Arblostintst, Buserrintst.
 func (r *RegisterIntrawType) GetOverrunintst() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldOverrunintstMask) != 0
 }
@@ -430,6 +432,8 @@ const (
 )
 
 // GetErrpassiveintst Error passive interrupt. If this bit is set to 1, it indicates the TWAI Controller is switched between error active status and error passive status due to the change of error counters.
+//
+// Reading the register clears Rxintst, Txintst, Errwarnintst, Overrunintst, Errpassiveintst, Arblostintst, Buserrintst.
 func (r *RegisterIntrawType) GetErrpassiveintst() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldErrpassiveintstMask) != 0
 }
@@ -440,6 +444,8 @@ const (
 )
 
 // GetArblostintst Arbitration lost interrupt. If this bit is set to 1, it indicates an arbitration lost interrupt is generated.
+//
+// Reading the register clears Rxintst, Txintst, Errwarnintst, Overrunintst, Errpassiveintst, Arblostintst, Buserrintst.
 func (r *RegisterIntrawType) GetArblostintst() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldArblostintstMask) != 0
 }
@@ -450,6 +456,8 @@ const (
 )
 
 // GetBuserrintst Error interrupt. If this bit is set to 1, it indicates an error is detected on the bus.
+//
+// Reading the register clears Rxintst, Txintst, Errwarnintst, Overrunintst, Errpassiveintst, Arblostintst, Buserrintst.
 func (r *RegisterIntrawType) GetBuserrintst() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldBuserrintstMask) != 0
 }

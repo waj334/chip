@@ -475,14 +475,18 @@ func (r *RegisterIntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint32) bool {
@@ -512,12 +516,10 @@ func (r *RegisterIntensetType) GetPofwarn() RegisterIntensetFieldPofwarnEnumType
 }
 
 // SetPofwarn Write '1' to enable interrupt for event POFWARN
-func (r *RegisterIntensetType) SetPofwarn(value RegisterIntensetFieldPofwarnEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldPofwarnMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldPofwarnMask)
-	}
+//
+// SetPofwarn sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetPofwarn() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldPofwarnMask)
 }
 
 type RegisterIntensetFieldSleepenterEnumType bool
@@ -542,12 +544,10 @@ func (r *RegisterIntensetType) GetSleepenter() RegisterIntensetFieldSleepenterEn
 }
 
 // SetSleepenter Write '1' to enable interrupt for event SLEEPENTER
-func (r *RegisterIntensetType) SetSleepenter(value RegisterIntensetFieldSleepenterEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldSleepenterMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldSleepenterMask)
-	}
+//
+// SetSleepenter sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetSleepenter() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldSleepenterMask)
 }
 
 type RegisterIntensetFieldSleepexitEnumType bool
@@ -572,12 +572,10 @@ func (r *RegisterIntensetType) GetSleepexit() RegisterIntensetFieldSleepexitEnum
 }
 
 // SetSleepexit Write '1' to enable interrupt for event SLEEPEXIT
-func (r *RegisterIntensetType) SetSleepexit(value RegisterIntensetFieldSleepexitEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldSleepexitMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldSleepexitMask)
-	}
+//
+// SetSleepexit sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetSleepexit() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldSleepexitMask)
 }
 
 type RegisterIntensetFieldUsbdetectedEnumType bool
@@ -602,12 +600,10 @@ func (r *RegisterIntensetType) GetUsbdetected() RegisterIntensetFieldUsbdetected
 }
 
 // SetUsbdetected Write '1' to enable interrupt for event USBDETECTED
-func (r *RegisterIntensetType) SetUsbdetected(value RegisterIntensetFieldUsbdetectedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldUsbdetectedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldUsbdetectedMask)
-	}
+//
+// SetUsbdetected sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetUsbdetected() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldUsbdetectedMask)
 }
 
 type RegisterIntensetFieldUsbremovedEnumType bool
@@ -632,12 +628,10 @@ func (r *RegisterIntensetType) GetUsbremoved() RegisterIntensetFieldUsbremovedEn
 }
 
 // SetUsbremoved Write '1' to enable interrupt for event USBREMOVED
-func (r *RegisterIntensetType) SetUsbremoved(value RegisterIntensetFieldUsbremovedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldUsbremovedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldUsbremovedMask)
-	}
+//
+// SetUsbremoved sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetUsbremoved() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldUsbremovedMask)
 }
 
 type RegisterIntensetFieldUsbpwrrdyEnumType bool
@@ -662,12 +656,10 @@ func (r *RegisterIntensetType) GetUsbpwrrdy() RegisterIntensetFieldUsbpwrrdyEnum
 }
 
 // SetUsbpwrrdy Write '1' to enable interrupt for event USBPWRRDY
-func (r *RegisterIntensetType) SetUsbpwrrdy(value RegisterIntensetFieldUsbpwrrdyEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldUsbpwrrdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldUsbpwrrdyMask)
-	}
+//
+// SetUsbpwrrdy sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetUsbpwrrdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldUsbpwrrdyMask)
 }
 
 // RegisterIntenclrType Disable interrupt
@@ -681,14 +673,18 @@ func (r *RegisterIntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint32) bool {
@@ -717,13 +713,11 @@ func (r *RegisterIntenclrType) GetPofwarn() RegisterIntenclrFieldPofwarnEnumType
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldPofwarnMask) != 0
 }
 
-// SetPofwarn Write '1' to disable interrupt for event POFWARN
-func (r *RegisterIntenclrType) SetPofwarn(value RegisterIntenclrFieldPofwarnEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldPofwarnMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldPofwarnMask)
-	}
+// ClearPofwarn Write '1' to disable interrupt for event POFWARN
+//
+// ClearPofwarn clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearPofwarn() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldPofwarnMask)
 }
 
 type RegisterIntenclrFieldSleepenterEnumType bool
@@ -747,13 +741,11 @@ func (r *RegisterIntenclrType) GetSleepenter() RegisterIntenclrFieldSleepenterEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldSleepenterMask) != 0
 }
 
-// SetSleepenter Write '1' to disable interrupt for event SLEEPENTER
-func (r *RegisterIntenclrType) SetSleepenter(value RegisterIntenclrFieldSleepenterEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldSleepenterMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldSleepenterMask)
-	}
+// ClearSleepenter Write '1' to disable interrupt for event SLEEPENTER
+//
+// ClearSleepenter clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearSleepenter() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldSleepenterMask)
 }
 
 type RegisterIntenclrFieldSleepexitEnumType bool
@@ -777,13 +769,11 @@ func (r *RegisterIntenclrType) GetSleepexit() RegisterIntenclrFieldSleepexitEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldSleepexitMask) != 0
 }
 
-// SetSleepexit Write '1' to disable interrupt for event SLEEPEXIT
-func (r *RegisterIntenclrType) SetSleepexit(value RegisterIntenclrFieldSleepexitEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldSleepexitMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldSleepexitMask)
-	}
+// ClearSleepexit Write '1' to disable interrupt for event SLEEPEXIT
+//
+// ClearSleepexit clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearSleepexit() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldSleepexitMask)
 }
 
 type RegisterIntenclrFieldUsbdetectedEnumType bool
@@ -807,13 +797,11 @@ func (r *RegisterIntenclrType) GetUsbdetected() RegisterIntenclrFieldUsbdetected
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldUsbdetectedMask) != 0
 }
 
-// SetUsbdetected Write '1' to disable interrupt for event USBDETECTED
-func (r *RegisterIntenclrType) SetUsbdetected(value RegisterIntenclrFieldUsbdetectedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldUsbdetectedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldUsbdetectedMask)
-	}
+// ClearUsbdetected Write '1' to disable interrupt for event USBDETECTED
+//
+// ClearUsbdetected clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearUsbdetected() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldUsbdetectedMask)
 }
 
 type RegisterIntenclrFieldUsbremovedEnumType bool
@@ -837,13 +825,11 @@ func (r *RegisterIntenclrType) GetUsbremoved() RegisterIntenclrFieldUsbremovedEn
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldUsbremovedMask) != 0
 }
 
-// SetUsbremoved Write '1' to disable interrupt for event USBREMOVED
-func (r *RegisterIntenclrType) SetUsbremoved(value RegisterIntenclrFieldUsbremovedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldUsbremovedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldUsbremovedMask)
-	}
+// ClearUsbremoved Write '1' to disable interrupt for event USBREMOVED
+//
+// ClearUsbremoved clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearUsbremoved() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldUsbremovedMask)
 }
 
 type RegisterIntenclrFieldUsbpwrrdyEnumType bool
@@ -867,13 +853,11 @@ func (r *RegisterIntenclrType) GetUsbpwrrdy() RegisterIntenclrFieldUsbpwrrdyEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldUsbpwrrdyMask) != 0
 }
 
-// SetUsbpwrrdy Write '1' to disable interrupt for event USBPWRRDY
-func (r *RegisterIntenclrType) SetUsbpwrrdy(value RegisterIntenclrFieldUsbpwrrdyEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldUsbpwrrdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldUsbpwrrdyMask)
-	}
+// ClearUsbpwrrdy Write '1' to disable interrupt for event USBPWRRDY
+//
+// ClearUsbpwrrdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearUsbpwrrdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldUsbpwrrdyMask)
 }
 
 // RegisterResetreasType Reset reason
@@ -887,14 +871,18 @@ func (r *RegisterResetreasType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterResetreasType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterResetreasType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterResetreasType) HasBits(mask uint32) bool {
@@ -920,13 +908,11 @@ func (r *RegisterResetreasType) GetResetpin() RegisterResetreasFieldResetpinEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterResetreasFieldResetpinMask) != 0
 }
 
-// SetResetpin Reset from pin-reset detected
-func (r *RegisterResetreasType) SetResetpin(value RegisterResetreasFieldResetpinEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterResetreasFieldResetpinMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterResetreasFieldResetpinMask)
-	}
+// ClearResetpin Reset from pin-reset detected
+//
+// ClearResetpin clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterResetreasType) ClearResetpin() {
+	volatile.StoreUint32((*uint32)(r), RegisterResetreasFieldResetpinMask)
 }
 
 type RegisterResetreasFieldDogEnumType bool
@@ -947,13 +933,11 @@ func (r *RegisterResetreasType) GetDog() RegisterResetreasFieldDogEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterResetreasFieldDogMask) != 0
 }
 
-// SetDog Reset from watchdog detected
-func (r *RegisterResetreasType) SetDog(value RegisterResetreasFieldDogEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterResetreasFieldDogMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterResetreasFieldDogMask)
-	}
+// ClearDog Reset from watchdog detected
+//
+// ClearDog clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterResetreasType) ClearDog() {
+	volatile.StoreUint32((*uint32)(r), RegisterResetreasFieldDogMask)
 }
 
 type RegisterResetreasFieldSreqEnumType bool
@@ -974,13 +958,11 @@ func (r *RegisterResetreasType) GetSreq() RegisterResetreasFieldSreqEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterResetreasFieldSreqMask) != 0
 }
 
-// SetSreq Reset from soft reset detected
-func (r *RegisterResetreasType) SetSreq(value RegisterResetreasFieldSreqEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterResetreasFieldSreqMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterResetreasFieldSreqMask)
-	}
+// ClearSreq Reset from soft reset detected
+//
+// ClearSreq clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterResetreasType) ClearSreq() {
+	volatile.StoreUint32((*uint32)(r), RegisterResetreasFieldSreqMask)
 }
 
 type RegisterResetreasFieldLockupEnumType bool
@@ -1001,13 +983,11 @@ func (r *RegisterResetreasType) GetLockup() RegisterResetreasFieldLockupEnumType
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterResetreasFieldLockupMask) != 0
 }
 
-// SetLockup Reset from CPU lock-up detected
-func (r *RegisterResetreasType) SetLockup(value RegisterResetreasFieldLockupEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterResetreasFieldLockupMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterResetreasFieldLockupMask)
-	}
+// ClearLockup Reset from CPU lock-up detected
+//
+// ClearLockup clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterResetreasType) ClearLockup() {
+	volatile.StoreUint32((*uint32)(r), RegisterResetreasFieldLockupMask)
 }
 
 type RegisterResetreasFieldOffEnumType bool
@@ -1028,13 +1008,11 @@ func (r *RegisterResetreasType) GetOff() RegisterResetreasFieldOffEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterResetreasFieldOffMask) != 0
 }
 
-// SetOff Reset due to wake up from System OFF mode when wakeup is triggered from DETECT signal from GPIO
-func (r *RegisterResetreasType) SetOff(value RegisterResetreasFieldOffEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterResetreasFieldOffMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterResetreasFieldOffMask)
-	}
+// ClearOff Reset due to wake up from System OFF mode when wakeup is triggered from DETECT signal from GPIO
+//
+// ClearOff clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterResetreasType) ClearOff() {
+	volatile.StoreUint32((*uint32)(r), RegisterResetreasFieldOffMask)
 }
 
 type RegisterResetreasFieldLpcompEnumType bool
@@ -1055,13 +1033,11 @@ func (r *RegisterResetreasType) GetLpcomp() RegisterResetreasFieldLpcompEnumType
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterResetreasFieldLpcompMask) != 0
 }
 
-// SetLpcomp Reset due to wake up from System OFF mode when wakeup is triggered from ANADETECT signal from LPCOMP
-func (r *RegisterResetreasType) SetLpcomp(value RegisterResetreasFieldLpcompEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterResetreasFieldLpcompMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterResetreasFieldLpcompMask)
-	}
+// ClearLpcomp Reset due to wake up from System OFF mode when wakeup is triggered from ANADETECT signal from LPCOMP
+//
+// ClearLpcomp clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterResetreasType) ClearLpcomp() {
+	volatile.StoreUint32((*uint32)(r), RegisterResetreasFieldLpcompMask)
 }
 
 type RegisterResetreasFieldDifEnumType bool
@@ -1082,13 +1058,11 @@ func (r *RegisterResetreasType) GetDif() RegisterResetreasFieldDifEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterResetreasFieldDifMask) != 0
 }
 
-// SetDif Reset due to wake up from System OFF mode when wakeup is triggered from entering into debug interface mode
-func (r *RegisterResetreasType) SetDif(value RegisterResetreasFieldDifEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterResetreasFieldDifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterResetreasFieldDifMask)
-	}
+// ClearDif Reset due to wake up from System OFF mode when wakeup is triggered from entering into debug interface mode
+//
+// ClearDif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterResetreasType) ClearDif() {
+	volatile.StoreUint32((*uint32)(r), RegisterResetreasFieldDifMask)
 }
 
 type RegisterResetreasFieldNfcEnumType bool
@@ -1109,13 +1083,11 @@ func (r *RegisterResetreasType) GetNfc() RegisterResetreasFieldNfcEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterResetreasFieldNfcMask) != 0
 }
 
-// SetNfc Reset due to wake up from System OFF mode by NFC field detect
-func (r *RegisterResetreasType) SetNfc(value RegisterResetreasFieldNfcEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterResetreasFieldNfcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterResetreasFieldNfcMask)
-	}
+// ClearNfc Reset due to wake up from System OFF mode by NFC field detect
+//
+// ClearNfc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterResetreasType) ClearNfc() {
+	volatile.StoreUint32((*uint32)(r), RegisterResetreasFieldNfcMask)
 }
 
 type RegisterResetreasFieldVbusEnumType bool
@@ -1136,13 +1108,11 @@ func (r *RegisterResetreasType) GetVbus() RegisterResetreasFieldVbusEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterResetreasFieldVbusMask) != 0
 }
 
-// SetVbus Reset due to wake up from System OFF mode by VBUS rising into valid range
-func (r *RegisterResetreasType) SetVbus(value RegisterResetreasFieldVbusEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterResetreasFieldVbusMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterResetreasFieldVbusMask)
-	}
+// ClearVbus Reset due to wake up from System OFF mode by VBUS rising into valid range
+//
+// ClearVbus clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterResetreasType) ClearVbus() {
+	volatile.StoreUint32((*uint32)(r), RegisterResetreasFieldVbusMask)
 }
 
 // RegisterRamstatusType Deprecated register - RAM status register

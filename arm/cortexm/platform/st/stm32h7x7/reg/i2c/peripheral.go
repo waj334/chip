@@ -448,14 +448,18 @@ func (r *RegisterCr2Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCr2Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1dff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCr2Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1dff)&^mask)
 }
 
 func (r *RegisterCr2Type) HasBits(mask uint32) bool {
@@ -475,7 +479,7 @@ func (r *RegisterCr2Type) GetSadd() uint16 {
 
 // SetSadd Slave address (master mode) In 7-bit addressing mode (ADD10 = 0): This bit is dont care In 10-bit addressing mode (ADD10 = 1): This bit should be written with bit 0 of the slave address to be sent Note: Changing these bits when the START bit is set is not allowed.
 func (r *RegisterCr2Type) SetSadd(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCr2FieldSaddMask)|(uint32(value)<<RegisterCr2FieldSaddShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1c00)|(uint32(value)<<RegisterCr2FieldSaddShift))
 }
 
 const (
@@ -491,9 +495,9 @@ func (r *RegisterCr2Type) GetRdwrn() bool {
 // SetRdwrn Transfer direction (master mode) Note: Changing this bit when the START bit is set is not allowed.
 func (r *RegisterCr2Type) SetRdwrn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCr2FieldRdwrnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff19ff)|RegisterCr2FieldRdwrnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCr2FieldRdwrnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff19ff)&^RegisterCr2FieldRdwrnMask)
 	}
 }
 
@@ -510,9 +514,9 @@ func (r *RegisterCr2Type) GetAdd10() bool {
 // SetAdd10 10-bit addressing mode (master mode) Note: Changing this bit when the START bit is set is not allowed.
 func (r *RegisterCr2Type) SetAdd10(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCr2FieldAdd10Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff15ff)|RegisterCr2FieldAdd10Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCr2FieldAdd10Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff15ff)&^RegisterCr2FieldAdd10Mask)
 	}
 }
 
@@ -529,9 +533,9 @@ func (r *RegisterCr2Type) GetHead10r() bool {
 // SetHead10r 10-bit address header only read direction (master receiver mode) Note: Changing this bit when the START bit is set is not allowed.
 func (r *RegisterCr2Type) SetHead10r(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCr2FieldHead10rMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff0dff)|RegisterCr2FieldHead10rMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCr2FieldHead10rMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff0dff)&^RegisterCr2FieldHead10rMask)
 	}
 }
 
@@ -546,12 +550,10 @@ func (r *RegisterCr2Type) GetStart() bool {
 }
 
 // SetStart Start generation This bit is set by software, and cleared by hardware after the Start followed by the address sequence is sent, by an arbitration loss, by a timeout error detection, or when PE = 0. It can also be cleared by software by writing 1 to the ADDRCF bit in the I2C_ICR register. If the I2C is already in master mode with AUTOEND = 0, setting this bit generates a Repeated Start condition when RELOAD=0, after the end of the NBYTES transfer. Otherwise setting this bit will generate a START condition once the bus is free. Note: Writing 0 to this bit has no effect. The START bit can be set even if the bus is BUSY or I2C is in slave mode. This bit has no effect when RELOAD is set.
-func (r *RegisterCr2Type) SetStart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCr2FieldStartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCr2FieldStartMask)
-	}
+//
+// SetStart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCr2Type) SetStart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1dff)|RegisterCr2FieldStartMask)
 }
 
 const (
@@ -565,12 +567,10 @@ func (r *RegisterCr2Type) GetStop() bool {
 }
 
 // SetStop Stop generation (master mode) The bit is set by software, cleared by hardware when a Stop condition is detected, or when PE = 0. In Master Mode: Note: Writing 0 to this bit has no effect.
-func (r *RegisterCr2Type) SetStop(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCr2FieldStopMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCr2FieldStopMask)
-	}
+//
+// SetStop sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCr2Type) SetStop() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1dff)|RegisterCr2FieldStopMask)
 }
 
 const (
@@ -584,12 +584,10 @@ func (r *RegisterCr2Type) GetNack() bool {
 }
 
 // SetNack NACK generation (slave mode) The bit is set by software, cleared by hardware when the NACK is sent, or when a STOP condition or an Address matched is received, or when PE=0. Note: Writing 0 to this bit has no effect. This bit is used in slave mode only: in master receiver mode, NACK is automatically generated after last byte preceding STOP or RESTART condition, whatever the NACK bit value. When an overrun occurs in slave receiver NOSTRETCH mode, a NACK is automatically generated whatever the NACK bit value. When hardware PEC checking is enabled (PECBYTE=1), the PEC acknowledge value does not depend on the NACK value.
-func (r *RegisterCr2Type) SetNack(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCr2FieldNackMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCr2FieldNackMask)
-	}
+//
+// SetNack sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCr2Type) SetNack() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1dff)|RegisterCr2FieldNackMask)
 }
 
 const (
@@ -604,7 +602,7 @@ func (r *RegisterCr2Type) GetNbytes() uint8 {
 
 // SetNbytes Number of bytes The number of bytes to be transmitted/received is programmed there. This field is dont care in slave mode with SBC=0. Note: Changing these bits when the START bit is set is not allowed.
 func (r *RegisterCr2Type) SetNbytes(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCr2FieldNbytesMask)|(uint32(value)<<RegisterCr2FieldNbytesShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3001dff)|(uint32(value)<<RegisterCr2FieldNbytesShift))
 }
 
 const (
@@ -620,9 +618,9 @@ func (r *RegisterCr2Type) GetReload() bool {
 // SetReload NBYTES reload mode This bit is set and cleared by software.
 func (r *RegisterCr2Type) SetReload(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCr2FieldReloadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ff1dff)|RegisterCr2FieldReloadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCr2FieldReloadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ff1dff)&^RegisterCr2FieldReloadMask)
 	}
 }
 
@@ -639,9 +637,9 @@ func (r *RegisterCr2Type) GetAutoend() bool {
 // SetAutoend Automatic end mode (master mode) This bit is set and cleared by software. Note: This bit has no effect in slave mode or when the RELOAD bit is set.
 func (r *RegisterCr2Type) SetAutoend(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCr2FieldAutoendMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff1dff)|RegisterCr2FieldAutoendMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCr2FieldAutoendMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff1dff)&^RegisterCr2FieldAutoendMask)
 	}
 }
 
@@ -656,12 +654,10 @@ func (r *RegisterCr2Type) GetPecbyte() bool {
 }
 
 // SetPecbyte Packet error checking byte This bit is set by software, and cleared by hardware when the PEC is transferred, or when a STOP condition or an Address matched is received, also when PE=0. Note: Writing 0 to this bit has no effect. This bit has no effect when RELOAD is set. This bit has no effect is slave mode when SBC=0. If the SMBus feature is not supported, this bit is reserved and forced by hardware to 0. Please refer to Section25.3: I2C implementation.
-func (r *RegisterCr2Type) SetPecbyte(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCr2FieldPecbyteMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCr2FieldPecbyteMask)
-	}
+//
+// SetPecbyte sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCr2Type) SetPecbyte() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1dff)|RegisterCr2FieldPecbyteMask)
 }
 
 // RegisterOar1Type Access: No wait states, except if a write access occurs while a write access to this register is ongoing. In this case, wait states are inserted in the second write access until the previous one is completed. The latency of the second write access can be up to 2 x PCLK1 + 6 x I2CCLK.
@@ -1043,14 +1039,18 @@ func (r *RegisterIsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIsrType) HasBits(mask uint32) bool {
@@ -1069,12 +1069,10 @@ func (r *RegisterIsrType) GetTxe() bool {
 }
 
 // SetTxe Transmit data register empty (transmitters) This bit is set by hardware when the I2C_TXDR register is empty. It is cleared when the next data to be sent is written in the I2C_TXDR register. This bit can be written to 1 by software in order to flush the transmit data register I2C_TXDR. Note: This bit is set by hardware when PE=0.
-func (r *RegisterIsrType) SetTxe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldTxeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldTxeMask)
-	}
+//
+// SetTxe sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) SetTxe() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldTxeMask)
 }
 
 const (
@@ -1088,12 +1086,10 @@ func (r *RegisterIsrType) GetTxis() bool {
 }
 
 // SetTxis Transmit interrupt status (transmitters) This bit is set by hardware when the I2C_TXDR register is empty and the data to be transmitted must be written in the I2C_TXDR register. It is cleared when the next data to be sent is written in the I2C_TXDR register. This bit can be written to 1 by software when NOSTRETCH=1 only, in order to generate a TXIS event (interrupt if TXIE=1 or DMA request if TXDMAEN=1). Note: This bit is cleared by hardware when PE=0.
-func (r *RegisterIsrType) SetTxis(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldTxisMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldTxisMask)
-	}
+//
+// SetTxis sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) SetTxis() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldTxisMask)
 }
 
 const (
@@ -1257,14 +1253,18 @@ func (r *RegisterIcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIcrType) HasBits(mask uint32) bool {
@@ -1277,18 +1277,11 @@ const (
 	RegisterIcrFieldAddrcfMask  = 0x8
 )
 
-// GetAddrcf Address matched flag clear Writing 1 to this bit clears the ADDR flag in the I2C_ISR register. Writing 1 to this bit also clears the START bit in the I2C_CR2 register.
-func (r *RegisterIcrType) GetAddrcf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldAddrcfMask) != 0
-}
-
-// SetAddrcf Address matched flag clear Writing 1 to this bit clears the ADDR flag in the I2C_ISR register. Writing 1 to this bit also clears the START bit in the I2C_CR2 register.
-func (r *RegisterIcrType) SetAddrcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldAddrcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldAddrcfMask)
-	}
+// ClearAddrcf Address matched flag clear Writing 1 to this bit clears the ADDR flag in the I2C_ISR register. Writing 1 to this bit also clears the START bit in the I2C_CR2 register.
+//
+// ClearAddrcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearAddrcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldAddrcfMask)
 }
 
 const (
@@ -1296,18 +1289,11 @@ const (
 	RegisterIcrFieldNackcfMask  = 0x10
 )
 
-// GetNackcf Not Acknowledge flag clear Writing 1 to this bit clears the ACKF flag in I2C_ISR register.
-func (r *RegisterIcrType) GetNackcf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldNackcfMask) != 0
-}
-
-// SetNackcf Not Acknowledge flag clear Writing 1 to this bit clears the ACKF flag in I2C_ISR register.
-func (r *RegisterIcrType) SetNackcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldNackcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldNackcfMask)
-	}
+// ClearNackcf Not Acknowledge flag clear Writing 1 to this bit clears the ACKF flag in I2C_ISR register.
+//
+// ClearNackcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearNackcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldNackcfMask)
 }
 
 const (
@@ -1315,18 +1301,11 @@ const (
 	RegisterIcrFieldStopcfMask  = 0x20
 )
 
-// GetStopcf Stop detection flag clear Writing 1 to this bit clears the STOPF flag in the I2C_ISR register.
-func (r *RegisterIcrType) GetStopcf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldStopcfMask) != 0
-}
-
-// SetStopcf Stop detection flag clear Writing 1 to this bit clears the STOPF flag in the I2C_ISR register.
-func (r *RegisterIcrType) SetStopcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldStopcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldStopcfMask)
-	}
+// ClearStopcf Stop detection flag clear Writing 1 to this bit clears the STOPF flag in the I2C_ISR register.
+//
+// ClearStopcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearStopcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldStopcfMask)
 }
 
 const (
@@ -1334,18 +1313,11 @@ const (
 	RegisterIcrFieldBerrcfMask  = 0x100
 )
 
-// GetBerrcf Bus error flag clear Writing 1 to this bit clears the BERRF flag in the I2C_ISR register.
-func (r *RegisterIcrType) GetBerrcf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldBerrcfMask) != 0
-}
-
-// SetBerrcf Bus error flag clear Writing 1 to this bit clears the BERRF flag in the I2C_ISR register.
-func (r *RegisterIcrType) SetBerrcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldBerrcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldBerrcfMask)
-	}
+// ClearBerrcf Bus error flag clear Writing 1 to this bit clears the BERRF flag in the I2C_ISR register.
+//
+// ClearBerrcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearBerrcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldBerrcfMask)
 }
 
 const (
@@ -1353,18 +1325,11 @@ const (
 	RegisterIcrFieldArlocfMask  = 0x200
 )
 
-// GetArlocf Arbitration Lost flag clear Writing 1 to this bit clears the ARLO flag in the I2C_ISR register.
-func (r *RegisterIcrType) GetArlocf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldArlocfMask) != 0
-}
-
-// SetArlocf Arbitration Lost flag clear Writing 1 to this bit clears the ARLO flag in the I2C_ISR register.
-func (r *RegisterIcrType) SetArlocf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldArlocfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldArlocfMask)
-	}
+// ClearArlocf Arbitration Lost flag clear Writing 1 to this bit clears the ARLO flag in the I2C_ISR register.
+//
+// ClearArlocf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearArlocf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldArlocfMask)
 }
 
 const (
@@ -1372,18 +1337,11 @@ const (
 	RegisterIcrFieldOvrcfMask  = 0x400
 )
 
-// GetOvrcf Overrun/Underrun flag clear Writing 1 to this bit clears the OVR flag in the I2C_ISR register.
-func (r *RegisterIcrType) GetOvrcf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldOvrcfMask) != 0
-}
-
-// SetOvrcf Overrun/Underrun flag clear Writing 1 to this bit clears the OVR flag in the I2C_ISR register.
-func (r *RegisterIcrType) SetOvrcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldOvrcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldOvrcfMask)
-	}
+// ClearOvrcf Overrun/Underrun flag clear Writing 1 to this bit clears the OVR flag in the I2C_ISR register.
+//
+// ClearOvrcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearOvrcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldOvrcfMask)
 }
 
 const (
@@ -1391,18 +1349,11 @@ const (
 	RegisterIcrFieldPeccfMask  = 0x800
 )
 
-// GetPeccf PEC Error flag clear Writing 1 to this bit clears the PECERR flag in the I2C_ISR register. Note: If the SMBus feature is not supported, this bit is reserved and forced by hardware to 0. Please refer to Section25.3: I2C implementation.
-func (r *RegisterIcrType) GetPeccf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldPeccfMask) != 0
-}
-
-// SetPeccf PEC Error flag clear Writing 1 to this bit clears the PECERR flag in the I2C_ISR register. Note: If the SMBus feature is not supported, this bit is reserved and forced by hardware to 0. Please refer to Section25.3: I2C implementation.
-func (r *RegisterIcrType) SetPeccf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldPeccfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldPeccfMask)
-	}
+// ClearPeccf PEC Error flag clear Writing 1 to this bit clears the PECERR flag in the I2C_ISR register. Note: If the SMBus feature is not supported, this bit is reserved and forced by hardware to 0. Please refer to Section25.3: I2C implementation.
+//
+// ClearPeccf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearPeccf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldPeccfMask)
 }
 
 const (
@@ -1410,18 +1361,11 @@ const (
 	RegisterIcrFieldTimoutcfMask  = 0x1000
 )
 
-// GetTimoutcf Timeout detection flag clear Writing 1 to this bit clears the TIMEOUT flag in the I2C_ISR register. Note: If the SMBus feature is not supported, this bit is reserved and forced by hardware to 0. Please refer to Section25.3: I2C implementation.
-func (r *RegisterIcrType) GetTimoutcf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldTimoutcfMask) != 0
-}
-
-// SetTimoutcf Timeout detection flag clear Writing 1 to this bit clears the TIMEOUT flag in the I2C_ISR register. Note: If the SMBus feature is not supported, this bit is reserved and forced by hardware to 0. Please refer to Section25.3: I2C implementation.
-func (r *RegisterIcrType) SetTimoutcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldTimoutcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldTimoutcfMask)
-	}
+// ClearTimoutcf Timeout detection flag clear Writing 1 to this bit clears the TIMEOUT flag in the I2C_ISR register. Note: If the SMBus feature is not supported, this bit is reserved and forced by hardware to 0. Please refer to Section25.3: I2C implementation.
+//
+// ClearTimoutcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearTimoutcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldTimoutcfMask)
 }
 
 const (
@@ -1429,18 +1373,11 @@ const (
 	RegisterIcrFieldAlertcfMask  = 0x2000
 )
 
-// GetAlertcf Alert flag clear Writing 1 to this bit clears the ALERT flag in the I2C_ISR register. Note: If the SMBus feature is not supported, this bit is reserved and forced by hardware to 0. Please refer to Section25.3: I2C implementation.
-func (r *RegisterIcrType) GetAlertcf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldAlertcfMask) != 0
-}
-
-// SetAlertcf Alert flag clear Writing 1 to this bit clears the ALERT flag in the I2C_ISR register. Note: If the SMBus feature is not supported, this bit is reserved and forced by hardware to 0. Please refer to Section25.3: I2C implementation.
-func (r *RegisterIcrType) SetAlertcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldAlertcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldAlertcfMask)
-	}
+// ClearAlertcf Alert flag clear Writing 1 to this bit clears the ALERT flag in the I2C_ISR register. Note: If the SMBus feature is not supported, this bit is reserved and forced by hardware to 0. Please refer to Section25.3: I2C implementation.
+//
+// ClearAlertcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearAlertcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldAlertcfMask)
 }
 
 // RegisterPecrType Access: No wait states

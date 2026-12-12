@@ -309,7 +309,7 @@ func (c *OTG) Start() error {
 	for i := 0; i < 500_000 && !glb.Otghsgrstctl.GetAhbidl(); i++ {
 		asm.Inline(`nop`)
 	}
-	glb.Otghsgrstctl.SetCsrst(true)
+	glb.Otghsgrstctl.SetCsrst()
 	for i := 0; i < 500_000 && glb.Otghsgrstctl.GetCsrst(); i++ {
 		asm.Inline(`nop`)
 	}

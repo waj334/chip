@@ -31,7 +31,7 @@ def TIMER0Peripheral : PeripheralType<"TIMER0", "Controls time and alarms time i
       Field<"ALARM3", 0, 32, ReadWrite>,
     ], "Arm alarm 3, and configure the time it will fire. Once armed, the alarm fires when TIMER_ALARM3 == TIMELR. The alarm will disarm itself once it fires, and can be disarmed early using the ARMED status register.">,
     Register<"ARMED", 0x20, 32, [
-      Field<"ARMED", 0, 4, ReadWrite>,
+      Field<"ARMED", 0, 4, ReadWriteOneToClear>,
     ], "Indicates the armed/disarmed status of each alarm. A write to the corresponding ALARMx register arms the alarm. Alarms automatically disarm upon firing, but writing ones here will disarm immediately without waiting to fire.">,
     Register<"TIMERAWH", 0x24, 32, [
       Field<"TIMERAWH", 0, 32, Read>,
@@ -56,10 +56,10 @@ def TIMER0Peripheral : PeripheralType<"TIMER0", "Controls time and alarms time i
       ]>,
     ], "Selects the source for the timer. Defaults to the normal tick configured in the ticks block (typically configured to 1 microsecond). Writing to 1 will ignore the tick and count clk_sys cycles instead.">,
     Register<"INTR", 0x3c, 32, [
-      Field<"ALARM_0", 0, 1, ReadWrite>,
-      Field<"ALARM_1", 1, 1, ReadWrite>,
-      Field<"ALARM_2", 2, 1, ReadWrite>,
-      Field<"ALARM_3", 3, 1, ReadWrite>,
+      Field<"ALARM_0", 0, 1, ReadWriteOneToClear>,
+      Field<"ALARM_1", 1, 1, ReadWriteOneToClear>,
+      Field<"ALARM_2", 2, 1, ReadWriteOneToClear>,
+      Field<"ALARM_3", 3, 1, ReadWriteOneToClear>,
     ], "Raw Interrupts">,
     Register<"INTE", 0x40, 32, [
       Field<"ALARM_0", 0, 1, ReadWrite>,

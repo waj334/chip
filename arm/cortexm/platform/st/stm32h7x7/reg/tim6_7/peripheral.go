@@ -286,14 +286,18 @@ func (r *RegisterSrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x1)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x1)&^mask)
 }
 
 func (r *RegisterSrType) HasBits(mask uint32) bool {
@@ -311,13 +315,11 @@ func (r *RegisterSrType) GetUif() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldUifMask) != 0
 }
 
-// SetUif Update interrupt flag
-func (r *RegisterSrType) SetUif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldUifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldUifMask)
-	}
+// ClearUif Update interrupt flag
+//
+// ClearUif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearUif() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x1)&^RegisterSrFieldUifMask)
 }
 
 // RegisterEgrType event generation register
@@ -331,14 +333,18 @@ func (r *RegisterEgrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEgrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEgrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterEgrType) HasBits(mask uint32) bool {
@@ -351,18 +357,11 @@ const (
 	RegisterEgrFieldUgMask  = 0x1
 )
 
-// GetUg Update generation
-func (r *RegisterEgrType) GetUg() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterEgrFieldUgMask) != 0
-}
-
 // SetUg Update generation
-func (r *RegisterEgrType) SetUg(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEgrFieldUgMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEgrFieldUgMask)
-	}
+//
+// SetUg sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEgrType) SetUg() {
+	volatile.StoreUint32((*uint32)(r), RegisterEgrFieldUgMask)
 }
 
 // RegisterCntType counter

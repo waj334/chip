@@ -14,16 +14,16 @@ def EVSYS_CHANNELPeripheral : PeripheralType<"CHANNEL", ""> {
       Field<"ONDEMAND", 15, 1, ReadWrite, "Generic Clock On Demand">,
     ], "Channel n Control">,
     Register<"CHINTENCLR", 0x4, 8, [
-      Field<"OVR", 0, 1, ReadWrite, "Channel Overrun Interrupt Disable">,
-      Field<"EVD", 1, 1, ReadWrite, "Channel Event Detected Interrupt Disable">,
+      Field<"OVR", 0, 1, ReadWriteOneToClear, "Channel Overrun Interrupt Disable">,
+      Field<"EVD", 1, 1, ReadWriteOneToClear, "Channel Event Detected Interrupt Disable">,
     ], "Channel n Interrupt Enable Clear">,
     Register<"CHINTENSET", 0x5, 8, [
-      Field<"OVR", 0, 1, ReadWrite, "Channel Overrun Interrupt Enable">,
-      Field<"EVD", 1, 1, ReadWrite, "Channel Event Detected Interrupt Enable">,
+      Field<"OVR", 0, 1, ReadWriteOneToSet, "Channel Overrun Interrupt Enable">,
+      Field<"EVD", 1, 1, ReadWriteOneToSet, "Channel Event Detected Interrupt Enable">,
     ], "Channel n Interrupt Enable Set">,
     Register<"CHINTFLAG", 0x6, 8, [
-      Field<"OVR", 0, 1, ReadWrite, "Channel Overrun">,
-      Field<"EVD", 1, 1, ReadWrite, "Channel Event Detected">,
+      Field<"OVR", 0, 1, ReadWriteOneToClear, "Channel Overrun">,
+      Field<"EVD", 1, 1, ReadWriteOneToClear, "Channel Event Detected">,
     ], "Channel n Interrupt Flag Status and Clear">,
     Register<"CHSTATUS", 0x7, 8, [
       Field<"RDYUSR", 0, 1, ReadOnly, "Ready User">,
@@ -38,7 +38,7 @@ def EVSYSPeripheral : PeripheralType<"EVSYS", "Event System Interface"> {
   ];
   let registers = [
     Register<"CTRLA", 0x0, 8, [
-      Field<"SWRST", 0, 1, ReadWrite, "Software Reset">,
+      Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
     ], "Control">,
     Register<"SWEVT", 0x4, 32, [
       Field<"CHANNEL0", 0, 1, WriteOnly, "Channel 0 Software Selection">,
@@ -80,10 +80,10 @@ def EVSYSPeripheral : PeripheralType<"EVSYS", "Event System Interface"> {
     ], "Priority Control">,
     Register<"INTPEND", 0x10, 16, [
       Field<"ID", 0, 4, ReadWrite, "Channel ID">,
-      Field<"OVR", 8, 1, ReadWrite, "Channel Overrun">,
-      Field<"EVD", 9, 1, ReadWrite, "Channel Event Detected">,
-      Field<"READY", 14, 1, ReadWrite, "Ready">,
-      Field<"BUSY", 15, 1, ReadWrite, "Busy">,
+      Field<"OVR", 8, 1, ReadWriteOneToClear, "Channel Overrun">,
+      Field<"EVD", 9, 1, ReadWriteOneToClear, "Channel Event Detected">,
+      Field<"READY", 14, 1, Read, "Ready">,
+      Field<"BUSY", 15, 1, Read, "Busy">,
     ], "Channel Pending Interrupt">,
     Register<"INTSTATUS", 0x14, 32, [
       Field<"CHINT0", 0, 1, ReadOnly, "Channel 0 Pending Interrupt">,

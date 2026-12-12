@@ -32,9 +32,9 @@ def MDIOSPeripheral : PeripheralType<"MDIOS", "Management data input/output slav
       Field<"TERF", 2, 1, ReadWrite, "Turnaround error flag">,
     ], "MDIOS status register">,
     Register<"MDIOS_CLRFR", 0x18, 32, [
-      Field<"CPERF", 0, 1, ReadWrite, "Clear the preamble error flag">,
-      Field<"CSERF", 1, 1, ReadWrite, "Clear the start error flag">,
-      Field<"CTERF", 2, 1, ReadWrite, "Clear the turnaround error flag">,
+      Field<"CPERF", 0, 1, WriteOneToClear, "Clear the preamble error flag">,
+      Field<"CSERF", 1, 1, WriteOneToClear, "Clear the start error flag">,
+      Field<"CTERF", 2, 1, WriteOneToClear, "Clear the turnaround error flag">,
     ], "MDIOS clear flag register">,
     Register<"MDIOS_DINR0", 0x1c, 32, [
       Field<"DIN0", 0, 16, ReadWrite, "Input data received from MDIO Master during write frames">,

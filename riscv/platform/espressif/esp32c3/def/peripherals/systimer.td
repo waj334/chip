@@ -20,12 +20,12 @@ def SYSTIMERPeripheral : PeripheralType<"SYSTIMER", "System Timer"> {
       Field<"CLK_EN", 31, 1, ReadWrite, "register file clk gating">,
     ], "SYSTIMER_CONF.">,
     Register<"UNIT0_OP", 0x4, 32, [
-      Field<"TIMER_UNIT0_VALUE_VALID", 29, 1, Read, "reg_timer_unit0_value_valid">,
-      Field<"TIMER_UNIT0_UPDATE", 30, 1, Write, "update timer_unit0">,
+      Field<"TIMER_UNIT0_VALUE_VALID", 29, 1, ReadWriteOneToClear, "reg_timer_unit0_value_valid">,
+      Field<"TIMER_UNIT0_UPDATE", 30, 1, WriteOneToSet, "update timer_unit0">,
     ], "SYSTIMER_UNIT0_OP.">,
     Register<"UNIT1_OP", 0x8, 32, [
-      Field<"TIMER_UNIT1_VALUE_VALID", 29, 1, Read, "timer value is sync and valid">,
-      Field<"TIMER_UNIT1_UPDATE", 30, 1, Write, "update timer unit1">,
+      Field<"TIMER_UNIT1_VALUE_VALID", 29, 1, ReadWriteOneToClear, "timer value is sync and valid">,
+      Field<"TIMER_UNIT1_UPDATE", 30, 1, WriteOneToSet, "update timer unit1">,
     ], "SYSTIMER_UNIT1_OP.">,
     Register<"UNIT0_LOAD_HI", 0xc, 32, [
       Field<"TIMER_UNIT0_LOAD_HI", 0, 20, ReadWrite, "timer unit0 load high 32 bit">,
@@ -85,19 +85,19 @@ def SYSTIMERPeripheral : PeripheralType<"SYSTIMER", "System Timer"> {
       Field<"TIMER_UNIT1_VALUE_LO", 0, 32, Read, "timer read value low 32bit">,
     ], "SYSTIMER_UNIT1_VALUE_LO.">,
     Register<"COMP0_LOAD", 0x50, 32, [
-      Field<"TIMER_COMP0_LOAD", 0, 1, Write, "timer comp0 load value">,
+      Field<"TIMER_COMP0_LOAD", 0, 1, WriteOneToSet, "timer comp0 load value">,
     ], "SYSTIMER_COMP0_LOAD.">,
     Register<"COMP1_LOAD", 0x54, 32, [
-      Field<"TIMER_COMP1_LOAD", 0, 1, Write, "timer comp1 load value">,
+      Field<"TIMER_COMP1_LOAD", 0, 1, WriteOneToSet, "timer comp1 load value">,
     ], "SYSTIMER_COMP1_LOAD.">,
     Register<"COMP2_LOAD", 0x58, 32, [
-      Field<"TIMER_COMP2_LOAD", 0, 1, Write, "timer comp2 load value">,
+      Field<"TIMER_COMP2_LOAD", 0, 1, WriteOneToSet, "timer comp2 load value">,
     ], "SYSTIMER_COMP2_LOAD.">,
     Register<"UNIT0_LOAD", 0x5c, 32, [
-      Field<"TIMER_UNIT0_LOAD", 0, 1, Write, "timer unit0 load value">,
+      Field<"TIMER_UNIT0_LOAD", 0, 1, WriteOneToSet, "timer unit0 load value">,
     ], "SYSTIMER_UNIT0_LOAD.">,
     Register<"UNIT1_LOAD", 0x60, 32, [
-      Field<"TIMER_UNIT1_LOAD", 0, 1, Write, "timer unit1 load value">,
+      Field<"TIMER_UNIT1_LOAD", 0, 1, WriteOneToSet, "timer unit1 load value">,
     ], "SYSTIMER_UNIT1_LOAD.">,
     Register<"INT_ENA", 0x64, 32, [
       Field<"TARGET0_INT_ENA", 0, 1, ReadWrite, "interupt0 enable">,
@@ -105,14 +105,14 @@ def SYSTIMERPeripheral : PeripheralType<"SYSTIMER", "System Timer"> {
       Field<"TARGET2_INT_ENA", 2, 1, ReadWrite, "interupt2 enable">,
     ], "SYSTIMER_INT_ENA.">,
     Register<"INT_RAW", 0x68, 32, [
-      Field<"TARGET0_INT_RAW", 0, 1, ReadWrite, "interupt0 raw">,
-      Field<"TARGET1_INT_RAW", 1, 1, ReadWrite, "interupt1 raw">,
-      Field<"TARGET2_INT_RAW", 2, 1, ReadWrite, "interupt2 raw">,
+      Field<"TARGET0_INT_RAW", 0, 1, ReadWriteOneToClear, "interupt0 raw">,
+      Field<"TARGET1_INT_RAW", 1, 1, ReadWriteOneToClear, "interupt1 raw">,
+      Field<"TARGET2_INT_RAW", 2, 1, ReadWriteOneToClear, "interupt2 raw">,
     ], "SYSTIMER_INT_RAW.">,
     Register<"INT_CLR", 0x6c, 32, [
-      Field<"TARGET0_INT_CLR", 0, 1, Write, "interupt0 clear">,
-      Field<"TARGET1_INT_CLR", 1, 1, Write, "interupt1 clear">,
-      Field<"TARGET2_INT_CLR", 2, 1, Write, "interupt2 clear">,
+      Field<"TARGET0_INT_CLR", 0, 1, WriteOneToClear, "interupt0 clear">,
+      Field<"TARGET1_INT_CLR", 1, 1, WriteOneToClear, "interupt1 clear">,
+      Field<"TARGET2_INT_CLR", 2, 1, WriteOneToClear, "interupt2 clear">,
     ], "SYSTIMER_INT_CLR.">,
     Register<"INT_ST", 0x70, 32, [
       Field<"TARGET0_INT_ST", 0, 1, Read, "reg_target0_int_st">,

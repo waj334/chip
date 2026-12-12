@@ -53,9 +53,9 @@ def RAMECC1Peripheral : PeripheralType<"RAMECC1", "ECC controller is associated 
       Field<"DEBWDF", 2, 1, ReadWrite, "ECC double error on byte write (BW) detected flag">,
     ], "RAMECC monitor x configuration register">,
     Register<"M2SR", 0x44, 32, [
-      Field<"SEDCF", 0, 1, ReadWrite, "ECC single error detected and corrected flag">,
-      Field<"DEDF", 1, 1, ReadWrite, "ECC double error detected flag">,
-      Field<"DEBWDF", 2, 1, ReadWrite, "ECC double error on byte write (BW) detected flag">,
+      Field<"SEDCF", 0, 1, ReadWriteZeroToClear, "ECC single error detected and corrected flag">,
+      Field<"DEDF", 1, 1, ReadWriteZeroToClear, "ECC double error detected flag">,
+      Field<"DEBWDF", 2, 1, ReadWriteZeroToClear, "ECC double error on byte write (BW) detected flag">,
     ], "RAMECC monitor x status register">,
     Register<"M2FAR", 0x48, 32, [
       Field<"SEDCF", 0, 1, ReadWrite, "ECC single error detected and corrected flag">,

@@ -290,14 +290,18 @@ func (r *RegisterSfsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSfsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSfsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSfsrType) HasBits(mask uint32) bool {
@@ -315,13 +319,11 @@ func (r *RegisterSfsrType) GetInvep() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldInvepMask) != 0
 }
 
-// SetInvep Inidcates a function call from the Non-secure state or exception targets a non-SG instruction in the Secure state
-func (r *RegisterSfsrType) SetInvep(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldInvepMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldInvepMask)
-	}
+// ClearInvep Inidcates a function call from the Non-secure state or exception targets a non-SG instruction in the Secure state
+//
+// ClearInvep clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearInvep() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldInvepMask)
 }
 
 const (
@@ -334,13 +336,11 @@ func (r *RegisterSfsrType) GetInvis() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldInvisMask) != 0
 }
 
-// SetInvis Indicates the integrity signature in an exception stack frame is found to be invalid during the unstacking operation
-func (r *RegisterSfsrType) SetInvis(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldInvisMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldInvisMask)
-	}
+// ClearInvis Indicates the integrity signature in an exception stack frame is found to be invalid during the unstacking operation
+//
+// ClearInvis clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearInvis() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldInvisMask)
 }
 
 const (
@@ -353,13 +353,11 @@ func (r *RegisterSfsrType) GetInver() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldInverMask) != 0
 }
 
-// SetInver Indicates EXC_RETURN.DCRS being set to 0 when returning from an exception in the Non-secure state, or EXC_RETURN.ES being set to 1 when returning from an exception in the Non-secure state
-func (r *RegisterSfsrType) SetInver(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldInverMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldInverMask)
-	}
+// ClearInver Indicates EXC_RETURN.DCRS being set to 0 when returning from an exception in the Non-secure state, or EXC_RETURN.ES being set to 1 when returning from an exception in the Non-secure state
+//
+// ClearInver clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearInver() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldInverMask)
 }
 
 const (
@@ -372,13 +370,11 @@ func (r *RegisterSfsrType) GetAuviol() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldAuviolMask) != 0
 }
 
-// SetAuviol Sticky flag indicating that an attempt was made to access parts of the address space that are marked as Secure with NS-Req for the transaction set to Non-secure
-func (r *RegisterSfsrType) SetAuviol(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldAuviolMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldAuviolMask)
-	}
+// ClearAuviol Sticky flag indicating that an attempt was made to access parts of the address space that are marked as Secure with NS-Req for the transaction set to Non-secure
+//
+// ClearAuviol clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearAuviol() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldAuviolMask)
 }
 
 const (
@@ -391,13 +387,11 @@ func (r *RegisterSfsrType) GetInvtran() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldInvtranMask) != 0
 }
 
-// SetInvtran Sticky flag indicating that an exception was raised due to a branch that was not flagged as being domain crossing causing a transition from Secure to Non-secure memory
-func (r *RegisterSfsrType) SetInvtran(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldInvtranMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldInvtranMask)
-	}
+// ClearInvtran Sticky flag indicating that an exception was raised due to a branch that was not flagged as being domain crossing causing a transition from Secure to Non-secure memory
+//
+// ClearInvtran clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearInvtran() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldInvtranMask)
 }
 
 const (
@@ -410,13 +404,11 @@ func (r *RegisterSfsrType) GetLsperr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldLsperrMask) != 0
 }
 
-// SetLsperr Sticky flag indicating that an Security Attribution Unit (SAU) or Implementation Defined Attribution Unit (IDAU) violation occurred during the lazy preservation of floating-point state
-func (r *RegisterSfsrType) SetLsperr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldLsperrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldLsperrMask)
-	}
+// ClearLsperr Sticky flag indicating that an Security Attribution Unit (SAU) or Implementation Defined Attribution Unit (IDAU) violation occurred during the lazy preservation of floating-point state
+//
+// ClearLsperr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearLsperr() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldLsperrMask)
 }
 
 const (
@@ -429,13 +421,11 @@ func (r *RegisterSfsrType) GetSfarvalid() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldSfarvalidMask) != 0
 }
 
-// SetSfarvalid This bit is set when the SFAR register contains a valid value
-func (r *RegisterSfsrType) SetSfarvalid(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldSfarvalidMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldSfarvalidMask)
-	}
+// ClearSfarvalid This bit is set when the SFAR register contains a valid value
+//
+// ClearSfarvalid clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearSfarvalid() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldSfarvalidMask)
 }
 
 const (
@@ -448,13 +438,11 @@ func (r *RegisterSfsrType) GetLserr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSfsrFieldLserrMask) != 0
 }
 
-// SetLserr Sticky flag indicating that an error occurred during lazy state activation or deactivation
-func (r *RegisterSfsrType) SetLserr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSfsrFieldLserrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSfsrFieldLserrMask)
-	}
+// ClearLserr Sticky flag indicating that an error occurred during lazy state activation or deactivation
+//
+// ClearLserr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSfsrType) ClearLserr() {
+	volatile.StoreUint32((*uint32)(r), RegisterSfsrFieldLserrMask)
 }
 
 // RegisterSfarType Shows the address of the memory location that caused a security violation

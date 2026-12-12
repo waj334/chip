@@ -901,14 +901,18 @@ func (r *RegisterIntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint32) bool {
@@ -938,12 +942,10 @@ func (r *RegisterIntensetType) GetStopped() RegisterIntensetFieldStoppedEnumType
 }
 
 // SetStopped Write '1' to enable interrupt for event STOPPED
-func (r *RegisterIntensetType) SetStopped(value RegisterIntensetFieldStoppedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldStoppedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldStoppedMask)
-	}
+//
+// SetStopped sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetStopped() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldStoppedMask)
 }
 
 type RegisterIntensetFieldErrorEnumType bool
@@ -968,12 +970,10 @@ func (r *RegisterIntensetType) GetError() RegisterIntensetFieldErrorEnumType {
 }
 
 // SetError Write '1' to enable interrupt for event ERROR
-func (r *RegisterIntensetType) SetError(value RegisterIntensetFieldErrorEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldErrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldErrorMask)
-	}
+//
+// SetError sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetError() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldErrorMask)
 }
 
 type RegisterIntensetFieldRxstartedEnumType bool
@@ -998,12 +998,10 @@ func (r *RegisterIntensetType) GetRxstarted() RegisterIntensetFieldRxstartedEnum
 }
 
 // SetRxstarted Write '1' to enable interrupt for event RXSTARTED
-func (r *RegisterIntensetType) SetRxstarted(value RegisterIntensetFieldRxstartedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldRxstartedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldRxstartedMask)
-	}
+//
+// SetRxstarted sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetRxstarted() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldRxstartedMask)
 }
 
 type RegisterIntensetFieldTxstartedEnumType bool
@@ -1028,12 +1026,10 @@ func (r *RegisterIntensetType) GetTxstarted() RegisterIntensetFieldTxstartedEnum
 }
 
 // SetTxstarted Write '1' to enable interrupt for event TXSTARTED
-func (r *RegisterIntensetType) SetTxstarted(value RegisterIntensetFieldTxstartedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldTxstartedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldTxstartedMask)
-	}
+//
+// SetTxstarted sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetTxstarted() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldTxstartedMask)
 }
 
 type RegisterIntensetFieldWriteEnumType bool
@@ -1058,12 +1054,10 @@ func (r *RegisterIntensetType) GetWrite() RegisterIntensetFieldWriteEnumType {
 }
 
 // SetWrite Write '1' to enable interrupt for event WRITE
-func (r *RegisterIntensetType) SetWrite(value RegisterIntensetFieldWriteEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldWriteMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldWriteMask)
-	}
+//
+// SetWrite sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetWrite() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldWriteMask)
 }
 
 type RegisterIntensetFieldReadEnumType bool
@@ -1088,12 +1082,10 @@ func (r *RegisterIntensetType) GetRead() RegisterIntensetFieldReadEnumType {
 }
 
 // SetRead Write '1' to enable interrupt for event READ
-func (r *RegisterIntensetType) SetRead(value RegisterIntensetFieldReadEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldReadMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldReadMask)
-	}
+//
+// SetRead sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetRead() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldReadMask)
 }
 
 // RegisterIntenclrType Disable interrupt
@@ -1107,14 +1099,18 @@ func (r *RegisterIntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint32) bool {
@@ -1143,13 +1139,11 @@ func (r *RegisterIntenclrType) GetStopped() RegisterIntenclrFieldStoppedEnumType
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldStoppedMask) != 0
 }
 
-// SetStopped Write '1' to disable interrupt for event STOPPED
-func (r *RegisterIntenclrType) SetStopped(value RegisterIntenclrFieldStoppedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldStoppedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldStoppedMask)
-	}
+// ClearStopped Write '1' to disable interrupt for event STOPPED
+//
+// ClearStopped clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearStopped() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldStoppedMask)
 }
 
 type RegisterIntenclrFieldErrorEnumType bool
@@ -1173,13 +1167,11 @@ func (r *RegisterIntenclrType) GetError() RegisterIntenclrFieldErrorEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldErrorMask) != 0
 }
 
-// SetError Write '1' to disable interrupt for event ERROR
-func (r *RegisterIntenclrType) SetError(value RegisterIntenclrFieldErrorEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldErrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldErrorMask)
-	}
+// ClearError Write '1' to disable interrupt for event ERROR
+//
+// ClearError clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearError() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldErrorMask)
 }
 
 type RegisterIntenclrFieldRxstartedEnumType bool
@@ -1203,13 +1195,11 @@ func (r *RegisterIntenclrType) GetRxstarted() RegisterIntenclrFieldRxstartedEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldRxstartedMask) != 0
 }
 
-// SetRxstarted Write '1' to disable interrupt for event RXSTARTED
-func (r *RegisterIntenclrType) SetRxstarted(value RegisterIntenclrFieldRxstartedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldRxstartedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldRxstartedMask)
-	}
+// ClearRxstarted Write '1' to disable interrupt for event RXSTARTED
+//
+// ClearRxstarted clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearRxstarted() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldRxstartedMask)
 }
 
 type RegisterIntenclrFieldTxstartedEnumType bool
@@ -1233,13 +1223,11 @@ func (r *RegisterIntenclrType) GetTxstarted() RegisterIntenclrFieldTxstartedEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldTxstartedMask) != 0
 }
 
-// SetTxstarted Write '1' to disable interrupt for event TXSTARTED
-func (r *RegisterIntenclrType) SetTxstarted(value RegisterIntenclrFieldTxstartedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldTxstartedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldTxstartedMask)
-	}
+// ClearTxstarted Write '1' to disable interrupt for event TXSTARTED
+//
+// ClearTxstarted clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearTxstarted() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldTxstartedMask)
 }
 
 type RegisterIntenclrFieldWriteEnumType bool
@@ -1263,13 +1251,11 @@ func (r *RegisterIntenclrType) GetWrite() RegisterIntenclrFieldWriteEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldWriteMask) != 0
 }
 
-// SetWrite Write '1' to disable interrupt for event WRITE
-func (r *RegisterIntenclrType) SetWrite(value RegisterIntenclrFieldWriteEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldWriteMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldWriteMask)
-	}
+// ClearWrite Write '1' to disable interrupt for event WRITE
+//
+// ClearWrite clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearWrite() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldWriteMask)
 }
 
 type RegisterIntenclrFieldReadEnumType bool
@@ -1293,13 +1279,11 @@ func (r *RegisterIntenclrType) GetRead() RegisterIntenclrFieldReadEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldReadMask) != 0
 }
 
-// SetRead Write '1' to disable interrupt for event READ
-func (r *RegisterIntenclrType) SetRead(value RegisterIntenclrFieldReadEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldReadMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldReadMask)
-	}
+// ClearRead Write '1' to disable interrupt for event READ
+//
+// ClearRead clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearRead() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldReadMask)
 }
 
 // RegisterErrorsrcType Error source
@@ -1313,14 +1297,18 @@ func (r *RegisterErrorsrcType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterErrorsrcType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterErrorsrcType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterErrorsrcType) HasBits(mask uint32) bool {
@@ -1346,13 +1334,11 @@ func (r *RegisterErrorsrcType) GetOverflow() RegisterErrorsrcFieldOverflowEnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterErrorsrcFieldOverflowMask) != 0
 }
 
-// SetOverflow RX buffer overflow detected, and prevented
-func (r *RegisterErrorsrcType) SetOverflow(value RegisterErrorsrcFieldOverflowEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterErrorsrcFieldOverflowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterErrorsrcFieldOverflowMask)
-	}
+// ClearOverflow RX buffer overflow detected, and prevented
+//
+// ClearOverflow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterErrorsrcType) ClearOverflow() {
+	volatile.StoreUint32((*uint32)(r), RegisterErrorsrcFieldOverflowMask)
 }
 
 type RegisterErrorsrcFieldDnackEnumType bool
@@ -1373,13 +1359,11 @@ func (r *RegisterErrorsrcType) GetDnack() RegisterErrorsrcFieldDnackEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterErrorsrcFieldDnackMask) != 0
 }
 
-// SetDnack NACK sent after receiving a data byte
-func (r *RegisterErrorsrcType) SetDnack(value RegisterErrorsrcFieldDnackEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterErrorsrcFieldDnackMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterErrorsrcFieldDnackMask)
-	}
+// ClearDnack NACK sent after receiving a data byte
+//
+// ClearDnack clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterErrorsrcType) ClearDnack() {
+	volatile.StoreUint32((*uint32)(r), RegisterErrorsrcFieldDnackMask)
 }
 
 type RegisterErrorsrcFieldOverreadEnumType bool
@@ -1400,13 +1384,11 @@ func (r *RegisterErrorsrcType) GetOverread() RegisterErrorsrcFieldOverreadEnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterErrorsrcFieldOverreadMask) != 0
 }
 
-// SetOverread TX buffer over-read detected, and prevented
-func (r *RegisterErrorsrcType) SetOverread(value RegisterErrorsrcFieldOverreadEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterErrorsrcFieldOverreadMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterErrorsrcFieldOverreadMask)
-	}
+// ClearOverread TX buffer over-read detected, and prevented
+//
+// ClearOverread clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterErrorsrcType) ClearOverread() {
+	volatile.StoreUint32((*uint32)(r), RegisterErrorsrcFieldOverreadMask)
 }
 
 // RegisterMatchType Status register indicating which address had a match

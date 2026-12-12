@@ -114,14 +114,18 @@ func (r *RegisterIntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint32) bool {
@@ -139,13 +143,11 @@ func (r *RegisterIntenclrType) GetXoscrdy0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldXoscrdy0Mask) != 0
 }
 
-// SetXoscrdy0 XOSC 0 Ready Interrupt Enable
-func (r *RegisterIntenclrType) SetXoscrdy0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldXoscrdy0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldXoscrdy0Mask)
-	}
+// ClearXoscrdy0 XOSC 0 Ready Interrupt Enable
+//
+// ClearXoscrdy0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearXoscrdy0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldXoscrdy0Mask)
 }
 
 const (
@@ -158,13 +160,11 @@ func (r *RegisterIntenclrType) GetXoscrdy1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldXoscrdy1Mask) != 0
 }
 
-// SetXoscrdy1 XOSC 1 Ready Interrupt Enable
-func (r *RegisterIntenclrType) SetXoscrdy1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldXoscrdy1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldXoscrdy1Mask)
-	}
+// ClearXoscrdy1 XOSC 1 Ready Interrupt Enable
+//
+// ClearXoscrdy1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearXoscrdy1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldXoscrdy1Mask)
 }
 
 const (
@@ -177,13 +177,11 @@ func (r *RegisterIntenclrType) GetXoscfail0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldXoscfail0Mask) != 0
 }
 
-// SetXoscfail0 XOSC 0 Clock Failure Detector Interrupt Enable
-func (r *RegisterIntenclrType) SetXoscfail0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldXoscfail0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldXoscfail0Mask)
-	}
+// ClearXoscfail0 XOSC 0 Clock Failure Detector Interrupt Enable
+//
+// ClearXoscfail0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearXoscfail0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldXoscfail0Mask)
 }
 
 const (
@@ -196,13 +194,11 @@ func (r *RegisterIntenclrType) GetXoscfail1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldXoscfail1Mask) != 0
 }
 
-// SetXoscfail1 XOSC 1 Clock Failure Detector Interrupt Enable
-func (r *RegisterIntenclrType) SetXoscfail1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldXoscfail1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldXoscfail1Mask)
-	}
+// ClearXoscfail1 XOSC 1 Clock Failure Detector Interrupt Enable
+//
+// ClearXoscfail1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearXoscfail1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldXoscfail1Mask)
 }
 
 const (
@@ -215,13 +211,11 @@ func (r *RegisterIntenclrType) GetDfllrdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDfllrdyMask) != 0
 }
 
-// SetDfllrdy DFLL Ready Interrupt Enable
-func (r *RegisterIntenclrType) SetDfllrdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDfllrdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDfllrdyMask)
-	}
+// ClearDfllrdy DFLL Ready Interrupt Enable
+//
+// ClearDfllrdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDfllrdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDfllrdyMask)
 }
 
 const (
@@ -234,13 +228,11 @@ func (r *RegisterIntenclrType) GetDflloob() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDflloobMask) != 0
 }
 
-// SetDflloob DFLL Out Of Bounds Interrupt Enable
-func (r *RegisterIntenclrType) SetDflloob(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDflloobMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDflloobMask)
-	}
+// ClearDflloob DFLL Out Of Bounds Interrupt Enable
+//
+// ClearDflloob clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDflloob() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDflloobMask)
 }
 
 const (
@@ -253,13 +245,11 @@ func (r *RegisterIntenclrType) GetDflllckf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDflllckfMask) != 0
 }
 
-// SetDflllckf DFLL Lock Fine Interrupt Enable
-func (r *RegisterIntenclrType) SetDflllckf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDflllckfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDflllckfMask)
-	}
+// ClearDflllckf DFLL Lock Fine Interrupt Enable
+//
+// ClearDflllckf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDflllckf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDflllckfMask)
 }
 
 const (
@@ -272,13 +262,11 @@ func (r *RegisterIntenclrType) GetDflllckc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDflllckcMask) != 0
 }
 
-// SetDflllckc DFLL Lock Coarse Interrupt Enable
-func (r *RegisterIntenclrType) SetDflllckc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDflllckcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDflllckcMask)
-	}
+// ClearDflllckc DFLL Lock Coarse Interrupt Enable
+//
+// ClearDflllckc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDflllckc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDflllckcMask)
 }
 
 const (
@@ -291,13 +279,11 @@ func (r *RegisterIntenclrType) GetDfllrcs() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDfllrcsMask) != 0
 }
 
-// SetDfllrcs DFLL Reference Clock Stopped Interrupt Enable
-func (r *RegisterIntenclrType) SetDfllrcs(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDfllrcsMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDfllrcsMask)
-	}
+// ClearDfllrcs DFLL Reference Clock Stopped Interrupt Enable
+//
+// ClearDfllrcs clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDfllrcs() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDfllrcsMask)
 }
 
 const (
@@ -310,13 +296,11 @@ func (r *RegisterIntenclrType) GetDpll0lckr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDpll0lckrMask) != 0
 }
 
-// SetDpll0lckr DPLL0 Lock Rise Interrupt Enable
-func (r *RegisterIntenclrType) SetDpll0lckr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDpll0lckrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDpll0lckrMask)
-	}
+// ClearDpll0lckr DPLL0 Lock Rise Interrupt Enable
+//
+// ClearDpll0lckr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDpll0lckr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDpll0lckrMask)
 }
 
 const (
@@ -329,13 +313,11 @@ func (r *RegisterIntenclrType) GetDpll0lckf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDpll0lckfMask) != 0
 }
 
-// SetDpll0lckf DPLL0 Lock Fall Interrupt Enable
-func (r *RegisterIntenclrType) SetDpll0lckf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDpll0lckfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDpll0lckfMask)
-	}
+// ClearDpll0lckf DPLL0 Lock Fall Interrupt Enable
+//
+// ClearDpll0lckf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDpll0lckf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDpll0lckfMask)
 }
 
 const (
@@ -348,13 +330,11 @@ func (r *RegisterIntenclrType) GetDpll0lto() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDpll0ltoMask) != 0
 }
 
-// SetDpll0lto DPLL0 Lock Timeout Interrupt Enable
-func (r *RegisterIntenclrType) SetDpll0lto(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDpll0ltoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDpll0ltoMask)
-	}
+// ClearDpll0lto DPLL0 Lock Timeout Interrupt Enable
+//
+// ClearDpll0lto clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDpll0lto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDpll0ltoMask)
 }
 
 const (
@@ -367,13 +347,11 @@ func (r *RegisterIntenclrType) GetDpll0ldrto() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDpll0ldrtoMask) != 0
 }
 
-// SetDpll0ldrto DPLL0 Loop Divider Ratio Update Complete Interrupt Enable
-func (r *RegisterIntenclrType) SetDpll0ldrto(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDpll0ldrtoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDpll0ldrtoMask)
-	}
+// ClearDpll0ldrto DPLL0 Loop Divider Ratio Update Complete Interrupt Enable
+//
+// ClearDpll0ldrto clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDpll0ldrto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDpll0ldrtoMask)
 }
 
 const (
@@ -386,13 +364,11 @@ func (r *RegisterIntenclrType) GetDpll1lckr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDpll1lckrMask) != 0
 }
 
-// SetDpll1lckr DPLL1 Lock Rise Interrupt Enable
-func (r *RegisterIntenclrType) SetDpll1lckr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDpll1lckrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDpll1lckrMask)
-	}
+// ClearDpll1lckr DPLL1 Lock Rise Interrupt Enable
+//
+// ClearDpll1lckr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDpll1lckr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDpll1lckrMask)
 }
 
 const (
@@ -405,13 +381,11 @@ func (r *RegisterIntenclrType) GetDpll1lckf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDpll1lckfMask) != 0
 }
 
-// SetDpll1lckf DPLL1 Lock Fall Interrupt Enable
-func (r *RegisterIntenclrType) SetDpll1lckf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDpll1lckfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDpll1lckfMask)
-	}
+// ClearDpll1lckf DPLL1 Lock Fall Interrupt Enable
+//
+// ClearDpll1lckf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDpll1lckf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDpll1lckfMask)
 }
 
 const (
@@ -424,13 +398,11 @@ func (r *RegisterIntenclrType) GetDpll1lto() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDpll1ltoMask) != 0
 }
 
-// SetDpll1lto DPLL1 Lock Timeout Interrupt Enable
-func (r *RegisterIntenclrType) SetDpll1lto(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDpll1ltoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDpll1ltoMask)
-	}
+// ClearDpll1lto DPLL1 Lock Timeout Interrupt Enable
+//
+// ClearDpll1lto clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDpll1lto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDpll1ltoMask)
 }
 
 const (
@@ -443,13 +415,11 @@ func (r *RegisterIntenclrType) GetDpll1ldrto() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDpll1ldrtoMask) != 0
 }
 
-// SetDpll1ldrto DPLL1 Loop Divider Ratio Update Complete Interrupt Enable
-func (r *RegisterIntenclrType) SetDpll1ldrto(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDpll1ldrtoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDpll1ldrtoMask)
-	}
+// ClearDpll1ldrto DPLL1 Loop Divider Ratio Update Complete Interrupt Enable
+//
+// ClearDpll1ldrto clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDpll1ldrto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDpll1ldrtoMask)
 }
 
 // RegisterIntensetType Interrupt Enable Set
@@ -463,14 +433,18 @@ func (r *RegisterIntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint32) bool {
@@ -489,12 +463,10 @@ func (r *RegisterIntensetType) GetXoscrdy0() bool {
 }
 
 // SetXoscrdy0 XOSC 0 Ready Interrupt Enable
-func (r *RegisterIntensetType) SetXoscrdy0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldXoscrdy0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldXoscrdy0Mask)
-	}
+//
+// SetXoscrdy0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetXoscrdy0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldXoscrdy0Mask)
 }
 
 const (
@@ -508,12 +480,10 @@ func (r *RegisterIntensetType) GetXoscrdy1() bool {
 }
 
 // SetXoscrdy1 XOSC 1 Ready Interrupt Enable
-func (r *RegisterIntensetType) SetXoscrdy1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldXoscrdy1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldXoscrdy1Mask)
-	}
+//
+// SetXoscrdy1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetXoscrdy1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldXoscrdy1Mask)
 }
 
 const (
@@ -527,12 +497,10 @@ func (r *RegisterIntensetType) GetXoscfail0() bool {
 }
 
 // SetXoscfail0 XOSC 0 Clock Failure Detector Interrupt Enable
-func (r *RegisterIntensetType) SetXoscfail0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldXoscfail0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldXoscfail0Mask)
-	}
+//
+// SetXoscfail0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetXoscfail0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldXoscfail0Mask)
 }
 
 const (
@@ -546,12 +514,10 @@ func (r *RegisterIntensetType) GetXoscfail1() bool {
 }
 
 // SetXoscfail1 XOSC 1 Clock Failure Detector Interrupt Enable
-func (r *RegisterIntensetType) SetXoscfail1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldXoscfail1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldXoscfail1Mask)
-	}
+//
+// SetXoscfail1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetXoscfail1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldXoscfail1Mask)
 }
 
 const (
@@ -565,12 +531,10 @@ func (r *RegisterIntensetType) GetDfllrdy() bool {
 }
 
 // SetDfllrdy DFLL Ready Interrupt Enable
-func (r *RegisterIntensetType) SetDfllrdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDfllrdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDfllrdyMask)
-	}
+//
+// SetDfllrdy sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDfllrdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDfllrdyMask)
 }
 
 const (
@@ -584,12 +548,10 @@ func (r *RegisterIntensetType) GetDflloob() bool {
 }
 
 // SetDflloob DFLL Out Of Bounds Interrupt Enable
-func (r *RegisterIntensetType) SetDflloob(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDflloobMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDflloobMask)
-	}
+//
+// SetDflloob sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDflloob() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDflloobMask)
 }
 
 const (
@@ -603,12 +565,10 @@ func (r *RegisterIntensetType) GetDflllckf() bool {
 }
 
 // SetDflllckf DFLL Lock Fine Interrupt Enable
-func (r *RegisterIntensetType) SetDflllckf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDflllckfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDflllckfMask)
-	}
+//
+// SetDflllckf sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDflllckf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDflllckfMask)
 }
 
 const (
@@ -622,12 +582,10 @@ func (r *RegisterIntensetType) GetDflllckc() bool {
 }
 
 // SetDflllckc DFLL Lock Coarse Interrupt Enable
-func (r *RegisterIntensetType) SetDflllckc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDflllckcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDflllckcMask)
-	}
+//
+// SetDflllckc sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDflllckc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDflllckcMask)
 }
 
 const (
@@ -641,12 +599,10 @@ func (r *RegisterIntensetType) GetDfllrcs() bool {
 }
 
 // SetDfllrcs DFLL Reference Clock Stopped Interrupt Enable
-func (r *RegisterIntensetType) SetDfllrcs(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDfllrcsMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDfllrcsMask)
-	}
+//
+// SetDfllrcs sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDfllrcs() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDfllrcsMask)
 }
 
 const (
@@ -660,12 +616,10 @@ func (r *RegisterIntensetType) GetDpll0lckr() bool {
 }
 
 // SetDpll0lckr DPLL0 Lock Rise Interrupt Enable
-func (r *RegisterIntensetType) SetDpll0lckr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDpll0lckrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDpll0lckrMask)
-	}
+//
+// SetDpll0lckr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDpll0lckr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDpll0lckrMask)
 }
 
 const (
@@ -679,12 +633,10 @@ func (r *RegisterIntensetType) GetDpll0lckf() bool {
 }
 
 // SetDpll0lckf DPLL0 Lock Fall Interrupt Enable
-func (r *RegisterIntensetType) SetDpll0lckf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDpll0lckfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDpll0lckfMask)
-	}
+//
+// SetDpll0lckf sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDpll0lckf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDpll0lckfMask)
 }
 
 const (
@@ -698,12 +650,10 @@ func (r *RegisterIntensetType) GetDpll0lto() bool {
 }
 
 // SetDpll0lto DPLL0 Lock Timeout Interrupt Enable
-func (r *RegisterIntensetType) SetDpll0lto(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDpll0ltoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDpll0ltoMask)
-	}
+//
+// SetDpll0lto sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDpll0lto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDpll0ltoMask)
 }
 
 const (
@@ -717,12 +667,10 @@ func (r *RegisterIntensetType) GetDpll0ldrto() bool {
 }
 
 // SetDpll0ldrto DPLL0 Loop Divider Ratio Update Complete Interrupt Enable
-func (r *RegisterIntensetType) SetDpll0ldrto(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDpll0ldrtoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDpll0ldrtoMask)
-	}
+//
+// SetDpll0ldrto sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDpll0ldrto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDpll0ldrtoMask)
 }
 
 const (
@@ -736,12 +684,10 @@ func (r *RegisterIntensetType) GetDpll1lckr() bool {
 }
 
 // SetDpll1lckr DPLL1 Lock Rise Interrupt Enable
-func (r *RegisterIntensetType) SetDpll1lckr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDpll1lckrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDpll1lckrMask)
-	}
+//
+// SetDpll1lckr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDpll1lckr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDpll1lckrMask)
 }
 
 const (
@@ -755,12 +701,10 @@ func (r *RegisterIntensetType) GetDpll1lckf() bool {
 }
 
 // SetDpll1lckf DPLL1 Lock Fall Interrupt Enable
-func (r *RegisterIntensetType) SetDpll1lckf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDpll1lckfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDpll1lckfMask)
-	}
+//
+// SetDpll1lckf sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDpll1lckf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDpll1lckfMask)
 }
 
 const (
@@ -774,12 +718,10 @@ func (r *RegisterIntensetType) GetDpll1lto() bool {
 }
 
 // SetDpll1lto DPLL1 Lock Timeout Interrupt Enable
-func (r *RegisterIntensetType) SetDpll1lto(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDpll1ltoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDpll1ltoMask)
-	}
+//
+// SetDpll1lto sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDpll1lto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDpll1ltoMask)
 }
 
 const (
@@ -793,12 +735,10 @@ func (r *RegisterIntensetType) GetDpll1ldrto() bool {
 }
 
 // SetDpll1ldrto DPLL1 Loop Divider Ratio Update Complete Interrupt Enable
-func (r *RegisterIntensetType) SetDpll1ldrto(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDpll1ldrtoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDpll1ldrtoMask)
-	}
+//
+// SetDpll1ldrto sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDpll1ldrto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDpll1ldrtoMask)
 }
 
 // RegisterIntflagType Interrupt Flag Status and Clear
@@ -812,14 +752,18 @@ func (r *RegisterIntflagType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntflagType) HasBits(mask uint32) bool {
@@ -837,13 +781,11 @@ func (r *RegisterIntflagType) GetXoscrdy0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldXoscrdy0Mask) != 0
 }
 
-// SetXoscrdy0 XOSC 0 Ready
-func (r *RegisterIntflagType) SetXoscrdy0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldXoscrdy0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldXoscrdy0Mask)
-	}
+// ClearXoscrdy0 XOSC 0 Ready
+//
+// ClearXoscrdy0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearXoscrdy0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldXoscrdy0Mask)
 }
 
 const (
@@ -856,13 +798,11 @@ func (r *RegisterIntflagType) GetXoscrdy1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldXoscrdy1Mask) != 0
 }
 
-// SetXoscrdy1 XOSC 1 Ready
-func (r *RegisterIntflagType) SetXoscrdy1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldXoscrdy1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldXoscrdy1Mask)
-	}
+// ClearXoscrdy1 XOSC 1 Ready
+//
+// ClearXoscrdy1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearXoscrdy1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldXoscrdy1Mask)
 }
 
 const (
@@ -875,13 +815,11 @@ func (r *RegisterIntflagType) GetXoscfail0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldXoscfail0Mask) != 0
 }
 
-// SetXoscfail0 XOSC 0 Clock Failure Detector
-func (r *RegisterIntflagType) SetXoscfail0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldXoscfail0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldXoscfail0Mask)
-	}
+// ClearXoscfail0 XOSC 0 Clock Failure Detector
+//
+// ClearXoscfail0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearXoscfail0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldXoscfail0Mask)
 }
 
 const (
@@ -894,13 +832,11 @@ func (r *RegisterIntflagType) GetXoscfail1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldXoscfail1Mask) != 0
 }
 
-// SetXoscfail1 XOSC 1 Clock Failure Detector
-func (r *RegisterIntflagType) SetXoscfail1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldXoscfail1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldXoscfail1Mask)
-	}
+// ClearXoscfail1 XOSC 1 Clock Failure Detector
+//
+// ClearXoscfail1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearXoscfail1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldXoscfail1Mask)
 }
 
 const (
@@ -913,13 +849,11 @@ func (r *RegisterIntflagType) GetDfllrdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldDfllrdyMask) != 0
 }
 
-// SetDfllrdy DFLL Ready
-func (r *RegisterIntflagType) SetDfllrdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldDfllrdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldDfllrdyMask)
-	}
+// ClearDfllrdy DFLL Ready
+//
+// ClearDfllrdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDfllrdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldDfllrdyMask)
 }
 
 const (
@@ -932,13 +866,11 @@ func (r *RegisterIntflagType) GetDflloob() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldDflloobMask) != 0
 }
 
-// SetDflloob DFLL Out Of Bounds
-func (r *RegisterIntflagType) SetDflloob(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldDflloobMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldDflloobMask)
-	}
+// ClearDflloob DFLL Out Of Bounds
+//
+// ClearDflloob clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDflloob() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldDflloobMask)
 }
 
 const (
@@ -951,13 +883,11 @@ func (r *RegisterIntflagType) GetDflllckf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldDflllckfMask) != 0
 }
 
-// SetDflllckf DFLL Lock Fine
-func (r *RegisterIntflagType) SetDflllckf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldDflllckfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldDflllckfMask)
-	}
+// ClearDflllckf DFLL Lock Fine
+//
+// ClearDflllckf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDflllckf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldDflllckfMask)
 }
 
 const (
@@ -970,13 +900,11 @@ func (r *RegisterIntflagType) GetDflllckc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldDflllckcMask) != 0
 }
 
-// SetDflllckc DFLL Lock Coarse
-func (r *RegisterIntflagType) SetDflllckc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldDflllckcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldDflllckcMask)
-	}
+// ClearDflllckc DFLL Lock Coarse
+//
+// ClearDflllckc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDflllckc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldDflllckcMask)
 }
 
 const (
@@ -989,13 +917,11 @@ func (r *RegisterIntflagType) GetDfllrcs() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldDfllrcsMask) != 0
 }
 
-// SetDfllrcs DFLL Reference Clock Stopped
-func (r *RegisterIntflagType) SetDfllrcs(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldDfllrcsMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldDfllrcsMask)
-	}
+// ClearDfllrcs DFLL Reference Clock Stopped
+//
+// ClearDfllrcs clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDfllrcs() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldDfllrcsMask)
 }
 
 const (
@@ -1008,13 +934,11 @@ func (r *RegisterIntflagType) GetDpll0lckr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldDpll0lckrMask) != 0
 }
 
-// SetDpll0lckr DPLL0 Lock Rise
-func (r *RegisterIntflagType) SetDpll0lckr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldDpll0lckrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldDpll0lckrMask)
-	}
+// ClearDpll0lckr DPLL0 Lock Rise
+//
+// ClearDpll0lckr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDpll0lckr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldDpll0lckrMask)
 }
 
 const (
@@ -1027,13 +951,11 @@ func (r *RegisterIntflagType) GetDpll0lckf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldDpll0lckfMask) != 0
 }
 
-// SetDpll0lckf DPLL0 Lock Fall
-func (r *RegisterIntflagType) SetDpll0lckf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldDpll0lckfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldDpll0lckfMask)
-	}
+// ClearDpll0lckf DPLL0 Lock Fall
+//
+// ClearDpll0lckf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDpll0lckf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldDpll0lckfMask)
 }
 
 const (
@@ -1046,13 +968,11 @@ func (r *RegisterIntflagType) GetDpll0lto() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldDpll0ltoMask) != 0
 }
 
-// SetDpll0lto DPLL0 Lock Timeout
-func (r *RegisterIntflagType) SetDpll0lto(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldDpll0ltoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldDpll0ltoMask)
-	}
+// ClearDpll0lto DPLL0 Lock Timeout
+//
+// ClearDpll0lto clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDpll0lto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldDpll0ltoMask)
 }
 
 const (
@@ -1065,13 +985,11 @@ func (r *RegisterIntflagType) GetDpll0ldrto() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldDpll0ldrtoMask) != 0
 }
 
-// SetDpll0ldrto DPLL0 Loop Divider Ratio Update Complete
-func (r *RegisterIntflagType) SetDpll0ldrto(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldDpll0ldrtoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldDpll0ldrtoMask)
-	}
+// ClearDpll0ldrto DPLL0 Loop Divider Ratio Update Complete
+//
+// ClearDpll0ldrto clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDpll0ldrto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldDpll0ldrtoMask)
 }
 
 const (
@@ -1084,13 +1002,11 @@ func (r *RegisterIntflagType) GetDpll1lckr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldDpll1lckrMask) != 0
 }
 
-// SetDpll1lckr DPLL1 Lock Rise
-func (r *RegisterIntflagType) SetDpll1lckr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldDpll1lckrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldDpll1lckrMask)
-	}
+// ClearDpll1lckr DPLL1 Lock Rise
+//
+// ClearDpll1lckr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDpll1lckr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldDpll1lckrMask)
 }
 
 const (
@@ -1103,13 +1019,11 @@ func (r *RegisterIntflagType) GetDpll1lckf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldDpll1lckfMask) != 0
 }
 
-// SetDpll1lckf DPLL1 Lock Fall
-func (r *RegisterIntflagType) SetDpll1lckf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldDpll1lckfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldDpll1lckfMask)
-	}
+// ClearDpll1lckf DPLL1 Lock Fall
+//
+// ClearDpll1lckf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDpll1lckf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldDpll1lckfMask)
 }
 
 const (
@@ -1122,13 +1036,11 @@ func (r *RegisterIntflagType) GetDpll1lto() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldDpll1ltoMask) != 0
 }
 
-// SetDpll1lto DPLL1 Lock Timeout
-func (r *RegisterIntflagType) SetDpll1lto(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldDpll1ltoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldDpll1ltoMask)
-	}
+// ClearDpll1lto DPLL1 Lock Timeout
+//
+// ClearDpll1lto clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDpll1lto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldDpll1ltoMask)
 }
 
 const (
@@ -1141,13 +1053,11 @@ func (r *RegisterIntflagType) GetDpll1ldrto() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldDpll1ldrtoMask) != 0
 }
 
-// SetDpll1ldrto DPLL1 Loop Divider Ratio Update Complete
-func (r *RegisterIntflagType) SetDpll1ldrto(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldDpll1ldrtoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldDpll1ldrtoMask)
-	}
+// ClearDpll1ldrto DPLL1 Loop Divider Ratio Update Complete
+//
+// ClearDpll1ldrto clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDpll1ldrto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldDpll1ldrtoMask)
 }
 
 // RegisterStatusType Status

@@ -57,7 +57,7 @@ func quadspiHandler() {
 			volatile.StoreInt32(&state.index, int32(index))
 		}
 
-		fcr.SetCtcf(true)
+		fcr.ClearCtcf()
 
 		cr.SetFtie(false)
 		cr.SetTcie(false)
@@ -68,7 +68,7 @@ func quadspiHandler() {
 
 	// Errors.
 	if sr.GetTef() {
-		fcr.SetCtef(true)
+		fcr.ClearCtef()
 		state.lastError = ErrTransfer
 		cr.SetFtie(false)
 		cr.SetTcie(false)
@@ -80,7 +80,7 @@ func quadspiHandler() {
 
 	// Terminal flags.
 	if sr.GetTcf() {
-		fcr.SetCtcf(true)
+		fcr.ClearCtcf()
 		cr.SetFtie(false)
 		cr.SetTcie(false)
 		cr.SetTeie(false)
@@ -88,14 +88,14 @@ func quadspiHandler() {
 	}
 
 	if sr.GetSmf() {
-		fcr.SetCsmf(true)
+		fcr.ClearCsmf()
 		cr.SetSmie(false)
 		cr.SetTeie(false)
 		volatile.StoreInt32(&state.done, 1)
 	}
 
 	if sr.GetTof() {
-		fcr.SetCtof(true)
+		fcr.ClearCtof()
 		// Memory-mapped idle timeout — informational; nobody's waiting.
 	}
 }

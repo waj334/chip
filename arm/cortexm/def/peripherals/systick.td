@@ -10,7 +10,7 @@ def SYSTICKPeripheral : PeripheralType<"SYSTICK", "SysTick Timer"> {
       Field<"ENABLE", 0, 1, ReadWrite, "Enables the counter">,
       Field<"TICKINT", 1, 1, ReadWrite, "Enables SysTick exception request">,
       Field<"CLKSOURCE", 2, 1, ReadWrite, "Selects the SysTick timer clock source">,
-      Field<"COUNTFLAG", 16, 1, ReadWrite, "Returns 1 if timer counted to 0 since the last read of this register">,
+      Field<"COUNTFLAG", 16, 1, ReadClear, "Returns 1 if timer counted to 0 since the last read of this register">,
     ], "Controls and provides status date for the SysTick timer">,
     Register<"RVR", 0x4, 32, [
       Field<"RELOAD", 0, 24, ReadWrite, "Value to load into the SYST_CVR when the counter is enabled and when it reaches 0">,

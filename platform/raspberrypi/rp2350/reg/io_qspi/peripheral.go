@@ -2410,14 +2410,18 @@ func (r *RegisterIntrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrType) HasBits(mask uint32) bool {
@@ -2452,12 +2456,9 @@ func (r *RegisterIntrType) GetUsbphydpedgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldUsbphydpedgelowMask) != 0
 }
 
-func (r *RegisterIntrType) SetUsbphydpedgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldUsbphydpedgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldUsbphydpedgelowMask)
-	}
+// ClearUsbphydpedgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearUsbphydpedgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldUsbphydpedgelowMask)
 }
 
 const (
@@ -2469,12 +2470,9 @@ func (r *RegisterIntrType) GetUsbphydpedgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldUsbphydpedgehighMask) != 0
 }
 
-func (r *RegisterIntrType) SetUsbphydpedgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldUsbphydpedgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldUsbphydpedgehighMask)
-	}
+// ClearUsbphydpedgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearUsbphydpedgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldUsbphydpedgehighMask)
 }
 
 const (
@@ -2504,12 +2502,9 @@ func (r *RegisterIntrType) GetUsbphydmedgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldUsbphydmedgelowMask) != 0
 }
 
-func (r *RegisterIntrType) SetUsbphydmedgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldUsbphydmedgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldUsbphydmedgelowMask)
-	}
+// ClearUsbphydmedgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearUsbphydmedgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldUsbphydmedgelowMask)
 }
 
 const (
@@ -2521,12 +2516,9 @@ func (r *RegisterIntrType) GetUsbphydmedgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldUsbphydmedgehighMask) != 0
 }
 
-func (r *RegisterIntrType) SetUsbphydmedgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldUsbphydmedgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldUsbphydmedgehighMask)
-	}
+// ClearUsbphydmedgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearUsbphydmedgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldUsbphydmedgehighMask)
 }
 
 const (
@@ -2556,12 +2548,9 @@ func (r *RegisterIntrType) GetGpioqspisclkedgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldGpioqspisclkedgelowMask) != 0
 }
 
-func (r *RegisterIntrType) SetGpioqspisclkedgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldGpioqspisclkedgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldGpioqspisclkedgelowMask)
-	}
+// ClearGpioqspisclkedgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearGpioqspisclkedgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldGpioqspisclkedgelowMask)
 }
 
 const (
@@ -2573,12 +2562,9 @@ func (r *RegisterIntrType) GetGpioqspisclkedgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldGpioqspisclkedgehighMask) != 0
 }
 
-func (r *RegisterIntrType) SetGpioqspisclkedgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldGpioqspisclkedgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldGpioqspisclkedgehighMask)
-	}
+// ClearGpioqspisclkedgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearGpioqspisclkedgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldGpioqspisclkedgehighMask)
 }
 
 const (
@@ -2608,12 +2594,9 @@ func (r *RegisterIntrType) GetGpioqspissedgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldGpioqspissedgelowMask) != 0
 }
 
-func (r *RegisterIntrType) SetGpioqspissedgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldGpioqspissedgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldGpioqspissedgelowMask)
-	}
+// ClearGpioqspissedgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearGpioqspissedgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldGpioqspissedgelowMask)
 }
 
 const (
@@ -2625,12 +2608,9 @@ func (r *RegisterIntrType) GetGpioqspissedgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldGpioqspissedgehighMask) != 0
 }
 
-func (r *RegisterIntrType) SetGpioqspissedgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldGpioqspissedgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldGpioqspissedgehighMask)
-	}
+// ClearGpioqspissedgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearGpioqspissedgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldGpioqspissedgehighMask)
 }
 
 const (
@@ -2660,12 +2640,9 @@ func (r *RegisterIntrType) GetGpioqspisd0edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldGpioqspisd0edgelowMask) != 0
 }
 
-func (r *RegisterIntrType) SetGpioqspisd0edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldGpioqspisd0edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldGpioqspisd0edgelowMask)
-	}
+// ClearGpioqspisd0edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearGpioqspisd0edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldGpioqspisd0edgelowMask)
 }
 
 const (
@@ -2677,12 +2654,9 @@ func (r *RegisterIntrType) GetGpioqspisd0edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldGpioqspisd0edgehighMask) != 0
 }
 
-func (r *RegisterIntrType) SetGpioqspisd0edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldGpioqspisd0edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldGpioqspisd0edgehighMask)
-	}
+// ClearGpioqspisd0edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearGpioqspisd0edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldGpioqspisd0edgehighMask)
 }
 
 const (
@@ -2712,12 +2686,9 @@ func (r *RegisterIntrType) GetGpioqspisd1edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldGpioqspisd1edgelowMask) != 0
 }
 
-func (r *RegisterIntrType) SetGpioqspisd1edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldGpioqspisd1edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldGpioqspisd1edgelowMask)
-	}
+// ClearGpioqspisd1edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearGpioqspisd1edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldGpioqspisd1edgelowMask)
 }
 
 const (
@@ -2729,12 +2700,9 @@ func (r *RegisterIntrType) GetGpioqspisd1edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldGpioqspisd1edgehighMask) != 0
 }
 
-func (r *RegisterIntrType) SetGpioqspisd1edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldGpioqspisd1edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldGpioqspisd1edgehighMask)
-	}
+// ClearGpioqspisd1edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearGpioqspisd1edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldGpioqspisd1edgehighMask)
 }
 
 const (
@@ -2764,12 +2732,9 @@ func (r *RegisterIntrType) GetGpioqspisd2edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldGpioqspisd2edgelowMask) != 0
 }
 
-func (r *RegisterIntrType) SetGpioqspisd2edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldGpioqspisd2edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldGpioqspisd2edgelowMask)
-	}
+// ClearGpioqspisd2edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearGpioqspisd2edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldGpioqspisd2edgelowMask)
 }
 
 const (
@@ -2781,12 +2746,9 @@ func (r *RegisterIntrType) GetGpioqspisd2edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldGpioqspisd2edgehighMask) != 0
 }
 
-func (r *RegisterIntrType) SetGpioqspisd2edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldGpioqspisd2edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldGpioqspisd2edgehighMask)
-	}
+// ClearGpioqspisd2edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearGpioqspisd2edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldGpioqspisd2edgehighMask)
 }
 
 const (
@@ -2816,12 +2778,9 @@ func (r *RegisterIntrType) GetGpioqspisd3edgelow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldGpioqspisd3edgelowMask) != 0
 }
 
-func (r *RegisterIntrType) SetGpioqspisd3edgelow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldGpioqspisd3edgelowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldGpioqspisd3edgelowMask)
-	}
+// ClearGpioqspisd3edgelow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearGpioqspisd3edgelow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldGpioqspisd3edgelowMask)
 }
 
 const (
@@ -2833,12 +2792,9 @@ func (r *RegisterIntrType) GetGpioqspisd3edgehigh() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldGpioqspisd3edgehighMask) != 0
 }
 
-func (r *RegisterIntrType) SetGpioqspisd3edgehigh(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldGpioqspisd3edgehighMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldGpioqspisd3edgehighMask)
-	}
+// ClearGpioqspisd3edgehigh clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearGpioqspisd3edgehigh() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldGpioqspisd3edgehighMask)
 }
 
 // RegisterProc0inteType Interrupt Enable for proc0

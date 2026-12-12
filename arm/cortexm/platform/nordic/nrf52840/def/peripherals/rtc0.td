@@ -45,64 +45,64 @@ def RTC0Peripheral : PeripheralType<"RTC0", "Real time counter 0"> {
       ]>,
     ], "Description collection: Compare event on CC[n] match">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"TICK", 0, 1, ReadWrite, "Write '1' to enable interrupt for event TICK", [
+      Field<"TICK", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TICK", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"OVRFLW", 1, 1, ReadWrite, "Write '1' to enable interrupt for event OVRFLW", [
+      Field<"OVRFLW", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event OVRFLW", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"COMPARE0", 16, 1, ReadWrite, "Write '1' to enable interrupt for event COMPARE[0]", [
+      Field<"COMPARE0", 16, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event COMPARE[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"COMPARE1", 17, 1, ReadWrite, "Write '1' to enable interrupt for event COMPARE[1]", [
+      Field<"COMPARE1", 17, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event COMPARE[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"COMPARE2", 18, 1, ReadWrite, "Write '1' to enable interrupt for event COMPARE[2]", [
+      Field<"COMPARE2", 18, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event COMPARE[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"COMPARE3", 19, 1, ReadWrite, "Write '1' to enable interrupt for event COMPARE[3]", [
+      Field<"COMPARE3", 19, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event COMPARE[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"TICK", 0, 1, ReadWrite, "Write '1' to disable interrupt for event TICK", [
+      Field<"TICK", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TICK", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"OVRFLW", 1, 1, ReadWrite, "Write '1' to disable interrupt for event OVRFLW", [
+      Field<"OVRFLW", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event OVRFLW", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"COMPARE0", 16, 1, ReadWrite, "Write '1' to disable interrupt for event COMPARE[0]", [
+      Field<"COMPARE0", 16, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event COMPARE[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"COMPARE1", 17, 1, ReadWrite, "Write '1' to disable interrupt for event COMPARE[1]", [
+      Field<"COMPARE1", 17, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event COMPARE[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"COMPARE2", 18, 1, ReadWrite, "Write '1' to disable interrupt for event COMPARE[2]", [
+      Field<"COMPARE2", 18, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event COMPARE[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"COMPARE3", 19, 1, ReadWrite, "Write '1' to disable interrupt for event COMPARE[3]", [
+      Field<"COMPARE3", 19, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event COMPARE[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
@@ -135,64 +135,64 @@ def RTC0Peripheral : PeripheralType<"RTC0", "Real time counter 0"> {
       ]>,
     ], "Enable or disable event routing">,
     Register<"EVTENSET", 0x344, 32, [
-      Field<"TICK", 0, 1, ReadWrite, "Write '1' to enable event routing for event TICK", [
+      Field<"TICK", 0, 1, ReadWriteOneToSet, "Write '1' to enable event routing for event TICK", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"OVRFLW", 1, 1, ReadWrite, "Write '1' to enable event routing for event OVRFLW", [
+      Field<"OVRFLW", 1, 1, ReadWriteOneToSet, "Write '1' to enable event routing for event OVRFLW", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"COMPARE0", 16, 1, ReadWrite, "Write '1' to enable event routing for event COMPARE[0]", [
+      Field<"COMPARE0", 16, 1, ReadWriteOneToSet, "Write '1' to enable event routing for event COMPARE[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"COMPARE1", 17, 1, ReadWrite, "Write '1' to enable event routing for event COMPARE[1]", [
+      Field<"COMPARE1", 17, 1, ReadWriteOneToSet, "Write '1' to enable event routing for event COMPARE[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"COMPARE2", 18, 1, ReadWrite, "Write '1' to enable event routing for event COMPARE[2]", [
+      Field<"COMPARE2", 18, 1, ReadWriteOneToSet, "Write '1' to enable event routing for event COMPARE[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"COMPARE3", 19, 1, ReadWrite, "Write '1' to enable event routing for event COMPARE[3]", [
+      Field<"COMPARE3", 19, 1, ReadWriteOneToSet, "Write '1' to enable event routing for event COMPARE[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable event routing">,
     Register<"EVTENCLR", 0x348, 32, [
-      Field<"TICK", 0, 1, ReadWrite, "Write '1' to disable event routing for event TICK", [
+      Field<"TICK", 0, 1, ReadWriteOneToClear, "Write '1' to disable event routing for event TICK", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"OVRFLW", 1, 1, ReadWrite, "Write '1' to disable event routing for event OVRFLW", [
+      Field<"OVRFLW", 1, 1, ReadWriteOneToClear, "Write '1' to disable event routing for event OVRFLW", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"COMPARE0", 16, 1, ReadWrite, "Write '1' to disable event routing for event COMPARE[0]", [
+      Field<"COMPARE0", 16, 1, ReadWriteOneToClear, "Write '1' to disable event routing for event COMPARE[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"COMPARE1", 17, 1, ReadWrite, "Write '1' to disable event routing for event COMPARE[1]", [
+      Field<"COMPARE1", 17, 1, ReadWriteOneToClear, "Write '1' to disable event routing for event COMPARE[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"COMPARE2", 18, 1, ReadWrite, "Write '1' to disable event routing for event COMPARE[2]", [
+      Field<"COMPARE2", 18, 1, ReadWriteOneToClear, "Write '1' to disable event routing for event COMPARE[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"COMPARE3", 19, 1, ReadWrite, "Write '1' to disable event routing for event COMPARE[3]", [
+      Field<"COMPARE3", 19, 1, ReadWriteOneToClear, "Write '1' to disable event routing for event COMPARE[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

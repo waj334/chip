@@ -23,7 +23,7 @@ def HASHPeripheral : PeripheralType<"HASH", "Hash processor"> {
     ], "data input register">,
     Register<"STR", 0x8, 32, [
       Field<"NBLW", 0, 5, ReadWrite, "Number of valid bits in the last word of the message">,
-      Field<"DCAL", 8, 1, Write, "Digest calculation">,
+      Field<"DCAL", 8, 1, WriteOneToSet, "Digest calculation">,
     ], "start register">,
     Register<"HR0", 0xc, 32, [
       Field<"H0", 0, 32, ReadWrite, "H0">,
@@ -45,8 +45,8 @@ def HASHPeripheral : PeripheralType<"HASH", "Hash processor"> {
       Field<"DCIE", 1, 1, ReadWrite, "Digest calculation completion interrupt enable">,
     ], "interrupt enable register">,
     Register<"SR", 0x24, 32, [
-      Field<"DINIS", 0, 1, ReadWrite, "Data input interrupt status">,
-      Field<"DCIS", 1, 1, ReadWrite, "Digest calculation completion interrupt status">,
+      Field<"DINIS", 0, 1, ReadWriteZeroToClear, "Data input interrupt status">,
+      Field<"DCIS", 1, 1, ReadWriteZeroToClear, "Digest calculation completion interrupt status">,
       Field<"DMAS", 2, 1, Read, "DMA Status">,
       Field<"BUSY", 3, 1, Read, "Busy bit">,
     ], "status register">,

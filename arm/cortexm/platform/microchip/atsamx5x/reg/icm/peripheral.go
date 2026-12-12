@@ -249,14 +249,18 @@ func (r *RegisterCtrlType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrlType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrlType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCtrlType) HasBits(mask uint32) bool {
@@ -272,9 +276,9 @@ const (
 // SetEnable ICM Enable
 func (r *RegisterCtrlType) SetEnable(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), RegisterCtrlFieldEnableMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -286,9 +290,9 @@ const (
 // SetDisable ICM Disable Register
 func (r *RegisterCtrlType) SetDisable(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldDisableMask)
+		volatile.StoreUint32((*uint32)(r), RegisterCtrlFieldDisableMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldDisableMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -298,12 +302,10 @@ const (
 )
 
 // SetSwrst Software Reset
-func (r *RegisterCtrlType) SetSwrst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldSwrstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldSwrstMask)
-	}
+//
+// SetSwrst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlType) SetSwrst() {
+	volatile.StoreUint32((*uint32)(r), RegisterCtrlFieldSwrstMask)
 }
 
 const (
@@ -313,7 +315,7 @@ const (
 
 // SetRehash Recompute Internal Hash
 func (r *RegisterCtrlType) SetRehash(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldRehashMask)|(uint32(value)<<RegisterCtrlFieldRehashShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterCtrlFieldRehashShift))
 }
 
 const (
@@ -323,7 +325,7 @@ const (
 
 // SetRmdis Region Monitoring Disable
 func (r *RegisterCtrlType) SetRmdis(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldRmdisMask)|(uint32(value)<<RegisterCtrlFieldRmdisShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterCtrlFieldRmdisShift))
 }
 
 const (
@@ -333,7 +335,7 @@ const (
 
 // SetRmen Region Monitoring Enable
 func (r *RegisterCtrlType) SetRmen(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldRmenMask)|(uint32(value)<<RegisterCtrlFieldRmenShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterCtrlFieldRmenShift))
 }
 
 // RegisterSrType Status

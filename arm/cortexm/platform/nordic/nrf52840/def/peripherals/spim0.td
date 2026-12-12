@@ -161,54 +161,54 @@ def SPIM0Peripheral : PeripheralType<"SPIM0", "Serial Peripheral Interface Maste
       ]>,
     ], "Shortcuts between local events and tasks">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"STOPPED", 1, 1, ReadWrite, "Write '1' to enable interrupt for event STOPPED", [
+      Field<"STOPPED", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event STOPPED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDRX", 4, 1, ReadWrite, "Write '1' to enable interrupt for event ENDRX", [
+      Field<"ENDRX", 4, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDRX", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"END", 6, 1, ReadWrite, "Write '1' to enable interrupt for event END", [
+      Field<"END", 6, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event END", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDTX", 8, 1, ReadWrite, "Write '1' to enable interrupt for event ENDTX", [
+      Field<"ENDTX", 8, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDTX", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"STARTED", 19, 1, ReadWrite, "Write '1' to enable interrupt for event STARTED", [
+      Field<"STARTED", 19, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event STARTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"STOPPED", 1, 1, ReadWrite, "Write '1' to disable interrupt for event STOPPED", [
+      Field<"STOPPED", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event STOPPED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDRX", 4, 1, ReadWrite, "Write '1' to disable interrupt for event ENDRX", [
+      Field<"ENDRX", 4, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDRX", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"END", 6, 1, ReadWrite, "Write '1' to disable interrupt for event END", [
+      Field<"END", 6, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event END", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDTX", 8, 1, ReadWrite, "Write '1' to disable interrupt for event ENDTX", [
+      Field<"ENDTX", 8, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDTX", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"STARTED", 19, 1, ReadWrite, "Write '1' to disable interrupt for event STARTED", [
+      Field<"STARTED", 19, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event STARTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

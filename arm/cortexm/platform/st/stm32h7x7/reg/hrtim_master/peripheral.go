@@ -559,14 +559,18 @@ func (r *RegisterMicrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMicrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMicrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMicrType) HasBits(mask uint32) bool {
@@ -579,18 +583,11 @@ const (
 	RegisterMicrFieldMcmp1cMask  = 0x1
 )
 
-// GetMcmp1c Master Compare 1 Interrupt flag clear
-func (r *RegisterMicrType) GetMcmp1c() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMicrFieldMcmp1cMask) != 0
-}
-
-// SetMcmp1c Master Compare 1 Interrupt flag clear
-func (r *RegisterMicrType) SetMcmp1c(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMicrFieldMcmp1cMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMicrFieldMcmp1cMask)
-	}
+// ClearMcmp1c Master Compare 1 Interrupt flag clear
+//
+// ClearMcmp1c clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMicrType) ClearMcmp1c() {
+	volatile.StoreUint32((*uint32)(r), RegisterMicrFieldMcmp1cMask)
 }
 
 const (
@@ -598,18 +595,11 @@ const (
 	RegisterMicrFieldMcmp2cMask  = 0x2
 )
 
-// GetMcmp2c Master Compare 2 Interrupt flag clear
-func (r *RegisterMicrType) GetMcmp2c() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMicrFieldMcmp2cMask) != 0
-}
-
-// SetMcmp2c Master Compare 2 Interrupt flag clear
-func (r *RegisterMicrType) SetMcmp2c(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMicrFieldMcmp2cMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMicrFieldMcmp2cMask)
-	}
+// ClearMcmp2c Master Compare 2 Interrupt flag clear
+//
+// ClearMcmp2c clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMicrType) ClearMcmp2c() {
+	volatile.StoreUint32((*uint32)(r), RegisterMicrFieldMcmp2cMask)
 }
 
 const (
@@ -617,18 +607,11 @@ const (
 	RegisterMicrFieldMcmp3cMask  = 0x4
 )
 
-// GetMcmp3c Master Compare 3 Interrupt flag clear
-func (r *RegisterMicrType) GetMcmp3c() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMicrFieldMcmp3cMask) != 0
-}
-
-// SetMcmp3c Master Compare 3 Interrupt flag clear
-func (r *RegisterMicrType) SetMcmp3c(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMicrFieldMcmp3cMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMicrFieldMcmp3cMask)
-	}
+// ClearMcmp3c Master Compare 3 Interrupt flag clear
+//
+// ClearMcmp3c clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMicrType) ClearMcmp3c() {
+	volatile.StoreUint32((*uint32)(r), RegisterMicrFieldMcmp3cMask)
 }
 
 const (
@@ -636,18 +619,11 @@ const (
 	RegisterMicrFieldMcmp4cMask  = 0x8
 )
 
-// GetMcmp4c Master Compare 4 Interrupt flag clear
-func (r *RegisterMicrType) GetMcmp4c() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMicrFieldMcmp4cMask) != 0
-}
-
-// SetMcmp4c Master Compare 4 Interrupt flag clear
-func (r *RegisterMicrType) SetMcmp4c(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMicrFieldMcmp4cMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMicrFieldMcmp4cMask)
-	}
+// ClearMcmp4c Master Compare 4 Interrupt flag clear
+//
+// ClearMcmp4c clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMicrType) ClearMcmp4c() {
+	volatile.StoreUint32((*uint32)(r), RegisterMicrFieldMcmp4cMask)
 }
 
 const (
@@ -655,18 +631,11 @@ const (
 	RegisterMicrFieldMrepcMask  = 0x10
 )
 
-// GetMrepc Repetition Interrupt flag clear
-func (r *RegisterMicrType) GetMrepc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMicrFieldMrepcMask) != 0
-}
-
-// SetMrepc Repetition Interrupt flag clear
-func (r *RegisterMicrType) SetMrepc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMicrFieldMrepcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMicrFieldMrepcMask)
-	}
+// ClearMrepc Repetition Interrupt flag clear
+//
+// ClearMrepc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMicrType) ClearMrepc() {
+	volatile.StoreUint32((*uint32)(r), RegisterMicrFieldMrepcMask)
 }
 
 const (
@@ -674,18 +643,11 @@ const (
 	RegisterMicrFieldSynccMask  = 0x20
 )
 
-// GetSyncc Sync Input Interrupt flag clear
-func (r *RegisterMicrType) GetSyncc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMicrFieldSynccMask) != 0
-}
-
-// SetSyncc Sync Input Interrupt flag clear
-func (r *RegisterMicrType) SetSyncc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMicrFieldSynccMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMicrFieldSynccMask)
-	}
+// ClearSyncc Sync Input Interrupt flag clear
+//
+// ClearSyncc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMicrType) ClearSyncc() {
+	volatile.StoreUint32((*uint32)(r), RegisterMicrFieldSynccMask)
 }
 
 const (
@@ -693,18 +655,11 @@ const (
 	RegisterMicrFieldMupdcMask  = 0x40
 )
 
-// GetMupdc Master update Interrupt flag clear
-func (r *RegisterMicrType) GetMupdc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterMicrFieldMupdcMask) != 0
-}
-
-// SetMupdc Master update Interrupt flag clear
-func (r *RegisterMicrType) SetMupdc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterMicrFieldMupdcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterMicrFieldMupdcMask)
-	}
+// ClearMupdc Master update Interrupt flag clear
+//
+// ClearMupdc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterMicrType) ClearMupdc() {
+	volatile.StoreUint32((*uint32)(r), RegisterMicrFieldMupdcMask)
 }
 
 // RegisterMdier4Type MDIER4

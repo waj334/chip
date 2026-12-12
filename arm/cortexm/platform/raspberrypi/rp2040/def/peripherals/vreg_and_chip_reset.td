@@ -20,7 +20,7 @@ def VREG_AND_CHIP_RESETPeripheral : PeripheralType<"VREG_AND_CHIP_RESET", "contr
       Field<"HAD_POR", 8, 1, Read, "Last reset was from the power-on reset or brown-out detection blocks">,
       Field<"HAD_RUN", 16, 1, Read, "Last reset was from the RUN pin">,
       Field<"HAD_PSM_RESTART", 20, 1, Read, "Last reset was from the debug port">,
-      Field<"PSM_RESTART_FLAG", 24, 1, ReadWrite, "This is set by psm_restart from the debugger. Its purpose is to branch bootcode to a safe mode when the debugger has issued a psm_restart in order to recover from a boot lock-up. In the safe mode the debugger can repair the boot code, clear this flag then reboot the processor.">,
+      Field<"PSM_RESTART_FLAG", 24, 1, ReadWriteOneToClear, "This is set by psm_restart from the debugger. Its purpose is to branch bootcode to a safe mode when the debugger has issued a psm_restart in order to recover from a boot lock-up. In the safe mode the debugger can repair the boot code, clear this flag then reboot the processor.">,
     ], "Chip reset control and status">,
   ];
 }

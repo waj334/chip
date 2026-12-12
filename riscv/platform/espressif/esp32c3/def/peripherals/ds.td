@@ -19,13 +19,13 @@ def DSPeripheral : PeripheralType<"DS", "Digital Signature"> {
     RepeatingRegister<"Z_MEM", 128, 0xa00, 32, [
     ], "memory that stores Z">,
     Register<"SET_START", 0xe00, 32, [
-      Field<"SET_START", 0, 1, Write, "set this bit to start DS operation.">,
+      Field<"SET_START", 0, 1, WriteOneToSet, "set this bit to start DS operation.">,
     ], "DS start control register">,
     Register<"SET_CONTINUE", 0xe04, 32, [
-      Field<"SET_CONTINUE", 0, 1, Write, "set this bit to continue DS operation.">,
+      Field<"SET_CONTINUE", 0, 1, WriteOneToSet, "set this bit to continue DS operation.">,
     ], "DS continue control register">,
     Register<"SET_FINISH", 0xe08, 32, [
-      Field<"SET_FINISH", 0, 1, Write, "Set this bit to finish DS process.">,
+      Field<"SET_FINISH", 0, 1, WriteOneToSet, "Set this bit to finish DS process.">,
     ], "DS finish control register">,
     Register<"QUERY_BUSY", 0xe0c, 32, [
       Field<"QUERY_BUSY", 0, 1, Read, "digital signature state. 1'b0: idle, 1'b1: busy">,

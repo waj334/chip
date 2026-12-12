@@ -36,14 +36,18 @@ func (r *RegisterIntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint32) bool {
@@ -61,13 +65,11 @@ func (r *RegisterIntenclrType) GetXosc32krdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldXosc32krdyMask) != 0
 }
 
-// SetXosc32krdy XOSC32K Ready Interrupt Enable
-func (r *RegisterIntenclrType) SetXosc32krdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldXosc32krdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldXosc32krdyMask)
-	}
+// ClearXosc32krdy XOSC32K Ready Interrupt Enable
+//
+// ClearXosc32krdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearXosc32krdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldXosc32krdyMask)
 }
 
 const (
@@ -80,13 +82,11 @@ func (r *RegisterIntenclrType) GetXosc32kfail() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldXosc32kfailMask) != 0
 }
 
-// SetXosc32kfail XOSC32K Clock Failure Detector Interrupt Enable
-func (r *RegisterIntenclrType) SetXosc32kfail(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldXosc32kfailMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldXosc32kfailMask)
-	}
+// ClearXosc32kfail XOSC32K Clock Failure Detector Interrupt Enable
+//
+// ClearXosc32kfail clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearXosc32kfail() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldXosc32kfailMask)
 }
 
 // RegisterIntensetType Interrupt Enable Set
@@ -100,14 +100,18 @@ func (r *RegisterIntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint32) bool {
@@ -126,12 +130,10 @@ func (r *RegisterIntensetType) GetXosc32krdy() bool {
 }
 
 // SetXosc32krdy XOSC32K Ready Interrupt Enable
-func (r *RegisterIntensetType) SetXosc32krdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldXosc32krdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldXosc32krdyMask)
-	}
+//
+// SetXosc32krdy sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetXosc32krdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldXosc32krdyMask)
 }
 
 const (
@@ -145,12 +147,10 @@ func (r *RegisterIntensetType) GetXosc32kfail() bool {
 }
 
 // SetXosc32kfail XOSC32K Clock Failure Detector Interrupt Enable
-func (r *RegisterIntensetType) SetXosc32kfail(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldXosc32kfailMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldXosc32kfailMask)
-	}
+//
+// SetXosc32kfail sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetXosc32kfail() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldXosc32kfailMask)
 }
 
 // RegisterIntflagType Interrupt Flag Status and Clear
@@ -164,14 +164,18 @@ func (r *RegisterIntflagType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntflagType) HasBits(mask uint32) bool {
@@ -189,13 +193,11 @@ func (r *RegisterIntflagType) GetXosc32krdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldXosc32krdyMask) != 0
 }
 
-// SetXosc32krdy XOSC32K Ready
-func (r *RegisterIntflagType) SetXosc32krdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldXosc32krdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldXosc32krdyMask)
-	}
+// ClearXosc32krdy XOSC32K Ready
+//
+// ClearXosc32krdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearXosc32krdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldXosc32krdyMask)
 }
 
 const (
@@ -208,13 +210,11 @@ func (r *RegisterIntflagType) GetXosc32kfail() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldXosc32kfailMask) != 0
 }
 
-// SetXosc32kfail XOSC32K Clock Failure Detector
-func (r *RegisterIntflagType) SetXosc32kfail(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagFieldXosc32kfailMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldXosc32kfailMask)
-	}
+// ClearXosc32kfail XOSC32K Clock Failure Detector
+//
+// ClearXosc32kfail clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearXosc32kfail() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagFieldXosc32kfailMask)
 }
 
 // RegisterStatusType Power and Clocks Status

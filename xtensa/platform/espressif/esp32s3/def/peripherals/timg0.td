@@ -8,7 +8,7 @@ def TIMG0Peripheral : PeripheralType<"TIMG0", "Timer Group 0"> {
   let registers = [
     RepeatingRegister<"TCONFIG", 2, 0x0, 32, [
       Field<"USE_XTAL", 9, 1, ReadWrite, "1: Use XTAL_CLK as the source clock of timer group. 0: Use APB_CLK as the source clock of timer group.">,
-      Field<"ALARM_EN", 10, 1, ReadWrite, "When set, the alarm is enabled. This bit is automatically cleared once an alarm occurs.">,
+      Field<"ALARM_EN", 10, 1, ReadWriteOneToSet, "When set, the alarm is enabled. This bit is automatically cleared once an alarm occurs.">,
       Field<"DIVIDER", 13, 16, ReadWrite, "Timer %s clock (T%s_clk) prescaler value.">,
       Field<"AUTORELOAD", 29, 1, ReadWrite, "When set, timer %s auto-reload at alarm is enabled.">,
       Field<"INCREASE", 30, 1, ReadWrite, "When set, the timer %s time-base counter will increment every clock tick. When cleared, the timer %s time-base counter will decrement.">,
@@ -21,7 +21,7 @@ def TIMG0Peripheral : PeripheralType<"TIMG0", "Timer Group 0"> {
       Field<"HI", 0, 22, Read, "After writing to TIMG_T%sUPDATE_REG, the high 22 bits of the time-base counter of timer %s can be read here.">,
     ], "Timer %s current value, high 22 bits">,
     RepeatingRegister<"TUPDATE", 2, 0xc, 32, [
-      Field<"UPDATE", 31, 1, ReadWrite, "After writing 0 or 1 to TIMG_T%sUPDATE_REG, the counter value is latched.">,
+      Field<"UPDATE", 31, 1, ReadWriteOneToSet, "After writing 0 or 1 to TIMG_T%sUPDATE_REG, the counter value is latched.">,
     ], "Write to copy current timer value to TIMGn_T%s_(LO/HI)_REG">,
     RepeatingRegister<"TALARMLO", 2, 0x10, 32, [
       Field<"ALARM_LO", 0, 32, ReadWrite, "Timer %s alarm trigger time-base counter value, low 32 bits.">,
@@ -36,7 +36,7 @@ def TIMG0Peripheral : PeripheralType<"TIMG0", "Timer Group 0"> {
       Field<"LOAD_HI", 0, 22, ReadWrite, "High 22 bits of the value that a reload will load onto timer %s time-base counter.">,
     ], "Timer %s reload value, high 22 bits">,
     RepeatingRegister<"TLOAD", 2, 0x20, 32, [
-      Field<"LOAD", 0, 32, Write, "Write any value to trigger a timer %s time-base counter reload.">,
+      Field<"LOAD", 0, 32, WriteOneToSet, "Write any value to trigger a timer %s time-base counter reload.">,
     ], "Write to reload timer from TIMG_T%s_(LOADLOLOADHI)_REG">,
     Register<"WDTCONFIG0", 0x48, 32, [
       Field<"WDT_APPCPU_RESET_EN", 12, 1, ReadWrite, "Reserved">,
@@ -66,7 +66,7 @@ def TIMG0Peripheral : PeripheralType<"TIMG0", "Timer Group 0"> {
       Field<"WDT_STG3_HOLD", 0, 32, ReadWrite, "Stage 3 timeout value, in MWDT clock cycles.">,
     ], "Watchdog timer stage 3 timeout value">,
     Register<"WDTFEED", 0x60, 32, [
-      Field<"WDT_FEED", 0, 32, Write, "Write any value to feed the MWDT. (WO)">,
+      Field<"WDT_FEED", 0, 32, WriteOneToSet, "Write any value to feed the MWDT. (WO)">,
     ], "Write to feed the watchdog timer">,
     Register<"WDTWPROTECT", 0x64, 32, [
       Field<"WDT_WKEY", 0, 32, ReadWrite, "If the register contains a different value than its reset value, write protection is enabled.">,
@@ -88,9 +88,9 @@ def TIMG0Peripheral : PeripheralType<"TIMG0", "Timer Group 0"> {
       Field<"WDT_INT_ENA", 2, 1, ReadWrite, "The interrupt enable bit for the TIMG_WDT_INT interrupt.">,
     ], "Interrupt enable bits">,
     Register<"INT_RAW_TIMERS", 0x74, 32, [
-      Field<"T0_INT_RAW", 0, 1, ReadWrite, "The raw interrupt status bit for the TIMG_T0_INT interrupt.">,
-      Field<"T1_INT_RAW", 1, 1, ReadWrite, "The raw interrupt status bit for the TIMG_T1_INT interrupt.">,
-      Field<"WDT_INT_RAW", 2, 1, ReadWrite, "The raw interrupt status bit for the TIMG_WDT_INT interrupt.">,
+      Field<"T0_INT_RAW", 0, 1, ReadWriteOneToClear, "The raw interrupt status bit for the TIMG_T0_INT interrupt.">,
+      Field<"T1_INT_RAW", 1, 1, ReadWriteOneToClear, "The raw interrupt status bit for the TIMG_T1_INT interrupt.">,
+      Field<"WDT_INT_RAW", 2, 1, ReadWriteOneToClear, "The raw interrupt status bit for the TIMG_WDT_INT interrupt.">,
     ], "Raw interrupt status">,
     Register<"INT_ST_TIMERS", 0x78, 32, [
       Field<"T0_INT_ST", 0, 1, Read, "The masked interrupt status bit for the TIMG_T0_INT interrupt.">,
@@ -98,9 +98,9 @@ def TIMG0Peripheral : PeripheralType<"TIMG0", "Timer Group 0"> {
       Field<"WDT_INT_ST", 2, 1, Read, "The masked interrupt status bit for the TIMG_WDT_INT interrupt.">,
     ], "Masked interrupt status">,
     Register<"INT_CLR_TIMERS", 0x7c, 32, [
-      Field<"T0_INT_CLR", 0, 1, Write, "Set this bit to clear the TIMG_T0_INT interrupt.">,
-      Field<"T1_INT_CLR", 1, 1, Write, "Set this bit to clear the TIMG_T1_INT interrupt.">,
-      Field<"WDT_INT_CLR", 2, 1, Write, "Set this bit to clear the TIMG_WDT_INT interrupt.">,
+      Field<"T0_INT_CLR", 0, 1, WriteOneToClear, "Set this bit to clear the TIMG_T0_INT interrupt.">,
+      Field<"T1_INT_CLR", 1, 1, WriteOneToClear, "Set this bit to clear the TIMG_T1_INT interrupt.">,
+      Field<"WDT_INT_CLR", 2, 1, WriteOneToClear, "Set this bit to clear the TIMG_WDT_INT interrupt.">,
     ], "Interrupt clear bits">,
     Register<"RTCCALICFG2", 0x80, 32, [
       Field<"RTC_CALI_TIMEOUT", 0, 1, Read, "RTC calibration timeout indicator">,

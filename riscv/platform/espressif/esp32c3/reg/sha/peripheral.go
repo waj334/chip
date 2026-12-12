@@ -313,14 +313,18 @@ func (r *RegisterDmastartType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDmastartType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDmastartType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDmastartType) HasBits(mask uint32) bool {
@@ -334,12 +338,10 @@ const (
 )
 
 // SetDmastart Start dma-sha.
-func (r *RegisterDmastartType) SetDmastart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmastartFieldDmastartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmastartFieldDmastartMask)
-	}
+//
+// SetDmastart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmastartType) SetDmastart() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmastartFieldDmastartMask)
 }
 
 // RegisterDmacontinueType DMA configuration register 2.
@@ -353,14 +355,18 @@ func (r *RegisterDmacontinueType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDmacontinueType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDmacontinueType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDmacontinueType) HasBits(mask uint32) bool {
@@ -374,12 +380,10 @@ const (
 )
 
 // SetDmacontinue Continue dma-sha.
-func (r *RegisterDmacontinueType) SetDmacontinue(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacontinueFieldDmacontinueMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacontinueFieldDmacontinueMask)
-	}
+//
+// SetDmacontinue sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacontinueType) SetDmacontinue() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacontinueFieldDmacontinueMask)
 }
 
 // RegisterClearirqType Interrupt clear register.
@@ -393,14 +397,18 @@ func (r *RegisterClearirqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterClearirqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterClearirqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterClearirqType) HasBits(mask uint32) bool {
@@ -413,13 +421,11 @@ const (
 	RegisterClearirqFieldClearinterruptMask  = 0x1
 )
 
-// SetClearinterrupt Clear sha interrupt.
-func (r *RegisterClearirqType) SetClearinterrupt(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterClearirqFieldClearinterruptMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterClearirqFieldClearinterruptMask)
-	}
+// ClearClearinterrupt Clear sha interrupt.
+//
+// ClearClearinterrupt clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterClearirqType) ClearClearinterrupt() {
+	volatile.StoreUint32((*uint32)(r), RegisterClearirqFieldClearinterruptMask)
 }
 
 // RegisterIrqenaType Interrupt enable register.

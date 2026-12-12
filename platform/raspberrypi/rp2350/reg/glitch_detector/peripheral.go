@@ -333,14 +333,18 @@ func (r *RegisterTrigstatusType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTrigstatusType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTrigstatusType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterTrigstatusType) HasBits(mask uint32) bool {
@@ -357,12 +361,9 @@ func (r *RegisterTrigstatusType) GetDet0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterTrigstatusFieldDet0Mask) != 0
 }
 
-func (r *RegisterTrigstatusType) SetDet0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTrigstatusFieldDet0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTrigstatusFieldDet0Mask)
-	}
+// ClearDet0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTrigstatusType) ClearDet0() {
+	volatile.StoreUint32((*uint32)(r), RegisterTrigstatusFieldDet0Mask)
 }
 
 const (
@@ -374,12 +375,9 @@ func (r *RegisterTrigstatusType) GetDet1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterTrigstatusFieldDet1Mask) != 0
 }
 
-func (r *RegisterTrigstatusType) SetDet1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTrigstatusFieldDet1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTrigstatusFieldDet1Mask)
-	}
+// ClearDet1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTrigstatusType) ClearDet1() {
+	volatile.StoreUint32((*uint32)(r), RegisterTrigstatusFieldDet1Mask)
 }
 
 const (
@@ -391,12 +389,9 @@ func (r *RegisterTrigstatusType) GetDet2() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterTrigstatusFieldDet2Mask) != 0
 }
 
-func (r *RegisterTrigstatusType) SetDet2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTrigstatusFieldDet2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTrigstatusFieldDet2Mask)
-	}
+// ClearDet2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTrigstatusType) ClearDet2() {
+	volatile.StoreUint32((*uint32)(r), RegisterTrigstatusFieldDet2Mask)
 }
 
 const (
@@ -408,12 +403,9 @@ func (r *RegisterTrigstatusType) GetDet3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterTrigstatusFieldDet3Mask) != 0
 }
 
-func (r *RegisterTrigstatusType) SetDet3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTrigstatusFieldDet3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTrigstatusFieldDet3Mask)
-	}
+// ClearDet3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTrigstatusType) ClearDet3() {
+	volatile.StoreUint32((*uint32)(r), RegisterTrigstatusFieldDet3Mask)
 }
 
 // RegisterTrigforceType Simulate the firing of one or more detectors. Writing ones to this register will set the matching bits in STATUS_TRIG. If the glitch detectors are currently armed, writing ones will also immediately reset the switched core power domain, and set the reset reason latches in POWMAN_CHIP_RESET to indicate a glitch detector resets. This register is Secure read/write only.
@@ -427,14 +419,18 @@ func (r *RegisterTrigforceType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTrigforceType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTrigforceType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterTrigforceType) HasBits(mask uint32) bool {
@@ -451,6 +447,7 @@ func (r *RegisterTrigforceType) GetTrigforce() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterTrigforceFieldTrigforceMask) >> RegisterTrigforceFieldTrigforceShift)
 }
 
-func (r *RegisterTrigforceType) SetTrigforce(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTrigforceFieldTrigforceMask)|(uint32(value)<<RegisterTrigforceFieldTrigforceShift))
+// ClearTrigforce clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterTrigforceType) ClearTrigforce(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterTrigforceFieldTrigforceShift) & RegisterTrigforceFieldTrigforceMask))
 }

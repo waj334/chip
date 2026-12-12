@@ -330,7 +330,7 @@ def HSEMPeripheral : PeripheralType<"HSEM", "HSEM"> {
       Field<"ISE", 0, 32, ReadWrite, "Interrupt semaphore x enable bit">,
     ], "HSEM Interrupt enable register">,
     Register<"HSEM_C1ICR", 0x104, 32, [
-      Field<"ISC", 0, 32, ReadWrite, "Interrupt semaphore x clear bit">,
+      Field<"ISC", 0, 32, WriteOneToClear, "Interrupt semaphore x clear bit">,
     ], "HSEM Interrupt clear register">,
     Register<"HSEM_C1ISR", 0x108, 32, [
       Field<"ISF", 0, 32, ReadWrite, "Interrupt semaphore x status bit before enable (mask)">,
@@ -342,7 +342,7 @@ def HSEMPeripheral : PeripheralType<"HSEM", "HSEM"> {
       Field<"ISE", 0, 32, ReadWrite, "Interrupt semaphore x enable bit">,
     ], "HSEM Interrupt enable register">,
     Register<"HSEM_C2ICR", 0x114, 32, [
-      Field<"ISC", 0, 32, ReadWrite, "Interrupt semaphore x clear bit">,
+      Field<"ISC", 0, 32, WriteOneToClear, "Interrupt semaphore x clear bit">,
     ], "HSEM Interrupt clear register">,
     Register<"HSEM_C2ISR", 0x118, 32, [
       Field<"ISF", 0, 32, ReadWrite, "Interrupt semaphore x status bit before enable (mask)">,

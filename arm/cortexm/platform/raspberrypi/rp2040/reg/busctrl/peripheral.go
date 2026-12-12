@@ -173,14 +173,18 @@ func (r *RegisterPerfctr0Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterPerfctr0Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterPerfctr0Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterPerfctr0Type) HasBits(mask uint32) bool {
@@ -198,9 +202,11 @@ func (r *RegisterPerfctr0Type) GetPerfctr0() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterPerfctr0FieldPerfctr0Mask) >> RegisterPerfctr0FieldPerfctr0Shift)
 }
 
-// SetPerfctr0 Busfabric saturating performance counter 0 Count some event signal from the busfabric arbiters. Write any value to clear. Select an event to count using PERFSEL0
-func (r *RegisterPerfctr0Type) SetPerfctr0(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterPerfctr0FieldPerfctr0Mask)|(uint32(value)<<RegisterPerfctr0FieldPerfctr0Shift))
+// ClearPerfctr0 Busfabric saturating performance counter 0 Count some event signal from the busfabric arbiters. Write any value to clear. Select an event to count using PERFSEL0
+//
+// ClearPerfctr0 clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterPerfctr0Type) ClearPerfctr0(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterPerfctr0FieldPerfctr0Shift) & RegisterPerfctr0FieldPerfctr0Mask))
 }
 
 // RegisterPerfsel0Type Bus fabric performance event select for PERFCTR0
@@ -278,14 +284,18 @@ func (r *RegisterPerfctr1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterPerfctr1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterPerfctr1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterPerfctr1Type) HasBits(mask uint32) bool {
@@ -303,9 +313,11 @@ func (r *RegisterPerfctr1Type) GetPerfctr1() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterPerfctr1FieldPerfctr1Mask) >> RegisterPerfctr1FieldPerfctr1Shift)
 }
 
-// SetPerfctr1 Busfabric saturating performance counter 1 Count some event signal from the busfabric arbiters. Write any value to clear. Select an event to count using PERFSEL1
-func (r *RegisterPerfctr1Type) SetPerfctr1(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterPerfctr1FieldPerfctr1Mask)|(uint32(value)<<RegisterPerfctr1FieldPerfctr1Shift))
+// ClearPerfctr1 Busfabric saturating performance counter 1 Count some event signal from the busfabric arbiters. Write any value to clear. Select an event to count using PERFSEL1
+//
+// ClearPerfctr1 clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterPerfctr1Type) ClearPerfctr1(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterPerfctr1FieldPerfctr1Shift) & RegisterPerfctr1FieldPerfctr1Mask))
 }
 
 // RegisterPerfsel1Type Bus fabric performance event select for PERFCTR1
@@ -383,14 +395,18 @@ func (r *RegisterPerfctr2Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterPerfctr2Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterPerfctr2Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterPerfctr2Type) HasBits(mask uint32) bool {
@@ -408,9 +424,11 @@ func (r *RegisterPerfctr2Type) GetPerfctr2() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterPerfctr2FieldPerfctr2Mask) >> RegisterPerfctr2FieldPerfctr2Shift)
 }
 
-// SetPerfctr2 Busfabric saturating performance counter 2 Count some event signal from the busfabric arbiters. Write any value to clear. Select an event to count using PERFSEL2
-func (r *RegisterPerfctr2Type) SetPerfctr2(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterPerfctr2FieldPerfctr2Mask)|(uint32(value)<<RegisterPerfctr2FieldPerfctr2Shift))
+// ClearPerfctr2 Busfabric saturating performance counter 2 Count some event signal from the busfabric arbiters. Write any value to clear. Select an event to count using PERFSEL2
+//
+// ClearPerfctr2 clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterPerfctr2Type) ClearPerfctr2(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterPerfctr2FieldPerfctr2Shift) & RegisterPerfctr2FieldPerfctr2Mask))
 }
 
 // RegisterPerfsel2Type Bus fabric performance event select for PERFCTR2
@@ -488,14 +506,18 @@ func (r *RegisterPerfctr3Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterPerfctr3Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterPerfctr3Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterPerfctr3Type) HasBits(mask uint32) bool {
@@ -513,9 +535,11 @@ func (r *RegisterPerfctr3Type) GetPerfctr3() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterPerfctr3FieldPerfctr3Mask) >> RegisterPerfctr3FieldPerfctr3Shift)
 }
 
-// SetPerfctr3 Busfabric saturating performance counter 3 Count some event signal from the busfabric arbiters. Write any value to clear. Select an event to count using PERFSEL3
-func (r *RegisterPerfctr3Type) SetPerfctr3(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterPerfctr3FieldPerfctr3Mask)|(uint32(value)<<RegisterPerfctr3FieldPerfctr3Shift))
+// ClearPerfctr3 Busfabric saturating performance counter 3 Count some event signal from the busfabric arbiters. Write any value to clear. Select an event to count using PERFSEL3
+//
+// ClearPerfctr3 clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterPerfctr3Type) ClearPerfctr3(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterPerfctr3FieldPerfctr3Shift) & RegisterPerfctr3FieldPerfctr3Mask))
 }
 
 // RegisterPerfsel3Type Bus fabric performance event select for PERFCTR3

@@ -17,31 +17,31 @@ def PMUPeripheral : PeripheralType<"PMU", "Performance Monitoring Unit Extension
     Register<"CCFILTR", 0x47c, 32, [
     ], "This register is RES0">,
     Register<"CNTENSET", 0xc00, 32, [
-      Field<"PN", 0, 8, ReadWrite, "Event counter PMU_EVCNTR0-7 enable bit">,
-      Field<"C", 8, 24, ReadWrite, "CCNTR enable bit">,
+      Field<"PN", 0, 8, ReadWriteOneToSet, "Event counter PMU_EVCNTR0-7 enable bit">,
+      Field<"C", 8, 24, ReadWriteOneToSet, "CCNTR enable bit">,
     ], "Enables the PMU_CCNTR register and PMU_EVCNTR0-7 registers">,
     Register<"CNTENCLR", 0xc20, 32, [
-      Field<"PN", 0, 8, ReadWrite, "Event counter PMU_EVCNTR0-7 enable bit">,
-      Field<"C", 8, 24, ReadWrite, "CCNTR disable bit">,
+      Field<"PN", 0, 8, ReadWriteOneToClear, "Event counter PMU_EVCNTR0-7 enable bit">,
+      Field<"C", 8, 24, ReadWriteOneToClear, "CCNTR disable bit">,
     ], "Disables the PMU_CCNTR register and PMU_EVCNTR0-7 registers">,
     Register<"INTENSET", 0xc40, 32, [
-      Field<"PN", 0, 8, ReadWrite, "Event counter overflow interrupt request disable bit for PMU_EVCNTR0-7">,
-      Field<"C", 8, 24, ReadWrite, "CCNTR interrupt request enable bit">,
+      Field<"PN", 0, 8, ReadWriteOneToSet, "Event counter overflow interrupt request disable bit for PMU_EVCNTR0-7">,
+      Field<"C", 8, 24, ReadWriteOneToSet, "CCNTR interrupt request enable bit">,
     ], "Enables the generation of interrupt requests on overflows from the PMU_CCNTR, and the event counter, PMU_EVCNTR.">,
     Register<"INTENCLR", 0xc60, 32, [
-      Field<"PN", 0, 8, ReadWrite, "Event counter overflow interrupt request enable bit for PMU_EVCNTRn. Enable the overflow interrupt for PMU_EVCNTR0-7">,
-      Field<"C", 8, 24, ReadWrite, "CCNTR overflow interrupt request disable bit">,
+      Field<"PN", 0, 8, ReadWriteOneToClear, "Event counter overflow interrupt request enable bit for PMU_EVCNTRn. Enable the overflow interrupt for PMU_EVCNTR0-7">,
+      Field<"C", 8, 24, ReadWriteOneToClear, "CCNTR overflow interrupt request disable bit">,
     ], "Disables the generation of interrupt requests on overflows from the PMU_CCNTR, and the event counters, PMU_EVCNTR">,
     Register<"OVSCLR", 0xc80, 32, [
-      Field<"PN", 0, 31, ReadWrite, "Event counter overflow clear bit for PMU_EVCNTRn. Clears the PMU_EVCNTRn overflow bit">,
-      Field<"C", 31, 1, ReadWrite, "CCNTR overflow bit. Clears the PMU_CCNTR overflow bit.">,
+      Field<"PN", 0, 31, ReadWriteOneToClear, "Event counter overflow clear bit for PMU_EVCNTRn. Clears the PMU_EVCNTRn overflow bit">,
+      Field<"C", 31, 1, ReadWriteOneToClear, "CCNTR overflow bit. Clears the PMU_CCNTR overflow bit.">,
     ], "Contains the state of the overflow bit for the PMU_CCNTR, and each of the implemented event counters, PMU_EVCNTRn. Writing to this register clears these bits.">,
     Register<"SWINC", 0xca0, 32, [
-      Field<"PN", 0, 8, ReadWrite, "Event counter software increment bit for PMU_EVCNTRn. An event counter n, configured for SW_INCR events, increments on every write to bit n of this field.">,
+      Field<"PN", 0, 8, WriteOneToSet, "Event counter software increment bit for PMU_EVCNTRn. An event counter n, configured for SW_INCR events, increments on every write to bit n of this field.">,
     ], "Increments a counter that is configured to count the software increment event, event 0x00">,
     Register<"OVSSET", 0xcc0, 32, [
-      Field<"PN", 0, 31, ReadWrite, "Event counter overflow set bit for PMU_EVCNTRn. Sets the overflow status for PMU_EVCNTRn.">,
-      Field<"C", 31, 1, ReadWrite, "CCNTR overflow bit. Sets the overflow status for PMU_CCNTR.">,
+      Field<"PN", 0, 31, ReadWriteOneToSet, "Event counter overflow set bit for PMU_EVCNTRn. Sets the overflow status for PMU_EVCNTRn.">,
+      Field<"C", 31, 1, ReadWriteOneToSet, "CCNTR overflow bit. Sets the overflow status for PMU_CCNTR.">,
     ], "Performance Monitoring Unit Overflow Flag Status Set Register">,
     Register<"TYPE", 0xe00, 32, [
       Field<"N", 0, 8, ReadWrite, "Number of counters implemented in addition to the cycle counter, PMU_CCNTR. This field is set to 0b00001000, indicating that 8 16-bit event counters are present in addition to PMU_CCNTR.">,
@@ -52,8 +52,8 @@ def PMUPeripheral : PeripheralType<"PMU", "Performance Monitoring Unit Extension
     ], "Contains information regarding what the PMU supports">,
     Register<"CTRL", 0xe04, 32, [
       Field<"E", 0, 1, ReadWrite, "Enable. Enable the event counters.">,
-      Field<"P", 1, 1, ReadWrite, "Event counter reset">,
-      Field<"C", 2, 1, ReadWrite, "Cycle counter reset. Reset the PMU_CCNTR counter.">,
+      Field<"P", 1, 1, WriteOneToSet, "Event counter reset">,
+      Field<"C", 2, 1, WriteOneToSet, "Cycle counter reset. Reset the PMU_CCNTR counter.">,
       Field<"DP", 5, 1, ReadWrite, "Disable cycle counter when event counting is prohibited">,
       Field<"FZO", 9, 1, ReadWrite, "Freeze-on-overflow. Stops events being counted once PMU_OVSCLR or PMU_OVSSET is non-zero.">,
       Field<"TRO", 11, 1, ReadWrite, "Trace-on-overflow not supported in Cortex-M55. Therefore, this bit is 0b0.">,

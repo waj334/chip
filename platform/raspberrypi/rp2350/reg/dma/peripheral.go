@@ -540,14 +540,18 @@ func (r *RegisterCh0ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh0ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh0ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh0ctrltrigType) HasBits(mask uint32) bool {
@@ -568,9 +572,9 @@ func (r *RegisterCh0ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh0ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh0ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh0ctrltrigFieldEnMask)
 	}
 }
 
@@ -587,9 +591,9 @@ func (r *RegisterCh0ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh0ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh0ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh0ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -611,7 +615,7 @@ func (r *RegisterCh0ctrltrigType) GetDatasize() RegisterCh0ctrltrigFieldData_siz
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh0ctrltrigType) SetDatasize(value RegisterCh0ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh0ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh0ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -627,9 +631,9 @@ func (r *RegisterCh0ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh0ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh0ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh0ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -646,9 +650,9 @@ func (r *RegisterCh0ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh0ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh0ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh0ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -665,9 +669,9 @@ func (r *RegisterCh0ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh0ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh0ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh0ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -684,9 +688,9 @@ func (r *RegisterCh0ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh0ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh0ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh0ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -706,7 +710,7 @@ func (r *RegisterCh0ctrltrigType) GetRingsize() RegisterCh0ctrltrigFieldRing_siz
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh0ctrltrigType) SetRingsize(value RegisterCh0ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh0ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh0ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -722,9 +726,9 @@ func (r *RegisterCh0ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh0ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh0ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh0ctrltrigFieldRingselMask)
 	}
 }
 
@@ -740,7 +744,7 @@ func (r *RegisterCh0ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh0ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh0ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh0ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh0ctrltrigFieldTreq_selEnumType uint8
@@ -937,7 +941,7 @@ func (r *RegisterCh0ctrltrigType) GetTreqsel() RegisterCh0ctrltrigFieldTreq_selE
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh0ctrltrigType) SetTreqsel(value RegisterCh0ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh0ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh0ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -953,9 +957,9 @@ func (r *RegisterCh0ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh0ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh0ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh0ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -972,9 +976,9 @@ func (r *RegisterCh0ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh0ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh0ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh0ctrltrigFieldBswapMask)
 	}
 }
 
@@ -991,9 +995,9 @@ func (r *RegisterCh0ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh0ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh0ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh0ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -1017,13 +1021,11 @@ func (r *RegisterCh0ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh0ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh0ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh0ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh0ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -1036,13 +1038,11 @@ func (r *RegisterCh0ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh0ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh0ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh0ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh0ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -1678,14 +1678,18 @@ func (r *RegisterCh1ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh1ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh1ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh1ctrltrigType) HasBits(mask uint32) bool {
@@ -1706,9 +1710,9 @@ func (r *RegisterCh1ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh1ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh1ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh1ctrltrigFieldEnMask)
 	}
 }
 
@@ -1725,9 +1729,9 @@ func (r *RegisterCh1ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh1ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh1ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh1ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -1749,7 +1753,7 @@ func (r *RegisterCh1ctrltrigType) GetDatasize() RegisterCh1ctrltrigFieldData_siz
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh1ctrltrigType) SetDatasize(value RegisterCh1ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh1ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh1ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -1765,9 +1769,9 @@ func (r *RegisterCh1ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh1ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh1ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh1ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -1784,9 +1788,9 @@ func (r *RegisterCh1ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh1ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh1ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh1ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -1803,9 +1807,9 @@ func (r *RegisterCh1ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh1ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh1ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh1ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -1822,9 +1826,9 @@ func (r *RegisterCh1ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh1ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh1ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh1ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -1844,7 +1848,7 @@ func (r *RegisterCh1ctrltrigType) GetRingsize() RegisterCh1ctrltrigFieldRing_siz
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh1ctrltrigType) SetRingsize(value RegisterCh1ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh1ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh1ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -1860,9 +1864,9 @@ func (r *RegisterCh1ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh1ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh1ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh1ctrltrigFieldRingselMask)
 	}
 }
 
@@ -1878,7 +1882,7 @@ func (r *RegisterCh1ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh1ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh1ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh1ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh1ctrltrigFieldTreq_selEnumType uint8
@@ -2075,7 +2079,7 @@ func (r *RegisterCh1ctrltrigType) GetTreqsel() RegisterCh1ctrltrigFieldTreq_selE
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh1ctrltrigType) SetTreqsel(value RegisterCh1ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh1ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh1ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -2091,9 +2095,9 @@ func (r *RegisterCh1ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh1ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh1ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh1ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -2110,9 +2114,9 @@ func (r *RegisterCh1ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh1ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh1ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh1ctrltrigFieldBswapMask)
 	}
 }
 
@@ -2129,9 +2133,9 @@ func (r *RegisterCh1ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh1ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh1ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh1ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -2155,13 +2159,11 @@ func (r *RegisterCh1ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh1ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh1ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh1ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh1ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -2174,13 +2176,11 @@ func (r *RegisterCh1ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh1ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh1ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh1ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh1ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -2816,14 +2816,18 @@ func (r *RegisterCh2ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh2ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh2ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh2ctrltrigType) HasBits(mask uint32) bool {
@@ -2844,9 +2848,9 @@ func (r *RegisterCh2ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh2ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh2ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh2ctrltrigFieldEnMask)
 	}
 }
 
@@ -2863,9 +2867,9 @@ func (r *RegisterCh2ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh2ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh2ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh2ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -2887,7 +2891,7 @@ func (r *RegisterCh2ctrltrigType) GetDatasize() RegisterCh2ctrltrigFieldData_siz
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh2ctrltrigType) SetDatasize(value RegisterCh2ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh2ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh2ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -2903,9 +2907,9 @@ func (r *RegisterCh2ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh2ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh2ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh2ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -2922,9 +2926,9 @@ func (r *RegisterCh2ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh2ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh2ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh2ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -2941,9 +2945,9 @@ func (r *RegisterCh2ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh2ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh2ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh2ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -2960,9 +2964,9 @@ func (r *RegisterCh2ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh2ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh2ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh2ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -2982,7 +2986,7 @@ func (r *RegisterCh2ctrltrigType) GetRingsize() RegisterCh2ctrltrigFieldRing_siz
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh2ctrltrigType) SetRingsize(value RegisterCh2ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh2ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh2ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -2998,9 +3002,9 @@ func (r *RegisterCh2ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh2ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh2ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh2ctrltrigFieldRingselMask)
 	}
 }
 
@@ -3016,7 +3020,7 @@ func (r *RegisterCh2ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh2ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh2ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh2ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh2ctrltrigFieldTreq_selEnumType uint8
@@ -3213,7 +3217,7 @@ func (r *RegisterCh2ctrltrigType) GetTreqsel() RegisterCh2ctrltrigFieldTreq_selE
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh2ctrltrigType) SetTreqsel(value RegisterCh2ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh2ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh2ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -3229,9 +3233,9 @@ func (r *RegisterCh2ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh2ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh2ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh2ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -3248,9 +3252,9 @@ func (r *RegisterCh2ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh2ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh2ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh2ctrltrigFieldBswapMask)
 	}
 }
 
@@ -3267,9 +3271,9 @@ func (r *RegisterCh2ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh2ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh2ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh2ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -3293,13 +3297,11 @@ func (r *RegisterCh2ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh2ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh2ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh2ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh2ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -3312,13 +3314,11 @@ func (r *RegisterCh2ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh2ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh2ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh2ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh2ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -3954,14 +3954,18 @@ func (r *RegisterCh3ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh3ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh3ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh3ctrltrigType) HasBits(mask uint32) bool {
@@ -3982,9 +3986,9 @@ func (r *RegisterCh3ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh3ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh3ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh3ctrltrigFieldEnMask)
 	}
 }
 
@@ -4001,9 +4005,9 @@ func (r *RegisterCh3ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh3ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh3ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh3ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -4025,7 +4029,7 @@ func (r *RegisterCh3ctrltrigType) GetDatasize() RegisterCh3ctrltrigFieldData_siz
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh3ctrltrigType) SetDatasize(value RegisterCh3ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh3ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh3ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -4041,9 +4045,9 @@ func (r *RegisterCh3ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh3ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh3ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh3ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -4060,9 +4064,9 @@ func (r *RegisterCh3ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh3ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh3ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh3ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -4079,9 +4083,9 @@ func (r *RegisterCh3ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh3ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh3ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh3ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -4098,9 +4102,9 @@ func (r *RegisterCh3ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh3ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh3ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh3ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -4120,7 +4124,7 @@ func (r *RegisterCh3ctrltrigType) GetRingsize() RegisterCh3ctrltrigFieldRing_siz
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh3ctrltrigType) SetRingsize(value RegisterCh3ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh3ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh3ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -4136,9 +4140,9 @@ func (r *RegisterCh3ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh3ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh3ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh3ctrltrigFieldRingselMask)
 	}
 }
 
@@ -4154,7 +4158,7 @@ func (r *RegisterCh3ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh3ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh3ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh3ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh3ctrltrigFieldTreq_selEnumType uint8
@@ -4351,7 +4355,7 @@ func (r *RegisterCh3ctrltrigType) GetTreqsel() RegisterCh3ctrltrigFieldTreq_selE
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh3ctrltrigType) SetTreqsel(value RegisterCh3ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh3ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh3ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -4367,9 +4371,9 @@ func (r *RegisterCh3ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh3ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh3ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh3ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -4386,9 +4390,9 @@ func (r *RegisterCh3ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh3ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh3ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh3ctrltrigFieldBswapMask)
 	}
 }
 
@@ -4405,9 +4409,9 @@ func (r *RegisterCh3ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh3ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh3ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh3ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -4431,13 +4435,11 @@ func (r *RegisterCh3ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh3ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh3ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh3ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh3ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -4450,13 +4452,11 @@ func (r *RegisterCh3ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh3ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh3ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh3ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh3ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -5092,14 +5092,18 @@ func (r *RegisterCh4ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh4ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh4ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh4ctrltrigType) HasBits(mask uint32) bool {
@@ -5120,9 +5124,9 @@ func (r *RegisterCh4ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh4ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh4ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh4ctrltrigFieldEnMask)
 	}
 }
 
@@ -5139,9 +5143,9 @@ func (r *RegisterCh4ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh4ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh4ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh4ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -5163,7 +5167,7 @@ func (r *RegisterCh4ctrltrigType) GetDatasize() RegisterCh4ctrltrigFieldData_siz
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh4ctrltrigType) SetDatasize(value RegisterCh4ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh4ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh4ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -5179,9 +5183,9 @@ func (r *RegisterCh4ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh4ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh4ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh4ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -5198,9 +5202,9 @@ func (r *RegisterCh4ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh4ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh4ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh4ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -5217,9 +5221,9 @@ func (r *RegisterCh4ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh4ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh4ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh4ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -5236,9 +5240,9 @@ func (r *RegisterCh4ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh4ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh4ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh4ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -5258,7 +5262,7 @@ func (r *RegisterCh4ctrltrigType) GetRingsize() RegisterCh4ctrltrigFieldRing_siz
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh4ctrltrigType) SetRingsize(value RegisterCh4ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh4ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh4ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -5274,9 +5278,9 @@ func (r *RegisterCh4ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh4ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh4ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh4ctrltrigFieldRingselMask)
 	}
 }
 
@@ -5292,7 +5296,7 @@ func (r *RegisterCh4ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh4ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh4ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh4ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh4ctrltrigFieldTreq_selEnumType uint8
@@ -5489,7 +5493,7 @@ func (r *RegisterCh4ctrltrigType) GetTreqsel() RegisterCh4ctrltrigFieldTreq_selE
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh4ctrltrigType) SetTreqsel(value RegisterCh4ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh4ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh4ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -5505,9 +5509,9 @@ func (r *RegisterCh4ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh4ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh4ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh4ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -5524,9 +5528,9 @@ func (r *RegisterCh4ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh4ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh4ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh4ctrltrigFieldBswapMask)
 	}
 }
 
@@ -5543,9 +5547,9 @@ func (r *RegisterCh4ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh4ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh4ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh4ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -5569,13 +5573,11 @@ func (r *RegisterCh4ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh4ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh4ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh4ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh4ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -5588,13 +5590,11 @@ func (r *RegisterCh4ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh4ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh4ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh4ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh4ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -6230,14 +6230,18 @@ func (r *RegisterCh5ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh5ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh5ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh5ctrltrigType) HasBits(mask uint32) bool {
@@ -6258,9 +6262,9 @@ func (r *RegisterCh5ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh5ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh5ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh5ctrltrigFieldEnMask)
 	}
 }
 
@@ -6277,9 +6281,9 @@ func (r *RegisterCh5ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh5ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh5ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh5ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -6301,7 +6305,7 @@ func (r *RegisterCh5ctrltrigType) GetDatasize() RegisterCh5ctrltrigFieldData_siz
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh5ctrltrigType) SetDatasize(value RegisterCh5ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh5ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh5ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -6317,9 +6321,9 @@ func (r *RegisterCh5ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh5ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh5ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh5ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -6336,9 +6340,9 @@ func (r *RegisterCh5ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh5ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh5ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh5ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -6355,9 +6359,9 @@ func (r *RegisterCh5ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh5ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh5ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh5ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -6374,9 +6378,9 @@ func (r *RegisterCh5ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh5ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh5ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh5ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -6396,7 +6400,7 @@ func (r *RegisterCh5ctrltrigType) GetRingsize() RegisterCh5ctrltrigFieldRing_siz
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh5ctrltrigType) SetRingsize(value RegisterCh5ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh5ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh5ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -6412,9 +6416,9 @@ func (r *RegisterCh5ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh5ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh5ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh5ctrltrigFieldRingselMask)
 	}
 }
 
@@ -6430,7 +6434,7 @@ func (r *RegisterCh5ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh5ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh5ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh5ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh5ctrltrigFieldTreq_selEnumType uint8
@@ -6627,7 +6631,7 @@ func (r *RegisterCh5ctrltrigType) GetTreqsel() RegisterCh5ctrltrigFieldTreq_selE
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh5ctrltrigType) SetTreqsel(value RegisterCh5ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh5ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh5ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -6643,9 +6647,9 @@ func (r *RegisterCh5ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh5ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh5ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh5ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -6662,9 +6666,9 @@ func (r *RegisterCh5ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh5ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh5ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh5ctrltrigFieldBswapMask)
 	}
 }
 
@@ -6681,9 +6685,9 @@ func (r *RegisterCh5ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh5ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh5ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh5ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -6707,13 +6711,11 @@ func (r *RegisterCh5ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh5ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh5ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh5ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh5ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -6726,13 +6728,11 @@ func (r *RegisterCh5ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh5ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh5ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh5ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh5ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -7368,14 +7368,18 @@ func (r *RegisterCh6ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh6ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh6ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh6ctrltrigType) HasBits(mask uint32) bool {
@@ -7396,9 +7400,9 @@ func (r *RegisterCh6ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh6ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh6ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh6ctrltrigFieldEnMask)
 	}
 }
 
@@ -7415,9 +7419,9 @@ func (r *RegisterCh6ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh6ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh6ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh6ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -7439,7 +7443,7 @@ func (r *RegisterCh6ctrltrigType) GetDatasize() RegisterCh6ctrltrigFieldData_siz
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh6ctrltrigType) SetDatasize(value RegisterCh6ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh6ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh6ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -7455,9 +7459,9 @@ func (r *RegisterCh6ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh6ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh6ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh6ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -7474,9 +7478,9 @@ func (r *RegisterCh6ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh6ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh6ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh6ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -7493,9 +7497,9 @@ func (r *RegisterCh6ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh6ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh6ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh6ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -7512,9 +7516,9 @@ func (r *RegisterCh6ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh6ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh6ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh6ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -7534,7 +7538,7 @@ func (r *RegisterCh6ctrltrigType) GetRingsize() RegisterCh6ctrltrigFieldRing_siz
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh6ctrltrigType) SetRingsize(value RegisterCh6ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh6ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh6ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -7550,9 +7554,9 @@ func (r *RegisterCh6ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh6ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh6ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh6ctrltrigFieldRingselMask)
 	}
 }
 
@@ -7568,7 +7572,7 @@ func (r *RegisterCh6ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh6ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh6ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh6ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh6ctrltrigFieldTreq_selEnumType uint8
@@ -7765,7 +7769,7 @@ func (r *RegisterCh6ctrltrigType) GetTreqsel() RegisterCh6ctrltrigFieldTreq_selE
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh6ctrltrigType) SetTreqsel(value RegisterCh6ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh6ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh6ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -7781,9 +7785,9 @@ func (r *RegisterCh6ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh6ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh6ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh6ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -7800,9 +7804,9 @@ func (r *RegisterCh6ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh6ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh6ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh6ctrltrigFieldBswapMask)
 	}
 }
 
@@ -7819,9 +7823,9 @@ func (r *RegisterCh6ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh6ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh6ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh6ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -7845,13 +7849,11 @@ func (r *RegisterCh6ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh6ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh6ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh6ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh6ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -7864,13 +7866,11 @@ func (r *RegisterCh6ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh6ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh6ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh6ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh6ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -8506,14 +8506,18 @@ func (r *RegisterCh7ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh7ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh7ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh7ctrltrigType) HasBits(mask uint32) bool {
@@ -8534,9 +8538,9 @@ func (r *RegisterCh7ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh7ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh7ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh7ctrltrigFieldEnMask)
 	}
 }
 
@@ -8553,9 +8557,9 @@ func (r *RegisterCh7ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh7ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh7ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh7ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -8577,7 +8581,7 @@ func (r *RegisterCh7ctrltrigType) GetDatasize() RegisterCh7ctrltrigFieldData_siz
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh7ctrltrigType) SetDatasize(value RegisterCh7ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh7ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh7ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -8593,9 +8597,9 @@ func (r *RegisterCh7ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh7ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh7ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh7ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -8612,9 +8616,9 @@ func (r *RegisterCh7ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh7ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh7ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh7ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -8631,9 +8635,9 @@ func (r *RegisterCh7ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh7ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh7ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh7ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -8650,9 +8654,9 @@ func (r *RegisterCh7ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh7ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh7ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh7ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -8672,7 +8676,7 @@ func (r *RegisterCh7ctrltrigType) GetRingsize() RegisterCh7ctrltrigFieldRing_siz
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh7ctrltrigType) SetRingsize(value RegisterCh7ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh7ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh7ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -8688,9 +8692,9 @@ func (r *RegisterCh7ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh7ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh7ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh7ctrltrigFieldRingselMask)
 	}
 }
 
@@ -8706,7 +8710,7 @@ func (r *RegisterCh7ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh7ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh7ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh7ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh7ctrltrigFieldTreq_selEnumType uint8
@@ -8903,7 +8907,7 @@ func (r *RegisterCh7ctrltrigType) GetTreqsel() RegisterCh7ctrltrigFieldTreq_selE
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh7ctrltrigType) SetTreqsel(value RegisterCh7ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh7ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh7ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -8919,9 +8923,9 @@ func (r *RegisterCh7ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh7ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh7ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh7ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -8938,9 +8942,9 @@ func (r *RegisterCh7ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh7ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh7ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh7ctrltrigFieldBswapMask)
 	}
 }
 
@@ -8957,9 +8961,9 @@ func (r *RegisterCh7ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh7ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh7ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh7ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -8983,13 +8987,11 @@ func (r *RegisterCh7ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh7ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh7ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh7ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh7ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -9002,13 +9004,11 @@ func (r *RegisterCh7ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh7ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh7ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh7ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh7ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -9644,14 +9644,18 @@ func (r *RegisterCh8ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh8ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh8ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh8ctrltrigType) HasBits(mask uint32) bool {
@@ -9672,9 +9676,9 @@ func (r *RegisterCh8ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh8ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh8ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh8ctrltrigFieldEnMask)
 	}
 }
 
@@ -9691,9 +9695,9 @@ func (r *RegisterCh8ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh8ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh8ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh8ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -9715,7 +9719,7 @@ func (r *RegisterCh8ctrltrigType) GetDatasize() RegisterCh8ctrltrigFieldData_siz
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh8ctrltrigType) SetDatasize(value RegisterCh8ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh8ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh8ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -9731,9 +9735,9 @@ func (r *RegisterCh8ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh8ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh8ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh8ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -9750,9 +9754,9 @@ func (r *RegisterCh8ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh8ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh8ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh8ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -9769,9 +9773,9 @@ func (r *RegisterCh8ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh8ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh8ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh8ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -9788,9 +9792,9 @@ func (r *RegisterCh8ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh8ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh8ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh8ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -9810,7 +9814,7 @@ func (r *RegisterCh8ctrltrigType) GetRingsize() RegisterCh8ctrltrigFieldRing_siz
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh8ctrltrigType) SetRingsize(value RegisterCh8ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh8ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh8ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -9826,9 +9830,9 @@ func (r *RegisterCh8ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh8ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh8ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh8ctrltrigFieldRingselMask)
 	}
 }
 
@@ -9844,7 +9848,7 @@ func (r *RegisterCh8ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh8ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh8ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh8ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh8ctrltrigFieldTreq_selEnumType uint8
@@ -10041,7 +10045,7 @@ func (r *RegisterCh8ctrltrigType) GetTreqsel() RegisterCh8ctrltrigFieldTreq_selE
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh8ctrltrigType) SetTreqsel(value RegisterCh8ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh8ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh8ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -10057,9 +10061,9 @@ func (r *RegisterCh8ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh8ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh8ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh8ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -10076,9 +10080,9 @@ func (r *RegisterCh8ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh8ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh8ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh8ctrltrigFieldBswapMask)
 	}
 }
 
@@ -10095,9 +10099,9 @@ func (r *RegisterCh8ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh8ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh8ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh8ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -10121,13 +10125,11 @@ func (r *RegisterCh8ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh8ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh8ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh8ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh8ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -10140,13 +10142,11 @@ func (r *RegisterCh8ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh8ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh8ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh8ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh8ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -10782,14 +10782,18 @@ func (r *RegisterCh9ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh9ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh9ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh9ctrltrigType) HasBits(mask uint32) bool {
@@ -10810,9 +10814,9 @@ func (r *RegisterCh9ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh9ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh9ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh9ctrltrigFieldEnMask)
 	}
 }
 
@@ -10829,9 +10833,9 @@ func (r *RegisterCh9ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh9ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh9ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh9ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -10853,7 +10857,7 @@ func (r *RegisterCh9ctrltrigType) GetDatasize() RegisterCh9ctrltrigFieldData_siz
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh9ctrltrigType) SetDatasize(value RegisterCh9ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh9ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh9ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -10869,9 +10873,9 @@ func (r *RegisterCh9ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh9ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh9ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh9ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -10888,9 +10892,9 @@ func (r *RegisterCh9ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh9ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh9ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh9ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -10907,9 +10911,9 @@ func (r *RegisterCh9ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh9ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh9ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh9ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -10926,9 +10930,9 @@ func (r *RegisterCh9ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh9ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh9ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh9ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -10948,7 +10952,7 @@ func (r *RegisterCh9ctrltrigType) GetRingsize() RegisterCh9ctrltrigFieldRing_siz
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh9ctrltrigType) SetRingsize(value RegisterCh9ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh9ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh9ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -10964,9 +10968,9 @@ func (r *RegisterCh9ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh9ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh9ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh9ctrltrigFieldRingselMask)
 	}
 }
 
@@ -10982,7 +10986,7 @@ func (r *RegisterCh9ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh9ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh9ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh9ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh9ctrltrigFieldTreq_selEnumType uint8
@@ -11179,7 +11183,7 @@ func (r *RegisterCh9ctrltrigType) GetTreqsel() RegisterCh9ctrltrigFieldTreq_selE
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh9ctrltrigType) SetTreqsel(value RegisterCh9ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh9ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh9ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -11195,9 +11199,9 @@ func (r *RegisterCh9ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh9ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh9ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh9ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -11214,9 +11218,9 @@ func (r *RegisterCh9ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh9ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh9ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh9ctrltrigFieldBswapMask)
 	}
 }
 
@@ -11233,9 +11237,9 @@ func (r *RegisterCh9ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh9ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh9ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh9ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -11259,13 +11263,11 @@ func (r *RegisterCh9ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh9ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh9ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh9ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh9ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -11278,13 +11280,11 @@ func (r *RegisterCh9ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh9ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh9ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh9ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh9ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -11920,14 +11920,18 @@ func (r *RegisterCh10ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh10ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh10ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh10ctrltrigType) HasBits(mask uint32) bool {
@@ -11948,9 +11952,9 @@ func (r *RegisterCh10ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh10ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh10ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh10ctrltrigFieldEnMask)
 	}
 }
 
@@ -11967,9 +11971,9 @@ func (r *RegisterCh10ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh10ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh10ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh10ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -11991,7 +11995,7 @@ func (r *RegisterCh10ctrltrigType) GetDatasize() RegisterCh10ctrltrigFieldData_s
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh10ctrltrigType) SetDatasize(value RegisterCh10ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh10ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh10ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -12007,9 +12011,9 @@ func (r *RegisterCh10ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh10ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh10ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh10ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -12026,9 +12030,9 @@ func (r *RegisterCh10ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh10ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh10ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh10ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -12045,9 +12049,9 @@ func (r *RegisterCh10ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh10ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh10ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh10ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -12064,9 +12068,9 @@ func (r *RegisterCh10ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh10ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh10ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh10ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -12086,7 +12090,7 @@ func (r *RegisterCh10ctrltrigType) GetRingsize() RegisterCh10ctrltrigFieldRing_s
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh10ctrltrigType) SetRingsize(value RegisterCh10ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh10ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh10ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -12102,9 +12106,9 @@ func (r *RegisterCh10ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh10ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh10ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh10ctrltrigFieldRingselMask)
 	}
 }
 
@@ -12120,7 +12124,7 @@ func (r *RegisterCh10ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh10ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh10ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh10ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh10ctrltrigFieldTreq_selEnumType uint8
@@ -12317,7 +12321,7 @@ func (r *RegisterCh10ctrltrigType) GetTreqsel() RegisterCh10ctrltrigFieldTreq_se
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh10ctrltrigType) SetTreqsel(value RegisterCh10ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh10ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh10ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -12333,9 +12337,9 @@ func (r *RegisterCh10ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh10ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh10ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh10ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -12352,9 +12356,9 @@ func (r *RegisterCh10ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh10ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh10ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh10ctrltrigFieldBswapMask)
 	}
 }
 
@@ -12371,9 +12375,9 @@ func (r *RegisterCh10ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh10ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh10ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh10ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -12397,13 +12401,11 @@ func (r *RegisterCh10ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh10ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh10ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh10ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh10ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -12416,13 +12418,11 @@ func (r *RegisterCh10ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh10ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh10ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh10ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh10ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -13058,14 +13058,18 @@ func (r *RegisterCh11ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh11ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh11ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh11ctrltrigType) HasBits(mask uint32) bool {
@@ -13086,9 +13090,9 @@ func (r *RegisterCh11ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh11ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh11ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh11ctrltrigFieldEnMask)
 	}
 }
 
@@ -13105,9 +13109,9 @@ func (r *RegisterCh11ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh11ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh11ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh11ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -13129,7 +13133,7 @@ func (r *RegisterCh11ctrltrigType) GetDatasize() RegisterCh11ctrltrigFieldData_s
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh11ctrltrigType) SetDatasize(value RegisterCh11ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh11ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh11ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -13145,9 +13149,9 @@ func (r *RegisterCh11ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh11ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh11ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh11ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -13164,9 +13168,9 @@ func (r *RegisterCh11ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh11ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh11ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh11ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -13183,9 +13187,9 @@ func (r *RegisterCh11ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh11ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh11ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh11ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -13202,9 +13206,9 @@ func (r *RegisterCh11ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh11ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh11ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh11ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -13224,7 +13228,7 @@ func (r *RegisterCh11ctrltrigType) GetRingsize() RegisterCh11ctrltrigFieldRing_s
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh11ctrltrigType) SetRingsize(value RegisterCh11ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh11ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh11ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -13240,9 +13244,9 @@ func (r *RegisterCh11ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh11ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh11ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh11ctrltrigFieldRingselMask)
 	}
 }
 
@@ -13258,7 +13262,7 @@ func (r *RegisterCh11ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh11ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh11ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh11ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh11ctrltrigFieldTreq_selEnumType uint8
@@ -13455,7 +13459,7 @@ func (r *RegisterCh11ctrltrigType) GetTreqsel() RegisterCh11ctrltrigFieldTreq_se
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh11ctrltrigType) SetTreqsel(value RegisterCh11ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh11ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh11ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -13471,9 +13475,9 @@ func (r *RegisterCh11ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh11ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh11ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh11ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -13490,9 +13494,9 @@ func (r *RegisterCh11ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh11ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh11ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh11ctrltrigFieldBswapMask)
 	}
 }
 
@@ -13509,9 +13513,9 @@ func (r *RegisterCh11ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh11ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh11ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh11ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -13535,13 +13539,11 @@ func (r *RegisterCh11ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh11ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh11ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh11ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh11ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -13554,13 +13556,11 @@ func (r *RegisterCh11ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh11ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh11ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh11ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh11ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -14196,14 +14196,18 @@ func (r *RegisterCh12ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh12ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh12ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh12ctrltrigType) HasBits(mask uint32) bool {
@@ -14224,9 +14228,9 @@ func (r *RegisterCh12ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh12ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh12ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh12ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh12ctrltrigFieldEnMask)
 	}
 }
 
@@ -14243,9 +14247,9 @@ func (r *RegisterCh12ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh12ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh12ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh12ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh12ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -14267,7 +14271,7 @@ func (r *RegisterCh12ctrltrigType) GetDatasize() RegisterCh12ctrltrigFieldData_s
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh12ctrltrigType) SetDatasize(value RegisterCh12ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh12ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh12ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -14283,9 +14287,9 @@ func (r *RegisterCh12ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh12ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh12ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh12ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh12ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -14302,9 +14306,9 @@ func (r *RegisterCh12ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh12ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh12ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh12ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh12ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -14321,9 +14325,9 @@ func (r *RegisterCh12ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh12ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh12ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh12ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh12ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -14340,9 +14344,9 @@ func (r *RegisterCh12ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh12ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh12ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh12ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh12ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -14362,7 +14366,7 @@ func (r *RegisterCh12ctrltrigType) GetRingsize() RegisterCh12ctrltrigFieldRing_s
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh12ctrltrigType) SetRingsize(value RegisterCh12ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh12ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh12ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -14378,9 +14382,9 @@ func (r *RegisterCh12ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh12ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh12ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh12ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh12ctrltrigFieldRingselMask)
 	}
 }
 
@@ -14396,7 +14400,7 @@ func (r *RegisterCh12ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh12ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh12ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh12ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh12ctrltrigFieldTreq_selEnumType uint8
@@ -14593,7 +14597,7 @@ func (r *RegisterCh12ctrltrigType) GetTreqsel() RegisterCh12ctrltrigFieldTreq_se
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh12ctrltrigType) SetTreqsel(value RegisterCh12ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh12ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh12ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -14609,9 +14613,9 @@ func (r *RegisterCh12ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh12ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh12ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh12ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh12ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -14628,9 +14632,9 @@ func (r *RegisterCh12ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh12ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh12ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh12ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh12ctrltrigFieldBswapMask)
 	}
 }
 
@@ -14647,9 +14651,9 @@ func (r *RegisterCh12ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh12ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh12ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh12ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh12ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -14673,13 +14677,11 @@ func (r *RegisterCh12ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh12ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh12ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh12ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh12ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh12ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -14692,13 +14694,11 @@ func (r *RegisterCh12ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh12ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh12ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh12ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh12ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh12ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh12ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -15334,14 +15334,18 @@ func (r *RegisterCh13ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh13ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh13ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh13ctrltrigType) HasBits(mask uint32) bool {
@@ -15362,9 +15366,9 @@ func (r *RegisterCh13ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh13ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh13ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh13ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh13ctrltrigFieldEnMask)
 	}
 }
 
@@ -15381,9 +15385,9 @@ func (r *RegisterCh13ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh13ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh13ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh13ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh13ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -15405,7 +15409,7 @@ func (r *RegisterCh13ctrltrigType) GetDatasize() RegisterCh13ctrltrigFieldData_s
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh13ctrltrigType) SetDatasize(value RegisterCh13ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh13ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh13ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -15421,9 +15425,9 @@ func (r *RegisterCh13ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh13ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh13ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh13ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh13ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -15440,9 +15444,9 @@ func (r *RegisterCh13ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh13ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh13ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh13ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh13ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -15459,9 +15463,9 @@ func (r *RegisterCh13ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh13ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh13ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh13ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh13ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -15478,9 +15482,9 @@ func (r *RegisterCh13ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh13ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh13ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh13ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh13ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -15500,7 +15504,7 @@ func (r *RegisterCh13ctrltrigType) GetRingsize() RegisterCh13ctrltrigFieldRing_s
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh13ctrltrigType) SetRingsize(value RegisterCh13ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh13ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh13ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -15516,9 +15520,9 @@ func (r *RegisterCh13ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh13ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh13ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh13ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh13ctrltrigFieldRingselMask)
 	}
 }
 
@@ -15534,7 +15538,7 @@ func (r *RegisterCh13ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh13ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh13ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh13ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh13ctrltrigFieldTreq_selEnumType uint8
@@ -15731,7 +15735,7 @@ func (r *RegisterCh13ctrltrigType) GetTreqsel() RegisterCh13ctrltrigFieldTreq_se
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh13ctrltrigType) SetTreqsel(value RegisterCh13ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh13ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh13ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -15747,9 +15751,9 @@ func (r *RegisterCh13ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh13ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh13ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh13ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh13ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -15766,9 +15770,9 @@ func (r *RegisterCh13ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh13ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh13ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh13ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh13ctrltrigFieldBswapMask)
 	}
 }
 
@@ -15785,9 +15789,9 @@ func (r *RegisterCh13ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh13ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh13ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh13ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh13ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -15811,13 +15815,11 @@ func (r *RegisterCh13ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh13ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh13ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh13ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh13ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh13ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -15830,13 +15832,11 @@ func (r *RegisterCh13ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh13ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh13ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh13ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh13ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh13ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh13ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -16472,14 +16472,18 @@ func (r *RegisterCh14ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh14ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh14ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh14ctrltrigType) HasBits(mask uint32) bool {
@@ -16500,9 +16504,9 @@ func (r *RegisterCh14ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh14ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh14ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh14ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh14ctrltrigFieldEnMask)
 	}
 }
 
@@ -16519,9 +16523,9 @@ func (r *RegisterCh14ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh14ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh14ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh14ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh14ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -16543,7 +16547,7 @@ func (r *RegisterCh14ctrltrigType) GetDatasize() RegisterCh14ctrltrigFieldData_s
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh14ctrltrigType) SetDatasize(value RegisterCh14ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh14ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh14ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -16559,9 +16563,9 @@ func (r *RegisterCh14ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh14ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh14ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh14ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh14ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -16578,9 +16582,9 @@ func (r *RegisterCh14ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh14ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh14ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh14ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh14ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -16597,9 +16601,9 @@ func (r *RegisterCh14ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh14ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh14ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh14ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh14ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -16616,9 +16620,9 @@ func (r *RegisterCh14ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh14ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh14ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh14ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh14ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -16638,7 +16642,7 @@ func (r *RegisterCh14ctrltrigType) GetRingsize() RegisterCh14ctrltrigFieldRing_s
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh14ctrltrigType) SetRingsize(value RegisterCh14ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh14ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh14ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -16654,9 +16658,9 @@ func (r *RegisterCh14ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh14ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh14ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh14ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh14ctrltrigFieldRingselMask)
 	}
 }
 
@@ -16672,7 +16676,7 @@ func (r *RegisterCh14ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh14ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh14ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh14ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh14ctrltrigFieldTreq_selEnumType uint8
@@ -16869,7 +16873,7 @@ func (r *RegisterCh14ctrltrigType) GetTreqsel() RegisterCh14ctrltrigFieldTreq_se
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh14ctrltrigType) SetTreqsel(value RegisterCh14ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh14ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh14ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -16885,9 +16889,9 @@ func (r *RegisterCh14ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh14ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh14ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh14ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh14ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -16904,9 +16908,9 @@ func (r *RegisterCh14ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh14ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh14ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh14ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh14ctrltrigFieldBswapMask)
 	}
 }
 
@@ -16923,9 +16927,9 @@ func (r *RegisterCh14ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh14ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh14ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh14ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh14ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -16949,13 +16953,11 @@ func (r *RegisterCh14ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh14ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh14ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh14ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh14ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh14ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -16968,13 +16970,11 @@ func (r *RegisterCh14ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh14ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh14ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh14ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh14ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh14ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh14ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -17610,14 +17610,18 @@ func (r *RegisterCh15ctrltrigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh15ctrltrigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh15ctrltrigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)&^mask)
 }
 
 func (r *RegisterCh15ctrltrigType) HasBits(mask uint32) bool {
@@ -17638,9 +17642,9 @@ func (r *RegisterCh15ctrltrigType) GetEn() bool {
 // SetEn DMA Channel Enable. When 1, the channel will respond to triggering events, which will cause it to become BUSY and start transferring data. When 0, the channel will ignore triggers, stop issuing transfers, and pause the current transfer sequence (i.e. BUSY will remain high if already high)
 func (r *RegisterCh15ctrltrigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh15ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)|RegisterCh15ctrltrigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffe)&^RegisterCh15ctrltrigFieldEnMask)
 	}
 }
 
@@ -17657,9 +17661,9 @@ func (r *RegisterCh15ctrltrigType) GetHighpriority() bool {
 // SetHighpriority HIGH_PRIORITY gives a channel preferential treatment in issue scheduling: in each scheduling round, all high priority channels are considered first, and then only a single low priority channel, before returning to the high priority channels. This only affects the order in which the DMA schedules channels. The DMA's bus priority is not changed. If the DMA is not saturated then a low priority channel will see no loss of throughput.
 func (r *RegisterCh15ctrltrigType) SetHighpriority(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh15ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)|RegisterCh15ctrltrigFieldHighpriorityMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldHighpriorityMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffffd)&^RegisterCh15ctrltrigFieldHighpriorityMask)
 	}
 }
 
@@ -17681,7 +17685,7 @@ func (r *RegisterCh15ctrltrigType) GetDatasize() RegisterCh15ctrltrigFieldData_s
 
 // SetDatasize Set the size of each bus transfer (byte/halfword/word). READ_ADDR and WRITE_ADDR advance by this amount (1/2/4 bytes) with each transfer.
 func (r *RegisterCh15ctrltrigType) SetDatasize(value RegisterCh15ctrltrigFieldData_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldDatasizeMask)|(uint32(value)<<RegisterCh15ctrltrigFieldDatasizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fffff3)|(uint32(value)<<RegisterCh15ctrltrigFieldDatasizeShift))
 }
 
 const (
@@ -17697,9 +17701,9 @@ func (r *RegisterCh15ctrltrigType) GetIncrread() bool {
 // SetIncrread If 1, the read address increments with each transfer. If 0, each read is directed to the same, initial address. Generally this should be disabled for peripheral-to-memory transfers.
 func (r *RegisterCh15ctrltrigType) SetIncrread(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh15ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)|RegisterCh15ctrltrigFieldIncrreadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldIncrreadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffef)&^RegisterCh15ctrltrigFieldIncrreadMask)
 	}
 }
 
@@ -17716,9 +17720,9 @@ func (r *RegisterCh15ctrltrigType) GetIncrreadrev() bool {
 // SetIncrreadrev If 1, and INCR_READ is 1, the read address is decremented rather than incremented with each transfer. If 1, and INCR_READ is 0, this otherwise-unused combination causes the read address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh15ctrltrigType) SetIncrreadrev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh15ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)|RegisterCh15ctrltrigFieldIncrreadrevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldIncrreadrevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffdf)&^RegisterCh15ctrltrigFieldIncrreadrevMask)
 	}
 }
 
@@ -17735,9 +17739,9 @@ func (r *RegisterCh15ctrltrigType) GetIncrwrite() bool {
 // SetIncrwrite If 1, the write address increments with each transfer. If 0, each write is directed to the same, initial address. Generally this should be disabled for memory-to-peripheral transfers.
 func (r *RegisterCh15ctrltrigType) SetIncrwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh15ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)|RegisterCh15ctrltrigFieldIncrwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldIncrwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffbf)&^RegisterCh15ctrltrigFieldIncrwriteMask)
 	}
 }
 
@@ -17754,9 +17758,9 @@ func (r *RegisterCh15ctrltrigType) GetIncrwriterev() bool {
 // SetIncrwriterev If 1, and INCR_WRITE is 1, the write address is decremented rather than incremented with each transfer. If 1, and INCR_WRITE is 0, this otherwise-unused combination causes the write address to be incremented by twice the transfer size, i.e. skipping over alternate addresses.
 func (r *RegisterCh15ctrltrigType) SetIncrwriterev(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh15ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)|RegisterCh15ctrltrigFieldIncrwriterevMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldIncrwriterevMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffff7f)&^RegisterCh15ctrltrigFieldIncrwriterevMask)
 	}
 }
 
@@ -17776,7 +17780,7 @@ func (r *RegisterCh15ctrltrigType) GetRingsize() RegisterCh15ctrltrigFieldRing_s
 
 // SetRingsize Size of address wrap region. If 0, don't wrap. For values n > 0, only the lower n bits of the address will change. This wraps the address on a (1 << n) byte boundary, facilitating access to naturally-aligned ring buffers. Ring sizes between 2 and 32768 bytes are possible. This can apply to either read or write addresses, based on value of RING_SEL.
 func (r *RegisterCh15ctrltrigType) SetRingsize(value RegisterCh15ctrltrigFieldRing_sizeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldRingsizeMask)|(uint32(value)<<RegisterCh15ctrltrigFieldRingsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff0ff)|(uint32(value)<<RegisterCh15ctrltrigFieldRingsizeShift))
 }
 
 const (
@@ -17792,9 +17796,9 @@ func (r *RegisterCh15ctrltrigType) GetRingsel() bool {
 // SetRingsel Select whether RING_SIZE applies to read or write addresses. If 0, read addresses are wrapped on a (1 << RING_SIZE) boundary. If 1, write addresses are wrapped.
 func (r *RegisterCh15ctrltrigType) SetRingsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh15ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)|RegisterCh15ctrltrigFieldRingselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldRingselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffefff)&^RegisterCh15ctrltrigFieldRingselMask)
 	}
 }
 
@@ -17810,7 +17814,7 @@ func (r *RegisterCh15ctrltrigType) GetChainto() uint8 {
 
 // SetChainto When this channel completes, it will trigger the channel indicated by CHAIN_TO. Disable by setting CHAIN_TO = _(this channel)_. Note this field resets to 0, so channels 1 and above will chain to channel 0 by default. Set this field to avoid this behaviour.
 func (r *RegisterCh15ctrltrigType) SetChainto(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldChaintoMask)|(uint32(value)<<RegisterCh15ctrltrigFieldChaintoShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1fff)|(uint32(value)<<RegisterCh15ctrltrigFieldChaintoShift))
 }
 
 type RegisterCh15ctrltrigFieldTreq_selEnumType uint8
@@ -18007,7 +18011,7 @@ func (r *RegisterCh15ctrltrigType) GetTreqsel() RegisterCh15ctrltrigFieldTreq_se
 
 // SetTreqsel Select a Transfer Request signal. The channel uses the transfer request signal to pace its data transfer rate. Sources for TREQ signals are internal (TIMERS) or external (DREQ, a Data Request from the system). 0x0 to 0x3a -> select DREQ n as TREQ
 func (r *RegisterCh15ctrltrigType) SetTreqsel(value RegisterCh15ctrltrigFieldTreq_selEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldTreqselMask)|(uint32(value)<<RegisterCh15ctrltrigFieldTreqselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x381ffff)|(uint32(value)<<RegisterCh15ctrltrigFieldTreqselShift))
 }
 
 const (
@@ -18023,9 +18027,9 @@ func (r *RegisterCh15ctrltrigType) GetIrqquiet() bool {
 // SetIrqquiet In QUIET mode, the channel does not generate IRQs at the end of every transfer block. Instead, an IRQ is raised when NULL is written to a trigger register, indicating the end of a control block chain. This reduces the number of interrupts to be serviced by the CPU when transferring a DMA chain of many small control blocks.
 func (r *RegisterCh15ctrltrigType) SetIrqquiet(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh15ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)|RegisterCh15ctrltrigFieldIrqquietMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldIrqquietMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37fffff)&^RegisterCh15ctrltrigFieldIrqquietMask)
 	}
 }
 
@@ -18042,9 +18046,9 @@ func (r *RegisterCh15ctrltrigType) GetBswap() bool {
 // SetBswap Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.
 func (r *RegisterCh15ctrltrigType) SetBswap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh15ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)|RegisterCh15ctrltrigFieldBswapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldBswapMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2ffffff)&^RegisterCh15ctrltrigFieldBswapMask)
 	}
 }
 
@@ -18061,9 +18065,9 @@ func (r *RegisterCh15ctrltrigType) GetSniffen() bool {
 // SetSniffen If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.
 func (r *RegisterCh15ctrltrigType) SetSniffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh15ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)|RegisterCh15ctrltrigFieldSniffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldSniffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffffff)&^RegisterCh15ctrltrigFieldSniffenMask)
 	}
 }
 
@@ -18087,13 +18091,11 @@ func (r *RegisterCh15ctrltrigType) GetWriteerror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh15ctrltrigFieldWriteerrorMask) != 0
 }
 
-// SetWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
-func (r *RegisterCh15ctrltrigType) SetWriteerror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh15ctrltrigFieldWriteerrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldWriteerrorMask)
-	}
+// ClearWriteerror If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)
+//
+// ClearWriteerror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh15ctrltrigType) ClearWriteerror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh15ctrltrigFieldWriteerrorMask)
 }
 
 const (
@@ -18106,13 +18108,11 @@ func (r *RegisterCh15ctrltrigType) GetReaderror() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCh15ctrltrigFieldReaderrorMask) != 0
 }
 
-// SetReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
-func (r *RegisterCh15ctrltrigType) SetReaderror(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh15ctrltrigFieldReaderrorMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh15ctrltrigFieldReaderrorMask)
-	}
+// ClearReaderror If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)
+//
+// ClearReaderror clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh15ctrltrigType) ClearReaderror() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ffffff)|RegisterCh15ctrltrigFieldReaderrorMask)
 }
 
 const (
@@ -18604,14 +18604,18 @@ func (r *RegisterIntrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrType) HasBits(mask uint32) bool {
@@ -18629,9 +18633,11 @@ func (r *RegisterIntrType) GetIntr() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldIntrMask) >> RegisterIntrFieldIntrShift)
 }
 
-// SetIntr Raw interrupt status for DMA Channels 0..15. Bit n corresponds to channel n. Ignores any masking or forcing. Channel interrupts can be cleared by writing a bit mask to INTR or INTS0/1/2/3. Channel interrupts can be routed to either of four system-level IRQs based on INTE0, INTE1, INTE2 and INTE3. The multiple system-level interrupts might be used to allow NVIC IRQ preemption for more time-critical channels, to spread IRQ load across different cores, or to target IRQs to different security domains. It is also valid to ignore the multiple IRQs, and just use INTE0/INTS0/IRQ 0. If this register is accessed at a security/privilege level less than that of a given channel (as defined by that channel's SECCFG_CHx register), then that channel's interrupt status will read as 0, ignore writes.
-func (r *RegisterIntrType) SetIntr(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldIntrMask)|(uint32(value)<<RegisterIntrFieldIntrShift))
+// ClearIntr Raw interrupt status for DMA Channels 0..15. Bit n corresponds to channel n. Ignores any masking or forcing. Channel interrupts can be cleared by writing a bit mask to INTR or INTS0/1/2/3. Channel interrupts can be routed to either of four system-level IRQs based on INTE0, INTE1, INTE2 and INTE3. The multiple system-level interrupts might be used to allow NVIC IRQ preemption for more time-critical channels, to spread IRQ load across different cores, or to target IRQs to different security domains. It is also valid to ignore the multiple IRQs, and just use INTE0/INTS0/IRQ 0. If this register is accessed at a security/privilege level less than that of a given channel (as defined by that channel's SECCFG_CHx register), then that channel's interrupt status will read as 0, ignore writes.
+//
+// ClearIntr clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearIntr(bits uint16) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterIntrFieldIntrShift) & RegisterIntrFieldIntrMask))
 }
 
 // RegisterInte0Type Interrupt Enables for IRQ 0
@@ -18727,14 +18733,18 @@ func (r *RegisterInts0Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterInts0Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterInts0Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterInts0Type) HasBits(mask uint32) bool {
@@ -18752,9 +18762,11 @@ func (r *RegisterInts0Type) GetInts0() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterInts0FieldInts0Mask) >> RegisterInts0FieldInts0Shift)
 }
 
-// SetInts0 Indicates active channel interrupt requests which are currently causing IRQ 0 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ0) read as 0 in this register, and ignore writes.
-func (r *RegisterInts0Type) SetInts0(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterInts0FieldInts0Mask)|(uint32(value)<<RegisterInts0FieldInts0Shift))
+// ClearInts0 Indicates active channel interrupt requests which are currently causing IRQ 0 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ0) read as 0 in this register, and ignore writes.
+//
+// ClearInts0 clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterInts0Type) ClearInts0(bits uint16) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterInts0FieldInts0Shift) & RegisterInts0FieldInts0Mask))
 }
 
 // RegisterInte1Type Interrupt Enables for IRQ 1
@@ -18850,14 +18862,18 @@ func (r *RegisterInts1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterInts1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterInts1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterInts1Type) HasBits(mask uint32) bool {
@@ -18875,9 +18891,11 @@ func (r *RegisterInts1Type) GetInts1() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterInts1FieldInts1Mask) >> RegisterInts1FieldInts1Shift)
 }
 
-// SetInts1 Indicates active channel interrupt requests which are currently causing IRQ 1 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ1) read as 0 in this register, and ignore writes.
-func (r *RegisterInts1Type) SetInts1(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterInts1FieldInts1Mask)|(uint32(value)<<RegisterInts1FieldInts1Shift))
+// ClearInts1 Indicates active channel interrupt requests which are currently causing IRQ 1 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ1) read as 0 in this register, and ignore writes.
+//
+// ClearInts1 clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterInts1Type) ClearInts1(bits uint16) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterInts1FieldInts1Shift) & RegisterInts1FieldInts1Mask))
 }
 
 // RegisterInte2Type Interrupt Enables for IRQ 2
@@ -18973,14 +18991,18 @@ func (r *RegisterInts2Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterInts2Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterInts2Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterInts2Type) HasBits(mask uint32) bool {
@@ -18998,9 +19020,11 @@ func (r *RegisterInts2Type) GetInts2() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterInts2FieldInts2Mask) >> RegisterInts2FieldInts2Shift)
 }
 
-// SetInts2 Indicates active channel interrupt requests which are currently causing IRQ 2 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ2) read as 0 in this register, and ignore writes.
-func (r *RegisterInts2Type) SetInts2(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterInts2FieldInts2Mask)|(uint32(value)<<RegisterInts2FieldInts2Shift))
+// ClearInts2 Indicates active channel interrupt requests which are currently causing IRQ 2 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ2) read as 0 in this register, and ignore writes.
+//
+// ClearInts2 clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterInts2Type) ClearInts2(bits uint16) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterInts2FieldInts2Shift) & RegisterInts2FieldInts2Mask))
 }
 
 // RegisterInte3Type Interrupt Enables for IRQ 3
@@ -19096,14 +19120,18 @@ func (r *RegisterInts3Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterInts3Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterInts3Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterInts3Type) HasBits(mask uint32) bool {
@@ -19121,9 +19149,11 @@ func (r *RegisterInts3Type) GetInts3() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterInts3FieldInts3Mask) >> RegisterInts3FieldInts3Shift)
 }
 
-// SetInts3 Indicates active channel interrupt requests which are currently causing IRQ 3 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ3) read as 0 in this register, and ignore writes.
-func (r *RegisterInts3Type) SetInts3(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterInts3FieldInts3Mask)|(uint32(value)<<RegisterInts3FieldInts3Shift))
+// ClearInts3 Indicates active channel interrupt requests which are currently causing IRQ 3 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ3) read as 0 in this register, and ignore writes.
+//
+// ClearInts3 clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterInts3Type) ClearInts3(bits uint16) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterInts3FieldInts3Shift) & RegisterInts3FieldInts3Mask))
 }
 
 // RegisterTimer0Type Pacing (X/Y) fractional timer The pacing timer produces TREQ assertions at a rate set by ((X/Y) * sys_clk). This equation is evaluated every sys_clk cycles and therefore can only generate TREQs at a rate of 1 per sys_clk (i.e. permanent TREQ) or less.
@@ -19361,14 +19391,18 @@ func (r *RegisterMultichantriggerType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterMultichantriggerType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterMultichantriggerType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterMultichantriggerType) HasBits(mask uint32) bool {
@@ -19386,9 +19420,11 @@ func (r *RegisterMultichantriggerType) GetMultichantrigger() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterMultichantriggerFieldMultichantriggerMask) >> RegisterMultichantriggerFieldMultichantriggerShift)
 }
 
-// SetMultichantrigger Each bit in this register corresponds to a DMA channel. Writing a 1 to the relevant bit is the same as writing to that channel's trigger register; the channel will start if it is currently enabled and not already busy.
-func (r *RegisterMultichantriggerType) SetMultichantrigger(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterMultichantriggerFieldMultichantriggerMask)|(uint32(value)<<RegisterMultichantriggerFieldMultichantriggerShift))
+// ClearMultichantrigger Each bit in this register corresponds to a DMA channel. Writing a 1 to the relevant bit is the same as writing to that channel's trigger register; the channel will start if it is currently enabled and not already busy.
+//
+// ClearMultichantrigger clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterMultichantriggerType) ClearMultichantrigger(bits uint16) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterMultichantriggerFieldMultichantriggerShift) & RegisterMultichantriggerFieldMultichantriggerMask))
 }
 
 // RegisterSniffctrlType Sniffer Control
@@ -19649,14 +19685,18 @@ func (r *RegisterChanabortType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterChanabortType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterChanabortType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterChanabortType) HasBits(mask uint32) bool {
@@ -19674,9 +19714,11 @@ func (r *RegisterChanabortType) GetChanabort() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterChanabortFieldChanabortMask) >> RegisterChanabortFieldChanabortShift)
 }
 
-// SetChanabort Each bit corresponds to a channel. Writing a 1 aborts whatever transfer sequence is in progress on that channel. The bit will remain high until any in-flight transfers have been flushed through the address and data FIFOs. After writing, this register must be polled until it returns all-zero. Until this point, it is unsafe to restart the channel.
-func (r *RegisterChanabortType) SetChanabort(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterChanabortFieldChanabortMask)|(uint32(value)<<RegisterChanabortFieldChanabortShift))
+// ClearChanabort Each bit corresponds to a channel. Writing a 1 aborts whatever transfer sequence is in progress on that channel. The bit will remain high until any in-flight transfers have been flushed through the address and data FIFOs. After writing, this register must be polled until it returns all-zero. Until this point, it is unsafe to restart the channel.
+//
+// ClearChanabort clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterChanabortType) ClearChanabort(bits uint16) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterChanabortFieldChanabortShift) & RegisterChanabortFieldChanabortMask))
 }
 
 // RegisterNchannelsType The number of channels this DMA instance is equipped with. This DMA supports up to 16 hardware channels, but can be configured with as few as one, to minimise silicon area.
@@ -22720,14 +22762,18 @@ func (r *RegisterCh0dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh0dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh0dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh0dbgctdreqType) HasBits(mask uint32) bool {
@@ -22744,8 +22790,9 @@ func (r *RegisterCh0dbgctdreqType) GetCh0dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh0dbgctdreqFieldCh0dbgctdreqMask) >> RegisterCh0dbgctdreqFieldCh0dbgctdreqShift)
 }
 
-func (r *RegisterCh0dbgctdreqType) SetCh0dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh0dbgctdreqFieldCh0dbgctdreqMask)|(uint32(value)<<RegisterCh0dbgctdreqFieldCh0dbgctdreqShift))
+// ClearCh0dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh0dbgctdreqType) ClearCh0dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh0dbgctdreqFieldCh0dbgctdreqShift) & RegisterCh0dbgctdreqFieldCh0dbgctdreqMask))
 }
 
 // RegisterCh0dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -22794,14 +22841,18 @@ func (r *RegisterCh1dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh1dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh1dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh1dbgctdreqType) HasBits(mask uint32) bool {
@@ -22818,8 +22869,9 @@ func (r *RegisterCh1dbgctdreqType) GetCh1dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh1dbgctdreqFieldCh1dbgctdreqMask) >> RegisterCh1dbgctdreqFieldCh1dbgctdreqShift)
 }
 
-func (r *RegisterCh1dbgctdreqType) SetCh1dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh1dbgctdreqFieldCh1dbgctdreqMask)|(uint32(value)<<RegisterCh1dbgctdreqFieldCh1dbgctdreqShift))
+// ClearCh1dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh1dbgctdreqType) ClearCh1dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh1dbgctdreqFieldCh1dbgctdreqShift) & RegisterCh1dbgctdreqFieldCh1dbgctdreqMask))
 }
 
 // RegisterCh1dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -22868,14 +22920,18 @@ func (r *RegisterCh2dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh2dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh2dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh2dbgctdreqType) HasBits(mask uint32) bool {
@@ -22892,8 +22948,9 @@ func (r *RegisterCh2dbgctdreqType) GetCh2dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh2dbgctdreqFieldCh2dbgctdreqMask) >> RegisterCh2dbgctdreqFieldCh2dbgctdreqShift)
 }
 
-func (r *RegisterCh2dbgctdreqType) SetCh2dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh2dbgctdreqFieldCh2dbgctdreqMask)|(uint32(value)<<RegisterCh2dbgctdreqFieldCh2dbgctdreqShift))
+// ClearCh2dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh2dbgctdreqType) ClearCh2dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh2dbgctdreqFieldCh2dbgctdreqShift) & RegisterCh2dbgctdreqFieldCh2dbgctdreqMask))
 }
 
 // RegisterCh2dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -22942,14 +22999,18 @@ func (r *RegisterCh3dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh3dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh3dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh3dbgctdreqType) HasBits(mask uint32) bool {
@@ -22966,8 +23027,9 @@ func (r *RegisterCh3dbgctdreqType) GetCh3dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh3dbgctdreqFieldCh3dbgctdreqMask) >> RegisterCh3dbgctdreqFieldCh3dbgctdreqShift)
 }
 
-func (r *RegisterCh3dbgctdreqType) SetCh3dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh3dbgctdreqFieldCh3dbgctdreqMask)|(uint32(value)<<RegisterCh3dbgctdreqFieldCh3dbgctdreqShift))
+// ClearCh3dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh3dbgctdreqType) ClearCh3dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh3dbgctdreqFieldCh3dbgctdreqShift) & RegisterCh3dbgctdreqFieldCh3dbgctdreqMask))
 }
 
 // RegisterCh3dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -23016,14 +23078,18 @@ func (r *RegisterCh4dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh4dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh4dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh4dbgctdreqType) HasBits(mask uint32) bool {
@@ -23040,8 +23106,9 @@ func (r *RegisterCh4dbgctdreqType) GetCh4dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh4dbgctdreqFieldCh4dbgctdreqMask) >> RegisterCh4dbgctdreqFieldCh4dbgctdreqShift)
 }
 
-func (r *RegisterCh4dbgctdreqType) SetCh4dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh4dbgctdreqFieldCh4dbgctdreqMask)|(uint32(value)<<RegisterCh4dbgctdreqFieldCh4dbgctdreqShift))
+// ClearCh4dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh4dbgctdreqType) ClearCh4dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh4dbgctdreqFieldCh4dbgctdreqShift) & RegisterCh4dbgctdreqFieldCh4dbgctdreqMask))
 }
 
 // RegisterCh4dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -23090,14 +23157,18 @@ func (r *RegisterCh5dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh5dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh5dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh5dbgctdreqType) HasBits(mask uint32) bool {
@@ -23114,8 +23185,9 @@ func (r *RegisterCh5dbgctdreqType) GetCh5dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh5dbgctdreqFieldCh5dbgctdreqMask) >> RegisterCh5dbgctdreqFieldCh5dbgctdreqShift)
 }
 
-func (r *RegisterCh5dbgctdreqType) SetCh5dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh5dbgctdreqFieldCh5dbgctdreqMask)|(uint32(value)<<RegisterCh5dbgctdreqFieldCh5dbgctdreqShift))
+// ClearCh5dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh5dbgctdreqType) ClearCh5dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh5dbgctdreqFieldCh5dbgctdreqShift) & RegisterCh5dbgctdreqFieldCh5dbgctdreqMask))
 }
 
 // RegisterCh5dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -23164,14 +23236,18 @@ func (r *RegisterCh6dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh6dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh6dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh6dbgctdreqType) HasBits(mask uint32) bool {
@@ -23188,8 +23264,9 @@ func (r *RegisterCh6dbgctdreqType) GetCh6dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh6dbgctdreqFieldCh6dbgctdreqMask) >> RegisterCh6dbgctdreqFieldCh6dbgctdreqShift)
 }
 
-func (r *RegisterCh6dbgctdreqType) SetCh6dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh6dbgctdreqFieldCh6dbgctdreqMask)|(uint32(value)<<RegisterCh6dbgctdreqFieldCh6dbgctdreqShift))
+// ClearCh6dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh6dbgctdreqType) ClearCh6dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh6dbgctdreqFieldCh6dbgctdreqShift) & RegisterCh6dbgctdreqFieldCh6dbgctdreqMask))
 }
 
 // RegisterCh6dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -23238,14 +23315,18 @@ func (r *RegisterCh7dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh7dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh7dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh7dbgctdreqType) HasBits(mask uint32) bool {
@@ -23262,8 +23343,9 @@ func (r *RegisterCh7dbgctdreqType) GetCh7dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh7dbgctdreqFieldCh7dbgctdreqMask) >> RegisterCh7dbgctdreqFieldCh7dbgctdreqShift)
 }
 
-func (r *RegisterCh7dbgctdreqType) SetCh7dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh7dbgctdreqFieldCh7dbgctdreqMask)|(uint32(value)<<RegisterCh7dbgctdreqFieldCh7dbgctdreqShift))
+// ClearCh7dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh7dbgctdreqType) ClearCh7dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh7dbgctdreqFieldCh7dbgctdreqShift) & RegisterCh7dbgctdreqFieldCh7dbgctdreqMask))
 }
 
 // RegisterCh7dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -23312,14 +23394,18 @@ func (r *RegisterCh8dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh8dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh8dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh8dbgctdreqType) HasBits(mask uint32) bool {
@@ -23336,8 +23422,9 @@ func (r *RegisterCh8dbgctdreqType) GetCh8dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh8dbgctdreqFieldCh8dbgctdreqMask) >> RegisterCh8dbgctdreqFieldCh8dbgctdreqShift)
 }
 
-func (r *RegisterCh8dbgctdreqType) SetCh8dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh8dbgctdreqFieldCh8dbgctdreqMask)|(uint32(value)<<RegisterCh8dbgctdreqFieldCh8dbgctdreqShift))
+// ClearCh8dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh8dbgctdreqType) ClearCh8dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh8dbgctdreqFieldCh8dbgctdreqShift) & RegisterCh8dbgctdreqFieldCh8dbgctdreqMask))
 }
 
 // RegisterCh8dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -23386,14 +23473,18 @@ func (r *RegisterCh9dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh9dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh9dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh9dbgctdreqType) HasBits(mask uint32) bool {
@@ -23410,8 +23501,9 @@ func (r *RegisterCh9dbgctdreqType) GetCh9dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh9dbgctdreqFieldCh9dbgctdreqMask) >> RegisterCh9dbgctdreqFieldCh9dbgctdreqShift)
 }
 
-func (r *RegisterCh9dbgctdreqType) SetCh9dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh9dbgctdreqFieldCh9dbgctdreqMask)|(uint32(value)<<RegisterCh9dbgctdreqFieldCh9dbgctdreqShift))
+// ClearCh9dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh9dbgctdreqType) ClearCh9dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh9dbgctdreqFieldCh9dbgctdreqShift) & RegisterCh9dbgctdreqFieldCh9dbgctdreqMask))
 }
 
 // RegisterCh9dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -23460,14 +23552,18 @@ func (r *RegisterCh10dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh10dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh10dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh10dbgctdreqType) HasBits(mask uint32) bool {
@@ -23484,8 +23580,9 @@ func (r *RegisterCh10dbgctdreqType) GetCh10dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh10dbgctdreqFieldCh10dbgctdreqMask) >> RegisterCh10dbgctdreqFieldCh10dbgctdreqShift)
 }
 
-func (r *RegisterCh10dbgctdreqType) SetCh10dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh10dbgctdreqFieldCh10dbgctdreqMask)|(uint32(value)<<RegisterCh10dbgctdreqFieldCh10dbgctdreqShift))
+// ClearCh10dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh10dbgctdreqType) ClearCh10dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh10dbgctdreqFieldCh10dbgctdreqShift) & RegisterCh10dbgctdreqFieldCh10dbgctdreqMask))
 }
 
 // RegisterCh10dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -23534,14 +23631,18 @@ func (r *RegisterCh11dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh11dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh11dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh11dbgctdreqType) HasBits(mask uint32) bool {
@@ -23558,8 +23659,9 @@ func (r *RegisterCh11dbgctdreqType) GetCh11dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh11dbgctdreqFieldCh11dbgctdreqMask) >> RegisterCh11dbgctdreqFieldCh11dbgctdreqShift)
 }
 
-func (r *RegisterCh11dbgctdreqType) SetCh11dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh11dbgctdreqFieldCh11dbgctdreqMask)|(uint32(value)<<RegisterCh11dbgctdreqFieldCh11dbgctdreqShift))
+// ClearCh11dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh11dbgctdreqType) ClearCh11dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh11dbgctdreqFieldCh11dbgctdreqShift) & RegisterCh11dbgctdreqFieldCh11dbgctdreqMask))
 }
 
 // RegisterCh11dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -23608,14 +23710,18 @@ func (r *RegisterCh12dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh12dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh12dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh12dbgctdreqType) HasBits(mask uint32) bool {
@@ -23632,8 +23738,9 @@ func (r *RegisterCh12dbgctdreqType) GetCh12dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh12dbgctdreqFieldCh12dbgctdreqMask) >> RegisterCh12dbgctdreqFieldCh12dbgctdreqShift)
 }
 
-func (r *RegisterCh12dbgctdreqType) SetCh12dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh12dbgctdreqFieldCh12dbgctdreqMask)|(uint32(value)<<RegisterCh12dbgctdreqFieldCh12dbgctdreqShift))
+// ClearCh12dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh12dbgctdreqType) ClearCh12dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh12dbgctdreqFieldCh12dbgctdreqShift) & RegisterCh12dbgctdreqFieldCh12dbgctdreqMask))
 }
 
 // RegisterCh12dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -23682,14 +23789,18 @@ func (r *RegisterCh13dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh13dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh13dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh13dbgctdreqType) HasBits(mask uint32) bool {
@@ -23706,8 +23817,9 @@ func (r *RegisterCh13dbgctdreqType) GetCh13dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh13dbgctdreqFieldCh13dbgctdreqMask) >> RegisterCh13dbgctdreqFieldCh13dbgctdreqShift)
 }
 
-func (r *RegisterCh13dbgctdreqType) SetCh13dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh13dbgctdreqFieldCh13dbgctdreqMask)|(uint32(value)<<RegisterCh13dbgctdreqFieldCh13dbgctdreqShift))
+// ClearCh13dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh13dbgctdreqType) ClearCh13dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh13dbgctdreqFieldCh13dbgctdreqShift) & RegisterCh13dbgctdreqFieldCh13dbgctdreqMask))
 }
 
 // RegisterCh13dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -23756,14 +23868,18 @@ func (r *RegisterCh14dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh14dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh14dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh14dbgctdreqType) HasBits(mask uint32) bool {
@@ -23780,8 +23896,9 @@ func (r *RegisterCh14dbgctdreqType) GetCh14dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh14dbgctdreqFieldCh14dbgctdreqMask) >> RegisterCh14dbgctdreqFieldCh14dbgctdreqShift)
 }
 
-func (r *RegisterCh14dbgctdreqType) SetCh14dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh14dbgctdreqFieldCh14dbgctdreqMask)|(uint32(value)<<RegisterCh14dbgctdreqFieldCh14dbgctdreqShift))
+// ClearCh14dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh14dbgctdreqType) ClearCh14dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh14dbgctdreqFieldCh14dbgctdreqShift) & RegisterCh14dbgctdreqFieldCh14dbgctdreqMask))
 }
 
 // RegisterCh14dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer
@@ -23830,14 +23947,18 @@ func (r *RegisterCh15dbgctdreqType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh15dbgctdreqType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh15dbgctdreqType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCh15dbgctdreqType) HasBits(mask uint32) bool {
@@ -23854,8 +23975,9 @@ func (r *RegisterCh15dbgctdreqType) GetCh15dbgctdreq() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCh15dbgctdreqFieldCh15dbgctdreqMask) >> RegisterCh15dbgctdreqFieldCh15dbgctdreqShift)
 }
 
-func (r *RegisterCh15dbgctdreqType) SetCh15dbgctdreq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh15dbgctdreqFieldCh15dbgctdreqMask)|(uint32(value)<<RegisterCh15dbgctdreqFieldCh15dbgctdreqShift))
+// ClearCh15dbgctdreq clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCh15dbgctdreqType) ClearCh15dbgctdreq(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCh15dbgctdreqFieldCh15dbgctdreqShift) & RegisterCh15dbgctdreqFieldCh15dbgctdreqMask))
 }
 
 // RegisterCh15dbgtcrType Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer

@@ -13,7 +13,7 @@ def CRSPeripheral : PeripheralType<"CRS", "CRS"> {
       Field<"ESYNCIE", 3, 1, ReadWrite, "Expected SYNC interrupt enable">,
       Field<"CEN", 5, 1, ReadWrite, "Frequency error counter enable This bit enables the oscillator clock for the frequency error counter. When this bit is set, the CRS_CFGR register is write-protected and cannot be modified.">,
       Field<"AUTOTRIMEN", 6, 1, ReadWrite, "Automatic trimming enable This bit enables the automatic hardware adjustment of TRIM bits according to the measured frequency error between two SYNC events. If this bit is set, the TRIM bits are read-only. The TRIM value can be adjusted by hardware by one or two steps at a time, depending on the measured frequency error value. Refer to Section7.3.4: Frequency error evaluation and automatic trimming for more details.">,
-      Field<"SWSYNC", 7, 1, Read, "Generate software SYNC event This bit is set by software in order to generate a software SYNC event. It is automatically cleared by hardware.">,
+      Field<"SWSYNC", 7, 1, WriteOneToSet, "Generate software SYNC event This bit is set by software in order to generate a software SYNC event. It is automatically cleared by hardware.">,
       Field<"TRIM", 8, 6, ReadWrite, "HSI48 oscillator smooth trimming These bits provide a user-programmable trimming value to the HSI48 oscillator. They can be programmed to adjust to variations in voltage and temperature that influence the frequency of the HSI48. The default value is 32, which corresponds to the middle of the trimming interval. The trimming step is around 67 kHz between two consecutive TRIM steps. A higher TRIM value corresponds to a higher output frequency. When the AUTOTRIMEN bit is set, this field is controlled by hardware and is read-only.">,
     ], "CRS control register">,
     Register<"CFGR", 0x4, 32, [
@@ -35,10 +35,10 @@ def CRSPeripheral : PeripheralType<"CRS", "CRS"> {
       Field<"FECAP", 16, 16, ReadWrite, "Frequency error capture FECAP is the frequency error counter value latched in the time of the last SYNC event. Refer to Section7.3.4: Frequency error evaluation and automatic trimming for more details about FECAP usage.">,
     ], "CRS interrupt and status register">,
     Register<"ICR", 0xc, 32, [
-      Field<"SYNCOKC", 0, 1, ReadWrite, "SYNC event OK clear flag Writing 1 to this bit clears the SYNCOKF flag in the CRS_ISR register.">,
-      Field<"SYNCWARNC", 1, 1, ReadWrite, "SYNC warning clear flag Writing 1 to this bit clears the SYNCWARNF flag in the CRS_ISR register.">,
-      Field<"ERRC", 2, 1, ReadWrite, "Error clear flag Writing 1 to this bit clears TRIMOVF, SYNCMISS and SYNCERR bits and consequently also the ERRF flag in the CRS_ISR register.">,
-      Field<"ESYNCC", 3, 1, ReadWrite, "Expected SYNC clear flag Writing 1 to this bit clears the ESYNCF flag in the CRS_ISR register.">,
+      Field<"SYNCOKC", 0, 1, WriteOneToClear, "SYNC event OK clear flag Writing 1 to this bit clears the SYNCOKF flag in the CRS_ISR register.">,
+      Field<"SYNCWARNC", 1, 1, WriteOneToClear, "SYNC warning clear flag Writing 1 to this bit clears the SYNCWARNF flag in the CRS_ISR register.">,
+      Field<"ERRC", 2, 1, WriteOneToClear, "Error clear flag Writing 1 to this bit clears TRIMOVF, SYNCMISS and SYNCERR bits and consequently also the ERRF flag in the CRS_ISR register.">,
+      Field<"ESYNCC", 3, 1, WriteOneToClear, "Expected SYNC clear flag Writing 1 to this bit clears the ESYNCF flag in the CRS_ISR register.">,
     ], "CRS interrupt flag clear register">,
   ];
 }

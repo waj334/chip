@@ -93,64 +93,64 @@ def TIMER0Peripheral : PeripheralType<"TIMER0", "Timer/Counter 0"> {
       ]>,
     ], "Shortcuts between local events and tasks">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"COMPARE0", 16, 1, ReadWrite, "Write '1' to enable interrupt for event COMPARE[0]", [
+      Field<"COMPARE0", 16, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event COMPARE[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"COMPARE1", 17, 1, ReadWrite, "Write '1' to enable interrupt for event COMPARE[1]", [
+      Field<"COMPARE1", 17, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event COMPARE[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"COMPARE2", 18, 1, ReadWrite, "Write '1' to enable interrupt for event COMPARE[2]", [
+      Field<"COMPARE2", 18, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event COMPARE[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"COMPARE3", 19, 1, ReadWrite, "Write '1' to enable interrupt for event COMPARE[3]", [
+      Field<"COMPARE3", 19, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event COMPARE[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"COMPARE4", 20, 1, ReadWrite, "Write '1' to enable interrupt for event COMPARE[4]", [
+      Field<"COMPARE4", 20, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event COMPARE[4]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"COMPARE5", 21, 1, ReadWrite, "Write '1' to enable interrupt for event COMPARE[5]", [
+      Field<"COMPARE5", 21, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event COMPARE[5]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"COMPARE0", 16, 1, ReadWrite, "Write '1' to disable interrupt for event COMPARE[0]", [
+      Field<"COMPARE0", 16, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event COMPARE[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"COMPARE1", 17, 1, ReadWrite, "Write '1' to disable interrupt for event COMPARE[1]", [
+      Field<"COMPARE1", 17, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event COMPARE[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"COMPARE2", 18, 1, ReadWrite, "Write '1' to disable interrupt for event COMPARE[2]", [
+      Field<"COMPARE2", 18, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event COMPARE[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"COMPARE3", 19, 1, ReadWrite, "Write '1' to disable interrupt for event COMPARE[3]", [
+      Field<"COMPARE3", 19, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event COMPARE[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"COMPARE4", 20, 1, ReadWrite, "Write '1' to disable interrupt for event COMPARE[4]", [
+      Field<"COMPARE4", 20, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event COMPARE[4]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"COMPARE5", 21, 1, ReadWrite, "Write '1' to disable interrupt for event COMPARE[5]", [
+      Field<"COMPARE5", 21, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event COMPARE[5]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

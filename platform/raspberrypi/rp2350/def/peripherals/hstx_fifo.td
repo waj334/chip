@@ -10,7 +10,7 @@ def HSTX_FIFOPeripheral : PeripheralType<"HSTX_FIFO", "FIFO status and write acc
       Field<"LEVEL", 0, 8, Read>,
       Field<"FULL", 8, 1, Read>,
       Field<"EMPTY", 9, 1, Read>,
-      Field<"WOF", 10, 1, ReadWrite, "FIFO was written when full. Write 1 to clear.">,
+      Field<"WOF", 10, 1, ReadWriteOneToClear, "FIFO was written when full. Write 1 to clear.">,
     ], "FIFO status">,
     Register<"FIFO", 0x4, 32, [
       Field<"FIFO", 0, 32, Write>,

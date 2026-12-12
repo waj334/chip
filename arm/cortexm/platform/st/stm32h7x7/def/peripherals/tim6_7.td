@@ -22,10 +22,10 @@ def TIM6_7Peripheral : PeripheralType<"TIM6_7", "Basic timers"> {
       Field<"UDE", 8, 1, ReadWrite, "Update DMA request enable">,
     ], "DMA/Interrupt enable register">,
     Register<"SR", 0x10, 32, [
-      Field<"UIF", 0, 1, ReadWrite, "Update interrupt flag">,
+      Field<"UIF", 0, 1, ReadWriteZeroToClear, "Update interrupt flag">,
     ], "status register">,
     Register<"EGR", 0x14, 32, [
-      Field<"UG", 0, 1, ReadWrite, "Update generation">,
+      Field<"UG", 0, 1, WriteOneToSet, "Update generation">,
     ], "event generation register">,
     Register<"CNT", 0x24, 32, [
       Field<"CNT", 0, 16, ReadWrite, "Low counter value">,

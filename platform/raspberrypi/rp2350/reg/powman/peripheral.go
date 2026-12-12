@@ -85,14 +85,18 @@ func (r *RegisterBadpasswdType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterBadpasswdType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterBadpasswdType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterBadpasswdType) HasBits(mask uint32) bool {
@@ -109,12 +113,9 @@ func (r *RegisterBadpasswdType) GetBadpasswd() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterBadpasswdFieldBadpasswdMask) != 0
 }
 
-func (r *RegisterBadpasswdType) SetBadpasswd(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBadpasswdFieldBadpasswdMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBadpasswdFieldBadpasswdMask)
-	}
+// ClearBadpasswd clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBadpasswdType) ClearBadpasswd() {
+	volatile.StoreUint32((*uint32)(r), RegisterBadpasswdFieldBadpasswdMask)
 }
 
 // RegisterVregctrlType Voltage Regulator Control
@@ -800,14 +801,18 @@ func (r *RegisterChipresetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterChipresetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterChipresetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1)&^mask)
 }
 
 func (r *RegisterChipresetType) HasBits(mask uint32) bool {
@@ -828,9 +833,9 @@ func (r *RegisterChipresetType) GetDoubletap() bool {
 // SetDoubletap This flag is set by double-tapping RUN. It tells bootcode to go into the bootloader.
 func (r *RegisterChipresetType) SetDoubletap(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChipresetFieldDoubletapMask)
+		volatile.StoreUint32((*uint32)(r), RegisterChipresetFieldDoubletapMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChipresetFieldDoubletapMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -844,13 +849,11 @@ func (r *RegisterChipresetType) GetRescueflag() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChipresetFieldRescueflagMask) != 0
 }
 
-// SetRescueflag This is set by a rescue reset from the RP-AP. Its purpose is to halt before the bootrom before booting from flash in order to recover from a boot lock-up. The debugger can then attach once the bootrom has been halted and flash some working code that does not lock up.
-func (r *RegisterChipresetType) SetRescueflag(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChipresetFieldRescueflagMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChipresetFieldRescueflagMask)
-	}
+// ClearRescueflag This is set by a rescue reset from the RP-AP. Its purpose is to halt before the bootrom before booting from flash in order to recover from a boot lock-up. The debugger can then attach once the bootrom has been halted and flash some working code that does not lock up.
+//
+// ClearRescueflag clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChipresetType) ClearRescueflag() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1)|RegisterChipresetFieldRescueflagMask)
 }
 
 const (
@@ -1294,14 +1297,18 @@ func (r *RegisterStateType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterStateType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf0)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterStateType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf0)&^mask)
 }
 
 func (r *RegisterStateType) HasBits(mask uint32) bool {
@@ -1331,7 +1338,7 @@ func (r *RegisterStateType) GetReq() uint8 {
 
 // SetReq This is written by software or hardware to request a new power state
 func (r *RegisterStateType) SetReq(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterStateFieldReqMask)|(uint32(value)<<RegisterStateFieldReqShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterStateFieldReqShift))
 }
 
 const (
@@ -1344,13 +1351,11 @@ func (r *RegisterStateType) GetReqignored() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterStateFieldReqignoredMask) != 0
 }
 
-// SetReqignored Indicates that a software state change request was ignored because it clashed with an ongoing hardware or debugger request
-func (r *RegisterStateType) SetReqignored(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterStateFieldReqignoredMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterStateFieldReqignoredMask)
-	}
+// ClearReqignored Indicates that a software state change request was ignored because it clashed with an ongoing hardware or debugger request
+//
+// ClearReqignored clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterStateType) ClearReqignored() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf0)|RegisterStateFieldReqignoredMask)
 }
 
 const (
@@ -1363,13 +1368,11 @@ func (r *RegisterStateType) GetPwrupwhilewaiting() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterStateFieldPwrupwhilewaitingMask) != 0
 }
 
-// SetPwrupwhilewaiting Indicates that a power state change request was ignored because of a pending power state change request
-func (r *RegisterStateType) SetPwrupwhilewaiting(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterStateFieldPwrupwhilewaitingMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterStateFieldPwrupwhilewaitingMask)
-	}
+// ClearPwrupwhilewaiting Indicates that a power state change request was ignored because of a pending power state change request
+//
+// ClearPwrupwhilewaiting clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterStateType) ClearPwrupwhilewaiting() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf0)|RegisterStateFieldPwrupwhilewaitingMask)
 }
 
 const (
@@ -2378,14 +2381,18 @@ func (r *RegisterTimerType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTimerType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2033)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTimerType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2033)&^mask)
 }
 
 func (r *RegisterTimerType) HasBits(mask uint32) bool {
@@ -2406,9 +2413,9 @@ func (r *RegisterTimerType) GetNonsecwrite() bool {
 // SetNonsecwrite Control whether Non-secure software can write to the timer registers. All other registers are hardwired to be inaccessible to Non-secure.
 func (r *RegisterTimerType) SetNonsecwrite(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimerFieldNonsecwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2032)|RegisterTimerFieldNonsecwriteMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimerFieldNonsecwriteMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2032)&^RegisterTimerFieldNonsecwriteMask)
 	}
 }
 
@@ -2425,9 +2432,9 @@ func (r *RegisterTimerType) GetRun() bool {
 // SetRun Timer enable. Setting this bit loads the timer with the values within the SET_TIME registers, and causes the timer to begin counting up. Clearing this bit stops the timer from counting. Before enabling the timer, set the POWMAN_LPOSC_FREQ* and POWMAN_XOSC_FREQ* registers to configure the count rate, and initialise the current time by writing to SET_TIME_63TO48 through SET_TIME_15TO0. You must not write to the SET_TIME_x registers when the timer is running. Once configured, start the timer by setting POWMAN_TIMER_RUN=1. This will start the timer running from the LPOSC. When the XOSC is available switch the reference clock to XOSC then select it as the timer clock by setting POWMAN_TIMER_USE_XOSC=1
 func (r *RegisterTimerType) SetRun(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimerFieldRunMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2031)|RegisterTimerFieldRunMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimerFieldRunMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2031)&^RegisterTimerFieldRunMask)
 	}
 }
 
@@ -2442,12 +2449,10 @@ func (r *RegisterTimerType) GetClear() bool {
 }
 
 // SetClear Clears the timer, does not disable the timer and does not affect the alarm. This control can be written at any time.
-func (r *RegisterTimerType) SetClear(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimerFieldClearMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimerFieldClearMask)
-	}
+//
+// SetClear sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimerType) SetClear() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2033)|RegisterTimerFieldClearMask)
 }
 
 const (
@@ -2463,9 +2468,9 @@ func (r *RegisterTimerType) GetAlarmenab() bool {
 // SetAlarmenab Enables the alarm. The alarm must be disabled while writing the alarm time.
 func (r *RegisterTimerType) SetAlarmenab(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimerFieldAlarmenabMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2023)|RegisterTimerFieldAlarmenabMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimerFieldAlarmenabMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2023)&^RegisterTimerFieldAlarmenabMask)
 	}
 }
 
@@ -2482,9 +2487,9 @@ func (r *RegisterTimerType) GetPwruponalarm() bool {
 // SetPwruponalarm Alarm wakes the chip from low power mode
 func (r *RegisterTimerType) SetPwruponalarm(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimerFieldPwruponalarmMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2013)|RegisterTimerFieldPwruponalarmMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimerFieldPwruponalarmMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2013)&^RegisterTimerFieldPwruponalarmMask)
 	}
 }
 
@@ -2498,13 +2503,11 @@ func (r *RegisterTimerType) GetAlarm() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimerFieldAlarmMask) != 0
 }
 
-// SetAlarm Alarm has fired. Write to 1 to clear the alarm.
-func (r *RegisterTimerType) SetAlarm(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimerFieldAlarmMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimerFieldAlarmMask)
-	}
+// ClearAlarm Alarm has fired. Write to 1 to clear the alarm.
+//
+// ClearAlarm clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimerType) ClearAlarm() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2033)|RegisterTimerFieldAlarmMask)
 }
 
 const (
@@ -2518,12 +2521,10 @@ func (r *RegisterTimerType) GetUselposc() bool {
 }
 
 // SetUselposc Switch to lposc as the source of the 1kHz timer tick
-func (r *RegisterTimerType) SetUselposc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimerFieldUselposcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimerFieldUselposcMask)
-	}
+//
+// SetUselposc sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimerType) SetUselposc() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2033)|RegisterTimerFieldUselposcMask)
 }
 
 const (
@@ -2537,12 +2538,10 @@ func (r *RegisterTimerType) GetUsexosc() bool {
 }
 
 // SetUsexosc switch to xosc as the source of the 1kHz timer tick
-func (r *RegisterTimerType) SetUsexosc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimerFieldUsexoscMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimerFieldUsexoscMask)
-	}
+//
+// SetUsexosc sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimerType) SetUsexosc() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2033)|RegisterTimerFieldUsexoscMask)
 }
 
 const (
@@ -2556,12 +2555,10 @@ func (r *RegisterTimerType) GetUsegpio1khz() bool {
 }
 
 // SetUsegpio1khz switch to gpio as the source of the 1kHz timer tick
-func (r *RegisterTimerType) SetUsegpio1khz(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimerFieldUsegpio1khzMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimerFieldUsegpio1khzMask)
-	}
+//
+// SetUsegpio1khz sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimerType) SetUsegpio1khz() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2033)|RegisterTimerFieldUsegpio1khzMask)
 }
 
 const (
@@ -2577,9 +2574,9 @@ func (r *RegisterTimerType) GetUsegpio1hz() bool {
 // SetUsegpio1hz Selects the gpio source as the reference for the sec counter. The msec counter will continue to use the lposc or xosc reference.
 func (r *RegisterTimerType) SetUsegpio1hz(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimerFieldUsegpio1hzMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33)|RegisterTimerFieldUsegpio1hzMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimerFieldUsegpio1hzMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33)&^RegisterTimerFieldUsegpio1hzMask)
 	}
 }
 
@@ -2634,14 +2631,18 @@ func (r *RegisterPwrup0Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterPwrup0Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterPwrup0Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)&^mask)
 }
 
 func (r *RegisterPwrup0Type) HasBits(mask uint32) bool {
@@ -2659,7 +2660,7 @@ func (r *RegisterPwrup0Type) GetSource() uint8 {
 }
 
 func (r *RegisterPwrup0Type) SetSource(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterPwrup0FieldSourceMask)|(uint32(value)<<RegisterPwrup0FieldSourceShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1c0)|(uint32(value)<<RegisterPwrup0FieldSourceShift))
 }
 
 const (
@@ -2675,9 +2676,9 @@ func (r *RegisterPwrup0Type) GetEnable() bool {
 // SetEnable Set to 1 to enable the wakeup source. Set to 0 to disable the wakeup source and clear a pending wakeup event. If using edge detect a latched edge needs to be cleared by writing 1 to the status register also.
 func (r *RegisterPwrup0Type) SetEnable(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup0FieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1bf)|RegisterPwrup0FieldEnableMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup0FieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1bf)&^RegisterPwrup0FieldEnableMask)
 	}
 }
 
@@ -2697,9 +2698,9 @@ func (r *RegisterPwrup0Type) GetDirection() RegisterPwrup0FieldDirectionEnumType
 
 func (r *RegisterPwrup0Type) SetDirection(value RegisterPwrup0FieldDirectionEnumType) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup0FieldDirectionMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17f)|RegisterPwrup0FieldDirectionMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup0FieldDirectionMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17f)&^RegisterPwrup0FieldDirectionMask)
 	}
 }
 
@@ -2721,9 +2722,9 @@ func (r *RegisterPwrup0Type) GetMode() RegisterPwrup0FieldModeEnumType {
 // SetMode Edge or level detect. Edge will detect a 0 to 1 transition (or 1 to 0 transition). Level will detect a 1 or 0. Both types of event get latched into the current_pwrup_req register.
 func (r *RegisterPwrup0Type) SetMode(value RegisterPwrup0FieldModeEnumType) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup0FieldModeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff)|RegisterPwrup0FieldModeMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup0FieldModeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff)&^RegisterPwrup0FieldModeMask)
 	}
 }
 
@@ -2737,13 +2738,11 @@ func (r *RegisterPwrup0Type) GetStatus() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterPwrup0FieldStatusMask) != 0
 }
 
-// SetStatus Status of gpio wakeup. Write to 1 to clear a latched edge detect.
-func (r *RegisterPwrup0Type) SetStatus(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup0FieldStatusMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup0FieldStatusMask)
-	}
+// ClearStatus Status of gpio wakeup. Write to 1 to clear a latched edge detect.
+//
+// ClearStatus clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterPwrup0Type) ClearStatus() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)|RegisterPwrup0FieldStatusMask)
 }
 
 const (
@@ -2767,14 +2766,18 @@ func (r *RegisterPwrup1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterPwrup1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterPwrup1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)&^mask)
 }
 
 func (r *RegisterPwrup1Type) HasBits(mask uint32) bool {
@@ -2792,7 +2795,7 @@ func (r *RegisterPwrup1Type) GetSource() uint8 {
 }
 
 func (r *RegisterPwrup1Type) SetSource(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterPwrup1FieldSourceMask)|(uint32(value)<<RegisterPwrup1FieldSourceShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1c0)|(uint32(value)<<RegisterPwrup1FieldSourceShift))
 }
 
 const (
@@ -2808,9 +2811,9 @@ func (r *RegisterPwrup1Type) GetEnable() bool {
 // SetEnable Set to 1 to enable the wakeup source. Set to 0 to disable the wakeup source and clear a pending wakeup event. If using edge detect a latched edge needs to be cleared by writing 1 to the status register also.
 func (r *RegisterPwrup1Type) SetEnable(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup1FieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1bf)|RegisterPwrup1FieldEnableMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup1FieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1bf)&^RegisterPwrup1FieldEnableMask)
 	}
 }
 
@@ -2830,9 +2833,9 @@ func (r *RegisterPwrup1Type) GetDirection() RegisterPwrup1FieldDirectionEnumType
 
 func (r *RegisterPwrup1Type) SetDirection(value RegisterPwrup1FieldDirectionEnumType) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup1FieldDirectionMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17f)|RegisterPwrup1FieldDirectionMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup1FieldDirectionMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17f)&^RegisterPwrup1FieldDirectionMask)
 	}
 }
 
@@ -2854,9 +2857,9 @@ func (r *RegisterPwrup1Type) GetMode() RegisterPwrup1FieldModeEnumType {
 // SetMode Edge or level detect. Edge will detect a 0 to 1 transition (or 1 to 0 transition). Level will detect a 1 or 0. Both types of event get latched into the current_pwrup_req register.
 func (r *RegisterPwrup1Type) SetMode(value RegisterPwrup1FieldModeEnumType) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup1FieldModeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff)|RegisterPwrup1FieldModeMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup1FieldModeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff)&^RegisterPwrup1FieldModeMask)
 	}
 }
 
@@ -2870,13 +2873,11 @@ func (r *RegisterPwrup1Type) GetStatus() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterPwrup1FieldStatusMask) != 0
 }
 
-// SetStatus Status of gpio wakeup. Write to 1 to clear a latched edge detect.
-func (r *RegisterPwrup1Type) SetStatus(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup1FieldStatusMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup1FieldStatusMask)
-	}
+// ClearStatus Status of gpio wakeup. Write to 1 to clear a latched edge detect.
+//
+// ClearStatus clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterPwrup1Type) ClearStatus() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)|RegisterPwrup1FieldStatusMask)
 }
 
 const (
@@ -2900,14 +2901,18 @@ func (r *RegisterPwrup2Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterPwrup2Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterPwrup2Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)&^mask)
 }
 
 func (r *RegisterPwrup2Type) HasBits(mask uint32) bool {
@@ -2925,7 +2930,7 @@ func (r *RegisterPwrup2Type) GetSource() uint8 {
 }
 
 func (r *RegisterPwrup2Type) SetSource(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterPwrup2FieldSourceMask)|(uint32(value)<<RegisterPwrup2FieldSourceShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1c0)|(uint32(value)<<RegisterPwrup2FieldSourceShift))
 }
 
 const (
@@ -2941,9 +2946,9 @@ func (r *RegisterPwrup2Type) GetEnable() bool {
 // SetEnable Set to 1 to enable the wakeup source. Set to 0 to disable the wakeup source and clear a pending wakeup event. If using edge detect a latched edge needs to be cleared by writing 1 to the status register also.
 func (r *RegisterPwrup2Type) SetEnable(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup2FieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1bf)|RegisterPwrup2FieldEnableMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup2FieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1bf)&^RegisterPwrup2FieldEnableMask)
 	}
 }
 
@@ -2963,9 +2968,9 @@ func (r *RegisterPwrup2Type) GetDirection() RegisterPwrup2FieldDirectionEnumType
 
 func (r *RegisterPwrup2Type) SetDirection(value RegisterPwrup2FieldDirectionEnumType) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup2FieldDirectionMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17f)|RegisterPwrup2FieldDirectionMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup2FieldDirectionMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17f)&^RegisterPwrup2FieldDirectionMask)
 	}
 }
 
@@ -2987,9 +2992,9 @@ func (r *RegisterPwrup2Type) GetMode() RegisterPwrup2FieldModeEnumType {
 // SetMode Edge or level detect. Edge will detect a 0 to 1 transition (or 1 to 0 transition). Level will detect a 1 or 0. Both types of event get latched into the current_pwrup_req register.
 func (r *RegisterPwrup2Type) SetMode(value RegisterPwrup2FieldModeEnumType) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup2FieldModeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff)|RegisterPwrup2FieldModeMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup2FieldModeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff)&^RegisterPwrup2FieldModeMask)
 	}
 }
 
@@ -3003,13 +3008,11 @@ func (r *RegisterPwrup2Type) GetStatus() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterPwrup2FieldStatusMask) != 0
 }
 
-// SetStatus Status of gpio wakeup. Write to 1 to clear a latched edge detect.
-func (r *RegisterPwrup2Type) SetStatus(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup2FieldStatusMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup2FieldStatusMask)
-	}
+// ClearStatus Status of gpio wakeup. Write to 1 to clear a latched edge detect.
+//
+// ClearStatus clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterPwrup2Type) ClearStatus() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)|RegisterPwrup2FieldStatusMask)
 }
 
 const (
@@ -3033,14 +3036,18 @@ func (r *RegisterPwrup3Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterPwrup3Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterPwrup3Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)&^mask)
 }
 
 func (r *RegisterPwrup3Type) HasBits(mask uint32) bool {
@@ -3058,7 +3065,7 @@ func (r *RegisterPwrup3Type) GetSource() uint8 {
 }
 
 func (r *RegisterPwrup3Type) SetSource(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterPwrup3FieldSourceMask)|(uint32(value)<<RegisterPwrup3FieldSourceShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1c0)|(uint32(value)<<RegisterPwrup3FieldSourceShift))
 }
 
 const (
@@ -3074,9 +3081,9 @@ func (r *RegisterPwrup3Type) GetEnable() bool {
 // SetEnable Set to 1 to enable the wakeup source. Set to 0 to disable the wakeup source and clear a pending wakeup event. If using edge detect a latched edge needs to be cleared by writing 1 to the status register also.
 func (r *RegisterPwrup3Type) SetEnable(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup3FieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1bf)|RegisterPwrup3FieldEnableMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup3FieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1bf)&^RegisterPwrup3FieldEnableMask)
 	}
 }
 
@@ -3096,9 +3103,9 @@ func (r *RegisterPwrup3Type) GetDirection() RegisterPwrup3FieldDirectionEnumType
 
 func (r *RegisterPwrup3Type) SetDirection(value RegisterPwrup3FieldDirectionEnumType) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup3FieldDirectionMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17f)|RegisterPwrup3FieldDirectionMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup3FieldDirectionMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17f)&^RegisterPwrup3FieldDirectionMask)
 	}
 }
 
@@ -3120,9 +3127,9 @@ func (r *RegisterPwrup3Type) GetMode() RegisterPwrup3FieldModeEnumType {
 // SetMode Edge or level detect. Edge will detect a 0 to 1 transition (or 1 to 0 transition). Level will detect a 1 or 0. Both types of event get latched into the current_pwrup_req register.
 func (r *RegisterPwrup3Type) SetMode(value RegisterPwrup3FieldModeEnumType) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup3FieldModeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff)|RegisterPwrup3FieldModeMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup3FieldModeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff)&^RegisterPwrup3FieldModeMask)
 	}
 }
 
@@ -3136,13 +3143,11 @@ func (r *RegisterPwrup3Type) GetStatus() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterPwrup3FieldStatusMask) != 0
 }
 
-// SetStatus Status of gpio wakeup. Write to 1 to clear a latched edge detect.
-func (r *RegisterPwrup3Type) SetStatus(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterPwrup3FieldStatusMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterPwrup3FieldStatusMask)
-	}
+// ClearStatus Status of gpio wakeup. Write to 1 to clear a latched edge detect.
+//
+// ClearStatus clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterPwrup3Type) ClearStatus() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)|RegisterPwrup3FieldStatusMask)
 }
 
 const (
@@ -3280,14 +3285,18 @@ func (r *RegisterBootdisType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterBootdisType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterBootdisType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2)&^mask)
 }
 
 func (r *RegisterBootdisType) HasBits(mask uint32) bool {
@@ -3305,13 +3314,11 @@ func (r *RegisterBootdisType) GetNow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterBootdisFieldNowMask) != 0
 }
 
-// SetNow When powman resets the PSM, the current value of BOOTDIS_NEXT is OR'd into BOOTDIS_NOW, and BOOTDIS_NEXT is cleared. The bootrom checks this flag before reading the BOOT0..3 registers. If it is set, the bootrom clears it, and ignores the BOOT registers. This prevents Secure software from diverting the boot path before a bootloader has had the chance to soft lock OTP pages containing sensitive data.
-func (r *RegisterBootdisType) SetNow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBootdisFieldNowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBootdisFieldNowMask)
-	}
+// ClearNow When powman resets the PSM, the current value of BOOTDIS_NEXT is OR'd into BOOTDIS_NOW, and BOOTDIS_NEXT is cleared. The bootrom checks this flag before reading the BOOT0..3 registers. If it is set, the bootrom clears it, and ignores the BOOT registers. This prevents Secure software from diverting the boot path before a bootloader has had the chance to soft lock OTP pages containing sensitive data.
+//
+// ClearNow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBootdisType) ClearNow() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2)|RegisterBootdisFieldNowMask)
 }
 
 const (
@@ -3327,9 +3334,9 @@ func (r *RegisterBootdisType) GetNext() bool {
 // SetNext This flag always ORs writes into its current contents. It can be set but not cleared by software. The BOOTDIS_NEXT bit is OR'd into the BOOTDIS_NOW bit when the core is powered down. Simultaneously, the BOOTDIS_NEXT bit is cleared. Setting this bit means that the BOOT0..3 registers will be ignored following the next reset of the PSM by powman. This flag should be set by an early boot stage that has soft-locked OTP pages, to prevent later stages from unlocking it by power cycling.
 func (r *RegisterBootdisType) SetNext(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBootdisFieldNextMask)
+		volatile.StoreUint32((*uint32)(r), RegisterBootdisFieldNextMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBootdisFieldNextMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -3852,14 +3859,18 @@ func (r *RegisterIntrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrType) HasBits(mask uint32) bool {
@@ -3876,12 +3887,9 @@ func (r *RegisterIntrType) GetVregoutputlow() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldVregoutputlowMask) != 0
 }
 
-func (r *RegisterIntrType) SetVregoutputlow(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldVregoutputlowMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldVregoutputlowMask)
-	}
+// ClearVregoutputlow clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearVregoutputlow() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldVregoutputlowMask)
 }
 
 const (

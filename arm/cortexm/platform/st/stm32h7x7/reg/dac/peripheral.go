@@ -351,14 +351,18 @@ func (r *RegisterSwtrgrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSwtrgrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSwtrgrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSwtrgrType) HasBits(mask uint32) bool {
@@ -371,18 +375,11 @@ const (
 	RegisterSwtrgrFieldSwtrig1Mask  = 0x1
 )
 
-// GetSwtrig1 DAC channel1 software trigger This bit is set by software to trigger the DAC in software trigger mode. Note: This bit is cleared by hardware (one APB1 clock cycle later) once the DAC_DHR1 register value has been loaded into the DAC_DOR1 register.
-func (r *RegisterSwtrgrType) GetSwtrig1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSwtrgrFieldSwtrig1Mask) != 0
-}
-
 // SetSwtrig1 DAC channel1 software trigger This bit is set by software to trigger the DAC in software trigger mode. Note: This bit is cleared by hardware (one APB1 clock cycle later) once the DAC_DHR1 register value has been loaded into the DAC_DOR1 register.
-func (r *RegisterSwtrgrType) SetSwtrig1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwtrgrFieldSwtrig1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwtrgrFieldSwtrig1Mask)
-	}
+//
+// SetSwtrig1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwtrgrType) SetSwtrig1() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwtrgrFieldSwtrig1Mask)
 }
 
 const (
@@ -390,18 +387,11 @@ const (
 	RegisterSwtrgrFieldSwtrig2Mask  = 0x2
 )
 
-// GetSwtrig2 DAC channel2 software trigger This bit is set by software to trigger the DAC in software trigger mode. Note: This bit is cleared by hardware (one APB1 clock cycle later) once the DAC_DHR2 register value has been loaded into the DAC_DOR2 register.
-func (r *RegisterSwtrgrType) GetSwtrig2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSwtrgrFieldSwtrig2Mask) != 0
-}
-
 // SetSwtrig2 DAC channel2 software trigger This bit is set by software to trigger the DAC in software trigger mode. Note: This bit is cleared by hardware (one APB1 clock cycle later) once the DAC_DHR2 register value has been loaded into the DAC_DOR2 register.
-func (r *RegisterSwtrgrType) SetSwtrig2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwtrgrFieldSwtrig2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwtrgrFieldSwtrig2Mask)
-	}
+//
+// SetSwtrig2 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwtrgrType) SetSwtrig2() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwtrgrFieldSwtrig2Mask)
 }
 
 // RegisterDhr12r1Type DAC channel1 12-bit right-aligned data holding register
@@ -911,14 +901,18 @@ func (r *RegisterSrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSrType) HasBits(mask uint32) bool {
@@ -936,13 +930,11 @@ func (r *RegisterSrType) GetDmaudr1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldDmaudr1Mask) != 0
 }
 
-// SetDmaudr1 DAC channel1 DMA underrun flag This bit is set by hardware and cleared by software (by writing it to 1).
-func (r *RegisterSrType) SetDmaudr1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldDmaudr1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldDmaudr1Mask)
-	}
+// ClearDmaudr1 DAC channel1 DMA underrun flag This bit is set by hardware and cleared by software (by writing it to 1).
+//
+// ClearDmaudr1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearDmaudr1() {
+	volatile.StoreUint32((*uint32)(r), RegisterSrFieldDmaudr1Mask)
 }
 
 const (
@@ -975,13 +967,11 @@ func (r *RegisterSrType) GetDmaudr2() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldDmaudr2Mask) != 0
 }
 
-// SetDmaudr2 DAC channel2 DMA underrun flag This bit is set by hardware and cleared by software (by writing it to 1).
-func (r *RegisterSrType) SetDmaudr2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldDmaudr2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldDmaudr2Mask)
-	}
+// ClearDmaudr2 DAC channel2 DMA underrun flag This bit is set by hardware and cleared by software (by writing it to 1).
+//
+// ClearDmaudr2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearDmaudr2() {
+	volatile.StoreUint32((*uint32)(r), RegisterSrFieldDmaudr2Mask)
 }
 
 const (

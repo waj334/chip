@@ -35,14 +35,18 @@ func (r *RegisterWpclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterWpclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterWpclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterWpclrType) HasBits(mask uint32) bool {
@@ -60,9 +64,11 @@ func (r *RegisterWpclrType) GetWp() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterWpclrFieldWpMask) >> RegisterWpclrFieldWpShift)
 }
 
-// SetWp Write Protection Clear
-func (r *RegisterWpclrType) SetWp(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterWpclrFieldWpMask)|(uint32(value)<<RegisterWpclrFieldWpShift))
+// ClearWp Write Protection Clear
+//
+// ClearWp clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterWpclrType) ClearWp(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterWpclrFieldWpShift) & RegisterWpclrFieldWpMask))
 }
 
 // RegisterWpsetType Write Protection Set
@@ -76,14 +82,18 @@ func (r *RegisterWpsetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterWpsetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterWpsetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterWpsetType) HasBits(mask uint32) bool {
@@ -102,6 +112,8 @@ func (r *RegisterWpsetType) GetWp() uint32 {
 }
 
 // SetWp Write Protection Set
-func (r *RegisterWpsetType) SetWp(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterWpsetFieldWpMask)|(uint32(value)<<RegisterWpsetFieldWpShift))
+//
+// SetWp sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterWpsetType) SetWp(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterWpsetFieldWpShift) & RegisterWpsetFieldWpMask))
 }

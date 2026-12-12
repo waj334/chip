@@ -12,7 +12,7 @@ def PERI_BACKUPPeripheral : PeripheralType<"PERI_BACKUP", "PERI_BACKUP Periphera
       Field<"BURST_LIMIT", 4, 5, ReadWrite, "x">,
       Field<"TOUT_THRES", 9, 10, ReadWrite, "x">,
       Field<"SIZE", 19, 10, ReadWrite, "x">,
-      Field<"START", 29, 1, Write, "x">,
+      Field<"START", 29, 1, WriteOneToSet, "x">,
       Field<"TO_MEM", 30, 1, ReadWrite, "x">,
       Field<"ENA", 31, 1, ReadWrite, "x">,
     ], "x">,
@@ -35,8 +35,8 @@ def PERI_BACKUPPeripheral : PeripheralType<"PERI_BACKUP", "PERI_BACKUP Periphera
       Field<"MAP3", 0, 32, ReadWrite, "x">,
     ], "x">,
     Register<"INT_RAW", 0x1c, 32, [
-      Field<"DONE_INT_RAW", 0, 1, Read, "x">,
-      Field<"ERR_INT_RAW", 1, 1, Read, "x">,
+      Field<"DONE_INT_RAW", 0, 1, ReadWriteOneToClear, "x">,
+      Field<"ERR_INT_RAW", 1, 1, ReadWriteOneToClear, "x">,
     ], "x">,
     Register<"INT_ST", 0x20, 32, [
       Field<"DONE_INT_ST", 0, 1, Read, "x">,
@@ -47,8 +47,8 @@ def PERI_BACKUPPeripheral : PeripheralType<"PERI_BACKUP", "PERI_BACKUP Periphera
       Field<"ERR_INT_ENA", 1, 1, ReadWrite, "x">,
     ], "x">,
     Register<"INT_CLR", 0x28, 32, [
-      Field<"DONE_INT_CLR", 0, 1, Write, "x">,
-      Field<"ERR_INT_CLR", 1, 1, Write, "x">,
+      Field<"DONE_INT_CLR", 0, 1, WriteOneToClear, "x">,
+      Field<"ERR_INT_CLR", 1, 1, WriteOneToClear, "x">,
     ], "x">,
     Register<"DATE", 0xfc, 32, [
       Field<"DATE", 0, 28, ReadWrite, "x">,

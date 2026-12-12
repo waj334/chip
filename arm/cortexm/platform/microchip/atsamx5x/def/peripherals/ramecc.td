@@ -6,16 +6,16 @@ include "base.td"
 def RAMECCPeripheral : PeripheralType<"RAMECC", "RAM ECC"> {
   let registers = [
     Register<"INTENCLR", 0x0, 8, [
-      Field<"SINGLEE", 0, 1, ReadWrite, "Single Bit ECC Error Interrupt Enable Clear">,
-      Field<"DUALE", 1, 1, ReadWrite, "Dual Bit ECC Error Interrupt Enable Clear">,
+      Field<"SINGLEE", 0, 1, ReadWriteOneToClear, "Single Bit ECC Error Interrupt Enable Clear">,
+      Field<"DUALE", 1, 1, ReadWriteOneToClear, "Dual Bit ECC Error Interrupt Enable Clear">,
     ], "Interrupt Enable Clear">,
     Register<"INTENSET", 0x1, 8, [
-      Field<"SINGLEE", 0, 1, ReadWrite, "Single Bit ECC Error Interrupt Enable Set">,
-      Field<"DUALE", 1, 1, ReadWrite, "Dual Bit ECC Error Interrupt Enable Set">,
+      Field<"SINGLEE", 0, 1, ReadWriteOneToSet, "Single Bit ECC Error Interrupt Enable Set">,
+      Field<"DUALE", 1, 1, ReadWriteOneToSet, "Dual Bit ECC Error Interrupt Enable Set">,
     ], "Interrupt Enable Set">,
     Register<"INTFLAG", 0x2, 8, [
-      Field<"SINGLEE", 0, 1, ReadWrite, "Single Bit ECC Error Interrupt">,
-      Field<"DUALE", 1, 1, ReadWrite, "Dual Bit ECC Error Interrupt">,
+      Field<"SINGLEE", 0, 1, ReadWriteOneToClear, "Single Bit ECC Error Interrupt">,
+      Field<"DUALE", 1, 1, ReadWriteOneToClear, "Dual Bit ECC Error Interrupt">,
     ], "Interrupt Flag">,
     Register<"STATUS", 0x3, 8, [
       Field<"ECCDIS", 0, 1, ReadOnly, "ECC Disable">,

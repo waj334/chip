@@ -329,14 +329,18 @@ func (r *RegisterStrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterStrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterStrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1f)&^mask)
 }
 
 func (r *RegisterStrType) HasBits(mask uint32) bool {
@@ -356,7 +360,7 @@ func (r *RegisterStrType) GetNblw() uint8 {
 
 // SetNblw Number of valid bits in the last word of the message
 func (r *RegisterStrType) SetNblw(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterStrFieldNblwMask)|(uint32(value)<<RegisterStrFieldNblwShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterStrFieldNblwShift))
 }
 
 const (
@@ -365,12 +369,10 @@ const (
 )
 
 // SetDcal Digest calculation
-func (r *RegisterStrType) SetDcal(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterStrFieldDcalMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterStrFieldDcalMask)
-	}
+//
+// SetDcal sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterStrType) SetDcal() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1f)|RegisterStrFieldDcalMask)
 }
 
 // RegisterHr0Type digest registers
@@ -653,14 +655,18 @@ func (r *RegisterSrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x3)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x3)&^mask)
 }
 
 func (r *RegisterSrType) HasBits(mask uint32) bool {
@@ -678,13 +684,11 @@ func (r *RegisterSrType) GetDinis() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldDinisMask) != 0
 }
 
-// SetDinis Data input interrupt status
-func (r *RegisterSrType) SetDinis(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldDinisMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldDinisMask)
-	}
+// ClearDinis Data input interrupt status
+//
+// ClearDinis clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearDinis() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x3)&^RegisterSrFieldDinisMask)
 }
 
 const (
@@ -697,13 +701,11 @@ func (r *RegisterSrType) GetDcis() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldDcisMask) != 0
 }
 
-// SetDcis Digest calculation completion interrupt status
-func (r *RegisterSrType) SetDcis(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldDcisMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldDcisMask)
-	}
+// ClearDcis Digest calculation completion interrupt status
+//
+// ClearDcis clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearDcis() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x3)&^RegisterSrFieldDcisMask)
 }
 
 const (

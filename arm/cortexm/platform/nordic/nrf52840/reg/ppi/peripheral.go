@@ -940,14 +940,18 @@ func (r *RegisterChensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterChensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterChensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterChensetType) HasBits(mask uint32) bool {
@@ -977,12 +981,10 @@ func (r *RegisterChensetType) GetCh0() RegisterChensetFieldCh0EnumType {
 }
 
 // SetCh0 Channel 0 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh0(value RegisterChensetFieldCh0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh0Mask)
-	}
+//
+// SetCh0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh0() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh0Mask)
 }
 
 type RegisterChensetFieldCh1EnumType bool
@@ -1007,12 +1009,10 @@ func (r *RegisterChensetType) GetCh1() RegisterChensetFieldCh1EnumType {
 }
 
 // SetCh1 Channel 1 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh1(value RegisterChensetFieldCh1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh1Mask)
-	}
+//
+// SetCh1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh1() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh1Mask)
 }
 
 type RegisterChensetFieldCh2EnumType bool
@@ -1037,12 +1037,10 @@ func (r *RegisterChensetType) GetCh2() RegisterChensetFieldCh2EnumType {
 }
 
 // SetCh2 Channel 2 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh2(value RegisterChensetFieldCh2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh2Mask)
-	}
+//
+// SetCh2 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh2() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh2Mask)
 }
 
 type RegisterChensetFieldCh3EnumType bool
@@ -1067,12 +1065,10 @@ func (r *RegisterChensetType) GetCh3() RegisterChensetFieldCh3EnumType {
 }
 
 // SetCh3 Channel 3 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh3(value RegisterChensetFieldCh3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh3Mask)
-	}
+//
+// SetCh3 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh3() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh3Mask)
 }
 
 type RegisterChensetFieldCh4EnumType bool
@@ -1097,12 +1093,10 @@ func (r *RegisterChensetType) GetCh4() RegisterChensetFieldCh4EnumType {
 }
 
 // SetCh4 Channel 4 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh4(value RegisterChensetFieldCh4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh4Mask)
-	}
+//
+// SetCh4 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh4() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh4Mask)
 }
 
 type RegisterChensetFieldCh5EnumType bool
@@ -1127,12 +1121,10 @@ func (r *RegisterChensetType) GetCh5() RegisterChensetFieldCh5EnumType {
 }
 
 // SetCh5 Channel 5 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh5(value RegisterChensetFieldCh5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh5Mask)
-	}
+//
+// SetCh5 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh5() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh5Mask)
 }
 
 type RegisterChensetFieldCh6EnumType bool
@@ -1157,12 +1149,10 @@ func (r *RegisterChensetType) GetCh6() RegisterChensetFieldCh6EnumType {
 }
 
 // SetCh6 Channel 6 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh6(value RegisterChensetFieldCh6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh6Mask)
-	}
+//
+// SetCh6 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh6() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh6Mask)
 }
 
 type RegisterChensetFieldCh7EnumType bool
@@ -1187,12 +1177,10 @@ func (r *RegisterChensetType) GetCh7() RegisterChensetFieldCh7EnumType {
 }
 
 // SetCh7 Channel 7 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh7(value RegisterChensetFieldCh7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh7Mask)
-	}
+//
+// SetCh7 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh7() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh7Mask)
 }
 
 type RegisterChensetFieldCh8EnumType bool
@@ -1217,12 +1205,10 @@ func (r *RegisterChensetType) GetCh8() RegisterChensetFieldCh8EnumType {
 }
 
 // SetCh8 Channel 8 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh8(value RegisterChensetFieldCh8EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh8Mask)
-	}
+//
+// SetCh8 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh8() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh8Mask)
 }
 
 type RegisterChensetFieldCh9EnumType bool
@@ -1247,12 +1233,10 @@ func (r *RegisterChensetType) GetCh9() RegisterChensetFieldCh9EnumType {
 }
 
 // SetCh9 Channel 9 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh9(value RegisterChensetFieldCh9EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh9Mask)
-	}
+//
+// SetCh9 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh9() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh9Mask)
 }
 
 type RegisterChensetFieldCh10EnumType bool
@@ -1277,12 +1261,10 @@ func (r *RegisterChensetType) GetCh10() RegisterChensetFieldCh10EnumType {
 }
 
 // SetCh10 Channel 10 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh10(value RegisterChensetFieldCh10EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh10Mask)
-	}
+//
+// SetCh10 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh10() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh10Mask)
 }
 
 type RegisterChensetFieldCh11EnumType bool
@@ -1307,12 +1289,10 @@ func (r *RegisterChensetType) GetCh11() RegisterChensetFieldCh11EnumType {
 }
 
 // SetCh11 Channel 11 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh11(value RegisterChensetFieldCh11EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh11Mask)
-	}
+//
+// SetCh11 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh11() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh11Mask)
 }
 
 type RegisterChensetFieldCh12EnumType bool
@@ -1337,12 +1317,10 @@ func (r *RegisterChensetType) GetCh12() RegisterChensetFieldCh12EnumType {
 }
 
 // SetCh12 Channel 12 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh12(value RegisterChensetFieldCh12EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh12Mask)
-	}
+//
+// SetCh12 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh12() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh12Mask)
 }
 
 type RegisterChensetFieldCh13EnumType bool
@@ -1367,12 +1345,10 @@ func (r *RegisterChensetType) GetCh13() RegisterChensetFieldCh13EnumType {
 }
 
 // SetCh13 Channel 13 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh13(value RegisterChensetFieldCh13EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh13Mask)
-	}
+//
+// SetCh13 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh13() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh13Mask)
 }
 
 type RegisterChensetFieldCh14EnumType bool
@@ -1397,12 +1373,10 @@ func (r *RegisterChensetType) GetCh14() RegisterChensetFieldCh14EnumType {
 }
 
 // SetCh14 Channel 14 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh14(value RegisterChensetFieldCh14EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh14Mask)
-	}
+//
+// SetCh14 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh14() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh14Mask)
 }
 
 type RegisterChensetFieldCh15EnumType bool
@@ -1427,12 +1401,10 @@ func (r *RegisterChensetType) GetCh15() RegisterChensetFieldCh15EnumType {
 }
 
 // SetCh15 Channel 15 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh15(value RegisterChensetFieldCh15EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh15Mask)
-	}
+//
+// SetCh15 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh15() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh15Mask)
 }
 
 type RegisterChensetFieldCh16EnumType bool
@@ -1457,12 +1429,10 @@ func (r *RegisterChensetType) GetCh16() RegisterChensetFieldCh16EnumType {
 }
 
 // SetCh16 Channel 16 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh16(value RegisterChensetFieldCh16EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh16Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh16Mask)
-	}
+//
+// SetCh16 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh16() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh16Mask)
 }
 
 type RegisterChensetFieldCh17EnumType bool
@@ -1487,12 +1457,10 @@ func (r *RegisterChensetType) GetCh17() RegisterChensetFieldCh17EnumType {
 }
 
 // SetCh17 Channel 17 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh17(value RegisterChensetFieldCh17EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh17Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh17Mask)
-	}
+//
+// SetCh17 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh17() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh17Mask)
 }
 
 type RegisterChensetFieldCh18EnumType bool
@@ -1517,12 +1485,10 @@ func (r *RegisterChensetType) GetCh18() RegisterChensetFieldCh18EnumType {
 }
 
 // SetCh18 Channel 18 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh18(value RegisterChensetFieldCh18EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh18Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh18Mask)
-	}
+//
+// SetCh18 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh18() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh18Mask)
 }
 
 type RegisterChensetFieldCh19EnumType bool
@@ -1547,12 +1513,10 @@ func (r *RegisterChensetType) GetCh19() RegisterChensetFieldCh19EnumType {
 }
 
 // SetCh19 Channel 19 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh19(value RegisterChensetFieldCh19EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh19Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh19Mask)
-	}
+//
+// SetCh19 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh19() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh19Mask)
 }
 
 type RegisterChensetFieldCh20EnumType bool
@@ -1577,12 +1541,10 @@ func (r *RegisterChensetType) GetCh20() RegisterChensetFieldCh20EnumType {
 }
 
 // SetCh20 Channel 20 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh20(value RegisterChensetFieldCh20EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh20Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh20Mask)
-	}
+//
+// SetCh20 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh20() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh20Mask)
 }
 
 type RegisterChensetFieldCh21EnumType bool
@@ -1607,12 +1569,10 @@ func (r *RegisterChensetType) GetCh21() RegisterChensetFieldCh21EnumType {
 }
 
 // SetCh21 Channel 21 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh21(value RegisterChensetFieldCh21EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh21Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh21Mask)
-	}
+//
+// SetCh21 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh21() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh21Mask)
 }
 
 type RegisterChensetFieldCh22EnumType bool
@@ -1637,12 +1597,10 @@ func (r *RegisterChensetType) GetCh22() RegisterChensetFieldCh22EnumType {
 }
 
 // SetCh22 Channel 22 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh22(value RegisterChensetFieldCh22EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh22Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh22Mask)
-	}
+//
+// SetCh22 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh22() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh22Mask)
 }
 
 type RegisterChensetFieldCh23EnumType bool
@@ -1667,12 +1625,10 @@ func (r *RegisterChensetType) GetCh23() RegisterChensetFieldCh23EnumType {
 }
 
 // SetCh23 Channel 23 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh23(value RegisterChensetFieldCh23EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh23Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh23Mask)
-	}
+//
+// SetCh23 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh23() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh23Mask)
 }
 
 type RegisterChensetFieldCh24EnumType bool
@@ -1697,12 +1653,10 @@ func (r *RegisterChensetType) GetCh24() RegisterChensetFieldCh24EnumType {
 }
 
 // SetCh24 Channel 24 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh24(value RegisterChensetFieldCh24EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh24Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh24Mask)
-	}
+//
+// SetCh24 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh24() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh24Mask)
 }
 
 type RegisterChensetFieldCh25EnumType bool
@@ -1727,12 +1681,10 @@ func (r *RegisterChensetType) GetCh25() RegisterChensetFieldCh25EnumType {
 }
 
 // SetCh25 Channel 25 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh25(value RegisterChensetFieldCh25EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh25Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh25Mask)
-	}
+//
+// SetCh25 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh25() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh25Mask)
 }
 
 type RegisterChensetFieldCh26EnumType bool
@@ -1757,12 +1709,10 @@ func (r *RegisterChensetType) GetCh26() RegisterChensetFieldCh26EnumType {
 }
 
 // SetCh26 Channel 26 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh26(value RegisterChensetFieldCh26EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh26Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh26Mask)
-	}
+//
+// SetCh26 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh26() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh26Mask)
 }
 
 type RegisterChensetFieldCh27EnumType bool
@@ -1787,12 +1737,10 @@ func (r *RegisterChensetType) GetCh27() RegisterChensetFieldCh27EnumType {
 }
 
 // SetCh27 Channel 27 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh27(value RegisterChensetFieldCh27EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh27Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh27Mask)
-	}
+//
+// SetCh27 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh27() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh27Mask)
 }
 
 type RegisterChensetFieldCh28EnumType bool
@@ -1817,12 +1765,10 @@ func (r *RegisterChensetType) GetCh28() RegisterChensetFieldCh28EnumType {
 }
 
 // SetCh28 Channel 28 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh28(value RegisterChensetFieldCh28EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh28Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh28Mask)
-	}
+//
+// SetCh28 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh28() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh28Mask)
 }
 
 type RegisterChensetFieldCh29EnumType bool
@@ -1847,12 +1793,10 @@ func (r *RegisterChensetType) GetCh29() RegisterChensetFieldCh29EnumType {
 }
 
 // SetCh29 Channel 29 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh29(value RegisterChensetFieldCh29EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh29Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh29Mask)
-	}
+//
+// SetCh29 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh29() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh29Mask)
 }
 
 type RegisterChensetFieldCh30EnumType bool
@@ -1877,12 +1821,10 @@ func (r *RegisterChensetType) GetCh30() RegisterChensetFieldCh30EnumType {
 }
 
 // SetCh30 Channel 30 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh30(value RegisterChensetFieldCh30EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh30Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh30Mask)
-	}
+//
+// SetCh30 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh30() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh30Mask)
 }
 
 type RegisterChensetFieldCh31EnumType bool
@@ -1907,12 +1849,10 @@ func (r *RegisterChensetType) GetCh31() RegisterChensetFieldCh31EnumType {
 }
 
 // SetCh31 Channel 31 enable set register. Writing '0' has no effect.
-func (r *RegisterChensetType) SetCh31(value RegisterChensetFieldCh31EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChensetFieldCh31Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChensetFieldCh31Mask)
-	}
+//
+// SetCh31 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChensetType) SetCh31() {
+	volatile.StoreUint32((*uint32)(r), RegisterChensetFieldCh31Mask)
 }
 
 // RegisterChenclrType Channel enable clear register
@@ -1926,14 +1866,18 @@ func (r *RegisterChenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterChenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterChenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterChenclrType) HasBits(mask uint32) bool {
@@ -1962,13 +1906,11 @@ func (r *RegisterChenclrType) GetCh0() RegisterChenclrFieldCh0EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh0Mask) != 0
 }
 
-// SetCh0 Channel 0 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh0(value RegisterChenclrFieldCh0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh0Mask)
-	}
+// ClearCh0 Channel 0 enable clear register. Writing '0' has no effect.
+//
+// ClearCh0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh0() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh0Mask)
 }
 
 type RegisterChenclrFieldCh1EnumType bool
@@ -1992,13 +1934,11 @@ func (r *RegisterChenclrType) GetCh1() RegisterChenclrFieldCh1EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh1Mask) != 0
 }
 
-// SetCh1 Channel 1 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh1(value RegisterChenclrFieldCh1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh1Mask)
-	}
+// ClearCh1 Channel 1 enable clear register. Writing '0' has no effect.
+//
+// ClearCh1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh1() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh1Mask)
 }
 
 type RegisterChenclrFieldCh2EnumType bool
@@ -2022,13 +1962,11 @@ func (r *RegisterChenclrType) GetCh2() RegisterChenclrFieldCh2EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh2Mask) != 0
 }
 
-// SetCh2 Channel 2 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh2(value RegisterChenclrFieldCh2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh2Mask)
-	}
+// ClearCh2 Channel 2 enable clear register. Writing '0' has no effect.
+//
+// ClearCh2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh2() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh2Mask)
 }
 
 type RegisterChenclrFieldCh3EnumType bool
@@ -2052,13 +1990,11 @@ func (r *RegisterChenclrType) GetCh3() RegisterChenclrFieldCh3EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh3Mask) != 0
 }
 
-// SetCh3 Channel 3 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh3(value RegisterChenclrFieldCh3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh3Mask)
-	}
+// ClearCh3 Channel 3 enable clear register. Writing '0' has no effect.
+//
+// ClearCh3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh3() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh3Mask)
 }
 
 type RegisterChenclrFieldCh4EnumType bool
@@ -2082,13 +2018,11 @@ func (r *RegisterChenclrType) GetCh4() RegisterChenclrFieldCh4EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh4Mask) != 0
 }
 
-// SetCh4 Channel 4 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh4(value RegisterChenclrFieldCh4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh4Mask)
-	}
+// ClearCh4 Channel 4 enable clear register. Writing '0' has no effect.
+//
+// ClearCh4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh4() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh4Mask)
 }
 
 type RegisterChenclrFieldCh5EnumType bool
@@ -2112,13 +2046,11 @@ func (r *RegisterChenclrType) GetCh5() RegisterChenclrFieldCh5EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh5Mask) != 0
 }
 
-// SetCh5 Channel 5 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh5(value RegisterChenclrFieldCh5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh5Mask)
-	}
+// ClearCh5 Channel 5 enable clear register. Writing '0' has no effect.
+//
+// ClearCh5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh5() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh5Mask)
 }
 
 type RegisterChenclrFieldCh6EnumType bool
@@ -2142,13 +2074,11 @@ func (r *RegisterChenclrType) GetCh6() RegisterChenclrFieldCh6EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh6Mask) != 0
 }
 
-// SetCh6 Channel 6 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh6(value RegisterChenclrFieldCh6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh6Mask)
-	}
+// ClearCh6 Channel 6 enable clear register. Writing '0' has no effect.
+//
+// ClearCh6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh6() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh6Mask)
 }
 
 type RegisterChenclrFieldCh7EnumType bool
@@ -2172,13 +2102,11 @@ func (r *RegisterChenclrType) GetCh7() RegisterChenclrFieldCh7EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh7Mask) != 0
 }
 
-// SetCh7 Channel 7 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh7(value RegisterChenclrFieldCh7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh7Mask)
-	}
+// ClearCh7 Channel 7 enable clear register. Writing '0' has no effect.
+//
+// ClearCh7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh7() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh7Mask)
 }
 
 type RegisterChenclrFieldCh8EnumType bool
@@ -2202,13 +2130,11 @@ func (r *RegisterChenclrType) GetCh8() RegisterChenclrFieldCh8EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh8Mask) != 0
 }
 
-// SetCh8 Channel 8 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh8(value RegisterChenclrFieldCh8EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh8Mask)
-	}
+// ClearCh8 Channel 8 enable clear register. Writing '0' has no effect.
+//
+// ClearCh8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh8() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh8Mask)
 }
 
 type RegisterChenclrFieldCh9EnumType bool
@@ -2232,13 +2158,11 @@ func (r *RegisterChenclrType) GetCh9() RegisterChenclrFieldCh9EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh9Mask) != 0
 }
 
-// SetCh9 Channel 9 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh9(value RegisterChenclrFieldCh9EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh9Mask)
-	}
+// ClearCh9 Channel 9 enable clear register. Writing '0' has no effect.
+//
+// ClearCh9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh9() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh9Mask)
 }
 
 type RegisterChenclrFieldCh10EnumType bool
@@ -2262,13 +2186,11 @@ func (r *RegisterChenclrType) GetCh10() RegisterChenclrFieldCh10EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh10Mask) != 0
 }
 
-// SetCh10 Channel 10 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh10(value RegisterChenclrFieldCh10EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh10Mask)
-	}
+// ClearCh10 Channel 10 enable clear register. Writing '0' has no effect.
+//
+// ClearCh10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh10() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh10Mask)
 }
 
 type RegisterChenclrFieldCh11EnumType bool
@@ -2292,13 +2214,11 @@ func (r *RegisterChenclrType) GetCh11() RegisterChenclrFieldCh11EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh11Mask) != 0
 }
 
-// SetCh11 Channel 11 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh11(value RegisterChenclrFieldCh11EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh11Mask)
-	}
+// ClearCh11 Channel 11 enable clear register. Writing '0' has no effect.
+//
+// ClearCh11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh11() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh11Mask)
 }
 
 type RegisterChenclrFieldCh12EnumType bool
@@ -2322,13 +2242,11 @@ func (r *RegisterChenclrType) GetCh12() RegisterChenclrFieldCh12EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh12Mask) != 0
 }
 
-// SetCh12 Channel 12 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh12(value RegisterChenclrFieldCh12EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh12Mask)
-	}
+// ClearCh12 Channel 12 enable clear register. Writing '0' has no effect.
+//
+// ClearCh12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh12() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh12Mask)
 }
 
 type RegisterChenclrFieldCh13EnumType bool
@@ -2352,13 +2270,11 @@ func (r *RegisterChenclrType) GetCh13() RegisterChenclrFieldCh13EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh13Mask) != 0
 }
 
-// SetCh13 Channel 13 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh13(value RegisterChenclrFieldCh13EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh13Mask)
-	}
+// ClearCh13 Channel 13 enable clear register. Writing '0' has no effect.
+//
+// ClearCh13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh13() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh13Mask)
 }
 
 type RegisterChenclrFieldCh14EnumType bool
@@ -2382,13 +2298,11 @@ func (r *RegisterChenclrType) GetCh14() RegisterChenclrFieldCh14EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh14Mask) != 0
 }
 
-// SetCh14 Channel 14 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh14(value RegisterChenclrFieldCh14EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh14Mask)
-	}
+// ClearCh14 Channel 14 enable clear register. Writing '0' has no effect.
+//
+// ClearCh14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh14() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh14Mask)
 }
 
 type RegisterChenclrFieldCh15EnumType bool
@@ -2412,13 +2326,11 @@ func (r *RegisterChenclrType) GetCh15() RegisterChenclrFieldCh15EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh15Mask) != 0
 }
 
-// SetCh15 Channel 15 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh15(value RegisterChenclrFieldCh15EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh15Mask)
-	}
+// ClearCh15 Channel 15 enable clear register. Writing '0' has no effect.
+//
+// ClearCh15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh15() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh15Mask)
 }
 
 type RegisterChenclrFieldCh16EnumType bool
@@ -2442,13 +2354,11 @@ func (r *RegisterChenclrType) GetCh16() RegisterChenclrFieldCh16EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh16Mask) != 0
 }
 
-// SetCh16 Channel 16 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh16(value RegisterChenclrFieldCh16EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh16Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh16Mask)
-	}
+// ClearCh16 Channel 16 enable clear register. Writing '0' has no effect.
+//
+// ClearCh16 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh16() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh16Mask)
 }
 
 type RegisterChenclrFieldCh17EnumType bool
@@ -2472,13 +2382,11 @@ func (r *RegisterChenclrType) GetCh17() RegisterChenclrFieldCh17EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh17Mask) != 0
 }
 
-// SetCh17 Channel 17 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh17(value RegisterChenclrFieldCh17EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh17Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh17Mask)
-	}
+// ClearCh17 Channel 17 enable clear register. Writing '0' has no effect.
+//
+// ClearCh17 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh17() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh17Mask)
 }
 
 type RegisterChenclrFieldCh18EnumType bool
@@ -2502,13 +2410,11 @@ func (r *RegisterChenclrType) GetCh18() RegisterChenclrFieldCh18EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh18Mask) != 0
 }
 
-// SetCh18 Channel 18 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh18(value RegisterChenclrFieldCh18EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh18Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh18Mask)
-	}
+// ClearCh18 Channel 18 enable clear register. Writing '0' has no effect.
+//
+// ClearCh18 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh18() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh18Mask)
 }
 
 type RegisterChenclrFieldCh19EnumType bool
@@ -2532,13 +2438,11 @@ func (r *RegisterChenclrType) GetCh19() RegisterChenclrFieldCh19EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh19Mask) != 0
 }
 
-// SetCh19 Channel 19 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh19(value RegisterChenclrFieldCh19EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh19Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh19Mask)
-	}
+// ClearCh19 Channel 19 enable clear register. Writing '0' has no effect.
+//
+// ClearCh19 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh19() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh19Mask)
 }
 
 type RegisterChenclrFieldCh20EnumType bool
@@ -2562,13 +2466,11 @@ func (r *RegisterChenclrType) GetCh20() RegisterChenclrFieldCh20EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh20Mask) != 0
 }
 
-// SetCh20 Channel 20 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh20(value RegisterChenclrFieldCh20EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh20Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh20Mask)
-	}
+// ClearCh20 Channel 20 enable clear register. Writing '0' has no effect.
+//
+// ClearCh20 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh20() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh20Mask)
 }
 
 type RegisterChenclrFieldCh21EnumType bool
@@ -2592,13 +2494,11 @@ func (r *RegisterChenclrType) GetCh21() RegisterChenclrFieldCh21EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh21Mask) != 0
 }
 
-// SetCh21 Channel 21 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh21(value RegisterChenclrFieldCh21EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh21Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh21Mask)
-	}
+// ClearCh21 Channel 21 enable clear register. Writing '0' has no effect.
+//
+// ClearCh21 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh21() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh21Mask)
 }
 
 type RegisterChenclrFieldCh22EnumType bool
@@ -2622,13 +2522,11 @@ func (r *RegisterChenclrType) GetCh22() RegisterChenclrFieldCh22EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh22Mask) != 0
 }
 
-// SetCh22 Channel 22 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh22(value RegisterChenclrFieldCh22EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh22Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh22Mask)
-	}
+// ClearCh22 Channel 22 enable clear register. Writing '0' has no effect.
+//
+// ClearCh22 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh22() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh22Mask)
 }
 
 type RegisterChenclrFieldCh23EnumType bool
@@ -2652,13 +2550,11 @@ func (r *RegisterChenclrType) GetCh23() RegisterChenclrFieldCh23EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh23Mask) != 0
 }
 
-// SetCh23 Channel 23 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh23(value RegisterChenclrFieldCh23EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh23Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh23Mask)
-	}
+// ClearCh23 Channel 23 enable clear register. Writing '0' has no effect.
+//
+// ClearCh23 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh23() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh23Mask)
 }
 
 type RegisterChenclrFieldCh24EnumType bool
@@ -2682,13 +2578,11 @@ func (r *RegisterChenclrType) GetCh24() RegisterChenclrFieldCh24EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh24Mask) != 0
 }
 
-// SetCh24 Channel 24 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh24(value RegisterChenclrFieldCh24EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh24Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh24Mask)
-	}
+// ClearCh24 Channel 24 enable clear register. Writing '0' has no effect.
+//
+// ClearCh24 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh24() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh24Mask)
 }
 
 type RegisterChenclrFieldCh25EnumType bool
@@ -2712,13 +2606,11 @@ func (r *RegisterChenclrType) GetCh25() RegisterChenclrFieldCh25EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh25Mask) != 0
 }
 
-// SetCh25 Channel 25 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh25(value RegisterChenclrFieldCh25EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh25Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh25Mask)
-	}
+// ClearCh25 Channel 25 enable clear register. Writing '0' has no effect.
+//
+// ClearCh25 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh25() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh25Mask)
 }
 
 type RegisterChenclrFieldCh26EnumType bool
@@ -2742,13 +2634,11 @@ func (r *RegisterChenclrType) GetCh26() RegisterChenclrFieldCh26EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh26Mask) != 0
 }
 
-// SetCh26 Channel 26 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh26(value RegisterChenclrFieldCh26EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh26Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh26Mask)
-	}
+// ClearCh26 Channel 26 enable clear register. Writing '0' has no effect.
+//
+// ClearCh26 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh26() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh26Mask)
 }
 
 type RegisterChenclrFieldCh27EnumType bool
@@ -2772,13 +2662,11 @@ func (r *RegisterChenclrType) GetCh27() RegisterChenclrFieldCh27EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh27Mask) != 0
 }
 
-// SetCh27 Channel 27 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh27(value RegisterChenclrFieldCh27EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh27Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh27Mask)
-	}
+// ClearCh27 Channel 27 enable clear register. Writing '0' has no effect.
+//
+// ClearCh27 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh27() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh27Mask)
 }
 
 type RegisterChenclrFieldCh28EnumType bool
@@ -2802,13 +2690,11 @@ func (r *RegisterChenclrType) GetCh28() RegisterChenclrFieldCh28EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh28Mask) != 0
 }
 
-// SetCh28 Channel 28 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh28(value RegisterChenclrFieldCh28EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh28Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh28Mask)
-	}
+// ClearCh28 Channel 28 enable clear register. Writing '0' has no effect.
+//
+// ClearCh28 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh28() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh28Mask)
 }
 
 type RegisterChenclrFieldCh29EnumType bool
@@ -2832,13 +2718,11 @@ func (r *RegisterChenclrType) GetCh29() RegisterChenclrFieldCh29EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh29Mask) != 0
 }
 
-// SetCh29 Channel 29 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh29(value RegisterChenclrFieldCh29EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh29Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh29Mask)
-	}
+// ClearCh29 Channel 29 enable clear register. Writing '0' has no effect.
+//
+// ClearCh29 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh29() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh29Mask)
 }
 
 type RegisterChenclrFieldCh30EnumType bool
@@ -2862,13 +2746,11 @@ func (r *RegisterChenclrType) GetCh30() RegisterChenclrFieldCh30EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh30Mask) != 0
 }
 
-// SetCh30 Channel 30 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh30(value RegisterChenclrFieldCh30EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh30Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh30Mask)
-	}
+// ClearCh30 Channel 30 enable clear register. Writing '0' has no effect.
+//
+// ClearCh30 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh30() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh30Mask)
 }
 
 type RegisterChenclrFieldCh31EnumType bool
@@ -2892,13 +2774,11 @@ func (r *RegisterChenclrType) GetCh31() RegisterChenclrFieldCh31EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterChenclrFieldCh31Mask) != 0
 }
 
-// SetCh31 Channel 31 enable clear register. Writing '0' has no effect.
-func (r *RegisterChenclrType) SetCh31(value RegisterChenclrFieldCh31EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChenclrFieldCh31Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChenclrFieldCh31Mask)
-	}
+// ClearCh31 Channel 31 enable clear register. Writing '0' has no effect.
+//
+// ClearCh31 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterChenclrType) ClearCh31() {
+	volatile.StoreUint32((*uint32)(r), RegisterChenclrFieldCh31Mask)
 }
 
 // RegisterChgType Description collection: Channel group n

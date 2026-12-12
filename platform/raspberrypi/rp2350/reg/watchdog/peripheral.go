@@ -36,14 +36,18 @@ func (r *RegisterCtrlType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrlType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x47000000)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrlType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x47000000)&^mask)
 }
 
 func (r *RegisterCtrlType) HasBits(mask uint32) bool {
@@ -74,9 +78,9 @@ func (r *RegisterCtrlType) GetPausejtag() bool {
 // SetPausejtag Pause the watchdog timer when JTAG is accessing the bus fabric
 func (r *RegisterCtrlType) SetPausejtag(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldPausejtagMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x46000000)|RegisterCtrlFieldPausejtagMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldPausejtagMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x46000000)&^RegisterCtrlFieldPausejtagMask)
 	}
 }
 
@@ -93,9 +97,9 @@ func (r *RegisterCtrlType) GetPausedbg0() bool {
 // SetPausedbg0 Pause the watchdog timer when processor 0 is in debug mode
 func (r *RegisterCtrlType) SetPausedbg0(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldPausedbg0Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x45000000)|RegisterCtrlFieldPausedbg0Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldPausedbg0Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x45000000)&^RegisterCtrlFieldPausedbg0Mask)
 	}
 }
 
@@ -112,9 +116,9 @@ func (r *RegisterCtrlType) GetPausedbg1() bool {
 // SetPausedbg1 Pause the watchdog timer when processor 1 is in debug mode
 func (r *RegisterCtrlType) SetPausedbg1(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldPausedbg1Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x43000000)|RegisterCtrlFieldPausedbg1Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldPausedbg1Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x43000000)&^RegisterCtrlFieldPausedbg1Mask)
 	}
 }
 
@@ -131,9 +135,9 @@ func (r *RegisterCtrlType) GetEnable() bool {
 // SetEnable When not enabled the watchdog timer is paused
 func (r *RegisterCtrlType) SetEnable(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7000000)|RegisterCtrlFieldEnableMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7000000)&^RegisterCtrlFieldEnableMask)
 	}
 }
 
@@ -148,12 +152,10 @@ func (r *RegisterCtrlType) GetTrigger() bool {
 }
 
 // SetTrigger Trigger a watchdog reset
-func (r *RegisterCtrlType) SetTrigger(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldTriggerMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldTriggerMask)
-	}
+//
+// SetTrigger sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlType) SetTrigger() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x47000000)|RegisterCtrlFieldTriggerMask)
 }
 
 // RegisterLoadType Load the watchdog timer. The maximum setting is 0xffffff which corresponds to approximately 16 seconds.

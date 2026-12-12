@@ -137,324 +137,324 @@ def P0Peripheral : PeripheralType<"P0", "GPIO Port 1"> {
       ]>,
     ], "Write GPIO port">,
     Register<"OUTSET", 0x508, 32, [
-      Field<"PIN0", 0, 1, ReadWrite, "Pin 0", [
+      Field<"PIN0", 0, 1, ReadWriteOneToSet, "Pin 0", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN1", 1, 1, ReadWrite, "Pin 1", [
+      Field<"PIN1", 1, 1, ReadWriteOneToSet, "Pin 1", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN2", 2, 1, ReadWrite, "Pin 2", [
+      Field<"PIN2", 2, 1, ReadWriteOneToSet, "Pin 2", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN3", 3, 1, ReadWrite, "Pin 3", [
+      Field<"PIN3", 3, 1, ReadWriteOneToSet, "Pin 3", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN4", 4, 1, ReadWrite, "Pin 4", [
+      Field<"PIN4", 4, 1, ReadWriteOneToSet, "Pin 4", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN5", 5, 1, ReadWrite, "Pin 5", [
+      Field<"PIN5", 5, 1, ReadWriteOneToSet, "Pin 5", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN6", 6, 1, ReadWrite, "Pin 6", [
+      Field<"PIN6", 6, 1, ReadWriteOneToSet, "Pin 6", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN7", 7, 1, ReadWrite, "Pin 7", [
+      Field<"PIN7", 7, 1, ReadWriteOneToSet, "Pin 7", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN8", 8, 1, ReadWrite, "Pin 8", [
+      Field<"PIN8", 8, 1, ReadWriteOneToSet, "Pin 8", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN9", 9, 1, ReadWrite, "Pin 9", [
+      Field<"PIN9", 9, 1, ReadWriteOneToSet, "Pin 9", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN10", 10, 1, ReadWrite, "Pin 10", [
+      Field<"PIN10", 10, 1, ReadWriteOneToSet, "Pin 10", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN11", 11, 1, ReadWrite, "Pin 11", [
+      Field<"PIN11", 11, 1, ReadWriteOneToSet, "Pin 11", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN12", 12, 1, ReadWrite, "Pin 12", [
+      Field<"PIN12", 12, 1, ReadWriteOneToSet, "Pin 12", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN13", 13, 1, ReadWrite, "Pin 13", [
+      Field<"PIN13", 13, 1, ReadWriteOneToSet, "Pin 13", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN14", 14, 1, ReadWrite, "Pin 14", [
+      Field<"PIN14", 14, 1, ReadWriteOneToSet, "Pin 14", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN15", 15, 1, ReadWrite, "Pin 15", [
+      Field<"PIN15", 15, 1, ReadWriteOneToSet, "Pin 15", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN16", 16, 1, ReadWrite, "Pin 16", [
+      Field<"PIN16", 16, 1, ReadWriteOneToSet, "Pin 16", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN17", 17, 1, ReadWrite, "Pin 17", [
+      Field<"PIN17", 17, 1, ReadWriteOneToSet, "Pin 17", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN18", 18, 1, ReadWrite, "Pin 18", [
+      Field<"PIN18", 18, 1, ReadWriteOneToSet, "Pin 18", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN19", 19, 1, ReadWrite, "Pin 19", [
+      Field<"PIN19", 19, 1, ReadWriteOneToSet, "Pin 19", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN20", 20, 1, ReadWrite, "Pin 20", [
+      Field<"PIN20", 20, 1, ReadWriteOneToSet, "Pin 20", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN21", 21, 1, ReadWrite, "Pin 21", [
+      Field<"PIN21", 21, 1, ReadWriteOneToSet, "Pin 21", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN22", 22, 1, ReadWrite, "Pin 22", [
+      Field<"PIN22", 22, 1, ReadWriteOneToSet, "Pin 22", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN23", 23, 1, ReadWrite, "Pin 23", [
+      Field<"PIN23", 23, 1, ReadWriteOneToSet, "Pin 23", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN24", 24, 1, ReadWrite, "Pin 24", [
+      Field<"PIN24", 24, 1, ReadWriteOneToSet, "Pin 24", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN25", 25, 1, ReadWrite, "Pin 25", [
+      Field<"PIN25", 25, 1, ReadWriteOneToSet, "Pin 25", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN26", 26, 1, ReadWrite, "Pin 26", [
+      Field<"PIN26", 26, 1, ReadWriteOneToSet, "Pin 26", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN27", 27, 1, ReadWrite, "Pin 27", [
+      Field<"PIN27", 27, 1, ReadWriteOneToSet, "Pin 27", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN28", 28, 1, ReadWrite, "Pin 28", [
+      Field<"PIN28", 28, 1, ReadWriteOneToSet, "Pin 28", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN29", 29, 1, ReadWrite, "Pin 29", [
+      Field<"PIN29", 29, 1, ReadWriteOneToSet, "Pin 29", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN30", 30, 1, ReadWrite, "Pin 30", [
+      Field<"PIN30", 30, 1, ReadWriteOneToSet, "Pin 30", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
-      Field<"PIN31", 31, 1, ReadWrite, "Pin 31", [
+      Field<"PIN31", 31, 1, ReadWriteOneToSet, "Pin 31", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Set", 1, "Write: a '1' sets the pin high; a '0' has no effect">,
       ]>,
     ], "Set individual bits in GPIO port">,
     Register<"OUTCLR", 0x50c, 32, [
-      Field<"PIN0", 0, 1, ReadWrite, "Pin 0", [
+      Field<"PIN0", 0, 1, ReadWriteOneToClear, "Pin 0", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN1", 1, 1, ReadWrite, "Pin 1", [
+      Field<"PIN1", 1, 1, ReadWriteOneToClear, "Pin 1", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN2", 2, 1, ReadWrite, "Pin 2", [
+      Field<"PIN2", 2, 1, ReadWriteOneToClear, "Pin 2", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN3", 3, 1, ReadWrite, "Pin 3", [
+      Field<"PIN3", 3, 1, ReadWriteOneToClear, "Pin 3", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN4", 4, 1, ReadWrite, "Pin 4", [
+      Field<"PIN4", 4, 1, ReadWriteOneToClear, "Pin 4", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN5", 5, 1, ReadWrite, "Pin 5", [
+      Field<"PIN5", 5, 1, ReadWriteOneToClear, "Pin 5", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN6", 6, 1, ReadWrite, "Pin 6", [
+      Field<"PIN6", 6, 1, ReadWriteOneToClear, "Pin 6", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN7", 7, 1, ReadWrite, "Pin 7", [
+      Field<"PIN7", 7, 1, ReadWriteOneToClear, "Pin 7", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN8", 8, 1, ReadWrite, "Pin 8", [
+      Field<"PIN8", 8, 1, ReadWriteOneToClear, "Pin 8", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN9", 9, 1, ReadWrite, "Pin 9", [
+      Field<"PIN9", 9, 1, ReadWriteOneToClear, "Pin 9", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN10", 10, 1, ReadWrite, "Pin 10", [
+      Field<"PIN10", 10, 1, ReadWriteOneToClear, "Pin 10", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN11", 11, 1, ReadWrite, "Pin 11", [
+      Field<"PIN11", 11, 1, ReadWriteOneToClear, "Pin 11", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN12", 12, 1, ReadWrite, "Pin 12", [
+      Field<"PIN12", 12, 1, ReadWriteOneToClear, "Pin 12", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN13", 13, 1, ReadWrite, "Pin 13", [
+      Field<"PIN13", 13, 1, ReadWriteOneToClear, "Pin 13", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN14", 14, 1, ReadWrite, "Pin 14", [
+      Field<"PIN14", 14, 1, ReadWriteOneToClear, "Pin 14", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN15", 15, 1, ReadWrite, "Pin 15", [
+      Field<"PIN15", 15, 1, ReadWriteOneToClear, "Pin 15", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN16", 16, 1, ReadWrite, "Pin 16", [
+      Field<"PIN16", 16, 1, ReadWriteOneToClear, "Pin 16", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN17", 17, 1, ReadWrite, "Pin 17", [
+      Field<"PIN17", 17, 1, ReadWriteOneToClear, "Pin 17", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN18", 18, 1, ReadWrite, "Pin 18", [
+      Field<"PIN18", 18, 1, ReadWriteOneToClear, "Pin 18", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN19", 19, 1, ReadWrite, "Pin 19", [
+      Field<"PIN19", 19, 1, ReadWriteOneToClear, "Pin 19", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN20", 20, 1, ReadWrite, "Pin 20", [
+      Field<"PIN20", 20, 1, ReadWriteOneToClear, "Pin 20", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN21", 21, 1, ReadWrite, "Pin 21", [
+      Field<"PIN21", 21, 1, ReadWriteOneToClear, "Pin 21", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN22", 22, 1, ReadWrite, "Pin 22", [
+      Field<"PIN22", 22, 1, ReadWriteOneToClear, "Pin 22", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN23", 23, 1, ReadWrite, "Pin 23", [
+      Field<"PIN23", 23, 1, ReadWriteOneToClear, "Pin 23", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN24", 24, 1, ReadWrite, "Pin 24", [
+      Field<"PIN24", 24, 1, ReadWriteOneToClear, "Pin 24", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN25", 25, 1, ReadWrite, "Pin 25", [
+      Field<"PIN25", 25, 1, ReadWriteOneToClear, "Pin 25", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN26", 26, 1, ReadWrite, "Pin 26", [
+      Field<"PIN26", 26, 1, ReadWriteOneToClear, "Pin 26", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN27", 27, 1, ReadWrite, "Pin 27", [
+      Field<"PIN27", 27, 1, ReadWriteOneToClear, "Pin 27", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN28", 28, 1, ReadWrite, "Pin 28", [
+      Field<"PIN28", 28, 1, ReadWriteOneToClear, "Pin 28", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN29", 29, 1, ReadWrite, "Pin 29", [
+      Field<"PIN29", 29, 1, ReadWriteOneToClear, "Pin 29", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN30", 30, 1, ReadWrite, "Pin 30", [
+      Field<"PIN30", 30, 1, ReadWriteOneToClear, "Pin 30", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
       ]>,
-      Field<"PIN31", 31, 1, ReadWrite, "Pin 31", [
+      Field<"PIN31", 31, 1, ReadWriteOneToClear, "Pin 31", [
         Enum<"Low", 0, "Read: pin driver is low">,
         Enum<"High", 1, "Read: pin driver is high">,
         Enum<"Clear", 1, "Write: a '1' sets the pin low; a '0' has no effect">,
@@ -721,455 +721,455 @@ def P0Peripheral : PeripheralType<"P0", "GPIO Port 1"> {
       ]>,
     ], "Direction of GPIO pins">,
     Register<"DIRSET", 0x518, 32, [
-      Field<"PIN0", 0, 1, ReadWrite, "Set as output pin 0", [
+      Field<"PIN0", 0, 1, ReadWriteOneToSet, "Set as output pin 0", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN1", 1, 1, ReadWrite, "Set as output pin 1", [
+      Field<"PIN1", 1, 1, ReadWriteOneToSet, "Set as output pin 1", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN2", 2, 1, ReadWrite, "Set as output pin 2", [
+      Field<"PIN2", 2, 1, ReadWriteOneToSet, "Set as output pin 2", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN3", 3, 1, ReadWrite, "Set as output pin 3", [
+      Field<"PIN3", 3, 1, ReadWriteOneToSet, "Set as output pin 3", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN4", 4, 1, ReadWrite, "Set as output pin 4", [
+      Field<"PIN4", 4, 1, ReadWriteOneToSet, "Set as output pin 4", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN5", 5, 1, ReadWrite, "Set as output pin 5", [
+      Field<"PIN5", 5, 1, ReadWriteOneToSet, "Set as output pin 5", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN6", 6, 1, ReadWrite, "Set as output pin 6", [
+      Field<"PIN6", 6, 1, ReadWriteOneToSet, "Set as output pin 6", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN7", 7, 1, ReadWrite, "Set as output pin 7", [
+      Field<"PIN7", 7, 1, ReadWriteOneToSet, "Set as output pin 7", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN8", 8, 1, ReadWrite, "Set as output pin 8", [
+      Field<"PIN8", 8, 1, ReadWriteOneToSet, "Set as output pin 8", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN9", 9, 1, ReadWrite, "Set as output pin 9", [
+      Field<"PIN9", 9, 1, ReadWriteOneToSet, "Set as output pin 9", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN10", 10, 1, ReadWrite, "Set as output pin 10", [
+      Field<"PIN10", 10, 1, ReadWriteOneToSet, "Set as output pin 10", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN11", 11, 1, ReadWrite, "Set as output pin 11", [
+      Field<"PIN11", 11, 1, ReadWriteOneToSet, "Set as output pin 11", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN12", 12, 1, ReadWrite, "Set as output pin 12", [
+      Field<"PIN12", 12, 1, ReadWriteOneToSet, "Set as output pin 12", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN13", 13, 1, ReadWrite, "Set as output pin 13", [
+      Field<"PIN13", 13, 1, ReadWriteOneToSet, "Set as output pin 13", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN14", 14, 1, ReadWrite, "Set as output pin 14", [
+      Field<"PIN14", 14, 1, ReadWriteOneToSet, "Set as output pin 14", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN15", 15, 1, ReadWrite, "Set as output pin 15", [
+      Field<"PIN15", 15, 1, ReadWriteOneToSet, "Set as output pin 15", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN16", 16, 1, ReadWrite, "Set as output pin 16", [
+      Field<"PIN16", 16, 1, ReadWriteOneToSet, "Set as output pin 16", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN17", 17, 1, ReadWrite, "Set as output pin 17", [
+      Field<"PIN17", 17, 1, ReadWriteOneToSet, "Set as output pin 17", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN18", 18, 1, ReadWrite, "Set as output pin 18", [
+      Field<"PIN18", 18, 1, ReadWriteOneToSet, "Set as output pin 18", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN19", 19, 1, ReadWrite, "Set as output pin 19", [
+      Field<"PIN19", 19, 1, ReadWriteOneToSet, "Set as output pin 19", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN20", 20, 1, ReadWrite, "Set as output pin 20", [
+      Field<"PIN20", 20, 1, ReadWriteOneToSet, "Set as output pin 20", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN21", 21, 1, ReadWrite, "Set as output pin 21", [
+      Field<"PIN21", 21, 1, ReadWriteOneToSet, "Set as output pin 21", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN22", 22, 1, ReadWrite, "Set as output pin 22", [
+      Field<"PIN22", 22, 1, ReadWriteOneToSet, "Set as output pin 22", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN23", 23, 1, ReadWrite, "Set as output pin 23", [
+      Field<"PIN23", 23, 1, ReadWriteOneToSet, "Set as output pin 23", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN24", 24, 1, ReadWrite, "Set as output pin 24", [
+      Field<"PIN24", 24, 1, ReadWriteOneToSet, "Set as output pin 24", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN25", 25, 1, ReadWrite, "Set as output pin 25", [
+      Field<"PIN25", 25, 1, ReadWriteOneToSet, "Set as output pin 25", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN26", 26, 1, ReadWrite, "Set as output pin 26", [
+      Field<"PIN26", 26, 1, ReadWriteOneToSet, "Set as output pin 26", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN27", 27, 1, ReadWrite, "Set as output pin 27", [
+      Field<"PIN27", 27, 1, ReadWriteOneToSet, "Set as output pin 27", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN28", 28, 1, ReadWrite, "Set as output pin 28", [
+      Field<"PIN28", 28, 1, ReadWriteOneToSet, "Set as output pin 28", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN29", 29, 1, ReadWrite, "Set as output pin 29", [
+      Field<"PIN29", 29, 1, ReadWriteOneToSet, "Set as output pin 29", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN30", 30, 1, ReadWrite, "Set as output pin 30", [
+      Field<"PIN30", 30, 1, ReadWriteOneToSet, "Set as output pin 30", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
-      Field<"PIN31", 31, 1, ReadWrite, "Set as output pin 31", [
+      Field<"PIN31", 31, 1, ReadWriteOneToSet, "Set as output pin 31", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Set", 1, "Write: a '1' sets pin to output; a '0' has no effect">,
       ]>,
     ], "DIR set register">,
     Register<"DIRCLR", 0x51c, 32, [
-      Field<"PIN0", 0, 1, ReadWrite, "Set as input pin 0", [
+      Field<"PIN0", 0, 1, ReadWriteOneToClear, "Set as input pin 0", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN1", 1, 1, ReadWrite, "Set as input pin 1", [
+      Field<"PIN1", 1, 1, ReadWriteOneToClear, "Set as input pin 1", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN2", 2, 1, ReadWrite, "Set as input pin 2", [
+      Field<"PIN2", 2, 1, ReadWriteOneToClear, "Set as input pin 2", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN3", 3, 1, ReadWrite, "Set as input pin 3", [
+      Field<"PIN3", 3, 1, ReadWriteOneToClear, "Set as input pin 3", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN4", 4, 1, ReadWrite, "Set as input pin 4", [
+      Field<"PIN4", 4, 1, ReadWriteOneToClear, "Set as input pin 4", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN5", 5, 1, ReadWrite, "Set as input pin 5", [
+      Field<"PIN5", 5, 1, ReadWriteOneToClear, "Set as input pin 5", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN6", 6, 1, ReadWrite, "Set as input pin 6", [
+      Field<"PIN6", 6, 1, ReadWriteOneToClear, "Set as input pin 6", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN7", 7, 1, ReadWrite, "Set as input pin 7", [
+      Field<"PIN7", 7, 1, ReadWriteOneToClear, "Set as input pin 7", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN8", 8, 1, ReadWrite, "Set as input pin 8", [
+      Field<"PIN8", 8, 1, ReadWriteOneToClear, "Set as input pin 8", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN9", 9, 1, ReadWrite, "Set as input pin 9", [
+      Field<"PIN9", 9, 1, ReadWriteOneToClear, "Set as input pin 9", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN10", 10, 1, ReadWrite, "Set as input pin 10", [
+      Field<"PIN10", 10, 1, ReadWriteOneToClear, "Set as input pin 10", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN11", 11, 1, ReadWrite, "Set as input pin 11", [
+      Field<"PIN11", 11, 1, ReadWriteOneToClear, "Set as input pin 11", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN12", 12, 1, ReadWrite, "Set as input pin 12", [
+      Field<"PIN12", 12, 1, ReadWriteOneToClear, "Set as input pin 12", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN13", 13, 1, ReadWrite, "Set as input pin 13", [
+      Field<"PIN13", 13, 1, ReadWriteOneToClear, "Set as input pin 13", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN14", 14, 1, ReadWrite, "Set as input pin 14", [
+      Field<"PIN14", 14, 1, ReadWriteOneToClear, "Set as input pin 14", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN15", 15, 1, ReadWrite, "Set as input pin 15", [
+      Field<"PIN15", 15, 1, ReadWriteOneToClear, "Set as input pin 15", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN16", 16, 1, ReadWrite, "Set as input pin 16", [
+      Field<"PIN16", 16, 1, ReadWriteOneToClear, "Set as input pin 16", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN17", 17, 1, ReadWrite, "Set as input pin 17", [
+      Field<"PIN17", 17, 1, ReadWriteOneToClear, "Set as input pin 17", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN18", 18, 1, ReadWrite, "Set as input pin 18", [
+      Field<"PIN18", 18, 1, ReadWriteOneToClear, "Set as input pin 18", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN19", 19, 1, ReadWrite, "Set as input pin 19", [
+      Field<"PIN19", 19, 1, ReadWriteOneToClear, "Set as input pin 19", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN20", 20, 1, ReadWrite, "Set as input pin 20", [
+      Field<"PIN20", 20, 1, ReadWriteOneToClear, "Set as input pin 20", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN21", 21, 1, ReadWrite, "Set as input pin 21", [
+      Field<"PIN21", 21, 1, ReadWriteOneToClear, "Set as input pin 21", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN22", 22, 1, ReadWrite, "Set as input pin 22", [
+      Field<"PIN22", 22, 1, ReadWriteOneToClear, "Set as input pin 22", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN23", 23, 1, ReadWrite, "Set as input pin 23", [
+      Field<"PIN23", 23, 1, ReadWriteOneToClear, "Set as input pin 23", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN24", 24, 1, ReadWrite, "Set as input pin 24", [
+      Field<"PIN24", 24, 1, ReadWriteOneToClear, "Set as input pin 24", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN25", 25, 1, ReadWrite, "Set as input pin 25", [
+      Field<"PIN25", 25, 1, ReadWriteOneToClear, "Set as input pin 25", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN26", 26, 1, ReadWrite, "Set as input pin 26", [
+      Field<"PIN26", 26, 1, ReadWriteOneToClear, "Set as input pin 26", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN27", 27, 1, ReadWrite, "Set as input pin 27", [
+      Field<"PIN27", 27, 1, ReadWriteOneToClear, "Set as input pin 27", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN28", 28, 1, ReadWrite, "Set as input pin 28", [
+      Field<"PIN28", 28, 1, ReadWriteOneToClear, "Set as input pin 28", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN29", 29, 1, ReadWrite, "Set as input pin 29", [
+      Field<"PIN29", 29, 1, ReadWriteOneToClear, "Set as input pin 29", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN30", 30, 1, ReadWrite, "Set as input pin 30", [
+      Field<"PIN30", 30, 1, ReadWriteOneToClear, "Set as input pin 30", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
-      Field<"PIN31", 31, 1, ReadWrite, "Set as input pin 31", [
+      Field<"PIN31", 31, 1, ReadWriteOneToClear, "Set as input pin 31", [
         Enum<"Input", 0, "Read: pin set as input">,
         Enum<"Output", 1, "Read: pin set as output">,
         Enum<"Clear", 1, "Write: a '1' sets pin to input; a '0' has no effect">,
       ]>,
     ], "DIR clear register">,
     Register<"LATCH", 0x520, 32, [
-      Field<"PIN0", 0, 1, ReadWrite, "Status on whether PIN0 has met criteria set in PIN_CNF0.SENSE register. Write '1' to clear.", [
+      Field<"PIN0", 0, 1, ReadWriteOneToClear, "Status on whether PIN0 has met criteria set in PIN_CNF0.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN1", 1, 1, ReadWrite, "Status on whether PIN1 has met criteria set in PIN_CNF1.SENSE register. Write '1' to clear.", [
+      Field<"PIN1", 1, 1, ReadWriteOneToClear, "Status on whether PIN1 has met criteria set in PIN_CNF1.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN2", 2, 1, ReadWrite, "Status on whether PIN2 has met criteria set in PIN_CNF2.SENSE register. Write '1' to clear.", [
+      Field<"PIN2", 2, 1, ReadWriteOneToClear, "Status on whether PIN2 has met criteria set in PIN_CNF2.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN3", 3, 1, ReadWrite, "Status on whether PIN3 has met criteria set in PIN_CNF3.SENSE register. Write '1' to clear.", [
+      Field<"PIN3", 3, 1, ReadWriteOneToClear, "Status on whether PIN3 has met criteria set in PIN_CNF3.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN4", 4, 1, ReadWrite, "Status on whether PIN4 has met criteria set in PIN_CNF4.SENSE register. Write '1' to clear.", [
+      Field<"PIN4", 4, 1, ReadWriteOneToClear, "Status on whether PIN4 has met criteria set in PIN_CNF4.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN5", 5, 1, ReadWrite, "Status on whether PIN5 has met criteria set in PIN_CNF5.SENSE register. Write '1' to clear.", [
+      Field<"PIN5", 5, 1, ReadWriteOneToClear, "Status on whether PIN5 has met criteria set in PIN_CNF5.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN6", 6, 1, ReadWrite, "Status on whether PIN6 has met criteria set in PIN_CNF6.SENSE register. Write '1' to clear.", [
+      Field<"PIN6", 6, 1, ReadWriteOneToClear, "Status on whether PIN6 has met criteria set in PIN_CNF6.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN7", 7, 1, ReadWrite, "Status on whether PIN7 has met criteria set in PIN_CNF7.SENSE register. Write '1' to clear.", [
+      Field<"PIN7", 7, 1, ReadWriteOneToClear, "Status on whether PIN7 has met criteria set in PIN_CNF7.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN8", 8, 1, ReadWrite, "Status on whether PIN8 has met criteria set in PIN_CNF8.SENSE register. Write '1' to clear.", [
+      Field<"PIN8", 8, 1, ReadWriteOneToClear, "Status on whether PIN8 has met criteria set in PIN_CNF8.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN9", 9, 1, ReadWrite, "Status on whether PIN9 has met criteria set in PIN_CNF9.SENSE register. Write '1' to clear.", [
+      Field<"PIN9", 9, 1, ReadWriteOneToClear, "Status on whether PIN9 has met criteria set in PIN_CNF9.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN10", 10, 1, ReadWrite, "Status on whether PIN10 has met criteria set in PIN_CNF10.SENSE register. Write '1' to clear.", [
+      Field<"PIN10", 10, 1, ReadWriteOneToClear, "Status on whether PIN10 has met criteria set in PIN_CNF10.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN11", 11, 1, ReadWrite, "Status on whether PIN11 has met criteria set in PIN_CNF11.SENSE register. Write '1' to clear.", [
+      Field<"PIN11", 11, 1, ReadWriteOneToClear, "Status on whether PIN11 has met criteria set in PIN_CNF11.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN12", 12, 1, ReadWrite, "Status on whether PIN12 has met criteria set in PIN_CNF12.SENSE register. Write '1' to clear.", [
+      Field<"PIN12", 12, 1, ReadWriteOneToClear, "Status on whether PIN12 has met criteria set in PIN_CNF12.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN13", 13, 1, ReadWrite, "Status on whether PIN13 has met criteria set in PIN_CNF13.SENSE register. Write '1' to clear.", [
+      Field<"PIN13", 13, 1, ReadWriteOneToClear, "Status on whether PIN13 has met criteria set in PIN_CNF13.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN14", 14, 1, ReadWrite, "Status on whether PIN14 has met criteria set in PIN_CNF14.SENSE register. Write '1' to clear.", [
+      Field<"PIN14", 14, 1, ReadWriteOneToClear, "Status on whether PIN14 has met criteria set in PIN_CNF14.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN15", 15, 1, ReadWrite, "Status on whether PIN15 has met criteria set in PIN_CNF15.SENSE register. Write '1' to clear.", [
+      Field<"PIN15", 15, 1, ReadWriteOneToClear, "Status on whether PIN15 has met criteria set in PIN_CNF15.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN16", 16, 1, ReadWrite, "Status on whether PIN16 has met criteria set in PIN_CNF16.SENSE register. Write '1' to clear.", [
+      Field<"PIN16", 16, 1, ReadWriteOneToClear, "Status on whether PIN16 has met criteria set in PIN_CNF16.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN17", 17, 1, ReadWrite, "Status on whether PIN17 has met criteria set in PIN_CNF17.SENSE register. Write '1' to clear.", [
+      Field<"PIN17", 17, 1, ReadWriteOneToClear, "Status on whether PIN17 has met criteria set in PIN_CNF17.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN18", 18, 1, ReadWrite, "Status on whether PIN18 has met criteria set in PIN_CNF18.SENSE register. Write '1' to clear.", [
+      Field<"PIN18", 18, 1, ReadWriteOneToClear, "Status on whether PIN18 has met criteria set in PIN_CNF18.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN19", 19, 1, ReadWrite, "Status on whether PIN19 has met criteria set in PIN_CNF19.SENSE register. Write '1' to clear.", [
+      Field<"PIN19", 19, 1, ReadWriteOneToClear, "Status on whether PIN19 has met criteria set in PIN_CNF19.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN20", 20, 1, ReadWrite, "Status on whether PIN20 has met criteria set in PIN_CNF20.SENSE register. Write '1' to clear.", [
+      Field<"PIN20", 20, 1, ReadWriteOneToClear, "Status on whether PIN20 has met criteria set in PIN_CNF20.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN21", 21, 1, ReadWrite, "Status on whether PIN21 has met criteria set in PIN_CNF21.SENSE register. Write '1' to clear.", [
+      Field<"PIN21", 21, 1, ReadWriteOneToClear, "Status on whether PIN21 has met criteria set in PIN_CNF21.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN22", 22, 1, ReadWrite, "Status on whether PIN22 has met criteria set in PIN_CNF22.SENSE register. Write '1' to clear.", [
+      Field<"PIN22", 22, 1, ReadWriteOneToClear, "Status on whether PIN22 has met criteria set in PIN_CNF22.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN23", 23, 1, ReadWrite, "Status on whether PIN23 has met criteria set in PIN_CNF23.SENSE register. Write '1' to clear.", [
+      Field<"PIN23", 23, 1, ReadWriteOneToClear, "Status on whether PIN23 has met criteria set in PIN_CNF23.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN24", 24, 1, ReadWrite, "Status on whether PIN24 has met criteria set in PIN_CNF24.SENSE register. Write '1' to clear.", [
+      Field<"PIN24", 24, 1, ReadWriteOneToClear, "Status on whether PIN24 has met criteria set in PIN_CNF24.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN25", 25, 1, ReadWrite, "Status on whether PIN25 has met criteria set in PIN_CNF25.SENSE register. Write '1' to clear.", [
+      Field<"PIN25", 25, 1, ReadWriteOneToClear, "Status on whether PIN25 has met criteria set in PIN_CNF25.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN26", 26, 1, ReadWrite, "Status on whether PIN26 has met criteria set in PIN_CNF26.SENSE register. Write '1' to clear.", [
+      Field<"PIN26", 26, 1, ReadWriteOneToClear, "Status on whether PIN26 has met criteria set in PIN_CNF26.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN27", 27, 1, ReadWrite, "Status on whether PIN27 has met criteria set in PIN_CNF27.SENSE register. Write '1' to clear.", [
+      Field<"PIN27", 27, 1, ReadWriteOneToClear, "Status on whether PIN27 has met criteria set in PIN_CNF27.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN28", 28, 1, ReadWrite, "Status on whether PIN28 has met criteria set in PIN_CNF28.SENSE register. Write '1' to clear.", [
+      Field<"PIN28", 28, 1, ReadWriteOneToClear, "Status on whether PIN28 has met criteria set in PIN_CNF28.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN29", 29, 1, ReadWrite, "Status on whether PIN29 has met criteria set in PIN_CNF29.SENSE register. Write '1' to clear.", [
+      Field<"PIN29", 29, 1, ReadWriteOneToClear, "Status on whether PIN29 has met criteria set in PIN_CNF29.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN30", 30, 1, ReadWrite, "Status on whether PIN30 has met criteria set in PIN_CNF30.SENSE register. Write '1' to clear.", [
+      Field<"PIN30", 30, 1, ReadWriteOneToClear, "Status on whether PIN30 has met criteria set in PIN_CNF30.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,
-      Field<"PIN31", 31, 1, ReadWrite, "Status on whether PIN31 has met criteria set in PIN_CNF31.SENSE register. Write '1' to clear.", [
+      Field<"PIN31", 31, 1, ReadWriteOneToClear, "Status on whether PIN31 has met criteria set in PIN_CNF31.SENSE register. Write '1' to clear.", [
         Enum<"NotLatched", 0, "Criteria has not been met">,
         Enum<"Latched", 1, "Criteria has been met">,
       ]>,

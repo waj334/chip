@@ -6,7 +6,7 @@ include "base.td"
 def EICPeripheral : PeripheralType<"EIC", "External Interrupt Controller"> {
   let registers = [
     Register<"CTRLA", 0x0, 8, [
-      Field<"SWRST", 0, 1, ReadWrite, "Software Reset">,
+      Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"CKSEL", 4, 1, ReadWrite, "Clock Selection", [ Enum<"CLK_GCLK", 0, "Clocked by GCLK">, Enum<"CLK_ULP32K", 1, "Clocked by ULP32K"> ]>,
     ], "Control A">,
@@ -16,7 +16,7 @@ def EICPeripheral : PeripheralType<"EIC", "External Interrupt Controller"> {
       Field<"NMIASYNCH", 4, 1, ReadWrite, "Asynchronous Edge Detection Mode", [ Enum<"SYNC", 0, "Edge detection is clock synchronously operated">, Enum<"ASYNC", 1, "Edge detection is clock asynchronously operated"> ]>,
     ], "Non-Maskable Interrupt Control">,
     Register<"NMIFLAG", 0x2, 16, [
-      Field<"NMI", 0, 1, ReadWrite, "Non-Maskable Interrupt">,
+      Field<"NMI", 0, 1, ReadWriteOneToClear, "Non-Maskable Interrupt">,
     ], "Non-Maskable Interrupt Flag Status and Clear">,
     Register<"SYNCBUSY", 0x4, 32, [
       Field<"SWRST", 0, 1, ReadOnly, "Software Reset Synchronization Busy Status">,
@@ -26,13 +26,13 @@ def EICPeripheral : PeripheralType<"EIC", "External Interrupt Controller"> {
       Field<"EXTINTEO", 0, 16, ReadWrite, "External Interrupt Event Output Enable">,
     ], "Event Control">,
     Register<"INTENCLR", 0xc, 32, [
-      Field<"EXTINT", 0, 16, ReadWrite, "External Interrupt Enable">,
+      Field<"EXTINT", 0, 16, ReadWriteOneToClear, "External Interrupt Enable">,
     ], "Interrupt Enable Clear">,
     Register<"INTENSET", 0x10, 32, [
-      Field<"EXTINT", 0, 16, ReadWrite, "External Interrupt Enable">,
+      Field<"EXTINT", 0, 16, ReadWriteOneToSet, "External Interrupt Enable">,
     ], "Interrupt Enable Set">,
     Register<"INTFLAG", 0x14, 32, [
-      Field<"EXTINT", 0, 16, ReadWrite, "External Interrupt">,
+      Field<"EXTINT", 0, 16, ReadWriteOneToClear, "External Interrupt">,
     ], "Interrupt Flag Status and Clear">,
     Register<"ASYNCH", 0x18, 32, [
       Field<"ASYNCH", 0, 16, ReadWrite, "Asynchronous Edge Detection Mode", [ Enum<"SYNC", 0, "Edge detection is clock synchronously operated">, Enum<"ASYNC", 1, "Edge detection is clock asynchronously operated"> ]>,

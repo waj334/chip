@@ -48,14 +48,18 @@ func (r *RegisterSetstartType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetstartType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetstartType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetstartType) HasBits(mask uint32) bool {
@@ -69,12 +73,10 @@ const (
 )
 
 // SetSetstart Start hmac operation.
-func (r *RegisterSetstartType) SetSetstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetstartFieldSetstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetstartFieldSetstartMask)
-	}
+//
+// SetSetstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetstartType) SetSetstart() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetstartFieldSetstartMask)
 }
 
 // RegisterSetparapurposeType Configure purpose.
@@ -160,14 +162,18 @@ func (r *RegisterSetparafinishType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetparafinishType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetparafinishType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetparafinishType) HasBits(mask uint32) bool {
@@ -181,12 +187,10 @@ const (
 )
 
 // SetSetparaend Finish hmac configuration.
-func (r *RegisterSetparafinishType) SetSetparaend(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetparafinishFieldSetparaendMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetparafinishFieldSetparaendMask)
-	}
+//
+// SetSetparaend sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetparafinishType) SetSetparaend() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetparafinishFieldSetparaendMask)
 }
 
 // RegisterSetmessageoneType Process control register 1.
@@ -200,14 +204,18 @@ func (r *RegisterSetmessageoneType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetmessageoneType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetmessageoneType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetmessageoneType) HasBits(mask uint32) bool {
@@ -221,12 +229,10 @@ const (
 )
 
 // SetSettextone Call SHA to calculate one message block.
-func (r *RegisterSetmessageoneType) SetSettextone(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetmessageoneFieldSettextoneMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetmessageoneFieldSettextoneMask)
-	}
+//
+// SetSettextone sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetmessageoneType) SetSettextone() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetmessageoneFieldSettextoneMask)
 }
 
 // RegisterSetmessageingType Process control register 2.
@@ -240,14 +246,18 @@ func (r *RegisterSetmessageingType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetmessageingType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetmessageingType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetmessageingType) HasBits(mask uint32) bool {
@@ -261,12 +271,10 @@ const (
 )
 
 // SetSettexting Continue typical hmac.
-func (r *RegisterSetmessageingType) SetSettexting(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetmessageingFieldSettextingMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetmessageingFieldSettextingMask)
-	}
+//
+// SetSettexting sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetmessageingType) SetSettexting() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetmessageingFieldSettextingMask)
 }
 
 // RegisterSetmessageendType Process control register 3.
@@ -280,14 +288,18 @@ func (r *RegisterSetmessageendType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetmessageendType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetmessageendType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetmessageendType) HasBits(mask uint32) bool {
@@ -301,12 +313,10 @@ const (
 )
 
 // SetSettextend Start hardware padding.
-func (r *RegisterSetmessageendType) SetSettextend(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetmessageendFieldSettextendMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetmessageendFieldSettextendMask)
-	}
+//
+// SetSettextend sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetmessageendType) SetSettextend() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetmessageendFieldSettextendMask)
 }
 
 // RegisterSetresultfinishType Process control register 4.
@@ -320,14 +330,18 @@ func (r *RegisterSetresultfinishType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetresultfinishType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetresultfinishType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetresultfinishType) HasBits(mask uint32) bool {
@@ -341,12 +355,10 @@ const (
 )
 
 // SetSetresultend After read result from upstream, then let hmac back to idle.
-func (r *RegisterSetresultfinishType) SetSetresultend(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetresultfinishFieldSetresultendMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetresultfinishFieldSetresultendMask)
-	}
+//
+// SetSetresultend sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetresultfinishType) SetSetresultend() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetresultfinishFieldSetresultendMask)
 }
 
 // RegisterSetinvalidatejtagType Invalidate register 0.
@@ -360,14 +372,18 @@ func (r *RegisterSetinvalidatejtagType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetinvalidatejtagType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetinvalidatejtagType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetinvalidatejtagType) HasBits(mask uint32) bool {
@@ -381,12 +397,10 @@ const (
 )
 
 // SetSetinvalidatejtag Clear result from hmac downstream JTAG.
-func (r *RegisterSetinvalidatejtagType) SetSetinvalidatejtag(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetinvalidatejtagFieldSetinvalidatejtagMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetinvalidatejtagFieldSetinvalidatejtagMask)
-	}
+//
+// SetSetinvalidatejtag sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetinvalidatejtagType) SetSetinvalidatejtag() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetinvalidatejtagFieldSetinvalidatejtagMask)
 }
 
 // RegisterSetinvalidatedsType Invalidate register 1.
@@ -400,14 +414,18 @@ func (r *RegisterSetinvalidatedsType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetinvalidatedsType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetinvalidatedsType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetinvalidatedsType) HasBits(mask uint32) bool {
@@ -421,12 +439,10 @@ const (
 )
 
 // SetSetinvalidateds Clear result from hmac downstream DS.
-func (r *RegisterSetinvalidatedsType) SetSetinvalidateds(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetinvalidatedsFieldSetinvalidatedsMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetinvalidatedsFieldSetinvalidatedsMask)
-	}
+//
+// SetSetinvalidateds sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetinvalidatedsType) SetSetinvalidateds() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetinvalidatedsFieldSetinvalidatedsMask)
 }
 
 // RegisterQueryerrorType Error register.
@@ -564,14 +580,18 @@ func (r *RegisterSetmessagepadType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetmessagepadType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetmessagepadType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetmessagepadType) HasBits(mask uint32) bool {
@@ -585,12 +605,10 @@ const (
 )
 
 // SetSettextpad Start software padding.
-func (r *RegisterSetmessagepadType) SetSettextpad(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetmessagepadFieldSettextpadMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetmessagepadFieldSettextpadMask)
-	}
+//
+// SetSettextpad sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetmessagepadType) SetSettextpad() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetmessagepadFieldSettextpadMask)
 }
 
 // RegisterOneblockType Process control register 6.
@@ -604,14 +622,18 @@ func (r *RegisterOneblockType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterOneblockType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterOneblockType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterOneblockType) HasBits(mask uint32) bool {
@@ -625,12 +647,10 @@ const (
 )
 
 // SetSetoneblock Don't have to do padding.
-func (r *RegisterOneblockType) SetSetoneblock(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOneblockFieldSetoneblockMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOneblockFieldSetoneblockMask)
-	}
+//
+// SetSetoneblock sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOneblockType) SetSetoneblock() {
+	volatile.StoreUint32((*uint32)(r), RegisterOneblockFieldSetoneblockMask)
 }
 
 // RegisterSoftjtagctrlType Jtag register 0.

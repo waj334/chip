@@ -215,34 +215,34 @@ def I2SPeripheral : PeripheralType<"I2S", "Inter-IC Sound"> {
       ]>,
     ], "Enable or disable interrupt">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"RXPTRUPD", 1, 1, ReadWrite, "Write '1' to enable interrupt for event RXPTRUPD", [
+      Field<"RXPTRUPD", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event RXPTRUPD", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"STOPPED", 2, 1, ReadWrite, "Write '1' to enable interrupt for event STOPPED", [
+      Field<"STOPPED", 2, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event STOPPED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TXPTRUPD", 5, 1, ReadWrite, "Write '1' to enable interrupt for event TXPTRUPD", [
+      Field<"TXPTRUPD", 5, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TXPTRUPD", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"RXPTRUPD", 1, 1, ReadWrite, "Write '1' to disable interrupt for event RXPTRUPD", [
+      Field<"RXPTRUPD", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event RXPTRUPD", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"STOPPED", 2, 1, ReadWrite, "Write '1' to disable interrupt for event STOPPED", [
+      Field<"STOPPED", 2, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event STOPPED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TXPTRUPD", 5, 1, ReadWrite, "Write '1' to disable interrupt for event TXPTRUPD", [
+      Field<"TXPTRUPD", 5, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TXPTRUPD", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

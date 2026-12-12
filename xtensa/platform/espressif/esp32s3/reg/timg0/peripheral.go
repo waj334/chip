@@ -71,14 +71,18 @@ func (r *RegisterTconfigType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTconfigType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffffe200)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTconfigType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffffe200)&^mask)
 }
 
 func (r *RegisterTconfigType) HasBits(mask uint32) bool {
@@ -99,9 +103,9 @@ func (r *RegisterTconfigType) GetUsextal() bool {
 // SetUsextal 1: Use XTAL_CLK as the source clock of timer group. 0: Use APB_CLK as the source clock of timer group.
 func (r *RegisterTconfigType) SetUsextal(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTconfigFieldUsextalMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffffe000)|RegisterTconfigFieldUsextalMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTconfigFieldUsextalMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffffe000)&^RegisterTconfigFieldUsextalMask)
 	}
 }
 
@@ -116,12 +120,10 @@ func (r *RegisterTconfigType) GetAlarmen() bool {
 }
 
 // SetAlarmen When set, the alarm is enabled. This bit is automatically cleared once an alarm occurs.
-func (r *RegisterTconfigType) SetAlarmen(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTconfigFieldAlarmenMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTconfigFieldAlarmenMask)
-	}
+//
+// SetAlarmen sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterTconfigType) SetAlarmen() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffffe200)|RegisterTconfigFieldAlarmenMask)
 }
 
 const (
@@ -136,7 +138,7 @@ func (r *RegisterTconfigType) GetDivider() uint16 {
 
 // SetDivider Timer %s clock (T%s_clk) prescaler value.
 func (r *RegisterTconfigType) SetDivider(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTconfigFieldDividerMask)|(uint32(value)<<RegisterTconfigFieldDividerShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xe0000200)|(uint32(value)<<RegisterTconfigFieldDividerShift))
 }
 
 const (
@@ -152,9 +154,9 @@ func (r *RegisterTconfigType) GetAutoreload() bool {
 // SetAutoreload When set, timer %s auto-reload at alarm is enabled.
 func (r *RegisterTconfigType) SetAutoreload(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTconfigFieldAutoreloadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xdfffe200)|RegisterTconfigFieldAutoreloadMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTconfigFieldAutoreloadMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xdfffe200)&^RegisterTconfigFieldAutoreloadMask)
 	}
 }
 
@@ -171,9 +173,9 @@ func (r *RegisterTconfigType) GetIncrease() bool {
 // SetIncrease When set, the timer %s time-base counter will increment every clock tick. When cleared, the timer %s time-base counter will decrement.
 func (r *RegisterTconfigType) SetIncrease(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTconfigFieldIncreaseMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xbfffe200)|RegisterTconfigFieldIncreaseMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTconfigFieldIncreaseMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xbfffe200)&^RegisterTconfigFieldIncreaseMask)
 	}
 }
 
@@ -190,9 +192,9 @@ func (r *RegisterTconfigType) GetEn() bool {
 // SetEn When set, the timer %s time-base counter is enabled.
 func (r *RegisterTconfigType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTconfigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fffe200)|RegisterTconfigFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTconfigFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fffe200)&^RegisterTconfigFieldEnMask)
 	}
 }
 
@@ -279,14 +281,18 @@ func (r *RegisterTupdateType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTupdateType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTupdateType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterTupdateType) HasBits(mask uint32) bool {
@@ -305,12 +311,10 @@ func (r *RegisterTupdateType) GetUpdate() bool {
 }
 
 // SetUpdate After writing 0 or 1 to TIMG_T%sUPDATE_REG, the counter value is latched.
-func (r *RegisterTupdateType) SetUpdate(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTupdateFieldUpdateMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTupdateFieldUpdateMask)
-	}
+//
+// SetUpdate sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterTupdateType) SetUpdate() {
+	volatile.StoreUint32((*uint32)(r), RegisterTupdateFieldUpdateMask)
 }
 
 // RegisterTalarmloType Timer %s alarm value, low 32 bits
@@ -488,14 +492,18 @@ func (r *RegisterTloadType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTloadType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTloadType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterTloadType) HasBits(mask uint32) bool {
@@ -509,8 +517,10 @@ const (
 )
 
 // SetLoad Write any value to trigger a timer %s time-base counter reload.
-func (r *RegisterTloadType) SetLoad(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTloadFieldLoadMask)|(uint32(value)<<RegisterTloadFieldLoadShift))
+//
+// SetLoad sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterTloadType) SetLoad(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterTloadFieldLoadShift) & RegisterTloadFieldLoadMask))
 }
 
 // RegisterWdtconfig0Type Watchdog timer configuration register
@@ -921,14 +931,18 @@ func (r *RegisterWdtfeedType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterWdtfeedType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterWdtfeedType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterWdtfeedType) HasBits(mask uint32) bool {
@@ -942,8 +956,10 @@ const (
 )
 
 // SetWdtfeed Write any value to feed the MWDT. (WO)
-func (r *RegisterWdtfeedType) SetWdtfeed(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterWdtfeedFieldWdtfeedMask)|(uint32(value)<<RegisterWdtfeedFieldWdtfeedShift))
+//
+// SetWdtfeed sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterWdtfeedType) SetWdtfeed(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterWdtfeedFieldWdtfeedShift) & RegisterWdtfeedFieldWdtfeedMask))
 }
 
 // RegisterWdtwprotectType Watchdog write protect register
@@ -1231,14 +1247,18 @@ func (r *RegisterIntrawtimersType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrawtimersType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrawtimersType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrawtimersType) HasBits(mask uint32) bool {
@@ -1256,13 +1276,11 @@ func (r *RegisterIntrawtimersType) GetT0intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawtimersFieldT0intrawMask) != 0
 }
 
-// SetT0intraw The raw interrupt status bit for the TIMG_T0_INT interrupt.
-func (r *RegisterIntrawtimersType) SetT0intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawtimersFieldT0intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawtimersFieldT0intrawMask)
-	}
+// ClearT0intraw The raw interrupt status bit for the TIMG_T0_INT interrupt.
+//
+// ClearT0intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawtimersType) ClearT0intraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawtimersFieldT0intrawMask)
 }
 
 const (
@@ -1275,13 +1293,11 @@ func (r *RegisterIntrawtimersType) GetT1intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawtimersFieldT1intrawMask) != 0
 }
 
-// SetT1intraw The raw interrupt status bit for the TIMG_T1_INT interrupt.
-func (r *RegisterIntrawtimersType) SetT1intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawtimersFieldT1intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawtimersFieldT1intrawMask)
-	}
+// ClearT1intraw The raw interrupt status bit for the TIMG_T1_INT interrupt.
+//
+// ClearT1intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawtimersType) ClearT1intraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawtimersFieldT1intrawMask)
 }
 
 const (
@@ -1294,13 +1310,11 @@ func (r *RegisterIntrawtimersType) GetWdtintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawtimersFieldWdtintrawMask) != 0
 }
 
-// SetWdtintraw The raw interrupt status bit for the TIMG_WDT_INT interrupt.
-func (r *RegisterIntrawtimersType) SetWdtintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawtimersFieldWdtintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawtimersFieldWdtintrawMask)
-	}
+// ClearWdtintraw The raw interrupt status bit for the TIMG_WDT_INT interrupt.
+//
+// ClearWdtintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawtimersType) ClearWdtintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawtimersFieldWdtintrawMask)
 }
 
 // RegisterIntsttimersType Masked interrupt status
@@ -1370,14 +1384,18 @@ func (r *RegisterIntclrtimersType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntclrtimersType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntclrtimersType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntclrtimersType) HasBits(mask uint32) bool {
@@ -1390,13 +1408,11 @@ const (
 	RegisterIntclrtimersFieldT0intclrMask  = 0x1
 )
 
-// SetT0intclr Set this bit to clear the TIMG_T0_INT interrupt.
-func (r *RegisterIntclrtimersType) SetT0intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrtimersFieldT0intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrtimersFieldT0intclrMask)
-	}
+// ClearT0intclr Set this bit to clear the TIMG_T0_INT interrupt.
+//
+// ClearT0intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrtimersType) ClearT0intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrtimersFieldT0intclrMask)
 }
 
 const (
@@ -1404,13 +1420,11 @@ const (
 	RegisterIntclrtimersFieldT1intclrMask  = 0x2
 )
 
-// SetT1intclr Set this bit to clear the TIMG_T1_INT interrupt.
-func (r *RegisterIntclrtimersType) SetT1intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrtimersFieldT1intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrtimersFieldT1intclrMask)
-	}
+// ClearT1intclr Set this bit to clear the TIMG_T1_INT interrupt.
+//
+// ClearT1intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrtimersType) ClearT1intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrtimersFieldT1intclrMask)
 }
 
 const (
@@ -1418,13 +1432,11 @@ const (
 	RegisterIntclrtimersFieldWdtintclrMask  = 0x4
 )
 
-// SetWdtintclr Set this bit to clear the TIMG_WDT_INT interrupt.
-func (r *RegisterIntclrtimersType) SetWdtintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrtimersFieldWdtintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrtimersFieldWdtintclrMask)
-	}
+// ClearWdtintclr Set this bit to clear the TIMG_WDT_INT interrupt.
+//
+// ClearWdtintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrtimersType) ClearWdtintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrtimersFieldWdtintclrMask)
 }
 
 // RegisterRtccalicfg2Type Timer group calibration register

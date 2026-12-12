@@ -100,14 +100,18 @@ func (r *RegisterCtrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73df)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73df)&^mask)
 }
 
 func (r *RegisterCtrType) HasBits(mask uint32) bool {
@@ -128,9 +132,9 @@ func (r *RegisterCtrType) GetSdaforceout() bool {
 // SetSdaforceout 0: direct output; 1: open drain output.
 func (r *RegisterCtrType) SetSdaforceout(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldSdaforceoutMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73de)|RegisterCtrFieldSdaforceoutMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldSdaforceoutMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73de)&^RegisterCtrFieldSdaforceoutMask)
 	}
 }
 
@@ -147,9 +151,9 @@ func (r *RegisterCtrType) GetSclforceout() bool {
 // SetSclforceout 0: direct output; 1: open drain output.
 func (r *RegisterCtrType) SetSclforceout(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldSclforceoutMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73dd)|RegisterCtrFieldSclforceoutMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldSclforceoutMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73dd)&^RegisterCtrFieldSclforceoutMask)
 	}
 }
 
@@ -166,9 +170,9 @@ func (r *RegisterCtrType) GetSamplescllevel() bool {
 // SetSamplescllevel This register is used to select the sample mode. 1: sample SDA data on the SCL low level. 0: sample SDA data on the SCL high level.
 func (r *RegisterCtrType) SetSamplescllevel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldSamplescllevelMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73db)|RegisterCtrFieldSamplescllevelMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldSamplescllevelMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73db)&^RegisterCtrFieldSamplescllevelMask)
 	}
 }
 
@@ -185,9 +189,9 @@ func (r *RegisterCtrType) GetRxfullacklevel() bool {
 // SetRxfullacklevel This register is used to configure the ACK value that need to sent by master when the rx_fifo_cnt has reached the threshold.
 func (r *RegisterCtrType) SetRxfullacklevel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldRxfullacklevelMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73d7)|RegisterCtrFieldRxfullacklevelMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldRxfullacklevelMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73d7)&^RegisterCtrFieldRxfullacklevelMask)
 	}
 }
 
@@ -204,9 +208,9 @@ func (r *RegisterCtrType) GetMsmode() bool {
 // SetMsmode Set this bit to configure the module as an I2C Master. Clear this bit to configure the module as an I2C Slave.
 func (r *RegisterCtrType) SetMsmode(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldMsmodeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73cf)|RegisterCtrFieldMsmodeMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldMsmodeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73cf)&^RegisterCtrFieldMsmodeMask)
 	}
 }
 
@@ -216,12 +220,10 @@ const (
 )
 
 // SetTransstart Set this bit to start sending the data in txfifo.
-func (r *RegisterCtrType) SetTransstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldTransstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldTransstartMask)
-	}
+//
+// SetTransstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrType) SetTransstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73df)|RegisterCtrFieldTransstartMask)
 }
 
 const (
@@ -237,9 +239,9 @@ func (r *RegisterCtrType) GetTxlsbfirst() bool {
 // SetTxlsbfirst This bit is used to control the sending mode for data needing to be sent. 1: send data from the least significant bit; 0: send data from the most significant bit.
 func (r *RegisterCtrType) SetTxlsbfirst(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldTxlsbfirstMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x739f)|RegisterCtrFieldTxlsbfirstMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldTxlsbfirstMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x739f)&^RegisterCtrFieldTxlsbfirstMask)
 	}
 }
 
@@ -256,9 +258,9 @@ func (r *RegisterCtrType) GetRxlsbfirst() bool {
 // SetRxlsbfirst This bit is used to control the storage mode for received data. 1: receive data from the least significant bit; 0: receive data from the most significant bit.
 func (r *RegisterCtrType) SetRxlsbfirst(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldRxlsbfirstMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x735f)|RegisterCtrFieldRxlsbfirstMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldRxlsbfirstMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x735f)&^RegisterCtrFieldRxlsbfirstMask)
 	}
 }
 
@@ -275,9 +277,9 @@ func (r *RegisterCtrType) GetClken() bool {
 // SetClken Reserved
 func (r *RegisterCtrType) SetClken(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldClkenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x72df)|RegisterCtrFieldClkenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldClkenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x72df)&^RegisterCtrFieldClkenMask)
 	}
 }
 
@@ -294,9 +296,9 @@ func (r *RegisterCtrType) GetArbitrationen() bool {
 // SetArbitrationen This is the enable bit for arbitration_lost.
 func (r *RegisterCtrType) SetArbitrationen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldArbitrationenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x71df)|RegisterCtrFieldArbitrationenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldArbitrationenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x71df)&^RegisterCtrFieldArbitrationenMask)
 	}
 }
 
@@ -306,12 +308,10 @@ const (
 )
 
 // SetFsmrst This register is used to reset the scl FMS.
-func (r *RegisterCtrType) SetFsmrst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldFsmrstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldFsmrstMask)
-	}
+//
+// SetFsmrst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrType) SetFsmrst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73df)|RegisterCtrFieldFsmrstMask)
 }
 
 const (
@@ -320,12 +320,10 @@ const (
 )
 
 // SetConfupgate synchronization bit
-func (r *RegisterCtrType) SetConfupgate(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldConfupgateMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldConfupgateMask)
-	}
+//
+// SetConfupgate sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrType) SetConfupgate() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x73df)|RegisterCtrFieldConfupgateMask)
 }
 
 const (
@@ -341,9 +339,9 @@ func (r *RegisterCtrType) GetSlvtxautostarten() bool {
 // SetSlvtxautostarten This is the enable bit for slave to send data automatically
 func (r *RegisterCtrType) SetSlvtxautostarten(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldSlvtxautostartenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x63df)|RegisterCtrFieldSlvtxautostartenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldSlvtxautostartenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x63df)&^RegisterCtrFieldSlvtxautostartenMask)
 	}
 }
 
@@ -360,9 +358,9 @@ func (r *RegisterCtrType) GetAddr10bitrwchecken() bool {
 // SetAddr10bitrwchecken This is the enable bit to check if the r/w bit of 10bit addressing consists with I2C protocol
 func (r *RegisterCtrType) SetAddr10bitrwchecken(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldAddr10bitrwcheckenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x53df)|RegisterCtrFieldAddr10bitrwcheckenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldAddr10bitrwcheckenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x53df)&^RegisterCtrFieldAddr10bitrwcheckenMask)
 	}
 }
 
@@ -379,9 +377,9 @@ func (r *RegisterCtrType) GetAddrbroadcastingen() bool {
 // SetAddrbroadcastingen This is the enable bit to support the 7bit general call function.
 func (r *RegisterCtrType) SetAddrbroadcastingen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrFieldAddrbroadcastingenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33df)|RegisterCtrFieldAddrbroadcastingenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrFieldAddrbroadcastingenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33df)&^RegisterCtrFieldAddrbroadcastingenMask)
 	}
 }
 
@@ -910,14 +908,18 @@ func (r *RegisterIntrawType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrawType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrawType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrawType) HasBits(mask uint32) bool {
@@ -935,6 +937,13 @@ func (r *RegisterIntrawType) GetRxfifowmintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRxfifowmintrawMask) != 0
 }
 
+// ClearRxfifowmintraw The raw interrupt bit for I2C_RXFIFO_WM_INT interrupt.
+//
+// ClearRxfifowmintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearRxfifowmintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldRxfifowmintrawMask)
+}
+
 const (
 	RegisterIntrawFieldTxfifowmintrawShift = 1
 	RegisterIntrawFieldTxfifowmintrawMask  = 0x2
@@ -943,6 +952,13 @@ const (
 // GetTxfifowmintraw The raw interrupt bit for I2C_TXFIFO_WM_INT interrupt.
 func (r *RegisterIntrawType) GetTxfifowmintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTxfifowmintrawMask) != 0
+}
+
+// ClearTxfifowmintraw The raw interrupt bit for I2C_TXFIFO_WM_INT interrupt.
+//
+// ClearTxfifowmintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTxfifowmintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTxfifowmintrawMask)
 }
 
 const (
@@ -955,6 +971,13 @@ func (r *RegisterIntrawType) GetRxfifoovfintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRxfifoovfintrawMask) != 0
 }
 
+// ClearRxfifoovfintraw The raw interrupt bit for I2C_RXFIFO_OVF_INT interrupt.
+//
+// ClearRxfifoovfintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearRxfifoovfintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldRxfifoovfintrawMask)
+}
+
 const (
 	RegisterIntrawFieldEnddetectintrawShift = 3
 	RegisterIntrawFieldEnddetectintrawMask  = 0x8
@@ -963,6 +986,13 @@ const (
 // GetEnddetectintraw The raw interrupt bit for the I2C_END_DETECT_INT interrupt.
 func (r *RegisterIntrawType) GetEnddetectintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldEnddetectintrawMask) != 0
+}
+
+// ClearEnddetectintraw The raw interrupt bit for the I2C_END_DETECT_INT interrupt.
+//
+// ClearEnddetectintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearEnddetectintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldEnddetectintrawMask)
 }
 
 const (
@@ -975,6 +1005,13 @@ func (r *RegisterIntrawType) GetBytetransdoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldBytetransdoneintrawMask) != 0
 }
 
+// ClearBytetransdoneintraw The raw interrupt bit for the I2C_END_DETECT_INT interrupt.
+//
+// ClearBytetransdoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearBytetransdoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldBytetransdoneintrawMask)
+}
+
 const (
 	RegisterIntrawFieldArbitrationlostintrawShift = 5
 	RegisterIntrawFieldArbitrationlostintrawMask  = 0x20
@@ -983,6 +1020,13 @@ const (
 // GetArbitrationlostintraw The raw interrupt bit for the I2C_ARBITRATION_LOST_INT interrupt.
 func (r *RegisterIntrawType) GetArbitrationlostintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldArbitrationlostintrawMask) != 0
+}
+
+// ClearArbitrationlostintraw The raw interrupt bit for the I2C_ARBITRATION_LOST_INT interrupt.
+//
+// ClearArbitrationlostintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearArbitrationlostintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldArbitrationlostintrawMask)
 }
 
 const (
@@ -995,6 +1039,13 @@ func (r *RegisterIntrawType) GetMsttxfifoudfintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldMsttxfifoudfintrawMask) != 0
 }
 
+// ClearMsttxfifoudfintraw The raw interrupt bit for I2C_TRANS_COMPLETE_INT interrupt.
+//
+// ClearMsttxfifoudfintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearMsttxfifoudfintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldMsttxfifoudfintrawMask)
+}
+
 const (
 	RegisterIntrawFieldTranscompleteintrawShift = 7
 	RegisterIntrawFieldTranscompleteintrawMask  = 0x80
@@ -1003,6 +1054,13 @@ const (
 // GetTranscompleteintraw The raw interrupt bit for the I2C_TRANS_COMPLETE_INT interrupt.
 func (r *RegisterIntrawType) GetTranscompleteintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTranscompleteintrawMask) != 0
+}
+
+// ClearTranscompleteintraw The raw interrupt bit for the I2C_TRANS_COMPLETE_INT interrupt.
+//
+// ClearTranscompleteintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTranscompleteintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTranscompleteintrawMask)
 }
 
 const (
@@ -1015,6 +1073,13 @@ func (r *RegisterIntrawType) GetTimeoutintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTimeoutintrawMask) != 0
 }
 
+// ClearTimeoutintraw The raw interrupt bit for the I2C_TIME_OUT_INT interrupt.
+//
+// ClearTimeoutintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTimeoutintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTimeoutintrawMask)
+}
+
 const (
 	RegisterIntrawFieldTransstartintrawShift = 9
 	RegisterIntrawFieldTransstartintrawMask  = 0x200
@@ -1023,6 +1088,13 @@ const (
 // GetTransstartintraw The raw interrupt bit for the I2C_TRANS_START_INT interrupt.
 func (r *RegisterIntrawType) GetTransstartintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTransstartintrawMask) != 0
+}
+
+// ClearTransstartintraw The raw interrupt bit for the I2C_TRANS_START_INT interrupt.
+//
+// ClearTransstartintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTransstartintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTransstartintrawMask)
 }
 
 const (
@@ -1035,6 +1107,13 @@ func (r *RegisterIntrawType) GetNackintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldNackintrawMask) != 0
 }
 
+// ClearNackintraw The raw interrupt bit for I2C_SLAVE_STRETCH_INT interrupt.
+//
+// ClearNackintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearNackintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldNackintrawMask)
+}
+
 const (
 	RegisterIntrawFieldTxfifoovfintrawShift = 11
 	RegisterIntrawFieldTxfifoovfintrawMask  = 0x800
@@ -1043,6 +1122,13 @@ const (
 // GetTxfifoovfintraw The raw interrupt bit for I2C_TXFIFO_OVF_INT interrupt.
 func (r *RegisterIntrawType) GetTxfifoovfintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTxfifoovfintrawMask) != 0
+}
+
+// ClearTxfifoovfintraw The raw interrupt bit for I2C_TXFIFO_OVF_INT interrupt.
+//
+// ClearTxfifoovfintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTxfifoovfintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTxfifoovfintrawMask)
 }
 
 const (
@@ -1055,6 +1141,13 @@ func (r *RegisterIntrawType) GetRxfifoudfintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRxfifoudfintrawMask) != 0
 }
 
+// ClearRxfifoudfintraw The raw interrupt bit for I2C_RXFIFO_UDF_INT interrupt.
+//
+// ClearRxfifoudfintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearRxfifoudfintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldRxfifoudfintrawMask)
+}
+
 const (
 	RegisterIntrawFieldSclsttointrawShift = 13
 	RegisterIntrawFieldSclsttointrawMask  = 0x2000
@@ -1063,6 +1156,13 @@ const (
 // GetSclsttointraw The raw interrupt bit for I2C_SCL_ST_TO_INT interrupt.
 func (r *RegisterIntrawType) GetSclsttointraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldSclsttointrawMask) != 0
+}
+
+// ClearSclsttointraw The raw interrupt bit for I2C_SCL_ST_TO_INT interrupt.
+//
+// ClearSclsttointraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearSclsttointraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldSclsttointrawMask)
 }
 
 const (
@@ -1075,6 +1175,13 @@ func (r *RegisterIntrawType) GetSclmainsttointraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldSclmainsttointrawMask) != 0
 }
 
+// ClearSclmainsttointraw The raw interrupt bit for I2C_SCL_MAIN_ST_TO_INT interrupt.
+//
+// ClearSclmainsttointraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearSclmainsttointraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldSclmainsttointrawMask)
+}
+
 const (
 	RegisterIntrawFieldDetstartintrawShift = 15
 	RegisterIntrawFieldDetstartintrawMask  = 0x8000
@@ -1083,6 +1190,13 @@ const (
 // GetDetstartintraw The raw interrupt bit for I2C_DET_START_INT interrupt.
 func (r *RegisterIntrawType) GetDetstartintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldDetstartintrawMask) != 0
+}
+
+// ClearDetstartintraw The raw interrupt bit for I2C_DET_START_INT interrupt.
+//
+// ClearDetstartintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearDetstartintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldDetstartintrawMask)
 }
 
 const (
@@ -1095,6 +1209,13 @@ func (r *RegisterIntrawType) GetSlavestretchintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldSlavestretchintrawMask) != 0
 }
 
+// ClearSlavestretchintraw The raw interrupt bit for I2C_SLAVE_STRETCH_INT interrupt.
+//
+// ClearSlavestretchintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearSlavestretchintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldSlavestretchintrawMask)
+}
+
 const (
 	RegisterIntrawFieldGeneralcallintrawShift = 17
 	RegisterIntrawFieldGeneralcallintrawMask  = 0x20000
@@ -1103,6 +1224,13 @@ const (
 // GetGeneralcallintraw The raw interrupt bit for I2C_GENARAL_CALL_INT interrupt.
 func (r *RegisterIntrawType) GetGeneralcallintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldGeneralcallintrawMask) != 0
+}
+
+// ClearGeneralcallintraw The raw interrupt bit for I2C_GENARAL_CALL_INT interrupt.
+//
+// ClearGeneralcallintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearGeneralcallintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldGeneralcallintrawMask)
 }
 
 // RegisterIntclrType Interrupt clear bits
@@ -1116,14 +1244,18 @@ func (r *RegisterIntclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntclrType) HasBits(mask uint32) bool {
@@ -1136,13 +1268,11 @@ const (
 	RegisterIntclrFieldRxfifowmintclrMask  = 0x1
 )
 
-// SetRxfifowmintclr Set this bit to clear I2C_RXFIFO_WM_INT interrupt.
-func (r *RegisterIntclrType) SetRxfifowmintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldRxfifowmintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldRxfifowmintclrMask)
-	}
+// ClearRxfifowmintclr Set this bit to clear I2C_RXFIFO_WM_INT interrupt.
+//
+// ClearRxfifowmintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearRxfifowmintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldRxfifowmintclrMask)
 }
 
 const (
@@ -1150,13 +1280,11 @@ const (
 	RegisterIntclrFieldTxfifowmintclrMask  = 0x2
 )
 
-// SetTxfifowmintclr Set this bit to clear I2C_TXFIFO_WM_INT interrupt.
-func (r *RegisterIntclrType) SetTxfifowmintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTxfifowmintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTxfifowmintclrMask)
-	}
+// ClearTxfifowmintclr Set this bit to clear I2C_TXFIFO_WM_INT interrupt.
+//
+// ClearTxfifowmintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTxfifowmintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTxfifowmintclrMask)
 }
 
 const (
@@ -1164,13 +1292,11 @@ const (
 	RegisterIntclrFieldRxfifoovfintclrMask  = 0x4
 )
 
-// SetRxfifoovfintclr Set this bit to clear I2C_RXFIFO_OVF_INT interrupt.
-func (r *RegisterIntclrType) SetRxfifoovfintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldRxfifoovfintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldRxfifoovfintclrMask)
-	}
+// ClearRxfifoovfintclr Set this bit to clear I2C_RXFIFO_OVF_INT interrupt.
+//
+// ClearRxfifoovfintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearRxfifoovfintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldRxfifoovfintclrMask)
 }
 
 const (
@@ -1178,13 +1304,11 @@ const (
 	RegisterIntclrFieldEnddetectintclrMask  = 0x8
 )
 
-// SetEnddetectintclr Set this bit to clear the I2C_END_DETECT_INT interrupt.
-func (r *RegisterIntclrType) SetEnddetectintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldEnddetectintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldEnddetectintclrMask)
-	}
+// ClearEnddetectintclr Set this bit to clear the I2C_END_DETECT_INT interrupt.
+//
+// ClearEnddetectintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearEnddetectintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldEnddetectintclrMask)
 }
 
 const (
@@ -1192,13 +1316,11 @@ const (
 	RegisterIntclrFieldBytetransdoneintclrMask  = 0x10
 )
 
-// SetBytetransdoneintclr Set this bit to clear the I2C_END_DETECT_INT interrupt.
-func (r *RegisterIntclrType) SetBytetransdoneintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldBytetransdoneintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldBytetransdoneintclrMask)
-	}
+// ClearBytetransdoneintclr Set this bit to clear the I2C_END_DETECT_INT interrupt.
+//
+// ClearBytetransdoneintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearBytetransdoneintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldBytetransdoneintclrMask)
 }
 
 const (
@@ -1206,13 +1328,11 @@ const (
 	RegisterIntclrFieldArbitrationlostintclrMask  = 0x20
 )
 
-// SetArbitrationlostintclr Set this bit to clear the I2C_ARBITRATION_LOST_INT interrupt.
-func (r *RegisterIntclrType) SetArbitrationlostintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldArbitrationlostintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldArbitrationlostintclrMask)
-	}
+// ClearArbitrationlostintclr Set this bit to clear the I2C_ARBITRATION_LOST_INT interrupt.
+//
+// ClearArbitrationlostintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearArbitrationlostintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldArbitrationlostintclrMask)
 }
 
 const (
@@ -1220,13 +1340,11 @@ const (
 	RegisterIntclrFieldMsttxfifoudfintclrMask  = 0x40
 )
 
-// SetMsttxfifoudfintclr Set this bit to clear I2C_TRANS_COMPLETE_INT interrupt.
-func (r *RegisterIntclrType) SetMsttxfifoudfintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldMsttxfifoudfintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldMsttxfifoudfintclrMask)
-	}
+// ClearMsttxfifoudfintclr Set this bit to clear I2C_TRANS_COMPLETE_INT interrupt.
+//
+// ClearMsttxfifoudfintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearMsttxfifoudfintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldMsttxfifoudfintclrMask)
 }
 
 const (
@@ -1234,13 +1352,11 @@ const (
 	RegisterIntclrFieldTranscompleteintclrMask  = 0x80
 )
 
-// SetTranscompleteintclr Set this bit to clear the I2C_TRANS_COMPLETE_INT interrupt.
-func (r *RegisterIntclrType) SetTranscompleteintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTranscompleteintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTranscompleteintclrMask)
-	}
+// ClearTranscompleteintclr Set this bit to clear the I2C_TRANS_COMPLETE_INT interrupt.
+//
+// ClearTranscompleteintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTranscompleteintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTranscompleteintclrMask)
 }
 
 const (
@@ -1248,13 +1364,11 @@ const (
 	RegisterIntclrFieldTimeoutintclrMask  = 0x100
 )
 
-// SetTimeoutintclr Set this bit to clear the I2C_TIME_OUT_INT interrupt.
-func (r *RegisterIntclrType) SetTimeoutintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTimeoutintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTimeoutintclrMask)
-	}
+// ClearTimeoutintclr Set this bit to clear the I2C_TIME_OUT_INT interrupt.
+//
+// ClearTimeoutintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTimeoutintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTimeoutintclrMask)
 }
 
 const (
@@ -1262,13 +1376,11 @@ const (
 	RegisterIntclrFieldTransstartintclrMask  = 0x200
 )
 
-// SetTransstartintclr Set this bit to clear the I2C_TRANS_START_INT interrupt.
-func (r *RegisterIntclrType) SetTransstartintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTransstartintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTransstartintclrMask)
-	}
+// ClearTransstartintclr Set this bit to clear the I2C_TRANS_START_INT interrupt.
+//
+// ClearTransstartintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTransstartintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTransstartintclrMask)
 }
 
 const (
@@ -1276,13 +1388,11 @@ const (
 	RegisterIntclrFieldNackintclrMask  = 0x400
 )
 
-// SetNackintclr Set this bit to clear I2C_SLAVE_STRETCH_INT interrupt.
-func (r *RegisterIntclrType) SetNackintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldNackintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldNackintclrMask)
-	}
+// ClearNackintclr Set this bit to clear I2C_SLAVE_STRETCH_INT interrupt.
+//
+// ClearNackintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearNackintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldNackintclrMask)
 }
 
 const (
@@ -1290,13 +1400,11 @@ const (
 	RegisterIntclrFieldTxfifoovfintclrMask  = 0x800
 )
 
-// SetTxfifoovfintclr Set this bit to clear I2C_TXFIFO_OVF_INT interrupt.
-func (r *RegisterIntclrType) SetTxfifoovfintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTxfifoovfintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTxfifoovfintclrMask)
-	}
+// ClearTxfifoovfintclr Set this bit to clear I2C_TXFIFO_OVF_INT interrupt.
+//
+// ClearTxfifoovfintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTxfifoovfintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTxfifoovfintclrMask)
 }
 
 const (
@@ -1304,13 +1412,11 @@ const (
 	RegisterIntclrFieldRxfifoudfintclrMask  = 0x1000
 )
 
-// SetRxfifoudfintclr Set this bit to clear I2C_RXFIFO_UDF_INT interrupt.
-func (r *RegisterIntclrType) SetRxfifoudfintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldRxfifoudfintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldRxfifoudfintclrMask)
-	}
+// ClearRxfifoudfintclr Set this bit to clear I2C_RXFIFO_UDF_INT interrupt.
+//
+// ClearRxfifoudfintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearRxfifoudfintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldRxfifoudfintclrMask)
 }
 
 const (
@@ -1318,13 +1424,11 @@ const (
 	RegisterIntclrFieldSclsttointclrMask  = 0x2000
 )
 
-// SetSclsttointclr Set this bit to clear I2C_SCL_ST_TO_INT interrupt.
-func (r *RegisterIntclrType) SetSclsttointclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldSclsttointclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldSclsttointclrMask)
-	}
+// ClearSclsttointclr Set this bit to clear I2C_SCL_ST_TO_INT interrupt.
+//
+// ClearSclsttointclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearSclsttointclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldSclsttointclrMask)
 }
 
 const (
@@ -1332,13 +1436,11 @@ const (
 	RegisterIntclrFieldSclmainsttointclrMask  = 0x4000
 )
 
-// SetSclmainsttointclr Set this bit to clear I2C_SCL_MAIN_ST_TO_INT interrupt.
-func (r *RegisterIntclrType) SetSclmainsttointclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldSclmainsttointclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldSclmainsttointclrMask)
-	}
+// ClearSclmainsttointclr Set this bit to clear I2C_SCL_MAIN_ST_TO_INT interrupt.
+//
+// ClearSclmainsttointclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearSclmainsttointclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldSclmainsttointclrMask)
 }
 
 const (
@@ -1346,13 +1448,11 @@ const (
 	RegisterIntclrFieldDetstartintclrMask  = 0x8000
 )
 
-// SetDetstartintclr Set this bit to clear I2C_DET_START_INT interrupt.
-func (r *RegisterIntclrType) SetDetstartintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldDetstartintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldDetstartintclrMask)
-	}
+// ClearDetstartintclr Set this bit to clear I2C_DET_START_INT interrupt.
+//
+// ClearDetstartintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearDetstartintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldDetstartintclrMask)
 }
 
 const (
@@ -1360,13 +1460,11 @@ const (
 	RegisterIntclrFieldSlavestretchintclrMask  = 0x10000
 )
 
-// SetSlavestretchintclr Set this bit to clear I2C_SLAVE_STRETCH_INT interrupt.
-func (r *RegisterIntclrType) SetSlavestretchintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldSlavestretchintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldSlavestretchintclrMask)
-	}
+// ClearSlavestretchintclr Set this bit to clear I2C_SLAVE_STRETCH_INT interrupt.
+//
+// ClearSlavestretchintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearSlavestretchintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldSlavestretchintclrMask)
 }
 
 const (
@@ -1374,13 +1472,11 @@ const (
 	RegisterIntclrFieldGeneralcallintclrMask  = 0x20000
 )
 
-// SetGeneralcallintclr Set this bit for I2C_GENARAL_CALL_INT interrupt.
-func (r *RegisterIntclrType) SetGeneralcallintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldGeneralcallintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldGeneralcallintclrMask)
-	}
+// ClearGeneralcallintclr Set this bit for I2C_GENARAL_CALL_INT interrupt.
+//
+// ClearGeneralcallintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearGeneralcallintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldGeneralcallintclrMask)
 }
 
 // RegisterIntenaType Interrupt enable bits
@@ -2615,14 +2711,18 @@ func (r *RegisterSclspconfType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSclspconfType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfe)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSclspconfType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfe)&^mask)
 }
 
 func (r *RegisterSclspconfType) HasBits(mask uint32) bool {
@@ -2641,12 +2741,10 @@ func (r *RegisterSclspconfType) GetSclrstslven() bool {
 }
 
 // SetSclrstslven When I2C master is IDLE, set this bit to send out SCL pulses. The number of pulses equals to reg_scl_rst_slv_num[4:0].
-func (r *RegisterSclspconfType) SetSclrstslven(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSclspconfFieldSclrstslvenMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSclspconfFieldSclrstslvenMask)
-	}
+//
+// SetSclrstslven sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSclspconfType) SetSclrstslven() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfe)|RegisterSclspconfFieldSclrstslvenMask)
 }
 
 const (
@@ -2661,7 +2759,7 @@ func (r *RegisterSclspconfType) GetSclrstslvnum() uint8 {
 
 // SetSclrstslvnum Configure the pulses of SCL generated in I2C master mode. Valid when reg_scl_rst_slv_en is 1.
 func (r *RegisterSclspconfType) SetSclrstslvnum(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterSclspconfFieldSclrstslvnumMask)|(uint32(value)<<RegisterSclspconfFieldSclrstslvnumShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xc0)|(uint32(value)<<RegisterSclspconfFieldSclrstslvnumShift))
 }
 
 const (
@@ -2677,9 +2775,9 @@ func (r *RegisterSclspconfType) GetSclpden() bool {
 // SetSclpden The power down enable bit for the I2C output SCL line. 1: Power down. 0: Not power down. Set reg_scl_force_out and reg_scl_pd_en to 1 to stretch SCL low.
 func (r *RegisterSclspconfType) SetSclpden(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSclspconfFieldSclpdenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xbe)|RegisterSclspconfFieldSclpdenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSclspconfFieldSclpdenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xbe)&^RegisterSclspconfFieldSclpdenMask)
 	}
 }
 
@@ -2696,9 +2794,9 @@ func (r *RegisterSclspconfType) GetSdapden() bool {
 // SetSdapden The power down enable bit for the I2C output SDA line. 1: Power down. 0: Not power down. Set reg_sda_force_out and reg_sda_pd_en to 1 to stretch SDA low.
 func (r *RegisterSclspconfType) SetSdapden(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSclspconfFieldSdapdenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e)|RegisterSclspconfFieldSdapdenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSclspconfFieldSdapdenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e)&^RegisterSclspconfFieldSdapdenMask)
 	}
 }
 
@@ -2713,14 +2811,18 @@ func (r *RegisterSclstretchconfType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSclstretchconfType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSclstretchconfType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37ff)&^mask)
 }
 
 func (r *RegisterSclstretchconfType) HasBits(mask uint32) bool {
@@ -2740,7 +2842,7 @@ func (r *RegisterSclstretchconfType) GetStretchprotectnum() uint16 {
 
 // SetStretchprotectnum Configure the period of I2C slave stretching SCL line.
 func (r *RegisterSclstretchconfType) SetStretchprotectnum(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterSclstretchconfFieldStretchprotectnumMask)|(uint32(value)<<RegisterSclstretchconfFieldStretchprotectnumShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3400)|(uint32(value)<<RegisterSclstretchconfFieldStretchprotectnumShift))
 }
 
 const (
@@ -2756,9 +2858,9 @@ func (r *RegisterSclstretchconfType) GetSlavesclstretchen() bool {
 // SetSlavesclstretchen The enable bit for slave SCL stretch function. 1: Enable. 0: Disable. The SCL output line will be stretched low when reg_slave_scl_stretch_en is 1 and stretch event happens. The stretch cause can be seen in reg_stretch_cause.
 func (r *RegisterSclstretchconfType) SetSlavesclstretchen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSclstretchconfFieldSlavesclstretchenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33ff)|RegisterSclstretchconfFieldSlavesclstretchenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSclstretchconfFieldSlavesclstretchenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33ff)&^RegisterSclstretchconfFieldSlavesclstretchenMask)
 	}
 }
 
@@ -2767,13 +2869,11 @@ const (
 	RegisterSclstretchconfFieldSlavesclstretchclrMask  = 0x800
 )
 
-// SetSlavesclstretchclr Set this bit to clear the I2C slave SCL stretch function.
-func (r *RegisterSclstretchconfType) SetSlavesclstretchclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSclstretchconfFieldSlavesclstretchclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSclstretchconfFieldSlavesclstretchclrMask)
-	}
+// ClearSlavesclstretchclr Set this bit to clear the I2C slave SCL stretch function.
+//
+// ClearSlavesclstretchclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSclstretchconfType) ClearSlavesclstretchclr() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37ff)|RegisterSclstretchconfFieldSlavesclstretchclrMask)
 }
 
 const (
@@ -2789,9 +2889,9 @@ func (r *RegisterSclstretchconfType) GetSlavebyteackctlen() bool {
 // SetSlavebyteackctlen The enable bit for slave to control ACK level function.
 func (r *RegisterSclstretchconfType) SetSlavebyteackctlen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSclstretchconfFieldSlavebyteackctlenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x27ff)|RegisterSclstretchconfFieldSlavebyteackctlenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSclstretchconfFieldSlavebyteackctlenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x27ff)&^RegisterSclstretchconfFieldSlavebyteackctlenMask)
 	}
 }
 
@@ -2808,9 +2908,9 @@ func (r *RegisterSclstretchconfType) GetSlavebyteacklvl() bool {
 // SetSlavebyteacklvl Set the ACK level when slave controlling ACK level function enables.
 func (r *RegisterSclstretchconfType) SetSlavebyteacklvl(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSclstretchconfFieldSlavebyteacklvlMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17ff)|RegisterSclstretchconfFieldSlavebyteacklvlMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSclstretchconfFieldSlavebyteacklvlMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17ff)&^RegisterSclstretchconfFieldSlavebyteacklvlMask)
 	}
 }
 

@@ -50,11 +50,15 @@ const (
 )
 
 // GetEnable Enables the counter
+//
+// Reading the register clears Countflag.
 func (r *RegisterCsrType) GetEnable() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCsrFieldEnableMask) != 0
 }
 
 // SetEnable Enables the counter
+//
+// Reading the register clears Countflag.
 func (r *RegisterCsrType) SetEnable(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsrFieldEnableMask)
@@ -69,11 +73,15 @@ const (
 )
 
 // GetTickint Enables SysTick exception request
+//
+// Reading the register clears Countflag.
 func (r *RegisterCsrType) GetTickint() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCsrFieldTickintMask) != 0
 }
 
 // SetTickint Enables SysTick exception request
+//
+// Reading the register clears Countflag.
 func (r *RegisterCsrType) SetTickint(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsrFieldTickintMask)
@@ -88,11 +96,15 @@ const (
 )
 
 // GetClksource Selects the SysTick timer clock source
+//
+// Reading the register clears Countflag.
 func (r *RegisterCsrType) GetClksource() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCsrFieldClksourceMask) != 0
 }
 
 // SetClksource Selects the SysTick timer clock source
+//
+// Reading the register clears Countflag.
 func (r *RegisterCsrType) SetClksource(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsrFieldClksourceMask)
@@ -107,17 +119,10 @@ const (
 )
 
 // GetCountflag Returns 1 if timer counted to 0 since the last read of this register
+//
+// Reading the register clears Countflag.
 func (r *RegisterCsrType) GetCountflag() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCsrFieldCountflagMask) != 0
-}
-
-// SetCountflag Returns 1 if timer counted to 0 since the last read of this register
-func (r *RegisterCsrType) SetCountflag(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsrFieldCountflagMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCsrFieldCountflagMask)
-	}
 }
 
 // RegisterRvrType Specifies the SysTick timer counter reload value

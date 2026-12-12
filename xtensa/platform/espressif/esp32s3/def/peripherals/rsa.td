@@ -36,7 +36,7 @@ def RSAPeripheral : PeripheralType<"RSA", "RSA (Rivest Shamir Adleman) Accelerat
       Field<"IDLE", 0, 1, Read, "The content of this bit is 1 when the RSA accelerator is idle.">,
     ], "RSA idle register">,
     Register<"CLEAR_INTERRUPT", 0x81c, 32, [
-      Field<"CLEAR_INTERRUPT", 0, 1, Write, "set this bit to 1 to clear the RSA interrupt.">,
+      Field<"CLEAR_INTERRUPT", 0, 1, WriteOneToClear, "set this bit to 1 to clear the RSA interrupt.">,
     ], "RSA interrupt clear register">,
     Register<"CONSTANT_TIME", 0x820, 32, [
       Field<"CONSTANT_TIME", 0, 1, ReadWrite, "Controls the CONSTANT_TIME option. 0: acceleration. 1: no acceleration(by default).">,

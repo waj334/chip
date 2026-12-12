@@ -28,13 +28,13 @@ def SHAPeripheral : PeripheralType<"SHA", "SHA (Secure Hash Algorithm) Accelerat
       Field<"STATE", 0, 1, Read, "sha busy state. 1'b0: idle 1'b1: busy">,
     ], "Busy register.">,
     Register<"DMA_START", 0x1c, 32, [
-      Field<"DMA_START", 0, 1, Write, "start dma-sha">,
+      Field<"DMA_START", 0, 1, WriteOneToSet, "start dma-sha">,
     ], "DMA configuration register 1.">,
     Register<"DMA_CONTINUE", 0x20, 32, [
-      Field<"DMA_CONTINUE", 0, 1, Write, "continue dma-sha">,
+      Field<"DMA_CONTINUE", 0, 1, WriteOneToSet, "continue dma-sha">,
     ], "DMA configuration register 2.">,
     Register<"CLEAR_IRQ", 0x24, 32, [
-      Field<"CLEAR_INTERRUPT", 0, 1, Write, "clear sha interrupt">,
+      Field<"CLEAR_INTERRUPT", 0, 1, WriteOneToClear, "clear sha interrupt">,
     ], "Interrupt clear register.">,
     Register<"IRQ_ENA", 0x28, 32, [
       Field<"INTERRUPT_ENA", 0, 1, ReadWrite, "sha interrupt enable register. 1'b0: disable(default) 1'b1: enable">,

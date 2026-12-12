@@ -169,14 +169,18 @@ func (r *RegisterSrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x1)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x1)&^mask)
 }
 
 func (r *RegisterSrType) HasBits(mask uint32) bool {
@@ -194,11 +198,9 @@ func (r *RegisterSrType) GetEwif() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldEwifMask) != 0
 }
 
-// SetEwif Early wakeup interrupt flag This bit is set by hardware when the counter has reached the value 0x40. It must be cleared by software by writing 0. A write of 1 has no effect. This bit is also set if the interrupt is not enabled.
-func (r *RegisterSrType) SetEwif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldEwifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldEwifMask)
-	}
+// ClearEwif Early wakeup interrupt flag This bit is set by hardware when the counter has reached the value 0x40. It must be cleared by software by writing 0. A write of 1 has no effect. This bit is also set if the interrupt is not enabled.
+//
+// ClearEwif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearEwif() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x1)&^RegisterSrFieldEwifMask)
 }

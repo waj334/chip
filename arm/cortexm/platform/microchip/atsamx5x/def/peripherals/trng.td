@@ -13,13 +13,13 @@ def TRNGPeripheral : PeripheralType<"TRNG", "True Random Generator"> {
       Field<"DATARDYEO", 0, 1, ReadWrite, "Data Ready Event Output">,
     ], "Event Control">,
     Register<"INTENCLR", 0x8, 8, [
-      Field<"DATARDY", 0, 1, ReadWrite, "Data Ready Interrupt Enable">,
+      Field<"DATARDY", 0, 1, ReadWriteOneToClear, "Data Ready Interrupt Enable">,
     ], "Interrupt Enable Clear">,
     Register<"INTENSET", 0x9, 8, [
-      Field<"DATARDY", 0, 1, ReadWrite, "Data Ready Interrupt Enable">,
+      Field<"DATARDY", 0, 1, ReadWriteOneToSet, "Data Ready Interrupt Enable">,
     ], "Interrupt Enable Set">,
     Register<"INTFLAG", 0xa, 8, [
-      Field<"DATARDY", 0, 1, ReadWrite, "Data Ready Interrupt Flag">,
+      Field<"DATARDY", 0, 1, ReadWriteOneToClear, "Data Ready Interrupt Flag">,
     ], "Interrupt Flag Status and Clear">,
     Register<"DATA", 0x20, 32, [
       Field<"DATA", 0, 32, ReadOnly, "Output Data">,

@@ -156,14 +156,18 @@ func (r *RegisterIntenclrType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint8) bool {
@@ -181,13 +185,11 @@ func (r *RegisterIntenclrType) GetErr() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntenclrFieldErrMask) != 0
 }
 
-// SetErr Peripheral access error interrupt disable
-func (r *RegisterIntenclrType) SetErr(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntenclrFieldErrMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntenclrFieldErrMask)
-	}
+// ClearErr Peripheral access error interrupt disable
+//
+// ClearErr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearErr() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntenclrFieldErrMask)
 }
 
 // RegisterIntensetType Interrupt enable set
@@ -201,14 +203,18 @@ func (r *RegisterIntensetType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint8) bool {
@@ -227,12 +233,10 @@ func (r *RegisterIntensetType) GetErr() bool {
 }
 
 // SetErr Peripheral access error interrupt enable
-func (r *RegisterIntensetType) SetErr(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntensetFieldErrMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntensetFieldErrMask)
-	}
+//
+// SetErr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetErr() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntensetFieldErrMask)
 }
 
 // RegisterIntflagahbType Bridge interrupt flag status
@@ -246,14 +250,18 @@ func (r *RegisterIntflagahbType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagahbType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagahbType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntflagahbType) HasBits(mask uint32) bool {
@@ -271,13 +279,11 @@ func (r *RegisterIntflagahbType) GetFlash() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldFlashMask) != 0
 }
 
-// SetFlash FLASH
-func (r *RegisterIntflagahbType) SetFlash(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldFlashMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldFlashMask)
-	}
+// ClearFlash FLASH
+//
+// ClearFlash clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearFlash() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldFlashMask)
 }
 
 const (
@@ -290,13 +296,11 @@ func (r *RegisterIntflagahbType) GetFlashalt() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldFlashaltMask) != 0
 }
 
-// SetFlashalt FLASH_ALT
-func (r *RegisterIntflagahbType) SetFlashalt(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldFlashaltMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldFlashaltMask)
-	}
+// ClearFlashalt FLASH_ALT
+//
+// ClearFlashalt clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearFlashalt() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldFlashaltMask)
 }
 
 const (
@@ -309,13 +313,11 @@ func (r *RegisterIntflagahbType) GetSeeprom() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldSeepromMask) != 0
 }
 
-// SetSeeprom SEEPROM
-func (r *RegisterIntflagahbType) SetSeeprom(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldSeepromMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldSeepromMask)
-	}
+// ClearSeeprom SEEPROM
+//
+// ClearSeeprom clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearSeeprom() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldSeepromMask)
 }
 
 const (
@@ -328,13 +330,11 @@ func (r *RegisterIntflagahbType) GetRamcm4s() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldRamcm4sMask) != 0
 }
 
-// SetRamcm4s RAMCM4S
-func (r *RegisterIntflagahbType) SetRamcm4s(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldRamcm4sMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldRamcm4sMask)
-	}
+// ClearRamcm4s RAMCM4S
+//
+// ClearRamcm4s clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearRamcm4s() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldRamcm4sMask)
 }
 
 const (
@@ -347,13 +347,11 @@ func (r *RegisterIntflagahbType) GetRampppdsu() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldRampppdsuMask) != 0
 }
 
-// SetRampppdsu RAMPPPDSU
-func (r *RegisterIntflagahbType) SetRampppdsu(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldRampppdsuMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldRampppdsuMask)
-	}
+// ClearRampppdsu RAMPPPDSU
+//
+// ClearRampppdsu clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearRampppdsu() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldRampppdsuMask)
 }
 
 const (
@@ -366,13 +364,11 @@ func (r *RegisterIntflagahbType) GetRamdmawr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldRamdmawrMask) != 0
 }
 
-// SetRamdmawr RAMDMAWR
-func (r *RegisterIntflagahbType) SetRamdmawr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldRamdmawrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldRamdmawrMask)
-	}
+// ClearRamdmawr RAMDMAWR
+//
+// ClearRamdmawr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearRamdmawr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldRamdmawrMask)
 }
 
 const (
@@ -385,13 +381,11 @@ func (r *RegisterIntflagahbType) GetRamdmacicm() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldRamdmacicmMask) != 0
 }
 
-// SetRamdmacicm RAMDMACICM
-func (r *RegisterIntflagahbType) SetRamdmacicm(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldRamdmacicmMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldRamdmacicmMask)
-	}
+// ClearRamdmacicm RAMDMACICM
+//
+// ClearRamdmacicm clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearRamdmacicm() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldRamdmacicmMask)
 }
 
 const (
@@ -404,13 +398,11 @@ func (r *RegisterIntflagahbType) GetHpb0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldHpb0Mask) != 0
 }
 
-// SetHpb0 HPB0
-func (r *RegisterIntflagahbType) SetHpb0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldHpb0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldHpb0Mask)
-	}
+// ClearHpb0 HPB0
+//
+// ClearHpb0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearHpb0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldHpb0Mask)
 }
 
 const (
@@ -423,13 +415,11 @@ func (r *RegisterIntflagahbType) GetHpb1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldHpb1Mask) != 0
 }
 
-// SetHpb1 HPB1
-func (r *RegisterIntflagahbType) SetHpb1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldHpb1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldHpb1Mask)
-	}
+// ClearHpb1 HPB1
+//
+// ClearHpb1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearHpb1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldHpb1Mask)
 }
 
 const (
@@ -442,13 +432,11 @@ func (r *RegisterIntflagahbType) GetHpb2() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldHpb2Mask) != 0
 }
 
-// SetHpb2 HPB2
-func (r *RegisterIntflagahbType) SetHpb2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldHpb2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldHpb2Mask)
-	}
+// ClearHpb2 HPB2
+//
+// ClearHpb2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearHpb2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldHpb2Mask)
 }
 
 const (
@@ -461,13 +449,11 @@ func (r *RegisterIntflagahbType) GetHpb3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldHpb3Mask) != 0
 }
 
-// SetHpb3 HPB3
-func (r *RegisterIntflagahbType) SetHpb3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldHpb3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldHpb3Mask)
-	}
+// ClearHpb3 HPB3
+//
+// ClearHpb3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearHpb3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldHpb3Mask)
 }
 
 const (
@@ -480,13 +466,11 @@ func (r *RegisterIntflagahbType) GetPukcc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldPukccMask) != 0
 }
 
-// SetPukcc PUKCC
-func (r *RegisterIntflagahbType) SetPukcc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldPukccMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldPukccMask)
-	}
+// ClearPukcc PUKCC
+//
+// ClearPukcc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearPukcc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldPukccMask)
 }
 
 const (
@@ -499,13 +483,11 @@ func (r *RegisterIntflagahbType) GetSdhc0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldSdhc0Mask) != 0
 }
 
-// SetSdhc0 SDHC0
-func (r *RegisterIntflagahbType) SetSdhc0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldSdhc0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldSdhc0Mask)
-	}
+// ClearSdhc0 SDHC0
+//
+// ClearSdhc0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearSdhc0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldSdhc0Mask)
 }
 
 const (
@@ -518,13 +500,11 @@ func (r *RegisterIntflagahbType) GetSdhc1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldSdhc1Mask) != 0
 }
 
-// SetSdhc1 SDHC1
-func (r *RegisterIntflagahbType) SetSdhc1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldSdhc1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldSdhc1Mask)
-	}
+// ClearSdhc1 SDHC1
+//
+// ClearSdhc1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearSdhc1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldSdhc1Mask)
 }
 
 const (
@@ -537,13 +517,11 @@ func (r *RegisterIntflagahbType) GetQspi() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldQspiMask) != 0
 }
 
-// SetQspi QSPI
-func (r *RegisterIntflagahbType) SetQspi(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldQspiMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldQspiMask)
-	}
+// ClearQspi QSPI
+//
+// ClearQspi clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearQspi() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldQspiMask)
 }
 
 const (
@@ -556,13 +534,11 @@ func (r *RegisterIntflagahbType) GetBkupram() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagahbFieldBkupramMask) != 0
 }
 
-// SetBkupram BKUPRAM
-func (r *RegisterIntflagahbType) SetBkupram(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagahbFieldBkupramMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagahbFieldBkupramMask)
-	}
+// ClearBkupram BKUPRAM
+//
+// ClearBkupram clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagahbType) ClearBkupram() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagahbFieldBkupramMask)
 }
 
 // RegisterIntflagaType Peripheral interrupt flag status - Bridge A
@@ -576,14 +552,18 @@ func (r *RegisterIntflagaType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagaType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagaType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntflagaType) HasBits(mask uint32) bool {
@@ -601,13 +581,11 @@ func (r *RegisterIntflagaType) GetPac() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldPacMask) != 0
 }
 
-// SetPac PAC
-func (r *RegisterIntflagaType) SetPac(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldPacMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldPacMask)
-	}
+// ClearPac PAC
+//
+// ClearPac clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearPac() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldPacMask)
 }
 
 const (
@@ -620,13 +598,11 @@ func (r *RegisterIntflagaType) GetPm() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldPmMask) != 0
 }
 
-// SetPm PM
-func (r *RegisterIntflagaType) SetPm(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldPmMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldPmMask)
-	}
+// ClearPm PM
+//
+// ClearPm clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearPm() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldPmMask)
 }
 
 const (
@@ -639,13 +615,11 @@ func (r *RegisterIntflagaType) GetMclk() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldMclkMask) != 0
 }
 
-// SetMclk MCLK
-func (r *RegisterIntflagaType) SetMclk(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldMclkMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldMclkMask)
-	}
+// ClearMclk MCLK
+//
+// ClearMclk clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearMclk() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldMclkMask)
 }
 
 const (
@@ -658,13 +632,11 @@ func (r *RegisterIntflagaType) GetRstc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldRstcMask) != 0
 }
 
-// SetRstc RSTC
-func (r *RegisterIntflagaType) SetRstc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldRstcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldRstcMask)
-	}
+// ClearRstc RSTC
+//
+// ClearRstc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearRstc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldRstcMask)
 }
 
 const (
@@ -677,13 +649,11 @@ func (r *RegisterIntflagaType) GetOscctrl() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldOscctrlMask) != 0
 }
 
-// SetOscctrl OSCCTRL
-func (r *RegisterIntflagaType) SetOscctrl(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldOscctrlMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldOscctrlMask)
-	}
+// ClearOscctrl OSCCTRL
+//
+// ClearOscctrl clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearOscctrl() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldOscctrlMask)
 }
 
 const (
@@ -696,13 +666,11 @@ func (r *RegisterIntflagaType) GetOsc32kctrl() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldOsc32kctrlMask) != 0
 }
 
-// SetOsc32kctrl OSC32KCTRL
-func (r *RegisterIntflagaType) SetOsc32kctrl(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldOsc32kctrlMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldOsc32kctrlMask)
-	}
+// ClearOsc32kctrl OSC32KCTRL
+//
+// ClearOsc32kctrl clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearOsc32kctrl() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldOsc32kctrlMask)
 }
 
 const (
@@ -715,13 +683,11 @@ func (r *RegisterIntflagaType) GetSupc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldSupcMask) != 0
 }
 
-// SetSupc SUPC
-func (r *RegisterIntflagaType) SetSupc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldSupcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldSupcMask)
-	}
+// ClearSupc SUPC
+//
+// ClearSupc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearSupc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldSupcMask)
 }
 
 const (
@@ -734,13 +700,11 @@ func (r *RegisterIntflagaType) GetGclk() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldGclkMask) != 0
 }
 
-// SetGclk GCLK
-func (r *RegisterIntflagaType) SetGclk(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldGclkMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldGclkMask)
-	}
+// ClearGclk GCLK
+//
+// ClearGclk clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearGclk() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldGclkMask)
 }
 
 const (
@@ -753,13 +717,11 @@ func (r *RegisterIntflagaType) GetWdt() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldWdtMask) != 0
 }
 
-// SetWdt WDT
-func (r *RegisterIntflagaType) SetWdt(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldWdtMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldWdtMask)
-	}
+// ClearWdt WDT
+//
+// ClearWdt clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearWdt() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldWdtMask)
 }
 
 const (
@@ -772,13 +734,11 @@ func (r *RegisterIntflagaType) GetRtc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldRtcMask) != 0
 }
 
-// SetRtc RTC
-func (r *RegisterIntflagaType) SetRtc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldRtcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldRtcMask)
-	}
+// ClearRtc RTC
+//
+// ClearRtc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearRtc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldRtcMask)
 }
 
 const (
@@ -791,13 +751,11 @@ func (r *RegisterIntflagaType) GetEic() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldEicMask) != 0
 }
 
-// SetEic EIC
-func (r *RegisterIntflagaType) SetEic(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldEicMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldEicMask)
-	}
+// ClearEic EIC
+//
+// ClearEic clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearEic() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldEicMask)
 }
 
 const (
@@ -810,13 +768,11 @@ func (r *RegisterIntflagaType) GetFreqm() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldFreqmMask) != 0
 }
 
-// SetFreqm FREQM
-func (r *RegisterIntflagaType) SetFreqm(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldFreqmMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldFreqmMask)
-	}
+// ClearFreqm FREQM
+//
+// ClearFreqm clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearFreqm() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldFreqmMask)
 }
 
 const (
@@ -829,13 +785,11 @@ func (r *RegisterIntflagaType) GetSercom0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldSercom0Mask) != 0
 }
 
-// SetSercom0 SERCOM0
-func (r *RegisterIntflagaType) SetSercom0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldSercom0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldSercom0Mask)
-	}
+// ClearSercom0 SERCOM0
+//
+// ClearSercom0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearSercom0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldSercom0Mask)
 }
 
 const (
@@ -848,13 +802,11 @@ func (r *RegisterIntflagaType) GetSercom1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldSercom1Mask) != 0
 }
 
-// SetSercom1 SERCOM1
-func (r *RegisterIntflagaType) SetSercom1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldSercom1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldSercom1Mask)
-	}
+// ClearSercom1 SERCOM1
+//
+// ClearSercom1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearSercom1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldSercom1Mask)
 }
 
 const (
@@ -867,13 +819,11 @@ func (r *RegisterIntflagaType) GetTc0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldTc0Mask) != 0
 }
 
-// SetTc0 TC0
-func (r *RegisterIntflagaType) SetTc0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldTc0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldTc0Mask)
-	}
+// ClearTc0 TC0
+//
+// ClearTc0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearTc0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldTc0Mask)
 }
 
 const (
@@ -886,13 +836,11 @@ func (r *RegisterIntflagaType) GetTc1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagaFieldTc1Mask) != 0
 }
 
-// SetTc1 TC1
-func (r *RegisterIntflagaType) SetTc1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagaFieldTc1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagaFieldTc1Mask)
-	}
+// ClearTc1 TC1
+//
+// ClearTc1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagaType) ClearTc1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagaFieldTc1Mask)
 }
 
 // RegisterIntflagbType Peripheral interrupt flag status - Bridge B
@@ -906,14 +854,18 @@ func (r *RegisterIntflagbType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagbType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagbType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntflagbType) HasBits(mask uint32) bool {
@@ -931,13 +883,11 @@ func (r *RegisterIntflagbType) GetUsb() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldUsbMask) != 0
 }
 
-// SetUsb USB
-func (r *RegisterIntflagbType) SetUsb(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldUsbMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldUsbMask)
-	}
+// ClearUsb USB
+//
+// ClearUsb clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearUsb() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldUsbMask)
 }
 
 const (
@@ -950,13 +900,11 @@ func (r *RegisterIntflagbType) GetDsu() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldDsuMask) != 0
 }
 
-// SetDsu DSU
-func (r *RegisterIntflagbType) SetDsu(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldDsuMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldDsuMask)
-	}
+// ClearDsu DSU
+//
+// ClearDsu clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearDsu() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldDsuMask)
 }
 
 const (
@@ -969,13 +917,11 @@ func (r *RegisterIntflagbType) GetNvmctrl() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldNvmctrlMask) != 0
 }
 
-// SetNvmctrl NVMCTRL
-func (r *RegisterIntflagbType) SetNvmctrl(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldNvmctrlMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldNvmctrlMask)
-	}
+// ClearNvmctrl NVMCTRL
+//
+// ClearNvmctrl clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearNvmctrl() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldNvmctrlMask)
 }
 
 const (
@@ -988,13 +934,11 @@ func (r *RegisterIntflagbType) GetCmcc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldCmccMask) != 0
 }
 
-// SetCmcc CMCC
-func (r *RegisterIntflagbType) SetCmcc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldCmccMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldCmccMask)
-	}
+// ClearCmcc CMCC
+//
+// ClearCmcc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearCmcc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldCmccMask)
 }
 
 const (
@@ -1007,13 +951,11 @@ func (r *RegisterIntflagbType) GetPort() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldPortMask) != 0
 }
 
-// SetPort PORT
-func (r *RegisterIntflagbType) SetPort(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldPortMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldPortMask)
-	}
+// ClearPort PORT
+//
+// ClearPort clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearPort() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldPortMask)
 }
 
 const (
@@ -1026,13 +968,11 @@ func (r *RegisterIntflagbType) GetDmac() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldDmacMask) != 0
 }
 
-// SetDmac DMAC
-func (r *RegisterIntflagbType) SetDmac(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldDmacMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldDmacMask)
-	}
+// ClearDmac DMAC
+//
+// ClearDmac clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearDmac() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldDmacMask)
 }
 
 const (
@@ -1045,13 +985,11 @@ func (r *RegisterIntflagbType) GetHmatrix() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldHmatrixMask) != 0
 }
 
-// SetHmatrix HMATRIX
-func (r *RegisterIntflagbType) SetHmatrix(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldHmatrixMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldHmatrixMask)
-	}
+// ClearHmatrix HMATRIX
+//
+// ClearHmatrix clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearHmatrix() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldHmatrixMask)
 }
 
 const (
@@ -1064,13 +1002,11 @@ func (r *RegisterIntflagbType) GetEvsys() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldEvsysMask) != 0
 }
 
-// SetEvsys EVSYS
-func (r *RegisterIntflagbType) SetEvsys(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldEvsysMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldEvsysMask)
-	}
+// ClearEvsys EVSYS
+//
+// ClearEvsys clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearEvsys() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldEvsysMask)
 }
 
 const (
@@ -1083,13 +1019,11 @@ func (r *RegisterIntflagbType) GetSercom2() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldSercom2Mask) != 0
 }
 
-// SetSercom2 SERCOM2
-func (r *RegisterIntflagbType) SetSercom2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldSercom2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldSercom2Mask)
-	}
+// ClearSercom2 SERCOM2
+//
+// ClearSercom2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearSercom2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldSercom2Mask)
 }
 
 const (
@@ -1102,13 +1036,11 @@ func (r *RegisterIntflagbType) GetSercom3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldSercom3Mask) != 0
 }
 
-// SetSercom3 SERCOM3
-func (r *RegisterIntflagbType) SetSercom3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldSercom3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldSercom3Mask)
-	}
+// ClearSercom3 SERCOM3
+//
+// ClearSercom3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearSercom3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldSercom3Mask)
 }
 
 const (
@@ -1121,13 +1053,11 @@ func (r *RegisterIntflagbType) GetTcc0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldTcc0Mask) != 0
 }
 
-// SetTcc0 TCC0
-func (r *RegisterIntflagbType) SetTcc0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldTcc0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldTcc0Mask)
-	}
+// ClearTcc0 TCC0
+//
+// ClearTcc0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearTcc0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldTcc0Mask)
 }
 
 const (
@@ -1140,13 +1070,11 @@ func (r *RegisterIntflagbType) GetTcc1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldTcc1Mask) != 0
 }
 
-// SetTcc1 TCC1
-func (r *RegisterIntflagbType) SetTcc1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldTcc1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldTcc1Mask)
-	}
+// ClearTcc1 TCC1
+//
+// ClearTcc1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearTcc1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldTcc1Mask)
 }
 
 const (
@@ -1159,13 +1087,11 @@ func (r *RegisterIntflagbType) GetTc2() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldTc2Mask) != 0
 }
 
-// SetTc2 TC2
-func (r *RegisterIntflagbType) SetTc2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldTc2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldTc2Mask)
-	}
+// ClearTc2 TC2
+//
+// ClearTc2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearTc2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldTc2Mask)
 }
 
 const (
@@ -1178,13 +1104,11 @@ func (r *RegisterIntflagbType) GetTc3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldTc3Mask) != 0
 }
 
-// SetTc3 TC3
-func (r *RegisterIntflagbType) SetTc3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldTc3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldTc3Mask)
-	}
+// ClearTc3 TC3
+//
+// ClearTc3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearTc3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldTc3Mask)
 }
 
 const (
@@ -1197,13 +1121,11 @@ func (r *RegisterIntflagbType) GetRamecc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagbFieldRameccMask) != 0
 }
 
-// SetRamecc RAMECC
-func (r *RegisterIntflagbType) SetRamecc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagbFieldRameccMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagbFieldRameccMask)
-	}
+// ClearRamecc RAMECC
+//
+// ClearRamecc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagbType) ClearRamecc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagbFieldRameccMask)
 }
 
 // RegisterIntflagcType Peripheral interrupt flag status - Bridge C
@@ -1217,14 +1139,18 @@ func (r *RegisterIntflagcType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagcType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagcType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntflagcType) HasBits(mask uint32) bool {
@@ -1242,13 +1168,11 @@ func (r *RegisterIntflagcType) GetCan0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldCan0Mask) != 0
 }
 
-// SetCan0 CAN0
-func (r *RegisterIntflagcType) SetCan0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldCan0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldCan0Mask)
-	}
+// ClearCan0 CAN0
+//
+// ClearCan0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearCan0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldCan0Mask)
 }
 
 const (
@@ -1261,13 +1185,11 @@ func (r *RegisterIntflagcType) GetCan1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldCan1Mask) != 0
 }
 
-// SetCan1 CAN1
-func (r *RegisterIntflagcType) SetCan1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldCan1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldCan1Mask)
-	}
+// ClearCan1 CAN1
+//
+// ClearCan1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearCan1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldCan1Mask)
 }
 
 const (
@@ -1280,13 +1202,11 @@ func (r *RegisterIntflagcType) GetGmac() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldGmacMask) != 0
 }
 
-// SetGmac GMAC
-func (r *RegisterIntflagcType) SetGmac(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldGmacMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldGmacMask)
-	}
+// ClearGmac GMAC
+//
+// ClearGmac clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearGmac() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldGmacMask)
 }
 
 const (
@@ -1299,13 +1219,11 @@ func (r *RegisterIntflagcType) GetTcc2() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldTcc2Mask) != 0
 }
 
-// SetTcc2 TCC2
-func (r *RegisterIntflagcType) SetTcc2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldTcc2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldTcc2Mask)
-	}
+// ClearTcc2 TCC2
+//
+// ClearTcc2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearTcc2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldTcc2Mask)
 }
 
 const (
@@ -1318,13 +1236,11 @@ func (r *RegisterIntflagcType) GetTcc3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldTcc3Mask) != 0
 }
 
-// SetTcc3 TCC3
-func (r *RegisterIntflagcType) SetTcc3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldTcc3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldTcc3Mask)
-	}
+// ClearTcc3 TCC3
+//
+// ClearTcc3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearTcc3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldTcc3Mask)
 }
 
 const (
@@ -1337,13 +1253,11 @@ func (r *RegisterIntflagcType) GetTc4() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldTc4Mask) != 0
 }
 
-// SetTc4 TC4
-func (r *RegisterIntflagcType) SetTc4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldTc4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldTc4Mask)
-	}
+// ClearTc4 TC4
+//
+// ClearTc4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearTc4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldTc4Mask)
 }
 
 const (
@@ -1356,13 +1270,11 @@ func (r *RegisterIntflagcType) GetTc5() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldTc5Mask) != 0
 }
 
-// SetTc5 TC5
-func (r *RegisterIntflagcType) SetTc5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldTc5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldTc5Mask)
-	}
+// ClearTc5 TC5
+//
+// ClearTc5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearTc5() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldTc5Mask)
 }
 
 const (
@@ -1375,13 +1287,11 @@ func (r *RegisterIntflagcType) GetPdec() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldPdecMask) != 0
 }
 
-// SetPdec PDEC
-func (r *RegisterIntflagcType) SetPdec(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldPdecMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldPdecMask)
-	}
+// ClearPdec PDEC
+//
+// ClearPdec clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearPdec() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldPdecMask)
 }
 
 const (
@@ -1394,13 +1304,11 @@ func (r *RegisterIntflagcType) GetAc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldAcMask) != 0
 }
 
-// SetAc AC
-func (r *RegisterIntflagcType) SetAc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldAcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldAcMask)
-	}
+// ClearAc AC
+//
+// ClearAc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearAc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldAcMask)
 }
 
 const (
@@ -1413,13 +1321,11 @@ func (r *RegisterIntflagcType) GetAes() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldAesMask) != 0
 }
 
-// SetAes AES
-func (r *RegisterIntflagcType) SetAes(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldAesMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldAesMask)
-	}
+// ClearAes AES
+//
+// ClearAes clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearAes() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldAesMask)
 }
 
 const (
@@ -1432,13 +1338,11 @@ func (r *RegisterIntflagcType) GetTrng() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldTrngMask) != 0
 }
 
-// SetTrng TRNG
-func (r *RegisterIntflagcType) SetTrng(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldTrngMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldTrngMask)
-	}
+// ClearTrng TRNG
+//
+// ClearTrng clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearTrng() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldTrngMask)
 }
 
 const (
@@ -1451,13 +1355,11 @@ func (r *RegisterIntflagcType) GetIcm() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldIcmMask) != 0
 }
 
-// SetIcm ICM
-func (r *RegisterIntflagcType) SetIcm(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldIcmMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldIcmMask)
-	}
+// ClearIcm ICM
+//
+// ClearIcm clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearIcm() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldIcmMask)
 }
 
 const (
@@ -1470,13 +1372,11 @@ func (r *RegisterIntflagcType) GetPukcc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldPukccMask) != 0
 }
 
-// SetPukcc PUKCC
-func (r *RegisterIntflagcType) SetPukcc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldPukccMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldPukccMask)
-	}
+// ClearPukcc PUKCC
+//
+// ClearPukcc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearPukcc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldPukccMask)
 }
 
 const (
@@ -1489,13 +1389,11 @@ func (r *RegisterIntflagcType) GetQspi() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldQspiMask) != 0
 }
 
-// SetQspi QSPI
-func (r *RegisterIntflagcType) SetQspi(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldQspiMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldQspiMask)
-	}
+// ClearQspi QSPI
+//
+// ClearQspi clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearQspi() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldQspiMask)
 }
 
 const (
@@ -1508,13 +1406,11 @@ func (r *RegisterIntflagcType) GetCcl() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagcFieldCclMask) != 0
 }
 
-// SetCcl CCL
-func (r *RegisterIntflagcType) SetCcl(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagcFieldCclMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagcFieldCclMask)
-	}
+// ClearCcl CCL
+//
+// ClearCcl clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagcType) ClearCcl() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagcFieldCclMask)
 }
 
 // RegisterIntflagdType Peripheral interrupt flag status - Bridge D
@@ -1528,14 +1424,18 @@ func (r *RegisterIntflagdType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagdType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagdType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntflagdType) HasBits(mask uint32) bool {
@@ -1553,13 +1453,11 @@ func (r *RegisterIntflagdType) GetSercom4() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagdFieldSercom4Mask) != 0
 }
 
-// SetSercom4 SERCOM4
-func (r *RegisterIntflagdType) SetSercom4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagdFieldSercom4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagdFieldSercom4Mask)
-	}
+// ClearSercom4 SERCOM4
+//
+// ClearSercom4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagdType) ClearSercom4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagdFieldSercom4Mask)
 }
 
 const (
@@ -1572,13 +1470,11 @@ func (r *RegisterIntflagdType) GetSercom5() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagdFieldSercom5Mask) != 0
 }
 
-// SetSercom5 SERCOM5
-func (r *RegisterIntflagdType) SetSercom5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagdFieldSercom5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagdFieldSercom5Mask)
-	}
+// ClearSercom5 SERCOM5
+//
+// ClearSercom5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagdType) ClearSercom5() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagdFieldSercom5Mask)
 }
 
 const (
@@ -1591,13 +1487,11 @@ func (r *RegisterIntflagdType) GetSercom6() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagdFieldSercom6Mask) != 0
 }
 
-// SetSercom6 SERCOM6
-func (r *RegisterIntflagdType) SetSercom6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagdFieldSercom6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagdFieldSercom6Mask)
-	}
+// ClearSercom6 SERCOM6
+//
+// ClearSercom6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagdType) ClearSercom6() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagdFieldSercom6Mask)
 }
 
 const (
@@ -1610,13 +1504,11 @@ func (r *RegisterIntflagdType) GetSercom7() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagdFieldSercom7Mask) != 0
 }
 
-// SetSercom7 SERCOM7
-func (r *RegisterIntflagdType) SetSercom7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagdFieldSercom7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagdFieldSercom7Mask)
-	}
+// ClearSercom7 SERCOM7
+//
+// ClearSercom7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagdType) ClearSercom7() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagdFieldSercom7Mask)
 }
 
 const (
@@ -1629,13 +1521,11 @@ func (r *RegisterIntflagdType) GetTcc4() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagdFieldTcc4Mask) != 0
 }
 
-// SetTcc4 TCC4
-func (r *RegisterIntflagdType) SetTcc4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagdFieldTcc4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagdFieldTcc4Mask)
-	}
+// ClearTcc4 TCC4
+//
+// ClearTcc4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagdType) ClearTcc4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagdFieldTcc4Mask)
 }
 
 const (
@@ -1648,13 +1538,11 @@ func (r *RegisterIntflagdType) GetTc6() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagdFieldTc6Mask) != 0
 }
 
-// SetTc6 TC6
-func (r *RegisterIntflagdType) SetTc6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagdFieldTc6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagdFieldTc6Mask)
-	}
+// ClearTc6 TC6
+//
+// ClearTc6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagdType) ClearTc6() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagdFieldTc6Mask)
 }
 
 const (
@@ -1667,13 +1555,11 @@ func (r *RegisterIntflagdType) GetTc7() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagdFieldTc7Mask) != 0
 }
 
-// SetTc7 TC7
-func (r *RegisterIntflagdType) SetTc7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagdFieldTc7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagdFieldTc7Mask)
-	}
+// ClearTc7 TC7
+//
+// ClearTc7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagdType) ClearTc7() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagdFieldTc7Mask)
 }
 
 const (
@@ -1686,13 +1572,11 @@ func (r *RegisterIntflagdType) GetAdc0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagdFieldAdc0Mask) != 0
 }
 
-// SetAdc0 ADC0
-func (r *RegisterIntflagdType) SetAdc0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagdFieldAdc0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagdFieldAdc0Mask)
-	}
+// ClearAdc0 ADC0
+//
+// ClearAdc0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagdType) ClearAdc0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagdFieldAdc0Mask)
 }
 
 const (
@@ -1705,13 +1589,11 @@ func (r *RegisterIntflagdType) GetAdc1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagdFieldAdc1Mask) != 0
 }
 
-// SetAdc1 ADC1
-func (r *RegisterIntflagdType) SetAdc1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagdFieldAdc1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagdFieldAdc1Mask)
-	}
+// ClearAdc1 ADC1
+//
+// ClearAdc1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagdType) ClearAdc1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagdFieldAdc1Mask)
 }
 
 const (
@@ -1724,13 +1606,11 @@ func (r *RegisterIntflagdType) GetDac() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagdFieldDacMask) != 0
 }
 
-// SetDac DAC
-func (r *RegisterIntflagdType) SetDac(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagdFieldDacMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagdFieldDacMask)
-	}
+// ClearDac DAC
+//
+// ClearDac clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagdType) ClearDac() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagdFieldDacMask)
 }
 
 const (
@@ -1743,13 +1623,11 @@ func (r *RegisterIntflagdType) GetI2s() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagdFieldI2sMask) != 0
 }
 
-// SetI2s I2S
-func (r *RegisterIntflagdType) SetI2s(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagdFieldI2sMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagdFieldI2sMask)
-	}
+// ClearI2s I2S
+//
+// ClearI2s clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagdType) ClearI2s() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagdFieldI2sMask)
 }
 
 const (
@@ -1762,13 +1640,11 @@ func (r *RegisterIntflagdType) GetPcc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntflagdFieldPccMask) != 0
 }
 
-// SetPcc PCC
-func (r *RegisterIntflagdType) SetPcc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntflagdFieldPccMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntflagdFieldPccMask)
-	}
+// ClearPcc PCC
+//
+// ClearPcc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagdType) ClearPcc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntflagdFieldPccMask)
 }
 
 // RegisterStatusaType Peripheral write protection status - Bridge A

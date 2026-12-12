@@ -61,7 +61,7 @@ def ROSCPeripheral : PeripheralType<"ROSC"> {
     Register<"STATUS", 0x1c, 32, [
       Field<"ENABLED", 12, 1, Read, "Oscillator is enabled but not necessarily running and stable this resets to 0 but transitions to 1 during chip startup">,
       Field<"DIV_RUNNING", 16, 1, Read, "post-divider is running this resets to 0 but transitions to 1 during chip startup">,
-      Field<"BADWRITE", 24, 1, ReadWrite, "An invalid value has been written to CTRL_ENABLE or CTRL_FREQ_RANGE or FREQA or FREQB or DIV or PHASE or DORMANT">,
+      Field<"BADWRITE", 24, 1, ReadWriteOneToClear, "An invalid value has been written to CTRL_ENABLE or CTRL_FREQ_RANGE or FREQA or FREQB or DIV or PHASE or DORMANT">,
       Field<"STABLE", 31, 1, Read, "Oscillator is running and stable">,
     ], "Ring Oscillator Status">,
     Register<"RANDOMBIT", 0x20, 32, [

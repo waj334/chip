@@ -6,7 +6,7 @@ include "base.td"
 def GCLKPeripheral : PeripheralType<"GCLK", "Generic Clock Generator"> {
   let registers = [
     Register<"CTRL", 0x0, 8, [
-      Field<"SWRST", 0, 1, ReadWrite, "Software Reset">,
+      Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
     ], "Control">,
     Register<"STATUS", 0x1, 8, [
       Field<"SYNCBUSY", 7, 1, ReadOnly, "Synchronization Busy Status">,

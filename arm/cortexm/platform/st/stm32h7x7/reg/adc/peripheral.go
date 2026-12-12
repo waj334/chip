@@ -72,14 +72,18 @@ func (r *RegisterIsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIsrType) HasBits(mask uint32) bool {
@@ -97,13 +101,11 @@ func (r *RegisterIsrType) GetAdrdy() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldAdrdyMask) != 0
 }
 
-// SetAdrdy ADC ready flag
-func (r *RegisterIsrType) SetAdrdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldAdrdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldAdrdyMask)
-	}
+// ClearAdrdy ADC ready flag
+//
+// ClearAdrdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearAdrdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldAdrdyMask)
 }
 
 const (
@@ -116,13 +118,11 @@ func (r *RegisterIsrType) GetEosmp() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldEosmpMask) != 0
 }
 
-// SetEosmp ADC group regular end of sampling flag
-func (r *RegisterIsrType) SetEosmp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldEosmpMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldEosmpMask)
-	}
+// ClearEosmp ADC group regular end of sampling flag
+//
+// ClearEosmp clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearEosmp() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldEosmpMask)
 }
 
 const (
@@ -135,13 +135,11 @@ func (r *RegisterIsrType) GetEoc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldEocMask) != 0
 }
 
-// SetEoc ADC group regular end of unitary conversion flag
-func (r *RegisterIsrType) SetEoc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldEocMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldEocMask)
-	}
+// ClearEoc ADC group regular end of unitary conversion flag
+//
+// ClearEoc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearEoc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldEocMask)
 }
 
 const (
@@ -154,13 +152,11 @@ func (r *RegisterIsrType) GetEos() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldEosMask) != 0
 }
 
-// SetEos ADC group regular end of sequence conversions flag
-func (r *RegisterIsrType) SetEos(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldEosMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldEosMask)
-	}
+// ClearEos ADC group regular end of sequence conversions flag
+//
+// ClearEos clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearEos() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldEosMask)
 }
 
 const (
@@ -173,13 +169,11 @@ func (r *RegisterIsrType) GetOvr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldOvrMask) != 0
 }
 
-// SetOvr ADC group regular overrun flag
-func (r *RegisterIsrType) SetOvr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldOvrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldOvrMask)
-	}
+// ClearOvr ADC group regular overrun flag
+//
+// ClearOvr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearOvr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldOvrMask)
 }
 
 const (
@@ -192,13 +186,11 @@ func (r *RegisterIsrType) GetJeoc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldJeocMask) != 0
 }
 
-// SetJeoc ADC group injected end of unitary conversion flag
-func (r *RegisterIsrType) SetJeoc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldJeocMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldJeocMask)
-	}
+// ClearJeoc ADC group injected end of unitary conversion flag
+//
+// ClearJeoc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearJeoc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldJeocMask)
 }
 
 const (
@@ -211,13 +203,11 @@ func (r *RegisterIsrType) GetJeos() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldJeosMask) != 0
 }
 
-// SetJeos ADC group injected end of sequence conversions flag
-func (r *RegisterIsrType) SetJeos(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldJeosMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldJeosMask)
-	}
+// ClearJeos ADC group injected end of sequence conversions flag
+//
+// ClearJeos clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearJeos() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldJeosMask)
 }
 
 const (
@@ -230,13 +220,11 @@ func (r *RegisterIsrType) GetAwd1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldAwd1Mask) != 0
 }
 
-// SetAwd1 ADC analog watchdog 1 flag
-func (r *RegisterIsrType) SetAwd1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldAwd1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldAwd1Mask)
-	}
+// ClearAwd1 ADC analog watchdog 1 flag
+//
+// ClearAwd1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearAwd1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldAwd1Mask)
 }
 
 const (
@@ -249,13 +237,11 @@ func (r *RegisterIsrType) GetAwd2() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldAwd2Mask) != 0
 }
 
-// SetAwd2 ADC analog watchdog 2 flag
-func (r *RegisterIsrType) SetAwd2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldAwd2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldAwd2Mask)
-	}
+// ClearAwd2 ADC analog watchdog 2 flag
+//
+// ClearAwd2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearAwd2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldAwd2Mask)
 }
 
 const (
@@ -268,13 +254,11 @@ func (r *RegisterIsrType) GetAwd3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldAwd3Mask) != 0
 }
 
-// SetAwd3 ADC analog watchdog 3 flag
-func (r *RegisterIsrType) SetAwd3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldAwd3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldAwd3Mask)
-	}
+// ClearAwd3 ADC analog watchdog 3 flag
+//
+// ClearAwd3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearAwd3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldAwd3Mask)
 }
 
 const (
@@ -287,13 +271,11 @@ func (r *RegisterIsrType) GetJqovf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldJqovfMask) != 0
 }
 
-// SetJqovf ADC group injected contexts queue overflow flag
-func (r *RegisterIsrType) SetJqovf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldJqovfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldJqovfMask)
-	}
+// ClearJqovf ADC group injected contexts queue overflow flag
+//
+// ClearJqovf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearJqovf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldJqovfMask)
 }
 
 // RegisterIerType ADC interrupt enable register
@@ -542,14 +524,18 @@ func (r *RegisterCrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fc10300)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fc10300)&^mask)
 }
 
 func (r *RegisterCrType) HasBits(mask uint32) bool {
@@ -568,12 +554,10 @@ func (r *RegisterCrType) GetAden() bool {
 }
 
 // SetAden ADC enable
-func (r *RegisterCrType) SetAden(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldAdenMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldAdenMask)
-	}
+//
+// SetAden sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCrType) SetAden() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fc10300)|RegisterCrFieldAdenMask)
 }
 
 const (
@@ -587,12 +571,10 @@ func (r *RegisterCrType) GetAddis() bool {
 }
 
 // SetAddis ADC disable
-func (r *RegisterCrType) SetAddis(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldAddisMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldAddisMask)
-	}
+//
+// SetAddis sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCrType) SetAddis() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fc10300)|RegisterCrFieldAddisMask)
 }
 
 const (
@@ -606,12 +588,10 @@ func (r *RegisterCrType) GetAdstart() bool {
 }
 
 // SetAdstart ADC group regular conversion start
-func (r *RegisterCrType) SetAdstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldAdstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldAdstartMask)
-	}
+//
+// SetAdstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCrType) SetAdstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fc10300)|RegisterCrFieldAdstartMask)
 }
 
 const (
@@ -625,12 +605,10 @@ func (r *RegisterCrType) GetJadstart() bool {
 }
 
 // SetJadstart ADC group injected conversion start
-func (r *RegisterCrType) SetJadstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldJadstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldJadstartMask)
-	}
+//
+// SetJadstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCrType) SetJadstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fc10300)|RegisterCrFieldJadstartMask)
 }
 
 const (
@@ -644,12 +622,10 @@ func (r *RegisterCrType) GetAdstp() bool {
 }
 
 // SetAdstp ADC group regular conversion stop
-func (r *RegisterCrType) SetAdstp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldAdstpMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldAdstpMask)
-	}
+//
+// SetAdstp sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCrType) SetAdstp() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fc10300)|RegisterCrFieldAdstpMask)
 }
 
 const (
@@ -663,12 +639,10 @@ func (r *RegisterCrType) GetJadstp() bool {
 }
 
 // SetJadstp ADC group injected conversion stop
-func (r *RegisterCrType) SetJadstp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldJadstpMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldJadstpMask)
-	}
+//
+// SetJadstp sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCrType) SetJadstp() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fc10300)|RegisterCrFieldJadstpMask)
 }
 
 const (
@@ -683,7 +657,7 @@ func (r *RegisterCrType) GetBoost() uint8 {
 
 // SetBoost Boost mode control
 func (r *RegisterCrType) SetBoost(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldBoostMask)|(uint32(value)<<RegisterCrFieldBoostShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fc10000)|(uint32(value)<<RegisterCrFieldBoostShift))
 }
 
 const (
@@ -699,9 +673,9 @@ func (r *RegisterCrType) GetAdcallin() bool {
 // SetAdcallin Linearity calibration
 func (r *RegisterCrType) SetAdcallin(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldAdcallinMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fc00300)|RegisterCrFieldAdcallinMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldAdcallinMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fc00300)&^RegisterCrFieldAdcallinMask)
 	}
 }
 
@@ -718,9 +692,9 @@ func (r *RegisterCrType) GetLincalrdyw1() bool {
 // SetLincalrdyw1 Linearity calibration ready Word 1
 func (r *RegisterCrType) SetLincalrdyw1(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldLincalrdyw1Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7f810300)|RegisterCrFieldLincalrdyw1Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldLincalrdyw1Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7f810300)&^RegisterCrFieldLincalrdyw1Mask)
 	}
 }
 
@@ -737,9 +711,9 @@ func (r *RegisterCrType) GetLincalrdyw2() bool {
 // SetLincalrdyw2 Linearity calibration ready Word 2
 func (r *RegisterCrType) SetLincalrdyw2(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldLincalrdyw2Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7f410300)|RegisterCrFieldLincalrdyw2Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldLincalrdyw2Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7f410300)&^RegisterCrFieldLincalrdyw2Mask)
 	}
 }
 
@@ -756,9 +730,9 @@ func (r *RegisterCrType) GetLincalrdyw3() bool {
 // SetLincalrdyw3 Linearity calibration ready Word 3
 func (r *RegisterCrType) SetLincalrdyw3(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldLincalrdyw3Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ec10300)|RegisterCrFieldLincalrdyw3Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldLincalrdyw3Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ec10300)&^RegisterCrFieldLincalrdyw3Mask)
 	}
 }
 
@@ -775,9 +749,9 @@ func (r *RegisterCrType) GetLincalrdyw4() bool {
 // SetLincalrdyw4 Linearity calibration ready Word 4
 func (r *RegisterCrType) SetLincalrdyw4(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldLincalrdyw4Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7dc10300)|RegisterCrFieldLincalrdyw4Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldLincalrdyw4Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7dc10300)&^RegisterCrFieldLincalrdyw4Mask)
 	}
 }
 
@@ -794,9 +768,9 @@ func (r *RegisterCrType) GetLincalrdyw5() bool {
 // SetLincalrdyw5 Linearity calibration ready Word 5
 func (r *RegisterCrType) SetLincalrdyw5(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldLincalrdyw5Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7bc10300)|RegisterCrFieldLincalrdyw5Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldLincalrdyw5Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7bc10300)&^RegisterCrFieldLincalrdyw5Mask)
 	}
 }
 
@@ -813,9 +787,9 @@ func (r *RegisterCrType) GetLincalrdyw6() bool {
 // SetLincalrdyw6 Linearity calibration ready Word 6
 func (r *RegisterCrType) SetLincalrdyw6(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldLincalrdyw6Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77c10300)|RegisterCrFieldLincalrdyw6Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldLincalrdyw6Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77c10300)&^RegisterCrFieldLincalrdyw6Mask)
 	}
 }
 
@@ -832,9 +806,9 @@ func (r *RegisterCrType) GetAdvregen() bool {
 // SetAdvregen ADC voltage regulator enable
 func (r *RegisterCrType) SetAdvregen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldAdvregenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x6fc10300)|RegisterCrFieldAdvregenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldAdvregenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x6fc10300)&^RegisterCrFieldAdvregenMask)
 	}
 }
 
@@ -851,9 +825,9 @@ func (r *RegisterCrType) GetDeeppwd() bool {
 // SetDeeppwd ADC deep power down enable
 func (r *RegisterCrType) SetDeeppwd(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldDeeppwdMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x5fc10300)|RegisterCrFieldDeeppwdMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldDeeppwdMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x5fc10300)&^RegisterCrFieldDeeppwdMask)
 	}
 }
 
@@ -870,9 +844,9 @@ func (r *RegisterCrType) GetAdcaldif() bool {
 // SetAdcaldif ADC differential mode for calibration
 func (r *RegisterCrType) SetAdcaldif(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldAdcaldifMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fc10300)|RegisterCrFieldAdcaldifMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldAdcaldifMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fc10300)&^RegisterCrFieldAdcaldifMask)
 	}
 }
 
@@ -887,12 +861,10 @@ func (r *RegisterCrType) GetAdcal() bool {
 }
 
 // SetAdcal ADC calibration
-func (r *RegisterCrType) SetAdcal(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldAdcalMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldAdcalMask)
-	}
+//
+// SetAdcal sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCrType) SetAdcal() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fc10300)|RegisterCrFieldAdcalMask)
 }
 
 // RegisterCfgrType ADC configuration register 1

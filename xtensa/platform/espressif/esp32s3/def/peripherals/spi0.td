@@ -34,7 +34,7 @@ def SPI0Peripheral : PeripheralType<"SPI0", "SPI (Serial Peripheral Interface) C
       Field<"ECC_SKIP_PAGE_CORNER", 13, 1, ReadWrite, "1: MSPI skips page corner when accesses flash. 0: Not skip page corner when accesses flash.">,
       Field<"ECC_16TO18_BYTE_EN", 14, 1, ReadWrite, "Set this bit to enable MSPI ECC 16 bytes data with 2 ECC bytes mode when accesses flash.">,
       Field<"CS_HOLD_DELAY", 25, 6, ReadWrite, "These bits are used to set the minimum CS high time tSHSL between SPI burst transfer when accesses to flash. tSHSL is (SPI_MEM_CS_HOLD_DELAY[5:0] + 1) MSPI core clock cycles.">,
-      Field<"SYNC_RESET", 31, 1, ReadWrite, "The FSM will be reset.">,
+      Field<"SYNC_RESET", 31, 1, ReadWriteOneToSet, "The FSM will be reset.">,
     ], "SPI0 control 2 register.">,
     Register<"CLOCK", 0x14, 32, [
       Field<"CLKCNT_L", 0, 8, ReadWrite, "It must equal to the value of SPI_MEM_CLKCNT_N.">,
@@ -208,12 +208,12 @@ def SPI0Peripheral : PeripheralType<"SPI0", "SPI (Serial Peripheral Interface) C
       Field<"SPI_FMEM_ECC_ERR_INT_EN", 8, 1, ReadWrite, "Set this bit to calculate the error times of MSPI ECC read when accesses to flash.">,
     ], "MSPI ECC control register">,
     Register<"ECC_ERR_ADDR", 0xd0, 32, [
-      Field<"ECC_ERR_ADDR", 0, 32, Read, "These bits show the first MSPI ECC error address when SPI_FMEM_ECC_ERR_INT_EN/SPI_SMEM_ECC_ERR_INT_EN is set and accessed to flash/Ext_RAM, including ECC byte error and data error. It is cleared by when SPI_MEM_ECC_ERR_INT_CLR bit is set.">,
+      Field<"ECC_ERR_ADDR", 0, 32, ReadWriteOneToClear, "These bits show the first MSPI ECC error address when SPI_FMEM_ECC_ERR_INT_EN/SPI_SMEM_ECC_ERR_INT_EN is set and accessed to flash/Ext_RAM, including ECC byte error and data error. It is cleared by when SPI_MEM_ECC_ERR_INT_CLR bit is set.">,
     ], "MSPI ECC error address register">,
     Register<"ECC_ERR_BIT", 0xd4, 32, [
-      Field<"ECC_DATA_ERR_BIT", 6, 7, Read, "It records the first ECC data error bit number when SPI_FMEM_ECC_ERR_INT_EN/SPI_SMEM_ECC_ERR_INT_EN is set and accessed to flash/Ext_RAM. The value ranges from 0~127, corresponding to the bit number in 16 data bytes. It is cleared by SPI_MEM_ECC_ERR_INT_CLR bit.">,
-      Field<"ECC_CHK_ERR_BIT", 13, 3, Read, "When SPI_MEM_ECC_BYTE_ERR is set, these bits show the error bit number of ECC byte.">,
-      Field<"ECC_BYTE_ERR", 16, 1, Read, "It records the first ECC byte error when SPI_FMEM_ECC_ERR_INT_EN/SPI_SMEM_ECC_ERR_INT_EN is set and accessed to flash/Ext_RAM. It is cleared by SPI_MEM_ECC_ERR_INT_CLR bit.">,
+      Field<"ECC_DATA_ERR_BIT", 6, 7, ReadWriteOneToClear, "It records the first ECC data error bit number when SPI_FMEM_ECC_ERR_INT_EN/SPI_SMEM_ECC_ERR_INT_EN is set and accessed to flash/Ext_RAM. The value ranges from 0~127, corresponding to the bit number in 16 data bytes. It is cleared by SPI_MEM_ECC_ERR_INT_CLR bit.">,
+      Field<"ECC_CHK_ERR_BIT", 13, 3, ReadWriteOneToClear, "When SPI_MEM_ECC_BYTE_ERR is set, these bits show the error bit number of ECC byte.">,
+      Field<"ECC_BYTE_ERR", 16, 1, ReadWriteOneToClear, "It records the first ECC byte error when SPI_FMEM_ECC_ERR_INT_EN/SPI_SMEM_ECC_ERR_INT_EN is set and accessed to flash/Ext_RAM. It is cleared by SPI_MEM_ECC_ERR_INT_CLR bit.">,
       Field<"ECC_ERR_CNT", 17, 8, Read, "This bits show the error times of MSPI ECC read, including ECC byte error and data byte error. It is cleared by when SPI_MEM_ECC_ERR_INT_CLR bit is set.">,
     ], "MSPI ECC error bits register">,
     Register<"SPI_SMEM_AC", 0xdc, 32, [
@@ -278,12 +278,12 @@ def SPI0Peripheral : PeripheralType<"SPI0", "SPI (Serial Peripheral Interface) C
       Field<"ECC_ERR_INT_ENA", 4, 1, ReadWrite, "The enable bit for SPI_MEM_ECC_ERR_INT interrupt.">,
     ], "SPI1 interrupt enable register">,
     Register<"INT_CLR", 0xf4, 32, [
-      Field<"TOTAL_TRANS_END_INT_CLR", 2, 1, Write, "The clear bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt.">,
-      Field<"ECC_ERR_INT_CLR", 4, 1, Write, "The clear bit for SPI_MEM_ECC_ERR_INT interrupt. SPI_MEM_ECC_ERR_ADDR and SPI_MEM_ECC_ERR_CNT will be cleared by the pulse of this bit.">,
+      Field<"TOTAL_TRANS_END_INT_CLR", 2, 1, WriteOneToClear, "The clear bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt.">,
+      Field<"ECC_ERR_INT_CLR", 4, 1, WriteOneToClear, "The clear bit for SPI_MEM_ECC_ERR_INT interrupt. SPI_MEM_ECC_ERR_ADDR and SPI_MEM_ECC_ERR_CNT will be cleared by the pulse of this bit.">,
     ], "SPI1 interrupt clear register">,
     Register<"INT_RAW", 0xf8, 32, [
-      Field<"TOTAL_TRANS_END_INT_RAW", 2, 1, ReadWrite, "The raw bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt. 1: Triggered when SPI1 transfer is done and flash is already idle. When WRSR/PP/SE/BE/CE is sent and PES/PER command is sent, this bit is set when WRSR/PP/SE/BE/CE is success. 0: Others.">,
-      Field<"ECC_ERR_INT_RAW", 4, 1, ReadWrite, "The raw bit for SPI_MEM_ECC_ERR_INT interrupt. When APB_CTRL_FECC_ERR_INT_EN is set and APB_CTRL_SECC_ERR_INT_EN is cleared, this bit is triggered when the error times of SPI0/1 ECC read flash are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN is cleared and APB_CTRL_SECC_ERR_INT_EN is set, this bit is triggered when the error times of SPI0/1 ECC read external RAM are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN and APB_CTRL_SECC_ERR_INT_EN are set, this bit is triggered when the total error times of SPI0/1 ECC read external RAM and flash are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN and APB_CTRL_SECC_ERR_INT_EN are cleared, this bit will not be triggered.">,
+      Field<"TOTAL_TRANS_END_INT_RAW", 2, 1, ReadWriteOneToClear, "The raw bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt. 1: Triggered when SPI1 transfer is done and flash is already idle. When WRSR/PP/SE/BE/CE is sent and PES/PER command is sent, this bit is set when WRSR/PP/SE/BE/CE is success. 0: Others.">,
+      Field<"ECC_ERR_INT_RAW", 4, 1, ReadWriteOneToClear, "The raw bit for SPI_MEM_ECC_ERR_INT interrupt. When APB_CTRL_FECC_ERR_INT_EN is set and APB_CTRL_SECC_ERR_INT_EN is cleared, this bit is triggered when the error times of SPI0/1 ECC read flash are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN is cleared and APB_CTRL_SECC_ERR_INT_EN is set, this bit is triggered when the error times of SPI0/1 ECC read external RAM are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN and APB_CTRL_SECC_ERR_INT_EN are set, this bit is triggered when the total error times of SPI0/1 ECC read external RAM and flash are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN and APB_CTRL_SECC_ERR_INT_EN are cleared, this bit will not be triggered.">,
     ], "SPI1 interrupt raw register">,
     Register<"INT_ST", 0xfc, 32, [
       Field<"TOTAL_TRANS_END_INT_ST", 2, 1, Read, "The status bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt.">,

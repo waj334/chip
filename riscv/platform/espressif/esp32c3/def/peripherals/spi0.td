@@ -21,13 +21,13 @@ def SPI0Peripheral : PeripheralType<"SPI0", "SPI (Serial Peripheral Interface) C
     ], "SPI0 control register.">,
     Register<"CTRL1", 0xc, 32, [
       Field<"CLK_MODE", 0, 2, ReadWrite, "SPI clock mode bits. 0: SPI clock is off when CS inactive 1: SPI clock is delayed one cycle after CS inactive 2: SPI clock is delayed two cycles after CS inactive 3: SPI clock is alwasy on.">,
-      Field<"RXFIFO_RST", 30, 1, Write, "SPI0 RX FIFO reset signal.">,
+      Field<"RXFIFO_RST", 30, 1, WriteOneToSet, "SPI0 RX FIFO reset signal.">,
     ], "SPI0 control1 register.">,
     Register<"CTRL2", 0x10, 32, [
       Field<"CS_SETUP_TIME", 0, 5, ReadWrite, "(cycles-1) of prepare phase by spi clock this bits are combined with spi_mem_cs_setup bit.">,
       Field<"CS_HOLD_TIME", 5, 5, ReadWrite, "Spi cs signal is delayed to inactive by spi clock this bits are combined with spi_mem_cs_hold bit.">,
       Field<"CS_HOLD_DELAY", 25, 6, ReadWrite, "These bits are used to set the minimum CS high time tSHSL between SPI burst transfer when accesses to flash. tSHSL is (SPI_MEM_CS_HOLD_DELAY[5:0] + 1) MSPI core clock cycles.">,
-      Field<"SYNC_RESET", 31, 1, Write, "The FSM will be reset.">,
+      Field<"SYNC_RESET", 31, 1, WriteOneToSet, "The FSM will be reset.">,
     ], "SPI0 control2 register.">,
     Register<"CLOCK", 0x14, 32, [
       Field<"CLKCNT_L", 0, 8, ReadWrite, "In the master mode it must be equal to spi_mem_clkcnt_N.">,

@@ -6,7 +6,7 @@ include "base.td"
 def FREQMPeripheral : PeripheralType<"FREQM", "Frequency Meter"> {
   let registers = [
     Register<"CTRLA", 0x0, 8, [
-      Field<"SWRST", 0, 1, ReadWrite, "Software Reset">,
+      Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
     ], "Control A Register">,
     Register<"CTRLB", 0x1, 8, [
@@ -16,17 +16,17 @@ def FREQMPeripheral : PeripheralType<"FREQM", "Frequency Meter"> {
       Field<"REFNUM", 0, 8, ReadWrite, "Number of Reference Clock Cycles">,
     ], "Config A register">,
     Register<"INTENCLR", 0x8, 8, [
-      Field<"DONE", 0, 1, ReadWrite, "Measurement Done Interrupt Enable">,
+      Field<"DONE", 0, 1, ReadWriteOneToClear, "Measurement Done Interrupt Enable">,
     ], "Interrupt Enable Clear Register">,
     Register<"INTENSET", 0x9, 8, [
-      Field<"DONE", 0, 1, ReadWrite, "Measurement Done Interrupt Enable">,
+      Field<"DONE", 0, 1, ReadWriteOneToSet, "Measurement Done Interrupt Enable">,
     ], "Interrupt Enable Set Register">,
     Register<"INTFLAG", 0xa, 8, [
-      Field<"DONE", 0, 1, ReadWrite, "Measurement Done">,
+      Field<"DONE", 0, 1, ReadWriteOneToClear, "Measurement Done">,
     ], "Interrupt Flag Register">,
     Register<"STATUS", 0xb, 8, [
-      Field<"BUSY", 0, 1, ReadWrite, "FREQM Status">,
-      Field<"OVF", 1, 1, ReadWrite, "Sticky Count Value Overflow">,
+      Field<"BUSY", 0, 1, Read, "FREQM Status">,
+      Field<"OVF", 1, 1, ReadWriteOneToClear, "Sticky Count Value Overflow">,
     ], "Status Register">,
     Register<"SYNCBUSY", 0xc, 32, [
       Field<"SWRST", 0, 1, ReadOnly, "Software Reset">,

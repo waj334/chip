@@ -192,14 +192,18 @@ func (r *RegisterTriggerType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTriggerType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTriggerType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterTriggerType) HasBits(mask uint32) bool {
@@ -213,12 +217,10 @@ const (
 )
 
 // SetTrigger Set this bit to start manual encryption calculation
-func (r *RegisterTriggerType) SetTrigger(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTriggerFieldTriggerMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTriggerFieldTriggerMask)
-	}
+//
+// SetTrigger sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterTriggerType) SetTrigger() {
+	volatile.StoreUint32((*uint32)(r), RegisterTriggerFieldTriggerMask)
 }
 
 // RegisterReleaseType XTS-AES release register
@@ -232,14 +234,18 @@ func (r *RegisterReleaseType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterReleaseType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterReleaseType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterReleaseType) HasBits(mask uint32) bool {
@@ -253,12 +259,10 @@ const (
 )
 
 // SetRelease Set this bit to release the manual encrypted result, after that the result will be visible to spi
-func (r *RegisterReleaseType) SetRelease(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterReleaseFieldReleaseMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterReleaseFieldReleaseMask)
-	}
+//
+// SetRelease sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterReleaseType) SetRelease() {
+	volatile.StoreUint32((*uint32)(r), RegisterReleaseFieldReleaseMask)
 }
 
 // RegisterDestroyType XTS-AES destroy register
@@ -272,14 +276,18 @@ func (r *RegisterDestroyType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDestroyType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDestroyType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDestroyType) HasBits(mask uint32) bool {
@@ -293,12 +301,10 @@ const (
 )
 
 // SetDestroy Set this bit to destroy XTS-AES result.
-func (r *RegisterDestroyType) SetDestroy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDestroyFieldDestroyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDestroyFieldDestroyMask)
-	}
+//
+// SetDestroy sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDestroyType) SetDestroy() {
+	volatile.StoreUint32((*uint32)(r), RegisterDestroyFieldDestroyMask)
 }
 
 // RegisterStateType XTS-AES status register

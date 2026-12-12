@@ -31,14 +31,18 @@ func (r *RegisterCrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1)&^mask)
 }
 
 func (r *RegisterCrType) HasBits(mask uint32) bool {
@@ -59,9 +63,9 @@ func (r *RegisterCrType) GetCecen() bool {
 // SetCecen CEC Enable The CECEN bit is set and cleared by software. CECEN=1 starts message reception and enables the TXSOM control. CECEN=0 disables the CEC peripheral, clears all bits of CEC_CR register and aborts any on-going reception or transmission.
 func (r *RegisterCrType) SetCecen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldCecenMask)
+		volatile.StoreUint32((*uint32)(r), RegisterCrFieldCecenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldCecenMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -76,12 +80,10 @@ func (r *RegisterCrType) GetTxsom() bool {
 }
 
 // SetTxsom Tx Start Of Message TXSOM is set by software to command transmission of the first byte of a CEC message. If the CEC message consists of only one byte, TXEOM must be set before of TXSOM. Start-Bit is effectively started on the CEC line after SFT is counted. If TXSOM is set while a message reception is ongoing, transmission will start after the end of reception. TXSOM is cleared by hardware after the last byte of the message is sent with a positive acknowledge (TXEND=1), in case of transmission underrun (TXUDR=1), negative acknowledge (TXACKE=1), and transmission error (TXERR=1). It is also cleared by CECEN=0. It is not cleared and transmission is automatically retried in case of arbitration lost (ARBLST=1). TXSOM can be also used as a status bit informing application whether any transmission request is pending or under execution. The application can abort a transmission request at any time by clearing the CECEN bit. Note: TXSOM must be set when CECEN=1 TXSOM must be set when transmission data is available into TXDR HEADERs first four bits containing own peripheral address are taken from TXDR[7:4], not from CEC_CFGR.OAR which is used only for reception
-func (r *RegisterCrType) SetTxsom(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldTxsomMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldTxsomMask)
-	}
+//
+// SetTxsom sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCrType) SetTxsom() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1)|RegisterCrFieldTxsomMask)
 }
 
 const (
@@ -95,12 +97,10 @@ func (r *RegisterCrType) GetTxeom() bool {
 }
 
 // SetTxeom Tx End Of Message The TXEOM bit is set by software to command transmission of the last byte of a CEC message. TXEOM is cleared by hardware at the same time and under the same conditions as for TXSOM. Note: TXEOM must be set when CECEN=1 TXEOM must be set before writing transmission data to TXDR If TXEOM is set when TXSOM=0, transmitted message will consist of 1 byte (HEADER) only (PING message)
-func (r *RegisterCrType) SetTxeom(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldTxeomMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldTxeomMask)
-	}
+//
+// SetTxeom sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCrType) SetTxeom() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1)|RegisterCrFieldTxeomMask)
 }
 
 // RegisterCfgrType This register is used to configure the HDMI-CEC controller. It is mandatory to write CEC_CFGR only when CECEN=0.
@@ -385,14 +385,18 @@ func (r *RegisterIsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIsrType) HasBits(mask uint32) bool {
@@ -410,13 +414,11 @@ func (r *RegisterIsrType) GetRxbr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldRxbrMask) != 0
 }
 
-// SetRxbr Rx-Byte Received The RXBR bit is set by hardware to inform application that a new byte has been received from the CEC line and stored into the RXD buffer. RXBR is cleared by software write at 1.
-func (r *RegisterIsrType) SetRxbr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldRxbrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldRxbrMask)
-	}
+// ClearRxbr Rx-Byte Received The RXBR bit is set by hardware to inform application that a new byte has been received from the CEC line and stored into the RXD buffer. RXBR is cleared by software write at 1.
+//
+// ClearRxbr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearRxbr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldRxbrMask)
 }
 
 const (
@@ -429,13 +431,11 @@ func (r *RegisterIsrType) GetRxend() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldRxendMask) != 0
 }
 
-// SetRxend End Of Reception RXEND is set by hardware to inform application that the last byte of a CEC message is received from the CEC line and stored into the RXD buffer. RXEND is set at the same time of RXBR. RXEND is cleared by software write at 1.
-func (r *RegisterIsrType) SetRxend(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldRxendMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldRxendMask)
-	}
+// ClearRxend End Of Reception RXEND is set by hardware to inform application that the last byte of a CEC message is received from the CEC line and stored into the RXD buffer. RXEND is set at the same time of RXBR. RXEND is cleared by software write at 1.
+//
+// ClearRxend clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearRxend() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldRxendMask)
 }
 
 const (
@@ -448,13 +448,11 @@ func (r *RegisterIsrType) GetRxovr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldRxovrMask) != 0
 }
 
-// SetRxovr Rx-Overrun RXOVR is set by hardware if RXBR is not yet cleared at the time a new byte is received on the CEC line and stored into RXD. RXOVR assertion stops message reception so that no acknowledge is sent. In case of broadcast, a negative acknowledge is sent. RXOVR is cleared by software write at 1.
-func (r *RegisterIsrType) SetRxovr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldRxovrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldRxovrMask)
-	}
+// ClearRxovr Rx-Overrun RXOVR is set by hardware if RXBR is not yet cleared at the time a new byte is received on the CEC line and stored into RXD. RXOVR assertion stops message reception so that no acknowledge is sent. In case of broadcast, a negative acknowledge is sent. RXOVR is cleared by software write at 1.
+//
+// ClearRxovr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearRxovr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldRxovrMask)
 }
 
 const (
@@ -467,13 +465,11 @@ func (r *RegisterIsrType) GetBre() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldBreMask) != 0
 }
 
-// SetBre Rx-Bit Rising Error BRE is set by hardware in case a Data-Bit waveform is detected with Bit Rising Error. BRE is set either at the time the misplaced rising edge occurs, or at the end of the maximum BRE tolerance allowed by RXTOL, in case rising edge is still longing. BRE stops message reception if BRESTP=1. BRE generates an Error-Bit on the CEC line if BREGEN=1. BRE is cleared by software write at 1.
-func (r *RegisterIsrType) SetBre(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldBreMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldBreMask)
-	}
+// ClearBre Rx-Bit Rising Error BRE is set by hardware in case a Data-Bit waveform is detected with Bit Rising Error. BRE is set either at the time the misplaced rising edge occurs, or at the end of the maximum BRE tolerance allowed by RXTOL, in case rising edge is still longing. BRE stops message reception if BRESTP=1. BRE generates an Error-Bit on the CEC line if BREGEN=1. BRE is cleared by software write at 1.
+//
+// ClearBre clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearBre() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldBreMask)
 }
 
 const (
@@ -486,13 +482,11 @@ func (r *RegisterIsrType) GetSbpe() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldSbpeMask) != 0
 }
 
-// SetSbpe Rx-Short Bit Period Error SBPE is set by hardware in case a Data-Bit waveform is detected with Short Bit Period Error. SBPE is set at the time the anticipated falling edge occurs. SBPE generates an Error-Bit on the CEC line. SBPE is cleared by software write at 1.
-func (r *RegisterIsrType) SetSbpe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldSbpeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldSbpeMask)
-	}
+// ClearSbpe Rx-Short Bit Period Error SBPE is set by hardware in case a Data-Bit waveform is detected with Short Bit Period Error. SBPE is set at the time the anticipated falling edge occurs. SBPE generates an Error-Bit on the CEC line. SBPE is cleared by software write at 1.
+//
+// ClearSbpe clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearSbpe() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldSbpeMask)
 }
 
 const (
@@ -505,13 +499,11 @@ func (r *RegisterIsrType) GetLbpe() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldLbpeMask) != 0
 }
 
-// SetLbpe Rx-Long Bit Period Error LBPE is set by hardware in case a Data-Bit waveform is detected with Long Bit Period Error. LBPE is set at the end of the maximum bit-extension tolerance allowed by RXTOL, in case falling edge is still longing. LBPE always stops reception of the CEC message. LBPE generates an Error-Bit on the CEC line if LBPEGEN=1. In case of broadcast, Error-Bit is generated even in case of LBPEGEN=0. LBPE is cleared by software write at 1.
-func (r *RegisterIsrType) SetLbpe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldLbpeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldLbpeMask)
-	}
+// ClearLbpe Rx-Long Bit Period Error LBPE is set by hardware in case a Data-Bit waveform is detected with Long Bit Period Error. LBPE is set at the end of the maximum bit-extension tolerance allowed by RXTOL, in case falling edge is still longing. LBPE always stops reception of the CEC message. LBPE generates an Error-Bit on the CEC line if LBPEGEN=1. In case of broadcast, Error-Bit is generated even in case of LBPEGEN=0. LBPE is cleared by software write at 1.
+//
+// ClearLbpe clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearLbpe() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldLbpeMask)
 }
 
 const (
@@ -524,13 +516,11 @@ func (r *RegisterIsrType) GetRxacke() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldRxackeMask) != 0
 }
 
-// SetRxacke Rx-Missing Acknowledge In receive mode, RXACKE is set by hardware to inform application that no acknowledge was seen on the CEC line. RXACKE applies only for broadcast messages and in listen mode also for not directly addressed messages (destination address not enabled in OAR). RXACKE aborts message reception. RXACKE is cleared by software write at 1.
-func (r *RegisterIsrType) SetRxacke(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldRxackeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldRxackeMask)
-	}
+// ClearRxacke Rx-Missing Acknowledge In receive mode, RXACKE is set by hardware to inform application that no acknowledge was seen on the CEC line. RXACKE applies only for broadcast messages and in listen mode also for not directly addressed messages (destination address not enabled in OAR). RXACKE aborts message reception. RXACKE is cleared by software write at 1.
+//
+// ClearRxacke clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearRxacke() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldRxackeMask)
 }
 
 const (
@@ -543,13 +533,11 @@ func (r *RegisterIsrType) GetArblst() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldArblstMask) != 0
 }
 
-// SetArblst Arbitration Lost ARBLST is set by hardware to inform application that CEC device is switching to reception due to arbitration lost event following the TXSOM command. ARBLST can be due either to a contending CEC device starting earlier or starting at the same time but with higher HEADER priority. After ARBLST assertion TXSOM bit keeps pending for next transmission attempt. ARBLST is cleared by software write at 1.
-func (r *RegisterIsrType) SetArblst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldArblstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldArblstMask)
-	}
+// ClearArblst Arbitration Lost ARBLST is set by hardware to inform application that CEC device is switching to reception due to arbitration lost event following the TXSOM command. ARBLST can be due either to a contending CEC device starting earlier or starting at the same time but with higher HEADER priority. After ARBLST assertion TXSOM bit keeps pending for next transmission attempt. ARBLST is cleared by software write at 1.
+//
+// ClearArblst clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearArblst() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldArblstMask)
 }
 
 const (
@@ -562,13 +550,11 @@ func (r *RegisterIsrType) GetTxbr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldTxbrMask) != 0
 }
 
-// SetTxbr Tx-Byte Request TXBR is set by hardware to inform application that the next transmission data has to be written to TXDR. TXBR is set when the 4th bit of currently transmitted byte is sent. Application must write the next byte to TXDR within 6 nominal data-bit periods before transmission underrun error occurs (TXUDR). TXBR is cleared by software write at 1.
-func (r *RegisterIsrType) SetTxbr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldTxbrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldTxbrMask)
-	}
+// ClearTxbr Tx-Byte Request TXBR is set by hardware to inform application that the next transmission data has to be written to TXDR. TXBR is set when the 4th bit of currently transmitted byte is sent. Application must write the next byte to TXDR within 6 nominal data-bit periods before transmission underrun error occurs (TXUDR). TXBR is cleared by software write at 1.
+//
+// ClearTxbr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearTxbr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldTxbrMask)
 }
 
 const (
@@ -581,13 +567,11 @@ func (r *RegisterIsrType) GetTxend() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldTxendMask) != 0
 }
 
-// SetTxend End of Transmission TXEND is set by hardware to inform application that the last byte of the CEC message has been successfully transmitted. TXEND clears the TXSOM and TXEOM control bits. TXEND is cleared by software write at 1.
-func (r *RegisterIsrType) SetTxend(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldTxendMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldTxendMask)
-	}
+// ClearTxend End of Transmission TXEND is set by hardware to inform application that the last byte of the CEC message has been successfully transmitted. TXEND clears the TXSOM and TXEOM control bits. TXEND is cleared by software write at 1.
+//
+// ClearTxend clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearTxend() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldTxendMask)
 }
 
 const (
@@ -600,13 +584,11 @@ func (r *RegisterIsrType) GetTxudr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldTxudrMask) != 0
 }
 
-// SetTxudr Tx-Buffer Underrun In transmission mode, TXUDR is set by hardware if application was not in time to load TXDR before of next byte transmission. TXUDR aborts message transmission and clears TXSOM and TXEOM control bits. TXUDR is cleared by software write at 1
-func (r *RegisterIsrType) SetTxudr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldTxudrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldTxudrMask)
-	}
+// ClearTxudr Tx-Buffer Underrun In transmission mode, TXUDR is set by hardware if application was not in time to load TXDR before of next byte transmission. TXUDR aborts message transmission and clears TXSOM and TXEOM control bits. TXUDR is cleared by software write at 1
+//
+// ClearTxudr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearTxudr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldTxudrMask)
 }
 
 const (
@@ -619,13 +601,11 @@ func (r *RegisterIsrType) GetTxerr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldTxerrMask) != 0
 }
 
-// SetTxerr Tx-Error In transmission mode, TXERR is set by hardware if the CEC initiator detects low impedance on the CEC line while it is released. TXERR aborts message transmission and clears TXSOM and TXEOM controls. TXERR is cleared by software write at 1.
-func (r *RegisterIsrType) SetTxerr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldTxerrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldTxerrMask)
-	}
+// ClearTxerr Tx-Error In transmission mode, TXERR is set by hardware if the CEC initiator detects low impedance on the CEC line while it is released. TXERR aborts message transmission and clears TXSOM and TXEOM controls. TXERR is cleared by software write at 1.
+//
+// ClearTxerr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearTxerr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldTxerrMask)
 }
 
 const (
@@ -638,13 +618,11 @@ func (r *RegisterIsrType) GetTxacke() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldTxackeMask) != 0
 }
 
-// SetTxacke Tx-Missing Acknowledge Error In transmission mode, TXACKE is set by hardware to inform application that no acknowledge was received. In case of broadcast transmission, TXACKE informs application that a negative acknowledge was received. TXACKE aborts message transmission and clears TXSOM and TXEOM controls. TXACKE is cleared by software write at 1.
-func (r *RegisterIsrType) SetTxacke(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldTxackeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldTxackeMask)
-	}
+// ClearTxacke Tx-Missing Acknowledge Error In transmission mode, TXACKE is set by hardware to inform application that no acknowledge was received. In case of broadcast transmission, TXACKE informs application that a negative acknowledge was received. TXACKE aborts message transmission and clears TXSOM and TXEOM controls. TXACKE is cleared by software write at 1.
+//
+// ClearTxacke clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIsrType) ClearTxacke() {
+	volatile.StoreUint32((*uint32)(r), RegisterIsrFieldTxackeMask)
 }
 
 // RegisterIerType CEC interrupt enable register

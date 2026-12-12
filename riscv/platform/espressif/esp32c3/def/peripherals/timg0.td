@@ -8,8 +8,8 @@ def TIMG0Peripheral : PeripheralType<"TIMG0", "Timer Group 0"> {
   let registers = [
     Register<"T0CONFIG", 0x0, 32, [
       Field<"USE_XTAL", 9, 1, ReadWrite, "reg_t0_use_xtal.">,
-      Field<"ALARM_EN", 10, 1, ReadWrite, "reg_t0_alarm_en.">,
-      Field<"DIVCNT_RST", 12, 1, Write, "reg_t0_divcnt_rst.">,
+      Field<"ALARM_EN", 10, 1, ReadWriteOneToSet, "reg_t0_alarm_en.">,
+      Field<"DIVCNT_RST", 12, 1, WriteOneToSet, "reg_t0_divcnt_rst.">,
       Field<"DIVIDER", 13, 16, ReadWrite, "reg_t0_divider.">,
       Field<"AUTORELOAD", 29, 1, ReadWrite, "reg_t0_autoreload.">,
       Field<"INCREASE", 30, 1, ReadWrite, "reg_t0_increase.">,
@@ -22,7 +22,7 @@ def TIMG0Peripheral : PeripheralType<"TIMG0", "Timer Group 0"> {
       Field<"HI", 0, 22, Read, "t0_hi">,
     ], "TIMG_T0HI_REG.">,
     Register<"T0UPDATE", 0xc, 32, [
-      Field<"UPDATE", 31, 1, ReadWrite, "t0_update">,
+      Field<"UPDATE", 31, 1, ReadWriteOneToSet, "t0_update">,
     ], "TIMG_T0UPDATE_REG.">,
     Register<"T0ALARMLO", 0x10, 32, [
       Field<"ALARM_LO", 0, 32, ReadWrite, "reg_t0_alarm_lo.">,
@@ -37,7 +37,7 @@ def TIMG0Peripheral : PeripheralType<"TIMG0", "Timer Group 0"> {
       Field<"LOAD_HI", 0, 22, ReadWrite, "reg_t0_load_hi.">,
     ], "TIMG_T0LOADHI_REG.">,
     Register<"T0LOAD", 0x20, 32, [
-      Field<"LOAD", 0, 32, Write, "t0_load">,
+      Field<"LOAD", 0, 32, WriteOneToSet, "t0_load">,
     ], "TIMG_T0LOAD_REG.">,
     Register<"WDTCONFIG0", 0x48, 32, [
       Field<"WDT_APPCPU_RESET_EN", 12, 1, ReadWrite, "reg_wdt_appcpu_reset_en.">,
@@ -46,7 +46,7 @@ def TIMG0Peripheral : PeripheralType<"TIMG0", "Timer Group 0"> {
       Field<"WDT_SYS_RESET_LENGTH", 15, 3, ReadWrite, "reg_wdt_sys_reset_length.">,
       Field<"WDT_CPU_RESET_LENGTH", 18, 3, ReadWrite, "reg_wdt_cpu_reset_length.">,
       Field<"WDT_USE_XTAL", 21, 1, ReadWrite, "reg_wdt_use_xtal.">,
-      Field<"WDT_CONF_UPDATE_EN", 22, 1, Write, "reg_wdt_conf_update_en.">,
+      Field<"WDT_CONF_UPDATE_EN", 22, 1, WriteOneToSet, "reg_wdt_conf_update_en.">,
       Field<"WDT_STG3", 23, 2, ReadWrite, "reg_wdt_stg3.">,
       Field<"WDT_STG2", 25, 2, ReadWrite, "reg_wdt_stg2.">,
       Field<"WDT_STG1", 27, 2, ReadWrite, "reg_wdt_stg1.">,
@@ -54,7 +54,7 @@ def TIMG0Peripheral : PeripheralType<"TIMG0", "Timer Group 0"> {
       Field<"WDT_EN", 31, 1, ReadWrite, "reg_wdt_en.">,
     ], "TIMG_WDTCONFIG0_REG.">,
     Register<"WDTCONFIG1", 0x4c, 32, [
-      Field<"WDT_DIVCNT_RST", 0, 1, Write, "reg_wdt_divcnt_rst.">,
+      Field<"WDT_DIVCNT_RST", 0, 1, WriteOneToSet, "reg_wdt_divcnt_rst.">,
       Field<"WDT_CLK_PRESCALE", 16, 16, ReadWrite, "reg_wdt_clk_prescale.">,
     ], "TIMG_WDTCONFIG1_REG.">,
     Register<"WDTCONFIG2", 0x50, 32, [
@@ -70,7 +70,7 @@ def TIMG0Peripheral : PeripheralType<"TIMG0", "Timer Group 0"> {
       Field<"WDT_STG3_HOLD", 0, 32, ReadWrite, "reg_wdt_stg3_hold.">,
     ], "TIMG_WDTCONFIG5_REG.">,
     Register<"WDTFEED", 0x60, 32, [
-      Field<"WDT_FEED", 0, 32, Write, "wdt_feed">,
+      Field<"WDT_FEED", 0, 32, WriteOneToSet, "wdt_feed">,
     ], "TIMG_WDTFEED_REG.">,
     Register<"WDTWPROTECT", 0x64, 32, [
       Field<"WDT_WKEY", 0, 32, ReadWrite, "reg_wdt_wkey.">,
@@ -91,16 +91,16 @@ def TIMG0Peripheral : PeripheralType<"TIMG0", "Timer Group 0"> {
       Field<"WDT_INT_ENA", 1, 1, ReadWrite, "wdt_int_ena">,
     ], "INT_ENA_TIMG_REG">,
     Register<"INT_RAW_TIMERS", 0x74, 32, [
-      Field<"T0_INT_RAW", 0, 1, Read, "t0_int_raw">,
-      Field<"WDT_INT_RAW", 1, 1, Read, "wdt_int_raw">,
+      Field<"T0_INT_RAW", 0, 1, ReadWriteOneToClear, "t0_int_raw">,
+      Field<"WDT_INT_RAW", 1, 1, ReadWriteOneToClear, "wdt_int_raw">,
     ], "INT_RAW_TIMG_REG">,
     Register<"INT_ST_TIMERS", 0x78, 32, [
       Field<"T0_INT_ST", 0, 1, Read, "t0_int_st">,
       Field<"WDT_INT_ST", 1, 1, Read, "wdt_int_st">,
     ], "INT_ST_TIMG_REG">,
     Register<"INT_CLR_TIMERS", 0x7c, 32, [
-      Field<"T0_INT_CLR", 0, 1, Write, "t0_int_clr">,
-      Field<"WDT_INT_CLR", 1, 1, Write, "wdt_int_clr">,
+      Field<"T0_INT_CLR", 0, 1, WriteOneToClear, "t0_int_clr">,
+      Field<"WDT_INT_CLR", 1, 1, WriteOneToClear, "wdt_int_clr">,
     ], "INT_CLR_TIMG_REG">,
     Register<"RTCCALICFG2", 0x80, 32, [
       Field<"RTC_CALI_TIMEOUT", 0, 1, Read, "timeoutindicator">,

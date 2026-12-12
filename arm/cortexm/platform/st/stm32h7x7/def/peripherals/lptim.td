@@ -16,13 +16,13 @@ def LPTIMPeripheral : PeripheralType<"LPTIM", "Low power timer"> {
       Field<"DOWN", 6, 1, ReadWrite, "Counter direction change up to down">,
     ], "Interrupt and Status Register">,
     Register<"ICR", 0x4, 32, [
-      Field<"CMPMCF", 0, 1, ReadWrite, "compare match Clear Flag">,
-      Field<"ARRMCF", 1, 1, ReadWrite, "Autoreload match Clear Flag">,
-      Field<"EXTTRIGCF", 2, 1, ReadWrite, "External trigger valid edge Clear Flag">,
-      Field<"CMPOKCF", 3, 1, ReadWrite, "Compare register update OK Clear Flag">,
-      Field<"ARROKCF", 4, 1, ReadWrite, "Autoreload register update OK Clear Flag">,
-      Field<"UPCF", 5, 1, ReadWrite, "Direction change to UP Clear Flag">,
-      Field<"DOWNCF", 6, 1, ReadWrite, "Direction change to down Clear Flag">,
+      Field<"CMPMCF", 0, 1, WriteOneToClear, "compare match Clear Flag">,
+      Field<"ARRMCF", 1, 1, WriteOneToClear, "Autoreload match Clear Flag">,
+      Field<"EXTTRIGCF", 2, 1, WriteOneToClear, "External trigger valid edge Clear Flag">,
+      Field<"CMPOKCF", 3, 1, WriteOneToClear, "Compare register update OK Clear Flag">,
+      Field<"ARROKCF", 4, 1, WriteOneToClear, "Autoreload register update OK Clear Flag">,
+      Field<"UPCF", 5, 1, WriteOneToClear, "Direction change to UP Clear Flag">,
+      Field<"DOWNCF", 6, 1, WriteOneToClear, "Direction change to down Clear Flag">,
     ], "Interrupt Clear Register">,
     Register<"IER", 0x8, 32, [
       Field<"CMPMIE", 0, 1, ReadWrite, "Compare match Interrupt Enable">,
@@ -50,9 +50,9 @@ def LPTIMPeripheral : PeripheralType<"LPTIM", "Low power timer"> {
     ], "Configuration Register">,
     Register<"CR", 0x10, 32, [
       Field<"ENABLE", 0, 1, ReadWrite, "LPTIM Enable">,
-      Field<"SNGSTRT", 1, 1, ReadWrite, "LPTIM start in single mode">,
-      Field<"CNTSTRT", 2, 1, ReadWrite, "Timer start in continuous mode">,
-      Field<"COUNTRST", 3, 1, ReadWrite, "Counter reset">,
+      Field<"SNGSTRT", 1, 1, ReadWriteOneToSet, "LPTIM start in single mode">,
+      Field<"CNTSTRT", 2, 1, ReadWriteOneToSet, "Timer start in continuous mode">,
+      Field<"COUNTRST", 3, 1, ReadWriteOneToSet, "Counter reset">,
       Field<"RSTARE", 4, 1, ReadWrite, "Reset after read enable">,
     ], "Control Register">,
     Register<"CMP", 0x14, 32, [

@@ -6,7 +6,7 @@ include "base.td"
 def ACPeripheral : PeripheralType<"AC", "Analog Comparators"> {
   let registers = [
     Register<"CTRLA", 0x0, 8, [
-      Field<"SWRST", 0, 1, ReadWrite, "Software Reset">,
+      Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"RUNSTDBY", 2, 1, ReadWrite, "Run in Standby">,
       Field<"LPMUX", 7, 1, ReadWrite, "Low-Power Mux">,
@@ -23,19 +23,19 @@ def ACPeripheral : PeripheralType<"AC", "Analog Comparators"> {
       Field<"COMPEI1", 9, 1, ReadWrite, "Comparator 1 Event Input">,
     ], "Event Control">,
     Register<"INTENCLR", 0x4, 8, [
-      Field<"COMP0", 0, 1, ReadWrite, "Comparator 0 Interrupt Enable">,
-      Field<"COMP1", 1, 1, ReadWrite, "Comparator 1 Interrupt Enable">,
-      Field<"WIN0", 4, 1, ReadWrite, "Window 0 Interrupt Enable">,
+      Field<"COMP0", 0, 1, ReadWriteOneToClear, "Comparator 0 Interrupt Enable">,
+      Field<"COMP1", 1, 1, ReadWriteOneToClear, "Comparator 1 Interrupt Enable">,
+      Field<"WIN0", 4, 1, ReadWriteOneToClear, "Window 0 Interrupt Enable">,
     ], "Interrupt Enable Clear">,
     Register<"INTENSET", 0x5, 8, [
-      Field<"COMP0", 0, 1, ReadWrite, "Comparator 0 Interrupt Enable">,
-      Field<"COMP1", 1, 1, ReadWrite, "Comparator 1 Interrupt Enable">,
-      Field<"WIN0", 4, 1, ReadWrite, "Window 0 Interrupt Enable">,
+      Field<"COMP0", 0, 1, ReadWriteOneToSet, "Comparator 0 Interrupt Enable">,
+      Field<"COMP1", 1, 1, ReadWriteOneToSet, "Comparator 1 Interrupt Enable">,
+      Field<"WIN0", 4, 1, ReadWriteOneToSet, "Window 0 Interrupt Enable">,
     ], "Interrupt Enable Set">,
     Register<"INTFLAG", 0x6, 8, [
-      Field<"COMP0", 0, 1, ReadWrite, "Comparator 0">,
-      Field<"COMP1", 1, 1, ReadWrite, "Comparator 1">,
-      Field<"WIN0", 4, 1, ReadWrite, "Window 0">,
+      Field<"COMP0", 0, 1, ReadWriteOneToClear, "Comparator 0">,
+      Field<"COMP1", 1, 1, ReadWriteOneToClear, "Comparator 1">,
+      Field<"WIN0", 4, 1, ReadWriteOneToClear, "Window 0">,
     ], "Interrupt Flag Status and Clear">,
     Register<"STATUSA", 0x8, 8, [
       Field<"STATE0", 0, 1, ReadOnly, "Comparator 0 Current State">,

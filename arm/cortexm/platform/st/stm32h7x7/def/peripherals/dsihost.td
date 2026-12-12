@@ -391,11 +391,11 @@ def DSIHOSTPeripheral : PeripheralType<"DSIHOST", "DSIHOST"> {
       Field<"RRIF", 13, 1, ReadWrite, "RRIF">,
     ], "DSI wrapper interrupt and status register">,
     Register<"DSI_WIFCR", 0x410, 32, [
-      Field<"CTEIF", 0, 1, ReadWrite, "CTEIF">,
-      Field<"CERIF", 1, 1, ReadWrite, "CERIF">,
-      Field<"CPLLLIF", 9, 1, ReadWrite, "CPLLLIF">,
-      Field<"CPLLUIF", 10, 1, ReadWrite, "CPLLUIF">,
-      Field<"CRRIF", 13, 1, ReadWrite, "CRRIF">,
+      Field<"CTEIF", 0, 1, WriteOneToClear, "CTEIF">,
+      Field<"CERIF", 1, 1, WriteOneToClear, "CERIF">,
+      Field<"CPLLLIF", 9, 1, WriteOneToClear, "CPLLLIF">,
+      Field<"CPLLUIF", 10, 1, WriteOneToClear, "CPLLUIF">,
+      Field<"CRRIF", 13, 1, WriteOneToClear, "CRRIF">,
     ], "DSI wrapper interrupt flag clear register">,
     Register<"DSI_WPCR0", 0x418, 32, [
       Field<"UIX4", 0, 6, ReadWrite, "UIX4">,

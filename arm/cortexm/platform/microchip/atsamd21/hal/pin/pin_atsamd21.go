@@ -175,11 +175,11 @@ func (p Pin) High() {
 }
 
 func (p Pin) Low() {
-	port.Port.Group[p.group()].Outclr.SetOutclr(p.mask())
+	port.Port.Group[p.group()].Outclr.ClearOutclr(p.mask())
 }
 
 func (p Pin) Toggle() {
-	port.Port.Group[p.group()].Outtgl.SetOuttgl(p.mask())
+	port.Port.Group[p.group()].Outtgl.ToggleOuttgl(p.mask())
 }
 
 func (p Pin) Set(on bool) {
@@ -206,7 +206,7 @@ func (p Pin) SetMode(mode corepin.Mode) {
 	switch mode {
 	case Input:
 		portgroup.Pincfg[idx].SetPmuxen(false)
-		portgroup.Dirclr.SetDirclr(m)
+		portgroup.Dirclr.ClearDirclr(m)
 		portgroup.Ctrl.StoreBits(m)
 		portgroup.Pincfg[idx].SetInen(true)
 	case Output:
@@ -214,7 +214,7 @@ func (p Pin) SetMode(mode corepin.Mode) {
 		portgroup.Dirset.SetDirset(m)
 		portgroup.Pincfg[idx].SetInen(true)
 	case Analog:
-		portgroup.Dirclr.SetDirclr(m)
+		portgroup.Dirclr.ClearDirclr(m)
 		portgroup.Pincfg[idx].SetInen(false)
 		p.SetPMUX(PMUXFunctionB, true)
 	default:

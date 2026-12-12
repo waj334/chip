@@ -26,6 +26,21 @@ def WriteOnly : AccessMode<"W">;
 
 def ReadWrite : AccessMode<"RW">;
 
+// Fields that writing acts on rather than stores into (SVD
+// modifiedWriteValues). Writing the other value does nothing, so a store to the
+// register must never write back what it read from these fields: the generated
+// setters write each of them so that it does nothing unless the setter is for it.
+def ReadWriteOneToClear : AccessMode<"RW1C">;  // oneToClear: writing 1 clears the bit.
+def WriteOneToClear : AccessMode<"W1C">;       // oneToClear, reads as 0 (for example STM32 ICR).
+def ReadWriteOneToSet : AccessMode<"RW1S">;    // oneToSet: writing 1 sets the bit.
+def WriteOneToSet : AccessMode<"W1S">;         // oneToSet, reads as 0.
+def ReadWriteOneToToggle : AccessMode<"RW1T">; // oneToToggle: writing 1 toggles the bit.
+def WriteOneToToggle : AccessMode<"W1T">;      // oneToToggle, reads as 0.
+def ReadWriteZeroToClear : AccessMode<"RW0C">; // zeroToClear: writing 0 clears the bit (STM32 rc_w0).
+
+// A field that reading clears (SVD readAction "clear").
+def ReadClear : AccessMode<"RC">;
+
 class Family<string Name> : Object<Name>;
 class Architecture<
       string Name,

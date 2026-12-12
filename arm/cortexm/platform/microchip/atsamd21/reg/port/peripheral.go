@@ -85,14 +85,18 @@ func (r *RegisterDirclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDirclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDirclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDirclrType) HasBits(mask uint32) bool {
@@ -110,9 +114,11 @@ func (r *RegisterDirclrType) GetDirclr() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDirclrFieldDirclrMask) >> RegisterDirclrFieldDirclrShift)
 }
 
-// SetDirclr Port Data Direction Clear
-func (r *RegisterDirclrType) SetDirclr(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDirclrFieldDirclrMask)|(uint32(value)<<RegisterDirclrFieldDirclrShift))
+// ClearDirclr Port Data Direction Clear
+//
+// ClearDirclr clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterDirclrType) ClearDirclr(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterDirclrFieldDirclrShift) & RegisterDirclrFieldDirclrMask))
 }
 
 // RegisterDirsetType Data Direction Set
@@ -126,14 +132,18 @@ func (r *RegisterDirsetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDirsetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDirsetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDirsetType) HasBits(mask uint32) bool {
@@ -152,8 +162,10 @@ func (r *RegisterDirsetType) GetDirset() uint32 {
 }
 
 // SetDirset Port Data Direction Set
-func (r *RegisterDirsetType) SetDirset(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDirsetFieldDirsetMask)|(uint32(value)<<RegisterDirsetFieldDirsetShift))
+//
+// SetDirset sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterDirsetType) SetDirset(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterDirsetFieldDirsetShift) & RegisterDirsetFieldDirsetMask))
 }
 
 // RegisterDirtglType Data Direction Toggle
@@ -167,14 +179,18 @@ func (r *RegisterDirtglType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDirtglType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDirtglType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDirtglType) HasBits(mask uint32) bool {
@@ -192,9 +208,11 @@ func (r *RegisterDirtglType) GetDirtgl() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDirtglFieldDirtglMask) >> RegisterDirtglFieldDirtglShift)
 }
 
-// SetDirtgl Port Data Direction Toggle
-func (r *RegisterDirtglType) SetDirtgl(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDirtglFieldDirtglMask)|(uint32(value)<<RegisterDirtglFieldDirtglShift))
+// ToggleDirtgl Port Data Direction Toggle
+//
+// ToggleDirtgl toggles the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterDirtglType) ToggleDirtgl(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterDirtglFieldDirtglShift) & RegisterDirtglFieldDirtglMask))
 }
 
 // RegisterOutType Data Output Value
@@ -249,14 +267,18 @@ func (r *RegisterOutclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterOutclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterOutclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterOutclrType) HasBits(mask uint32) bool {
@@ -274,9 +296,11 @@ func (r *RegisterOutclrType) GetOutclr() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterOutclrFieldOutclrMask) >> RegisterOutclrFieldOutclrShift)
 }
 
-// SetOutclr Port Data Output Value Clear
-func (r *RegisterOutclrType) SetOutclr(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterOutclrFieldOutclrMask)|(uint32(value)<<RegisterOutclrFieldOutclrShift))
+// ClearOutclr Port Data Output Value Clear
+//
+// ClearOutclr clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterOutclrType) ClearOutclr(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterOutclrFieldOutclrShift) & RegisterOutclrFieldOutclrMask))
 }
 
 // RegisterOutsetType Data Output Value Set
@@ -290,14 +314,18 @@ func (r *RegisterOutsetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterOutsetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterOutsetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterOutsetType) HasBits(mask uint32) bool {
@@ -316,8 +344,10 @@ func (r *RegisterOutsetType) GetOutset() uint32 {
 }
 
 // SetOutset Port Data Output Value Set
-func (r *RegisterOutsetType) SetOutset(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterOutsetFieldOutsetMask)|(uint32(value)<<RegisterOutsetFieldOutsetShift))
+//
+// SetOutset sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterOutsetType) SetOutset(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterOutsetFieldOutsetShift) & RegisterOutsetFieldOutsetMask))
 }
 
 // RegisterOuttglType Data Output Value Toggle
@@ -331,14 +361,18 @@ func (r *RegisterOuttglType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterOuttglType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterOuttglType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterOuttglType) HasBits(mask uint32) bool {
@@ -356,9 +390,11 @@ func (r *RegisterOuttglType) GetOuttgl() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterOuttglFieldOuttglMask) >> RegisterOuttglFieldOuttglShift)
 }
 
-// SetOuttgl Port Data Output Value Toggle
-func (r *RegisterOuttglType) SetOuttgl(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterOuttglFieldOuttglMask)|(uint32(value)<<RegisterOuttglFieldOuttglShift))
+// ToggleOuttgl Port Data Output Value Toggle
+//
+// ToggleOuttgl toggles the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterOuttglType) ToggleOuttgl(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterOuttglFieldOuttglShift) & RegisterOuttglFieldOuttglMask))
 }
 
 // RegisterInType Data Input Value

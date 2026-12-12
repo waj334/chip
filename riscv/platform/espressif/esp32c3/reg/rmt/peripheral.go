@@ -89,14 +89,18 @@ func (r *RegisterChtxconf0Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterChtxconf0Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff78)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterChtxconf0Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff78)&^mask)
 }
 
 func (r *RegisterChtxconf0Type) HasBits(mask uint32) bool {
@@ -110,12 +114,10 @@ const (
 )
 
 // SetTxstart reg_tx_start_ch0.
-func (r *RegisterChtxconf0Type) SetTxstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldTxstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldTxstartMask)
-	}
+//
+// SetTxstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxconf0Type) SetTxstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff78)|RegisterChtxconf0FieldTxstartMask)
 }
 
 const (
@@ -124,12 +126,10 @@ const (
 )
 
 // SetMemrdrst reg_mem_rd_rst_ch0.
-func (r *RegisterChtxconf0Type) SetMemrdrst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldMemrdrstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldMemrdrstMask)
-	}
+//
+// SetMemrdrst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxconf0Type) SetMemrdrst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff78)|RegisterChtxconf0FieldMemrdrstMask)
 }
 
 const (
@@ -138,12 +138,10 @@ const (
 )
 
 // SetApbmemrst reg_apb_mem_rst_ch0.
-func (r *RegisterChtxconf0Type) SetApbmemrst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldApbmemrstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldApbmemrstMask)
-	}
+//
+// SetApbmemrst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxconf0Type) SetApbmemrst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff78)|RegisterChtxconf0FieldApbmemrstMask)
 }
 
 const (
@@ -159,9 +157,9 @@ func (r *RegisterChtxconf0Type) GetTxcontimode() bool {
 // SetTxcontimode reg_tx_conti_mode_ch0.
 func (r *RegisterChtxconf0Type) SetTxcontimode(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldTxcontimodeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff70)|RegisterChtxconf0FieldTxcontimodeMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldTxcontimodeMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff70)&^RegisterChtxconf0FieldTxcontimodeMask)
 	}
 }
 
@@ -178,9 +176,9 @@ func (r *RegisterChtxconf0Type) GetMemtxwrapen() bool {
 // SetMemtxwrapen reg_mem_tx_wrap_en_ch0.
 func (r *RegisterChtxconf0Type) SetMemtxwrapen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldMemtxwrapenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff68)|RegisterChtxconf0FieldMemtxwrapenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldMemtxwrapenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff68)&^RegisterChtxconf0FieldMemtxwrapenMask)
 	}
 }
 
@@ -197,9 +195,9 @@ func (r *RegisterChtxconf0Type) GetIdleoutlv() bool {
 // SetIdleoutlv reg_idle_out_lv_ch0.
 func (r *RegisterChtxconf0Type) SetIdleoutlv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldIdleoutlvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff58)|RegisterChtxconf0FieldIdleoutlvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldIdleoutlvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff58)&^RegisterChtxconf0FieldIdleoutlvMask)
 	}
 }
 
@@ -216,9 +214,9 @@ func (r *RegisterChtxconf0Type) GetIdleouten() bool {
 // SetIdleouten reg_idle_out_en_ch0.
 func (r *RegisterChtxconf0Type) SetIdleouten(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldIdleoutenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff38)|RegisterChtxconf0FieldIdleoutenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldIdleoutenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff38)&^RegisterChtxconf0FieldIdleoutenMask)
 	}
 }
 
@@ -233,12 +231,10 @@ func (r *RegisterChtxconf0Type) GetTxstop() bool {
 }
 
 // SetTxstop reg_tx_stop_ch0.
-func (r *RegisterChtxconf0Type) SetTxstop(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldTxstopMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldTxstopMask)
-	}
+//
+// SetTxstop sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxconf0Type) SetTxstop() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff78)|RegisterChtxconf0FieldTxstopMask)
 }
 
 const (
@@ -253,7 +249,7 @@ func (r *RegisterChtxconf0Type) GetDivcnt() uint8 {
 
 // SetDivcnt reg_div_cnt_ch0.
 func (r *RegisterChtxconf0Type) SetDivcnt(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldDivcntMask)|(uint32(value)<<RegisterChtxconf0FieldDivcntShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x770078)|(uint32(value)<<RegisterChtxconf0FieldDivcntShift))
 }
 
 const (
@@ -268,7 +264,7 @@ func (r *RegisterChtxconf0Type) GetMemsize() uint8 {
 
 // SetMemsize reg_mem_size_ch0.
 func (r *RegisterChtxconf0Type) SetMemsize(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldMemsizeMask)|(uint32(value)<<RegisterChtxconf0FieldMemsizeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70ff78)|(uint32(value)<<RegisterChtxconf0FieldMemsizeShift))
 }
 
 const (
@@ -284,9 +280,9 @@ func (r *RegisterChtxconf0Type) GetCarriereffen() bool {
 // SetCarriereffen reg_carrier_eff_en_ch0.
 func (r *RegisterChtxconf0Type) SetCarriereffen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldCarriereffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67ff78)|RegisterChtxconf0FieldCarriereffenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldCarriereffenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67ff78)&^RegisterChtxconf0FieldCarriereffenMask)
 	}
 }
 
@@ -303,9 +299,9 @@ func (r *RegisterChtxconf0Type) GetCarrieren() bool {
 // SetCarrieren reg_carrier_en_ch0.
 func (r *RegisterChtxconf0Type) SetCarrieren(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldCarrierenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x57ff78)|RegisterChtxconf0FieldCarrierenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldCarrierenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x57ff78)&^RegisterChtxconf0FieldCarrierenMask)
 	}
 }
 
@@ -322,9 +318,9 @@ func (r *RegisterChtxconf0Type) GetCarrieroutlv() bool {
 // SetCarrieroutlv reg_carrier_out_lv_ch0.
 func (r *RegisterChtxconf0Type) SetCarrieroutlv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldCarrieroutlvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37ff78)|RegisterChtxconf0FieldCarrieroutlvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldCarrieroutlvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37ff78)&^RegisterChtxconf0FieldCarrieroutlvMask)
 	}
 }
 
@@ -334,12 +330,10 @@ const (
 )
 
 // SetAfiforst reg_afifo_rst_ch0.
-func (r *RegisterChtxconf0Type) SetAfiforst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldAfiforstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldAfiforstMask)
-	}
+//
+// SetAfiforst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxconf0Type) SetAfiforst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff78)|RegisterChtxconf0FieldAfiforstMask)
 }
 
 const (
@@ -348,12 +342,10 @@ const (
 )
 
 // SetConfupdate reg_reg_conf_update_ch0.
-func (r *RegisterChtxconf0Type) SetConfupdate(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxconf0FieldConfupdateMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxconf0FieldConfupdateMask)
-	}
+//
+// SetConfupdate sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxconf0Type) SetConfupdate() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77ff78)|RegisterChtxconf0FieldConfupdateMask)
 }
 
 // RegisterChrxconf0Type RMT_CH2CONF0_REG.
@@ -476,14 +468,18 @@ func (r *RegisterChrxconf1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterChrxconf1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterChrxconf1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)&^mask)
 }
 
 func (r *RegisterChrxconf1Type) HasBits(mask uint32) bool {
@@ -504,9 +500,9 @@ func (r *RegisterChrxconf1Type) GetRxen() bool {
 // SetRxen reg_rx_en_ch2.
 func (r *RegisterChrxconf1Type) SetRxen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldRxenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff0)|RegisterChrxconf1FieldRxenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldRxenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff0)&^RegisterChrxconf1FieldRxenMask)
 	}
 }
 
@@ -516,12 +512,10 @@ const (
 )
 
 // SetMemwrrst reg_mem_wr_rst_ch2.
-func (r *RegisterChrxconf1Type) SetMemwrrst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldMemwrrstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldMemwrrstMask)
-	}
+//
+// SetMemwrrst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChrxconf1Type) SetMemwrrst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)|RegisterChrxconf1FieldMemwrrstMask)
 }
 
 const (
@@ -530,12 +524,10 @@ const (
 )
 
 // SetApbmemrst reg_apb_mem_rst_ch2.
-func (r *RegisterChrxconf1Type) SetApbmemrst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldApbmemrstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldApbmemrstMask)
-	}
+//
+// SetApbmemrst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChrxconf1Type) SetApbmemrst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)|RegisterChrxconf1FieldApbmemrstMask)
 }
 
 const (
@@ -549,12 +541,10 @@ func (r *RegisterChrxconf1Type) GetMemowner() bool {
 }
 
 // SetMemowner reg_mem_owner_ch2.
-func (r *RegisterChrxconf1Type) SetMemowner(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldMemownerMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldMemownerMask)
-	}
+//
+// SetMemowner sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChrxconf1Type) SetMemowner() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)|RegisterChrxconf1FieldMemownerMask)
 }
 
 const (
@@ -570,9 +560,9 @@ func (r *RegisterChrxconf1Type) GetRxfilteren() bool {
 // SetRxfilteren reg_rx_filter_en_ch2.
 func (r *RegisterChrxconf1Type) SetRxfilteren(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldRxfilterenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1)|RegisterChrxconf1FieldRxfilterenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldRxfilterenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fe1)&^RegisterChrxconf1FieldRxfilterenMask)
 	}
 }
 
@@ -588,7 +578,7 @@ func (r *RegisterChrxconf1Type) GetRxfilterthres() uint8 {
 
 // SetRxfilterthres reg_rx_filter_thres_ch2.
 func (r *RegisterChrxconf1Type) SetRxfilterthres(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldRxfilterthresMask)|(uint32(value)<<RegisterChrxconf1FieldRxfilterthresShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x2011)|(uint32(value)<<RegisterChrxconf1FieldRxfilterthresShift))
 }
 
 const (
@@ -604,9 +594,9 @@ func (r *RegisterChrxconf1Type) GetMemrxwrapen() bool {
 // SetMemrxwrapen reg_mem_rx_wrap_en_ch2.
 func (r *RegisterChrxconf1Type) SetMemrxwrapen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldMemrxwrapenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff1)|RegisterChrxconf1FieldMemrxwrapenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldMemrxwrapenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff1)&^RegisterChrxconf1FieldMemrxwrapenMask)
 	}
 }
 
@@ -616,12 +606,10 @@ const (
 )
 
 // SetAfiforst reg_afifo_rst_ch2.
-func (r *RegisterChrxconf1Type) SetAfiforst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldAfiforstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldAfiforstMask)
-	}
+//
+// SetAfiforst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChrxconf1Type) SetAfiforst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)|RegisterChrxconf1FieldAfiforstMask)
 }
 
 const (
@@ -630,12 +618,10 @@ const (
 )
 
 // SetConfupdate reg_conf_update_ch2.
-func (r *RegisterChrxconf1Type) SetConfupdate(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChrxconf1FieldConfupdateMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChrxconf1FieldConfupdateMask)
-	}
+//
+// SetConfupdate sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChrxconf1Type) SetConfupdate() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff1)|RegisterChrxconf1FieldConfupdateMask)
 }
 
 // RegisterChtxstatusType RMT_CH%sSTATUS_REG.
@@ -1481,14 +1467,18 @@ func (r *RegisterChtxlimType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterChtxlimType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterChtxlimType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfffff)&^mask)
 }
 
 func (r *RegisterChtxlimType) HasBits(mask uint32) bool {
@@ -1508,7 +1498,7 @@ func (r *RegisterChtxlimType) GetTxlim() uint16 {
 
 // SetTxlim reg_rmt_tx_lim_ch0.
 func (r *RegisterChtxlimType) SetTxlim(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterChtxlimFieldTxlimMask)|(uint32(value)<<RegisterChtxlimFieldTxlimShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffe00)|(uint32(value)<<RegisterChtxlimFieldTxlimShift))
 }
 
 const (
@@ -1523,7 +1513,7 @@ func (r *RegisterChtxlimType) GetTxloopnum() uint16 {
 
 // SetTxloopnum reg_rmt_tx_loop_num_ch0.
 func (r *RegisterChtxlimType) SetTxloopnum(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterChtxlimFieldTxloopnumMask)|(uint32(value)<<RegisterChtxlimFieldTxloopnumShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x801ff)|(uint32(value)<<RegisterChtxlimFieldTxloopnumShift))
 }
 
 const (
@@ -1539,9 +1529,9 @@ func (r *RegisterChtxlimType) GetTxloopcnten() bool {
 // SetTxloopcnten reg_rmt_tx_loop_cnt_en_ch0.
 func (r *RegisterChtxlimType) SetTxloopcnten(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxlimFieldTxloopcntenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ffff)|RegisterChtxlimFieldTxloopcntenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxlimFieldTxloopcntenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ffff)&^RegisterChtxlimFieldTxloopcntenMask)
 	}
 }
 
@@ -1551,12 +1541,10 @@ const (
 )
 
 // SetLoopcountreset reg_loop_count_reset_ch0.
-func (r *RegisterChtxlimType) SetLoopcountreset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterChtxlimFieldLoopcountresetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterChtxlimFieldLoopcountresetMask)
-	}
+//
+// SetLoopcountreset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterChtxlimType) SetLoopcountreset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfffff)|RegisterChtxlimFieldLoopcountresetMask)
 }
 
 // RegisterChrxlimType RMT_CH2_RX_LIM_REG.
@@ -1894,14 +1882,18 @@ func (r *RegisterRefcntrstType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterRefcntrstType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterRefcntrstType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterRefcntrstType) HasBits(mask uint32) bool {
@@ -1915,12 +1907,10 @@ const (
 )
 
 // SetCh0 reg_ref_cnt_rst_ch0.
-func (r *RegisterRefcntrstType) SetCh0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRefcntrstFieldCh0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRefcntrstFieldCh0Mask)
-	}
+//
+// SetCh0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRefcntrstType) SetCh0() {
+	volatile.StoreUint32((*uint32)(r), RegisterRefcntrstFieldCh0Mask)
 }
 
 const (
@@ -1929,12 +1919,10 @@ const (
 )
 
 // SetCh1 reg_ref_cnt_rst_ch1.
-func (r *RegisterRefcntrstType) SetCh1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRefcntrstFieldCh1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRefcntrstFieldCh1Mask)
-	}
+//
+// SetCh1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRefcntrstType) SetCh1() {
+	volatile.StoreUint32((*uint32)(r), RegisterRefcntrstFieldCh1Mask)
 }
 
 const (
@@ -1943,12 +1931,10 @@ const (
 )
 
 // SetCh2 reg_ref_cnt_rst_ch2.
-func (r *RegisterRefcntrstType) SetCh2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRefcntrstFieldCh2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRefcntrstFieldCh2Mask)
-	}
+//
+// SetCh2 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRefcntrstType) SetCh2() {
+	volatile.StoreUint32((*uint32)(r), RegisterRefcntrstFieldCh2Mask)
 }
 
 const (
@@ -1957,12 +1943,10 @@ const (
 )
 
 // SetCh3 reg_ref_cnt_rst_ch3.
-func (r *RegisterRefcntrstType) SetCh3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRefcntrstFieldCh3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRefcntrstFieldCh3Mask)
-	}
+//
+// SetCh3 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRefcntrstType) SetCh3() {
+	volatile.StoreUint32((*uint32)(r), RegisterRefcntrstFieldCh3Mask)
 }
 
 // RegisterDateType RMT_DATE_REG.

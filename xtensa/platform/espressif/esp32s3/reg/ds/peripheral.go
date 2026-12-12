@@ -158,14 +158,18 @@ func (r *RegisterSetstartType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetstartType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetstartType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetstartType) HasBits(mask uint32) bool {
@@ -179,12 +183,10 @@ const (
 )
 
 // SetSetstart Write 1 to this register to active the DS peripheral
-func (r *RegisterSetstartType) SetSetstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetstartFieldSetstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetstartFieldSetstartMask)
-	}
+//
+// SetSetstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetstartType) SetSetstart() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetstartFieldSetstartMask)
 }
 
 // RegisterSetmeType Starts DS operation
@@ -198,14 +200,18 @@ func (r *RegisterSetmeType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetmeType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetmeType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetmeType) HasBits(mask uint32) bool {
@@ -219,12 +225,10 @@ const (
 )
 
 // SetSetme Write 1 to this register to start DS operation.
-func (r *RegisterSetmeType) SetSetme(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetmeFieldSetmeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetmeFieldSetmeMask)
-	}
+//
+// SetSetme sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetmeType) SetSetme() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetmeFieldSetmeMask)
 }
 
 // RegisterSetfinishType Ends DS operation
@@ -238,14 +242,18 @@ func (r *RegisterSetfinishType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetfinishType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetfinishType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetfinishType) HasBits(mask uint32) bool {
@@ -259,12 +267,10 @@ const (
 )
 
 // SetSetfinish Write 1 to this register to end DS operation.
-func (r *RegisterSetfinishType) SetSetfinish(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetfinishFieldSetfinishMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetfinishFieldSetfinishMask)
-	}
+//
+// SetSetfinish sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetfinishType) SetSetfinish() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetfinishFieldSetfinishMask)
 }
 
 // RegisterQuerybusyType Status of the DS perihperal

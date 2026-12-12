@@ -103,8 +103,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 0 Control and Status">,
     Register<"CH0_AL1_CTRL", 0x10, 32, [
@@ -240,8 +240,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 1 Control and Status">,
     Register<"CH1_AL1_CTRL", 0x50, 32, [
@@ -377,8 +377,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 2 Control and Status">,
     Register<"CH2_AL1_CTRL", 0x90, 32, [
@@ -514,8 +514,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 3 Control and Status">,
     Register<"CH3_AL1_CTRL", 0xd0, 32, [
@@ -651,8 +651,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 4 Control and Status">,
     Register<"CH4_AL1_CTRL", 0x110, 32, [
@@ -788,8 +788,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 5 Control and Status">,
     Register<"CH5_AL1_CTRL", 0x150, 32, [
@@ -925,8 +925,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 6 Control and Status">,
     Register<"CH6_AL1_CTRL", 0x190, 32, [
@@ -1062,8 +1062,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 7 Control and Status">,
     Register<"CH7_AL1_CTRL", 0x1d0, 32, [
@@ -1199,8 +1199,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 8 Control and Status">,
     Register<"CH8_AL1_CTRL", 0x210, 32, [
@@ -1336,8 +1336,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 9 Control and Status">,
     Register<"CH9_AL1_CTRL", 0x250, 32, [
@@ -1473,8 +1473,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 10 Control and Status">,
     Register<"CH10_AL1_CTRL", 0x290, 32, [
@@ -1610,8 +1610,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 11 Control and Status">,
     Register<"CH11_AL1_CTRL", 0x2d0, 32, [
@@ -1747,8 +1747,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 12 Control and Status">,
     Register<"CH12_AL1_CTRL", 0x310, 32, [
@@ -1884,8 +1884,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 13 Control and Status">,
     Register<"CH13_AL1_CTRL", 0x350, 32, [
@@ -2021,8 +2021,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 14 Control and Status">,
     Register<"CH14_AL1_CTRL", 0x390, 32, [
@@ -2158,8 +2158,8 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"BSWAP", 24, 1, ReadWrite, "Apply byte-swap transformation to DMA data. For byte data, this has no effect. For halfword data, the two bytes of each halfword are swapped. For word data, the four bytes of each word are swapped to reverse order.">,
       Field<"SNIFF_EN", 25, 1, ReadWrite, "If 1, this channel's data transfers are visible to the sniff hardware, and each transfer will advance the state of the checksum. This only applies if the sniff hardware is enabled, and has this channel selected. This allows checksum to be enabled or disabled on a per-control- block basis.">,
       Field<"BUSY", 26, 1, Read, "This flag goes high when the channel starts a new transfer sequence, and low when the last transfer of that sequence completes. Clearing EN while BUSY is high pauses the channel, and BUSY will stay high while paused. To terminate a sequence early (and clear the BUSY flag), see CHAN_ABORT.">,
-      Field<"WRITE_ERROR", 29, 1, ReadWrite, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
-      Field<"READ_ERROR", 30, 1, ReadWrite, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
+      Field<"WRITE_ERROR", 29, 1, ReadWriteOneToClear, "If 1, the channel received a write bus error. Write one to clear. WRITE_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 5 transfers later)">,
+      Field<"READ_ERROR", 30, 1, ReadWriteOneToClear, "If 1, the channel received a read bus error. Write one to clear. READ_ADDR shows the approximate address where the bus error was encountered (will not be earlier, or more than 3 transfers later)">,
       Field<"AHB_ERROR", 31, 1, Read, "Logical OR of the READ_ERROR and WRITE_ERROR flags. The channel halts when it encounters any bus error, and always raises its channel IRQ flag.">,
     ], "DMA Channel 15 Control and Status">,
     Register<"CH15_AL1_CTRL", 0x3d0, 32, [
@@ -2199,7 +2199,7 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"CH15_AL3_READ_ADDR_TRIG", 0, 32, ReadWrite>,
     ], "Alias for channel 15 READ_ADDR register This is a trigger register (0xc). Writing a nonzero value will reload the channel counter and start the channel.">,
     Register<"INTR", 0x400, 32, [
-      Field<"INTR", 0, 16, ReadWrite, "Raw interrupt status for DMA Channels 0..15. Bit n corresponds to channel n. Ignores any masking or forcing. Channel interrupts can be cleared by writing a bit mask to INTR or INTS0/1/2/3. Channel interrupts can be routed to either of four system-level IRQs based on INTE0, INTE1, INTE2 and INTE3. The multiple system-level interrupts might be used to allow NVIC IRQ preemption for more time-critical channels, to spread IRQ load across different cores, or to target IRQs to different security domains. It is also valid to ignore the multiple IRQs, and just use INTE0/INTS0/IRQ 0. If this register is accessed at a security/privilege level less than that of a given channel (as defined by that channel's SECCFG_CHx register), then that channel's interrupt status will read as 0, ignore writes.">,
+      Field<"INTR", 0, 16, ReadWriteOneToClear, "Raw interrupt status for DMA Channels 0..15. Bit n corresponds to channel n. Ignores any masking or forcing. Channel interrupts can be cleared by writing a bit mask to INTR or INTS0/1/2/3. Channel interrupts can be routed to either of four system-level IRQs based on INTE0, INTE1, INTE2 and INTE3. The multiple system-level interrupts might be used to allow NVIC IRQ preemption for more time-critical channels, to spread IRQ load across different cores, or to target IRQs to different security domains. It is also valid to ignore the multiple IRQs, and just use INTE0/INTS0/IRQ 0. If this register is accessed at a security/privilege level less than that of a given channel (as defined by that channel's SECCFG_CHx register), then that channel's interrupt status will read as 0, ignore writes.">,
     ], "Interrupt Status (raw)">,
     Register<"INTE0", 0x404, 32, [
       Field<"INTE0", 0, 16, ReadWrite, "Set bit n to pass interrupts from channel n to DMA IRQ 0. Note this bit has no effect if the channel security/privilege level, defined by SECCFG_CHx, is greater than the IRQ security/privilege defined by SECCFG_IRQ0.">,
@@ -2208,7 +2208,7 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"INTF0", 0, 16, ReadWrite, "Write 1s to force the corresponding bits in INTS0. The interrupt remains asserted until INTF0 is cleared.">,
     ], "Force Interrupts">,
     Register<"INTS0", 0x40c, 32, [
-      Field<"INTS0", 0, 16, ReadWrite, "Indicates active channel interrupt requests which are currently causing IRQ 0 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ0) read as 0 in this register, and ignore writes.">,
+      Field<"INTS0", 0, 16, ReadWriteOneToClear, "Indicates active channel interrupt requests which are currently causing IRQ 0 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ0) read as 0 in this register, and ignore writes.">,
     ], "Interrupt Status for IRQ 0">,
     Register<"INTE1", 0x414, 32, [
       Field<"INTE1", 0, 16, ReadWrite, "Set bit n to pass interrupts from channel n to DMA IRQ 1. Note this bit has no effect if the channel security/privilege level, defined by SECCFG_CHx, is greater than the IRQ security/privilege defined by SECCFG_IRQ1.">,
@@ -2217,7 +2217,7 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"INTF1", 0, 16, ReadWrite, "Write 1s to force the corresponding bits in INTS1. The interrupt remains asserted until INTF1 is cleared.">,
     ], "Force Interrupts">,
     Register<"INTS1", 0x41c, 32, [
-      Field<"INTS1", 0, 16, ReadWrite, "Indicates active channel interrupt requests which are currently causing IRQ 1 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ1) read as 0 in this register, and ignore writes.">,
+      Field<"INTS1", 0, 16, ReadWriteOneToClear, "Indicates active channel interrupt requests which are currently causing IRQ 1 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ1) read as 0 in this register, and ignore writes.">,
     ], "Interrupt Status for IRQ 1">,
     Register<"INTE2", 0x424, 32, [
       Field<"INTE2", 0, 16, ReadWrite, "Set bit n to pass interrupts from channel n to DMA IRQ 2. Note this bit has no effect if the channel security/privilege level, defined by SECCFG_CHx, is greater than the IRQ security/privilege defined by SECCFG_IRQ2.">,
@@ -2226,7 +2226,7 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"INTF2", 0, 16, ReadWrite, "Write 1s to force the corresponding bits in INTS2. The interrupt remains asserted until INTF2 is cleared.">,
     ], "Force Interrupts">,
     Register<"INTS2", 0x42c, 32, [
-      Field<"INTS2", 0, 16, ReadWrite, "Indicates active channel interrupt requests which are currently causing IRQ 2 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ2) read as 0 in this register, and ignore writes.">,
+      Field<"INTS2", 0, 16, ReadWriteOneToClear, "Indicates active channel interrupt requests which are currently causing IRQ 2 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ2) read as 0 in this register, and ignore writes.">,
     ], "Interrupt Status for IRQ 2">,
     Register<"INTE3", 0x434, 32, [
       Field<"INTE3", 0, 16, ReadWrite, "Set bit n to pass interrupts from channel n to DMA IRQ 3. Note this bit has no effect if the channel security/privilege level, defined by SECCFG_CHx, is greater than the IRQ security/privilege defined by SECCFG_IRQ3.">,
@@ -2235,7 +2235,7 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"INTF3", 0, 16, ReadWrite, "Write 1s to force the corresponding bits in INTS3. The interrupt remains asserted until INTF3 is cleared.">,
     ], "Force Interrupts">,
     Register<"INTS3", 0x43c, 32, [
-      Field<"INTS3", 0, 16, ReadWrite, "Indicates active channel interrupt requests which are currently causing IRQ 3 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ3) read as 0 in this register, and ignore writes.">,
+      Field<"INTS3", 0, 16, ReadWriteOneToClear, "Indicates active channel interrupt requests which are currently causing IRQ 3 to be asserted. Channel interrupts can be cleared by writing a bit mask here. Channels with a security/privilege (SECCFG_CHx) greater SECCFG_IRQ3) read as 0 in this register, and ignore writes.">,
     ], "Interrupt Status for IRQ 3">,
     Register<"TIMER0", 0x440, 32, [
       Field<"Y", 0, 16, ReadWrite, "Pacing Timer Divisor. Specifies the Y value for the (X/Y) fractional timer.">,
@@ -2254,7 +2254,7 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"X", 16, 16, ReadWrite, "Pacing Timer Dividend. Specifies the X value for the (X/Y) fractional timer.">,
     ], "Pacing (X/Y) fractional timer The pacing timer produces TREQ assertions at a rate set by ((X/Y) * sys_clk). This equation is evaluated every sys_clk cycles and therefore can only generate TREQs at a rate of 1 per sys_clk (i.e. permanent TREQ) or less.">,
     Register<"MULTI_CHAN_TRIGGER", 0x450, 32, [
-      Field<"MULTI_CHAN_TRIGGER", 0, 16, ReadWrite, "Each bit in this register corresponds to a DMA channel. Writing a 1 to the relevant bit is the same as writing to that channel's trigger register; the channel will start if it is currently enabled and not already busy.">,
+      Field<"MULTI_CHAN_TRIGGER", 0, 16, ReadWriteOneToClear, "Each bit in this register corresponds to a DMA channel. Writing a 1 to the relevant bit is the same as writing to that channel's trigger register; the channel will start if it is currently enabled and not already busy.">,
     ], "Trigger one or more channels simultaneously">,
     Register<"SNIFF_CTRL", 0x454, 32, [
       Field<"EN", 0, 1, ReadWrite, "Enable sniffer">,
@@ -2280,7 +2280,7 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"RAF_LVL", 16, 8, Read, "Current Read-Address-FIFO fill level">,
     ], "Debug RAF, WAF, TDF levels">,
     Register<"CHAN_ABORT", 0x464, 32, [
-      Field<"CHAN_ABORT", 0, 16, ReadWrite, "Each bit corresponds to a channel. Writing a 1 aborts whatever transfer sequence is in progress on that channel. The bit will remain high until any in-flight transfers have been flushed through the address and data FIFOs. After writing, this register must be polled until it returns all-zero. Until this point, it is unsafe to restart the channel.">,
+      Field<"CHAN_ABORT", 0, 16, ReadWriteOneToClear, "Each bit corresponds to a channel. Writing a 1 aborts whatever transfer sequence is in progress on that channel. The bit will remain high until any in-flight transfers have been flushed through the address and data FIFOs. After writing, this register must be polled until it returns all-zero. Until this point, it is unsafe to restart the channel.">,
     ], "Abort an in-progress transfer sequence on one or more channels">,
     Register<"N_CHANNELS", 0x468, 32, [
       Field<"N_CHANNELS", 0, 5, Read>,
@@ -2471,97 +2471,97 @@ def DMAPeripheral : PeripheralType<"DMA", "DMA with separate read and write mast
       Field<"ADDR", 5, 27, ReadWrite, "Limit address bits 31:5. Readable from any Privileged context, if and only if this region's S bit is clear, and MPU_CTRL_NS_HIDE_ADDR is clear. Otherwise readable only from a Secure, Privileged context.">,
     ], "Limit address register for MPU region 7. Writable only from a Secure, Privileged context, with the exception of the P bit.">,
     Register<"CH0_DBG_CTDREQ", 0x800, 32, [
-      Field<"CH0_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH0_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH0_DBG_TCR", 0x804, 32, [
       Field<"CH0_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH1_DBG_CTDREQ", 0x840, 32, [
-      Field<"CH1_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH1_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH1_DBG_TCR", 0x844, 32, [
       Field<"CH1_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH2_DBG_CTDREQ", 0x880, 32, [
-      Field<"CH2_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH2_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH2_DBG_TCR", 0x884, 32, [
       Field<"CH2_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH3_DBG_CTDREQ", 0x8c0, 32, [
-      Field<"CH3_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH3_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH3_DBG_TCR", 0x8c4, 32, [
       Field<"CH3_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH4_DBG_CTDREQ", 0x900, 32, [
-      Field<"CH4_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH4_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH4_DBG_TCR", 0x904, 32, [
       Field<"CH4_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH5_DBG_CTDREQ", 0x940, 32, [
-      Field<"CH5_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH5_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH5_DBG_TCR", 0x944, 32, [
       Field<"CH5_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH6_DBG_CTDREQ", 0x980, 32, [
-      Field<"CH6_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH6_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH6_DBG_TCR", 0x984, 32, [
       Field<"CH6_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH7_DBG_CTDREQ", 0x9c0, 32, [
-      Field<"CH7_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH7_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH7_DBG_TCR", 0x9c4, 32, [
       Field<"CH7_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH8_DBG_CTDREQ", 0xa00, 32, [
-      Field<"CH8_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH8_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH8_DBG_TCR", 0xa04, 32, [
       Field<"CH8_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH9_DBG_CTDREQ", 0xa40, 32, [
-      Field<"CH9_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH9_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH9_DBG_TCR", 0xa44, 32, [
       Field<"CH9_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH10_DBG_CTDREQ", 0xa80, 32, [
-      Field<"CH10_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH10_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH10_DBG_TCR", 0xa84, 32, [
       Field<"CH10_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH11_DBG_CTDREQ", 0xac0, 32, [
-      Field<"CH11_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH11_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH11_DBG_TCR", 0xac4, 32, [
       Field<"CH11_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH12_DBG_CTDREQ", 0xb00, 32, [
-      Field<"CH12_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH12_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH12_DBG_TCR", 0xb04, 32, [
       Field<"CH12_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH13_DBG_CTDREQ", 0xb40, 32, [
-      Field<"CH13_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH13_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH13_DBG_TCR", 0xb44, 32, [
       Field<"CH13_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH14_DBG_CTDREQ", 0xb80, 32, [
-      Field<"CH14_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH14_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH14_DBG_TCR", 0xb84, 32, [
       Field<"CH14_DBG_TCR", 0, 32, Read>,
     ], "Read to get channel TRANS_COUNT reload value, i.e. the length of the next transfer">,
     Register<"CH15_DBG_CTDREQ", 0xbc0, 32, [
-      Field<"CH15_DBG_CTDREQ", 0, 6, ReadWrite>,
+      Field<"CH15_DBG_CTDREQ", 0, 6, ReadWriteOneToClear>,
     ], "Read: get channel DREQ counter (i.e. how many accesses the DMA expects it can perform on the peripheral without overflow/underflow. Write any value: clears the counter, and cause channel to re-initiate DREQ handshake.">,
     Register<"CH15_DBG_TCR", 0xbc4, 32, [
       Field<"CH15_DBG_TCR", 0, 32, Read>,

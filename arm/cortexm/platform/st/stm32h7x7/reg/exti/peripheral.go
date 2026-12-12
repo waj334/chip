@@ -957,14 +957,18 @@ func (r *RegisterSwier1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSwier1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSwier1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSwier1Type) HasBits(mask uint32) bool {
@@ -983,12 +987,10 @@ func (r *RegisterSwier1Type) GetSwier0() bool {
 }
 
 // SetSwier0 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier0Mask)
-	}
+//
+// SetSwier0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier0() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier0Mask)
 }
 
 const (
@@ -1002,12 +1004,10 @@ func (r *RegisterSwier1Type) GetSwier1() bool {
 }
 
 // SetSwier1 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier1Mask)
-	}
+//
+// SetSwier1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier1() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier1Mask)
 }
 
 const (
@@ -1021,12 +1021,10 @@ func (r *RegisterSwier1Type) GetSwier2() bool {
 }
 
 // SetSwier2 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier2Mask)
-	}
+//
+// SetSwier2 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier2() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier2Mask)
 }
 
 const (
@@ -1040,12 +1038,10 @@ func (r *RegisterSwier1Type) GetSwier3() bool {
 }
 
 // SetSwier3 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier3Mask)
-	}
+//
+// SetSwier3 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier3() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier3Mask)
 }
 
 const (
@@ -1059,12 +1055,10 @@ func (r *RegisterSwier1Type) GetSwier4() bool {
 }
 
 // SetSwier4 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier4Mask)
-	}
+//
+// SetSwier4 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier4() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier4Mask)
 }
 
 const (
@@ -1078,12 +1072,10 @@ func (r *RegisterSwier1Type) GetSwier5() bool {
 }
 
 // SetSwier5 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier5Mask)
-	}
+//
+// SetSwier5 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier5() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier5Mask)
 }
 
 const (
@@ -1097,12 +1089,10 @@ func (r *RegisterSwier1Type) GetSwier6() bool {
 }
 
 // SetSwier6 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier6Mask)
-	}
+//
+// SetSwier6 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier6() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier6Mask)
 }
 
 const (
@@ -1116,12 +1106,10 @@ func (r *RegisterSwier1Type) GetSwier7() bool {
 }
 
 // SetSwier7 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier7Mask)
-	}
+//
+// SetSwier7 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier7() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier7Mask)
 }
 
 const (
@@ -1135,12 +1123,10 @@ func (r *RegisterSwier1Type) GetSwier8() bool {
 }
 
 // SetSwier8 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier8Mask)
-	}
+//
+// SetSwier8 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier8() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier8Mask)
 }
 
 const (
@@ -1154,12 +1140,10 @@ func (r *RegisterSwier1Type) GetSwier9() bool {
 }
 
 // SetSwier9 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier9(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier9Mask)
-	}
+//
+// SetSwier9 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier9() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier9Mask)
 }
 
 const (
@@ -1173,12 +1157,10 @@ func (r *RegisterSwier1Type) GetSwier10() bool {
 }
 
 // SetSwier10 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier10(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier10Mask)
-	}
+//
+// SetSwier10 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier10() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier10Mask)
 }
 
 const (
@@ -1192,12 +1174,10 @@ func (r *RegisterSwier1Type) GetSwier11() bool {
 }
 
 // SetSwier11 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier11(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier11Mask)
-	}
+//
+// SetSwier11 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier11() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier11Mask)
 }
 
 const (
@@ -1211,12 +1191,10 @@ func (r *RegisterSwier1Type) GetSwier12() bool {
 }
 
 // SetSwier12 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier12(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier12Mask)
-	}
+//
+// SetSwier12 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier12() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier12Mask)
 }
 
 const (
@@ -1230,12 +1208,10 @@ func (r *RegisterSwier1Type) GetSwier13() bool {
 }
 
 // SetSwier13 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier13(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier13Mask)
-	}
+//
+// SetSwier13 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier13() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier13Mask)
 }
 
 const (
@@ -1249,12 +1225,10 @@ func (r *RegisterSwier1Type) GetSwier14() bool {
 }
 
 // SetSwier14 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier14(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier14Mask)
-	}
+//
+// SetSwier14 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier14() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier14Mask)
 }
 
 const (
@@ -1268,12 +1242,10 @@ func (r *RegisterSwier1Type) GetSwier15() bool {
 }
 
 // SetSwier15 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier15(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier15Mask)
-	}
+//
+// SetSwier15 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier15() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier15Mask)
 }
 
 const (
@@ -1287,12 +1259,10 @@ func (r *RegisterSwier1Type) GetSwier16() bool {
 }
 
 // SetSwier16 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier16(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier16Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier16Mask)
-	}
+//
+// SetSwier16 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier16() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier16Mask)
 }
 
 const (
@@ -1306,12 +1276,10 @@ func (r *RegisterSwier1Type) GetSwier17() bool {
 }
 
 // SetSwier17 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier17(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier17Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier17Mask)
-	}
+//
+// SetSwier17 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier17() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier17Mask)
 }
 
 const (
@@ -1325,12 +1293,10 @@ func (r *RegisterSwier1Type) GetSwier18() bool {
 }
 
 // SetSwier18 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier18(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier18Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier18Mask)
-	}
+//
+// SetSwier18 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier18() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier18Mask)
 }
 
 const (
@@ -1344,12 +1310,10 @@ func (r *RegisterSwier1Type) GetSwier19() bool {
 }
 
 // SetSwier19 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier19(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier19Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier19Mask)
-	}
+//
+// SetSwier19 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier19() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier19Mask)
 }
 
 const (
@@ -1363,12 +1327,10 @@ func (r *RegisterSwier1Type) GetSwier20() bool {
 }
 
 // SetSwier20 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier20(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier20Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier20Mask)
-	}
+//
+// SetSwier20 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier20() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier20Mask)
 }
 
 const (
@@ -1382,12 +1344,10 @@ func (r *RegisterSwier1Type) GetSwier21() bool {
 }
 
 // SetSwier21 Rising trigger event configuration bit of Configurable Event input
-func (r *RegisterSwier1Type) SetSwier21(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier1FieldSwier21Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier1FieldSwier21Mask)
-	}
+//
+// SetSwier21 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier1Type) SetSwier21() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier1FieldSwier21Mask)
 }
 
 // RegisterD3pmr1Type EXTI D3 pending mask register
@@ -2287,14 +2247,18 @@ func (r *RegisterSwier2Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSwier2Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSwier2Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSwier2Type) HasBits(mask uint32) bool {
@@ -2313,12 +2277,10 @@ func (r *RegisterSwier2Type) GetSwier49() bool {
 }
 
 // SetSwier49 Software interrupt on line x+32
-func (r *RegisterSwier2Type) SetSwier49(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier2FieldSwier49Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier2FieldSwier49Mask)
-	}
+//
+// SetSwier49 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier2Type) SetSwier49() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier2FieldSwier49Mask)
 }
 
 const (
@@ -2332,12 +2294,10 @@ func (r *RegisterSwier2Type) GetSwier51() bool {
 }
 
 // SetSwier51 Software interrupt on line x+32
-func (r *RegisterSwier2Type) SetSwier51(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier2FieldSwier51Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier2FieldSwier51Mask)
-	}
+//
+// SetSwier51 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier2Type) SetSwier51() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier2FieldSwier51Mask)
 }
 
 // RegisterD3pmr2Type EXTI D3 pending mask register
@@ -2939,14 +2899,18 @@ func (r *RegisterSwier3Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSwier3Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSwier3Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSwier3Type) HasBits(mask uint32) bool {
@@ -2965,12 +2929,10 @@ func (r *RegisterSwier3Type) GetSwier82() bool {
 }
 
 // SetSwier82 Software interrupt on line x+64
-func (r *RegisterSwier3Type) SetSwier82(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier3FieldSwier82Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier3FieldSwier82Mask)
-	}
+//
+// SetSwier82 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier3Type) SetSwier82() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier3FieldSwier82Mask)
 }
 
 const (
@@ -2984,12 +2946,10 @@ func (r *RegisterSwier3Type) GetSwier84() bool {
 }
 
 // SetSwier84 Software interrupt on line x+64
-func (r *RegisterSwier3Type) SetSwier84(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier3FieldSwier84Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier3FieldSwier84Mask)
-	}
+//
+// SetSwier84 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier3Type) SetSwier84() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier3FieldSwier84Mask)
 }
 
 const (
@@ -3003,12 +2963,10 @@ func (r *RegisterSwier3Type) GetSwier85() bool {
 }
 
 // SetSwier85 Software interrupt on line x+64
-func (r *RegisterSwier3Type) SetSwier85(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier3FieldSwier85Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier3FieldSwier85Mask)
-	}
+//
+// SetSwier85 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier3Type) SetSwier85() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier3FieldSwier85Mask)
 }
 
 const (
@@ -3022,12 +2980,10 @@ func (r *RegisterSwier3Type) GetSwier86() bool {
 }
 
 // SetSwier86 Software interrupt on line x+64
-func (r *RegisterSwier3Type) SetSwier86(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSwier3FieldSwier86Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSwier3FieldSwier86Mask)
-	}
+//
+// SetSwier86 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSwier3Type) SetSwier86() {
+	volatile.StoreUint32((*uint32)(r), RegisterSwier3FieldSwier86Mask)
 }
 
 // RegisterD3pmr3Type EXTI D3 pending mask register
@@ -4395,14 +4351,18 @@ func (r *RegisterCpupr1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCpupr1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCpupr1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCpupr1Type) HasBits(mask uint32) bool {
@@ -4420,13 +4380,11 @@ func (r *RegisterCpupr1Type) GetPr0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr0Mask) != 0
 }
 
-// SetPr0 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr0Mask)
-	}
+// ClearPr0 CPU Event mask on Event input x
+//
+// ClearPr0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr0() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr0Mask)
 }
 
 const (
@@ -4439,13 +4397,11 @@ func (r *RegisterCpupr1Type) GetPr1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr1Mask) != 0
 }
 
-// SetPr1 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr1Mask)
-	}
+// ClearPr1 CPU Event mask on Event input x
+//
+// ClearPr1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr1() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr1Mask)
 }
 
 const (
@@ -4458,13 +4414,11 @@ func (r *RegisterCpupr1Type) GetPr2() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr2Mask) != 0
 }
 
-// SetPr2 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr2Mask)
-	}
+// ClearPr2 CPU Event mask on Event input x
+//
+// ClearPr2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr2() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr2Mask)
 }
 
 const (
@@ -4477,13 +4431,11 @@ func (r *RegisterCpupr1Type) GetPr3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr3Mask) != 0
 }
 
-// SetPr3 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr3Mask)
-	}
+// ClearPr3 CPU Event mask on Event input x
+//
+// ClearPr3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr3() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr3Mask)
 }
 
 const (
@@ -4496,13 +4448,11 @@ func (r *RegisterCpupr1Type) GetPr4() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr4Mask) != 0
 }
 
-// SetPr4 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr4Mask)
-	}
+// ClearPr4 CPU Event mask on Event input x
+//
+// ClearPr4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr4() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr4Mask)
 }
 
 const (
@@ -4515,13 +4465,11 @@ func (r *RegisterCpupr1Type) GetPr5() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr5Mask) != 0
 }
 
-// SetPr5 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr5Mask)
-	}
+// ClearPr5 CPU Event mask on Event input x
+//
+// ClearPr5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr5() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr5Mask)
 }
 
 const (
@@ -4534,13 +4482,11 @@ func (r *RegisterCpupr1Type) GetPr6() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr6Mask) != 0
 }
 
-// SetPr6 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr6Mask)
-	}
+// ClearPr6 CPU Event mask on Event input x
+//
+// ClearPr6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr6() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr6Mask)
 }
 
 const (
@@ -4553,13 +4499,11 @@ func (r *RegisterCpupr1Type) GetPr7() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr7Mask) != 0
 }
 
-// SetPr7 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr7Mask)
-	}
+// ClearPr7 CPU Event mask on Event input x
+//
+// ClearPr7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr7() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr7Mask)
 }
 
 const (
@@ -4572,13 +4516,11 @@ func (r *RegisterCpupr1Type) GetPr8() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr8Mask) != 0
 }
 
-// SetPr8 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr8Mask)
-	}
+// ClearPr8 CPU Event mask on Event input x
+//
+// ClearPr8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr8() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr8Mask)
 }
 
 const (
@@ -4591,13 +4533,11 @@ func (r *RegisterCpupr1Type) GetPr9() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr9Mask) != 0
 }
 
-// SetPr9 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr9(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr9Mask)
-	}
+// ClearPr9 CPU Event mask on Event input x
+//
+// ClearPr9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr9() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr9Mask)
 }
 
 const (
@@ -4610,13 +4550,11 @@ func (r *RegisterCpupr1Type) GetPr10() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr10Mask) != 0
 }
 
-// SetPr10 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr10(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr10Mask)
-	}
+// ClearPr10 CPU Event mask on Event input x
+//
+// ClearPr10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr10() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr10Mask)
 }
 
 const (
@@ -4629,13 +4567,11 @@ func (r *RegisterCpupr1Type) GetPr11() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr11Mask) != 0
 }
 
-// SetPr11 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr11(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr11Mask)
-	}
+// ClearPr11 CPU Event mask on Event input x
+//
+// ClearPr11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr11() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr11Mask)
 }
 
 const (
@@ -4648,13 +4584,11 @@ func (r *RegisterCpupr1Type) GetPr12() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr12Mask) != 0
 }
 
-// SetPr12 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr12(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr12Mask)
-	}
+// ClearPr12 CPU Event mask on Event input x
+//
+// ClearPr12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr12() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr12Mask)
 }
 
 const (
@@ -4667,13 +4601,11 @@ func (r *RegisterCpupr1Type) GetPr13() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr13Mask) != 0
 }
 
-// SetPr13 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr13(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr13Mask)
-	}
+// ClearPr13 CPU Event mask on Event input x
+//
+// ClearPr13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr13() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr13Mask)
 }
 
 const (
@@ -4686,13 +4618,11 @@ func (r *RegisterCpupr1Type) GetPr14() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr14Mask) != 0
 }
 
-// SetPr14 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr14(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr14Mask)
-	}
+// ClearPr14 CPU Event mask on Event input x
+//
+// ClearPr14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr14() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr14Mask)
 }
 
 const (
@@ -4705,13 +4635,11 @@ func (r *RegisterCpupr1Type) GetPr15() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr15Mask) != 0
 }
 
-// SetPr15 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr15(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr15Mask)
-	}
+// ClearPr15 CPU Event mask on Event input x
+//
+// ClearPr15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr15() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr15Mask)
 }
 
 const (
@@ -4724,13 +4652,11 @@ func (r *RegisterCpupr1Type) GetPr16() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr16Mask) != 0
 }
 
-// SetPr16 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr16(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr16Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr16Mask)
-	}
+// ClearPr16 CPU Event mask on Event input x
+//
+// ClearPr16 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr16() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr16Mask)
 }
 
 const (
@@ -4743,13 +4669,11 @@ func (r *RegisterCpupr1Type) GetPr17() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr17Mask) != 0
 }
 
-// SetPr17 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr17(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr17Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr17Mask)
-	}
+// ClearPr17 CPU Event mask on Event input x
+//
+// ClearPr17 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr17() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr17Mask)
 }
 
 const (
@@ -4762,13 +4686,11 @@ func (r *RegisterCpupr1Type) GetPr18() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr18Mask) != 0
 }
 
-// SetPr18 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr18(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr18Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr18Mask)
-	}
+// ClearPr18 CPU Event mask on Event input x
+//
+// ClearPr18 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr18() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr18Mask)
 }
 
 const (
@@ -4781,13 +4703,11 @@ func (r *RegisterCpupr1Type) GetPr19() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr19Mask) != 0
 }
 
-// SetPr19 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr19(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr19Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr19Mask)
-	}
+// ClearPr19 CPU Event mask on Event input x
+//
+// ClearPr19 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr19() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr19Mask)
 }
 
 const (
@@ -4800,13 +4720,11 @@ func (r *RegisterCpupr1Type) GetPr20() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr20Mask) != 0
 }
 
-// SetPr20 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr20(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr20Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr20Mask)
-	}
+// ClearPr20 CPU Event mask on Event input x
+//
+// ClearPr20 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr20() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr20Mask)
 }
 
 const (
@@ -4819,13 +4737,11 @@ func (r *RegisterCpupr1Type) GetPr21() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr1FieldPr21Mask) != 0
 }
 
-// SetPr21 CPU Event mask on Event input x
-func (r *RegisterCpupr1Type) SetPr21(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr1FieldPr21Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr1FieldPr21Mask)
-	}
+// ClearPr21 CPU Event mask on Event input x
+//
+// ClearPr21 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr1Type) ClearPr21() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr1FieldPr21Mask)
 }
 
 // RegisterCpuimr2Type EXTI interrupt mask register
@@ -6069,14 +5985,18 @@ func (r *RegisterCpupr2Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCpupr2Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCpupr2Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCpupr2Type) HasBits(mask uint32) bool {
@@ -6094,13 +6014,11 @@ func (r *RegisterCpupr2Type) GetPr49() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr2FieldPr49Mask) != 0
 }
 
-// SetPr49 Configurable event inputs x+32 Pending bit
-func (r *RegisterCpupr2Type) SetPr49(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr2FieldPr49Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr2FieldPr49Mask)
-	}
+// ClearPr49 Configurable event inputs x+32 Pending bit
+//
+// ClearPr49 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr2Type) ClearPr49() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr2FieldPr49Mask)
 }
 
 const (
@@ -6113,13 +6031,11 @@ func (r *RegisterCpupr2Type) GetPr51() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr2FieldPr51Mask) != 0
 }
 
-// SetPr51 Configurable event inputs x+32 Pending bit
-func (r *RegisterCpupr2Type) SetPr51(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr2FieldPr51Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr2FieldPr51Mask)
-	}
+// ClearPr51 Configurable event inputs x+32 Pending bit
+//
+// ClearPr51 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr2Type) ClearPr51() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr2FieldPr51Mask)
 }
 
 // RegisterCpuimr3Type EXTI interrupt mask register
@@ -7059,14 +6975,18 @@ func (r *RegisterCpupr3Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCpupr3Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCpupr3Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCpupr3Type) HasBits(mask uint32) bool {
@@ -7084,13 +7004,11 @@ func (r *RegisterCpupr3Type) GetPr82() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr3FieldPr82Mask) != 0
 }
 
-// SetPr82 Configurable event inputs x+64 Pending bit
-func (r *RegisterCpupr3Type) SetPr82(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr3FieldPr82Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr3FieldPr82Mask)
-	}
+// ClearPr82 Configurable event inputs x+64 Pending bit
+//
+// ClearPr82 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr3Type) ClearPr82() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr3FieldPr82Mask)
 }
 
 const (
@@ -7103,13 +7021,11 @@ func (r *RegisterCpupr3Type) GetPr84() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr3FieldPr84Mask) != 0
 }
 
-// SetPr84 Configurable event inputs x+64 Pending bit
-func (r *RegisterCpupr3Type) SetPr84(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr3FieldPr84Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr3FieldPr84Mask)
-	}
+// ClearPr84 Configurable event inputs x+64 Pending bit
+//
+// ClearPr84 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr3Type) ClearPr84() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr3FieldPr84Mask)
 }
 
 const (
@@ -7122,13 +7038,11 @@ func (r *RegisterCpupr3Type) GetPr85() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr3FieldPr85Mask) != 0
 }
 
-// SetPr85 Configurable event inputs x+64 Pending bit
-func (r *RegisterCpupr3Type) SetPr85(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr3FieldPr85Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr3FieldPr85Mask)
-	}
+// ClearPr85 Configurable event inputs x+64 Pending bit
+//
+// ClearPr85 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr3Type) ClearPr85() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr3FieldPr85Mask)
 }
 
 const (
@@ -7141,13 +7055,11 @@ func (r *RegisterCpupr3Type) GetPr86() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpupr3FieldPr86Mask) != 0
 }
 
-// SetPr86 Configurable event inputs x+64 Pending bit
-func (r *RegisterCpupr3Type) SetPr86(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpupr3FieldPr86Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpupr3FieldPr86Mask)
-	}
+// ClearPr86 Configurable event inputs x+64 Pending bit
+//
+// ClearPr86 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpupr3Type) ClearPr86() {
+	volatile.StoreUint32((*uint32)(r), RegisterCpupr3FieldPr86Mask)
 }
 
 // RegisterC2imr1Type EXTI CPU2 interrupt mask register
@@ -8429,14 +8341,18 @@ func (r *RegisterC2pr1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterC2pr1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterC2pr1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterC2pr1Type) HasBits(mask uint32) bool {
@@ -8454,13 +8370,11 @@ func (r *RegisterC2pr1Type) GetPr0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr0Mask) != 0
 }
 
-// SetPr0 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr0Mask)
-	}
+// ClearPr0 CPU Event mask on Event input x
+//
+// ClearPr0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr0() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr0Mask)
 }
 
 const (
@@ -8473,13 +8387,11 @@ func (r *RegisterC2pr1Type) GetPr1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr1Mask) != 0
 }
 
-// SetPr1 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr1Mask)
-	}
+// ClearPr1 CPU Event mask on Event input x
+//
+// ClearPr1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr1() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr1Mask)
 }
 
 const (
@@ -8492,13 +8404,11 @@ func (r *RegisterC2pr1Type) GetPr2() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr2Mask) != 0
 }
 
-// SetPr2 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr2Mask)
-	}
+// ClearPr2 CPU Event mask on Event input x
+//
+// ClearPr2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr2() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr2Mask)
 }
 
 const (
@@ -8511,13 +8421,11 @@ func (r *RegisterC2pr1Type) GetPr3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr3Mask) != 0
 }
 
-// SetPr3 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr3Mask)
-	}
+// ClearPr3 CPU Event mask on Event input x
+//
+// ClearPr3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr3() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr3Mask)
 }
 
 const (
@@ -8530,13 +8438,11 @@ func (r *RegisterC2pr1Type) GetPr4() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr4Mask) != 0
 }
 
-// SetPr4 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr4Mask)
-	}
+// ClearPr4 CPU Event mask on Event input x
+//
+// ClearPr4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr4() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr4Mask)
 }
 
 const (
@@ -8549,13 +8455,11 @@ func (r *RegisterC2pr1Type) GetPr5() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr5Mask) != 0
 }
 
-// SetPr5 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr5Mask)
-	}
+// ClearPr5 CPU Event mask on Event input x
+//
+// ClearPr5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr5() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr5Mask)
 }
 
 const (
@@ -8568,13 +8472,11 @@ func (r *RegisterC2pr1Type) GetPr6() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr6Mask) != 0
 }
 
-// SetPr6 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr6Mask)
-	}
+// ClearPr6 CPU Event mask on Event input x
+//
+// ClearPr6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr6() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr6Mask)
 }
 
 const (
@@ -8587,13 +8489,11 @@ func (r *RegisterC2pr1Type) GetPr7() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr7Mask) != 0
 }
 
-// SetPr7 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr7Mask)
-	}
+// ClearPr7 CPU Event mask on Event input x
+//
+// ClearPr7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr7() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr7Mask)
 }
 
 const (
@@ -8606,13 +8506,11 @@ func (r *RegisterC2pr1Type) GetPr8() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr8Mask) != 0
 }
 
-// SetPr8 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr8Mask)
-	}
+// ClearPr8 CPU Event mask on Event input x
+//
+// ClearPr8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr8() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr8Mask)
 }
 
 const (
@@ -8625,13 +8523,11 @@ func (r *RegisterC2pr1Type) GetPr9() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr9Mask) != 0
 }
 
-// SetPr9 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr9(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr9Mask)
-	}
+// ClearPr9 CPU Event mask on Event input x
+//
+// ClearPr9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr9() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr9Mask)
 }
 
 const (
@@ -8644,13 +8540,11 @@ func (r *RegisterC2pr1Type) GetPr10() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr10Mask) != 0
 }
 
-// SetPr10 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr10(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr10Mask)
-	}
+// ClearPr10 CPU Event mask on Event input x
+//
+// ClearPr10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr10() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr10Mask)
 }
 
 const (
@@ -8663,13 +8557,11 @@ func (r *RegisterC2pr1Type) GetPr11() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr11Mask) != 0
 }
 
-// SetPr11 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr11(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr11Mask)
-	}
+// ClearPr11 CPU Event mask on Event input x
+//
+// ClearPr11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr11() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr11Mask)
 }
 
 const (
@@ -8682,13 +8574,11 @@ func (r *RegisterC2pr1Type) GetPr12() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr12Mask) != 0
 }
 
-// SetPr12 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr12(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr12Mask)
-	}
+// ClearPr12 CPU Event mask on Event input x
+//
+// ClearPr12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr12() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr12Mask)
 }
 
 const (
@@ -8701,13 +8591,11 @@ func (r *RegisterC2pr1Type) GetPr13() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr13Mask) != 0
 }
 
-// SetPr13 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr13(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr13Mask)
-	}
+// ClearPr13 CPU Event mask on Event input x
+//
+// ClearPr13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr13() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr13Mask)
 }
 
 const (
@@ -8720,13 +8608,11 @@ func (r *RegisterC2pr1Type) GetPr14() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr14Mask) != 0
 }
 
-// SetPr14 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr14(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr14Mask)
-	}
+// ClearPr14 CPU Event mask on Event input x
+//
+// ClearPr14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr14() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr14Mask)
 }
 
 const (
@@ -8739,13 +8625,11 @@ func (r *RegisterC2pr1Type) GetPr15() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr15Mask) != 0
 }
 
-// SetPr15 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr15(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr15Mask)
-	}
+// ClearPr15 CPU Event mask on Event input x
+//
+// ClearPr15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr15() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr15Mask)
 }
 
 const (
@@ -8758,13 +8642,11 @@ func (r *RegisterC2pr1Type) GetPr16() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr16Mask) != 0
 }
 
-// SetPr16 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr16(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr16Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr16Mask)
-	}
+// ClearPr16 CPU Event mask on Event input x
+//
+// ClearPr16 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr16() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr16Mask)
 }
 
 const (
@@ -8777,13 +8659,11 @@ func (r *RegisterC2pr1Type) GetPr17() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr17Mask) != 0
 }
 
-// SetPr17 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr17(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr17Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr17Mask)
-	}
+// ClearPr17 CPU Event mask on Event input x
+//
+// ClearPr17 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr17() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr17Mask)
 }
 
 const (
@@ -8796,13 +8676,11 @@ func (r *RegisterC2pr1Type) GetPr18() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr18Mask) != 0
 }
 
-// SetPr18 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr18(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr18Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr18Mask)
-	}
+// ClearPr18 CPU Event mask on Event input x
+//
+// ClearPr18 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr18() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr18Mask)
 }
 
 const (
@@ -8815,13 +8693,11 @@ func (r *RegisterC2pr1Type) GetPr19() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr19Mask) != 0
 }
 
-// SetPr19 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr19(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr19Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr19Mask)
-	}
+// ClearPr19 CPU Event mask on Event input x
+//
+// ClearPr19 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr19() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr19Mask)
 }
 
 const (
@@ -8834,13 +8710,11 @@ func (r *RegisterC2pr1Type) GetPr20() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr20Mask) != 0
 }
 
-// SetPr20 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr20(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr20Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr20Mask)
-	}
+// ClearPr20 CPU Event mask on Event input x
+//
+// ClearPr20 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr20() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr20Mask)
 }
 
 const (
@@ -8853,13 +8727,11 @@ func (r *RegisterC2pr1Type) GetPr21() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr1FieldPr21Mask) != 0
 }
 
-// SetPr21 CPU Event mask on Event input x
-func (r *RegisterC2pr1Type) SetPr21(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr1FieldPr21Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr1FieldPr21Mask)
-	}
+// ClearPr21 CPU Event mask on Event input x
+//
+// ClearPr21 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr1Type) ClearPr21() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr1FieldPr21Mask)
 }
 
 // RegisterC2imr2Type EXTI CPU2 interrupt mask register
@@ -10103,14 +9975,18 @@ func (r *RegisterC2pr2Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterC2pr2Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterC2pr2Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterC2pr2Type) HasBits(mask uint32) bool {
@@ -10128,13 +10004,11 @@ func (r *RegisterC2pr2Type) GetPr49() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr2FieldPr49Mask) != 0
 }
 
-// SetPr49 Configurable event inputs x+32 Pending bit
-func (r *RegisterC2pr2Type) SetPr49(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr2FieldPr49Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr2FieldPr49Mask)
-	}
+// ClearPr49 Configurable event inputs x+32 Pending bit
+//
+// ClearPr49 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr2Type) ClearPr49() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr2FieldPr49Mask)
 }
 
 const (
@@ -10147,13 +10021,11 @@ func (r *RegisterC2pr2Type) GetPr51() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr2FieldPr51Mask) != 0
 }
 
-// SetPr51 Configurable event inputs x+32 Pending bit
-func (r *RegisterC2pr2Type) SetPr51(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr2FieldPr51Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr2FieldPr51Mask)
-	}
+// ClearPr51 Configurable event inputs x+32 Pending bit
+//
+// ClearPr51 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr2Type) ClearPr51() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr2FieldPr51Mask)
 }
 
 // RegisterC2imr3Type EXTI CPU2 interrupt mask register
@@ -11093,14 +10965,18 @@ func (r *RegisterC2pr3Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterC2pr3Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterC2pr3Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterC2pr3Type) HasBits(mask uint32) bool {
@@ -11118,13 +10994,11 @@ func (r *RegisterC2pr3Type) GetPr82() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr3FieldPr82Mask) != 0
 }
 
-// SetPr82 Configurable event inputs x+64 Pending bit
-func (r *RegisterC2pr3Type) SetPr82(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr3FieldPr82Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr3FieldPr82Mask)
-	}
+// ClearPr82 Configurable event inputs x+64 Pending bit
+//
+// ClearPr82 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr3Type) ClearPr82() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr3FieldPr82Mask)
 }
 
 const (
@@ -11137,13 +11011,11 @@ func (r *RegisterC2pr3Type) GetPr84() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr3FieldPr84Mask) != 0
 }
 
-// SetPr84 Configurable event inputs x+64 Pending bit
-func (r *RegisterC2pr3Type) SetPr84(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr3FieldPr84Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr3FieldPr84Mask)
-	}
+// ClearPr84 Configurable event inputs x+64 Pending bit
+//
+// ClearPr84 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr3Type) ClearPr84() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr3FieldPr84Mask)
 }
 
 const (
@@ -11156,13 +11028,11 @@ func (r *RegisterC2pr3Type) GetPr85() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr3FieldPr85Mask) != 0
 }
 
-// SetPr85 Configurable event inputs x+64 Pending bit
-func (r *RegisterC2pr3Type) SetPr85(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr3FieldPr85Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr3FieldPr85Mask)
-	}
+// ClearPr85 Configurable event inputs x+64 Pending bit
+//
+// ClearPr85 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr3Type) ClearPr85() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr3FieldPr85Mask)
 }
 
 const (
@@ -11175,11 +11045,9 @@ func (r *RegisterC2pr3Type) GetPr86() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2pr3FieldPr86Mask) != 0
 }
 
-// SetPr86 Configurable event inputs x+64 Pending bit
-func (r *RegisterC2pr3Type) SetPr86(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2pr3FieldPr86Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2pr3FieldPr86Mask)
-	}
+// ClearPr86 Configurable event inputs x+64 Pending bit
+//
+// ClearPr86 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterC2pr3Type) ClearPr86() {
+	volatile.StoreUint32((*uint32)(r), RegisterC2pr3FieldPr86Mask)
 }

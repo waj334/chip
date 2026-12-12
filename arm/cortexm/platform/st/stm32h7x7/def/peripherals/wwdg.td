@@ -16,7 +16,7 @@ def WWDGPeripheral : PeripheralType<"WWDG", "WWDG"> {
       Field<"WDGTB", 11, 2, ReadWrite, "Timer base The time base of the prescaler can be modified as follows:">,
     ], "Configuration register">,
     Register<"SR", 0x8, 32, [
-      Field<"EWIF", 0, 1, ReadWrite, "Early wakeup interrupt flag This bit is set by hardware when the counter has reached the value 0x40. It must be cleared by software by writing 0. A write of 1 has no effect. This bit is also set if the interrupt is not enabled.">,
+      Field<"EWIF", 0, 1, ReadWriteZeroToClear, "Early wakeup interrupt flag This bit is set by hardware when the counter has reached the value 0x40. It must be cleared by software by writing 0. A write of 1 has no effect. This bit is also set if the interrupt is not enabled.">,
     ], "Status register">,
   ];
 }

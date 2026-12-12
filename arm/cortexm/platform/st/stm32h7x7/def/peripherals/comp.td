@@ -13,8 +13,8 @@ def COMPPeripheral : PeripheralType<"COMP", "COMP"> {
       Field<"C2IF", 17, 1, ReadWrite, "COMP channel 2 Interrupt Flag">,
     ], "Comparator status register">,
     Register<"ICFR", 0x4, 32, [
-      Field<"CC1IF", 16, 1, ReadWrite, "Clear COMP channel 1 Interrupt Flag">,
-      Field<"CC2IF", 17, 1, ReadWrite, "Clear COMP channel 2 Interrupt Flag">,
+      Field<"CC1IF", 16, 1, WriteOneToClear, "Clear COMP channel 1 Interrupt Flag">,
+      Field<"CC2IF", 17, 1, WriteOneToClear, "Clear COMP channel 2 Interrupt Flag">,
     ], "Comparator interrupt clear flag register">,
     Register<"OR", 0x8, 32, [
       Field<"AFOP", 0, 11, ReadWrite, "Selection of source for alternate function of output ports">,

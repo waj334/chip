@@ -6,7 +6,7 @@ include "base.td"
 def ADCPeripheral : PeripheralType<"ADC", "Analog Digital Converter"> {
   let registers = [
     Register<"CTRLA", 0x0, 8, [
-      Field<"SWRST", 0, 1, ReadWrite, "Software Reset">,
+      Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"RUNSTDBY", 2, 1, ReadWrite, "Run in Standby">,
     ], "Control A">,
@@ -50,22 +50,22 @@ def ADCPeripheral : PeripheralType<"ADC", "Analog Digital Converter"> {
       Field<"WINMONEO", 5, 1, ReadWrite, "Window Monitor Event Out">,
     ], "Event Control">,
     Register<"INTENCLR", 0x16, 8, [
-      Field<"RESRDY", 0, 1, ReadWrite, "Result Ready Interrupt Enable">,
-      Field<"OVERRUN", 1, 1, ReadWrite, "Overrun Interrupt Enable">,
-      Field<"WINMON", 2, 1, ReadWrite, "Window Monitor Interrupt Enable">,
-      Field<"SYNCRDY", 3, 1, ReadWrite, "Synchronization Ready Interrupt Enable">,
+      Field<"RESRDY", 0, 1, ReadWriteOneToClear, "Result Ready Interrupt Enable">,
+      Field<"OVERRUN", 1, 1, ReadWriteOneToClear, "Overrun Interrupt Enable">,
+      Field<"WINMON", 2, 1, ReadWriteOneToClear, "Window Monitor Interrupt Enable">,
+      Field<"SYNCRDY", 3, 1, ReadWriteOneToClear, "Synchronization Ready Interrupt Enable">,
     ], "Interrupt Enable Clear">,
     Register<"INTENSET", 0x17, 8, [
-      Field<"RESRDY", 0, 1, ReadWrite, "Result Ready Interrupt Enable">,
-      Field<"OVERRUN", 1, 1, ReadWrite, "Overrun Interrupt Enable">,
-      Field<"WINMON", 2, 1, ReadWrite, "Window Monitor Interrupt Enable">,
-      Field<"SYNCRDY", 3, 1, ReadWrite, "Synchronization Ready Interrupt Enable">,
+      Field<"RESRDY", 0, 1, ReadWriteOneToSet, "Result Ready Interrupt Enable">,
+      Field<"OVERRUN", 1, 1, ReadWriteOneToSet, "Overrun Interrupt Enable">,
+      Field<"WINMON", 2, 1, ReadWriteOneToSet, "Window Monitor Interrupt Enable">,
+      Field<"SYNCRDY", 3, 1, ReadWriteOneToSet, "Synchronization Ready Interrupt Enable">,
     ], "Interrupt Enable Set">,
     Register<"INTFLAG", 0x18, 8, [
-      Field<"RESRDY", 0, 1, ReadWrite, "Result Ready">,
-      Field<"OVERRUN", 1, 1, ReadWrite, "Overrun">,
-      Field<"WINMON", 2, 1, ReadWrite, "Window Monitor">,
-      Field<"SYNCRDY", 3, 1, ReadWrite, "Synchronization Ready">,
+      Field<"RESRDY", 0, 1, ReadWriteOneToClear, "Result Ready">,
+      Field<"OVERRUN", 1, 1, ReadWriteOneToClear, "Overrun">,
+      Field<"WINMON", 2, 1, ReadWriteOneToClear, "Window Monitor">,
+      Field<"SYNCRDY", 3, 1, ReadWriteOneToClear, "Synchronization Ready">,
     ], "Interrupt Flag Status and Clear">,
     Register<"STATUS", 0x19, 8, [
       Field<"SYNCBUSY", 7, 1, ReadOnly, "Synchronization Busy">,

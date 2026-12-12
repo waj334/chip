@@ -132,7 +132,7 @@ func (h *Hash) sum256Single(data []byte) ([corehash.DigestSize]byte, error) {
 		p.Din.Store(word)
 	}
 
-	p.Str.SetDcal(true)
+	p.Str.SetDcal()
 	deadline := time.Now().Add(timeout)
 	for !p.Sr.GetDcis() || p.Sr.GetBusy() {
 		if time.Now().After(deadline) {
@@ -204,7 +204,7 @@ func (h *Hash) Sum256(data ...[]byte) ([corehash.DigestSize]byte, error) {
 	}
 
 	// Start the final digest calculation and wait for completion.
-	p.Str.SetDcal(true)
+	p.Str.SetDcal()
 	deadline := time.Now().Add(timeout)
 	for !p.Sr.GetDcis() || p.Sr.GetBusy() {
 		if time.Now().After(deadline) {

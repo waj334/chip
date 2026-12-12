@@ -129,14 +129,18 @@ func (r *RegisterErrstatus0Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterErrstatus0Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterErrstatus0Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterErrstatus0Type) HasBits(mask uint32) bool {
@@ -154,11 +158,6 @@ func (r *RegisterErrstatus0Type) GetSerr() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterErrstatus0FieldSerrMask) >> RegisterErrstatus0FieldSerrShift)
 }
 
-// SetSerr Architecturally-defined primary error code
-func (r *RegisterErrstatus0Type) SetSerr(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterErrstatus0FieldSerrMask)|(uint32(value)<<RegisterErrstatus0FieldSerrShift))
-}
-
 const (
 	RegisterErrstatus0FieldUetShift = 20
 	RegisterErrstatus0FieldUetMask  = 0x300000
@@ -169,9 +168,11 @@ func (r *RegisterErrstatus0Type) GetUet() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterErrstatus0FieldUetMask) >> RegisterErrstatus0FieldUetShift)
 }
 
-// SetUet Uncorrectable error type
-func (r *RegisterErrstatus0Type) SetUet(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterErrstatus0FieldUetMask)|(uint32(value)<<RegisterErrstatus0FieldUetShift))
+// ClearUet Uncorrectable error type
+//
+// ClearUet clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterErrstatus0Type) ClearUet(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterErrstatus0FieldUetShift) & RegisterErrstatus0FieldUetMask))
 }
 
 const (
@@ -184,13 +185,11 @@ func (r *RegisterErrstatus0Type) GetPoison() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterErrstatus0FieldPoisonMask) != 0
 }
 
-// SetPoison BusFault due to RPOISON or TEBRn.POISON
-func (r *RegisterErrstatus0Type) SetPoison(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterErrstatus0FieldPoisonMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterErrstatus0FieldPoisonMask)
-	}
+// ClearPoison BusFault due to RPOISON or TEBRn.POISON
+//
+// ClearPoison clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterErrstatus0Type) ClearPoison() {
+	volatile.StoreUint32((*uint32)(r), RegisterErrstatus0FieldPoisonMask)
 }
 
 const (
@@ -203,13 +202,11 @@ func (r *RegisterErrstatus0Type) GetDe() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterErrstatus0FieldDeMask) != 0
 }
 
-// SetDe Deferred errors
-func (r *RegisterErrstatus0Type) SetDe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterErrstatus0FieldDeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterErrstatus0FieldDeMask)
-	}
+// ClearDe Deferred errors
+//
+// ClearDe clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterErrstatus0Type) ClearDe() {
+	volatile.StoreUint32((*uint32)(r), RegisterErrstatus0FieldDeMask)
 }
 
 const (
@@ -222,9 +219,11 @@ func (r *RegisterErrstatus0Type) GetCe() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterErrstatus0FieldCeMask) >> RegisterErrstatus0FieldCeShift)
 }
 
-// SetCe Corrected errors
-func (r *RegisterErrstatus0Type) SetCe(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterErrstatus0FieldCeMask)|(uint32(value)<<RegisterErrstatus0FieldCeShift))
+// ClearCe Corrected errors
+//
+// ClearCe clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterErrstatus0Type) ClearCe(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterErrstatus0FieldCeShift) & RegisterErrstatus0FieldCeMask))
 }
 
 const (
@@ -237,13 +236,11 @@ func (r *RegisterErrstatus0Type) GetMv() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterErrstatus0FieldMvMask) != 0
 }
 
-// SetMv Miscellaneous registers valid
-func (r *RegisterErrstatus0Type) SetMv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterErrstatus0FieldMvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterErrstatus0FieldMvMask)
-	}
+// ClearMv Miscellaneous registers valid
+//
+// ClearMv clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterErrstatus0Type) ClearMv() {
+	volatile.StoreUint32((*uint32)(r), RegisterErrstatus0FieldMvMask)
 }
 
 const (
@@ -256,13 +253,11 @@ func (r *RegisterErrstatus0Type) GetOf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterErrstatus0FieldOfMask) != 0
 }
 
-// SetOf RAS events occurred since the last time ERRSTATUS0.V was cleared
-func (r *RegisterErrstatus0Type) SetOf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterErrstatus0FieldOfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterErrstatus0FieldOfMask)
-	}
+// ClearOf RAS events occurred since the last time ERRSTATUS0.V was cleared
+//
+// ClearOf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterErrstatus0Type) ClearOf() {
+	volatile.StoreUint32((*uint32)(r), RegisterErrstatus0FieldOfMask)
 }
 
 const (
@@ -275,13 +270,11 @@ func (r *RegisterErrstatus0Type) GetEr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterErrstatus0FieldErMask) != 0
 }
 
-// SetEr BusFault caused by RAS event
-func (r *RegisterErrstatus0Type) SetEr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterErrstatus0FieldErMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterErrstatus0FieldErMask)
-	}
+// ClearEr BusFault caused by RAS event
+//
+// ClearEr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterErrstatus0Type) ClearEr() {
+	volatile.StoreUint32((*uint32)(r), RegisterErrstatus0FieldErMask)
 }
 
 const (
@@ -294,13 +287,11 @@ func (r *RegisterErrstatus0Type) GetUe() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterErrstatus0FieldUeMask) != 0
 }
 
-// SetUe Uncorrected errors (UEs)
-func (r *RegisterErrstatus0Type) SetUe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterErrstatus0FieldUeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterErrstatus0FieldUeMask)
-	}
+// ClearUe Uncorrected errors (UEs)
+//
+// ClearUe clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterErrstatus0Type) ClearUe() {
+	volatile.StoreUint32((*uint32)(r), RegisterErrstatus0FieldUeMask)
 }
 
 const (
@@ -313,13 +304,11 @@ func (r *RegisterErrstatus0Type) GetV() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterErrstatus0FieldVMask) != 0
 }
 
-// SetV Status valid
-func (r *RegisterErrstatus0Type) SetV(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterErrstatus0FieldVMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterErrstatus0FieldVMask)
-	}
+// ClearV Status valid
+//
+// ClearV clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterErrstatus0Type) ClearV() {
+	volatile.StoreUint32((*uint32)(r), RegisterErrstatus0FieldVMask)
 }
 
 const (
@@ -332,13 +321,11 @@ func (r *RegisterErrstatus0Type) GetAv() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterErrstatus0FieldAvMask) != 0
 }
 
-// SetAv Address valid
-func (r *RegisterErrstatus0Type) SetAv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterErrstatus0FieldAvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterErrstatus0FieldAvMask)
-	}
+// ClearAv Address valid
+//
+// ClearAv clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterErrstatus0Type) ClearAv() {
+	volatile.StoreUint32((*uint32)(r), RegisterErrstatus0FieldAvMask)
 }
 
 // RegisterErraddr0Type Contains information about the address of the Reliability, Availability, and Serviceability (RAS) event in record 0

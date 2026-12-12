@@ -40,14 +40,18 @@ func (r *RegisterConfr0Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterConfr0Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterConfr0Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterConfr0Type) HasBits(mask uint32) bool {
@@ -66,12 +70,10 @@ func (r *RegisterConfr0Type) GetStart() bool {
 }
 
 // SetStart Start This bit start or stop the encoding or decoding process. Read this register always return 0.
-func (r *RegisterConfr0Type) SetStart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConfr0FieldStartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConfr0FieldStartMask)
-	}
+//
+// SetStart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterConfr0Type) SetStart() {
+	volatile.StoreUint32((*uint32)(r), RegisterConfr0FieldStartMask)
 }
 
 // RegisterConfr1Type JPEG codec configuration register 1
@@ -1181,14 +1183,18 @@ func (r *RegisterCfrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCfrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCfrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCfrType) HasBits(mask uint32) bool {
@@ -1201,18 +1207,11 @@ const (
 	RegisterCfrFieldCeocfMask  = 0x20
 )
 
-// GetCeocf Clear End of Conversion Flag Writing 1 clears the End of Conversion Flag of the JPEG Status Register.
-func (r *RegisterCfrType) GetCeocf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfrFieldCeocfMask) != 0
-}
-
-// SetCeocf Clear End of Conversion Flag Writing 1 clears the End of Conversion Flag of the JPEG Status Register.
-func (r *RegisterCfrType) SetCeocf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfrFieldCeocfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfrFieldCeocfMask)
-	}
+// ClearCeocf Clear End of Conversion Flag Writing 1 clears the End of Conversion Flag of the JPEG Status Register.
+//
+// ClearCeocf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfrType) ClearCeocf() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfrFieldCeocfMask)
 }
 
 const (
@@ -1220,18 +1219,11 @@ const (
 	RegisterCfrFieldChpdfMask  = 0x40
 )
 
-// GetChpdf Clear Header Parsing Done Flag Writing 1 clears the Header Parsing Done Flag of the JPEG Status Register.
-func (r *RegisterCfrType) GetChpdf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCfrFieldChpdfMask) != 0
-}
-
-// SetChpdf Clear Header Parsing Done Flag Writing 1 clears the Header Parsing Done Flag of the JPEG Status Register.
-func (r *RegisterCfrType) SetChpdf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCfrFieldChpdfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCfrFieldChpdfMask)
-	}
+// ClearChpdf Clear Header Parsing Done Flag Writing 1 clears the Header Parsing Done Flag of the JPEG Status Register.
+//
+// ClearChpdf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCfrType) ClearChpdf() {
+	volatile.StoreUint32((*uint32)(r), RegisterCfrFieldChpdfMask)
 }
 
 // RegisterDirType JPEG data input register

@@ -375,9 +375,9 @@ func (i *I2C) wait(ev waitEvent) error {
 			}
 		case waitSTOP:
 			if p.Isr.GetStopf() {
-				p.Icr.SetStopcf(true)
+				p.Icr.Store(i2c.RegisterIcrFieldStopcfMask)
 				if p.Isr.GetNackf() {
-					p.Icr.SetNackcf(true)
+					p.Icr.Store(i2c.RegisterIcrFieldNackcfMask)
 					return errNACK
 				}
 				return nil
@@ -387,20 +387,20 @@ func (i *I2C) wait(ev waitEvent) error {
 		if ev != waitSTOP && p.Isr.GetNackf() {
 			// The transfer ends; wait for the STOP that follows the NACK.
 			_ = i.waitStopAfterError()
-			p.Icr.SetNackcf(true)
+			p.Icr.Store(i2c.RegisterIcrFieldNackcfMask)
 			return errNACK
 		}
 
 		if p.Isr.GetBerr() || p.Isr.GetArlo() || p.Isr.GetOvr() {
-			p.Icr.SetBerrcf(true)
-			p.Icr.SetArlocf(true)
-			p.Icr.SetOvrcf(true)
+			p.Icr.Store(i2c.RegisterIcrFieldBerrcfMask)
+			p.Icr.Store(i2c.RegisterIcrFieldArlocfMask)
+			p.Icr.Store(i2c.RegisterIcrFieldOvrcfMask)
 			return errBus
 		}
 
 		if time.Now().After(deadline) {
 			if p.Isr.GetBusy() {
-				p.Cr2.SetStop(true)
+				p.Cr2.SetStop()
 				_ = i.waitStopAfterError()
 			}
 			return errTimeout
@@ -416,7 +416,7 @@ func (i *I2C) waitStopAfterError() error {
 			return errTimeout
 		}
 	}
-	p.Icr.SetStopcf(true)
+	p.Icr.Store(i2c.RegisterIcrFieldStopcfMask)
 	return nil
 }
 
@@ -428,11 +428,11 @@ func (i *I2C) transfer(addr uint16, b []byte, read, stop bool) (n int, err error
 	p := i2c.Instances[i.index]
 
 	// Clear stale flags from a previous transaction.
-	p.Icr.SetStopcf(true)
-	p.Icr.SetNackcf(true)
-	p.Icr.SetBerrcf(true)
-	p.Icr.SetOvrcf(true)
-	p.Icr.SetArlocf(true)
+	p.Icr.Store(i2c.RegisterIcrFieldStopcfMask)
+	p.Icr.Store(i2c.RegisterIcrFieldNackcfMask)
+	p.Icr.Store(i2c.RegisterIcrFieldBerrcfMask)
+	p.Icr.Store(i2c.RegisterIcrFieldOvrcfMask)
+	p.Icr.Store(i2c.RegisterIcrFieldArlocfMask)
 
 	remaining := len(b)
 	chunk := min(remaining, 255)
@@ -444,7 +444,7 @@ func (i *I2C) transfer(addr uint16, b []byte, read, stop bool) (n int, err error
 	p.Cr2.SetNbytes(uint8(chunk))
 	p.Cr2.SetReload(reload)
 	p.Cr2.SetAutoend(stop)
-	p.Cr2.SetStart(true)
+	p.Cr2.SetStart()
 
 	for {
 		for j := 0; j < chunk; j++ {

@@ -799,14 +799,18 @@ func (r *RegisterTimicrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTimicrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTimicrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterTimicrType) HasBits(mask uint32) bool {
@@ -819,18 +823,11 @@ const (
 	RegisterTimicrFieldCmp1cMask  = 0x1
 )
 
-// GetCmp1c Compare 1 Interrupt flag Clear
-func (r *RegisterTimicrType) GetCmp1c() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldCmp1cMask) != 0
-}
-
-// SetCmp1c Compare 1 Interrupt flag Clear
-func (r *RegisterTimicrType) SetCmp1c(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldCmp1cMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldCmp1cMask)
-	}
+// ClearCmp1c Compare 1 Interrupt flag Clear
+//
+// ClearCmp1c clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearCmp1c() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldCmp1cMask)
 }
 
 const (
@@ -838,18 +835,11 @@ const (
 	RegisterTimicrFieldCmp2cMask  = 0x2
 )
 
-// GetCmp2c Compare 2 Interrupt flag Clear
-func (r *RegisterTimicrType) GetCmp2c() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldCmp2cMask) != 0
-}
-
-// SetCmp2c Compare 2 Interrupt flag Clear
-func (r *RegisterTimicrType) SetCmp2c(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldCmp2cMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldCmp2cMask)
-	}
+// ClearCmp2c Compare 2 Interrupt flag Clear
+//
+// ClearCmp2c clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearCmp2c() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldCmp2cMask)
 }
 
 const (
@@ -857,18 +847,11 @@ const (
 	RegisterTimicrFieldCmp3cMask  = 0x4
 )
 
-// GetCmp3c Compare 3 Interrupt flag Clear
-func (r *RegisterTimicrType) GetCmp3c() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldCmp3cMask) != 0
-}
-
-// SetCmp3c Compare 3 Interrupt flag Clear
-func (r *RegisterTimicrType) SetCmp3c(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldCmp3cMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldCmp3cMask)
-	}
+// ClearCmp3c Compare 3 Interrupt flag Clear
+//
+// ClearCmp3c clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearCmp3c() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldCmp3cMask)
 }
 
 const (
@@ -876,18 +859,11 @@ const (
 	RegisterTimicrFieldCmp4cMask  = 0x8
 )
 
-// GetCmp4c Compare 4 Interrupt flag Clear
-func (r *RegisterTimicrType) GetCmp4c() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldCmp4cMask) != 0
-}
-
-// SetCmp4c Compare 4 Interrupt flag Clear
-func (r *RegisterTimicrType) SetCmp4c(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldCmp4cMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldCmp4cMask)
-	}
+// ClearCmp4c Compare 4 Interrupt flag Clear
+//
+// ClearCmp4c clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearCmp4c() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldCmp4cMask)
 }
 
 const (
@@ -895,18 +871,11 @@ const (
 	RegisterTimicrFieldRepcMask  = 0x10
 )
 
-// GetRepc Repetition Interrupt flag Clear
-func (r *RegisterTimicrType) GetRepc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldRepcMask) != 0
-}
-
-// SetRepc Repetition Interrupt flag Clear
-func (r *RegisterTimicrType) SetRepc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldRepcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldRepcMask)
-	}
+// ClearRepc Repetition Interrupt flag Clear
+//
+// ClearRepc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearRepc() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldRepcMask)
 }
 
 const (
@@ -914,18 +883,11 @@ const (
 	RegisterTimicrFieldUpdcMask  = 0x40
 )
 
-// GetUpdc Update Interrupt flag Clear
-func (r *RegisterTimicrType) GetUpdc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldUpdcMask) != 0
-}
-
-// SetUpdc Update Interrupt flag Clear
-func (r *RegisterTimicrType) SetUpdc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldUpdcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldUpdcMask)
-	}
+// ClearUpdc Update Interrupt flag Clear
+//
+// ClearUpdc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearUpdc() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldUpdcMask)
 }
 
 const (
@@ -933,18 +895,11 @@ const (
 	RegisterTimicrFieldCpt1cMask  = 0x80
 )
 
-// GetCpt1c Capture1 Interrupt flag Clear
-func (r *RegisterTimicrType) GetCpt1c() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldCpt1cMask) != 0
-}
-
-// SetCpt1c Capture1 Interrupt flag Clear
-func (r *RegisterTimicrType) SetCpt1c(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldCpt1cMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldCpt1cMask)
-	}
+// ClearCpt1c Capture1 Interrupt flag Clear
+//
+// ClearCpt1c clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearCpt1c() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldCpt1cMask)
 }
 
 const (
@@ -952,18 +907,11 @@ const (
 	RegisterTimicrFieldCpt2cMask  = 0x100
 )
 
-// GetCpt2c Capture2 Interrupt flag Clear
-func (r *RegisterTimicrType) GetCpt2c() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldCpt2cMask) != 0
-}
-
-// SetCpt2c Capture2 Interrupt flag Clear
-func (r *RegisterTimicrType) SetCpt2c(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldCpt2cMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldCpt2cMask)
-	}
+// ClearCpt2c Capture2 Interrupt flag Clear
+//
+// ClearCpt2c clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearCpt2c() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldCpt2cMask)
 }
 
 const (
@@ -971,18 +919,11 @@ const (
 	RegisterTimicrFieldSet1xcMask  = 0x200
 )
 
-// GetSet1xc Output 1 Set flag Clear
-func (r *RegisterTimicrType) GetSet1xc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldSet1xcMask) != 0
-}
-
-// SetSet1xc Output 1 Set flag Clear
-func (r *RegisterTimicrType) SetSet1xc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldSet1xcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldSet1xcMask)
-	}
+// ClearSet1xc Output 1 Set flag Clear
+//
+// ClearSet1xc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearSet1xc() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldSet1xcMask)
 }
 
 const (
@@ -990,18 +931,11 @@ const (
 	RegisterTimicrFieldRstx1cMask  = 0x400
 )
 
-// GetRstx1c Output 1 Reset flag Clear
-func (r *RegisterTimicrType) GetRstx1c() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldRstx1cMask) != 0
-}
-
-// SetRstx1c Output 1 Reset flag Clear
-func (r *RegisterTimicrType) SetRstx1c(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldRstx1cMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldRstx1cMask)
-	}
+// ClearRstx1c Output 1 Reset flag Clear
+//
+// ClearRstx1c clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearRstx1c() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldRstx1cMask)
 }
 
 const (
@@ -1009,18 +943,11 @@ const (
 	RegisterTimicrFieldSet2xcMask  = 0x800
 )
 
-// GetSet2xc Output 2 Set flag Clear
-func (r *RegisterTimicrType) GetSet2xc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldSet2xcMask) != 0
-}
-
-// SetSet2xc Output 2 Set flag Clear
-func (r *RegisterTimicrType) SetSet2xc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldSet2xcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldSet2xcMask)
-	}
+// ClearSet2xc Output 2 Set flag Clear
+//
+// ClearSet2xc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearSet2xc() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldSet2xcMask)
 }
 
 const (
@@ -1028,18 +955,11 @@ const (
 	RegisterTimicrFieldRstx2cMask  = 0x1000
 )
 
-// GetRstx2c Output 2 Reset flag Clear
-func (r *RegisterTimicrType) GetRstx2c() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldRstx2cMask) != 0
-}
-
-// SetRstx2c Output 2 Reset flag Clear
-func (r *RegisterTimicrType) SetRstx2c(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldRstx2cMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldRstx2cMask)
-	}
+// ClearRstx2c Output 2 Reset flag Clear
+//
+// ClearRstx2c clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearRstx2c() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldRstx2cMask)
 }
 
 const (
@@ -1047,18 +967,11 @@ const (
 	RegisterTimicrFieldRstcMask  = 0x2000
 )
 
-// GetRstc Reset Interrupt flag Clear
-func (r *RegisterTimicrType) GetRstc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldRstcMask) != 0
-}
-
-// SetRstc Reset Interrupt flag Clear
-func (r *RegisterTimicrType) SetRstc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldRstcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldRstcMask)
-	}
+// ClearRstc Reset Interrupt flag Clear
+//
+// ClearRstc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearRstc() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldRstcMask)
 }
 
 const (
@@ -1066,18 +979,11 @@ const (
 	RegisterTimicrFieldDlyprtcMask  = 0x4000
 )
 
-// GetDlyprtc Delayed Protection Flag Clear
-func (r *RegisterTimicrType) GetDlyprtc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterTimicrFieldDlyprtcMask) != 0
-}
-
-// SetDlyprtc Delayed Protection Flag Clear
-func (r *RegisterTimicrType) SetDlyprtc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTimicrFieldDlyprtcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTimicrFieldDlyprtcMask)
-	}
+// ClearDlyprtc Delayed Protection Flag Clear
+//
+// ClearDlyprtc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTimicrType) ClearDlyprtc() {
+	volatile.StoreUint32((*uint32)(r), RegisterTimicrFieldDlyprtcMask)
 }
 
 // RegisterTimdier5Type TIMxDIER5

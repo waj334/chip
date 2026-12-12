@@ -106,7 +106,7 @@ def LEDCPeripheral : PeripheralType<"LEDC", "LED Control PWM (Pulse Width Modula
       Field<"DUTY_CHNG_END_LSCH2_INT_CLR", 6, 1, Write, "reg_duty_chng_end_lsch2_int_clr.">,
       Field<"DUTY_CHNG_END_LSCH3_INT_CLR", 7, 1, Write, "reg_duty_chng_end_lsch3_int_clr.">,
       Field<"DUTY_CHNG_END_LSCH4_INT_CLR", 8, 1, Write, "reg_duty_chng_end_lsch4_int_clr.">,
-      Field<"DUTY_CHNG_END_LSCH5_INT_CLR", 9, 1, Write, "reg_duty_chng_end_lsch5_int_clr.">,
+      Field<"DUTY_CHNG_END_LSCH5_INT_CLR", 9, 1, WriteOneToClear, "reg_duty_chng_end_lsch5_int_clr.">,
       Field<"OVF_CNT_LSCH0_INT_CLR", 10, 1, Write, "reg_ovf_cnt_lsch0_int_clr.">,
       Field<"OVF_CNT_LSCH1_INT_CLR", 11, 1, Write, "reg_ovf_cnt_lsch1_int_clr.">,
       Field<"OVF_CNT_LSCH2_INT_CLR", 12, 1, Write, "reg_ovf_cnt_lsch2_int_clr.">,

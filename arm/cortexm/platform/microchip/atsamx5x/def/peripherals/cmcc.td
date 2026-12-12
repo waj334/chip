@@ -41,7 +41,7 @@ def CMCCPeripheral : PeripheralType<"CMCC", "Cortex M Cache Controller"> {
       Field<"MENABLE", 0, 1, ReadWrite, "Cache Controller Monitor Enable">,
     ], "Cache Monitor Enable Register">,
     Register<"MCTRL", 0x30, 32, [
-      Field<"SWRST", 0, 1, WriteOnly, "Cache Controller Software Reset">,
+      Field<"SWRST", 0, 1, WriteOneToSet, "Cache Controller Software Reset">,
     ], "Cache Monitor Control Register">,
     Register<"MSR", 0x34, 32, [
       Field<"EVENT_CNT", 0, 32, ReadOnly, "Monitor Event Counter">,

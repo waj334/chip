@@ -25,8 +25,8 @@ def DACPeripheral : PeripheralType<"DAC", "DAC"> {
       Field<"CEN2", 30, 1, ReadWrite, "DAC Channel 2 calibration enable This bit is set and cleared by software to enable/disable DAC channel 2 calibration, it can be written only if bit EN2=0 into DAC_CR (the calibration mode can be entered/exit only when the DAC channel is disabled) Otherwise, the write operation is ignored.">,
     ], "DAC control register">,
     Register<"SWTRGR", 0x4, 32, [
-      Field<"SWTRIG1", 0, 1, ReadWrite, "DAC channel1 software trigger This bit is set by software to trigger the DAC in software trigger mode. Note: This bit is cleared by hardware (one APB1 clock cycle later) once the DAC_DHR1 register value has been loaded into the DAC_DOR1 register.">,
-      Field<"SWTRIG2", 1, 1, ReadWrite, "DAC channel2 software trigger This bit is set by software to trigger the DAC in software trigger mode. Note: This bit is cleared by hardware (one APB1 clock cycle later) once the DAC_DHR2 register value has been loaded into the DAC_DOR2 register.">,
+      Field<"SWTRIG1", 0, 1, WriteOneToSet, "DAC channel1 software trigger This bit is set by software to trigger the DAC in software trigger mode. Note: This bit is cleared by hardware (one APB1 clock cycle later) once the DAC_DHR1 register value has been loaded into the DAC_DOR1 register.">,
+      Field<"SWTRIG2", 1, 1, WriteOneToSet, "DAC channel2 software trigger This bit is set by software to trigger the DAC in software trigger mode. Note: This bit is cleared by hardware (one APB1 clock cycle later) once the DAC_DHR2 register value has been loaded into the DAC_DOR2 register.">,
     ], "DAC software trigger register">,
     Register<"DHR12R1", 0x8, 32, [
       Field<"DACC1DHR", 0, 12, ReadWrite, "DAC channel1 12-bit right-aligned data These bits are written by software which specifies 12-bit data for DAC channel1.">,
@@ -65,10 +65,10 @@ def DACPeripheral : PeripheralType<"DAC", "DAC"> {
       Field<"DACC2DOR", 0, 12, ReadWrite, "DAC channel2 data output These bits are read-only, they contain data output for DAC channel2.">,
     ], "DAC channel2 data output register">,
     Register<"SR", 0x34, 32, [
-      Field<"DMAUDR1", 13, 1, ReadWrite, "DAC channel1 DMA underrun flag This bit is set by hardware and cleared by software (by writing it to 1).">,
+      Field<"DMAUDR1", 13, 1, ReadWriteOneToClear, "DAC channel1 DMA underrun flag This bit is set by hardware and cleared by software (by writing it to 1).">,
       Field<"CAL_FLAG1", 14, 1, Read, "DAC Channel 1 calibration offset status This bit is set and cleared by hardware">,
       Field<"BWST1", 15, 1, Read, "DAC Channel 1 busy writing sample time flag This bit is systematically set just after Sample & Hold mode enable and is set each time the software writes the register DAC_SHSR1, It is cleared by hardware when the write operation of DAC_SHSR1 is complete. (It takes about 3LSI periods of synchronization).">,
-      Field<"DMAUDR2", 29, 1, ReadWrite, "DAC channel2 DMA underrun flag This bit is set by hardware and cleared by software (by writing it to 1).">,
+      Field<"DMAUDR2", 29, 1, ReadWriteOneToClear, "DAC channel2 DMA underrun flag This bit is set by hardware and cleared by software (by writing it to 1).">,
       Field<"CAL_FLAG2", 30, 1, Read, "DAC Channel 2 calibration offset status This bit is set and cleared by hardware">,
       Field<"BWST2", 31, 1, Read, "DAC Channel 2 busy writing sample time flag This bit is systematically set just after Sample & Hold mode enable and is set each time the software writes the register DAC_SHSR2, It is cleared by hardware when the write operation of DAC_SHSR2 is complete. (It takes about 3 LSI periods of synchronization).">,
     ], "DAC status register">,

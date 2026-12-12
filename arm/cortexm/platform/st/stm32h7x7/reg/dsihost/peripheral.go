@@ -6388,14 +6388,18 @@ func (r *RegisterDsiwifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDsiwifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDsiwifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDsiwifcrType) HasBits(mask uint32) bool {
@@ -6408,18 +6412,11 @@ const (
 	RegisterDsiwifcrFieldCteifMask  = 0x1
 )
 
-// GetCteif CTEIF
-func (r *RegisterDsiwifcrType) GetCteif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDsiwifcrFieldCteifMask) != 0
-}
-
-// SetCteif CTEIF
-func (r *RegisterDsiwifcrType) SetCteif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDsiwifcrFieldCteifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDsiwifcrFieldCteifMask)
-	}
+// ClearCteif CTEIF
+//
+// ClearCteif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDsiwifcrType) ClearCteif() {
+	volatile.StoreUint32((*uint32)(r), RegisterDsiwifcrFieldCteifMask)
 }
 
 const (
@@ -6427,18 +6424,11 @@ const (
 	RegisterDsiwifcrFieldCerifMask  = 0x2
 )
 
-// GetCerif CERIF
-func (r *RegisterDsiwifcrType) GetCerif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDsiwifcrFieldCerifMask) != 0
-}
-
-// SetCerif CERIF
-func (r *RegisterDsiwifcrType) SetCerif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDsiwifcrFieldCerifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDsiwifcrFieldCerifMask)
-	}
+// ClearCerif CERIF
+//
+// ClearCerif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDsiwifcrType) ClearCerif() {
+	volatile.StoreUint32((*uint32)(r), RegisterDsiwifcrFieldCerifMask)
 }
 
 const (
@@ -6446,18 +6436,11 @@ const (
 	RegisterDsiwifcrFieldCplllifMask  = 0x200
 )
 
-// GetCplllif CPLLLIF
-func (r *RegisterDsiwifcrType) GetCplllif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDsiwifcrFieldCplllifMask) != 0
-}
-
-// SetCplllif CPLLLIF
-func (r *RegisterDsiwifcrType) SetCplllif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDsiwifcrFieldCplllifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDsiwifcrFieldCplllifMask)
-	}
+// ClearCplllif CPLLLIF
+//
+// ClearCplllif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDsiwifcrType) ClearCplllif() {
+	volatile.StoreUint32((*uint32)(r), RegisterDsiwifcrFieldCplllifMask)
 }
 
 const (
@@ -6465,18 +6448,11 @@ const (
 	RegisterDsiwifcrFieldCplluifMask  = 0x400
 )
 
-// GetCplluif CPLLUIF
-func (r *RegisterDsiwifcrType) GetCplluif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDsiwifcrFieldCplluifMask) != 0
-}
-
-// SetCplluif CPLLUIF
-func (r *RegisterDsiwifcrType) SetCplluif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDsiwifcrFieldCplluifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDsiwifcrFieldCplluifMask)
-	}
+// ClearCplluif CPLLUIF
+//
+// ClearCplluif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDsiwifcrType) ClearCplluif() {
+	volatile.StoreUint32((*uint32)(r), RegisterDsiwifcrFieldCplluifMask)
 }
 
 const (
@@ -6484,18 +6460,11 @@ const (
 	RegisterDsiwifcrFieldCrrifMask  = 0x2000
 )
 
-// GetCrrif CRRIF
-func (r *RegisterDsiwifcrType) GetCrrif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDsiwifcrFieldCrrifMask) != 0
-}
-
-// SetCrrif CRRIF
-func (r *RegisterDsiwifcrType) SetCrrif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDsiwifcrFieldCrrifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDsiwifcrFieldCrrifMask)
-	}
+// ClearCrrif CRRIF
+//
+// ClearCrrif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDsiwifcrType) ClearCrrif() {
+	volatile.StoreUint32((*uint32)(r), RegisterDsiwifcrFieldCrrifMask)
 }
 
 // RegisterDsiwpcr0Type DSI wrapper PHY configuration register 0

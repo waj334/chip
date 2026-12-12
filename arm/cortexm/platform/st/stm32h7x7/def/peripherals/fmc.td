@@ -132,9 +132,9 @@ def FMCPeripheral : PeripheralType<"FMC", "FMC"> {
       Field<"ECCPS", 17, 3, ReadWrite, "ECC page size. These bits define the page size for the extended ECC:">,
     ], "NAND Flash control registers">,
     Register<"SR", 0x84, 32, [
-      Field<"IRS", 0, 1, ReadWrite, "Interrupt rising edge status The flag is set by hardware and reset by software. Note: If this bit is written by software to 1 it will be set.">,
-      Field<"ILS", 1, 1, ReadWrite, "Interrupt high-level status The flag is set by hardware and reset by software.">,
-      Field<"IFS", 2, 1, ReadWrite, "Interrupt falling edge status The flag is set by hardware and reset by software. Note: If this bit is written by software to 1 it will be set.">,
+      Field<"IRS", 0, 1, ReadWriteZeroToClear, "Interrupt rising edge status The flag is set by hardware and reset by software. Note: If this bit is written by software to 1 it will be set.">,
+      Field<"ILS", 1, 1, ReadWriteZeroToClear, "Interrupt high-level status The flag is set by hardware and reset by software.">,
+      Field<"IFS", 2, 1, ReadWriteZeroToClear, "Interrupt falling edge status The flag is set by hardware and reset by software. Note: If this bit is written by software to 1 it will be set.">,
       Field<"IREN", 3, 1, ReadWrite, "Interrupt rising edge detection enable bit">,
       Field<"ILEN", 4, 1, ReadWrite, "Interrupt high-level detection enable bit">,
       Field<"IFEN", 5, 1, ReadWrite, "Interrupt falling edge detection enable bit">,

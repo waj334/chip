@@ -141,7 +141,7 @@ func (r *Rtc) ConfigureCalendar(config CalendarConfig) error {
 	mode2.Mode2.Ctrla.SetEnable(false)
 	for mode2.Mode2.Syncbusy.GetEnable() {
 	}
-	mode2.Mode2.Ctrla.SetSwrst(true)
+	mode2.Mode2.Ctrla.SetSwrst()
 	for mode2.Mode2.Syncbusy.GetSwrst() {
 	}
 
@@ -244,13 +244,13 @@ func (r *Rtc) Configure(config Config) error {
 
 	atsamx5x.IrqRtc.Enable()
 	if config.OnCompare0 != nil {
-		mode0.Mode0.Intenset.SetCmp0(true)
+		mode0.Mode0.Intenset.SetCmp0()
 	}
 	if config.OnCompare1 != nil {
-		mode0.Mode0.Intenset.SetCmp1(true)
+		mode0.Mode0.Intenset.SetCmp1()
 	}
 	if config.OnOverflow != nil {
-		mode0.Mode0.Intenset.SetOvf(true)
+		mode0.Mode0.Intenset.SetOvf()
 	}
 
 	return nil
@@ -387,22 +387,26 @@ func (r *Rtc) Ticks(d time.Duration) uint32 {
 	return uint32(uint64(d) / uint64(r.period))
 }
 
+// INTFLAG is write-one-to-clear, so each flag is cleared with a plain store of
+// its own bit: a read-modify-write would write back, and so clear, every other
+// flag pending at the time, and the checks below would then miss them.
+//
 //sigo:interrupt rtcHandler RtcHandler
 func rtcHandler() {
 	if mode0.Mode0.Intflag.GetCmp0() {
-		mode0.Mode0.Intflag.SetCmp0(true)
+		mode0.Mode0.Intflag.Store(mode0.RegisterIntflagFieldCmp0Mask)
 		if RTC.onCompare0 != nil {
 			RTC.onCompare0()
 		}
 	}
 	if mode0.Mode0.Intflag.GetCmp1() {
-		mode0.Mode0.Intflag.SetCmp1(true)
+		mode0.Mode0.Intflag.Store(mode0.RegisterIntflagFieldCmp1Mask)
 		if RTC.onCompare1 != nil {
 			RTC.onCompare1()
 		}
 	}
 	if mode0.Mode0.Intflag.GetOvf() {
-		mode0.Mode0.Intflag.SetOvf(true)
+		mode0.Mode0.Intflag.Store(mode0.RegisterIntflagFieldOvfMask)
 		if RTC.onOverflow != nil {
 			RTC.onOverflow()
 		}

@@ -2131,14 +2131,18 @@ func (r *RegisterSrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x38)|0x7)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x38)|0x7)&^mask)
 }
 
 func (r *RegisterSrType) HasBits(mask uint32) bool {
@@ -2156,13 +2160,11 @@ func (r *RegisterSrType) GetIrs() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldIrsMask) != 0
 }
 
-// SetIrs Interrupt rising edge status The flag is set by hardware and reset by software. Note: If this bit is written by software to 1 it will be set.
-func (r *RegisterSrType) SetIrs(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldIrsMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldIrsMask)
-	}
+// ClearIrs Interrupt rising edge status The flag is set by hardware and reset by software. Note: If this bit is written by software to 1 it will be set.
+//
+// ClearIrs clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearIrs() {
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x38)|0x7)&^RegisterSrFieldIrsMask)
 }
 
 const (
@@ -2175,13 +2177,11 @@ func (r *RegisterSrType) GetIls() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldIlsMask) != 0
 }
 
-// SetIls Interrupt high-level status The flag is set by hardware and reset by software.
-func (r *RegisterSrType) SetIls(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldIlsMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldIlsMask)
-	}
+// ClearIls Interrupt high-level status The flag is set by hardware and reset by software.
+//
+// ClearIls clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearIls() {
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x38)|0x7)&^RegisterSrFieldIlsMask)
 }
 
 const (
@@ -2194,13 +2194,11 @@ func (r *RegisterSrType) GetIfs() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldIfsMask) != 0
 }
 
-// SetIfs Interrupt falling edge status The flag is set by hardware and reset by software. Note: If this bit is written by software to 1 it will be set.
-func (r *RegisterSrType) SetIfs(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldIfsMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldIfsMask)
-	}
+// ClearIfs Interrupt falling edge status The flag is set by hardware and reset by software. Note: If this bit is written by software to 1 it will be set.
+//
+// ClearIfs clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearIfs() {
+	volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x38)|0x7)&^RegisterSrFieldIfsMask)
 }
 
 const (
@@ -2216,9 +2214,9 @@ func (r *RegisterSrType) GetIren() bool {
 // SetIren Interrupt rising edge detection enable bit
 func (r *RegisterSrType) SetIren(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldIrenMask)
+		volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x30)|0x7)|RegisterSrFieldIrenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldIrenMask)
+		volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x30)|0x7)&^RegisterSrFieldIrenMask)
 	}
 }
 
@@ -2235,9 +2233,9 @@ func (r *RegisterSrType) GetIlen() bool {
 // SetIlen Interrupt high-level detection enable bit
 func (r *RegisterSrType) SetIlen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldIlenMask)
+		volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x28)|0x7)|RegisterSrFieldIlenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldIlenMask)
+		volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x28)|0x7)&^RegisterSrFieldIlenMask)
 	}
 }
 
@@ -2254,9 +2252,9 @@ func (r *RegisterSrType) GetIfen() bool {
 // SetIfen Interrupt falling edge detection enable bit
 func (r *RegisterSrType) SetIfen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldIfenMask)
+		volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x18)|0x7)|RegisterSrFieldIfenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldIfenMask)
+		volatile.StoreUint32((*uint32)(r), ((volatile.LoadUint32((*uint32)(r))&0x18)|0x7)&^RegisterSrFieldIfenMask)
 	}
 }
 

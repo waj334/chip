@@ -359,14 +359,18 @@ func (r *RegisterInintrawchType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterInintrawchType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterInintrawchType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterInintrawchType) HasBits(mask uint32) bool {
@@ -384,13 +388,11 @@ func (r *RegisterInintrawchType) GetIndone() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterInintrawchFieldIndoneMask) != 0
 }
 
-// SetIndone The raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received for Rx channel 0.
-func (r *RegisterInintrawchType) SetIndone(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintrawchFieldIndoneMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintrawchFieldIndoneMask)
-	}
+// ClearIndone The raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received for Rx channel 0.
+//
+// ClearIndone clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintrawchType) ClearIndone() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintrawchFieldIndoneMask)
 }
 
 const (
@@ -403,13 +405,11 @@ func (r *RegisterInintrawchType) GetInsuceof() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterInintrawchFieldInsuceofMask) != 0
 }
 
-// SetInsuceof The raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received for Rx channel 0. For UHCI0, the raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received and no data error is detected for Rx channel 0.
-func (r *RegisterInintrawchType) SetInsuceof(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintrawchFieldInsuceofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintrawchFieldInsuceofMask)
-	}
+// ClearInsuceof The raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received for Rx channel 0. For UHCI0, the raw interrupt bit turns to high level when the last data pointed by one inlink descriptor has been received and no data error is detected for Rx channel 0.
+//
+// ClearInsuceof clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintrawchType) ClearInsuceof() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintrawchFieldInsuceofMask)
 }
 
 const (
@@ -422,13 +422,11 @@ func (r *RegisterInintrawchType) GetInerreof() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterInintrawchFieldInerreofMask) != 0
 }
 
-// SetInerreof The raw interrupt bit turns to high level when data error is detected only in the case that the peripheral is UHCI0 for Rx channel 0. For other peripherals, this raw interrupt is reserved.
-func (r *RegisterInintrawchType) SetInerreof(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintrawchFieldInerreofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintrawchFieldInerreofMask)
-	}
+// ClearInerreof The raw interrupt bit turns to high level when data error is detected only in the case that the peripheral is UHCI0 for Rx channel 0. For other peripherals, this raw interrupt is reserved.
+//
+// ClearInerreof clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintrawchType) ClearInerreof() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintrawchFieldInerreofMask)
 }
 
 const (
@@ -441,13 +439,11 @@ func (r *RegisterInintrawchType) GetIndscrerr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterInintrawchFieldIndscrerrMask) != 0
 }
 
-// SetIndscrerr The raw interrupt bit turns to high level when detecting inlink descriptor error, including owner error, the second and third word error of inlink descriptor for Rx channel 0.
-func (r *RegisterInintrawchType) SetIndscrerr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintrawchFieldIndscrerrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintrawchFieldIndscrerrMask)
-	}
+// ClearIndscrerr The raw interrupt bit turns to high level when detecting inlink descriptor error, including owner error, the second and third word error of inlink descriptor for Rx channel 0.
+//
+// ClearIndscrerr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintrawchType) ClearIndscrerr() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintrawchFieldIndscrerrMask)
 }
 
 const (
@@ -460,13 +456,11 @@ func (r *RegisterInintrawchType) GetIndscrempty() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterInintrawchFieldIndscremptyMask) != 0
 }
 
-// SetIndscrempty The raw interrupt bit turns to high level when Rx buffer pointed by inlink is full and receiving data is not completed, but there is no more inlink for Rx channel 0.
-func (r *RegisterInintrawchType) SetIndscrempty(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintrawchFieldIndscremptyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintrawchFieldIndscremptyMask)
-	}
+// ClearIndscrempty The raw interrupt bit turns to high level when Rx buffer pointed by inlink is full and receiving data is not completed, but there is no more inlink for Rx channel 0.
+//
+// ClearIndscrempty clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintrawchType) ClearIndscrempty() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintrawchFieldIndscremptyMask)
 }
 
 const (
@@ -479,13 +473,11 @@ func (r *RegisterInintrawchType) GetInfifofullwm() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterInintrawchFieldInfifofullwmMask) != 0
 }
 
-// SetInfifofullwm The raw interrupt bit turns to high level when received data byte number is up to threshold configured by REG_DMA_INFIFO_FULL_THRS_CH0 in Rx FIFO of channel 0.
-func (r *RegisterInintrawchType) SetInfifofullwm(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintrawchFieldInfifofullwmMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintrawchFieldInfifofullwmMask)
-	}
+// ClearInfifofullwm The raw interrupt bit turns to high level when received data byte number is up to threshold configured by REG_DMA_INFIFO_FULL_THRS_CH0 in Rx FIFO of channel 0.
+//
+// ClearInfifofullwm clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintrawchType) ClearInfifofullwm() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintrawchFieldInfifofullwmMask)
 }
 
 const (
@@ -498,13 +490,11 @@ func (r *RegisterInintrawchType) GetInfifoovfl1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterInintrawchFieldInfifoovfl1Mask) != 0
 }
 
-// SetInfifoovfl1 This raw interrupt bit turns to high level when level 1 fifo of Rx channel 0 is overflow.
-func (r *RegisterInintrawchType) SetInfifoovfl1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintrawchFieldInfifoovfl1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintrawchFieldInfifoovfl1Mask)
-	}
+// ClearInfifoovfl1 This raw interrupt bit turns to high level when level 1 fifo of Rx channel 0 is overflow.
+//
+// ClearInfifoovfl1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintrawchType) ClearInfifoovfl1() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintrawchFieldInfifoovfl1Mask)
 }
 
 const (
@@ -517,13 +507,11 @@ func (r *RegisterInintrawchType) GetInfifoudfl1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterInintrawchFieldInfifoudfl1Mask) != 0
 }
 
-// SetInfifoudfl1 This raw interrupt bit turns to high level when level 1 fifo of Rx channel 0 is underflow.
-func (r *RegisterInintrawchType) SetInfifoudfl1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintrawchFieldInfifoudfl1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintrawchFieldInfifoudfl1Mask)
-	}
+// ClearInfifoudfl1 This raw interrupt bit turns to high level when level 1 fifo of Rx channel 0 is underflow.
+//
+// ClearInfifoudfl1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintrawchType) ClearInfifoudfl1() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintrawchFieldInfifoudfl1Mask)
 }
 
 const (
@@ -536,13 +524,11 @@ func (r *RegisterInintrawchType) GetInfifoovfl3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterInintrawchFieldInfifoovfl3Mask) != 0
 }
 
-// SetInfifoovfl3 This raw interrupt bit turns to high level when level 3 fifo of Rx channel 0 is overflow.
-func (r *RegisterInintrawchType) SetInfifoovfl3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintrawchFieldInfifoovfl3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintrawchFieldInfifoovfl3Mask)
-	}
+// ClearInfifoovfl3 This raw interrupt bit turns to high level when level 3 fifo of Rx channel 0 is overflow.
+//
+// ClearInfifoovfl3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintrawchType) ClearInfifoovfl3() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintrawchFieldInfifoovfl3Mask)
 }
 
 const (
@@ -555,13 +541,11 @@ func (r *RegisterInintrawchType) GetInfifoudfl3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterInintrawchFieldInfifoudfl3Mask) != 0
 }
 
-// SetInfifoudfl3 This raw interrupt bit turns to high level when level 3 fifo of Rx channel 0 is underflow.
-func (r *RegisterInintrawchType) SetInfifoudfl3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintrawchFieldInfifoudfl3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintrawchFieldInfifoudfl3Mask)
-	}
+// ClearInfifoudfl3 This raw interrupt bit turns to high level when level 3 fifo of Rx channel 0 is underflow.
+//
+// ClearInfifoudfl3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintrawchType) ClearInfifoudfl3() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintrawchFieldInfifoudfl3Mask)
 }
 
 // RegisterInintstchType Masked interrupt of Rx channel 0
@@ -917,14 +901,18 @@ func (r *RegisterInintclrchType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterInintclrchType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterInintclrchType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterInintclrchType) HasBits(mask uint32) bool {
@@ -938,12 +926,10 @@ const (
 )
 
 // SetIndone Set this bit to clear the IN_DONE_CH_INT interrupt.
-func (r *RegisterInintclrchType) SetIndone(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintclrchFieldIndoneMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintclrchFieldIndoneMask)
-	}
+//
+// SetIndone sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintclrchType) SetIndone() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintclrchFieldIndoneMask)
 }
 
 const (
@@ -952,12 +938,10 @@ const (
 )
 
 // SetInsuceof Set this bit to clear the IN_SUC_EOF_CH_INT interrupt.
-func (r *RegisterInintclrchType) SetInsuceof(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintclrchFieldInsuceofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintclrchFieldInsuceofMask)
-	}
+//
+// SetInsuceof sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintclrchType) SetInsuceof() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintclrchFieldInsuceofMask)
 }
 
 const (
@@ -966,12 +950,10 @@ const (
 )
 
 // SetInerreof Set this bit to clear the IN_ERR_EOF_CH_INT interrupt.
-func (r *RegisterInintclrchType) SetInerreof(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintclrchFieldInerreofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintclrchFieldInerreofMask)
-	}
+//
+// SetInerreof sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintclrchType) SetInerreof() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintclrchFieldInerreofMask)
 }
 
 const (
@@ -980,12 +962,10 @@ const (
 )
 
 // SetIndscrerr Set this bit to clear the IN_DSCR_ERR_CH_INT interrupt.
-func (r *RegisterInintclrchType) SetIndscrerr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintclrchFieldIndscrerrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintclrchFieldIndscrerrMask)
-	}
+//
+// SetIndscrerr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintclrchType) SetIndscrerr() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintclrchFieldIndscrerrMask)
 }
 
 const (
@@ -994,12 +974,10 @@ const (
 )
 
 // SetIndscrempty Set this bit to clear the IN_DSCR_EMPTY_CH_INT interrupt.
-func (r *RegisterInintclrchType) SetIndscrempty(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintclrchFieldIndscremptyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintclrchFieldIndscremptyMask)
-	}
+//
+// SetIndscrempty sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintclrchType) SetIndscrempty() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintclrchFieldIndscremptyMask)
 }
 
 const (
@@ -1008,12 +986,10 @@ const (
 )
 
 // SetDmainfifofullwm Set this bit to clear the INFIFO_FULL_WM_CH_INT interrupt.
-func (r *RegisterInintclrchType) SetDmainfifofullwm(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintclrchFieldDmainfifofullwmMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintclrchFieldDmainfifofullwmMask)
-	}
+//
+// SetDmainfifofullwm sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintclrchType) SetDmainfifofullwm() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintclrchFieldDmainfifofullwmMask)
 }
 
 const (
@@ -1022,12 +998,10 @@ const (
 )
 
 // SetInfifoovfl1 Set this bit to clear the INFIFO_OVF_L1_CH_INT interrupt.
-func (r *RegisterInintclrchType) SetInfifoovfl1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintclrchFieldInfifoovfl1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintclrchFieldInfifoovfl1Mask)
-	}
+//
+// SetInfifoovfl1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintclrchType) SetInfifoovfl1() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintclrchFieldInfifoovfl1Mask)
 }
 
 const (
@@ -1036,12 +1010,10 @@ const (
 )
 
 // SetInfifoudfl1 Set this bit to clear the INFIFO_UDF_L1_CH_INT interrupt.
-func (r *RegisterInintclrchType) SetInfifoudfl1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintclrchFieldInfifoudfl1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintclrchFieldInfifoudfl1Mask)
-	}
+//
+// SetInfifoudfl1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintclrchType) SetInfifoudfl1() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintclrchFieldInfifoudfl1Mask)
 }
 
 const (
@@ -1050,12 +1022,10 @@ const (
 )
 
 // SetInfifoovfl3 Set this bit to clear the INFIFO_OVF_L3_CH_INT interrupt.
-func (r *RegisterInintclrchType) SetInfifoovfl3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintclrchFieldInfifoovfl3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintclrchFieldInfifoovfl3Mask)
-	}
+//
+// SetInfifoovfl3 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintclrchType) SetInfifoovfl3() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintclrchFieldInfifoovfl3Mask)
 }
 
 const (
@@ -1064,12 +1034,10 @@ const (
 )
 
 // SetInfifoudfl3 Set this bit to clear the INFIFO_UDF_L3_CH_INT interrupt.
-func (r *RegisterInintclrchType) SetInfifoudfl3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInintclrchFieldInfifoudfl3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInintclrchFieldInfifoudfl3Mask)
-	}
+//
+// SetInfifoudfl3 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInintclrchType) SetInfifoudfl3() {
+	volatile.StoreUint32((*uint32)(r), RegisterInintclrchFieldInfifoudfl3Mask)
 }
 
 // RegisterInfifostatuschType Receive FIFO status of Rx channel 0
@@ -1249,14 +1217,18 @@ func (r *RegisterInpopchType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterInpopchType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterInpopchType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterInpopchType) HasBits(mask uint32) bool {
@@ -1285,12 +1257,10 @@ func (r *RegisterInpopchType) GetInfifopop() bool {
 }
 
 // SetInfifopop Set this bit to pop data from DMA FIFO.
-func (r *RegisterInpopchType) SetInfifopop(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInpopchFieldInfifopopMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInpopchFieldInfifopopMask)
-	}
+//
+// SetInfifopop sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInpopchType) SetInfifopop() {
+	volatile.StoreUint32((*uint32)(r), RegisterInpopchFieldInfifopopMask)
 }
 
 // RegisterInlinkchType Link descriptor configure and control register of Rx channel 0
@@ -1304,14 +1274,18 @@ func (r *RegisterInlinkchType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterInlinkchType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterInlinkchType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fffff)&^mask)
 }
 
 func (r *RegisterInlinkchType) HasBits(mask uint32) bool {
@@ -1331,7 +1305,7 @@ func (r *RegisterInlinkchType) GetInlinkaddr() uint32 {
 
 // SetInlinkaddr This register stores the 20 least significant bits of the first inlink descriptor's address.
 func (r *RegisterInlinkchType) SetInlinkaddr(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterInlinkchFieldInlinkaddrMask)|(uint32(value)<<RegisterInlinkchFieldInlinkaddrShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x100000)|(uint32(value)<<RegisterInlinkchFieldInlinkaddrShift))
 }
 
 const (
@@ -1347,9 +1321,9 @@ func (r *RegisterInlinkchType) GetInlinkautoret() bool {
 // SetInlinkautoret Set this bit to return to current inlink descriptor's address, when there are some errors in current receiving data.
 func (r *RegisterInlinkchType) SetInlinkautoret(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInlinkchFieldInlinkautoretMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfffff)|RegisterInlinkchFieldInlinkautoretMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInlinkchFieldInlinkautoretMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfffff)&^RegisterInlinkchFieldInlinkautoretMask)
 	}
 }
 
@@ -1364,12 +1338,10 @@ func (r *RegisterInlinkchType) GetInlinkstop() bool {
 }
 
 // SetInlinkstop Set this bit to stop dealing with the inlink descriptors.
-func (r *RegisterInlinkchType) SetInlinkstop(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInlinkchFieldInlinkstopMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInlinkchFieldInlinkstopMask)
-	}
+//
+// SetInlinkstop sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInlinkchType) SetInlinkstop() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fffff)|RegisterInlinkchFieldInlinkstopMask)
 }
 
 const (
@@ -1383,12 +1355,10 @@ func (r *RegisterInlinkchType) GetInlinkstart() bool {
 }
 
 // SetInlinkstart Set this bit to start dealing with the inlink descriptors.
-func (r *RegisterInlinkchType) SetInlinkstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInlinkchFieldInlinkstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInlinkchFieldInlinkstartMask)
-	}
+//
+// SetInlinkstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInlinkchType) SetInlinkstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fffff)|RegisterInlinkchFieldInlinkstartMask)
 }
 
 const (
@@ -1402,12 +1372,10 @@ func (r *RegisterInlinkchType) GetInlinkrestart() bool {
 }
 
 // SetInlinkrestart Set this bit to mount a new inlink descriptor.
-func (r *RegisterInlinkchType) SetInlinkrestart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterInlinkchFieldInlinkrestartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterInlinkchFieldInlinkrestartMask)
-	}
+//
+// SetInlinkrestart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterInlinkchType) SetInlinkrestart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fffff)|RegisterInlinkchFieldInlinkrestartMask)
 }
 
 const (
@@ -1990,14 +1958,18 @@ func (r *RegisterOutintrawchType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterOutintrawchType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterOutintrawchType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterOutintrawchType) HasBits(mask uint32) bool {
@@ -2015,13 +1987,11 @@ func (r *RegisterOutintrawchType) GetOutdone() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutintrawchFieldOutdoneMask) != 0
 }
 
-// SetOutdone The raw interrupt bit turns to high level when the last data pointed by one outlink descriptor has been transmitted to peripherals for Tx channel 0.
-func (r *RegisterOutintrawchType) SetOutdone(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintrawchFieldOutdoneMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintrawchFieldOutdoneMask)
-	}
+// ClearOutdone The raw interrupt bit turns to high level when the last data pointed by one outlink descriptor has been transmitted to peripherals for Tx channel 0.
+//
+// ClearOutdone clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutintrawchType) ClearOutdone() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutintrawchFieldOutdoneMask)
 }
 
 const (
@@ -2034,13 +2004,11 @@ func (r *RegisterOutintrawchType) GetOuteof() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutintrawchFieldOuteofMask) != 0
 }
 
-// SetOuteof The raw interrupt bit turns to high level when the last data pointed by one outlink descriptor has been read from memory for Tx channel 0.
-func (r *RegisterOutintrawchType) SetOuteof(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintrawchFieldOuteofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintrawchFieldOuteofMask)
-	}
+// ClearOuteof The raw interrupt bit turns to high level when the last data pointed by one outlink descriptor has been read from memory for Tx channel 0.
+//
+// ClearOuteof clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutintrawchType) ClearOuteof() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutintrawchFieldOuteofMask)
 }
 
 const (
@@ -2053,13 +2021,11 @@ func (r *RegisterOutintrawchType) GetOutdscrerr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutintrawchFieldOutdscrerrMask) != 0
 }
 
-// SetOutdscrerr The raw interrupt bit turns to high level when detecting outlink descriptor error, including owner error, the second and third word error of outlink descriptor for Tx channel 0.
-func (r *RegisterOutintrawchType) SetOutdscrerr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintrawchFieldOutdscrerrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintrawchFieldOutdscrerrMask)
-	}
+// ClearOutdscrerr The raw interrupt bit turns to high level when detecting outlink descriptor error, including owner error, the second and third word error of outlink descriptor for Tx channel 0.
+//
+// ClearOutdscrerr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutintrawchType) ClearOutdscrerr() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutintrawchFieldOutdscrerrMask)
 }
 
 const (
@@ -2072,13 +2038,11 @@ func (r *RegisterOutintrawchType) GetOuttotaleof() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutintrawchFieldOuttotaleofMask) != 0
 }
 
-// SetOuttotaleof The raw interrupt bit turns to high level when data corresponding a outlink (includes one link descriptor or few link descriptors) is transmitted out for Tx channel 0.
-func (r *RegisterOutintrawchType) SetOuttotaleof(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintrawchFieldOuttotaleofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintrawchFieldOuttotaleofMask)
-	}
+// ClearOuttotaleof The raw interrupt bit turns to high level when data corresponding a outlink (includes one link descriptor or few link descriptors) is transmitted out for Tx channel 0.
+//
+// ClearOuttotaleof clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutintrawchType) ClearOuttotaleof() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutintrawchFieldOuttotaleofMask)
 }
 
 const (
@@ -2091,13 +2055,11 @@ func (r *RegisterOutintrawchType) GetOutfifoovfl1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutintrawchFieldOutfifoovfl1Mask) != 0
 }
 
-// SetOutfifoovfl1 This raw interrupt bit turns to high level when level 1 fifo of Tx channel 0 is overflow.
-func (r *RegisterOutintrawchType) SetOutfifoovfl1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintrawchFieldOutfifoovfl1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintrawchFieldOutfifoovfl1Mask)
-	}
+// ClearOutfifoovfl1 This raw interrupt bit turns to high level when level 1 fifo of Tx channel 0 is overflow.
+//
+// ClearOutfifoovfl1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutintrawchType) ClearOutfifoovfl1() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutintrawchFieldOutfifoovfl1Mask)
 }
 
 const (
@@ -2110,13 +2072,11 @@ func (r *RegisterOutintrawchType) GetOutfifoudfl1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutintrawchFieldOutfifoudfl1Mask) != 0
 }
 
-// SetOutfifoudfl1 This raw interrupt bit turns to high level when level 1 fifo of Tx channel 0 is underflow.
-func (r *RegisterOutintrawchType) SetOutfifoudfl1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintrawchFieldOutfifoudfl1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintrawchFieldOutfifoudfl1Mask)
-	}
+// ClearOutfifoudfl1 This raw interrupt bit turns to high level when level 1 fifo of Tx channel 0 is underflow.
+//
+// ClearOutfifoudfl1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutintrawchType) ClearOutfifoudfl1() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutintrawchFieldOutfifoudfl1Mask)
 }
 
 const (
@@ -2129,13 +2089,11 @@ func (r *RegisterOutintrawchType) GetOutfifoovfl3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutintrawchFieldOutfifoovfl3Mask) != 0
 }
 
-// SetOutfifoovfl3 This raw interrupt bit turns to high level when level 3 fifo of Tx channel 0 is overflow.
-func (r *RegisterOutintrawchType) SetOutfifoovfl3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintrawchFieldOutfifoovfl3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintrawchFieldOutfifoovfl3Mask)
-	}
+// ClearOutfifoovfl3 This raw interrupt bit turns to high level when level 3 fifo of Tx channel 0 is overflow.
+//
+// ClearOutfifoovfl3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutintrawchType) ClearOutfifoovfl3() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutintrawchFieldOutfifoovfl3Mask)
 }
 
 const (
@@ -2148,13 +2106,11 @@ func (r *RegisterOutintrawchType) GetOutfifoudfl3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOutintrawchFieldOutfifoudfl3Mask) != 0
 }
 
-// SetOutfifoudfl3 This raw interrupt bit turns to high level when level 3 fifo of Tx channel 0 is underflow.
-func (r *RegisterOutintrawchType) SetOutfifoudfl3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintrawchFieldOutfifoudfl3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintrawchFieldOutfifoudfl3Mask)
-	}
+// ClearOutfifoudfl3 This raw interrupt bit turns to high level when level 3 fifo of Tx channel 0 is underflow.
+//
+// ClearOutfifoudfl3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutintrawchType) ClearOutfifoudfl3() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutintrawchFieldOutfifoudfl3Mask)
 }
 
 // RegisterOutintstchType Masked interrupt of Tx channel 0
@@ -2452,14 +2408,18 @@ func (r *RegisterOutintclrchType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterOutintclrchType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterOutintclrchType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterOutintclrchType) HasBits(mask uint32) bool {
@@ -2473,12 +2433,10 @@ const (
 )
 
 // SetOutdone Set this bit to clear the OUT_DONE_CH_INT interrupt.
-func (r *RegisterOutintclrchType) SetOutdone(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintclrchFieldOutdoneMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintclrchFieldOutdoneMask)
-	}
+//
+// SetOutdone sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutintclrchType) SetOutdone() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutintclrchFieldOutdoneMask)
 }
 
 const (
@@ -2487,12 +2445,10 @@ const (
 )
 
 // SetOuteof Set this bit to clear the OUT_EOF_CH_INT interrupt.
-func (r *RegisterOutintclrchType) SetOuteof(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintclrchFieldOuteofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintclrchFieldOuteofMask)
-	}
+//
+// SetOuteof sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutintclrchType) SetOuteof() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutintclrchFieldOuteofMask)
 }
 
 const (
@@ -2501,12 +2457,10 @@ const (
 )
 
 // SetOutdscrerr Set this bit to clear the OUT_DSCR_ERR_CH_INT interrupt.
-func (r *RegisterOutintclrchType) SetOutdscrerr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintclrchFieldOutdscrerrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintclrchFieldOutdscrerrMask)
-	}
+//
+// SetOutdscrerr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutintclrchType) SetOutdscrerr() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutintclrchFieldOutdscrerrMask)
 }
 
 const (
@@ -2515,12 +2469,10 @@ const (
 )
 
 // SetOuttotaleof Set this bit to clear the OUT_TOTAL_EOF_CH_INT interrupt.
-func (r *RegisterOutintclrchType) SetOuttotaleof(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintclrchFieldOuttotaleofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintclrchFieldOuttotaleofMask)
-	}
+//
+// SetOuttotaleof sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutintclrchType) SetOuttotaleof() {
+	volatile.StoreUint32((*uint32)(r), RegisterOutintclrchFieldOuttotaleofMask)
 }
 
 const (
@@ -2531,9 +2483,9 @@ const (
 // SetOutfifoovfl1 Set this bit to clear the OUTFIFO_OVF_L1_CH_INT interrupt.
 func (r *RegisterOutintclrchType) SetOutfifoovfl1(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintclrchFieldOutfifoovfl1Mask)
+		volatile.StoreUint32((*uint32)(r), RegisterOutintclrchFieldOutfifoovfl1Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintclrchFieldOutfifoovfl1Mask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -2545,9 +2497,9 @@ const (
 // SetOutfifoudfl1 Set this bit to clear the OUTFIFO_UDF_L1_CH_INT interrupt.
 func (r *RegisterOutintclrchType) SetOutfifoudfl1(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintclrchFieldOutfifoudfl1Mask)
+		volatile.StoreUint32((*uint32)(r), RegisterOutintclrchFieldOutfifoudfl1Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintclrchFieldOutfifoudfl1Mask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -2559,9 +2511,9 @@ const (
 // SetOutfifoovfl3 Set this bit to clear the OUTFIFO_OVF_L3_CH_INT interrupt.
 func (r *RegisterOutintclrchType) SetOutfifoovfl3(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintclrchFieldOutfifoovfl3Mask)
+		volatile.StoreUint32((*uint32)(r), RegisterOutintclrchFieldOutfifoovfl3Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintclrchFieldOutfifoovfl3Mask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -2573,9 +2525,9 @@ const (
 // SetOutfifoudfl3 Set this bit to clear the OUTFIFO_UDF_L3_CH_INT interrupt.
 func (r *RegisterOutintclrchType) SetOutfifoudfl3(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutintclrchFieldOutfifoudfl3Mask)
+		volatile.StoreUint32((*uint32)(r), RegisterOutintclrchFieldOutfifoudfl3Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutintclrchFieldOutfifoudfl3Mask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -2746,14 +2698,18 @@ func (r *RegisterOutpushchType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterOutpushchType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterOutpushchType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)&^mask)
 }
 
 func (r *RegisterOutpushchType) HasBits(mask uint32) bool {
@@ -2773,7 +2729,7 @@ func (r *RegisterOutpushchType) GetOutfifowdata() uint16 {
 
 // SetOutfifowdata This register stores the data that need to be pushed into DMA FIFO.
 func (r *RegisterOutpushchType) SetOutfifowdata(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterOutpushchFieldOutfifowdataMask)|(uint32(value)<<RegisterOutpushchFieldOutfifowdataShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterOutpushchFieldOutfifowdataShift))
 }
 
 const (
@@ -2787,12 +2743,10 @@ func (r *RegisterOutpushchType) GetOutfifopush() bool {
 }
 
 // SetOutfifopush Set this bit to push data into DMA FIFO.
-func (r *RegisterOutpushchType) SetOutfifopush(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutpushchFieldOutfifopushMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutpushchFieldOutfifopushMask)
-	}
+//
+// SetOutfifopush sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutpushchType) SetOutfifopush() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff)|RegisterOutpushchFieldOutfifopushMask)
 }
 
 // RegisterOutlinkchType Link descriptor configure and control register of Tx channel 0
@@ -2806,14 +2760,18 @@ func (r *RegisterOutlinkchType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterOutlinkchType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfffff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterOutlinkchType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfffff)&^mask)
 }
 
 func (r *RegisterOutlinkchType) HasBits(mask uint32) bool {
@@ -2833,7 +2791,7 @@ func (r *RegisterOutlinkchType) GetOutlinkaddr() uint32 {
 
 // SetOutlinkaddr This register stores the 20 least significant bits of the first outlink descriptor's address.
 func (r *RegisterOutlinkchType) SetOutlinkaddr(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterOutlinkchFieldOutlinkaddrMask)|(uint32(value)<<RegisterOutlinkchFieldOutlinkaddrShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterOutlinkchFieldOutlinkaddrShift))
 }
 
 const (
@@ -2847,12 +2805,10 @@ func (r *RegisterOutlinkchType) GetOutlinkstop() bool {
 }
 
 // SetOutlinkstop Set this bit to stop dealing with the outlink descriptors.
-func (r *RegisterOutlinkchType) SetOutlinkstop(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutlinkchFieldOutlinkstopMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutlinkchFieldOutlinkstopMask)
-	}
+//
+// SetOutlinkstop sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutlinkchType) SetOutlinkstop() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfffff)|RegisterOutlinkchFieldOutlinkstopMask)
 }
 
 const (
@@ -2866,12 +2822,10 @@ func (r *RegisterOutlinkchType) GetOutlinkstart() bool {
 }
 
 // SetOutlinkstart Set this bit to start dealing with the outlink descriptors.
-func (r *RegisterOutlinkchType) SetOutlinkstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutlinkchFieldOutlinkstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutlinkchFieldOutlinkstartMask)
-	}
+//
+// SetOutlinkstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutlinkchType) SetOutlinkstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfffff)|RegisterOutlinkchFieldOutlinkstartMask)
 }
 
 const (
@@ -2885,12 +2839,10 @@ func (r *RegisterOutlinkchType) GetOutlinkrestart() bool {
 }
 
 // SetOutlinkrestart Set this bit to restart a new outlink from the last address.
-func (r *RegisterOutlinkchType) SetOutlinkrestart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOutlinkchFieldOutlinkrestartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOutlinkchFieldOutlinkrestartMask)
-	}
+//
+// SetOutlinkrestart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOutlinkchType) SetOutlinkrestart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfffff)|RegisterOutlinkchFieldOutlinkrestartMask)
 }
 
 const (
@@ -3688,14 +3640,18 @@ func (r *RegisterExtmemrejectintrawType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterExtmemrejectintrawType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterExtmemrejectintrawType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterExtmemrejectintrawType) HasBits(mask uint32) bool {
@@ -3713,13 +3669,11 @@ func (r *RegisterExtmemrejectintrawType) GetExtmemrejectintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterExtmemrejectintrawFieldExtmemrejectintrawMask) != 0
 }
 
-// SetExtmemrejectintraw The raw interrupt bit turns to high level when accessing external RAM is rejected by permission control.
-func (r *RegisterExtmemrejectintrawType) SetExtmemrejectintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterExtmemrejectintrawFieldExtmemrejectintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterExtmemrejectintrawFieldExtmemrejectintrawMask)
-	}
+// ClearExtmemrejectintraw The raw interrupt bit turns to high level when accessing external RAM is rejected by permission control.
+//
+// ClearExtmemrejectintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterExtmemrejectintrawType) ClearExtmemrejectintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterExtmemrejectintrawFieldExtmemrejectintrawMask)
 }
 
 // RegisterExtmemrejectintstType Masked interrupt status of external RAM permission
@@ -3814,14 +3768,18 @@ func (r *RegisterExtmemrejectintclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterExtmemrejectintclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterExtmemrejectintclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterExtmemrejectintclrType) HasBits(mask uint32) bool {
@@ -3834,13 +3792,11 @@ const (
 	RegisterExtmemrejectintclrFieldExtmemrejectintclrMask  = 0x1
 )
 
-// SetExtmemrejectintclr Set this bit to clear the EXTMEM_REJECT_INT interrupt.
-func (r *RegisterExtmemrejectintclrType) SetExtmemrejectintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterExtmemrejectintclrFieldExtmemrejectintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterExtmemrejectintclrFieldExtmemrejectintclrMask)
-	}
+// ClearExtmemrejectintclr Set this bit to clear the EXTMEM_REJECT_INT interrupt.
+//
+// ClearExtmemrejectintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterExtmemrejectintclrType) ClearExtmemrejectintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterExtmemrejectintclrFieldExtmemrejectintclrMask)
 }
 
 // RegisterDateType Version control register

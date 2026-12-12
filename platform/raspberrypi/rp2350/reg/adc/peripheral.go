@@ -34,14 +34,18 @@ func (r *RegisterCsType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCsType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fff00b)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCsType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fff00b)&^mask)
 }
 
 func (r *RegisterCsType) HasBits(mask uint32) bool {
@@ -62,9 +66,9 @@ func (r *RegisterCsType) GetEn() bool {
 // SetEn Power on ADC and enable its clock. 1 - enabled. 0 - disabled.
 func (r *RegisterCsType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fff00a)|RegisterCsFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCsFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fff00a)&^RegisterCsFieldEnMask)
 	}
 }
 
@@ -81,9 +85,9 @@ func (r *RegisterCsType) GetTsen() bool {
 // SetTsen Power on temperature sensor. 1 - enabled. 0 - disabled.
 func (r *RegisterCsType) SetTsen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsFieldTsenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fff009)|RegisterCsFieldTsenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCsFieldTsenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fff009)&^RegisterCsFieldTsenMask)
 	}
 }
 
@@ -98,12 +102,10 @@ func (r *RegisterCsType) GetStartonce() bool {
 }
 
 // SetStartonce Start a single conversion. Self-clearing. Ignored if start_many is asserted.
-func (r *RegisterCsType) SetStartonce(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsFieldStartonceMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCsFieldStartonceMask)
-	}
+//
+// SetStartonce sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCsType) SetStartonce() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fff00b)|RegisterCsFieldStartonceMask)
 }
 
 const (
@@ -119,9 +121,9 @@ func (r *RegisterCsType) GetStartmany() bool {
 // SetStartmany Continuously perform conversions whilst this bit is 1. A new conversion will start immediately after the previous finishes.
 func (r *RegisterCsType) SetStartmany(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsFieldStartmanyMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fff003)|RegisterCsFieldStartmanyMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCsFieldStartmanyMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fff003)&^RegisterCsFieldStartmanyMask)
 	}
 }
 
@@ -155,13 +157,11 @@ func (r *RegisterCsType) GetErrsticky() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCsFieldErrstickyMask) != 0
 }
 
-// SetErrsticky Some past ADC conversion encountered an error. Write 1 to clear.
-func (r *RegisterCsType) SetErrsticky(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsFieldErrstickyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCsFieldErrstickyMask)
-	}
+// ClearErrsticky Some past ADC conversion encountered an error. Write 1 to clear.
+//
+// ClearErrsticky clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCsType) ClearErrsticky() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1fff00b)|RegisterCsFieldErrstickyMask)
 }
 
 const (
@@ -176,7 +176,7 @@ func (r *RegisterCsType) GetAinsel() uint8 {
 
 // SetAinsel Select analog mux input. Updated automatically in round-robin mode. This is corrected for the package option so only ADC channels which are bonded are available, and in the correct order
 func (r *RegisterCsType) SetAinsel(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCsFieldAinselMask)|(uint32(value)<<RegisterCsFieldAinselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff000b)|(uint32(value)<<RegisterCsFieldAinselShift))
 }
 
 const (
@@ -191,7 +191,7 @@ func (r *RegisterCsType) GetRrobin() uint16 {
 
 // SetRrobin Round-robin sampling. 1 bit per channel. Set all bits to 0 to disable. Otherwise, the ADC will cycle through each enabled channel in a round-robin fashion. The first channel to be sampled will be the one currently indicated by AINSEL. AINSEL will be updated after each conversion with the newly-selected channel.
 func (r *RegisterCsType) SetRrobin(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCsFieldRrobinMask)|(uint32(value)<<RegisterCsFieldRrobinShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf00b)|(uint32(value)<<RegisterCsFieldRrobinShift))
 }
 
 // RegisterResultType Result of most recent ADC conversion
@@ -240,14 +240,18 @@ func (r *RegisterFcsType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterFcsType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf00000f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterFcsType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf00000f)&^mask)
 }
 
 func (r *RegisterFcsType) HasBits(mask uint32) bool {
@@ -268,9 +272,9 @@ func (r *RegisterFcsType) GetEn() bool {
 // SetEn If 1: write result to the FIFO after each conversion.
 func (r *RegisterFcsType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFcsFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf00000e)|RegisterFcsFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFcsFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf00000e)&^RegisterFcsFieldEnMask)
 	}
 }
 
@@ -287,9 +291,9 @@ func (r *RegisterFcsType) GetShift() bool {
 // SetShift If 1: FIFO results are right-shifted to be one byte in size. Enables DMA to byte buffers.
 func (r *RegisterFcsType) SetShift(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFcsFieldShiftMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf00000d)|RegisterFcsFieldShiftMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFcsFieldShiftMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf00000d)&^RegisterFcsFieldShiftMask)
 	}
 }
 
@@ -306,9 +310,9 @@ func (r *RegisterFcsType) GetErr() bool {
 // SetErr If 1: conversion error bit appears in the FIFO alongside the result
 func (r *RegisterFcsType) SetErr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFcsFieldErrMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf00000b)|RegisterFcsFieldErrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFcsFieldErrMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf00000b)&^RegisterFcsFieldErrMask)
 	}
 }
 
@@ -325,9 +329,9 @@ func (r *RegisterFcsType) GetDreqen() bool {
 // SetDreqen If 1: assert DMA requests when FIFO contains data
 func (r *RegisterFcsType) SetDreqen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFcsFieldDreqenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf000007)|RegisterFcsFieldDreqenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFcsFieldDreqenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf000007)&^RegisterFcsFieldDreqenMask)
 	}
 }
 
@@ -359,13 +363,11 @@ func (r *RegisterFcsType) GetUnder() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFcsFieldUnderMask) != 0
 }
 
-// SetUnder 1 if the FIFO has been underflowed. Write 1 to clear.
-func (r *RegisterFcsType) SetUnder(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFcsFieldUnderMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFcsFieldUnderMask)
-	}
+// ClearUnder 1 if the FIFO has been underflowed. Write 1 to clear.
+//
+// ClearUnder clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFcsType) ClearUnder() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf00000f)|RegisterFcsFieldUnderMask)
 }
 
 const (
@@ -378,13 +380,11 @@ func (r *RegisterFcsType) GetOver() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFcsFieldOverMask) != 0
 }
 
-// SetOver 1 if the FIFO has been overflowed. Write 1 to clear.
-func (r *RegisterFcsType) SetOver(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFcsFieldOverMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFcsFieldOverMask)
-	}
+// ClearOver 1 if the FIFO has been overflowed. Write 1 to clear.
+//
+// ClearOver clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterFcsType) ClearOver() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf00000f)|RegisterFcsFieldOverMask)
 }
 
 const (
@@ -409,7 +409,7 @@ func (r *RegisterFcsType) GetThresh() uint8 {
 
 // SetThresh DREQ/IRQ asserted when level >= threshold
 func (r *RegisterFcsType) SetThresh(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterFcsFieldThreshMask)|(uint32(value)<<RegisterFcsFieldThreshShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|(uint32(value)<<RegisterFcsFieldThreshShift))
 }
 
 // RegisterFifoType Conversion result FIFO
@@ -443,6 +443,7 @@ const (
 	RegisterFifoFieldValMask  = 0xfff
 )
 
+// Reading the register clears Val, Err.
 func (r *RegisterFifoType) GetVal() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterFifoFieldValMask) >> RegisterFifoFieldValShift)
 }
@@ -453,6 +454,8 @@ const (
 )
 
 // GetErr 1 if this particular sample experienced a conversion error. Remains in the same location if the sample is shifted.
+//
+// Reading the register clears Val, Err.
 func (r *RegisterFifoType) GetErr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterFifoFieldErrMask) != 0
 }

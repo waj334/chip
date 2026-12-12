@@ -744,7 +744,7 @@ func (s SDMMC) sendCommand(cmd Command) (Response, error) {
 
 			// The FIFO may now be empty — check whether DATAEND fired.
 			if regs.Star.GetDataend() && volatile.LoadInt32(&state.dataDone) == 0 {
-				regs.Icr.SetDataendc(true)
+				regs.Icr.Store(sdmmc.RegisterIcrFieldDataendcMask)
 				volatile.StoreInt32(&state.dataDone, 1)
 				if volatile.LoadInt32(&state.cmdDone) != 0 {
 					regs.Maskr.Store(0)
@@ -901,15 +901,15 @@ func irqHandler(instance SDMMC) {
 	}
 
 	if status.GetSdioit() {
-		icr.SetSdioitc(true)
+		icr.ClearSdioitc()
 	}
 
 	if status.GetIdmabtc() {
-		icr.SetIdmabtcc(true)
+		icr.ClearIdmabtcc()
 	}
 
 	if status.GetDataend() {
-		icr.SetDataendc(true)
+		icr.ClearDataendc()
 		volatile.StoreInt32(&state.dataDone, 1)
 	}
 
@@ -922,34 +922,34 @@ func irqHandler(instance SDMMC) {
 		status.GetTxunderr() {
 
 		if status.GetCcrcfail() {
-			icr.SetCcrcfailc(true)
+			icr.ClearCcrcfailc()
 			state.lastError = coresdio.ErrCommandCrcFail
 		}
 
 		if status.GetDcrcfail() {
-			icr.SetDcrcfailc(true)
+			icr.ClearDcrcfailc()
 			if state.lastError == nil {
 				state.lastError = coresdio.ErrDataError
 			}
 		}
 
 		if status.GetCtimeout() {
-			icr.SetCtimeoutc(true)
+			icr.ClearCtimeoutc()
 			state.lastError = coresdio.ErrTimeout
 		}
 
 		if status.GetDtimeout() {
-			icr.SetDtimeoutc(true)
+			icr.ClearDtimeoutc()
 			state.lastError = coresdio.ErrTimeout
 		}
 
 		if status.GetRxoverr() {
-			icr.SetRxoverrc(true)
+			icr.ClearRxoverrc()
 			state.lastError = coresdio.ErrDataError
 		}
 
 		if status.GetTxunderr() {
-			icr.SetTxunderrc(true)
+			icr.ClearTxunderrc()
 			state.lastError = coresdio.ErrDataError
 		}
 
@@ -970,7 +970,7 @@ func irqHandler(instance SDMMC) {
 	}
 
 	if status.GetCmdrend() {
-		icr.SetCmdrendc(true)
+		icr.ClearCmdrendc()
 		state.lastResponse[0] = regs.Resp1r.Load()
 		state.lastResponse[1] = regs.Resp2r.Load()
 		state.lastResponse[2] = regs.Resp3r.Load()
@@ -979,7 +979,7 @@ func irqHandler(instance SDMMC) {
 	}
 
 	if status.GetCmdsent() {
-		icr.SetCmdsentc(true)
+		icr.ClearCmdsentc()
 		volatile.StoreInt32(&state.cmdDone, 1)
 	}
 

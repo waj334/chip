@@ -87,14 +87,18 @@ func (r *RegisterEp1confType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEp1confType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEp1confType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterEp1confType) HasBits(mask uint32) bool {
@@ -108,12 +112,10 @@ const (
 )
 
 // SetWrdone Set this bit to indicate writing byte data to UART Tx FIFO is done.
-func (r *RegisterEp1confType) SetWrdone(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEp1confFieldWrdoneMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEp1confFieldWrdoneMask)
-	}
+//
+// SetWrdone sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEp1confType) SetWrdone() {
+	volatile.StoreUint32((*uint32)(r), RegisterEp1confFieldWrdoneMask)
 }
 
 const (
@@ -147,14 +149,18 @@ func (r *RegisterIntrawType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrawType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrawType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrawType) HasBits(mask uint32) bool {
@@ -172,13 +178,11 @@ func (r *RegisterIntrawType) GetJtaginflushintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldJtaginflushintrawMask) != 0
 }
 
-// SetJtaginflushintraw The raw interrupt bit turns to high level when flush cmd is received for IN endpoint 2 of JTAG.
-func (r *RegisterIntrawType) SetJtaginflushintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldJtaginflushintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldJtaginflushintrawMask)
-	}
+// ClearJtaginflushintraw The raw interrupt bit turns to high level when flush cmd is received for IN endpoint 2 of JTAG.
+//
+// ClearJtaginflushintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearJtaginflushintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldJtaginflushintrawMask)
 }
 
 const (
@@ -191,13 +195,11 @@ func (r *RegisterIntrawType) GetSofintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldSofintrawMask) != 0
 }
 
-// SetSofintraw The raw interrupt bit turns to high level when SOF frame is received.
-func (r *RegisterIntrawType) SetSofintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldSofintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldSofintrawMask)
-	}
+// ClearSofintraw The raw interrupt bit turns to high level when SOF frame is received.
+//
+// ClearSofintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearSofintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldSofintrawMask)
 }
 
 const (
@@ -210,13 +212,11 @@ func (r *RegisterIntrawType) GetSerialoutrecvpktintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldSerialoutrecvpktintrawMask) != 0
 }
 
-// SetSerialoutrecvpktintraw The raw interrupt bit turns to high level when Serial Port OUT Endpoint received one packet.
-func (r *RegisterIntrawType) SetSerialoutrecvpktintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldSerialoutrecvpktintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldSerialoutrecvpktintrawMask)
-	}
+// ClearSerialoutrecvpktintraw The raw interrupt bit turns to high level when Serial Port OUT Endpoint received one packet.
+//
+// ClearSerialoutrecvpktintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearSerialoutrecvpktintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldSerialoutrecvpktintrawMask)
 }
 
 const (
@@ -229,13 +229,11 @@ func (r *RegisterIntrawType) GetSerialinemptyintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldSerialinemptyintrawMask) != 0
 }
 
-// SetSerialinemptyintraw The raw interrupt bit turns to high level when Serial Port IN Endpoint is empty.
-func (r *RegisterIntrawType) SetSerialinemptyintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldSerialinemptyintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldSerialinemptyintrawMask)
-	}
+// ClearSerialinemptyintraw The raw interrupt bit turns to high level when Serial Port IN Endpoint is empty.
+//
+// ClearSerialinemptyintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearSerialinemptyintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldSerialinemptyintrawMask)
 }
 
 const (
@@ -248,13 +246,11 @@ func (r *RegisterIntrawType) GetPiderrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldPiderrintrawMask) != 0
 }
 
-// SetPiderrintraw The raw interrupt bit turns to high level when pid error is detected.
-func (r *RegisterIntrawType) SetPiderrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldPiderrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldPiderrintrawMask)
-	}
+// ClearPiderrintraw The raw interrupt bit turns to high level when pid error is detected.
+//
+// ClearPiderrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearPiderrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldPiderrintrawMask)
 }
 
 const (
@@ -267,13 +263,11 @@ func (r *RegisterIntrawType) GetCrc5errintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldCrc5errintrawMask) != 0
 }
 
-// SetCrc5errintraw The raw interrupt bit turns to high level when CRC5 error is detected.
-func (r *RegisterIntrawType) SetCrc5errintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldCrc5errintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldCrc5errintrawMask)
-	}
+// ClearCrc5errintraw The raw interrupt bit turns to high level when CRC5 error is detected.
+//
+// ClearCrc5errintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearCrc5errintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldCrc5errintrawMask)
 }
 
 const (
@@ -286,13 +280,11 @@ func (r *RegisterIntrawType) GetCrc16errintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldCrc16errintrawMask) != 0
 }
 
-// SetCrc16errintraw The raw interrupt bit turns to high level when CRC16 error is detected.
-func (r *RegisterIntrawType) SetCrc16errintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldCrc16errintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldCrc16errintrawMask)
-	}
+// ClearCrc16errintraw The raw interrupt bit turns to high level when CRC16 error is detected.
+//
+// ClearCrc16errintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearCrc16errintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldCrc16errintrawMask)
 }
 
 const (
@@ -305,13 +297,11 @@ func (r *RegisterIntrawType) GetStufferrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldStufferrintrawMask) != 0
 }
 
-// SetStufferrintraw The raw interrupt bit turns to high level when stuff error is detected.
-func (r *RegisterIntrawType) SetStufferrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldStufferrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldStufferrintrawMask)
-	}
+// ClearStufferrintraw The raw interrupt bit turns to high level when stuff error is detected.
+//
+// ClearStufferrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearStufferrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldStufferrintrawMask)
 }
 
 const (
@@ -324,13 +314,11 @@ func (r *RegisterIntrawType) GetIntokenrecinep1intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldIntokenrecinep1intrawMask) != 0
 }
 
-// SetIntokenrecinep1intraw The raw interrupt bit turns to high level when IN token for IN endpoint 1 is received.
-func (r *RegisterIntrawType) SetIntokenrecinep1intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldIntokenrecinep1intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldIntokenrecinep1intrawMask)
-	}
+// ClearIntokenrecinep1intraw The raw interrupt bit turns to high level when IN token for IN endpoint 1 is received.
+//
+// ClearIntokenrecinep1intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearIntokenrecinep1intraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldIntokenrecinep1intrawMask)
 }
 
 const (
@@ -343,13 +331,11 @@ func (r *RegisterIntrawType) GetUsbbusresetintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldUsbbusresetintrawMask) != 0
 }
 
-// SetUsbbusresetintraw The raw interrupt bit turns to high level when usb bus reset is detected.
-func (r *RegisterIntrawType) SetUsbbusresetintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldUsbbusresetintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldUsbbusresetintrawMask)
-	}
+// ClearUsbbusresetintraw The raw interrupt bit turns to high level when usb bus reset is detected.
+//
+// ClearUsbbusresetintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearUsbbusresetintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldUsbbusresetintrawMask)
 }
 
 const (
@@ -362,13 +348,11 @@ func (r *RegisterIntrawType) GetOutep1zeropayloadintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldOutep1zeropayloadintrawMask) != 0
 }
 
-// SetOutep1zeropayloadintraw The raw interrupt bit turns to high level when OUT endpoint 1 received packet with zero palyload.
-func (r *RegisterIntrawType) SetOutep1zeropayloadintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldOutep1zeropayloadintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldOutep1zeropayloadintrawMask)
-	}
+// ClearOutep1zeropayloadintraw The raw interrupt bit turns to high level when OUT endpoint 1 received packet with zero palyload.
+//
+// ClearOutep1zeropayloadintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearOutep1zeropayloadintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldOutep1zeropayloadintrawMask)
 }
 
 const (
@@ -381,13 +365,11 @@ func (r *RegisterIntrawType) GetOutep2zeropayloadintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldOutep2zeropayloadintrawMask) != 0
 }
 
-// SetOutep2zeropayloadintraw The raw interrupt bit turns to high level when OUT endpoint 2 received packet with zero palyload.
-func (r *RegisterIntrawType) SetOutep2zeropayloadintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldOutep2zeropayloadintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldOutep2zeropayloadintrawMask)
-	}
+// ClearOutep2zeropayloadintraw The raw interrupt bit turns to high level when OUT endpoint 2 received packet with zero palyload.
+//
+// ClearOutep2zeropayloadintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearOutep2zeropayloadintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldOutep2zeropayloadintrawMask)
 }
 
 // RegisterIntstType USB_DEVICE_INT_ST_REG.
@@ -801,14 +783,18 @@ func (r *RegisterIntclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntclrType) HasBits(mask uint32) bool {
@@ -821,13 +807,11 @@ const (
 	RegisterIntclrFieldJtaginflushintclrMask  = 0x1
 )
 
-// SetJtaginflushintclr Set this bit to clear the USB_DEVICE_JTAG_IN_FLUSH_INT interrupt.
-func (r *RegisterIntclrType) SetJtaginflushintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldJtaginflushintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldJtaginflushintclrMask)
-	}
+// ClearJtaginflushintclr Set this bit to clear the USB_DEVICE_JTAG_IN_FLUSH_INT interrupt.
+//
+// ClearJtaginflushintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearJtaginflushintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldJtaginflushintclrMask)
 }
 
 const (
@@ -835,13 +819,11 @@ const (
 	RegisterIntclrFieldSofintclrMask  = 0x2
 )
 
-// SetSofintclr Set this bit to clear the USB_DEVICE_JTAG_SOF_INT interrupt.
-func (r *RegisterIntclrType) SetSofintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldSofintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldSofintclrMask)
-	}
+// ClearSofintclr Set this bit to clear the USB_DEVICE_JTAG_SOF_INT interrupt.
+//
+// ClearSofintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearSofintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldSofintclrMask)
 }
 
 const (
@@ -849,13 +831,11 @@ const (
 	RegisterIntclrFieldSerialoutrecvpktintclrMask  = 0x4
 )
 
-// SetSerialoutrecvpktintclr Set this bit to clear the USB_DEVICE_SERIAL_OUT_RECV_PKT_INT interrupt.
-func (r *RegisterIntclrType) SetSerialoutrecvpktintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldSerialoutrecvpktintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldSerialoutrecvpktintclrMask)
-	}
+// ClearSerialoutrecvpktintclr Set this bit to clear the USB_DEVICE_SERIAL_OUT_RECV_PKT_INT interrupt.
+//
+// ClearSerialoutrecvpktintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearSerialoutrecvpktintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldSerialoutrecvpktintclrMask)
 }
 
 const (
@@ -863,13 +843,11 @@ const (
 	RegisterIntclrFieldSerialinemptyintclrMask  = 0x8
 )
 
-// SetSerialinemptyintclr Set this bit to clear the USB_DEVICE_SERIAL_IN_EMPTY_INT interrupt.
-func (r *RegisterIntclrType) SetSerialinemptyintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldSerialinemptyintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldSerialinemptyintclrMask)
-	}
+// ClearSerialinemptyintclr Set this bit to clear the USB_DEVICE_SERIAL_IN_EMPTY_INT interrupt.
+//
+// ClearSerialinemptyintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearSerialinemptyintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldSerialinemptyintclrMask)
 }
 
 const (
@@ -877,13 +855,11 @@ const (
 	RegisterIntclrFieldPiderrintclrMask  = 0x10
 )
 
-// SetPiderrintclr Set this bit to clear the USB_DEVICE_PID_ERR_INT interrupt.
-func (r *RegisterIntclrType) SetPiderrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldPiderrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldPiderrintclrMask)
-	}
+// ClearPiderrintclr Set this bit to clear the USB_DEVICE_PID_ERR_INT interrupt.
+//
+// ClearPiderrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearPiderrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldPiderrintclrMask)
 }
 
 const (
@@ -891,13 +867,11 @@ const (
 	RegisterIntclrFieldCrc5errintclrMask  = 0x20
 )
 
-// SetCrc5errintclr Set this bit to clear the USB_DEVICE_CRC5_ERR_INT interrupt.
-func (r *RegisterIntclrType) SetCrc5errintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldCrc5errintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldCrc5errintclrMask)
-	}
+// ClearCrc5errintclr Set this bit to clear the USB_DEVICE_CRC5_ERR_INT interrupt.
+//
+// ClearCrc5errintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearCrc5errintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldCrc5errintclrMask)
 }
 
 const (
@@ -905,13 +879,11 @@ const (
 	RegisterIntclrFieldCrc16errintclrMask  = 0x40
 )
 
-// SetCrc16errintclr Set this bit to clear the USB_DEVICE_CRC16_ERR_INT interrupt.
-func (r *RegisterIntclrType) SetCrc16errintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldCrc16errintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldCrc16errintclrMask)
-	}
+// ClearCrc16errintclr Set this bit to clear the USB_DEVICE_CRC16_ERR_INT interrupt.
+//
+// ClearCrc16errintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearCrc16errintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldCrc16errintclrMask)
 }
 
 const (
@@ -919,13 +891,11 @@ const (
 	RegisterIntclrFieldStufferrintclrMask  = 0x80
 )
 
-// SetStufferrintclr Set this bit to clear the USB_DEVICE_STUFF_ERR_INT interrupt.
-func (r *RegisterIntclrType) SetStufferrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldStufferrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldStufferrintclrMask)
-	}
+// ClearStufferrintclr Set this bit to clear the USB_DEVICE_STUFF_ERR_INT interrupt.
+//
+// ClearStufferrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearStufferrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldStufferrintclrMask)
 }
 
 const (
@@ -933,13 +903,11 @@ const (
 	RegisterIntclrFieldIntokenrecinep1intclrMask  = 0x100
 )
 
-// SetIntokenrecinep1intclr Set this bit to clear the USB_DEVICE_IN_TOKEN_IN_EP1_INT interrupt.
-func (r *RegisterIntclrType) SetIntokenrecinep1intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldIntokenrecinep1intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldIntokenrecinep1intclrMask)
-	}
+// ClearIntokenrecinep1intclr Set this bit to clear the USB_DEVICE_IN_TOKEN_IN_EP1_INT interrupt.
+//
+// ClearIntokenrecinep1intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearIntokenrecinep1intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldIntokenrecinep1intclrMask)
 }
 
 const (
@@ -947,13 +915,11 @@ const (
 	RegisterIntclrFieldUsbbusresetintclrMask  = 0x200
 )
 
-// SetUsbbusresetintclr Set this bit to clear the USB_DEVICE_USB_BUS_RESET_INT interrupt.
-func (r *RegisterIntclrType) SetUsbbusresetintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldUsbbusresetintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldUsbbusresetintclrMask)
-	}
+// ClearUsbbusresetintclr Set this bit to clear the USB_DEVICE_USB_BUS_RESET_INT interrupt.
+//
+// ClearUsbbusresetintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearUsbbusresetintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldUsbbusresetintclrMask)
 }
 
 const (
@@ -961,13 +927,11 @@ const (
 	RegisterIntclrFieldOutep1zeropayloadintclrMask  = 0x400
 )
 
-// SetOutep1zeropayloadintclr Set this bit to clear the USB_DEVICE_OUT_EP1_ZERO_PAYLOAD_INT interrupt.
-func (r *RegisterIntclrType) SetOutep1zeropayloadintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldOutep1zeropayloadintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldOutep1zeropayloadintclrMask)
-	}
+// ClearOutep1zeropayloadintclr Set this bit to clear the USB_DEVICE_OUT_EP1_ZERO_PAYLOAD_INT interrupt.
+//
+// ClearOutep1zeropayloadintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearOutep1zeropayloadintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldOutep1zeropayloadintclrMask)
 }
 
 const (
@@ -975,13 +939,11 @@ const (
 	RegisterIntclrFieldOutep2zeropayloadintclrMask  = 0x800
 )
 
-// SetOutep2zeropayloadintclr Set this bit to clear the USB_DEVICE_OUT_EP2_ZERO_PAYLOAD_INT interrupt.
-func (r *RegisterIntclrType) SetOutep2zeropayloadintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldOutep2zeropayloadintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldOutep2zeropayloadintclrMask)
-	}
+// ClearOutep2zeropayloadintclr Set this bit to clear the USB_DEVICE_OUT_EP2_ZERO_PAYLOAD_INT interrupt.
+//
+// ClearOutep2zeropayloadintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearOutep2zeropayloadintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldOutep2zeropayloadintclrMask)
 }
 
 // RegisterConf0Type USB_DEVICE_CONF0_REG.

@@ -6,10 +6,10 @@ include "base.td"
 def PACPeripheral : PeripheralType<"PAC", "Peripheral Access Controller"> {
   let registers = [
     Register<"WPCLR", 0x0, 32, [
-      Field<"WP", 1, 31, ReadWrite, "Write Protection Clear">,
+      Field<"WP", 1, 31, ReadWriteOneToClear, "Write Protection Clear">,
     ], "Write Protection Clear">,
     Register<"WPSET", 0x4, 32, [
-      Field<"WP", 1, 31, ReadWrite, "Write Protection Set">,
+      Field<"WP", 1, 31, ReadWriteOneToSet, "Write Protection Set">,
     ], "Write Protection Set">,
   ];
 }

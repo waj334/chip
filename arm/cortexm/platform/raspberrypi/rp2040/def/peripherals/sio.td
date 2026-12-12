@@ -19,55 +19,55 @@ def SIOPeripheral : PeripheralType<"SIO", "Single-cycle IO block Provides core-l
       Field<"GPIO_OUT", 0, 30, ReadWrite, "Set output level (1/0 -> high/low) for GPIO0...29. Reading back gives the last value written, NOT the input value from the pins. If core 0 and core 1 both write to GPIO_OUT simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result.">,
     ], "GPIO output value">,
     Register<"GPIO_OUT_SET", 0x14, 32, [
-      Field<"GPIO_OUT_SET", 0, 30, Write, "Perform an atomic bit-set on GPIO_OUT, i.e. `GPIO_OUT |= wdata`">,
+      Field<"GPIO_OUT_SET", 0, 30, WriteOneToSet, "Perform an atomic bit-set on GPIO_OUT, i.e. `GPIO_OUT |= wdata`">,
     ], "GPIO output value set">,
     Register<"GPIO_OUT_CLR", 0x18, 32, [
-      Field<"GPIO_OUT_CLR", 0, 30, Write, "Perform an atomic bit-clear on GPIO_OUT, i.e. `GPIO_OUT &= ~wdata`">,
+      Field<"GPIO_OUT_CLR", 0, 30, WriteOneToClear, "Perform an atomic bit-clear on GPIO_OUT, i.e. `GPIO_OUT &= ~wdata`">,
     ], "GPIO output value clear">,
     Register<"GPIO_OUT_XOR", 0x1c, 32, [
-      Field<"GPIO_OUT_XOR", 0, 30, Write, "Perform an atomic bitwise XOR on GPIO_OUT, i.e. `GPIO_OUT ^= wdata`">,
+      Field<"GPIO_OUT_XOR", 0, 30, WriteOneToToggle, "Perform an atomic bitwise XOR on GPIO_OUT, i.e. `GPIO_OUT ^= wdata`">,
     ], "GPIO output value XOR">,
     Register<"GPIO_OE", 0x20, 32, [
       Field<"GPIO_OE", 0, 30, ReadWrite, "Set output enable (1/0 -> output/input) for GPIO0...29. Reading back gives the last value written. If core 0 and core 1 both write to GPIO_OE simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result.">,
     ], "GPIO output enable">,
     Register<"GPIO_OE_SET", 0x24, 32, [
-      Field<"GPIO_OE_SET", 0, 30, Write, "Perform an atomic bit-set on GPIO_OE, i.e. `GPIO_OE |= wdata`">,
+      Field<"GPIO_OE_SET", 0, 30, WriteOneToSet, "Perform an atomic bit-set on GPIO_OE, i.e. `GPIO_OE |= wdata`">,
     ], "GPIO output enable set">,
     Register<"GPIO_OE_CLR", 0x28, 32, [
-      Field<"GPIO_OE_CLR", 0, 30, Write, "Perform an atomic bit-clear on GPIO_OE, i.e. `GPIO_OE &= ~wdata`">,
+      Field<"GPIO_OE_CLR", 0, 30, WriteOneToClear, "Perform an atomic bit-clear on GPIO_OE, i.e. `GPIO_OE &= ~wdata`">,
     ], "GPIO output enable clear">,
     Register<"GPIO_OE_XOR", 0x2c, 32, [
-      Field<"GPIO_OE_XOR", 0, 30, Write, "Perform an atomic bitwise XOR on GPIO_OE, i.e. `GPIO_OE ^= wdata`">,
+      Field<"GPIO_OE_XOR", 0, 30, WriteOneToToggle, "Perform an atomic bitwise XOR on GPIO_OE, i.e. `GPIO_OE ^= wdata`">,
     ], "GPIO output enable XOR">,
     Register<"GPIO_HI_OUT", 0x30, 32, [
       Field<"GPIO_HI_OUT", 0, 6, ReadWrite, "Set output level (1/0 -> high/low) for QSPI IO0...5. Reading back gives the last value written, NOT the input value from the pins. If core 0 and core 1 both write to GPIO_HI_OUT simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result.">,
     ], "QSPI output value">,
     Register<"GPIO_HI_OUT_SET", 0x34, 32, [
-      Field<"GPIO_HI_OUT_SET", 0, 6, Write, "Perform an atomic bit-set on GPIO_HI_OUT, i.e. `GPIO_HI_OUT |= wdata`">,
+      Field<"GPIO_HI_OUT_SET", 0, 6, WriteOneToSet, "Perform an atomic bit-set on GPIO_HI_OUT, i.e. `GPIO_HI_OUT |= wdata`">,
     ], "QSPI output value set">,
     Register<"GPIO_HI_OUT_CLR", 0x38, 32, [
-      Field<"GPIO_HI_OUT_CLR", 0, 6, Write, "Perform an atomic bit-clear on GPIO_HI_OUT, i.e. `GPIO_HI_OUT &= ~wdata`">,
+      Field<"GPIO_HI_OUT_CLR", 0, 6, WriteOneToClear, "Perform an atomic bit-clear on GPIO_HI_OUT, i.e. `GPIO_HI_OUT &= ~wdata`">,
     ], "QSPI output value clear">,
     Register<"GPIO_HI_OUT_XOR", 0x3c, 32, [
-      Field<"GPIO_HI_OUT_XOR", 0, 6, Write, "Perform an atomic bitwise XOR on GPIO_HI_OUT, i.e. `GPIO_HI_OUT ^= wdata`">,
+      Field<"GPIO_HI_OUT_XOR", 0, 6, WriteOneToToggle, "Perform an atomic bitwise XOR on GPIO_HI_OUT, i.e. `GPIO_HI_OUT ^= wdata`">,
     ], "QSPI output value XOR">,
     Register<"GPIO_HI_OE", 0x40, 32, [
       Field<"GPIO_HI_OE", 0, 6, ReadWrite, "Set output enable (1/0 -> output/input) for QSPI IO0...5. Reading back gives the last value written. If core 0 and core 1 both write to GPIO_HI_OE simultaneously (or to a SET/CLR/XOR alias), the result is as though the write from core 0 took place first, and the write from core 1 was then applied to that intermediate result.">,
     ], "QSPI output enable">,
     Register<"GPIO_HI_OE_SET", 0x44, 32, [
-      Field<"GPIO_HI_OE_SET", 0, 6, Write, "Perform an atomic bit-set on GPIO_HI_OE, i.e. `GPIO_HI_OE |= wdata`">,
+      Field<"GPIO_HI_OE_SET", 0, 6, WriteOneToSet, "Perform an atomic bit-set on GPIO_HI_OE, i.e. `GPIO_HI_OE |= wdata`">,
     ], "QSPI output enable set">,
     Register<"GPIO_HI_OE_CLR", 0x48, 32, [
-      Field<"GPIO_HI_OE_CLR", 0, 6, Write, "Perform an atomic bit-clear on GPIO_HI_OE, i.e. `GPIO_HI_OE &= ~wdata`">,
+      Field<"GPIO_HI_OE_CLR", 0, 6, WriteOneToClear, "Perform an atomic bit-clear on GPIO_HI_OE, i.e. `GPIO_HI_OE &= ~wdata`">,
     ], "QSPI output enable clear">,
     Register<"GPIO_HI_OE_XOR", 0x4c, 32, [
-      Field<"GPIO_HI_OE_XOR", 0, 6, Write, "Perform an atomic bitwise XOR on GPIO_HI_OE, i.e. `GPIO_HI_OE ^= wdata`">,
+      Field<"GPIO_HI_OE_XOR", 0, 6, WriteOneToToggle, "Perform an atomic bitwise XOR on GPIO_HI_OE, i.e. `GPIO_HI_OE ^= wdata`">,
     ], "QSPI output enable XOR">,
     Register<"FIFO_ST", 0x50, 32, [
       Field<"VLD", 0, 1, Read, "Value is 1 if this core's RX FIFO is not empty (i.e. if FIFO_RD is valid)">,
       Field<"RDY", 1, 1, Read, "Value is 1 if this core's TX FIFO is not full (i.e. if FIFO_WR is ready for more data)">,
-      Field<"WOF", 2, 1, ReadWrite, "Sticky flag indicating the TX FIFO was written when full. This write was ignored by the FIFO.">,
-      Field<"ROE", 3, 1, ReadWrite, "Sticky flag indicating the RX FIFO was read when empty. This read was ignored by the FIFO.">,
+      Field<"WOF", 2, 1, ReadWriteOneToClear, "Sticky flag indicating the TX FIFO was written when full. This write was ignored by the FIFO.">,
+      Field<"ROE", 3, 1, ReadWriteOneToClear, "Sticky flag indicating the RX FIFO was read when empty. This read was ignored by the FIFO.">,
     ], "Status register for inter-core FIFOs (mailboxes). There is one FIFO in the core 0 -> core 1 direction, and one core 1 -> core 0. Both are 32 bits wide and 8 words deep. Core 0 can see the read side of the 1->0 FIFO (RX), and the write side of 0->1 FIFO (TX). Core 1 can see the read side of the 0->1 FIFO (RX), and the write side of 1->0 FIFO (TX). The SIO IRQ for each core is the logical OR of the VLD, WOF and ROE fields of its FIFO_ST register.">,
     Register<"FIFO_WR", 0x54, 32, [
       Field<"FIFO_WR", 0, 32, Write>,

@@ -700,14 +700,18 @@ func (r *RegisterIfcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIfcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIfcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIfcrType) HasBits(mask uint32) bool {
@@ -720,18 +724,11 @@ const (
 	RegisterIfcrFieldCgif1Mask  = 0x1
 )
 
-// GetCgif1 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCgif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCgif1Mask) != 0
-}
-
-// SetCgif1 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCgif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCgif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCgif1Mask)
-	}
+// ClearCgif1 Channel x global interrupt clear This bit is set and cleared by software.
+//
+// ClearCgif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCgif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCgif1Mask)
 }
 
 const (
@@ -739,18 +736,11 @@ const (
 	RegisterIfcrFieldCtcif1Mask  = 0x2
 )
 
-// GetCtcif1 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCtcif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCtcif1Mask) != 0
-}
-
-// SetCtcif1 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCtcif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCtcif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCtcif1Mask)
-	}
+// ClearCtcif1 Channel x transfer complete clear This bit is set and cleared by software.
+//
+// ClearCtcif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCtcif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCtcif1Mask)
 }
 
 const (
@@ -758,18 +748,11 @@ const (
 	RegisterIfcrFieldChtif1Mask  = 0x4
 )
 
-// GetChtif1 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetChtif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldChtif1Mask) != 0
-}
-
-// SetChtif1 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetChtif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldChtif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldChtif1Mask)
-	}
+// ClearChtif1 Channel x half transfer clear This bit is set and cleared by software.
+//
+// ClearChtif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearChtif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldChtif1Mask)
 }
 
 const (
@@ -777,18 +760,11 @@ const (
 	RegisterIfcrFieldCteif1Mask  = 0x8
 )
 
-// GetCteif1 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCteif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCteif1Mask) != 0
-}
-
-// SetCteif1 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCteif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCteif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCteif1Mask)
-	}
+// ClearCteif1 Channel x transfer error clear This bit is set and cleared by software.
+//
+// ClearCteif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCteif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCteif1Mask)
 }
 
 const (
@@ -796,18 +772,11 @@ const (
 	RegisterIfcrFieldCgif2Mask  = 0x10
 )
 
-// GetCgif2 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCgif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCgif2Mask) != 0
-}
-
-// SetCgif2 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCgif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCgif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCgif2Mask)
-	}
+// ClearCgif2 Channel x global interrupt clear This bit is set and cleared by software.
+//
+// ClearCgif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCgif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCgif2Mask)
 }
 
 const (
@@ -815,18 +784,11 @@ const (
 	RegisterIfcrFieldCtcif2Mask  = 0x20
 )
 
-// GetCtcif2 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCtcif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCtcif2Mask) != 0
-}
-
-// SetCtcif2 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCtcif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCtcif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCtcif2Mask)
-	}
+// ClearCtcif2 Channel x transfer complete clear This bit is set and cleared by software.
+//
+// ClearCtcif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCtcif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCtcif2Mask)
 }
 
 const (
@@ -834,18 +796,11 @@ const (
 	RegisterIfcrFieldChtif2Mask  = 0x40
 )
 
-// GetChtif2 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetChtif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldChtif2Mask) != 0
-}
-
-// SetChtif2 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetChtif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldChtif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldChtif2Mask)
-	}
+// ClearChtif2 Channel x half transfer clear This bit is set and cleared by software.
+//
+// ClearChtif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearChtif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldChtif2Mask)
 }
 
 const (
@@ -853,18 +808,11 @@ const (
 	RegisterIfcrFieldCteif2Mask  = 0x80
 )
 
-// GetCteif2 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCteif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCteif2Mask) != 0
-}
-
-// SetCteif2 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCteif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCteif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCteif2Mask)
-	}
+// ClearCteif2 Channel x transfer error clear This bit is set and cleared by software.
+//
+// ClearCteif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCteif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCteif2Mask)
 }
 
 const (
@@ -872,18 +820,11 @@ const (
 	RegisterIfcrFieldCgif3Mask  = 0x100
 )
 
-// GetCgif3 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCgif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCgif3Mask) != 0
-}
-
-// SetCgif3 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCgif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCgif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCgif3Mask)
-	}
+// ClearCgif3 Channel x global interrupt clear This bit is set and cleared by software.
+//
+// ClearCgif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCgif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCgif3Mask)
 }
 
 const (
@@ -891,18 +832,11 @@ const (
 	RegisterIfcrFieldCtcif3Mask  = 0x200
 )
 
-// GetCtcif3 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCtcif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCtcif3Mask) != 0
-}
-
-// SetCtcif3 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCtcif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCtcif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCtcif3Mask)
-	}
+// ClearCtcif3 Channel x transfer complete clear This bit is set and cleared by software.
+//
+// ClearCtcif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCtcif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCtcif3Mask)
 }
 
 const (
@@ -910,18 +844,11 @@ const (
 	RegisterIfcrFieldChtif3Mask  = 0x400
 )
 
-// GetChtif3 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetChtif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldChtif3Mask) != 0
-}
-
-// SetChtif3 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetChtif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldChtif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldChtif3Mask)
-	}
+// ClearChtif3 Channel x half transfer clear This bit is set and cleared by software.
+//
+// ClearChtif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearChtif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldChtif3Mask)
 }
 
 const (
@@ -929,18 +856,11 @@ const (
 	RegisterIfcrFieldCteif3Mask  = 0x800
 )
 
-// GetCteif3 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCteif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCteif3Mask) != 0
-}
-
-// SetCteif3 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCteif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCteif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCteif3Mask)
-	}
+// ClearCteif3 Channel x transfer error clear This bit is set and cleared by software.
+//
+// ClearCteif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCteif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCteif3Mask)
 }
 
 const (
@@ -948,18 +868,11 @@ const (
 	RegisterIfcrFieldCgif4Mask  = 0x1000
 )
 
-// GetCgif4 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCgif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCgif4Mask) != 0
-}
-
-// SetCgif4 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCgif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCgif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCgif4Mask)
-	}
+// ClearCgif4 Channel x global interrupt clear This bit is set and cleared by software.
+//
+// ClearCgif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCgif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCgif4Mask)
 }
 
 const (
@@ -967,18 +880,11 @@ const (
 	RegisterIfcrFieldCtcif4Mask  = 0x2000
 )
 
-// GetCtcif4 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCtcif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCtcif4Mask) != 0
-}
-
-// SetCtcif4 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCtcif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCtcif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCtcif4Mask)
-	}
+// ClearCtcif4 Channel x transfer complete clear This bit is set and cleared by software.
+//
+// ClearCtcif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCtcif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCtcif4Mask)
 }
 
 const (
@@ -986,18 +892,11 @@ const (
 	RegisterIfcrFieldChtif4Mask  = 0x4000
 )
 
-// GetChtif4 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetChtif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldChtif4Mask) != 0
-}
-
-// SetChtif4 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetChtif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldChtif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldChtif4Mask)
-	}
+// ClearChtif4 Channel x half transfer clear This bit is set and cleared by software.
+//
+// ClearChtif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearChtif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldChtif4Mask)
 }
 
 const (
@@ -1005,18 +904,11 @@ const (
 	RegisterIfcrFieldCteif4Mask  = 0x8000
 )
 
-// GetCteif4 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCteif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCteif4Mask) != 0
-}
-
-// SetCteif4 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCteif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCteif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCteif4Mask)
-	}
+// ClearCteif4 Channel x transfer error clear This bit is set and cleared by software.
+//
+// ClearCteif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCteif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCteif4Mask)
 }
 
 const (
@@ -1024,18 +916,11 @@ const (
 	RegisterIfcrFieldCgif5Mask  = 0x10000
 )
 
-// GetCgif5 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCgif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCgif5Mask) != 0
-}
-
-// SetCgif5 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCgif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCgif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCgif5Mask)
-	}
+// ClearCgif5 Channel x global interrupt clear This bit is set and cleared by software.
+//
+// ClearCgif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCgif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCgif5Mask)
 }
 
 const (
@@ -1043,18 +928,11 @@ const (
 	RegisterIfcrFieldCtcif5Mask  = 0x20000
 )
 
-// GetCtcif5 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCtcif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCtcif5Mask) != 0
-}
-
-// SetCtcif5 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCtcif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCtcif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCtcif5Mask)
-	}
+// ClearCtcif5 Channel x transfer complete clear This bit is set and cleared by software.
+//
+// ClearCtcif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCtcif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCtcif5Mask)
 }
 
 const (
@@ -1062,18 +940,11 @@ const (
 	RegisterIfcrFieldChtif5Mask  = 0x40000
 )
 
-// GetChtif5 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetChtif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldChtif5Mask) != 0
-}
-
-// SetChtif5 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetChtif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldChtif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldChtif5Mask)
-	}
+// ClearChtif5 Channel x half transfer clear This bit is set and cleared by software.
+//
+// ClearChtif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearChtif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldChtif5Mask)
 }
 
 const (
@@ -1081,18 +952,11 @@ const (
 	RegisterIfcrFieldCteif5Mask  = 0x80000
 )
 
-// GetCteif5 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCteif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCteif5Mask) != 0
-}
-
-// SetCteif5 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCteif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCteif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCteif5Mask)
-	}
+// ClearCteif5 Channel x transfer error clear This bit is set and cleared by software.
+//
+// ClearCteif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCteif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCteif5Mask)
 }
 
 const (
@@ -1100,18 +964,11 @@ const (
 	RegisterIfcrFieldCgif6Mask  = 0x100000
 )
 
-// GetCgif6 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCgif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCgif6Mask) != 0
-}
-
-// SetCgif6 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCgif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCgif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCgif6Mask)
-	}
+// ClearCgif6 Channel x global interrupt clear This bit is set and cleared by software.
+//
+// ClearCgif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCgif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCgif6Mask)
 }
 
 const (
@@ -1119,18 +976,11 @@ const (
 	RegisterIfcrFieldCtcif6Mask  = 0x200000
 )
 
-// GetCtcif6 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCtcif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCtcif6Mask) != 0
-}
-
-// SetCtcif6 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCtcif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCtcif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCtcif6Mask)
-	}
+// ClearCtcif6 Channel x transfer complete clear This bit is set and cleared by software.
+//
+// ClearCtcif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCtcif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCtcif6Mask)
 }
 
 const (
@@ -1138,18 +988,11 @@ const (
 	RegisterIfcrFieldChtif6Mask  = 0x400000
 )
 
-// GetChtif6 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetChtif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldChtif6Mask) != 0
-}
-
-// SetChtif6 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetChtif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldChtif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldChtif6Mask)
-	}
+// ClearChtif6 Channel x half transfer clear This bit is set and cleared by software.
+//
+// ClearChtif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearChtif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldChtif6Mask)
 }
 
 const (
@@ -1157,18 +1000,11 @@ const (
 	RegisterIfcrFieldCteif6Mask  = 0x800000
 )
 
-// GetCteif6 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCteif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCteif6Mask) != 0
-}
-
-// SetCteif6 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCteif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCteif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCteif6Mask)
-	}
+// ClearCteif6 Channel x transfer error clear This bit is set and cleared by software.
+//
+// ClearCteif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCteif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCteif6Mask)
 }
 
 const (
@@ -1176,18 +1012,11 @@ const (
 	RegisterIfcrFieldCgif7Mask  = 0x1000000
 )
 
-// GetCgif7 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCgif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCgif7Mask) != 0
-}
-
-// SetCgif7 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCgif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCgif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCgif7Mask)
-	}
+// ClearCgif7 Channel x global interrupt clear This bit is set and cleared by software.
+//
+// ClearCgif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCgif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCgif7Mask)
 }
 
 const (
@@ -1195,18 +1024,11 @@ const (
 	RegisterIfcrFieldCtcif7Mask  = 0x2000000
 )
 
-// GetCtcif7 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCtcif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCtcif7Mask) != 0
-}
-
-// SetCtcif7 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCtcif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCtcif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCtcif7Mask)
-	}
+// ClearCtcif7 Channel x transfer complete clear This bit is set and cleared by software.
+//
+// ClearCtcif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCtcif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCtcif7Mask)
 }
 
 const (
@@ -1214,18 +1036,11 @@ const (
 	RegisterIfcrFieldChtif7Mask  = 0x4000000
 )
 
-// GetChtif7 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetChtif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldChtif7Mask) != 0
-}
-
-// SetChtif7 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetChtif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldChtif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldChtif7Mask)
-	}
+// ClearChtif7 Channel x half transfer clear This bit is set and cleared by software.
+//
+// ClearChtif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearChtif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldChtif7Mask)
 }
 
 const (
@@ -1233,18 +1048,11 @@ const (
 	RegisterIfcrFieldCteif7Mask  = 0x8000000
 )
 
-// GetCteif7 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCteif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCteif7Mask) != 0
-}
-
-// SetCteif7 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCteif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCteif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCteif7Mask)
-	}
+// ClearCteif7 Channel x transfer error clear This bit is set and cleared by software.
+//
+// ClearCteif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCteif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCteif7Mask)
 }
 
 const (
@@ -1252,18 +1060,11 @@ const (
 	RegisterIfcrFieldCgif8Mask  = 0x10000000
 )
 
-// GetCgif8 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCgif8() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCgif8Mask) != 0
-}
-
-// SetCgif8 Channel x global interrupt clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCgif8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCgif8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCgif8Mask)
-	}
+// ClearCgif8 Channel x global interrupt clear This bit is set and cleared by software.
+//
+// ClearCgif8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCgif8() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCgif8Mask)
 }
 
 const (
@@ -1271,18 +1072,11 @@ const (
 	RegisterIfcrFieldCtcif8Mask  = 0x20000000
 )
 
-// GetCtcif8 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCtcif8() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCtcif8Mask) != 0
-}
-
-// SetCtcif8 Channel x transfer complete clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCtcif8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCtcif8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCtcif8Mask)
-	}
+// ClearCtcif8 Channel x transfer complete clear This bit is set and cleared by software.
+//
+// ClearCtcif8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCtcif8() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCtcif8Mask)
 }
 
 const (
@@ -1290,18 +1084,11 @@ const (
 	RegisterIfcrFieldChtif8Mask  = 0x40000000
 )
 
-// GetChtif8 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetChtif8() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldChtif8Mask) != 0
-}
-
-// SetChtif8 Channel x half transfer clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetChtif8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldChtif8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldChtif8Mask)
-	}
+// ClearChtif8 Channel x half transfer clear This bit is set and cleared by software.
+//
+// ClearChtif8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearChtif8() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldChtif8Mask)
 }
 
 const (
@@ -1309,18 +1096,11 @@ const (
 	RegisterIfcrFieldCteif8Mask  = 0x80000000
 )
 
-// GetCteif8 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) GetCteif8() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCteif8Mask) != 0
-}
-
-// SetCteif8 Channel x transfer error clear This bit is set and cleared by software.
-func (r *RegisterIfcrType) SetCteif8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCteif8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCteif8Mask)
-	}
+// ClearCteif8 Channel x transfer error clear This bit is set and cleared by software.
+//
+// ClearCteif8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCteif8() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCteif8Mask)
 }
 
 // RegisterCcr1Type DMA channel x configuration register

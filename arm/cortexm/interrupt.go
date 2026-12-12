@@ -15,7 +15,7 @@ func (i Interrupt) Enable() {
 }
 
 func (i Interrupt) Disable() {
-	nvic.Nvic.Icer[i>>5].SetClrena(1 << (i & 0x1F))
+	nvic.Nvic.Icer[i>>5].ClearClrena(1 << (i & 0x1F))
 }
 
 func (i Interrupt) SetPriority(priority uint8) {

@@ -4941,14 +4941,18 @@ func (r *RegisterHsemc1icrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterHsemc1icrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterHsemc1icrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterHsemc1icrType) HasBits(mask uint32) bool {
@@ -4961,14 +4965,11 @@ const (
 	RegisterHsemc1icrFieldIscMask  = 0xffffffff
 )
 
-// GetIsc Interrupt semaphore x clear bit
-func (r *RegisterHsemc1icrType) GetIsc() uint32 {
-	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterHsemc1icrFieldIscMask) >> RegisterHsemc1icrFieldIscShift)
-}
-
-// SetIsc Interrupt semaphore x clear bit
-func (r *RegisterHsemc1icrType) SetIsc(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterHsemc1icrFieldIscMask)|(uint32(value)<<RegisterHsemc1icrFieldIscShift))
+// ClearIsc Interrupt semaphore x clear bit
+//
+// ClearIsc clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterHsemc1icrType) ClearIsc(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterHsemc1icrFieldIscShift) & RegisterHsemc1icrFieldIscMask))
 }
 
 // RegisterHsemc1isrType HSEM Interrupt status register
@@ -5105,14 +5106,18 @@ func (r *RegisterHsemc2icrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterHsemc2icrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterHsemc2icrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterHsemc2icrType) HasBits(mask uint32) bool {
@@ -5125,14 +5130,11 @@ const (
 	RegisterHsemc2icrFieldIscMask  = 0xffffffff
 )
 
-// GetIsc Interrupt semaphore x clear bit
-func (r *RegisterHsemc2icrType) GetIsc() uint32 {
-	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterHsemc2icrFieldIscMask) >> RegisterHsemc2icrFieldIscShift)
-}
-
-// SetIsc Interrupt semaphore x clear bit
-func (r *RegisterHsemc2icrType) SetIsc(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterHsemc2icrFieldIscMask)|(uint32(value)<<RegisterHsemc2icrFieldIscShift))
+// ClearIsc Interrupt semaphore x clear bit
+//
+// ClearIsc clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterHsemc2icrType) ClearIsc(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterHsemc2icrFieldIscShift) & RegisterHsemc2icrFieldIscMask))
 }
 
 // RegisterHsemc2isrType HSEM Interrupt status register

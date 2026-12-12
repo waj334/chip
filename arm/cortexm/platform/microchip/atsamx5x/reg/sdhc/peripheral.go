@@ -1793,14 +1793,18 @@ func (r *RegisterNistrType) Store(value uint16) {
 	volatile.StoreUint16((*uint16)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterNistrType) StoreBits(mask uint16) {
-	value := volatile.LoadUint16((*uint16)(r))
-	volatile.StoreUint16((*uint16)(r), value|mask)
+	volatile.StoreUint16((*uint16)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterNistrType) ClearBits(mask uint16) {
-	value := volatile.LoadUint16((*uint16)(r))
-	volatile.StoreUint16((*uint16)(r), value&^mask)
+	volatile.StoreUint16((*uint16)(r), 0)
 }
 
 func (r *RegisterNistrType) HasBits(mask uint16) bool {
@@ -1826,13 +1830,11 @@ func (r *RegisterNistrType) GetCmdc() RegisterNistrFieldCmdcEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterNistrFieldCmdcMask) != 0
 }
 
-// SetCmdc Command Complete
-func (r *RegisterNistrType) SetCmdc(value RegisterNistrFieldCmdcEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterNistrFieldCmdcMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterNistrFieldCmdcMask)
-	}
+// ClearCmdc Command Complete
+//
+// ClearCmdc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNistrType) ClearCmdc() {
+	volatile.StoreUint16((*uint16)(r), RegisterNistrFieldCmdcMask)
 }
 
 type RegisterNistrFieldTrfcEnumType bool
@@ -1853,13 +1855,11 @@ func (r *RegisterNistrType) GetTrfc() RegisterNistrFieldTrfcEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterNistrFieldTrfcMask) != 0
 }
 
-// SetTrfc Transfer Complete
-func (r *RegisterNistrType) SetTrfc(value RegisterNistrFieldTrfcEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterNistrFieldTrfcMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterNistrFieldTrfcMask)
-	}
+// ClearTrfc Transfer Complete
+//
+// ClearTrfc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNistrType) ClearTrfc() {
+	volatile.StoreUint16((*uint16)(r), RegisterNistrFieldTrfcMask)
 }
 
 type RegisterNistrFieldBlkgeEnumType bool
@@ -1880,13 +1880,11 @@ func (r *RegisterNistrType) GetBlkge() RegisterNistrFieldBlkgeEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterNistrFieldBlkgeMask) != 0
 }
 
-// SetBlkge Block Gap Event
-func (r *RegisterNistrType) SetBlkge(value RegisterNistrFieldBlkgeEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterNistrFieldBlkgeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterNistrFieldBlkgeMask)
-	}
+// ClearBlkge Block Gap Event
+//
+// ClearBlkge clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNistrType) ClearBlkge() {
+	volatile.StoreUint16((*uint16)(r), RegisterNistrFieldBlkgeMask)
 }
 
 type RegisterNistrFieldDmaintEnumType bool
@@ -1907,13 +1905,11 @@ func (r *RegisterNistrType) GetDmaint() RegisterNistrFieldDmaintEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterNistrFieldDmaintMask) != 0
 }
 
-// SetDmaint DMA Interrupt
-func (r *RegisterNistrType) SetDmaint(value RegisterNistrFieldDmaintEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterNistrFieldDmaintMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterNistrFieldDmaintMask)
-	}
+// ClearDmaint DMA Interrupt
+//
+// ClearDmaint clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNistrType) ClearDmaint() {
+	volatile.StoreUint16((*uint16)(r), RegisterNistrFieldDmaintMask)
 }
 
 type RegisterNistrFieldBwrrdyEnumType bool
@@ -1934,13 +1930,11 @@ func (r *RegisterNistrType) GetBwrrdy() RegisterNistrFieldBwrrdyEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterNistrFieldBwrrdyMask) != 0
 }
 
-// SetBwrrdy Buffer Write Ready
-func (r *RegisterNistrType) SetBwrrdy(value RegisterNistrFieldBwrrdyEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterNistrFieldBwrrdyMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterNistrFieldBwrrdyMask)
-	}
+// ClearBwrrdy Buffer Write Ready
+//
+// ClearBwrrdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNistrType) ClearBwrrdy() {
+	volatile.StoreUint16((*uint16)(r), RegisterNistrFieldBwrrdyMask)
 }
 
 type RegisterNistrFieldBrdrdyEnumType bool
@@ -1961,13 +1955,11 @@ func (r *RegisterNistrType) GetBrdrdy() RegisterNistrFieldBrdrdyEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterNistrFieldBrdrdyMask) != 0
 }
 
-// SetBrdrdy Buffer Read Ready
-func (r *RegisterNistrType) SetBrdrdy(value RegisterNistrFieldBrdrdyEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterNistrFieldBrdrdyMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterNistrFieldBrdrdyMask)
-	}
+// ClearBrdrdy Buffer Read Ready
+//
+// ClearBrdrdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNistrType) ClearBrdrdy() {
+	volatile.StoreUint16((*uint16)(r), RegisterNistrFieldBrdrdyMask)
 }
 
 type RegisterNistrFieldDefault_cinsEnumType bool
@@ -1988,13 +1980,11 @@ func (r *RegisterNistrType) GetDefaultcins() RegisterNistrFieldDefault_cinsEnumT
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterNistrFieldDefaultcinsMask) != 0
 }
 
-// SetDefaultcins Card Insertion
-func (r *RegisterNistrType) SetDefaultcins(value RegisterNistrFieldDefault_cinsEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterNistrFieldDefaultcinsMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterNistrFieldDefaultcinsMask)
-	}
+// ClearDefaultcins Card Insertion
+//
+// ClearDefaultcins clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNistrType) ClearDefaultcins() {
+	volatile.StoreUint16((*uint16)(r), RegisterNistrFieldDefaultcinsMask)
 }
 
 type RegisterNistrFieldDefault_cremEnumType bool
@@ -2015,13 +2005,11 @@ func (r *RegisterNistrType) GetDefaultcrem() RegisterNistrFieldDefault_cremEnumT
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterNistrFieldDefaultcremMask) != 0
 }
 
-// SetDefaultcrem Card Removal
-func (r *RegisterNistrType) SetDefaultcrem(value RegisterNistrFieldDefault_cremEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterNistrFieldDefaultcremMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterNistrFieldDefaultcremMask)
-	}
+// ClearDefaultcrem Card Removal
+//
+// ClearDefaultcrem clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNistrType) ClearDefaultcrem() {
+	volatile.StoreUint16((*uint16)(r), RegisterNistrFieldDefaultcremMask)
 }
 
 type RegisterNistrFieldDefault_cintEnumType bool
@@ -2042,13 +2030,11 @@ func (r *RegisterNistrType) GetDefaultcint() RegisterNistrFieldDefault_cintEnumT
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterNistrFieldDefaultcintMask) != 0
 }
 
-// SetDefaultcint Card Interrupt
-func (r *RegisterNistrType) SetDefaultcint(value RegisterNistrFieldDefault_cintEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterNistrFieldDefaultcintMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterNistrFieldDefaultcintMask)
-	}
+// ClearDefaultcint Card Interrupt
+//
+// ClearDefaultcint clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNistrType) ClearDefaultcint() {
+	volatile.StoreUint16((*uint16)(r), RegisterNistrFieldDefaultcintMask)
 }
 
 const (
@@ -2061,13 +2047,11 @@ func (r *RegisterNistrType) GetEmmcbootar() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterNistrFieldEmmcbootarMask) != 0
 }
 
-// SetEmmcbootar Boot Acknowledge Received
-func (r *RegisterNistrType) SetEmmcbootar(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterNistrFieldEmmcbootarMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterNistrFieldEmmcbootarMask)
-	}
+// ClearEmmcbootar Boot Acknowledge Received
+//
+// ClearEmmcbootar clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNistrType) ClearEmmcbootar() {
+	volatile.StoreUint16((*uint16)(r), RegisterNistrFieldEmmcbootarMask)
 }
 
 type RegisterNistrFieldErrintEnumType bool
@@ -2088,13 +2072,11 @@ func (r *RegisterNistrType) GetErrint() RegisterNistrFieldErrintEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterNistrFieldErrintMask) != 0
 }
 
-// SetErrint Error Interrupt
-func (r *RegisterNistrType) SetErrint(value RegisterNistrFieldErrintEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterNistrFieldErrintMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterNistrFieldErrintMask)
-	}
+// ClearErrint Error Interrupt
+//
+// ClearErrint clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNistrType) ClearErrint() {
+	volatile.StoreUint16((*uint16)(r), RegisterNistrFieldErrintMask)
 }
 
 // RegisterEistrType Error Interrupt Status
@@ -2108,14 +2090,18 @@ func (r *RegisterEistrType) Store(value uint16) {
 	volatile.StoreUint16((*uint16)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEistrType) StoreBits(mask uint16) {
-	value := volatile.LoadUint16((*uint16)(r))
-	volatile.StoreUint16((*uint16)(r), value|mask)
+	volatile.StoreUint16((*uint16)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEistrType) ClearBits(mask uint16) {
-	value := volatile.LoadUint16((*uint16)(r))
-	volatile.StoreUint16((*uint16)(r), value&^mask)
+	volatile.StoreUint16((*uint16)(r), 0)
 }
 
 func (r *RegisterEistrType) HasBits(mask uint16) bool {
@@ -2141,13 +2127,11 @@ func (r *RegisterEistrType) GetCmdteo() RegisterEistrFieldCmdteoEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterEistrFieldCmdteoMask) != 0
 }
 
-// SetCmdteo Command Timeout Error
-func (r *RegisterEistrType) SetCmdteo(value RegisterEistrFieldCmdteoEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterEistrFieldCmdteoMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterEistrFieldCmdteoMask)
-	}
+// ClearCmdteo Command Timeout Error
+//
+// ClearCmdteo clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEistrType) ClearCmdteo() {
+	volatile.StoreUint16((*uint16)(r), RegisterEistrFieldCmdteoMask)
 }
 
 type RegisterEistrFieldCmdcrcEnumType bool
@@ -2168,13 +2152,11 @@ func (r *RegisterEistrType) GetCmdcrc() RegisterEistrFieldCmdcrcEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterEistrFieldCmdcrcMask) != 0
 }
 
-// SetCmdcrc Command CRC Error
-func (r *RegisterEistrType) SetCmdcrc(value RegisterEistrFieldCmdcrcEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterEistrFieldCmdcrcMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterEistrFieldCmdcrcMask)
-	}
+// ClearCmdcrc Command CRC Error
+//
+// ClearCmdcrc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEistrType) ClearCmdcrc() {
+	volatile.StoreUint16((*uint16)(r), RegisterEistrFieldCmdcrcMask)
 }
 
 type RegisterEistrFieldCmdendEnumType bool
@@ -2195,13 +2177,11 @@ func (r *RegisterEistrType) GetCmdend() RegisterEistrFieldCmdendEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterEistrFieldCmdendMask) != 0
 }
 
-// SetCmdend Command End Bit Error
-func (r *RegisterEistrType) SetCmdend(value RegisterEistrFieldCmdendEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterEistrFieldCmdendMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterEistrFieldCmdendMask)
-	}
+// ClearCmdend Command End Bit Error
+//
+// ClearCmdend clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEistrType) ClearCmdend() {
+	volatile.StoreUint16((*uint16)(r), RegisterEistrFieldCmdendMask)
 }
 
 type RegisterEistrFieldCmdidxEnumType bool
@@ -2222,13 +2202,11 @@ func (r *RegisterEistrType) GetCmdidx() RegisterEistrFieldCmdidxEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterEistrFieldCmdidxMask) != 0
 }
 
-// SetCmdidx Command Index Error
-func (r *RegisterEistrType) SetCmdidx(value RegisterEistrFieldCmdidxEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterEistrFieldCmdidxMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterEistrFieldCmdidxMask)
-	}
+// ClearCmdidx Command Index Error
+//
+// ClearCmdidx clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEistrType) ClearCmdidx() {
+	volatile.StoreUint16((*uint16)(r), RegisterEistrFieldCmdidxMask)
 }
 
 type RegisterEistrFieldDatteoEnumType bool
@@ -2249,13 +2227,11 @@ func (r *RegisterEistrType) GetDatteo() RegisterEistrFieldDatteoEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterEistrFieldDatteoMask) != 0
 }
 
-// SetDatteo Data Timeout Error
-func (r *RegisterEistrType) SetDatteo(value RegisterEistrFieldDatteoEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterEistrFieldDatteoMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterEistrFieldDatteoMask)
-	}
+// ClearDatteo Data Timeout Error
+//
+// ClearDatteo clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEistrType) ClearDatteo() {
+	volatile.StoreUint16((*uint16)(r), RegisterEistrFieldDatteoMask)
 }
 
 type RegisterEistrFieldDatcrcEnumType bool
@@ -2276,13 +2252,11 @@ func (r *RegisterEistrType) GetDatcrc() RegisterEistrFieldDatcrcEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterEistrFieldDatcrcMask) != 0
 }
 
-// SetDatcrc Data CRC Error
-func (r *RegisterEistrType) SetDatcrc(value RegisterEistrFieldDatcrcEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterEistrFieldDatcrcMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterEistrFieldDatcrcMask)
-	}
+// ClearDatcrc Data CRC Error
+//
+// ClearDatcrc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEistrType) ClearDatcrc() {
+	volatile.StoreUint16((*uint16)(r), RegisterEistrFieldDatcrcMask)
 }
 
 type RegisterEistrFieldDatendEnumType bool
@@ -2303,13 +2277,11 @@ func (r *RegisterEistrType) GetDatend() RegisterEistrFieldDatendEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterEistrFieldDatendMask) != 0
 }
 
-// SetDatend Data End Bit Error
-func (r *RegisterEistrType) SetDatend(value RegisterEistrFieldDatendEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterEistrFieldDatendMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterEistrFieldDatendMask)
-	}
+// ClearDatend Data End Bit Error
+//
+// ClearDatend clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEistrType) ClearDatend() {
+	volatile.StoreUint16((*uint16)(r), RegisterEistrFieldDatendMask)
 }
 
 type RegisterEistrFieldCurlimEnumType bool
@@ -2330,13 +2302,11 @@ func (r *RegisterEistrType) GetCurlim() RegisterEistrFieldCurlimEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterEistrFieldCurlimMask) != 0
 }
 
-// SetCurlim Current Limit Error
-func (r *RegisterEistrType) SetCurlim(value RegisterEistrFieldCurlimEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterEistrFieldCurlimMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterEistrFieldCurlimMask)
-	}
+// ClearCurlim Current Limit Error
+//
+// ClearCurlim clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEistrType) ClearCurlim() {
+	volatile.StoreUint16((*uint16)(r), RegisterEistrFieldCurlimMask)
 }
 
 type RegisterEistrFieldAcmdEnumType bool
@@ -2357,13 +2327,11 @@ func (r *RegisterEistrType) GetAcmd() RegisterEistrFieldAcmdEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterEistrFieldAcmdMask) != 0
 }
 
-// SetAcmd Auto CMD Error
-func (r *RegisterEistrType) SetAcmd(value RegisterEistrFieldAcmdEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterEistrFieldAcmdMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterEistrFieldAcmdMask)
-	}
+// ClearAcmd Auto CMD Error
+//
+// ClearAcmd clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEistrType) ClearAcmd() {
+	volatile.StoreUint16((*uint16)(r), RegisterEistrFieldAcmdMask)
 }
 
 type RegisterEistrFieldAdmaEnumType bool
@@ -2384,13 +2352,11 @@ func (r *RegisterEistrType) GetAdma() RegisterEistrFieldAdmaEnumType {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterEistrFieldAdmaMask) != 0
 }
 
-// SetAdma ADMA Error
-func (r *RegisterEistrType) SetAdma(value RegisterEistrFieldAdmaEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterEistrFieldAdmaMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterEistrFieldAdmaMask)
-	}
+// ClearAdma ADMA Error
+//
+// ClearAdma clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEistrType) ClearAdma() {
+	volatile.StoreUint16((*uint16)(r), RegisterEistrFieldAdmaMask)
 }
 
 type RegisterEistrFieldEmmc_bootaeEnumType bool
@@ -2411,13 +2377,11 @@ func (r *RegisterEistrType) GetEmmcbootae() RegisterEistrFieldEmmc_bootaeEnumTyp
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterEistrFieldEmmcbootaeMask) != 0
 }
 
-// SetEmmcbootae Boot Acknowledge Error
-func (r *RegisterEistrType) SetEmmcbootae(value RegisterEistrFieldEmmc_bootaeEnumType) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterEistrFieldEmmcbootaeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterEistrFieldEmmcbootaeMask)
-	}
+// ClearEmmcbootae Boot Acknowledge Error
+//
+// ClearEmmcbootae clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEistrType) ClearEmmcbootae() {
+	volatile.StoreUint16((*uint16)(r), RegisterEistrFieldEmmcbootaeMask)
 }
 
 // RegisterNisterType Normal Interrupt Status Enable

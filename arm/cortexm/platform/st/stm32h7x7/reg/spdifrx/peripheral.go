@@ -710,14 +710,18 @@ func (r *RegisterIfcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIfcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIfcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIfcrType) HasBits(mask uint32) bool {
@@ -730,18 +734,11 @@ const (
 	RegisterIfcrFieldPerrcfMask  = 0x4
 )
 
-// GetPerrcf Clears the Parity error flag
-func (r *RegisterIfcrType) GetPerrcf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldPerrcfMask) != 0
-}
-
-// SetPerrcf Clears the Parity error flag
-func (r *RegisterIfcrType) SetPerrcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldPerrcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldPerrcfMask)
-	}
+// ClearPerrcf Clears the Parity error flag
+//
+// ClearPerrcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearPerrcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldPerrcfMask)
 }
 
 const (
@@ -749,18 +746,11 @@ const (
 	RegisterIfcrFieldOvrcfMask  = 0x8
 )
 
-// GetOvrcf Clears the Overrun error flag
-func (r *RegisterIfcrType) GetOvrcf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldOvrcfMask) != 0
-}
-
-// SetOvrcf Clears the Overrun error flag
-func (r *RegisterIfcrType) SetOvrcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldOvrcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldOvrcfMask)
-	}
+// ClearOvrcf Clears the Overrun error flag
+//
+// ClearOvrcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearOvrcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldOvrcfMask)
 }
 
 const (
@@ -768,18 +758,11 @@ const (
 	RegisterIfcrFieldSbdcfMask  = 0x10
 )
 
-// GetSbdcf Clears the Synchronization Block Detected flag
-func (r *RegisterIfcrType) GetSbdcf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldSbdcfMask) != 0
-}
-
-// SetSbdcf Clears the Synchronization Block Detected flag
-func (r *RegisterIfcrType) SetSbdcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldSbdcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldSbdcfMask)
-	}
+// ClearSbdcf Clears the Synchronization Block Detected flag
+//
+// ClearSbdcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearSbdcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldSbdcfMask)
 }
 
 const (
@@ -787,18 +770,11 @@ const (
 	RegisterIfcrFieldSyncdcfMask  = 0x20
 )
 
-// GetSyncdcf Clears the Synchronization Done flag
-func (r *RegisterIfcrType) GetSyncdcf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldSyncdcfMask) != 0
-}
-
-// SetSyncdcf Clears the Synchronization Done flag
-func (r *RegisterIfcrType) SetSyncdcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldSyncdcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldSyncdcfMask)
-	}
+// ClearSyncdcf Clears the Synchronization Done flag
+//
+// ClearSyncdcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearSyncdcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldSyncdcfMask)
 }
 
 // RegisterDr00Type Data input register

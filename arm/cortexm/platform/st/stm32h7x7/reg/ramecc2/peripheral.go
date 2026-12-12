@@ -269,14 +269,18 @@ func (r *RegisterM1srType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterM1srType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterM1srType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^mask)
 }
 
 func (r *RegisterM1srType) HasBits(mask uint32) bool {
@@ -294,13 +298,11 @@ func (r *RegisterM1srType) GetSedcf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM1srFieldSedcfMask) != 0
 }
 
-// SetSedcf ECC single error detected and corrected flag
-func (r *RegisterM1srType) SetSedcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM1srFieldSedcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM1srFieldSedcfMask)
-	}
+// ClearSedcf ECC single error detected and corrected flag
+//
+// ClearSedcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM1srType) ClearSedcf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM1srFieldSedcfMask)
 }
 
 const (
@@ -313,13 +315,11 @@ func (r *RegisterM1srType) GetDedf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM1srFieldDedfMask) != 0
 }
 
-// SetDedf ECC double error detected flag
-func (r *RegisterM1srType) SetDedf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM1srFieldDedfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM1srFieldDedfMask)
-	}
+// ClearDedf ECC double error detected flag
+//
+// ClearDedf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM1srType) ClearDedf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM1srFieldDedfMask)
 }
 
 const (
@@ -332,13 +332,11 @@ func (r *RegisterM1srType) GetDebwdf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM1srFieldDebwdfMask) != 0
 }
 
-// SetDebwdf ECC double error on byte write (BW) detected flag
-func (r *RegisterM1srType) SetDebwdf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM1srFieldDebwdfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM1srFieldDebwdfMask)
-	}
+// ClearDebwdf ECC double error on byte write (BW) detected flag
+//
+// ClearDebwdf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM1srType) ClearDebwdf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM1srFieldDebwdfMask)
 }
 
 // RegisterM1farType RAMECC monitor x failing address register
@@ -618,14 +616,18 @@ func (r *RegisterM2srType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterM2srType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterM2srType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^mask)
 }
 
 func (r *RegisterM2srType) HasBits(mask uint32) bool {
@@ -643,13 +645,11 @@ func (r *RegisterM2srType) GetSedcf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM2srFieldSedcfMask) != 0
 }
 
-// SetSedcf ECC single error detected and corrected flag
-func (r *RegisterM2srType) SetSedcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM2srFieldSedcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM2srFieldSedcfMask)
-	}
+// ClearSedcf ECC single error detected and corrected flag
+//
+// ClearSedcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM2srType) ClearSedcf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM2srFieldSedcfMask)
 }
 
 const (
@@ -662,13 +662,11 @@ func (r *RegisterM2srType) GetDedf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM2srFieldDedfMask) != 0
 }
 
-// SetDedf ECC double error detected flag
-func (r *RegisterM2srType) SetDedf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM2srFieldDedfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM2srFieldDedfMask)
-	}
+// ClearDedf ECC double error detected flag
+//
+// ClearDedf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM2srType) ClearDedf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM2srFieldDedfMask)
 }
 
 const (
@@ -681,13 +679,11 @@ func (r *RegisterM2srType) GetDebwdf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM2srFieldDebwdfMask) != 0
 }
 
-// SetDebwdf ECC double error on byte write (BW) detected flag
-func (r *RegisterM2srType) SetDebwdf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM2srFieldDebwdfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM2srFieldDebwdfMask)
-	}
+// ClearDebwdf ECC double error on byte write (BW) detected flag
+//
+// ClearDebwdf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM2srType) ClearDebwdf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM2srFieldDebwdfMask)
 }
 
 // RegisterM2farType RAMECC monitor x failing address register
@@ -967,14 +963,18 @@ func (r *RegisterM3srType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterM3srType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterM3srType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^mask)
 }
 
 func (r *RegisterM3srType) HasBits(mask uint32) bool {
@@ -992,13 +992,11 @@ func (r *RegisterM3srType) GetSedcf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM3srFieldSedcfMask) != 0
 }
 
-// SetSedcf ECC single error detected and corrected flag
-func (r *RegisterM3srType) SetSedcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM3srFieldSedcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM3srFieldSedcfMask)
-	}
+// ClearSedcf ECC single error detected and corrected flag
+//
+// ClearSedcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM3srType) ClearSedcf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM3srFieldSedcfMask)
 }
 
 const (
@@ -1011,13 +1009,11 @@ func (r *RegisterM3srType) GetDedf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM3srFieldDedfMask) != 0
 }
 
-// SetDedf ECC double error detected flag
-func (r *RegisterM3srType) SetDedf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM3srFieldDedfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM3srFieldDedfMask)
-	}
+// ClearDedf ECC double error detected flag
+//
+// ClearDedf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM3srType) ClearDedf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM3srFieldDedfMask)
 }
 
 const (
@@ -1030,13 +1026,11 @@ func (r *RegisterM3srType) GetDebwdf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM3srFieldDebwdfMask) != 0
 }
 
-// SetDebwdf ECC double error on byte write (BW) detected flag
-func (r *RegisterM3srType) SetDebwdf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM3srFieldDebwdfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM3srFieldDebwdfMask)
-	}
+// ClearDebwdf ECC double error on byte write (BW) detected flag
+//
+// ClearDebwdf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM3srType) ClearDebwdf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM3srFieldDebwdfMask)
 }
 
 // RegisterM3farType RAMECC monitor x failing address register
@@ -1316,14 +1310,18 @@ func (r *RegisterM4srType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterM4srType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterM4srType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^mask)
 }
 
 func (r *RegisterM4srType) HasBits(mask uint32) bool {
@@ -1341,13 +1339,11 @@ func (r *RegisterM4srType) GetSedcf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM4srFieldSedcfMask) != 0
 }
 
-// SetSedcf ECC single error detected and corrected flag
-func (r *RegisterM4srType) SetSedcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM4srFieldSedcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM4srFieldSedcfMask)
-	}
+// ClearSedcf ECC single error detected and corrected flag
+//
+// ClearSedcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM4srType) ClearSedcf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM4srFieldSedcfMask)
 }
 
 const (
@@ -1360,13 +1356,11 @@ func (r *RegisterM4srType) GetDedf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM4srFieldDedfMask) != 0
 }
 
-// SetDedf ECC double error detected flag
-func (r *RegisterM4srType) SetDedf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM4srFieldDedfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM4srFieldDedfMask)
-	}
+// ClearDedf ECC double error detected flag
+//
+// ClearDedf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM4srType) ClearDedf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM4srFieldDedfMask)
 }
 
 const (
@@ -1379,13 +1373,11 @@ func (r *RegisterM4srType) GetDebwdf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM4srFieldDebwdfMask) != 0
 }
 
-// SetDebwdf ECC double error on byte write (BW) detected flag
-func (r *RegisterM4srType) SetDebwdf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM4srFieldDebwdfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM4srFieldDebwdfMask)
-	}
+// ClearDebwdf ECC double error on byte write (BW) detected flag
+//
+// ClearDebwdf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM4srType) ClearDebwdf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM4srFieldDebwdfMask)
 }
 
 // RegisterM4farType RAMECC monitor x failing address register
@@ -1665,14 +1657,18 @@ func (r *RegisterM5srType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterM5srType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterM5srType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^mask)
 }
 
 func (r *RegisterM5srType) HasBits(mask uint32) bool {
@@ -1690,13 +1686,11 @@ func (r *RegisterM5srType) GetSedcf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM5srFieldSedcfMask) != 0
 }
 
-// SetSedcf ECC single error detected and corrected flag
-func (r *RegisterM5srType) SetSedcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM5srFieldSedcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM5srFieldSedcfMask)
-	}
+// ClearSedcf ECC single error detected and corrected flag
+//
+// ClearSedcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM5srType) ClearSedcf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM5srFieldSedcfMask)
 }
 
 const (
@@ -1709,13 +1703,11 @@ func (r *RegisterM5srType) GetDedf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM5srFieldDedfMask) != 0
 }
 
-// SetDedf ECC double error detected flag
-func (r *RegisterM5srType) SetDedf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM5srFieldDedfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM5srFieldDedfMask)
-	}
+// ClearDedf ECC double error detected flag
+//
+// ClearDedf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM5srType) ClearDedf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM5srFieldDedfMask)
 }
 
 const (
@@ -1728,13 +1720,11 @@ func (r *RegisterM5srType) GetDebwdf() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterM5srFieldDebwdfMask) != 0
 }
 
-// SetDebwdf ECC double error on byte write (BW) detected flag
-func (r *RegisterM5srType) SetDebwdf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterM5srFieldDebwdfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterM5srFieldDebwdfMask)
-	}
+// ClearDebwdf ECC double error on byte write (BW) detected flag
+//
+// ClearDebwdf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterM5srType) ClearDebwdf() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x7)&^RegisterM5srFieldDebwdfMask)
 }
 
 // RegisterM5farType RAMECC monitor x failing address register

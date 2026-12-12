@@ -19,7 +19,7 @@ def BUSCTRLPeripheral : PeripheralType<"BUSCTRL", "Register block for busfabric 
       Field<"PERFCTR_EN", 0, 1, ReadWrite>,
     ], "Enable the performance counters. If 0, the performance counters do not increment. This can be used to precisely start/stop event sampling around the profiled section of code. The performance counters are initially disabled, to save energy.">,
     Register<"PERFCTR0", 0xc, 32, [
-      Field<"PERFCTR0", 0, 24, ReadWrite, "Busfabric saturating performance counter 0 Count some event signal from the busfabric arbiters, if PERFCTR_EN is set. Write any value to clear. Select an event to count using PERFSEL0">,
+      Field<"PERFCTR0", 0, 24, ReadWriteOneToClear, "Busfabric saturating performance counter 0 Count some event signal from the busfabric arbiters, if PERFCTR_EN is set. Write any value to clear. Select an event to count using PERFSEL0">,
     ], "Bus fabric performance counter 0">,
     Register<"PERFSEL0", 0x10, 32, [
       Field<"PERFSEL0", 0, 7, ReadWrite, "Select an event for PERFCTR0. For each downstream port of the main crossbar, four events are available: ACCESS, an access took place; ACCESS_CONTESTED, an access took place that previously stalled due to contention from other masters; STALL_DOWNSTREAM, count cycles where any master stalled due to a stall on the downstream bus; STALL_UPSTREAM, count cycles where any master stalled for any reason, including contention from other masters.", [
@@ -94,7 +94,7 @@ def BUSCTRLPeripheral : PeripheralType<"BUSCTRL", "Register block for busfabric 
       ]>,
     ], "Bus fabric performance event select for PERFCTR0">,
     Register<"PERFCTR1", 0x14, 32, [
-      Field<"PERFCTR1", 0, 24, ReadWrite, "Busfabric saturating performance counter 1 Count some event signal from the busfabric arbiters, if PERFCTR_EN is set. Write any value to clear. Select an event to count using PERFSEL1">,
+      Field<"PERFCTR1", 0, 24, ReadWriteOneToClear, "Busfabric saturating performance counter 1 Count some event signal from the busfabric arbiters, if PERFCTR_EN is set. Write any value to clear. Select an event to count using PERFSEL1">,
     ], "Bus fabric performance counter 1">,
     Register<"PERFSEL1", 0x18, 32, [
       Field<"PERFSEL1", 0, 7, ReadWrite, "Select an event for PERFCTR1. For each downstream port of the main crossbar, four events are available: ACCESS, an access took place; ACCESS_CONTESTED, an access took place that previously stalled due to contention from other masters; STALL_DOWNSTREAM, count cycles where any master stalled due to a stall on the downstream bus; STALL_UPSTREAM, count cycles where any master stalled for any reason, including contention from other masters.", [
@@ -169,7 +169,7 @@ def BUSCTRLPeripheral : PeripheralType<"BUSCTRL", "Register block for busfabric 
       ]>,
     ], "Bus fabric performance event select for PERFCTR1">,
     Register<"PERFCTR2", 0x1c, 32, [
-      Field<"PERFCTR2", 0, 24, ReadWrite, "Busfabric saturating performance counter 2 Count some event signal from the busfabric arbiters, if PERFCTR_EN is set. Write any value to clear. Select an event to count using PERFSEL2">,
+      Field<"PERFCTR2", 0, 24, ReadWriteOneToClear, "Busfabric saturating performance counter 2 Count some event signal from the busfabric arbiters, if PERFCTR_EN is set. Write any value to clear. Select an event to count using PERFSEL2">,
     ], "Bus fabric performance counter 2">,
     Register<"PERFSEL2", 0x20, 32, [
       Field<"PERFSEL2", 0, 7, ReadWrite, "Select an event for PERFCTR2. For each downstream port of the main crossbar, four events are available: ACCESS, an access took place; ACCESS_CONTESTED, an access took place that previously stalled due to contention from other masters; STALL_DOWNSTREAM, count cycles where any master stalled due to a stall on the downstream bus; STALL_UPSTREAM, count cycles where any master stalled for any reason, including contention from other masters.", [
@@ -244,7 +244,7 @@ def BUSCTRLPeripheral : PeripheralType<"BUSCTRL", "Register block for busfabric 
       ]>,
     ], "Bus fabric performance event select for PERFCTR2">,
     Register<"PERFCTR3", 0x24, 32, [
-      Field<"PERFCTR3", 0, 24, ReadWrite, "Busfabric saturating performance counter 3 Count some event signal from the busfabric arbiters, if PERFCTR_EN is set. Write any value to clear. Select an event to count using PERFSEL3">,
+      Field<"PERFCTR3", 0, 24, ReadWriteOneToClear, "Busfabric saturating performance counter 3 Count some event signal from the busfabric arbiters, if PERFCTR_EN is set. Write any value to clear. Select an event to count using PERFSEL3">,
     ], "Bus fabric performance counter 3">,
     Register<"PERFSEL3", 0x28, 32, [
       Field<"PERFSEL3", 0, 7, ReadWrite, "Select an event for PERFCTR3. For each downstream port of the main crossbar, four events are available: ACCESS, an access took place; ACCESS_CONTESTED, an access took place that previously stalled due to contention from other masters; STALL_DOWNSTREAM, count cycles where any master stalled due to a stall on the downstream bus; STALL_UPSTREAM, count cycles where any master stalled for any reason, including contention from other masters.", [

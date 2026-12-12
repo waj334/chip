@@ -491,14 +491,18 @@ func (r *RegisterIcdatacmdType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIcdatacmdType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIcdatacmdType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff)&^mask)
 }
 
 func (r *RegisterIcdatacmdType) HasBits(mask uint32) bool {
@@ -518,7 +522,7 @@ func (r *RegisterIcdatacmdType) GetDat() uint8 {
 
 // SetDat This register contains the data to be transmitted or received on the I2C bus. If you are writing to this register and want to perform a read, bits 7:0 (DAT) are ignored by the DW_apb_i2c. However, when you read this register, these bits return the value of data received on the DW_apb_i2c interface. Reset value: 0x0
 func (r *RegisterIcdatacmdType) SetDat(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIcdatacmdFieldDatMask)|(uint32(value)<<RegisterIcdatacmdFieldDatShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterIcdatacmdFieldDatShift))
 }
 
 type RegisterIcdatacmdFieldCmdEnumType bool
@@ -540,12 +544,10 @@ func (r *RegisterIcdatacmdType) GetCmd() RegisterIcdatacmdFieldCmdEnumType {
 }
 
 // SetCmd This bit controls whether a read or a write is performed. This bit does not control the direction when the DW_apb_i2con acts as a slave. It controls only the direction when it acts as a master. When a command is entered in the TX FIFO, this bit distinguishes the write and read commands. In slave-receiver mode, this bit is a 'don't care' because writes to this register are not required. In slave-transmitter mode, a '0' indicates that the data in IC_DATA_CMD is to be transmitted. When programming this bit, you should remember the following: attempting to perform a read operation after a General Call command has been sent results in a TX_ABRT interrupt (bit 6 of the IC_RAW_INTR_STAT register), unless bit 11 (SPECIAL) in the IC_TAR register has been cleared. If a '1' is written to this bit after receiving a RD_REQ interrupt, then a TX_ABRT interrupt occurs. Reset value: 0x0
-func (r *RegisterIcdatacmdType) SetCmd(value RegisterIcdatacmdFieldCmdEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcdatacmdFieldCmdMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcdatacmdFieldCmdMask)
-	}
+//
+// SetCmd sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcdatacmdType) SetCmd() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff)|RegisterIcdatacmdFieldCmdMask)
 }
 
 type RegisterIcdatacmdFieldStopEnumType bool
@@ -567,12 +569,10 @@ func (r *RegisterIcdatacmdType) GetStop() RegisterIcdatacmdFieldStopEnumType {
 }
 
 // SetStop This bit controls whether a STOP is issued after the byte is sent or received. - 1 - STOP is issued after this byte, regardless of whether or not the Tx FIFO is empty. If the Tx FIFO is not empty, the master immediately tries to start a new transfer by issuing a START and arbitrating for the bus. - 0 - STOP is not issued after this byte, regardless of whether or not the Tx FIFO is empty. If the Tx FIFO is not empty, the master continues the current transfer by sending/receiving data bytes according to the value of the CMD bit. If the Tx FIFO is empty, the master holds the SCL line low and stalls the bus until a new command is available in the Tx FIFO. Reset value: 0x0
-func (r *RegisterIcdatacmdType) SetStop(value RegisterIcdatacmdFieldStopEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcdatacmdFieldStopMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcdatacmdFieldStopMask)
-	}
+//
+// SetStop sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcdatacmdType) SetStop() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff)|RegisterIcdatacmdFieldStopMask)
 }
 
 type RegisterIcdatacmdFieldRestartEnumType bool
@@ -594,12 +594,10 @@ func (r *RegisterIcdatacmdType) GetRestart() RegisterIcdatacmdFieldRestartEnumTy
 }
 
 // SetRestart This bit controls whether a RESTART is issued before the byte is sent or received. 1 - If IC_RESTART_EN is 1, a RESTART is issued before the data is sent/received (according to the value of CMD), regardless of whether or not the transfer direction is changing from the previous command; if IC_RESTART_EN is 0, a STOP followed by a START is issued instead. 0 - If IC_RESTART_EN is 1, a RESTART is issued only if the transfer direction is changing from the previous command; if IC_RESTART_EN is 0, a STOP followed by a START is issued instead. Reset value: 0x0
-func (r *RegisterIcdatacmdType) SetRestart(value RegisterIcdatacmdFieldRestartEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcdatacmdFieldRestartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcdatacmdFieldRestartMask)
-	}
+//
+// SetRestart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcdatacmdType) SetRestart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff)|RegisterIcdatacmdFieldRestartMask)
 }
 
 type RegisterIcdatacmdFieldFirst_data_byteEnumType bool

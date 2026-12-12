@@ -154,7 +154,7 @@ def DMAMUXPeripheral : PeripheralType<"DMAMUX", "DMAMUX"> {
       Field<"SOF", 0, 16, ReadWrite, "Synchronization overrun event flag">,
     ], "DMAMUX request line multiplexer interrupt channel status register">,
     Register<"CFR", 0x84, 32, [
-      Field<"CSOF", 0, 16, ReadWrite, "Clear synchronization overrun event flag">,
+      Field<"CSOF", 0, 16, WriteOneToClear, "Clear synchronization overrun event flag">,
     ], "DMAMUX request line multiplexer interrupt clear flag register">,
     Register<"RG0CR", 0x100, 32, [
       Field<"SIG_ID", 0, 5, ReadWrite, "DMA request trigger input selected">,
@@ -216,7 +216,7 @@ def DMAMUXPeripheral : PeripheralType<"DMAMUX", "DMAMUX"> {
       Field<"OF", 0, 8, ReadWrite, "Trigger event overrun flag The flag is set when a trigger event occurs on DMA request generator channel x, while the DMA request generator counter value is lower than GNBREQ. The flag is cleared by writing 1 to the corresponding COFx bit in DMAMUX_RGCFR register.">,
     ], "DMAMux - DMA request generator status register">,
     Register<"RGCFR", 0x144, 32, [
-      Field<"COF", 0, 8, ReadWrite, "Clear trigger event overrun flag Upon setting, this bit clears the corresponding overrun flag OFx in the DMAMUX_RGCSR register.">,
+      Field<"COF", 0, 8, WriteOneToClear, "Clear trigger event overrun flag Upon setting, this bit clears the corresponding overrun flag OFx in the DMAMUX_RGCSR register.">,
     ], "DMAMux - DMA request generator clear flag register">,
   ];
 }

@@ -1977,14 +1977,18 @@ func (r *RegisterIntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint32) bool {
@@ -2014,12 +2018,10 @@ func (r *RegisterIntensetType) GetUsbreset() RegisterIntensetFieldUsbresetEnumTy
 }
 
 // SetUsbreset Write '1' to enable interrupt for event USBRESET
-func (r *RegisterIntensetType) SetUsbreset(value RegisterIntensetFieldUsbresetEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldUsbresetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldUsbresetMask)
-	}
+//
+// SetUsbreset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetUsbreset() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldUsbresetMask)
 }
 
 type RegisterIntensetFieldStartedEnumType bool
@@ -2044,12 +2046,10 @@ func (r *RegisterIntensetType) GetStarted() RegisterIntensetFieldStartedEnumType
 }
 
 // SetStarted Write '1' to enable interrupt for event STARTED
-func (r *RegisterIntensetType) SetStarted(value RegisterIntensetFieldStartedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldStartedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldStartedMask)
-	}
+//
+// SetStarted sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetStarted() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldStartedMask)
 }
 
 type RegisterIntensetFieldEndepin0EnumType bool
@@ -2074,12 +2074,10 @@ func (r *RegisterIntensetType) GetEndepin0() RegisterIntensetFieldEndepin0EnumTy
 }
 
 // SetEndepin0 Write '1' to enable interrupt for event ENDEPIN[0]
-func (r *RegisterIntensetType) SetEndepin0(value RegisterIntensetFieldEndepin0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepin0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepin0Mask)
-	}
+//
+// SetEndepin0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepin0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepin0Mask)
 }
 
 type RegisterIntensetFieldEndepin1EnumType bool
@@ -2104,12 +2102,10 @@ func (r *RegisterIntensetType) GetEndepin1() RegisterIntensetFieldEndepin1EnumTy
 }
 
 // SetEndepin1 Write '1' to enable interrupt for event ENDEPIN[1]
-func (r *RegisterIntensetType) SetEndepin1(value RegisterIntensetFieldEndepin1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepin1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepin1Mask)
-	}
+//
+// SetEndepin1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepin1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepin1Mask)
 }
 
 type RegisterIntensetFieldEndepin2EnumType bool
@@ -2134,12 +2130,10 @@ func (r *RegisterIntensetType) GetEndepin2() RegisterIntensetFieldEndepin2EnumTy
 }
 
 // SetEndepin2 Write '1' to enable interrupt for event ENDEPIN[2]
-func (r *RegisterIntensetType) SetEndepin2(value RegisterIntensetFieldEndepin2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepin2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepin2Mask)
-	}
+//
+// SetEndepin2 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepin2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepin2Mask)
 }
 
 type RegisterIntensetFieldEndepin3EnumType bool
@@ -2164,12 +2158,10 @@ func (r *RegisterIntensetType) GetEndepin3() RegisterIntensetFieldEndepin3EnumTy
 }
 
 // SetEndepin3 Write '1' to enable interrupt for event ENDEPIN[3]
-func (r *RegisterIntensetType) SetEndepin3(value RegisterIntensetFieldEndepin3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepin3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepin3Mask)
-	}
+//
+// SetEndepin3 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepin3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepin3Mask)
 }
 
 type RegisterIntensetFieldEndepin4EnumType bool
@@ -2194,12 +2186,10 @@ func (r *RegisterIntensetType) GetEndepin4() RegisterIntensetFieldEndepin4EnumTy
 }
 
 // SetEndepin4 Write '1' to enable interrupt for event ENDEPIN[4]
-func (r *RegisterIntensetType) SetEndepin4(value RegisterIntensetFieldEndepin4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepin4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepin4Mask)
-	}
+//
+// SetEndepin4 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepin4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepin4Mask)
 }
 
 type RegisterIntensetFieldEndepin5EnumType bool
@@ -2224,12 +2214,10 @@ func (r *RegisterIntensetType) GetEndepin5() RegisterIntensetFieldEndepin5EnumTy
 }
 
 // SetEndepin5 Write '1' to enable interrupt for event ENDEPIN[5]
-func (r *RegisterIntensetType) SetEndepin5(value RegisterIntensetFieldEndepin5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepin5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepin5Mask)
-	}
+//
+// SetEndepin5 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepin5() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepin5Mask)
 }
 
 type RegisterIntensetFieldEndepin6EnumType bool
@@ -2254,12 +2242,10 @@ func (r *RegisterIntensetType) GetEndepin6() RegisterIntensetFieldEndepin6EnumTy
 }
 
 // SetEndepin6 Write '1' to enable interrupt for event ENDEPIN[6]
-func (r *RegisterIntensetType) SetEndepin6(value RegisterIntensetFieldEndepin6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepin6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepin6Mask)
-	}
+//
+// SetEndepin6 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepin6() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepin6Mask)
 }
 
 type RegisterIntensetFieldEndepin7EnumType bool
@@ -2284,12 +2270,10 @@ func (r *RegisterIntensetType) GetEndepin7() RegisterIntensetFieldEndepin7EnumTy
 }
 
 // SetEndepin7 Write '1' to enable interrupt for event ENDEPIN[7]
-func (r *RegisterIntensetType) SetEndepin7(value RegisterIntensetFieldEndepin7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepin7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepin7Mask)
-	}
+//
+// SetEndepin7 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepin7() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepin7Mask)
 }
 
 type RegisterIntensetFieldEp0datadoneEnumType bool
@@ -2314,12 +2298,10 @@ func (r *RegisterIntensetType) GetEp0datadone() RegisterIntensetFieldEp0datadone
 }
 
 // SetEp0datadone Write '1' to enable interrupt for event EP0DATADONE
-func (r *RegisterIntensetType) SetEp0datadone(value RegisterIntensetFieldEp0datadoneEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEp0datadoneMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEp0datadoneMask)
-	}
+//
+// SetEp0datadone sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEp0datadone() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEp0datadoneMask)
 }
 
 type RegisterIntensetFieldEndisoinEnumType bool
@@ -2344,12 +2326,10 @@ func (r *RegisterIntensetType) GetEndisoin() RegisterIntensetFieldEndisoinEnumTy
 }
 
 // SetEndisoin Write '1' to enable interrupt for event ENDISOIN
-func (r *RegisterIntensetType) SetEndisoin(value RegisterIntensetFieldEndisoinEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndisoinMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndisoinMask)
-	}
+//
+// SetEndisoin sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndisoin() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndisoinMask)
 }
 
 type RegisterIntensetFieldEndepout0EnumType bool
@@ -2374,12 +2354,10 @@ func (r *RegisterIntensetType) GetEndepout0() RegisterIntensetFieldEndepout0Enum
 }
 
 // SetEndepout0 Write '1' to enable interrupt for event ENDEPOUT[0]
-func (r *RegisterIntensetType) SetEndepout0(value RegisterIntensetFieldEndepout0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepout0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepout0Mask)
-	}
+//
+// SetEndepout0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepout0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepout0Mask)
 }
 
 type RegisterIntensetFieldEndepout1EnumType bool
@@ -2404,12 +2382,10 @@ func (r *RegisterIntensetType) GetEndepout1() RegisterIntensetFieldEndepout1Enum
 }
 
 // SetEndepout1 Write '1' to enable interrupt for event ENDEPOUT[1]
-func (r *RegisterIntensetType) SetEndepout1(value RegisterIntensetFieldEndepout1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepout1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepout1Mask)
-	}
+//
+// SetEndepout1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepout1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepout1Mask)
 }
 
 type RegisterIntensetFieldEndepout2EnumType bool
@@ -2434,12 +2410,10 @@ func (r *RegisterIntensetType) GetEndepout2() RegisterIntensetFieldEndepout2Enum
 }
 
 // SetEndepout2 Write '1' to enable interrupt for event ENDEPOUT[2]
-func (r *RegisterIntensetType) SetEndepout2(value RegisterIntensetFieldEndepout2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepout2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepout2Mask)
-	}
+//
+// SetEndepout2 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepout2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepout2Mask)
 }
 
 type RegisterIntensetFieldEndepout3EnumType bool
@@ -2464,12 +2438,10 @@ func (r *RegisterIntensetType) GetEndepout3() RegisterIntensetFieldEndepout3Enum
 }
 
 // SetEndepout3 Write '1' to enable interrupt for event ENDEPOUT[3]
-func (r *RegisterIntensetType) SetEndepout3(value RegisterIntensetFieldEndepout3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepout3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepout3Mask)
-	}
+//
+// SetEndepout3 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepout3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepout3Mask)
 }
 
 type RegisterIntensetFieldEndepout4EnumType bool
@@ -2494,12 +2466,10 @@ func (r *RegisterIntensetType) GetEndepout4() RegisterIntensetFieldEndepout4Enum
 }
 
 // SetEndepout4 Write '1' to enable interrupt for event ENDEPOUT[4]
-func (r *RegisterIntensetType) SetEndepout4(value RegisterIntensetFieldEndepout4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepout4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepout4Mask)
-	}
+//
+// SetEndepout4 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepout4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepout4Mask)
 }
 
 type RegisterIntensetFieldEndepout5EnumType bool
@@ -2524,12 +2494,10 @@ func (r *RegisterIntensetType) GetEndepout5() RegisterIntensetFieldEndepout5Enum
 }
 
 // SetEndepout5 Write '1' to enable interrupt for event ENDEPOUT[5]
-func (r *RegisterIntensetType) SetEndepout5(value RegisterIntensetFieldEndepout5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepout5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepout5Mask)
-	}
+//
+// SetEndepout5 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepout5() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepout5Mask)
 }
 
 type RegisterIntensetFieldEndepout6EnumType bool
@@ -2554,12 +2522,10 @@ func (r *RegisterIntensetType) GetEndepout6() RegisterIntensetFieldEndepout6Enum
 }
 
 // SetEndepout6 Write '1' to enable interrupt for event ENDEPOUT[6]
-func (r *RegisterIntensetType) SetEndepout6(value RegisterIntensetFieldEndepout6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepout6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepout6Mask)
-	}
+//
+// SetEndepout6 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepout6() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepout6Mask)
 }
 
 type RegisterIntensetFieldEndepout7EnumType bool
@@ -2584,12 +2550,10 @@ func (r *RegisterIntensetType) GetEndepout7() RegisterIntensetFieldEndepout7Enum
 }
 
 // SetEndepout7 Write '1' to enable interrupt for event ENDEPOUT[7]
-func (r *RegisterIntensetType) SetEndepout7(value RegisterIntensetFieldEndepout7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndepout7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndepout7Mask)
-	}
+//
+// SetEndepout7 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndepout7() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndepout7Mask)
 }
 
 type RegisterIntensetFieldEndisooutEnumType bool
@@ -2614,12 +2578,10 @@ func (r *RegisterIntensetType) GetEndisoout() RegisterIntensetFieldEndisooutEnum
 }
 
 // SetEndisoout Write '1' to enable interrupt for event ENDISOOUT
-func (r *RegisterIntensetType) SetEndisoout(value RegisterIntensetFieldEndisooutEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEndisooutMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEndisooutMask)
-	}
+//
+// SetEndisoout sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEndisoout() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEndisooutMask)
 }
 
 type RegisterIntensetFieldSofEnumType bool
@@ -2644,12 +2606,10 @@ func (r *RegisterIntensetType) GetSof() RegisterIntensetFieldSofEnumType {
 }
 
 // SetSof Write '1' to enable interrupt for event SOF
-func (r *RegisterIntensetType) SetSof(value RegisterIntensetFieldSofEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldSofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldSofMask)
-	}
+//
+// SetSof sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetSof() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldSofMask)
 }
 
 type RegisterIntensetFieldUsbeventEnumType bool
@@ -2674,12 +2634,10 @@ func (r *RegisterIntensetType) GetUsbevent() RegisterIntensetFieldUsbeventEnumTy
 }
 
 // SetUsbevent Write '1' to enable interrupt for event USBEVENT
-func (r *RegisterIntensetType) SetUsbevent(value RegisterIntensetFieldUsbeventEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldUsbeventMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldUsbeventMask)
-	}
+//
+// SetUsbevent sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetUsbevent() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldUsbeventMask)
 }
 
 type RegisterIntensetFieldEp0setupEnumType bool
@@ -2704,12 +2662,10 @@ func (r *RegisterIntensetType) GetEp0setup() RegisterIntensetFieldEp0setupEnumTy
 }
 
 // SetEp0setup Write '1' to enable interrupt for event EP0SETUP
-func (r *RegisterIntensetType) SetEp0setup(value RegisterIntensetFieldEp0setupEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEp0setupMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEp0setupMask)
-	}
+//
+// SetEp0setup sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEp0setup() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEp0setupMask)
 }
 
 type RegisterIntensetFieldEpdataEnumType bool
@@ -2734,12 +2690,10 @@ func (r *RegisterIntensetType) GetEpdata() RegisterIntensetFieldEpdataEnumType {
 }
 
 // SetEpdata Write '1' to enable interrupt for event EPDATA
-func (r *RegisterIntensetType) SetEpdata(value RegisterIntensetFieldEpdataEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldEpdataMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldEpdataMask)
-	}
+//
+// SetEpdata sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEpdata() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldEpdataMask)
 }
 
 // RegisterIntenclrType Disable interrupt
@@ -2753,14 +2707,18 @@ func (r *RegisterIntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint32) bool {
@@ -2789,13 +2747,11 @@ func (r *RegisterIntenclrType) GetUsbreset() RegisterIntenclrFieldUsbresetEnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldUsbresetMask) != 0
 }
 
-// SetUsbreset Write '1' to disable interrupt for event USBRESET
-func (r *RegisterIntenclrType) SetUsbreset(value RegisterIntenclrFieldUsbresetEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldUsbresetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldUsbresetMask)
-	}
+// ClearUsbreset Write '1' to disable interrupt for event USBRESET
+//
+// ClearUsbreset clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearUsbreset() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldUsbresetMask)
 }
 
 type RegisterIntenclrFieldStartedEnumType bool
@@ -2819,13 +2775,11 @@ func (r *RegisterIntenclrType) GetStarted() RegisterIntenclrFieldStartedEnumType
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldStartedMask) != 0
 }
 
-// SetStarted Write '1' to disable interrupt for event STARTED
-func (r *RegisterIntenclrType) SetStarted(value RegisterIntenclrFieldStartedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldStartedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldStartedMask)
-	}
+// ClearStarted Write '1' to disable interrupt for event STARTED
+//
+// ClearStarted clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearStarted() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldStartedMask)
 }
 
 type RegisterIntenclrFieldEndepin0EnumType bool
@@ -2849,13 +2803,11 @@ func (r *RegisterIntenclrType) GetEndepin0() RegisterIntenclrFieldEndepin0EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepin0Mask) != 0
 }
 
-// SetEndepin0 Write '1' to disable interrupt for event ENDEPIN[0]
-func (r *RegisterIntenclrType) SetEndepin0(value RegisterIntenclrFieldEndepin0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepin0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepin0Mask)
-	}
+// ClearEndepin0 Write '1' to disable interrupt for event ENDEPIN[0]
+//
+// ClearEndepin0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepin0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepin0Mask)
 }
 
 type RegisterIntenclrFieldEndepin1EnumType bool
@@ -2879,13 +2831,11 @@ func (r *RegisterIntenclrType) GetEndepin1() RegisterIntenclrFieldEndepin1EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepin1Mask) != 0
 }
 
-// SetEndepin1 Write '1' to disable interrupt for event ENDEPIN[1]
-func (r *RegisterIntenclrType) SetEndepin1(value RegisterIntenclrFieldEndepin1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepin1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepin1Mask)
-	}
+// ClearEndepin1 Write '1' to disable interrupt for event ENDEPIN[1]
+//
+// ClearEndepin1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepin1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepin1Mask)
 }
 
 type RegisterIntenclrFieldEndepin2EnumType bool
@@ -2909,13 +2859,11 @@ func (r *RegisterIntenclrType) GetEndepin2() RegisterIntenclrFieldEndepin2EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepin2Mask) != 0
 }
 
-// SetEndepin2 Write '1' to disable interrupt for event ENDEPIN[2]
-func (r *RegisterIntenclrType) SetEndepin2(value RegisterIntenclrFieldEndepin2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepin2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepin2Mask)
-	}
+// ClearEndepin2 Write '1' to disable interrupt for event ENDEPIN[2]
+//
+// ClearEndepin2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepin2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepin2Mask)
 }
 
 type RegisterIntenclrFieldEndepin3EnumType bool
@@ -2939,13 +2887,11 @@ func (r *RegisterIntenclrType) GetEndepin3() RegisterIntenclrFieldEndepin3EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepin3Mask) != 0
 }
 
-// SetEndepin3 Write '1' to disable interrupt for event ENDEPIN[3]
-func (r *RegisterIntenclrType) SetEndepin3(value RegisterIntenclrFieldEndepin3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepin3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepin3Mask)
-	}
+// ClearEndepin3 Write '1' to disable interrupt for event ENDEPIN[3]
+//
+// ClearEndepin3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepin3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepin3Mask)
 }
 
 type RegisterIntenclrFieldEndepin4EnumType bool
@@ -2969,13 +2915,11 @@ func (r *RegisterIntenclrType) GetEndepin4() RegisterIntenclrFieldEndepin4EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepin4Mask) != 0
 }
 
-// SetEndepin4 Write '1' to disable interrupt for event ENDEPIN[4]
-func (r *RegisterIntenclrType) SetEndepin4(value RegisterIntenclrFieldEndepin4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepin4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepin4Mask)
-	}
+// ClearEndepin4 Write '1' to disable interrupt for event ENDEPIN[4]
+//
+// ClearEndepin4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepin4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepin4Mask)
 }
 
 type RegisterIntenclrFieldEndepin5EnumType bool
@@ -2999,13 +2943,11 @@ func (r *RegisterIntenclrType) GetEndepin5() RegisterIntenclrFieldEndepin5EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepin5Mask) != 0
 }
 
-// SetEndepin5 Write '1' to disable interrupt for event ENDEPIN[5]
-func (r *RegisterIntenclrType) SetEndepin5(value RegisterIntenclrFieldEndepin5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepin5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepin5Mask)
-	}
+// ClearEndepin5 Write '1' to disable interrupt for event ENDEPIN[5]
+//
+// ClearEndepin5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepin5() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepin5Mask)
 }
 
 type RegisterIntenclrFieldEndepin6EnumType bool
@@ -3029,13 +2971,11 @@ func (r *RegisterIntenclrType) GetEndepin6() RegisterIntenclrFieldEndepin6EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepin6Mask) != 0
 }
 
-// SetEndepin6 Write '1' to disable interrupt for event ENDEPIN[6]
-func (r *RegisterIntenclrType) SetEndepin6(value RegisterIntenclrFieldEndepin6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepin6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepin6Mask)
-	}
+// ClearEndepin6 Write '1' to disable interrupt for event ENDEPIN[6]
+//
+// ClearEndepin6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepin6() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepin6Mask)
 }
 
 type RegisterIntenclrFieldEndepin7EnumType bool
@@ -3059,13 +2999,11 @@ func (r *RegisterIntenclrType) GetEndepin7() RegisterIntenclrFieldEndepin7EnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepin7Mask) != 0
 }
 
-// SetEndepin7 Write '1' to disable interrupt for event ENDEPIN[7]
-func (r *RegisterIntenclrType) SetEndepin7(value RegisterIntenclrFieldEndepin7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepin7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepin7Mask)
-	}
+// ClearEndepin7 Write '1' to disable interrupt for event ENDEPIN[7]
+//
+// ClearEndepin7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepin7() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepin7Mask)
 }
 
 type RegisterIntenclrFieldEp0datadoneEnumType bool
@@ -3089,13 +3027,11 @@ func (r *RegisterIntenclrType) GetEp0datadone() RegisterIntenclrFieldEp0datadone
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEp0datadoneMask) != 0
 }
 
-// SetEp0datadone Write '1' to disable interrupt for event EP0DATADONE
-func (r *RegisterIntenclrType) SetEp0datadone(value RegisterIntenclrFieldEp0datadoneEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEp0datadoneMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEp0datadoneMask)
-	}
+// ClearEp0datadone Write '1' to disable interrupt for event EP0DATADONE
+//
+// ClearEp0datadone clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEp0datadone() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEp0datadoneMask)
 }
 
 type RegisterIntenclrFieldEndisoinEnumType bool
@@ -3119,13 +3055,11 @@ func (r *RegisterIntenclrType) GetEndisoin() RegisterIntenclrFieldEndisoinEnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndisoinMask) != 0
 }
 
-// SetEndisoin Write '1' to disable interrupt for event ENDISOIN
-func (r *RegisterIntenclrType) SetEndisoin(value RegisterIntenclrFieldEndisoinEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndisoinMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndisoinMask)
-	}
+// ClearEndisoin Write '1' to disable interrupt for event ENDISOIN
+//
+// ClearEndisoin clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndisoin() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndisoinMask)
 }
 
 type RegisterIntenclrFieldEndepout0EnumType bool
@@ -3149,13 +3083,11 @@ func (r *RegisterIntenclrType) GetEndepout0() RegisterIntenclrFieldEndepout0Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepout0Mask) != 0
 }
 
-// SetEndepout0 Write '1' to disable interrupt for event ENDEPOUT[0]
-func (r *RegisterIntenclrType) SetEndepout0(value RegisterIntenclrFieldEndepout0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepout0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepout0Mask)
-	}
+// ClearEndepout0 Write '1' to disable interrupt for event ENDEPOUT[0]
+//
+// ClearEndepout0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepout0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepout0Mask)
 }
 
 type RegisterIntenclrFieldEndepout1EnumType bool
@@ -3179,13 +3111,11 @@ func (r *RegisterIntenclrType) GetEndepout1() RegisterIntenclrFieldEndepout1Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepout1Mask) != 0
 }
 
-// SetEndepout1 Write '1' to disable interrupt for event ENDEPOUT[1]
-func (r *RegisterIntenclrType) SetEndepout1(value RegisterIntenclrFieldEndepout1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepout1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepout1Mask)
-	}
+// ClearEndepout1 Write '1' to disable interrupt for event ENDEPOUT[1]
+//
+// ClearEndepout1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepout1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepout1Mask)
 }
 
 type RegisterIntenclrFieldEndepout2EnumType bool
@@ -3209,13 +3139,11 @@ func (r *RegisterIntenclrType) GetEndepout2() RegisterIntenclrFieldEndepout2Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepout2Mask) != 0
 }
 
-// SetEndepout2 Write '1' to disable interrupt for event ENDEPOUT[2]
-func (r *RegisterIntenclrType) SetEndepout2(value RegisterIntenclrFieldEndepout2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepout2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepout2Mask)
-	}
+// ClearEndepout2 Write '1' to disable interrupt for event ENDEPOUT[2]
+//
+// ClearEndepout2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepout2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepout2Mask)
 }
 
 type RegisterIntenclrFieldEndepout3EnumType bool
@@ -3239,13 +3167,11 @@ func (r *RegisterIntenclrType) GetEndepout3() RegisterIntenclrFieldEndepout3Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepout3Mask) != 0
 }
 
-// SetEndepout3 Write '1' to disable interrupt for event ENDEPOUT[3]
-func (r *RegisterIntenclrType) SetEndepout3(value RegisterIntenclrFieldEndepout3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepout3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepout3Mask)
-	}
+// ClearEndepout3 Write '1' to disable interrupt for event ENDEPOUT[3]
+//
+// ClearEndepout3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepout3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepout3Mask)
 }
 
 type RegisterIntenclrFieldEndepout4EnumType bool
@@ -3269,13 +3195,11 @@ func (r *RegisterIntenclrType) GetEndepout4() RegisterIntenclrFieldEndepout4Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepout4Mask) != 0
 }
 
-// SetEndepout4 Write '1' to disable interrupt for event ENDEPOUT[4]
-func (r *RegisterIntenclrType) SetEndepout4(value RegisterIntenclrFieldEndepout4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepout4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepout4Mask)
-	}
+// ClearEndepout4 Write '1' to disable interrupt for event ENDEPOUT[4]
+//
+// ClearEndepout4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepout4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepout4Mask)
 }
 
 type RegisterIntenclrFieldEndepout5EnumType bool
@@ -3299,13 +3223,11 @@ func (r *RegisterIntenclrType) GetEndepout5() RegisterIntenclrFieldEndepout5Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepout5Mask) != 0
 }
 
-// SetEndepout5 Write '1' to disable interrupt for event ENDEPOUT[5]
-func (r *RegisterIntenclrType) SetEndepout5(value RegisterIntenclrFieldEndepout5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepout5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepout5Mask)
-	}
+// ClearEndepout5 Write '1' to disable interrupt for event ENDEPOUT[5]
+//
+// ClearEndepout5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepout5() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepout5Mask)
 }
 
 type RegisterIntenclrFieldEndepout6EnumType bool
@@ -3329,13 +3251,11 @@ func (r *RegisterIntenclrType) GetEndepout6() RegisterIntenclrFieldEndepout6Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepout6Mask) != 0
 }
 
-// SetEndepout6 Write '1' to disable interrupt for event ENDEPOUT[6]
-func (r *RegisterIntenclrType) SetEndepout6(value RegisterIntenclrFieldEndepout6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepout6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepout6Mask)
-	}
+// ClearEndepout6 Write '1' to disable interrupt for event ENDEPOUT[6]
+//
+// ClearEndepout6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepout6() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepout6Mask)
 }
 
 type RegisterIntenclrFieldEndepout7EnumType bool
@@ -3359,13 +3279,11 @@ func (r *RegisterIntenclrType) GetEndepout7() RegisterIntenclrFieldEndepout7Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndepout7Mask) != 0
 }
 
-// SetEndepout7 Write '1' to disable interrupt for event ENDEPOUT[7]
-func (r *RegisterIntenclrType) SetEndepout7(value RegisterIntenclrFieldEndepout7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndepout7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndepout7Mask)
-	}
+// ClearEndepout7 Write '1' to disable interrupt for event ENDEPOUT[7]
+//
+// ClearEndepout7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndepout7() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndepout7Mask)
 }
 
 type RegisterIntenclrFieldEndisooutEnumType bool
@@ -3389,13 +3307,11 @@ func (r *RegisterIntenclrType) GetEndisoout() RegisterIntenclrFieldEndisooutEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEndisooutMask) != 0
 }
 
-// SetEndisoout Write '1' to disable interrupt for event ENDISOOUT
-func (r *RegisterIntenclrType) SetEndisoout(value RegisterIntenclrFieldEndisooutEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEndisooutMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEndisooutMask)
-	}
+// ClearEndisoout Write '1' to disable interrupt for event ENDISOOUT
+//
+// ClearEndisoout clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEndisoout() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEndisooutMask)
 }
 
 type RegisterIntenclrFieldSofEnumType bool
@@ -3419,13 +3335,11 @@ func (r *RegisterIntenclrType) GetSof() RegisterIntenclrFieldSofEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldSofMask) != 0
 }
 
-// SetSof Write '1' to disable interrupt for event SOF
-func (r *RegisterIntenclrType) SetSof(value RegisterIntenclrFieldSofEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldSofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldSofMask)
-	}
+// ClearSof Write '1' to disable interrupt for event SOF
+//
+// ClearSof clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearSof() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldSofMask)
 }
 
 type RegisterIntenclrFieldUsbeventEnumType bool
@@ -3449,13 +3363,11 @@ func (r *RegisterIntenclrType) GetUsbevent() RegisterIntenclrFieldUsbeventEnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldUsbeventMask) != 0
 }
 
-// SetUsbevent Write '1' to disable interrupt for event USBEVENT
-func (r *RegisterIntenclrType) SetUsbevent(value RegisterIntenclrFieldUsbeventEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldUsbeventMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldUsbeventMask)
-	}
+// ClearUsbevent Write '1' to disable interrupt for event USBEVENT
+//
+// ClearUsbevent clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearUsbevent() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldUsbeventMask)
 }
 
 type RegisterIntenclrFieldEp0setupEnumType bool
@@ -3479,13 +3391,11 @@ func (r *RegisterIntenclrType) GetEp0setup() RegisterIntenclrFieldEp0setupEnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEp0setupMask) != 0
 }
 
-// SetEp0setup Write '1' to disable interrupt for event EP0SETUP
-func (r *RegisterIntenclrType) SetEp0setup(value RegisterIntenclrFieldEp0setupEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEp0setupMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEp0setupMask)
-	}
+// ClearEp0setup Write '1' to disable interrupt for event EP0SETUP
+//
+// ClearEp0setup clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEp0setup() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEp0setupMask)
 }
 
 type RegisterIntenclrFieldEpdataEnumType bool
@@ -3509,13 +3419,11 @@ func (r *RegisterIntenclrType) GetEpdata() RegisterIntenclrFieldEpdataEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldEpdataMask) != 0
 }
 
-// SetEpdata Write '1' to disable interrupt for event EPDATA
-func (r *RegisterIntenclrType) SetEpdata(value RegisterIntenclrFieldEpdataEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldEpdataMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldEpdataMask)
-	}
+// ClearEpdata Write '1' to disable interrupt for event EPDATA
+//
+// ClearEpdata clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEpdata() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldEpdataMask)
 }
 
 // RegisterEventcauseType Details on what caused the USBEVENT event
@@ -3529,14 +3437,18 @@ func (r *RegisterEventcauseType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEventcauseType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEventcauseType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterEventcauseType) HasBits(mask uint32) bool {
@@ -3562,13 +3474,11 @@ func (r *RegisterEventcauseType) GetIsooutcrc() RegisterEventcauseFieldIsooutcrc
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEventcauseFieldIsooutcrcMask) != 0
 }
 
-// SetIsooutcrc CRC error was detected on isochronous OUT endpoint 8. Write '1' to clear.
-func (r *RegisterEventcauseType) SetIsooutcrc(value RegisterEventcauseFieldIsooutcrcEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEventcauseFieldIsooutcrcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEventcauseFieldIsooutcrcMask)
-	}
+// ClearIsooutcrc CRC error was detected on isochronous OUT endpoint 8. Write '1' to clear.
+//
+// ClearIsooutcrc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEventcauseType) ClearIsooutcrc() {
+	volatile.StoreUint32((*uint32)(r), RegisterEventcauseFieldIsooutcrcMask)
 }
 
 type RegisterEventcauseFieldSuspendEnumType bool
@@ -3589,13 +3499,11 @@ func (r *RegisterEventcauseType) GetSuspend() RegisterEventcauseFieldSuspendEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEventcauseFieldSuspendMask) != 0
 }
 
-// SetSuspend Signals that USB lines have been idle long enough for the device to enter suspend. Write '1' to clear.
-func (r *RegisterEventcauseType) SetSuspend(value RegisterEventcauseFieldSuspendEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEventcauseFieldSuspendMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEventcauseFieldSuspendMask)
-	}
+// ClearSuspend Signals that USB lines have been idle long enough for the device to enter suspend. Write '1' to clear.
+//
+// ClearSuspend clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEventcauseType) ClearSuspend() {
+	volatile.StoreUint32((*uint32)(r), RegisterEventcauseFieldSuspendMask)
 }
 
 type RegisterEventcauseFieldResumeEnumType bool
@@ -3616,13 +3524,11 @@ func (r *RegisterEventcauseType) GetResume() RegisterEventcauseFieldResumeEnumTy
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEventcauseFieldResumeMask) != 0
 }
 
-// SetResume Signals that a RESUME condition (K state or activity restart) has been detected on USB lines. Write '1' to clear.
-func (r *RegisterEventcauseType) SetResume(value RegisterEventcauseFieldResumeEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEventcauseFieldResumeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEventcauseFieldResumeMask)
-	}
+// ClearResume Signals that a RESUME condition (K state or activity restart) has been detected on USB lines. Write '1' to clear.
+//
+// ClearResume clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEventcauseType) ClearResume() {
+	volatile.StoreUint32((*uint32)(r), RegisterEventcauseFieldResumeMask)
 }
 
 type RegisterEventcauseFieldUsbwuallowedEnumType bool
@@ -3643,13 +3549,11 @@ func (r *RegisterEventcauseType) GetUsbwuallowed() RegisterEventcauseFieldUsbwua
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEventcauseFieldUsbwuallowedMask) != 0
 }
 
-// SetUsbwuallowed USB MAC has been woken up and operational. Write '1' to clear.
-func (r *RegisterEventcauseType) SetUsbwuallowed(value RegisterEventcauseFieldUsbwuallowedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEventcauseFieldUsbwuallowedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEventcauseFieldUsbwuallowedMask)
-	}
+// ClearUsbwuallowed USB MAC has been woken up and operational. Write '1' to clear.
+//
+// ClearUsbwuallowed clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEventcauseType) ClearUsbwuallowed() {
+	volatile.StoreUint32((*uint32)(r), RegisterEventcauseFieldUsbwuallowedMask)
 }
 
 type RegisterEventcauseFieldReadyEnumType bool
@@ -3670,13 +3574,11 @@ func (r *RegisterEventcauseType) GetReady() RegisterEventcauseFieldReadyEnumType
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEventcauseFieldReadyMask) != 0
 }
 
-// SetReady USB device is ready for normal operation. Write '1' to clear.
-func (r *RegisterEventcauseType) SetReady(value RegisterEventcauseFieldReadyEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEventcauseFieldReadyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEventcauseFieldReadyMask)
-	}
+// ClearReady USB device is ready for normal operation. Write '1' to clear.
+//
+// ClearReady clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEventcauseType) ClearReady() {
+	volatile.StoreUint32((*uint32)(r), RegisterEventcauseFieldReadyMask)
 }
 
 // RegisterEpstatusType Provides information on which endpoint's EasyDMA registers have been captured
@@ -3690,14 +3592,18 @@ func (r *RegisterEpstatusType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEpstatusType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEpstatusType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterEpstatusType) HasBits(mask uint32) bool {
@@ -3723,13 +3629,11 @@ func (r *RegisterEpstatusType) GetEpin0() RegisterEpstatusFieldEpin0EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpin0Mask) != 0
 }
 
-// SetEpin0 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpin0(value RegisterEpstatusFieldEpin0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpin0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpin0Mask)
-	}
+// ClearEpin0 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpin0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpin0() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpin0Mask)
 }
 
 type RegisterEpstatusFieldEpin1EnumType bool
@@ -3750,13 +3654,11 @@ func (r *RegisterEpstatusType) GetEpin1() RegisterEpstatusFieldEpin1EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpin1Mask) != 0
 }
 
-// SetEpin1 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpin1(value RegisterEpstatusFieldEpin1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpin1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpin1Mask)
-	}
+// ClearEpin1 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpin1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpin1() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpin1Mask)
 }
 
 type RegisterEpstatusFieldEpin2EnumType bool
@@ -3777,13 +3679,11 @@ func (r *RegisterEpstatusType) GetEpin2() RegisterEpstatusFieldEpin2EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpin2Mask) != 0
 }
 
-// SetEpin2 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpin2(value RegisterEpstatusFieldEpin2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpin2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpin2Mask)
-	}
+// ClearEpin2 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpin2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpin2() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpin2Mask)
 }
 
 type RegisterEpstatusFieldEpin3EnumType bool
@@ -3804,13 +3704,11 @@ func (r *RegisterEpstatusType) GetEpin3() RegisterEpstatusFieldEpin3EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpin3Mask) != 0
 }
 
-// SetEpin3 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpin3(value RegisterEpstatusFieldEpin3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpin3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpin3Mask)
-	}
+// ClearEpin3 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpin3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpin3() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpin3Mask)
 }
 
 type RegisterEpstatusFieldEpin4EnumType bool
@@ -3831,13 +3729,11 @@ func (r *RegisterEpstatusType) GetEpin4() RegisterEpstatusFieldEpin4EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpin4Mask) != 0
 }
 
-// SetEpin4 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpin4(value RegisterEpstatusFieldEpin4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpin4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpin4Mask)
-	}
+// ClearEpin4 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpin4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpin4() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpin4Mask)
 }
 
 type RegisterEpstatusFieldEpin5EnumType bool
@@ -3858,13 +3754,11 @@ func (r *RegisterEpstatusType) GetEpin5() RegisterEpstatusFieldEpin5EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpin5Mask) != 0
 }
 
-// SetEpin5 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpin5(value RegisterEpstatusFieldEpin5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpin5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpin5Mask)
-	}
+// ClearEpin5 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpin5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpin5() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpin5Mask)
 }
 
 type RegisterEpstatusFieldEpin6EnumType bool
@@ -3885,13 +3779,11 @@ func (r *RegisterEpstatusType) GetEpin6() RegisterEpstatusFieldEpin6EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpin6Mask) != 0
 }
 
-// SetEpin6 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpin6(value RegisterEpstatusFieldEpin6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpin6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpin6Mask)
-	}
+// ClearEpin6 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpin6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpin6() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpin6Mask)
 }
 
 type RegisterEpstatusFieldEpin7EnumType bool
@@ -3912,13 +3804,11 @@ func (r *RegisterEpstatusType) GetEpin7() RegisterEpstatusFieldEpin7EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpin7Mask) != 0
 }
 
-// SetEpin7 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpin7(value RegisterEpstatusFieldEpin7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpin7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpin7Mask)
-	}
+// ClearEpin7 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpin7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpin7() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpin7Mask)
 }
 
 type RegisterEpstatusFieldEpin8EnumType bool
@@ -3939,13 +3829,11 @@ func (r *RegisterEpstatusType) GetEpin8() RegisterEpstatusFieldEpin8EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpin8Mask) != 0
 }
 
-// SetEpin8 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpin8(value RegisterEpstatusFieldEpin8EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpin8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpin8Mask)
-	}
+// ClearEpin8 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpin8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpin8() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpin8Mask)
 }
 
 type RegisterEpstatusFieldEpout0EnumType bool
@@ -3966,13 +3854,11 @@ func (r *RegisterEpstatusType) GetEpout0() RegisterEpstatusFieldEpout0EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpout0Mask) != 0
 }
 
-// SetEpout0 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpout0(value RegisterEpstatusFieldEpout0EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpout0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpout0Mask)
-	}
+// ClearEpout0 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpout0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpout0() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpout0Mask)
 }
 
 type RegisterEpstatusFieldEpout1EnumType bool
@@ -3993,13 +3879,11 @@ func (r *RegisterEpstatusType) GetEpout1() RegisterEpstatusFieldEpout1EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpout1Mask) != 0
 }
 
-// SetEpout1 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpout1(value RegisterEpstatusFieldEpout1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpout1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpout1Mask)
-	}
+// ClearEpout1 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpout1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpout1() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpout1Mask)
 }
 
 type RegisterEpstatusFieldEpout2EnumType bool
@@ -4020,13 +3904,11 @@ func (r *RegisterEpstatusType) GetEpout2() RegisterEpstatusFieldEpout2EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpout2Mask) != 0
 }
 
-// SetEpout2 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpout2(value RegisterEpstatusFieldEpout2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpout2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpout2Mask)
-	}
+// ClearEpout2 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpout2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpout2() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpout2Mask)
 }
 
 type RegisterEpstatusFieldEpout3EnumType bool
@@ -4047,13 +3929,11 @@ func (r *RegisterEpstatusType) GetEpout3() RegisterEpstatusFieldEpout3EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpout3Mask) != 0
 }
 
-// SetEpout3 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpout3(value RegisterEpstatusFieldEpout3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpout3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpout3Mask)
-	}
+// ClearEpout3 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpout3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpout3() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpout3Mask)
 }
 
 type RegisterEpstatusFieldEpout4EnumType bool
@@ -4074,13 +3954,11 @@ func (r *RegisterEpstatusType) GetEpout4() RegisterEpstatusFieldEpout4EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpout4Mask) != 0
 }
 
-// SetEpout4 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpout4(value RegisterEpstatusFieldEpout4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpout4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpout4Mask)
-	}
+// ClearEpout4 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpout4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpout4() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpout4Mask)
 }
 
 type RegisterEpstatusFieldEpout5EnumType bool
@@ -4101,13 +3979,11 @@ func (r *RegisterEpstatusType) GetEpout5() RegisterEpstatusFieldEpout5EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpout5Mask) != 0
 }
 
-// SetEpout5 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpout5(value RegisterEpstatusFieldEpout5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpout5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpout5Mask)
-	}
+// ClearEpout5 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpout5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpout5() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpout5Mask)
 }
 
 type RegisterEpstatusFieldEpout6EnumType bool
@@ -4128,13 +4004,11 @@ func (r *RegisterEpstatusType) GetEpout6() RegisterEpstatusFieldEpout6EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpout6Mask) != 0
 }
 
-// SetEpout6 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpout6(value RegisterEpstatusFieldEpout6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpout6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpout6Mask)
-	}
+// ClearEpout6 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpout6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpout6() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpout6Mask)
 }
 
 type RegisterEpstatusFieldEpout7EnumType bool
@@ -4155,13 +4029,11 @@ func (r *RegisterEpstatusType) GetEpout7() RegisterEpstatusFieldEpout7EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpout7Mask) != 0
 }
 
-// SetEpout7 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpout7(value RegisterEpstatusFieldEpout7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpout7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpout7Mask)
-	}
+// ClearEpout7 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpout7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpout7() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpout7Mask)
 }
 
 type RegisterEpstatusFieldEpout8EnumType bool
@@ -4182,13 +4054,11 @@ func (r *RegisterEpstatusType) GetEpout8() RegisterEpstatusFieldEpout8EnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpstatusFieldEpout8Mask) != 0
 }
 
-// SetEpout8 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
-func (r *RegisterEpstatusType) SetEpout8(value RegisterEpstatusFieldEpout8EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpstatusFieldEpout8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpstatusFieldEpout8Mask)
-	}
+// ClearEpout8 Captured state of endpoint's EasyDMA registers. Write '1' to clear.
+//
+// ClearEpout8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpstatusType) ClearEpout8() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpstatusFieldEpout8Mask)
 }
 
 // RegisterEpdatastatusType Provides information on which endpoint(s) an acknowledged data transfer has occurred (EPDATA event)
@@ -4202,14 +4072,18 @@ func (r *RegisterEpdatastatusType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEpdatastatusType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEpdatastatusType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterEpdatastatusType) HasBits(mask uint32) bool {
@@ -4235,13 +4109,11 @@ func (r *RegisterEpdatastatusType) GetEpin1() RegisterEpdatastatusFieldEpin1Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpin1Mask) != 0
 }
 
-// SetEpin1 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpin1(value RegisterEpdatastatusFieldEpin1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpin1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpin1Mask)
-	}
+// ClearEpin1 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
+//
+// ClearEpin1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpin1() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpin1Mask)
 }
 
 type RegisterEpdatastatusFieldEpin2EnumType bool
@@ -4262,13 +4134,11 @@ func (r *RegisterEpdatastatusType) GetEpin2() RegisterEpdatastatusFieldEpin2Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpin2Mask) != 0
 }
 
-// SetEpin2 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpin2(value RegisterEpdatastatusFieldEpin2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpin2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpin2Mask)
-	}
+// ClearEpin2 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
+//
+// ClearEpin2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpin2() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpin2Mask)
 }
 
 type RegisterEpdatastatusFieldEpin3EnumType bool
@@ -4289,13 +4159,11 @@ func (r *RegisterEpdatastatusType) GetEpin3() RegisterEpdatastatusFieldEpin3Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpin3Mask) != 0
 }
 
-// SetEpin3 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpin3(value RegisterEpdatastatusFieldEpin3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpin3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpin3Mask)
-	}
+// ClearEpin3 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
+//
+// ClearEpin3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpin3() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpin3Mask)
 }
 
 type RegisterEpdatastatusFieldEpin4EnumType bool
@@ -4316,13 +4184,11 @@ func (r *RegisterEpdatastatusType) GetEpin4() RegisterEpdatastatusFieldEpin4Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpin4Mask) != 0
 }
 
-// SetEpin4 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpin4(value RegisterEpdatastatusFieldEpin4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpin4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpin4Mask)
-	}
+// ClearEpin4 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
+//
+// ClearEpin4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpin4() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpin4Mask)
 }
 
 type RegisterEpdatastatusFieldEpin5EnumType bool
@@ -4343,13 +4209,11 @@ func (r *RegisterEpdatastatusType) GetEpin5() RegisterEpdatastatusFieldEpin5Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpin5Mask) != 0
 }
 
-// SetEpin5 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpin5(value RegisterEpdatastatusFieldEpin5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpin5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpin5Mask)
-	}
+// ClearEpin5 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
+//
+// ClearEpin5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpin5() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpin5Mask)
 }
 
 type RegisterEpdatastatusFieldEpin6EnumType bool
@@ -4370,13 +4234,11 @@ func (r *RegisterEpdatastatusType) GetEpin6() RegisterEpdatastatusFieldEpin6Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpin6Mask) != 0
 }
 
-// SetEpin6 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpin6(value RegisterEpdatastatusFieldEpin6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpin6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpin6Mask)
-	}
+// ClearEpin6 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
+//
+// ClearEpin6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpin6() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpin6Mask)
 }
 
 type RegisterEpdatastatusFieldEpin7EnumType bool
@@ -4397,13 +4259,11 @@ func (r *RegisterEpdatastatusType) GetEpin7() RegisterEpdatastatusFieldEpin7Enum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpin7Mask) != 0
 }
 
-// SetEpin7 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpin7(value RegisterEpdatastatusFieldEpin7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpin7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpin7Mask)
-	}
+// ClearEpin7 Acknowledged data transfer on this IN endpoint. Write '1' to clear.
+//
+// ClearEpin7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpin7() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpin7Mask)
 }
 
 type RegisterEpdatastatusFieldEpout1EnumType bool
@@ -4424,13 +4284,11 @@ func (r *RegisterEpdatastatusType) GetEpout1() RegisterEpdatastatusFieldEpout1En
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpout1Mask) != 0
 }
 
-// SetEpout1 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpout1(value RegisterEpdatastatusFieldEpout1EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpout1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpout1Mask)
-	}
+// ClearEpout1 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
+//
+// ClearEpout1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpout1() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpout1Mask)
 }
 
 type RegisterEpdatastatusFieldEpout2EnumType bool
@@ -4451,13 +4309,11 @@ func (r *RegisterEpdatastatusType) GetEpout2() RegisterEpdatastatusFieldEpout2En
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpout2Mask) != 0
 }
 
-// SetEpout2 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpout2(value RegisterEpdatastatusFieldEpout2EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpout2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpout2Mask)
-	}
+// ClearEpout2 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
+//
+// ClearEpout2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpout2() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpout2Mask)
 }
 
 type RegisterEpdatastatusFieldEpout3EnumType bool
@@ -4478,13 +4334,11 @@ func (r *RegisterEpdatastatusType) GetEpout3() RegisterEpdatastatusFieldEpout3En
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpout3Mask) != 0
 }
 
-// SetEpout3 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpout3(value RegisterEpdatastatusFieldEpout3EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpout3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpout3Mask)
-	}
+// ClearEpout3 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
+//
+// ClearEpout3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpout3() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpout3Mask)
 }
 
 type RegisterEpdatastatusFieldEpout4EnumType bool
@@ -4505,13 +4359,11 @@ func (r *RegisterEpdatastatusType) GetEpout4() RegisterEpdatastatusFieldEpout4En
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpout4Mask) != 0
 }
 
-// SetEpout4 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpout4(value RegisterEpdatastatusFieldEpout4EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpout4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpout4Mask)
-	}
+// ClearEpout4 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
+//
+// ClearEpout4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpout4() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpout4Mask)
 }
 
 type RegisterEpdatastatusFieldEpout5EnumType bool
@@ -4532,13 +4384,11 @@ func (r *RegisterEpdatastatusType) GetEpout5() RegisterEpdatastatusFieldEpout5En
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpout5Mask) != 0
 }
 
-// SetEpout5 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpout5(value RegisterEpdatastatusFieldEpout5EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpout5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpout5Mask)
-	}
+// ClearEpout5 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
+//
+// ClearEpout5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpout5() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpout5Mask)
 }
 
 type RegisterEpdatastatusFieldEpout6EnumType bool
@@ -4559,13 +4409,11 @@ func (r *RegisterEpdatastatusType) GetEpout6() RegisterEpdatastatusFieldEpout6En
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpout6Mask) != 0
 }
 
-// SetEpout6 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpout6(value RegisterEpdatastatusFieldEpout6EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpout6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpout6Mask)
-	}
+// ClearEpout6 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
+//
+// ClearEpout6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpout6() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpout6Mask)
 }
 
 type RegisterEpdatastatusFieldEpout7EnumType bool
@@ -4586,13 +4434,11 @@ func (r *RegisterEpdatastatusType) GetEpout7() RegisterEpdatastatusFieldEpout7En
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEpdatastatusFieldEpout7Mask) != 0
 }
 
-// SetEpout7 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
-func (r *RegisterEpdatastatusType) SetEpout7(value RegisterEpdatastatusFieldEpout7EnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEpdatastatusFieldEpout7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEpdatastatusFieldEpout7Mask)
-	}
+// ClearEpout7 Acknowledged data transfer on this OUT endpoint. Write '1' to clear.
+//
+// ClearEpout7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEpdatastatusType) ClearEpout7() {
+	volatile.StoreUint32((*uint32)(r), RegisterEpdatastatusFieldEpout7Mask)
 }
 
 // RegisterUsbaddrType Device USB address

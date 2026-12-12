@@ -268,14 +268,18 @@ func (r *RegisterSetstartmodexpType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetstartmodexpType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetstartmodexpType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetstartmodexpType) HasBits(mask uint32) bool {
@@ -289,12 +293,10 @@ const (
 )
 
 // SetSetstartmodexp start modular exponentiation
-func (r *RegisterSetstartmodexpType) SetSetstartmodexp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetstartmodexpFieldSetstartmodexpMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetstartmodexpFieldSetstartmodexpMask)
-	}
+//
+// SetSetstartmodexp sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetstartmodexpType) SetSetstartmodexp() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetstartmodexpFieldSetstartmodexpMask)
 }
 
 // RegisterSetstartmodmultType RSA modular multiplication trigger register.
@@ -308,14 +310,18 @@ func (r *RegisterSetstartmodmultType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetstartmodmultType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetstartmodmultType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetstartmodmultType) HasBits(mask uint32) bool {
@@ -329,12 +335,10 @@ const (
 )
 
 // SetSetstartmodmult start modular multiplication
-func (r *RegisterSetstartmodmultType) SetSetstartmodmult(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetstartmodmultFieldSetstartmodmultMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetstartmodmultFieldSetstartmodmultMask)
-	}
+//
+// SetSetstartmodmult sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetstartmodmultType) SetSetstartmodmult() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetstartmodmultFieldSetstartmodmultMask)
 }
 
 // RegisterSetstartmultType RSA normal multiplication trigger register.
@@ -348,14 +352,18 @@ func (r *RegisterSetstartmultType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSetstartmultType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSetstartmultType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSetstartmultType) HasBits(mask uint32) bool {
@@ -369,12 +377,10 @@ const (
 )
 
 // SetSetstartmult start multiplicaiton
-func (r *RegisterSetstartmultType) SetSetstartmult(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSetstartmultFieldSetstartmultMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSetstartmultFieldSetstartmultMask)
-	}
+//
+// SetSetstartmult sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterSetstartmultType) SetSetstartmult() {
+	volatile.StoreUint32((*uint32)(r), RegisterSetstartmultFieldSetstartmultMask)
 }
 
 // RegisterQueryidleType RSA query idle register
@@ -424,14 +430,18 @@ func (r *RegisterIntclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntclrType) HasBits(mask uint32) bool {
@@ -444,13 +454,11 @@ const (
 	RegisterIntclrFieldClearinterruptMask  = 0x1
 )
 
-// SetClearinterrupt set this bit to clear RSA interrupt.
-func (r *RegisterIntclrType) SetClearinterrupt(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldClearinterruptMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldClearinterruptMask)
-	}
+// ClearClearinterrupt set this bit to clear RSA interrupt.
+//
+// ClearClearinterrupt clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearClearinterrupt() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldClearinterruptMask)
 }
 
 // RegisterConstanttimeType RSA constant time option register

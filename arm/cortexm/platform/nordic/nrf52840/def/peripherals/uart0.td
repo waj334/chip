@@ -119,83 +119,83 @@ def UART0Peripheral : PeripheralType<"UART0", "Universal Asynchronous Receiver/T
       ]>,
     ], "Shortcuts between local events and tasks">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"CTS", 0, 1, ReadWrite, "Write '1' to enable interrupt for event CTS", [
+      Field<"CTS", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CTS", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"NCTS", 1, 1, ReadWrite, "Write '1' to enable interrupt for event NCTS", [
+      Field<"NCTS", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event NCTS", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"RXDRDY", 2, 1, ReadWrite, "Write '1' to enable interrupt for event RXDRDY", [
+      Field<"RXDRDY", 2, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event RXDRDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"TXDRDY", 7, 1, ReadWrite, "Write '1' to enable interrupt for event TXDRDY", [
+      Field<"TXDRDY", 7, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event TXDRDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ERROR", 9, 1, ReadWrite, "Write '1' to enable interrupt for event ERROR", [
+      Field<"ERROR", 9, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ERROR", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"RXTO", 17, 1, ReadWrite, "Write '1' to enable interrupt for event RXTO", [
+      Field<"RXTO", 17, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event RXTO", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"CTS", 0, 1, ReadWrite, "Write '1' to disable interrupt for event CTS", [
+      Field<"CTS", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CTS", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"NCTS", 1, 1, ReadWrite, "Write '1' to disable interrupt for event NCTS", [
+      Field<"NCTS", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event NCTS", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"RXDRDY", 2, 1, ReadWrite, "Write '1' to disable interrupt for event RXDRDY", [
+      Field<"RXDRDY", 2, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event RXDRDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"TXDRDY", 7, 1, ReadWrite, "Write '1' to disable interrupt for event TXDRDY", [
+      Field<"TXDRDY", 7, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event TXDRDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ERROR", 9, 1, ReadWrite, "Write '1' to disable interrupt for event ERROR", [
+      Field<"ERROR", 9, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ERROR", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"RXTO", 17, 1, ReadWrite, "Write '1' to disable interrupt for event RXTO", [
+      Field<"RXTO", 17, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event RXTO", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
     ], "Disable interrupt">,
     Register<"ERRORSRC", 0x480, 32, [
-      Field<"OVERRUN", 0, 1, ReadWrite, "Overrun error", [
+      Field<"OVERRUN", 0, 1, ReadWriteOneToClear, "Overrun error", [
         Enum<"NotPresent", 0, "Read: error not present">,
         Enum<"Present", 1, "Read: error present">,
       ]>,
-      Field<"PARITY", 1, 1, ReadWrite, "Parity error", [
+      Field<"PARITY", 1, 1, ReadWriteOneToClear, "Parity error", [
         Enum<"NotPresent", 0, "Read: error not present">,
         Enum<"Present", 1, "Read: error present">,
       ]>,
-      Field<"FRAMING", 2, 1, ReadWrite, "Framing error occurred", [
+      Field<"FRAMING", 2, 1, ReadWriteOneToClear, "Framing error occurred", [
         Enum<"NotPresent", 0, "Read: error not present">,
         Enum<"Present", 1, "Read: error present">,
       ]>,
-      Field<"BREAK", 3, 1, ReadWrite, "Break condition", [
+      Field<"BREAK", 3, 1, ReadWriteOneToClear, "Break condition", [
         Enum<"NotPresent", 0, "Read: error not present">,
         Enum<"Present", 1, "Read: error present">,
       ]>,

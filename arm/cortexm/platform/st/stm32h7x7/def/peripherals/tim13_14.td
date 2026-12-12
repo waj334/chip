@@ -20,12 +20,12 @@ def TIM13_14Peripheral : PeripheralType<"TIM13_14", "General purpose timers"> {
       Field<"CCIE", 1, 1, ReadWrite, "Capture/Compare interrupt enable">,
     ], "DMA/Interrupt enable register">,
     Register<"SR", 0x10, 32, [
-      Field<"UIF", 0, 1, ReadWrite, "Update interrupt flag">,
-      Field<"CCIF", 1, 1, ReadWrite, "Capture/compare interrupt flag">,
+      Field<"UIF", 0, 1, ReadWriteZeroToClear, "Update interrupt flag">,
+      Field<"CCIF", 1, 1, ReadWriteZeroToClear, "Capture/compare interrupt flag">,
     ], "status register">,
     Register<"EGR", 0x14, 32, [
-      Field<"UG", 0, 1, ReadWrite, "Update generation">,
-      Field<"CC1G", 1, 1, ReadWrite, "Capture/compare generation">,
+      Field<"UG", 0, 1, WriteOneToSet, "Update generation">,
+      Field<"CC1G", 1, 1, WriteOneToSet, "Capture/compare generation">,
     ], "event generation register">,
     Register<"CCMR", 0x18, 32, [
       Field<"CCS", 0, 2, ReadWrite, "Output CCS">,

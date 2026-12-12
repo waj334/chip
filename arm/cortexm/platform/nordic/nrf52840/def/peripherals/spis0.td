@@ -126,34 +126,34 @@ def SPIS0Peripheral : PeripheralType<"SPIS0", "SPI Slave 0"> {
       ]>,
     ], "Shortcuts between local events and tasks">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"END", 1, 1, ReadWrite, "Write '1' to enable interrupt for event END", [
+      Field<"END", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event END", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDRX", 4, 1, ReadWrite, "Write '1' to enable interrupt for event ENDRX", [
+      Field<"ENDRX", 4, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDRX", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ACQUIRED", 10, 1, ReadWrite, "Write '1' to enable interrupt for event ACQUIRED", [
+      Field<"ACQUIRED", 10, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ACQUIRED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"END", 1, 1, ReadWrite, "Write '1' to disable interrupt for event END", [
+      Field<"END", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event END", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDRX", 4, 1, ReadWrite, "Write '1' to disable interrupt for event ENDRX", [
+      Field<"ENDRX", 4, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDRX", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ACQUIRED", 10, 1, ReadWrite, "Write '1' to disable interrupt for event ACQUIRED", [
+      Field<"ACQUIRED", 10, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ACQUIRED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
@@ -168,12 +168,12 @@ def SPIS0Peripheral : PeripheralType<"SPIS0", "SPI Slave 0"> {
       ]>,
     ], "Semaphore status register">,
     Register<"STATUS", 0x440, 32, [
-      Field<"OVERREAD", 0, 1, ReadWrite, "TX buffer over-read detected, and prevented", [
+      Field<"OVERREAD", 0, 1, ReadWriteOneToClear, "TX buffer over-read detected, and prevented", [
         Enum<"NotPresent", 0, "Read: error not present">,
         Enum<"Present", 1, "Read: error present">,
         Enum<"Clear", 1, "Write: clear error on writing '1'">,
       ]>,
-      Field<"OVERFLOW", 1, 1, ReadWrite, "RX buffer overflow detected, and prevented", [
+      Field<"OVERFLOW", 1, 1, ReadWriteOneToClear, "RX buffer overflow detected, and prevented", [
         Enum<"NotPresent", 0, "Read: error not present">,
         Enum<"Present", 1, "Read: error present">,
         Enum<"Clear", 1, "Write: clear error on writing '1'">,

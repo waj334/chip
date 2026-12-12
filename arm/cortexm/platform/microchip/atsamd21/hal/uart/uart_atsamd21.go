@@ -148,7 +148,7 @@ func (u *USART) Configure(config Config) error {
 	u.SERCOM.SetPMEnabled(true)
 
 	inst := usart_int.Instances[u.SERCOM]
-	inst.Ctrla.SetSwrst(true)
+	inst.Ctrla.SetSwrst()
 	for inst.Syncbusy.GetSwrst() {
 	}
 
@@ -220,7 +220,7 @@ func (u *USART) Configure(config Config) error {
 	u.SERCOM.SetHandler(irqHandler)
 	u.SERCOM.Irq().Enable()
 	if config.ReceiveEnabled {
-		inst.Intenset.SetRxc(true)
+		inst.Intenset.SetRxc()
 	}
 
 	inst.Ctrla.SetEnable(true)
@@ -254,7 +254,7 @@ func dreHandler(sercom int) {
 	for inst.Intflag.GetDre() {
 		b, ok := u.txBuffer.ReadByte()
 		if !ok {
-			inst.Intenclr.SetDre(true)
+			inst.Intenclr.Store(usart_int.RegisterIntenclrFieldDreMask)
 			return
 		}
 		inst.Data.Store(uint16(b))
@@ -334,7 +334,7 @@ func (u *USART) Write(p []byte) (n int, err error) {
 	for n < len(p) {
 		n += u.txBuffer.Write(p[n:])
 		u.txActive = true
-		inst.Intenset.SetDre(true)
+		inst.Intenset.SetDre()
 		if n < len(p) {
 			runtime.Gosched()
 		}
@@ -352,7 +352,7 @@ func (u *USART) WriteString(s string) (n int, err error) {
 	for n < len(s) {
 		n += u.txBuffer.WriteString(s[n:])
 		u.txActive = true
-		inst.Intenset.SetDre(true)
+		inst.Intenset.SetDre()
 		if n < len(s) {
 			runtime.Gosched()
 		}

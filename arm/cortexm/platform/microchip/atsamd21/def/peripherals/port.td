@@ -11,25 +11,25 @@ def PORTPeripheral : RepeatingPeripheralType<"PORT", 2, "Port Module"> {
       Field<"DIR", 0, 32, ReadWrite, "Port Data Direction">,
     ], "Data Direction">,
     Register<"DIRCLR", 0x4, 32, [
-      Field<"DIRCLR", 0, 32, ReadWrite, "Port Data Direction Clear">,
+      Field<"DIRCLR", 0, 32, ReadWriteOneToClear, "Port Data Direction Clear">,
     ], "Data Direction Clear">,
     Register<"DIRSET", 0x8, 32, [
-      Field<"DIRSET", 0, 32, ReadWrite, "Port Data Direction Set">,
+      Field<"DIRSET", 0, 32, ReadWriteOneToSet, "Port Data Direction Set">,
     ], "Data Direction Set">,
     Register<"DIRTGL", 0xc, 32, [
-      Field<"DIRTGL", 0, 32, ReadWrite, "Port Data Direction Toggle">,
+      Field<"DIRTGL", 0, 32, ReadWriteOneToToggle, "Port Data Direction Toggle">,
     ], "Data Direction Toggle">,
     Register<"OUT", 0x10, 32, [
       Field<"OUT", 0, 32, ReadWrite, "Port Data Output Value">,
     ], "Data Output Value">,
     Register<"OUTCLR", 0x14, 32, [
-      Field<"OUTCLR", 0, 32, ReadWrite, "Port Data Output Value Clear">,
+      Field<"OUTCLR", 0, 32, ReadWriteOneToClear, "Port Data Output Value Clear">,
     ], "Data Output Value Clear">,
     Register<"OUTSET", 0x18, 32, [
-      Field<"OUTSET", 0, 32, ReadWrite, "Port Data Output Value Set">,
+      Field<"OUTSET", 0, 32, ReadWriteOneToSet, "Port Data Output Value Set">,
     ], "Data Output Value Set">,
     Register<"OUTTGL", 0x1c, 32, [
-      Field<"OUTTGL", 0, 32, ReadWrite, "Port Data Output Value Toggle">,
+      Field<"OUTTGL", 0, 32, ReadWriteOneToToggle, "Port Data Output Value Toggle">,
     ], "Data Output Value Toggle">,
     Register<"IN", 0x20, 32, [
       Field<"IN", 0, 32, ReadOnly, "Port Data Input Value">,

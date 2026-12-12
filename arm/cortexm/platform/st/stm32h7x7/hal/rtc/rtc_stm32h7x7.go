@@ -23,6 +23,17 @@ import (
 	corertc "pkg.si-go.dev/chip/core/hal/rtc"
 )
 
+// isrFlags are the RTC_ISR status flags that clear on writing 0 and ignore
+// writing 1. ISR is written with these bits set, so a store changes only INIT
+// and whichever flag is left out: a read-modify-write would write 0 to, and so
+// clear, any flag that set after the read.
+const isrFlags = regrtc.RegisterRtcisrFieldRsfMask |
+	regrtc.RegisterRtcisrFieldAlrafMask | regrtc.RegisterRtcisrFieldAlrbfMask |
+	regrtc.RegisterRtcisrFieldWutfMask | regrtc.RegisterRtcisrFieldTsfMask |
+	regrtc.RegisterRtcisrFieldTsovfMask | regrtc.RegisterRtcisrFieldTamp1fMask |
+	regrtc.RegisterRtcisrFieldTamp2fMask | regrtc.RegisterRtcisrFieldTamp3fMask |
+	regrtc.RegisterRtcisrFieldItsfMask
+
 // BackupRegisterCount is the number of 32-bit RTC backup registers (BKP0R..BKP31R).
 const BackupRegisterCount = 32
 
@@ -262,11 +273,11 @@ func (r *Rtc) Set(t time.Time) error {
 	regrtc.Rtc.Rtcwpr.Store(0x53)
 
 	// Enter initialization mode.
-	regrtc.Rtc.Rtcisr.SetInit(true)
+	regrtc.Rtc.Rtcisr.Store(isrFlags | regrtc.RegisterRtcisrFieldInitMask)
 	deadline := time.Now().Add(initModeTimeout)
 	for !regrtc.Rtc.Rtcisr.GetInitf() {
 		if time.Now().After(deadline) {
-			regrtc.Rtc.Rtcisr.SetInit(false)
+			regrtc.Rtc.Rtcisr.Store(isrFlags)
 			regrtc.Rtc.Rtcwpr.Store(0xFF)
 			r.mutex.Unlock()
 			return corehal.ErrTimeout
@@ -294,9 +305,9 @@ func (r *Rtc) Set(t time.Time) error {
 	regrtc.Rtc.Rtcdr.Store(dr)
 
 	// Exit initialization mode and wait for shadow register synchronization.
-	regrtc.Rtc.Rtcisr.SetInit(false)
+	regrtc.Rtc.Rtcisr.Store(isrFlags)
 	if !regrtc.Rtc.Rtccr.GetBypshad() {
-		regrtc.Rtc.Rtcisr.SetRsf(false)
+		regrtc.Rtc.Rtcisr.Store(isrFlags &^ regrtc.RegisterRtcisrFieldRsfMask)
 		deadline = time.Now().Add(rsfSyncTimeout)
 		for !regrtc.Rtc.Rtcisr.GetRsf() {
 			if time.Now().After(deadline) {

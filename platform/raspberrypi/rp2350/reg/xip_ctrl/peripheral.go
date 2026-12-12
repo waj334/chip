@@ -313,14 +313,18 @@ func (r *RegisterCtrhitType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrhitType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrhitType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCtrhitType) HasBits(mask uint32) bool {
@@ -338,9 +342,11 @@ func (r *RegisterCtrhitType) GetCtrhit() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterCtrhitFieldCtrhitMask) >> RegisterCtrhitFieldCtrhitShift)
 }
 
-// SetCtrhit A 32 bit saturating counter that increments upon each cache hit, i.e. when an XIP access is serviced directly from cached data. Write any value to clear.
-func (r *RegisterCtrhitType) SetCtrhit(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrhitFieldCtrhitMask)|(uint32(value)<<RegisterCtrhitFieldCtrhitShift))
+// ClearCtrhit A 32 bit saturating counter that increments upon each cache hit, i.e. when an XIP access is serviced directly from cached data. Write any value to clear.
+//
+// ClearCtrhit clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCtrhitType) ClearCtrhit(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCtrhitFieldCtrhitShift) & RegisterCtrhitFieldCtrhitMask))
 }
 
 // RegisterCtraccType Cache Access counter
@@ -354,14 +360,18 @@ func (r *RegisterCtraccType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtraccType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtraccType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCtraccType) HasBits(mask uint32) bool {
@@ -379,9 +389,11 @@ func (r *RegisterCtraccType) GetCtracc() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterCtraccFieldCtraccMask) >> RegisterCtraccFieldCtraccShift)
 }
 
-// SetCtracc A 32 bit saturating counter that increments upon each XIP access, whether the cache is hit or not. This includes noncacheable accesses. Write any value to clear.
-func (r *RegisterCtraccType) SetCtracc(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtraccFieldCtraccMask)|(uint32(value)<<RegisterCtraccFieldCtraccShift))
+// ClearCtracc A 32 bit saturating counter that increments upon each XIP access, whether the cache is hit or not. This includes noncacheable accesses. Write any value to clear.
+//
+// ClearCtracc clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCtraccType) ClearCtracc(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCtraccFieldCtraccShift) & RegisterCtraccFieldCtraccMask))
 }
 
 // RegisterStreamaddrType FIFO stream address

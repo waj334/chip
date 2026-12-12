@@ -758,14 +758,18 @@ func (r *RegisterSrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x1e5f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x1e5f)&^mask)
 }
 
 func (r *RegisterSrType) HasBits(mask uint32) bool {
@@ -783,13 +787,11 @@ func (r *RegisterSrType) GetUif() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldUifMask) != 0
 }
 
-// SetUif Update interrupt flag
-func (r *RegisterSrType) SetUif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldUifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldUifMask)
-	}
+// ClearUif Update interrupt flag
+//
+// ClearUif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearUif() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x1e5f)&^RegisterSrFieldUifMask)
 }
 
 const (
@@ -802,13 +804,11 @@ func (r *RegisterSrType) GetCc1if() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldCc1ifMask) != 0
 }
 
-// SetCc1if Capture/compare 1 interrupt flag
-func (r *RegisterSrType) SetCc1if(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldCc1ifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldCc1ifMask)
-	}
+// ClearCc1if Capture/compare 1 interrupt flag
+//
+// ClearCc1if clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearCc1if() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x1e5f)&^RegisterSrFieldCc1ifMask)
 }
 
 const (
@@ -821,13 +821,11 @@ func (r *RegisterSrType) GetCc2if() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldCc2ifMask) != 0
 }
 
-// SetCc2if Capture/Compare 2 interrupt flag
-func (r *RegisterSrType) SetCc2if(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldCc2ifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldCc2ifMask)
-	}
+// ClearCc2if Capture/Compare 2 interrupt flag
+//
+// ClearCc2if clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearCc2if() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x1e5f)&^RegisterSrFieldCc2ifMask)
 }
 
 const (
@@ -840,13 +838,11 @@ func (r *RegisterSrType) GetCc3if() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldCc3ifMask) != 0
 }
 
-// SetCc3if Capture/Compare 3 interrupt flag
-func (r *RegisterSrType) SetCc3if(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldCc3ifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldCc3ifMask)
-	}
+// ClearCc3if Capture/Compare 3 interrupt flag
+//
+// ClearCc3if clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearCc3if() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x1e5f)&^RegisterSrFieldCc3ifMask)
 }
 
 const (
@@ -859,13 +855,11 @@ func (r *RegisterSrType) GetCc4if() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldCc4ifMask) != 0
 }
 
-// SetCc4if Capture/Compare 4 interrupt flag
-func (r *RegisterSrType) SetCc4if(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldCc4ifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldCc4ifMask)
-	}
+// ClearCc4if Capture/Compare 4 interrupt flag
+//
+// ClearCc4if clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearCc4if() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x1e5f)&^RegisterSrFieldCc4ifMask)
 }
 
 const (
@@ -878,13 +872,11 @@ func (r *RegisterSrType) GetTif() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldTifMask) != 0
 }
 
-// SetTif Trigger interrupt flag
-func (r *RegisterSrType) SetTif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldTifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldTifMask)
-	}
+// ClearTif Trigger interrupt flag
+//
+// ClearTif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearTif() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x1e5f)&^RegisterSrFieldTifMask)
 }
 
 const (
@@ -897,13 +889,11 @@ func (r *RegisterSrType) GetCc1of() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldCc1ofMask) != 0
 }
 
-// SetCc1of Capture/Compare 1 overcapture flag
-func (r *RegisterSrType) SetCc1of(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldCc1ofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldCc1ofMask)
-	}
+// ClearCc1of Capture/Compare 1 overcapture flag
+//
+// ClearCc1of clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearCc1of() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x1e5f)&^RegisterSrFieldCc1ofMask)
 }
 
 const (
@@ -916,13 +906,11 @@ func (r *RegisterSrType) GetCc2of() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldCc2ofMask) != 0
 }
 
-// SetCc2of Capture/compare 2 overcapture flag
-func (r *RegisterSrType) SetCc2of(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldCc2ofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldCc2ofMask)
-	}
+// ClearCc2of Capture/compare 2 overcapture flag
+//
+// ClearCc2of clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearCc2of() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x1e5f)&^RegisterSrFieldCc2ofMask)
 }
 
 const (
@@ -935,13 +923,11 @@ func (r *RegisterSrType) GetCc3of() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldCc3ofMask) != 0
 }
 
-// SetCc3of Capture/Compare 3 overcapture flag
-func (r *RegisterSrType) SetCc3of(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldCc3ofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldCc3ofMask)
-	}
+// ClearCc3of Capture/Compare 3 overcapture flag
+//
+// ClearCc3of clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearCc3of() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x1e5f)&^RegisterSrFieldCc3ofMask)
 }
 
 const (
@@ -954,13 +940,11 @@ func (r *RegisterSrType) GetCc4of() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldCc4ofMask) != 0
 }
 
-// SetCc4of Capture/Compare 4 overcapture flag
-func (r *RegisterSrType) SetCc4of(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldCc4ofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldCc4ofMask)
-	}
+// ClearCc4of Capture/Compare 4 overcapture flag
+//
+// ClearCc4of clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearCc4of() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x1e5f)&^RegisterSrFieldCc4ofMask)
 }
 
 // RegisterEgrType event generation register
@@ -974,14 +958,18 @@ func (r *RegisterEgrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEgrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEgrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterEgrType) HasBits(mask uint32) bool {
@@ -994,18 +982,11 @@ const (
 	RegisterEgrFieldUgMask  = 0x1
 )
 
-// GetUg Update generation
-func (r *RegisterEgrType) GetUg() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterEgrFieldUgMask) != 0
-}
-
 // SetUg Update generation
-func (r *RegisterEgrType) SetUg(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEgrFieldUgMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEgrFieldUgMask)
-	}
+//
+// SetUg sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEgrType) SetUg() {
+	volatile.StoreUint32((*uint32)(r), RegisterEgrFieldUgMask)
 }
 
 const (
@@ -1013,18 +994,11 @@ const (
 	RegisterEgrFieldCc1gMask  = 0x2
 )
 
-// GetCc1g Capture/compare 1 generation
-func (r *RegisterEgrType) GetCc1g() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterEgrFieldCc1gMask) != 0
-}
-
 // SetCc1g Capture/compare 1 generation
-func (r *RegisterEgrType) SetCc1g(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEgrFieldCc1gMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEgrFieldCc1gMask)
-	}
+//
+// SetCc1g sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEgrType) SetCc1g() {
+	volatile.StoreUint32((*uint32)(r), RegisterEgrFieldCc1gMask)
 }
 
 const (
@@ -1032,18 +1006,11 @@ const (
 	RegisterEgrFieldCc2gMask  = 0x4
 )
 
-// GetCc2g Capture/compare 2 generation
-func (r *RegisterEgrType) GetCc2g() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterEgrFieldCc2gMask) != 0
-}
-
 // SetCc2g Capture/compare 2 generation
-func (r *RegisterEgrType) SetCc2g(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEgrFieldCc2gMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEgrFieldCc2gMask)
-	}
+//
+// SetCc2g sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEgrType) SetCc2g() {
+	volatile.StoreUint32((*uint32)(r), RegisterEgrFieldCc2gMask)
 }
 
 const (
@@ -1051,18 +1018,11 @@ const (
 	RegisterEgrFieldCc3gMask  = 0x8
 )
 
-// GetCc3g Capture/compare 3 generation
-func (r *RegisterEgrType) GetCc3g() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterEgrFieldCc3gMask) != 0
-}
-
 // SetCc3g Capture/compare 3 generation
-func (r *RegisterEgrType) SetCc3g(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEgrFieldCc3gMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEgrFieldCc3gMask)
-	}
+//
+// SetCc3g sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEgrType) SetCc3g() {
+	volatile.StoreUint32((*uint32)(r), RegisterEgrFieldCc3gMask)
 }
 
 const (
@@ -1070,18 +1030,11 @@ const (
 	RegisterEgrFieldCc4gMask  = 0x10
 )
 
-// GetCc4g Capture/compare 4 generation
-func (r *RegisterEgrType) GetCc4g() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterEgrFieldCc4gMask) != 0
-}
-
 // SetCc4g Capture/compare 4 generation
-func (r *RegisterEgrType) SetCc4g(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEgrFieldCc4gMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEgrFieldCc4gMask)
-	}
+//
+// SetCc4g sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEgrType) SetCc4g() {
+	volatile.StoreUint32((*uint32)(r), RegisterEgrFieldCc4gMask)
 }
 
 const (
@@ -1089,18 +1042,11 @@ const (
 	RegisterEgrFieldTgMask  = 0x40
 )
 
-// GetTg Trigger generation
-func (r *RegisterEgrType) GetTg() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterEgrFieldTgMask) != 0
-}
-
 // SetTg Trigger generation
-func (r *RegisterEgrType) SetTg(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEgrFieldTgMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEgrFieldTgMask)
-	}
+//
+// SetTg sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterEgrType) SetTg() {
+	volatile.StoreUint32((*uint32)(r), RegisterEgrFieldTgMask)
 }
 
 // RegisterCcmr1Type capture/compare mode register 1

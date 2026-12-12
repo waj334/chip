@@ -432,7 +432,7 @@ func (d *Dma2d) Wait() corehal.Error {
 // Abort cancels an in-flight transfer. It blocks until the abort takes effect.
 func (d *Dma2d) Abort() {
 	d.mutex.Lock()
-	dma2d.Dma2d.Cr.SetAbort(true)
+	dma2d.Dma2d.Cr.SetAbort()
 	for dma2d.Dma2d.Cr.GetAbort() {
 	}
 	clearFlags()
@@ -456,7 +456,7 @@ func (d *Dma2d) launch(mode uint8) {
 	}
 
 	volatile.StoreUint32(&d.busy, 1)
-	dma2d.Dma2d.Cr.SetStart(true)
+	dma2d.Dma2d.Cr.SetStart()
 }
 
 // finish returns immediately in interrupt mode (completion arrives via the
@@ -488,12 +488,12 @@ func readStatus() Event {
 }
 
 func clearFlags() {
-	dma2d.Dma2d.Ifcr.SetCtcif(true)  // transfer complete
-	dma2d.Dma2d.Ifcr.SetCteif(true)  // transfer error
-	dma2d.Dma2d.Ifcr.SetCaecif(true) // CLUT access error
-	dma2d.Dma2d.Ifcr.SetCceif(true)  // configuration error
-	dma2d.Dma2d.Ifcr.SetCctcif(true) // CLUT transfer complete
-	dma2d.Dma2d.Ifcr.SetCtwif(true)  // transfer watermark
+	dma2d.Dma2d.Ifcr.Store(dma2d.RegisterIfcrFieldCtcifMask)  // transfer complete
+	dma2d.Dma2d.Ifcr.Store(dma2d.RegisterIfcrFieldCteifMask)  // transfer error
+	dma2d.Dma2d.Ifcr.Store(dma2d.RegisterIfcrFieldCaecifMask) // CLUT access error
+	dma2d.Dma2d.Ifcr.Store(dma2d.RegisterIfcrFieldCceifMask)  // configuration error
+	dma2d.Dma2d.Ifcr.Store(dma2d.RegisterIfcrFieldCctcifMask) // CLUT transfer complete
+	dma2d.Dma2d.Ifcr.Store(dma2d.RegisterIfcrFieldCtwifMask)  // transfer watermark
 }
 
 //sigo:interrupt dma2dHandler Dma2dHandler

@@ -34,94 +34,94 @@ def GPIOTEPeripheral : PeripheralType<"GPIOTE", "GPIO Tasks and Events"> {
       ]>,
     ], "Event generated from multiple input GPIO pins with SENSE mechanism enabled">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"IN0", 0, 1, ReadWrite, "Write '1' to enable interrupt for event IN[0]", [
+      Field<"IN0", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event IN[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"IN1", 1, 1, ReadWrite, "Write '1' to enable interrupt for event IN[1]", [
+      Field<"IN1", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event IN[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"IN2", 2, 1, ReadWrite, "Write '1' to enable interrupt for event IN[2]", [
+      Field<"IN2", 2, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event IN[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"IN3", 3, 1, ReadWrite, "Write '1' to enable interrupt for event IN[3]", [
+      Field<"IN3", 3, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event IN[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"IN4", 4, 1, ReadWrite, "Write '1' to enable interrupt for event IN[4]", [
+      Field<"IN4", 4, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event IN[4]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"IN5", 5, 1, ReadWrite, "Write '1' to enable interrupt for event IN[5]", [
+      Field<"IN5", 5, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event IN[5]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"IN6", 6, 1, ReadWrite, "Write '1' to enable interrupt for event IN[6]", [
+      Field<"IN6", 6, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event IN[6]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"IN7", 7, 1, ReadWrite, "Write '1' to enable interrupt for event IN[7]", [
+      Field<"IN7", 7, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event IN[7]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"PORT", 31, 1, ReadWrite, "Write '1' to enable interrupt for event PORT", [
+      Field<"PORT", 31, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event PORT", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"IN0", 0, 1, ReadWrite, "Write '1' to disable interrupt for event IN[0]", [
+      Field<"IN0", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event IN[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"IN1", 1, 1, ReadWrite, "Write '1' to disable interrupt for event IN[1]", [
+      Field<"IN1", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event IN[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"IN2", 2, 1, ReadWrite, "Write '1' to disable interrupt for event IN[2]", [
+      Field<"IN2", 2, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event IN[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"IN3", 3, 1, ReadWrite, "Write '1' to disable interrupt for event IN[3]", [
+      Field<"IN3", 3, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event IN[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"IN4", 4, 1, ReadWrite, "Write '1' to disable interrupt for event IN[4]", [
+      Field<"IN4", 4, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event IN[4]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"IN5", 5, 1, ReadWrite, "Write '1' to disable interrupt for event IN[5]", [
+      Field<"IN5", 5, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event IN[5]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"IN6", 6, 1, ReadWrite, "Write '1' to disable interrupt for event IN[6]", [
+      Field<"IN6", 6, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event IN[6]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"IN7", 7, 1, ReadWrite, "Write '1' to disable interrupt for event IN[7]", [
+      Field<"IN7", 7, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event IN[7]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"PORT", 31, 1, ReadWrite, "Write '1' to disable interrupt for event PORT", [
+      Field<"PORT", 31, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event PORT", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

@@ -7,16 +7,16 @@ def NVICPeripheral : PeripheralType<"NVIC", "Nested Vectored Interrupt Controlle
   let accessWidth = 32;
   let registers = [
     RepeatingRegister<"ISER", 16, 0x0, 32, [
-      Field<"SETENA", 0, 32, ReadWrite, "Interrupt set-enable bits. For SETENA[m] in NVIC_ISERn, allows interrupt 32n+m to be accessed.">,
+      Field<"SETENA", 0, 32, ReadWriteOneToSet, "Interrupt set-enable bits. For SETENA[m] in NVIC_ISERn, allows interrupt 32n+m to be accessed.">,
     ], "Enables, or reads the enable state of a group of interrupts">,
     RepeatingRegister<"ICER", 16, 0x80, 32, [
-      Field<"CLRENA", 0, 32, ReadWrite, "Interrupt clear-enable bits. For SETENA[m] in NVIC_ICERn, allows interrupt 32n+m to be accessed.">,
+      Field<"CLRENA", 0, 32, ReadWriteOneToClear, "Interrupt clear-enable bits. For SETENA[m] in NVIC_ICERn, allows interrupt 32n+m to be accessed.">,
     ], "Clears, or reads the enable state of, a group of registers">,
     RepeatingRegister<"ISPR", 16, 0x100, 32, [
-      Field<"SETPEND", 0, 32, ReadWrite, "Interrupt set-pending bits. For SETPEND[m] in NVIC_ISPRn, allows interrupt 32n + m to be accessed.">,
+      Field<"SETPEND", 0, 32, ReadWriteOneToSet, "Interrupt set-pending bits. For SETPEND[m] in NVIC_ISPRn, allows interrupt 32n + m to be accessed.">,
     ], "For a group of interrupts, changes interrupt status to pending, or shows the current pending status">,
     RepeatingRegister<"ICPR", 16, 0x180, 32, [
-      Field<"CLRPEND", 0, 32, ReadWrite, "Interrupt clear-pending bits. Clears the pending state of interrupt (m+(32*n)), or shows whether the state of the interrupt is pending">,
+      Field<"CLRPEND", 0, 32, ReadWriteOneToClear, "Interrupt clear-pending bits. Clears the pending state of interrupt (m+(32*n)), or shows whether the state of the interrupt is pending">,
     ], "For a group of interrupts, clears the interrupt pending status, or shows the current pending status">,
     RepeatingRegister<"IABR", 16, 0x200, 32, [
       Field<"ACTIVE", 0, 32, ReadWrite, "For ACTIVE[m] in NVIC_IABRn, indicates the active state for interrupt 32n+m.">,

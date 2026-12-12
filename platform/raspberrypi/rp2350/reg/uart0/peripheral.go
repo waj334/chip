@@ -137,14 +137,18 @@ func (r *RegisterUartrsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterUartrsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterUartrsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterUartrsrType) HasBits(mask uint32) bool {
@@ -162,13 +166,11 @@ func (r *RegisterUartrsrType) GetFe() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUartrsrFieldFeMask) != 0
 }
 
-// SetFe Framing error. When set to 1, it indicates that the received character did not have a valid stop bit (a valid stop bit is 1). This bit is cleared to 0 by a write to UARTECR. In FIFO mode, this error is associated with the character at the top of the FIFO.
-func (r *RegisterUartrsrType) SetFe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUartrsrFieldFeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUartrsrFieldFeMask)
-	}
+// ClearFe Framing error. When set to 1, it indicates that the received character did not have a valid stop bit (a valid stop bit is 1). This bit is cleared to 0 by a write to UARTECR. In FIFO mode, this error is associated with the character at the top of the FIFO.
+//
+// ClearFe clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUartrsrType) ClearFe() {
+	volatile.StoreUint32((*uint32)(r), RegisterUartrsrFieldFeMask)
 }
 
 const (
@@ -181,13 +183,11 @@ func (r *RegisterUartrsrType) GetPe() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUartrsrFieldPeMask) != 0
 }
 
-// SetPe Parity error. When set to 1, it indicates that the parity of the received data character does not match the parity that the EPS and SPS bits in the Line Control Register, UARTLCR_H. This bit is cleared to 0 by a write to UARTECR. In FIFO mode, this error is associated with the character at the top of the FIFO.
-func (r *RegisterUartrsrType) SetPe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUartrsrFieldPeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUartrsrFieldPeMask)
-	}
+// ClearPe Parity error. When set to 1, it indicates that the parity of the received data character does not match the parity that the EPS and SPS bits in the Line Control Register, UARTLCR_H. This bit is cleared to 0 by a write to UARTECR. In FIFO mode, this error is associated with the character at the top of the FIFO.
+//
+// ClearPe clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUartrsrType) ClearPe() {
+	volatile.StoreUint32((*uint32)(r), RegisterUartrsrFieldPeMask)
 }
 
 const (
@@ -200,13 +200,11 @@ func (r *RegisterUartrsrType) GetBe() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUartrsrFieldBeMask) != 0
 }
 
-// SetBe Break error. This bit is set to 1 if a break condition was detected, indicating that the received data input was held LOW for longer than a full-word transmission time (defined as start, data, parity, and stop bits). This bit is cleared to 0 after a write to UARTECR. In FIFO mode, this error is associated with the character at the top of the FIFO. When a break occurs, only one 0 character is loaded into the FIFO. The next character is only enabled after the receive data input goes to a 1 (marking state) and the next valid start bit is received.
-func (r *RegisterUartrsrType) SetBe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUartrsrFieldBeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUartrsrFieldBeMask)
-	}
+// ClearBe Break error. This bit is set to 1 if a break condition was detected, indicating that the received data input was held LOW for longer than a full-word transmission time (defined as start, data, parity, and stop bits). This bit is cleared to 0 after a write to UARTECR. In FIFO mode, this error is associated with the character at the top of the FIFO. When a break occurs, only one 0 character is loaded into the FIFO. The next character is only enabled after the receive data input goes to a 1 (marking state) and the next valid start bit is received.
+//
+// ClearBe clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUartrsrType) ClearBe() {
+	volatile.StoreUint32((*uint32)(r), RegisterUartrsrFieldBeMask)
 }
 
 const (
@@ -219,13 +217,11 @@ func (r *RegisterUartrsrType) GetOe() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUartrsrFieldOeMask) != 0
 }
 
-// SetOe Overrun error. This bit is set to 1 if data is received and the FIFO is already full. This bit is cleared to 0 by a write to UARTECR. The FIFO contents remain valid because no more data is written when the FIFO is full, only the contents of the shift register are overwritten. The CPU must now read the data, to empty the FIFO.
-func (r *RegisterUartrsrType) SetOe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUartrsrFieldOeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUartrsrFieldOeMask)
-	}
+// ClearOe Overrun error. This bit is set to 1 if data is received and the FIFO is already full. This bit is cleared to 0 by a write to UARTECR. The FIFO contents remain valid because no more data is written when the FIFO is full, only the contents of the shift register are overwritten. The CPU must now read the data, to empty the FIFO.
+//
+// ClearOe clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUartrsrType) ClearOe() {
+	volatile.StoreUint32((*uint32)(r), RegisterUartrsrFieldOeMask)
 }
 
 // RegisterUartfrType Flag Register, UARTFR
@@ -1450,14 +1446,18 @@ func (r *RegisterUarticrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterUarticrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterUarticrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterUarticrType) HasBits(mask uint32) bool {
@@ -1475,13 +1475,11 @@ func (r *RegisterUarticrType) GetRimic() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUarticrFieldRimicMask) != 0
 }
 
-// SetRimic nUARTRI modem interrupt clear. Clears the UARTRIINTR interrupt.
-func (r *RegisterUarticrType) SetRimic(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUarticrFieldRimicMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUarticrFieldRimicMask)
-	}
+// ClearRimic nUARTRI modem interrupt clear. Clears the UARTRIINTR interrupt.
+//
+// ClearRimic clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUarticrType) ClearRimic() {
+	volatile.StoreUint32((*uint32)(r), RegisterUarticrFieldRimicMask)
 }
 
 const (
@@ -1494,13 +1492,11 @@ func (r *RegisterUarticrType) GetCtsmic() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUarticrFieldCtsmicMask) != 0
 }
 
-// SetCtsmic nUARTCTS modem interrupt clear. Clears the UARTCTSINTR interrupt.
-func (r *RegisterUarticrType) SetCtsmic(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUarticrFieldCtsmicMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUarticrFieldCtsmicMask)
-	}
+// ClearCtsmic nUARTCTS modem interrupt clear. Clears the UARTCTSINTR interrupt.
+//
+// ClearCtsmic clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUarticrType) ClearCtsmic() {
+	volatile.StoreUint32((*uint32)(r), RegisterUarticrFieldCtsmicMask)
 }
 
 const (
@@ -1513,13 +1509,11 @@ func (r *RegisterUarticrType) GetDcdmic() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUarticrFieldDcdmicMask) != 0
 }
 
-// SetDcdmic nUARTDCD modem interrupt clear. Clears the UARTDCDINTR interrupt.
-func (r *RegisterUarticrType) SetDcdmic(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUarticrFieldDcdmicMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUarticrFieldDcdmicMask)
-	}
+// ClearDcdmic nUARTDCD modem interrupt clear. Clears the UARTDCDINTR interrupt.
+//
+// ClearDcdmic clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUarticrType) ClearDcdmic() {
+	volatile.StoreUint32((*uint32)(r), RegisterUarticrFieldDcdmicMask)
 }
 
 const (
@@ -1532,13 +1526,11 @@ func (r *RegisterUarticrType) GetDsrmic() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUarticrFieldDsrmicMask) != 0
 }
 
-// SetDsrmic nUARTDSR modem interrupt clear. Clears the UARTDSRINTR interrupt.
-func (r *RegisterUarticrType) SetDsrmic(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUarticrFieldDsrmicMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUarticrFieldDsrmicMask)
-	}
+// ClearDsrmic nUARTDSR modem interrupt clear. Clears the UARTDSRINTR interrupt.
+//
+// ClearDsrmic clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUarticrType) ClearDsrmic() {
+	volatile.StoreUint32((*uint32)(r), RegisterUarticrFieldDsrmicMask)
 }
 
 const (
@@ -1551,13 +1543,11 @@ func (r *RegisterUarticrType) GetRxic() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUarticrFieldRxicMask) != 0
 }
 
-// SetRxic Receive interrupt clear. Clears the UARTRXINTR interrupt.
-func (r *RegisterUarticrType) SetRxic(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUarticrFieldRxicMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUarticrFieldRxicMask)
-	}
+// ClearRxic Receive interrupt clear. Clears the UARTRXINTR interrupt.
+//
+// ClearRxic clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUarticrType) ClearRxic() {
+	volatile.StoreUint32((*uint32)(r), RegisterUarticrFieldRxicMask)
 }
 
 const (
@@ -1570,13 +1560,11 @@ func (r *RegisterUarticrType) GetTxic() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUarticrFieldTxicMask) != 0
 }
 
-// SetTxic Transmit interrupt clear. Clears the UARTTXINTR interrupt.
-func (r *RegisterUarticrType) SetTxic(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUarticrFieldTxicMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUarticrFieldTxicMask)
-	}
+// ClearTxic Transmit interrupt clear. Clears the UARTTXINTR interrupt.
+//
+// ClearTxic clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUarticrType) ClearTxic() {
+	volatile.StoreUint32((*uint32)(r), RegisterUarticrFieldTxicMask)
 }
 
 const (
@@ -1589,13 +1577,11 @@ func (r *RegisterUarticrType) GetRtic() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUarticrFieldRticMask) != 0
 }
 
-// SetRtic Receive timeout interrupt clear. Clears the UARTRTINTR interrupt.
-func (r *RegisterUarticrType) SetRtic(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUarticrFieldRticMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUarticrFieldRticMask)
-	}
+// ClearRtic Receive timeout interrupt clear. Clears the UARTRTINTR interrupt.
+//
+// ClearRtic clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUarticrType) ClearRtic() {
+	volatile.StoreUint32((*uint32)(r), RegisterUarticrFieldRticMask)
 }
 
 const (
@@ -1608,13 +1594,11 @@ func (r *RegisterUarticrType) GetFeic() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUarticrFieldFeicMask) != 0
 }
 
-// SetFeic Framing error interrupt clear. Clears the UARTFEINTR interrupt.
-func (r *RegisterUarticrType) SetFeic(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUarticrFieldFeicMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUarticrFieldFeicMask)
-	}
+// ClearFeic Framing error interrupt clear. Clears the UARTFEINTR interrupt.
+//
+// ClearFeic clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUarticrType) ClearFeic() {
+	volatile.StoreUint32((*uint32)(r), RegisterUarticrFieldFeicMask)
 }
 
 const (
@@ -1627,13 +1611,11 @@ func (r *RegisterUarticrType) GetPeic() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUarticrFieldPeicMask) != 0
 }
 
-// SetPeic Parity error interrupt clear. Clears the UARTPEINTR interrupt.
-func (r *RegisterUarticrType) SetPeic(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUarticrFieldPeicMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUarticrFieldPeicMask)
-	}
+// ClearPeic Parity error interrupt clear. Clears the UARTPEINTR interrupt.
+//
+// ClearPeic clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUarticrType) ClearPeic() {
+	volatile.StoreUint32((*uint32)(r), RegisterUarticrFieldPeicMask)
 }
 
 const (
@@ -1646,13 +1628,11 @@ func (r *RegisterUarticrType) GetBeic() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUarticrFieldBeicMask) != 0
 }
 
-// SetBeic Break error interrupt clear. Clears the UARTBEINTR interrupt.
-func (r *RegisterUarticrType) SetBeic(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUarticrFieldBeicMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUarticrFieldBeicMask)
-	}
+// ClearBeic Break error interrupt clear. Clears the UARTBEINTR interrupt.
+//
+// ClearBeic clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUarticrType) ClearBeic() {
+	volatile.StoreUint32((*uint32)(r), RegisterUarticrFieldBeicMask)
 }
 
 const (
@@ -1665,13 +1645,11 @@ func (r *RegisterUarticrType) GetOeic() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUarticrFieldOeicMask) != 0
 }
 
-// SetOeic Overrun error interrupt clear. Clears the UARTOEINTR interrupt.
-func (r *RegisterUarticrType) SetOeic(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUarticrFieldOeicMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUarticrFieldOeicMask)
-	}
+// ClearOeic Overrun error interrupt clear. Clears the UARTOEINTR interrupt.
+//
+// ClearOeic clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUarticrType) ClearOeic() {
+	volatile.StoreUint32((*uint32)(r), RegisterUarticrFieldOeicMask)
 }
 
 // RegisterUartdmacrType DMA Control Register, UARTDMACR

@@ -68,44 +68,44 @@ def LPCOMPPeripheral : PeripheralType<"LPCOMP", "Low-power comparator"> {
       ]>,
     ], "Shortcuts between local events and tasks">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"READY", 0, 1, ReadWrite, "Write '1' to enable interrupt for event READY", [
+      Field<"READY", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event READY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"DOWN", 1, 1, ReadWrite, "Write '1' to enable interrupt for event DOWN", [
+      Field<"DOWN", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event DOWN", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"UP", 2, 1, ReadWrite, "Write '1' to enable interrupt for event UP", [
+      Field<"UP", 2, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event UP", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CROSS", 3, 1, ReadWrite, "Write '1' to enable interrupt for event CROSS", [
+      Field<"CROSS", 3, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CROSS", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"READY", 0, 1, ReadWrite, "Write '1' to disable interrupt for event READY", [
+      Field<"READY", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event READY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"DOWN", 1, 1, ReadWrite, "Write '1' to disable interrupt for event DOWN", [
+      Field<"DOWN", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event DOWN", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"UP", 2, 1, ReadWrite, "Write '1' to disable interrupt for event UP", [
+      Field<"UP", 2, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event UP", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CROSS", 3, 1, ReadWrite, "Write '1' to disable interrupt for event CROSS", [
+      Field<"CROSS", 3, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CROSS", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

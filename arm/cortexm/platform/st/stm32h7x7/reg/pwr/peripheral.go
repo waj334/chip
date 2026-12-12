@@ -578,14 +578,18 @@ func (r *RegisterCpucrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCpucrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x807)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCpucrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x807)&^mask)
 }
 
 func (r *RegisterCpucrType) HasBits(mask uint32) bool {
@@ -606,9 +610,9 @@ func (r *RegisterCpucrType) GetPddsd1() bool {
 // SetPddsd1 D1 domain Power Down Deepsleep selection. This bit allows CPU1 to define the Deepsleep mode for D1 domain.
 func (r *RegisterCpucrType) SetPddsd1(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpucrFieldPddsd1Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x806)|RegisterCpucrFieldPddsd1Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpucrFieldPddsd1Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x806)&^RegisterCpucrFieldPddsd1Mask)
 	}
 }
 
@@ -625,9 +629,9 @@ func (r *RegisterCpucrType) GetPddsd2() bool {
 // SetPddsd2 D2 domain Power Down Deepsleep. This bit allows CPU1 to define the Deepsleep mode for D2 domain.
 func (r *RegisterCpucrType) SetPddsd2(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpucrFieldPddsd2Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x805)|RegisterCpucrFieldPddsd2Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpucrFieldPddsd2Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x805)&^RegisterCpucrFieldPddsd2Mask)
 	}
 }
 
@@ -644,9 +648,9 @@ func (r *RegisterCpucrType) GetPddsd3() bool {
 // SetPddsd3 System D3 domain Power Down Deepsleep. This bit allows CPU1 to define the Deepsleep mode for System D3 domain.
 func (r *RegisterCpucrType) SetPddsd3(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpucrFieldPddsd3Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x803)|RegisterCpucrFieldPddsd3Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpucrFieldPddsd3Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x803)&^RegisterCpucrFieldPddsd3Mask)
 	}
 }
 
@@ -695,18 +699,11 @@ const (
 	RegisterCpucrFieldCssfMask  = 0x200
 )
 
-// GetCssf Clear D1 domain CPU1 Standby, Stop and HOLD flags (always read as 0) This bit is cleared to 0 by hardware.
-func (r *RegisterCpucrType) GetCssf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCpucrFieldCssfMask) != 0
-}
-
-// SetCssf Clear D1 domain CPU1 Standby, Stop and HOLD flags (always read as 0) This bit is cleared to 0 by hardware.
-func (r *RegisterCpucrType) SetCssf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpucrFieldCssfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpucrFieldCssfMask)
-	}
+// ClearCssf Clear D1 domain CPU1 Standby, Stop and HOLD flags (always read as 0) This bit is cleared to 0 by hardware.
+//
+// ClearCssf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCpucrType) ClearCssf() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x807)|RegisterCpucrFieldCssfMask)
 }
 
 const (
@@ -722,9 +719,9 @@ func (r *RegisterCpucrType) GetRund3() bool {
 // SetRund3 Keep system D3 domain in Run mode regardless of the CPU sub-systems modes
 func (r *RegisterCpucrType) SetRund3(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCpucrFieldRund3Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7)|RegisterCpucrFieldRund3Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCpucrFieldRund3Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7)&^RegisterCpucrFieldRund3Mask)
 	}
 }
 
@@ -798,14 +795,18 @@ func (r *RegisterWkupcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterWkupcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterWkupcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterWkupcrType) HasBits(mask uint32) bool {
@@ -818,14 +819,11 @@ const (
 	RegisterWkupcrFieldWkupcMask  = 0x3f
 )
 
-// GetWkupc Clear Wakeup pin flag for WKUP. These bits are always read as 0.
-func (r *RegisterWkupcrType) GetWkupc() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterWkupcrFieldWkupcMask) >> RegisterWkupcrFieldWkupcShift)
-}
-
-// SetWkupc Clear Wakeup pin flag for WKUP. These bits are always read as 0.
-func (r *RegisterWkupcrType) SetWkupc(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterWkupcrFieldWkupcMask)|(uint32(value)<<RegisterWkupcrFieldWkupcShift))
+// ClearWkupc Clear Wakeup pin flag for WKUP. These bits are always read as 0.
+//
+// ClearWkupc clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterWkupcrType) ClearWkupc(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterWkupcrFieldWkupcShift) & RegisterWkupcrFieldWkupcMask))
 }
 
 // RegisterWkupfrType reset only by system reset, not reset by wakeup from Standby mode

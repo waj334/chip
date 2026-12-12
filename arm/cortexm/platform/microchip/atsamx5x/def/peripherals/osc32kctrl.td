@@ -6,16 +6,16 @@ include "base.td"
 def OSC32KCTRLPeripheral : PeripheralType<"OSC32KCTRL", "32kHz Oscillators Control"> {
   let registers = [
     Register<"INTENCLR", 0x0, 32, [
-      Field<"XOSC32KRDY", 0, 1, ReadWrite, "XOSC32K Ready Interrupt Enable">,
-      Field<"XOSC32KFAIL", 2, 1, ReadWrite, "XOSC32K Clock Failure Detector Interrupt Enable">,
+      Field<"XOSC32KRDY", 0, 1, ReadWriteOneToClear, "XOSC32K Ready Interrupt Enable">,
+      Field<"XOSC32KFAIL", 2, 1, ReadWriteOneToClear, "XOSC32K Clock Failure Detector Interrupt Enable">,
     ], "Interrupt Enable Clear">,
     Register<"INTENSET", 0x4, 32, [
-      Field<"XOSC32KRDY", 0, 1, ReadWrite, "XOSC32K Ready Interrupt Enable">,
-      Field<"XOSC32KFAIL", 2, 1, ReadWrite, "XOSC32K Clock Failure Detector Interrupt Enable">,
+      Field<"XOSC32KRDY", 0, 1, ReadWriteOneToSet, "XOSC32K Ready Interrupt Enable">,
+      Field<"XOSC32KFAIL", 2, 1, ReadWriteOneToSet, "XOSC32K Clock Failure Detector Interrupt Enable">,
     ], "Interrupt Enable Set">,
     Register<"INTFLAG", 0x8, 32, [
-      Field<"XOSC32KRDY", 0, 1, ReadWrite, "XOSC32K Ready">,
-      Field<"XOSC32KFAIL", 2, 1, ReadWrite, "XOSC32K Clock Failure Detector">,
+      Field<"XOSC32KRDY", 0, 1, ReadWriteOneToClear, "XOSC32K Ready">,
+      Field<"XOSC32KFAIL", 2, 1, ReadWriteOneToClear, "XOSC32K Clock Failure Detector">,
     ], "Interrupt Flag Status and Clear">,
     Register<"STATUS", 0xc, 32, [
       Field<"XOSC32KRDY", 0, 1, ReadOnly, "XOSC32K Ready">,

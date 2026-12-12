@@ -3733,14 +3733,18 @@ func (r *RegisterDfsdmflt0cr1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDfsdmflt0cr1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDfsdmflt0cr1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)&^mask)
 }
 
 func (r *RegisterDfsdmflt0cr1Type) HasBits(mask uint32) bool {
@@ -3761,9 +3765,9 @@ func (r *RegisterDfsdmflt0cr1Type) GetDfen() bool {
 // SetDfen DFSDM enable
 func (r *RegisterDfsdmflt0cr1Type) SetDfen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt0cr1FieldDfenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6738)|RegisterDfsdmflt0cr1FieldDfenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldDfenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6738)&^RegisterDfsdmflt0cr1FieldDfenMask)
 	}
 }
 
@@ -3772,18 +3776,11 @@ const (
 	RegisterDfsdmflt0cr1FieldJswstartMask  = 0x2
 )
 
-// GetJswstart Start a conversion of the injected group of channels
-func (r *RegisterDfsdmflt0cr1Type) GetJswstart() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsdmflt0cr1FieldJswstartMask) != 0
-}
-
 // SetJswstart Start a conversion of the injected group of channels
-func (r *RegisterDfsdmflt0cr1Type) SetJswstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt0cr1FieldJswstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldJswstartMask)
-	}
+//
+// SetJswstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsdmflt0cr1Type) SetJswstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)|RegisterDfsdmflt0cr1FieldJswstartMask)
 }
 
 const (
@@ -3799,9 +3796,9 @@ func (r *RegisterDfsdmflt0cr1Type) GetJsync() bool {
 // SetJsync Launch an injected conversion synchronously with the DFSDM0 JSWSTART trigger
 func (r *RegisterDfsdmflt0cr1Type) SetJsync(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt0cr1FieldJsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6731)|RegisterDfsdmflt0cr1FieldJsyncMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldJsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6731)&^RegisterDfsdmflt0cr1FieldJsyncMask)
 	}
 }
 
@@ -3818,9 +3815,9 @@ func (r *RegisterDfsdmflt0cr1Type) GetJscan() bool {
 // SetJscan Scanning conversion mode for injected conversions
 func (r *RegisterDfsdmflt0cr1Type) SetJscan(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt0cr1FieldJscanMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6729)|RegisterDfsdmflt0cr1FieldJscanMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldJscanMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6729)&^RegisterDfsdmflt0cr1FieldJscanMask)
 	}
 }
 
@@ -3837,9 +3834,9 @@ func (r *RegisterDfsdmflt0cr1Type) GetJdmaen() bool {
 // SetJdmaen DMA channel enabled to read data for the injected channel group
 func (r *RegisterDfsdmflt0cr1Type) SetJdmaen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt0cr1FieldJdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6719)|RegisterDfsdmflt0cr1FieldJdmaenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldJdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6719)&^RegisterDfsdmflt0cr1FieldJdmaenMask)
 	}
 }
 
@@ -3855,7 +3852,7 @@ func (r *RegisterDfsdmflt0cr1Type) GetJextsel() uint8 {
 
 // SetJextsel Trigger signal selection for launching injected conversions
 func (r *RegisterDfsdmflt0cr1Type) SetJextsel(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldJextselMask)|(uint32(value)<<RegisterDfsdmflt0cr1FieldJextselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6039)|(uint32(value)<<RegisterDfsdmflt0cr1FieldJextselShift))
 }
 
 const (
@@ -3870,7 +3867,7 @@ func (r *RegisterDfsdmflt0cr1Type) GetJexten() uint8 {
 
 // SetJexten Trigger enable and trigger edge selection for injected conversions
 func (r *RegisterDfsdmflt0cr1Type) SetJexten(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldJextenMask)|(uint32(value)<<RegisterDfsdmflt0cr1FieldJextenShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c0739)|(uint32(value)<<RegisterDfsdmflt0cr1FieldJextenShift))
 }
 
 const (
@@ -3878,18 +3875,11 @@ const (
 	RegisterDfsdmflt0cr1FieldRswstartMask  = 0x20000
 )
 
-// GetRswstart Software start of a conversion on the regular channel
-func (r *RegisterDfsdmflt0cr1Type) GetRswstart() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsdmflt0cr1FieldRswstartMask) != 0
-}
-
 // SetRswstart Software start of a conversion on the regular channel
-func (r *RegisterDfsdmflt0cr1Type) SetRswstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt0cr1FieldRswstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldRswstartMask)
-	}
+//
+// SetRswstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsdmflt0cr1Type) SetRswstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)|RegisterDfsdmflt0cr1FieldRswstartMask)
 }
 
 const (
@@ -3905,9 +3895,9 @@ func (r *RegisterDfsdmflt0cr1Type) GetRcont() bool {
 // SetRcont Continuous mode selection for regular conversions
 func (r *RegisterDfsdmflt0cr1Type) SetRcont(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt0cr1FieldRcontMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67286739)|RegisterDfsdmflt0cr1FieldRcontMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldRcontMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67286739)&^RegisterDfsdmflt0cr1FieldRcontMask)
 	}
 }
 
@@ -3924,9 +3914,9 @@ func (r *RegisterDfsdmflt0cr1Type) GetRsync() bool {
 // SetRsync Launch regular conversion synchronously with DFSDM0
 func (r *RegisterDfsdmflt0cr1Type) SetRsync(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt0cr1FieldRsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67246739)|RegisterDfsdmflt0cr1FieldRsyncMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldRsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67246739)&^RegisterDfsdmflt0cr1FieldRsyncMask)
 	}
 }
 
@@ -3943,9 +3933,9 @@ func (r *RegisterDfsdmflt0cr1Type) GetRdmaen() bool {
 // SetRdmaen DMA channel enabled to read data for the regular conversion
 func (r *RegisterDfsdmflt0cr1Type) SetRdmaen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt0cr1FieldRdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x670c6739)|RegisterDfsdmflt0cr1FieldRdmaenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldRdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x670c6739)&^RegisterDfsdmflt0cr1FieldRdmaenMask)
 	}
 }
 
@@ -3961,7 +3951,7 @@ func (r *RegisterDfsdmflt0cr1Type) GetRch() uint8 {
 
 // SetRch Regular channel selection
 func (r *RegisterDfsdmflt0cr1Type) SetRch(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldRchMask)|(uint32(value)<<RegisterDfsdmflt0cr1FieldRchShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x602c6739)|(uint32(value)<<RegisterDfsdmflt0cr1FieldRchShift))
 }
 
 const (
@@ -3977,9 +3967,9 @@ func (r *RegisterDfsdmflt0cr1Type) GetFast() bool {
 // SetFast Fast conversion mode selection for regular conversions
 func (r *RegisterDfsdmflt0cr1Type) SetFast(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt0cr1FieldFastMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x472c6739)|RegisterDfsdmflt0cr1FieldFastMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldFastMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x472c6739)&^RegisterDfsdmflt0cr1FieldFastMask)
 	}
 }
 
@@ -3996,9 +3986,9 @@ func (r *RegisterDfsdmflt0cr1Type) GetAwfsel() bool {
 // SetAwfsel Analog watchdog fast mode select
 func (r *RegisterDfsdmflt0cr1Type) SetAwfsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt0cr1FieldAwfselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x272c6739)|RegisterDfsdmflt0cr1FieldAwfselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt0cr1FieldAwfselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x272c6739)&^RegisterDfsdmflt0cr1FieldAwfselMask)
 	}
 }
 
@@ -5105,14 +5095,18 @@ func (r *RegisterDfsdmflt1cr1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDfsdmflt1cr1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDfsdmflt1cr1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)&^mask)
 }
 
 func (r *RegisterDfsdmflt1cr1Type) HasBits(mask uint32) bool {
@@ -5133,9 +5127,9 @@ func (r *RegisterDfsdmflt1cr1Type) GetDfen() bool {
 // SetDfen DFSDM enable
 func (r *RegisterDfsdmflt1cr1Type) SetDfen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt1cr1FieldDfenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6738)|RegisterDfsdmflt1cr1FieldDfenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldDfenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6738)&^RegisterDfsdmflt1cr1FieldDfenMask)
 	}
 }
 
@@ -5144,18 +5138,11 @@ const (
 	RegisterDfsdmflt1cr1FieldJswstartMask  = 0x2
 )
 
-// GetJswstart Start a conversion of the injected group of channels
-func (r *RegisterDfsdmflt1cr1Type) GetJswstart() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsdmflt1cr1FieldJswstartMask) != 0
-}
-
 // SetJswstart Start a conversion of the injected group of channels
-func (r *RegisterDfsdmflt1cr1Type) SetJswstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt1cr1FieldJswstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldJswstartMask)
-	}
+//
+// SetJswstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsdmflt1cr1Type) SetJswstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)|RegisterDfsdmflt1cr1FieldJswstartMask)
 }
 
 const (
@@ -5171,9 +5158,9 @@ func (r *RegisterDfsdmflt1cr1Type) GetJsync() bool {
 // SetJsync Launch an injected conversion synchronously with the DFSDM0 JSWSTART trigger
 func (r *RegisterDfsdmflt1cr1Type) SetJsync(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt1cr1FieldJsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6731)|RegisterDfsdmflt1cr1FieldJsyncMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldJsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6731)&^RegisterDfsdmflt1cr1FieldJsyncMask)
 	}
 }
 
@@ -5190,9 +5177,9 @@ func (r *RegisterDfsdmflt1cr1Type) GetJscan() bool {
 // SetJscan Scanning conversion mode for injected conversions
 func (r *RegisterDfsdmflt1cr1Type) SetJscan(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt1cr1FieldJscanMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6729)|RegisterDfsdmflt1cr1FieldJscanMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldJscanMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6729)&^RegisterDfsdmflt1cr1FieldJscanMask)
 	}
 }
 
@@ -5209,9 +5196,9 @@ func (r *RegisterDfsdmflt1cr1Type) GetJdmaen() bool {
 // SetJdmaen DMA channel enabled to read data for the injected channel group
 func (r *RegisterDfsdmflt1cr1Type) SetJdmaen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt1cr1FieldJdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6719)|RegisterDfsdmflt1cr1FieldJdmaenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldJdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6719)&^RegisterDfsdmflt1cr1FieldJdmaenMask)
 	}
 }
 
@@ -5227,7 +5214,7 @@ func (r *RegisterDfsdmflt1cr1Type) GetJextsel() uint8 {
 
 // SetJextsel Trigger signal selection for launching injected conversions
 func (r *RegisterDfsdmflt1cr1Type) SetJextsel(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldJextselMask)|(uint32(value)<<RegisterDfsdmflt1cr1FieldJextselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6039)|(uint32(value)<<RegisterDfsdmflt1cr1FieldJextselShift))
 }
 
 const (
@@ -5242,7 +5229,7 @@ func (r *RegisterDfsdmflt1cr1Type) GetJexten() uint8 {
 
 // SetJexten Trigger enable and trigger edge selection for injected conversions
 func (r *RegisterDfsdmflt1cr1Type) SetJexten(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldJextenMask)|(uint32(value)<<RegisterDfsdmflt1cr1FieldJextenShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c0739)|(uint32(value)<<RegisterDfsdmflt1cr1FieldJextenShift))
 }
 
 const (
@@ -5250,18 +5237,11 @@ const (
 	RegisterDfsdmflt1cr1FieldRswstartMask  = 0x20000
 )
 
-// GetRswstart Software start of a conversion on the regular channel
-func (r *RegisterDfsdmflt1cr1Type) GetRswstart() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsdmflt1cr1FieldRswstartMask) != 0
-}
-
 // SetRswstart Software start of a conversion on the regular channel
-func (r *RegisterDfsdmflt1cr1Type) SetRswstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt1cr1FieldRswstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldRswstartMask)
-	}
+//
+// SetRswstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsdmflt1cr1Type) SetRswstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)|RegisterDfsdmflt1cr1FieldRswstartMask)
 }
 
 const (
@@ -5277,9 +5257,9 @@ func (r *RegisterDfsdmflt1cr1Type) GetRcont() bool {
 // SetRcont Continuous mode selection for regular conversions
 func (r *RegisterDfsdmflt1cr1Type) SetRcont(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt1cr1FieldRcontMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67286739)|RegisterDfsdmflt1cr1FieldRcontMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldRcontMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67286739)&^RegisterDfsdmflt1cr1FieldRcontMask)
 	}
 }
 
@@ -5296,9 +5276,9 @@ func (r *RegisterDfsdmflt1cr1Type) GetRsync() bool {
 // SetRsync Launch regular conversion synchronously with DFSDM0
 func (r *RegisterDfsdmflt1cr1Type) SetRsync(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt1cr1FieldRsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67246739)|RegisterDfsdmflt1cr1FieldRsyncMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldRsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67246739)&^RegisterDfsdmflt1cr1FieldRsyncMask)
 	}
 }
 
@@ -5315,9 +5295,9 @@ func (r *RegisterDfsdmflt1cr1Type) GetRdmaen() bool {
 // SetRdmaen DMA channel enabled to read data for the regular conversion
 func (r *RegisterDfsdmflt1cr1Type) SetRdmaen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt1cr1FieldRdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x670c6739)|RegisterDfsdmflt1cr1FieldRdmaenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldRdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x670c6739)&^RegisterDfsdmflt1cr1FieldRdmaenMask)
 	}
 }
 
@@ -5333,7 +5313,7 @@ func (r *RegisterDfsdmflt1cr1Type) GetRch() uint8 {
 
 // SetRch Regular channel selection
 func (r *RegisterDfsdmflt1cr1Type) SetRch(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldRchMask)|(uint32(value)<<RegisterDfsdmflt1cr1FieldRchShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x602c6739)|(uint32(value)<<RegisterDfsdmflt1cr1FieldRchShift))
 }
 
 const (
@@ -5349,9 +5329,9 @@ func (r *RegisterDfsdmflt1cr1Type) GetFast() bool {
 // SetFast Fast conversion mode selection for regular conversions
 func (r *RegisterDfsdmflt1cr1Type) SetFast(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt1cr1FieldFastMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x472c6739)|RegisterDfsdmflt1cr1FieldFastMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldFastMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x472c6739)&^RegisterDfsdmflt1cr1FieldFastMask)
 	}
 }
 
@@ -5368,9 +5348,9 @@ func (r *RegisterDfsdmflt1cr1Type) GetAwfsel() bool {
 // SetAwfsel Analog watchdog fast mode select
 func (r *RegisterDfsdmflt1cr1Type) SetAwfsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt1cr1FieldAwfselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x272c6739)|RegisterDfsdmflt1cr1FieldAwfselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt1cr1FieldAwfselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x272c6739)&^RegisterDfsdmflt1cr1FieldAwfselMask)
 	}
 }
 
@@ -5763,14 +5743,18 @@ func (r *RegisterDfsdm1icrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDfsdm1icrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDfsdm1icrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDfsdm1icrType) HasBits(mask uint32) bool {
@@ -5783,18 +5767,11 @@ const (
 	RegisterDfsdm1icrFieldClrjovrfMask  = 0x4
 )
 
-// GetClrjovrf Clear the injected conversion overrun flag
-func (r *RegisterDfsdm1icrType) GetClrjovrf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsdm1icrFieldClrjovrfMask) != 0
-}
-
-// SetClrjovrf Clear the injected conversion overrun flag
-func (r *RegisterDfsdm1icrType) SetClrjovrf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdm1icrFieldClrjovrfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdm1icrFieldClrjovrfMask)
-	}
+// ClearClrjovrf Clear the injected conversion overrun flag
+//
+// ClearClrjovrf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsdm1icrType) ClearClrjovrf() {
+	volatile.StoreUint32((*uint32)(r), RegisterDfsdm1icrFieldClrjovrfMask)
 }
 
 const (
@@ -5802,18 +5779,11 @@ const (
 	RegisterDfsdm1icrFieldClrrovrfMask  = 0x8
 )
 
-// GetClrrovrf Clear the regular conversion overrun flag
-func (r *RegisterDfsdm1icrType) GetClrrovrf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsdm1icrFieldClrrovrfMask) != 0
-}
-
-// SetClrrovrf Clear the regular conversion overrun flag
-func (r *RegisterDfsdm1icrType) SetClrrovrf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdm1icrFieldClrrovrfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdm1icrFieldClrrovrfMask)
-	}
+// ClearClrrovrf Clear the regular conversion overrun flag
+//
+// ClearClrrovrf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsdm1icrType) ClearClrrovrf() {
+	volatile.StoreUint32((*uint32)(r), RegisterDfsdm1icrFieldClrrovrfMask)
 }
 
 const (
@@ -5821,14 +5791,11 @@ const (
 	RegisterDfsdm1icrFieldClrckabfMask  = 0xff0000
 )
 
-// GetClrckabf Clear the clock absence flag
-func (r *RegisterDfsdm1icrType) GetClrckabf() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterDfsdm1icrFieldClrckabfMask) >> RegisterDfsdm1icrFieldClrckabfShift)
-}
-
-// SetClrckabf Clear the clock absence flag
-func (r *RegisterDfsdm1icrType) SetClrckabf(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdm1icrFieldClrckabfMask)|(uint32(value)<<RegisterDfsdm1icrFieldClrckabfShift))
+// ClearClrckabf Clear the clock absence flag
+//
+// ClearClrckabf clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterDfsdm1icrType) ClearClrckabf(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterDfsdm1icrFieldClrckabfShift) & RegisterDfsdm1icrFieldClrckabfMask))
 }
 
 const (
@@ -5836,14 +5803,11 @@ const (
 	RegisterDfsdm1icrFieldClrscdfMask  = 0xff000000
 )
 
-// GetClrscdf Clear the short-circuit detector flag
-func (r *RegisterDfsdm1icrType) GetClrscdf() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterDfsdm1icrFieldClrscdfMask) >> RegisterDfsdm1icrFieldClrscdfShift)
-}
-
-// SetClrscdf Clear the short-circuit detector flag
-func (r *RegisterDfsdm1icrType) SetClrscdf(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdm1icrFieldClrscdfMask)|(uint32(value)<<RegisterDfsdm1icrFieldClrscdfShift))
+// ClearClrscdf Clear the short-circuit detector flag
+//
+// ClearClrscdf clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterDfsdm1icrType) ClearClrscdf(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterDfsdm1icrFieldClrscdfShift) & RegisterDfsdm1icrFieldClrscdfMask))
 }
 
 // RegisterDfsdmflt1jchgrType injected channel group selection register
@@ -6477,14 +6441,18 @@ func (r *RegisterDfsdmflt2cr1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDfsdmflt2cr1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDfsdmflt2cr1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)&^mask)
 }
 
 func (r *RegisterDfsdmflt2cr1Type) HasBits(mask uint32) bool {
@@ -6505,9 +6473,9 @@ func (r *RegisterDfsdmflt2cr1Type) GetDfen() bool {
 // SetDfen DFSDM enable
 func (r *RegisterDfsdmflt2cr1Type) SetDfen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt2cr1FieldDfenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6738)|RegisterDfsdmflt2cr1FieldDfenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldDfenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6738)&^RegisterDfsdmflt2cr1FieldDfenMask)
 	}
 }
 
@@ -6516,18 +6484,11 @@ const (
 	RegisterDfsdmflt2cr1FieldJswstartMask  = 0x2
 )
 
-// GetJswstart Start a conversion of the injected group of channels
-func (r *RegisterDfsdmflt2cr1Type) GetJswstart() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsdmflt2cr1FieldJswstartMask) != 0
-}
-
 // SetJswstart Start a conversion of the injected group of channels
-func (r *RegisterDfsdmflt2cr1Type) SetJswstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt2cr1FieldJswstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldJswstartMask)
-	}
+//
+// SetJswstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsdmflt2cr1Type) SetJswstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)|RegisterDfsdmflt2cr1FieldJswstartMask)
 }
 
 const (
@@ -6543,9 +6504,9 @@ func (r *RegisterDfsdmflt2cr1Type) GetJsync() bool {
 // SetJsync Launch an injected conversion synchronously with the DFSDM0 JSWSTART trigger
 func (r *RegisterDfsdmflt2cr1Type) SetJsync(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt2cr1FieldJsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6731)|RegisterDfsdmflt2cr1FieldJsyncMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldJsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6731)&^RegisterDfsdmflt2cr1FieldJsyncMask)
 	}
 }
 
@@ -6562,9 +6523,9 @@ func (r *RegisterDfsdmflt2cr1Type) GetJscan() bool {
 // SetJscan Scanning conversion mode for injected conversions
 func (r *RegisterDfsdmflt2cr1Type) SetJscan(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt2cr1FieldJscanMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6729)|RegisterDfsdmflt2cr1FieldJscanMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldJscanMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6729)&^RegisterDfsdmflt2cr1FieldJscanMask)
 	}
 }
 
@@ -6581,9 +6542,9 @@ func (r *RegisterDfsdmflt2cr1Type) GetJdmaen() bool {
 // SetJdmaen DMA channel enabled to read data for the injected channel group
 func (r *RegisterDfsdmflt2cr1Type) SetJdmaen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt2cr1FieldJdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6719)|RegisterDfsdmflt2cr1FieldJdmaenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldJdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6719)&^RegisterDfsdmflt2cr1FieldJdmaenMask)
 	}
 }
 
@@ -6599,7 +6560,7 @@ func (r *RegisterDfsdmflt2cr1Type) GetJextsel() uint8 {
 
 // SetJextsel Trigger signal selection for launching injected conversions
 func (r *RegisterDfsdmflt2cr1Type) SetJextsel(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldJextselMask)|(uint32(value)<<RegisterDfsdmflt2cr1FieldJextselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6039)|(uint32(value)<<RegisterDfsdmflt2cr1FieldJextselShift))
 }
 
 const (
@@ -6614,7 +6575,7 @@ func (r *RegisterDfsdmflt2cr1Type) GetJexten() uint8 {
 
 // SetJexten Trigger enable and trigger edge selection for injected conversions
 func (r *RegisterDfsdmflt2cr1Type) SetJexten(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldJextenMask)|(uint32(value)<<RegisterDfsdmflt2cr1FieldJextenShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c0739)|(uint32(value)<<RegisterDfsdmflt2cr1FieldJextenShift))
 }
 
 const (
@@ -6622,18 +6583,11 @@ const (
 	RegisterDfsdmflt2cr1FieldRswstartMask  = 0x20000
 )
 
-// GetRswstart Software start of a conversion on the regular channel
-func (r *RegisterDfsdmflt2cr1Type) GetRswstart() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsdmflt2cr1FieldRswstartMask) != 0
-}
-
 // SetRswstart Software start of a conversion on the regular channel
-func (r *RegisterDfsdmflt2cr1Type) SetRswstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt2cr1FieldRswstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldRswstartMask)
-	}
+//
+// SetRswstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsdmflt2cr1Type) SetRswstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)|RegisterDfsdmflt2cr1FieldRswstartMask)
 }
 
 const (
@@ -6649,9 +6603,9 @@ func (r *RegisterDfsdmflt2cr1Type) GetRcont() bool {
 // SetRcont Continuous mode selection for regular conversions
 func (r *RegisterDfsdmflt2cr1Type) SetRcont(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt2cr1FieldRcontMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67286739)|RegisterDfsdmflt2cr1FieldRcontMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldRcontMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67286739)&^RegisterDfsdmflt2cr1FieldRcontMask)
 	}
 }
 
@@ -6668,9 +6622,9 @@ func (r *RegisterDfsdmflt2cr1Type) GetRsync() bool {
 // SetRsync Launch regular conversion synchronously with DFSDM0
 func (r *RegisterDfsdmflt2cr1Type) SetRsync(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt2cr1FieldRsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67246739)|RegisterDfsdmflt2cr1FieldRsyncMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldRsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67246739)&^RegisterDfsdmflt2cr1FieldRsyncMask)
 	}
 }
 
@@ -6687,9 +6641,9 @@ func (r *RegisterDfsdmflt2cr1Type) GetRdmaen() bool {
 // SetRdmaen DMA channel enabled to read data for the regular conversion
 func (r *RegisterDfsdmflt2cr1Type) SetRdmaen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt2cr1FieldRdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x670c6739)|RegisterDfsdmflt2cr1FieldRdmaenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldRdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x670c6739)&^RegisterDfsdmflt2cr1FieldRdmaenMask)
 	}
 }
 
@@ -6705,7 +6659,7 @@ func (r *RegisterDfsdmflt2cr1Type) GetRch() uint8 {
 
 // SetRch Regular channel selection
 func (r *RegisterDfsdmflt2cr1Type) SetRch(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldRchMask)|(uint32(value)<<RegisterDfsdmflt2cr1FieldRchShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x602c6739)|(uint32(value)<<RegisterDfsdmflt2cr1FieldRchShift))
 }
 
 const (
@@ -6721,9 +6675,9 @@ func (r *RegisterDfsdmflt2cr1Type) GetFast() bool {
 // SetFast Fast conversion mode selection for regular conversions
 func (r *RegisterDfsdmflt2cr1Type) SetFast(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt2cr1FieldFastMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x472c6739)|RegisterDfsdmflt2cr1FieldFastMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldFastMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x472c6739)&^RegisterDfsdmflt2cr1FieldFastMask)
 	}
 }
 
@@ -6740,9 +6694,9 @@ func (r *RegisterDfsdmflt2cr1Type) GetAwfsel() bool {
 // SetAwfsel Analog watchdog fast mode select
 func (r *RegisterDfsdmflt2cr1Type) SetAwfsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt2cr1FieldAwfselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x272c6739)|RegisterDfsdmflt2cr1FieldAwfselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt2cr1FieldAwfselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x272c6739)&^RegisterDfsdmflt2cr1FieldAwfselMask)
 	}
 }
 
@@ -7849,14 +7803,18 @@ func (r *RegisterDfsdmflt3cr1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDfsdmflt3cr1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDfsdmflt3cr1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)&^mask)
 }
 
 func (r *RegisterDfsdmflt3cr1Type) HasBits(mask uint32) bool {
@@ -7877,9 +7835,9 @@ func (r *RegisterDfsdmflt3cr1Type) GetDfen() bool {
 // SetDfen DFSDM enable
 func (r *RegisterDfsdmflt3cr1Type) SetDfen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt3cr1FieldDfenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6738)|RegisterDfsdmflt3cr1FieldDfenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldDfenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6738)&^RegisterDfsdmflt3cr1FieldDfenMask)
 	}
 }
 
@@ -7888,18 +7846,11 @@ const (
 	RegisterDfsdmflt3cr1FieldJswstartMask  = 0x2
 )
 
-// GetJswstart Start a conversion of the injected group of channels
-func (r *RegisterDfsdmflt3cr1Type) GetJswstart() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsdmflt3cr1FieldJswstartMask) != 0
-}
-
 // SetJswstart Start a conversion of the injected group of channels
-func (r *RegisterDfsdmflt3cr1Type) SetJswstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt3cr1FieldJswstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldJswstartMask)
-	}
+//
+// SetJswstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsdmflt3cr1Type) SetJswstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)|RegisterDfsdmflt3cr1FieldJswstartMask)
 }
 
 const (
@@ -7915,9 +7866,9 @@ func (r *RegisterDfsdmflt3cr1Type) GetJsync() bool {
 // SetJsync Launch an injected conversion synchronously with the DFSDM0 JSWSTART trigger
 func (r *RegisterDfsdmflt3cr1Type) SetJsync(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt3cr1FieldJsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6731)|RegisterDfsdmflt3cr1FieldJsyncMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldJsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6731)&^RegisterDfsdmflt3cr1FieldJsyncMask)
 	}
 }
 
@@ -7934,9 +7885,9 @@ func (r *RegisterDfsdmflt3cr1Type) GetJscan() bool {
 // SetJscan Scanning conversion mode for injected conversions
 func (r *RegisterDfsdmflt3cr1Type) SetJscan(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt3cr1FieldJscanMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6729)|RegisterDfsdmflt3cr1FieldJscanMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldJscanMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6729)&^RegisterDfsdmflt3cr1FieldJscanMask)
 	}
 }
 
@@ -7953,9 +7904,9 @@ func (r *RegisterDfsdmflt3cr1Type) GetJdmaen() bool {
 // SetJdmaen DMA channel enabled to read data for the injected channel group
 func (r *RegisterDfsdmflt3cr1Type) SetJdmaen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt3cr1FieldJdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6719)|RegisterDfsdmflt3cr1FieldJdmaenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldJdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6719)&^RegisterDfsdmflt3cr1FieldJdmaenMask)
 	}
 }
 
@@ -7971,7 +7922,7 @@ func (r *RegisterDfsdmflt3cr1Type) GetJextsel() uint8 {
 
 // SetJextsel Trigger signal selection for launching injected conversions
 func (r *RegisterDfsdmflt3cr1Type) SetJextsel(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldJextselMask)|(uint32(value)<<RegisterDfsdmflt3cr1FieldJextselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6039)|(uint32(value)<<RegisterDfsdmflt3cr1FieldJextselShift))
 }
 
 const (
@@ -7986,7 +7937,7 @@ func (r *RegisterDfsdmflt3cr1Type) GetJexten() uint8 {
 
 // SetJexten Trigger enable and trigger edge selection for injected conversions
 func (r *RegisterDfsdmflt3cr1Type) SetJexten(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldJextenMask)|(uint32(value)<<RegisterDfsdmflt3cr1FieldJextenShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c0739)|(uint32(value)<<RegisterDfsdmflt3cr1FieldJextenShift))
 }
 
 const (
@@ -7994,18 +7945,11 @@ const (
 	RegisterDfsdmflt3cr1FieldRswstartMask  = 0x20000
 )
 
-// GetRswstart Software start of a conversion on the regular channel
-func (r *RegisterDfsdmflt3cr1Type) GetRswstart() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterDfsdmflt3cr1FieldRswstartMask) != 0
-}
-
 // SetRswstart Software start of a conversion on the regular channel
-func (r *RegisterDfsdmflt3cr1Type) SetRswstart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt3cr1FieldRswstartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldRswstartMask)
-	}
+//
+// SetRswstart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDfsdmflt3cr1Type) SetRswstart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x672c6739)|RegisterDfsdmflt3cr1FieldRswstartMask)
 }
 
 const (
@@ -8021,9 +7965,9 @@ func (r *RegisterDfsdmflt3cr1Type) GetRcont() bool {
 // SetRcont Continuous mode selection for regular conversions
 func (r *RegisterDfsdmflt3cr1Type) SetRcont(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt3cr1FieldRcontMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67286739)|RegisterDfsdmflt3cr1FieldRcontMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldRcontMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67286739)&^RegisterDfsdmflt3cr1FieldRcontMask)
 	}
 }
 
@@ -8040,9 +7984,9 @@ func (r *RegisterDfsdmflt3cr1Type) GetRsync() bool {
 // SetRsync Launch regular conversion synchronously with DFSDM0
 func (r *RegisterDfsdmflt3cr1Type) SetRsync(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt3cr1FieldRsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67246739)|RegisterDfsdmflt3cr1FieldRsyncMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldRsyncMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x67246739)&^RegisterDfsdmflt3cr1FieldRsyncMask)
 	}
 }
 
@@ -8059,9 +8003,9 @@ func (r *RegisterDfsdmflt3cr1Type) GetRdmaen() bool {
 // SetRdmaen DMA channel enabled to read data for the regular conversion
 func (r *RegisterDfsdmflt3cr1Type) SetRdmaen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt3cr1FieldRdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x670c6739)|RegisterDfsdmflt3cr1FieldRdmaenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldRdmaenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x670c6739)&^RegisterDfsdmflt3cr1FieldRdmaenMask)
 	}
 }
 
@@ -8077,7 +8021,7 @@ func (r *RegisterDfsdmflt3cr1Type) GetRch() uint8 {
 
 // SetRch Regular channel selection
 func (r *RegisterDfsdmflt3cr1Type) SetRch(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldRchMask)|(uint32(value)<<RegisterDfsdmflt3cr1FieldRchShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x602c6739)|(uint32(value)<<RegisterDfsdmflt3cr1FieldRchShift))
 }
 
 const (
@@ -8093,9 +8037,9 @@ func (r *RegisterDfsdmflt3cr1Type) GetFast() bool {
 // SetFast Fast conversion mode selection for regular conversions
 func (r *RegisterDfsdmflt3cr1Type) SetFast(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt3cr1FieldFastMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x472c6739)|RegisterDfsdmflt3cr1FieldFastMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldFastMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x472c6739)&^RegisterDfsdmflt3cr1FieldFastMask)
 	}
 }
 
@@ -8112,9 +8056,9 @@ func (r *RegisterDfsdmflt3cr1Type) GetAwfsel() bool {
 // SetAwfsel Analog watchdog fast mode select
 func (r *RegisterDfsdmflt3cr1Type) SetAwfsel(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDfsdmflt3cr1FieldAwfselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x272c6739)|RegisterDfsdmflt3cr1FieldAwfselMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDfsdmflt3cr1FieldAwfselMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x272c6739)&^RegisterDfsdmflt3cr1FieldAwfselMask)
 	}
 }
 

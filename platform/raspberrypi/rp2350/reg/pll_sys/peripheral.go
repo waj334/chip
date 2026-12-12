@@ -39,14 +39,18 @@ func (r *RegisterCsType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCsType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x13f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCsType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x13f)&^mask)
 }
 
 func (r *RegisterCsType) HasBits(mask uint32) bool {
@@ -66,7 +70,7 @@ func (r *RegisterCsType) GetRefdiv() uint8 {
 
 // SetRefdiv Divides the PLL input reference clock. Behaviour is undefined for div=0. PLL output will be unpredictable during refdiv changes, wait for lock=1 before using it.
 func (r *RegisterCsType) SetRefdiv(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCsFieldRefdivMask)|(uint32(value)<<RegisterCsFieldRefdivShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x100)|(uint32(value)<<RegisterCsFieldRefdivShift))
 }
 
 const (
@@ -82,9 +86,9 @@ func (r *RegisterCsType) GetBypass() bool {
 // SetBypass Passes the reference clock to the output instead of the divided VCO. The VCO continues to run so the user can switch between the reference clock and the divided VCO but the output will glitch when doing so.
 func (r *RegisterCsType) SetBypass(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsFieldBypassMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCsFieldBypassMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCsFieldBypassMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)&^RegisterCsFieldBypassMask)
 	}
 }
 
@@ -98,13 +102,11 @@ func (r *RegisterCsType) GetLockn() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCsFieldLocknMask) != 0
 }
 
-// SetLockn PLL is not locked Ideally this is cleared when PLL lock is seen and this should never normally be set
-func (r *RegisterCsType) SetLockn(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCsFieldLocknMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCsFieldLocknMask)
-	}
+// ClearLockn PLL is not locked Ideally this is cleared when PLL lock is seen and this should never normally be set
+//
+// ClearLockn clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCsType) ClearLockn() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x13f)|RegisterCsFieldLocknMask)
 }
 
 const (
@@ -327,14 +329,18 @@ func (r *RegisterIntrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrType) HasBits(mask uint32) bool {
@@ -351,12 +357,9 @@ func (r *RegisterIntrType) GetLocknsticky() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldLocknstickyMask) != 0
 }
 
-func (r *RegisterIntrType) SetLocknsticky(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldLocknstickyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldLocknstickyMask)
-	}
+// ClearLocknsticky clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearLocknsticky() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldLocknstickyMask)
 }
 
 // RegisterInteType Interrupt Enable

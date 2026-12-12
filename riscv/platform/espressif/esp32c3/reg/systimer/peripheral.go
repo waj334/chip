@@ -291,14 +291,18 @@ func (r *RegisterUnit0opType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterUnit0opType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterUnit0opType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterUnit0opType) HasBits(mask uint32) bool {
@@ -316,18 +320,23 @@ func (r *RegisterUnit0opType) GetTimerunit0valuevalid() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUnit0opFieldTimerunit0valuevalidMask) != 0
 }
 
+// ClearTimerunit0valuevalid reg_timer_unit0_value_valid
+//
+// ClearTimerunit0valuevalid clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUnit0opType) ClearTimerunit0valuevalid() {
+	volatile.StoreUint32((*uint32)(r), RegisterUnit0opFieldTimerunit0valuevalidMask)
+}
+
 const (
 	RegisterUnit0opFieldTimerunit0updateShift = 30
 	RegisterUnit0opFieldTimerunit0updateMask  = 0x40000000
 )
 
 // SetTimerunit0update update timer_unit0
-func (r *RegisterUnit0opType) SetTimerunit0update(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUnit0opFieldTimerunit0updateMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUnit0opFieldTimerunit0updateMask)
-	}
+//
+// SetTimerunit0update sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterUnit0opType) SetTimerunit0update() {
+	volatile.StoreUint32((*uint32)(r), RegisterUnit0opFieldTimerunit0updateMask)
 }
 
 // RegisterUnit1opType SYSTIMER_UNIT1_OP.
@@ -341,14 +350,18 @@ func (r *RegisterUnit1opType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterUnit1opType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterUnit1opType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterUnit1opType) HasBits(mask uint32) bool {
@@ -366,18 +379,23 @@ func (r *RegisterUnit1opType) GetTimerunit1valuevalid() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterUnit1opFieldTimerunit1valuevalidMask) != 0
 }
 
+// ClearTimerunit1valuevalid timer value is sync and valid
+//
+// ClearTimerunit1valuevalid clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterUnit1opType) ClearTimerunit1valuevalid() {
+	volatile.StoreUint32((*uint32)(r), RegisterUnit1opFieldTimerunit1valuevalidMask)
+}
+
 const (
 	RegisterUnit1opFieldTimerunit1updateShift = 30
 	RegisterUnit1opFieldTimerunit1updateMask  = 0x40000000
 )
 
 // SetTimerunit1update update timer unit1
-func (r *RegisterUnit1opType) SetTimerunit1update(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUnit1opFieldTimerunit1updateMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUnit1opFieldTimerunit1updateMask)
-	}
+//
+// SetTimerunit1update sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterUnit1opType) SetTimerunit1update() {
+	volatile.StoreUint32((*uint32)(r), RegisterUnit1opFieldTimerunit1updateMask)
 }
 
 // RegisterUnit0loadhiType SYSTIMER_UNIT0_LOAD_HI.
@@ -1182,14 +1200,18 @@ func (r *RegisterComp0loadType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterComp0loadType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterComp0loadType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterComp0loadType) HasBits(mask uint32) bool {
@@ -1203,12 +1225,10 @@ const (
 )
 
 // SetTimercomp0load timer comp0 load value
-func (r *RegisterComp0loadType) SetTimercomp0load(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterComp0loadFieldTimercomp0loadMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterComp0loadFieldTimercomp0loadMask)
-	}
+//
+// SetTimercomp0load sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterComp0loadType) SetTimercomp0load() {
+	volatile.StoreUint32((*uint32)(r), RegisterComp0loadFieldTimercomp0loadMask)
 }
 
 // RegisterComp1loadType SYSTIMER_COMP1_LOAD.
@@ -1222,14 +1242,18 @@ func (r *RegisterComp1loadType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterComp1loadType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterComp1loadType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterComp1loadType) HasBits(mask uint32) bool {
@@ -1243,12 +1267,10 @@ const (
 )
 
 // SetTimercomp1load timer comp1 load value
-func (r *RegisterComp1loadType) SetTimercomp1load(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterComp1loadFieldTimercomp1loadMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterComp1loadFieldTimercomp1loadMask)
-	}
+//
+// SetTimercomp1load sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterComp1loadType) SetTimercomp1load() {
+	volatile.StoreUint32((*uint32)(r), RegisterComp1loadFieldTimercomp1loadMask)
 }
 
 // RegisterComp2loadType SYSTIMER_COMP2_LOAD.
@@ -1262,14 +1284,18 @@ func (r *RegisterComp2loadType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterComp2loadType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterComp2loadType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterComp2loadType) HasBits(mask uint32) bool {
@@ -1283,12 +1309,10 @@ const (
 )
 
 // SetTimercomp2load timer comp2 load value
-func (r *RegisterComp2loadType) SetTimercomp2load(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterComp2loadFieldTimercomp2loadMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterComp2loadFieldTimercomp2loadMask)
-	}
+//
+// SetTimercomp2load sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterComp2loadType) SetTimercomp2load() {
+	volatile.StoreUint32((*uint32)(r), RegisterComp2loadFieldTimercomp2loadMask)
 }
 
 // RegisterUnit0loadType SYSTIMER_UNIT0_LOAD.
@@ -1302,14 +1326,18 @@ func (r *RegisterUnit0loadType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterUnit0loadType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterUnit0loadType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterUnit0loadType) HasBits(mask uint32) bool {
@@ -1323,12 +1351,10 @@ const (
 )
 
 // SetTimerunit0load timer unit0 load value
-func (r *RegisterUnit0loadType) SetTimerunit0load(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUnit0loadFieldTimerunit0loadMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUnit0loadFieldTimerunit0loadMask)
-	}
+//
+// SetTimerunit0load sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterUnit0loadType) SetTimerunit0load() {
+	volatile.StoreUint32((*uint32)(r), RegisterUnit0loadFieldTimerunit0loadMask)
 }
 
 // RegisterUnit1loadType SYSTIMER_UNIT1_LOAD.
@@ -1342,14 +1368,18 @@ func (r *RegisterUnit1loadType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterUnit1loadType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterUnit1loadType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterUnit1loadType) HasBits(mask uint32) bool {
@@ -1363,12 +1393,10 @@ const (
 )
 
 // SetTimerunit1load timer unit1 load value
-func (r *RegisterUnit1loadType) SetTimerunit1load(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterUnit1loadFieldTimerunit1loadMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterUnit1loadFieldTimerunit1loadMask)
-	}
+//
+// SetTimerunit1load sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterUnit1loadType) SetTimerunit1load() {
+	volatile.StoreUint32((*uint32)(r), RegisterUnit1loadFieldTimerunit1loadMask)
 }
 
 // RegisterIntenaType SYSTIMER_INT_ENA.
@@ -1465,14 +1493,18 @@ func (r *RegisterIntrawType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrawType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrawType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrawType) HasBits(mask uint32) bool {
@@ -1490,13 +1522,11 @@ func (r *RegisterIntrawType) GetTarget0intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTarget0intrawMask) != 0
 }
 
-// SetTarget0intraw interupt0 raw
-func (r *RegisterIntrawType) SetTarget0intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTarget0intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTarget0intrawMask)
-	}
+// ClearTarget0intraw interupt0 raw
+//
+// ClearTarget0intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTarget0intraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTarget0intrawMask)
 }
 
 const (
@@ -1509,13 +1539,11 @@ func (r *RegisterIntrawType) GetTarget1intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTarget1intrawMask) != 0
 }
 
-// SetTarget1intraw interupt1 raw
-func (r *RegisterIntrawType) SetTarget1intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTarget1intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTarget1intrawMask)
-	}
+// ClearTarget1intraw interupt1 raw
+//
+// ClearTarget1intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTarget1intraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTarget1intrawMask)
 }
 
 const (
@@ -1528,13 +1556,11 @@ func (r *RegisterIntrawType) GetTarget2intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTarget2intrawMask) != 0
 }
 
-// SetTarget2intraw interupt2 raw
-func (r *RegisterIntrawType) SetTarget2intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTarget2intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTarget2intrawMask)
-	}
+// ClearTarget2intraw interupt2 raw
+//
+// ClearTarget2intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTarget2intraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTarget2intrawMask)
 }
 
 // RegisterIntclrType SYSTIMER_INT_CLR.
@@ -1548,14 +1574,18 @@ func (r *RegisterIntclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntclrType) HasBits(mask uint32) bool {
@@ -1568,13 +1598,11 @@ const (
 	RegisterIntclrFieldTarget0intclrMask  = 0x1
 )
 
-// SetTarget0intclr interupt0 clear
-func (r *RegisterIntclrType) SetTarget0intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTarget0intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTarget0intclrMask)
-	}
+// ClearTarget0intclr interupt0 clear
+//
+// ClearTarget0intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTarget0intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTarget0intclrMask)
 }
 
 const (
@@ -1582,13 +1610,11 @@ const (
 	RegisterIntclrFieldTarget1intclrMask  = 0x2
 )
 
-// SetTarget1intclr interupt1 clear
-func (r *RegisterIntclrType) SetTarget1intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTarget1intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTarget1intclrMask)
-	}
+// ClearTarget1intclr interupt1 clear
+//
+// ClearTarget1intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTarget1intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTarget1intclrMask)
 }
 
 const (
@@ -1596,13 +1622,11 @@ const (
 	RegisterIntclrFieldTarget2intclrMask  = 0x4
 )
 
-// SetTarget2intclr interupt2 clear
-func (r *RegisterIntclrType) SetTarget2intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTarget2intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTarget2intclrMask)
-	}
+// ClearTarget2intclr interupt2 clear
+//
+// ClearTarget2intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTarget2intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTarget2intclrMask)
 }
 
 // RegisterIntstType SYSTIMER_INT_ST.

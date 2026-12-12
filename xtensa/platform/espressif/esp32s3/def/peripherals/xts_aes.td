@@ -19,13 +19,13 @@ def XTS_AESPeripheral : PeripheralType<"XTS_AES", "XTS-AES-128 Flash Encryption"
       Field<"PHYSICAL_ADDRESS", 0, 30, ReadWrite, "Those bits stores the physical address. If linesize is 16-byte, the physical address should be aligned of 16 bytes. If linesize is 32-byte, the physical address should be aligned of 32 bytes. If linesize is 64-byte, the physical address should be aligned of 64 bytes.">,
     ], "physical address">,
     Register<"TRIGGER", 0x4c, 32, [
-      Field<"TRIGGER", 0, 1, Write, "Write 1 to activate manual encryption.">,
+      Field<"TRIGGER", 0, 1, WriteOneToSet, "Write 1 to activate manual encryption.">,
     ], "XTS-AES trigger register">,
     Register<"RELEASE", 0x50, 32, [
-      Field<"RELEASE", 0, 1, Write, "Write 1 to grant SPI1 access to encrypted result.">,
+      Field<"RELEASE", 0, 1, WriteOneToSet, "Write 1 to grant SPI1 access to encrypted result.">,
     ], "XTS-AES release control register">,
     Register<"DESTROY", 0x54, 32, [
-      Field<"DESTROY", 0, 1, Write, "Write 1 to destroy encrypted result.">,
+      Field<"DESTROY", 0, 1, WriteOneToSet, "Write 1 to destroy encrypted result.">,
     ], "XTS-AES destroy control register">,
     Register<"STATE", 0x58, 32, [
       Field<"STATE", 0, 2, Read, "Those bits indicates the status of the Manual Encryption block. 0X0 (XTS_AES_IDLE): idle. 0X1 (XTS_AES_BUSY): busy with encryption. 0X2 (XTS_AES_DONE): encryption is completed, but the encrypted result is not accessible to SPI. 0X3 (XTS_AES_AVAILABLE) encrypted result is accessible and available to SPI.">,

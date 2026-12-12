@@ -204,14 +204,18 @@ func (r *RegisterIcsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIcsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIcsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIcsrType) HasBits(mask uint32) bool {
@@ -229,11 +233,6 @@ func (r *RegisterIcsrType) GetVectactive() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldVectactiveMask) >> RegisterIcsrFieldVectactiveShift)
 }
 
-// SetVectactive Contains the active exception number
-func (r *RegisterIcsrType) SetVectactive(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldVectactiveMask)|(uint32(value)<<RegisterIcsrFieldVectactiveShift))
-}
-
 const (
 	RegisterIcsrFieldRettobaseShift = 11
 	RegisterIcsrFieldRettobaseMask  = 0x800
@@ -242,15 +241,6 @@ const (
 // GetRettobase Indicates whether there are pre-empted active exceptions
 func (r *RegisterIcsrType) GetRettobase() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldRettobaseMask) != 0
-}
-
-// SetRettobase Indicates whether there are pre-empted active exceptions
-func (r *RegisterIcsrType) SetRettobase(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcsrFieldRettobaseMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldRettobaseMask)
-	}
 }
 
 const (
@@ -263,11 +253,6 @@ func (r *RegisterIcsrType) GetVectpending() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldVectpendingMask) >> RegisterIcsrFieldVectpendingShift)
 }
 
-// SetVectpending Indicates the exception number of the highest priority pending enabled exception
-func (r *RegisterIcsrType) SetVectpending(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldVectpendingMask)|(uint32(value)<<RegisterIcsrFieldVectpendingShift))
-}
-
 const (
 	RegisterIcsrFieldIsrpendingShift = 22
 	RegisterIcsrFieldIsrpendingMask  = 0x400000
@@ -276,15 +261,6 @@ const (
 // GetIsrpending Interrupt pending flag, excluding NMI and Faults
 func (r *RegisterIcsrType) GetIsrpending() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldIsrpendingMask) != 0
-}
-
-// SetIsrpending Interrupt pending flag, excluding NMI and Faults
-func (r *RegisterIcsrType) SetIsrpending(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcsrFieldIsrpendingMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldIsrpendingMask)
-	}
 }
 
 const (
@@ -297,32 +273,16 @@ func (r *RegisterIcsrType) GetIsrpreempt() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldIsrpreemptMask) != 0
 }
 
-// SetIsrpreempt Indicates whether a pending exception is handled on exit from debug state.
-func (r *RegisterIcsrType) SetIsrpreempt(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcsrFieldIsrpreemptMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldIsrpreemptMask)
-	}
-}
-
 const (
 	RegisterIcsrFieldPendstclrShift = 25
 	RegisterIcsrFieldPendstclrMask  = 0x2000000
 )
 
-// GetPendstclr SysTick exception clear-pending bit
-func (r *RegisterIcsrType) GetPendstclr() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldPendstclrMask) != 0
-}
-
-// SetPendstclr SysTick exception clear-pending bit
-func (r *RegisterIcsrType) SetPendstclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcsrFieldPendstclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldPendstclrMask)
-	}
+// ClearPendstclr SysTick exception clear-pending bit
+//
+// ClearPendstclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcsrType) ClearPendstclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcsrFieldPendstclrMask)
 }
 
 const (
@@ -336,12 +296,10 @@ func (r *RegisterIcsrType) GetPendstset() bool {
 }
 
 // SetPendstset SysTick exception set-pending bit
-func (r *RegisterIcsrType) SetPendstset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcsrFieldPendstsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldPendstsetMask)
-	}
+//
+// SetPendstset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcsrType) SetPendstset() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcsrFieldPendstsetMask)
 }
 
 const (
@@ -349,18 +307,11 @@ const (
 	RegisterIcsrFieldPendsvclrMask  = 0x8000000
 )
 
-// GetPendsvclr PendSV clear-pending bit (write-only)
-func (r *RegisterIcsrType) GetPendsvclr() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldPendsvclrMask) != 0
-}
-
-// SetPendsvclr PendSV clear-pending bit (write-only)
-func (r *RegisterIcsrType) SetPendsvclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcsrFieldPendsvclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldPendsvclrMask)
-	}
+// ClearPendsvclr PendSV clear-pending bit (write-only)
+//
+// ClearPendsvclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcsrType) ClearPendsvclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcsrFieldPendsvclrMask)
 }
 
 const (
@@ -374,12 +325,10 @@ func (r *RegisterIcsrType) GetPendsvset() bool {
 }
 
 // SetPendsvset PendSV set-pending bit
-func (r *RegisterIcsrType) SetPendsvset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcsrFieldPendsvsetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldPendsvsetMask)
-	}
+//
+// SetPendsvset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcsrType) SetPendsvset() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcsrFieldPendsvsetMask)
 }
 
 const (
@@ -387,18 +336,11 @@ const (
 	RegisterIcsrFieldPendnmiclrMask  = 0x40000000
 )
 
-// GetPendnmiclr Pend NMI clear bit (write-only)
-func (r *RegisterIcsrType) GetPendnmiclr() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcsrFieldPendnmiclrMask) != 0
-}
-
-// SetPendnmiclr Pend NMI clear bit (write-only)
-func (r *RegisterIcsrType) SetPendnmiclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcsrFieldPendnmiclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldPendnmiclrMask)
-	}
+// ClearPendnmiclr Pend NMI clear bit (write-only)
+//
+// ClearPendnmiclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcsrType) ClearPendnmiclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcsrFieldPendnmiclrMask)
 }
 
 const (
@@ -412,12 +354,10 @@ func (r *RegisterIcsrType) GetPendnmiset() bool {
 }
 
 // SetPendnmiset On writes, makes the NMI exception pending
-func (r *RegisterIcsrType) SetPendnmiset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcsrFieldPendnmisetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcsrFieldPendnmisetMask)
-	}
+//
+// SetPendnmiset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcsrType) SetPendnmiset() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcsrFieldPendnmisetMask)
 }
 
 // RegisterVtorType Indicates the offset of the vector table base address from memory address 0x00000000
@@ -1530,14 +1470,18 @@ func (r *RegisterCfsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCfsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCfsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCfsrType) HasBits(mask uint32) bool {
@@ -1555,9 +1499,11 @@ func (r *RegisterCfsrType) GetMemmanage() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldMemmanageMask) >> RegisterCfsrFieldMemmanageShift)
 }
 
-// SetMemmanage Provides information on MemManage exceptions
-func (r *RegisterCfsrType) SetMemmanage(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldMemmanageMask)|(uint32(value)<<RegisterCfsrFieldMemmanageShift))
+// ClearMemmanage Provides information on MemManage exceptions
+//
+// ClearMemmanage clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearMemmanage(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCfsrFieldMemmanageShift) & RegisterCfsrFieldMemmanageMask))
 }
 
 const (
@@ -1570,9 +1516,11 @@ func (r *RegisterCfsrType) GetBusfault() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldBusfaultMask) >> RegisterCfsrFieldBusfaultShift)
 }
 
-// SetBusfault Provides information on BusFault exceptions
-func (r *RegisterCfsrType) SetBusfault(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldBusfaultMask)|(uint32(value)<<RegisterCfsrFieldBusfaultShift))
+// ClearBusfault Provides information on BusFault exceptions
+//
+// ClearBusfault clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearBusfault(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCfsrFieldBusfaultShift) & RegisterCfsrFieldBusfaultMask))
 }
 
 const (
@@ -1585,9 +1533,11 @@ func (r *RegisterCfsrType) GetUsagefault() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterCfsrFieldUsagefaultMask) >> RegisterCfsrFieldUsagefaultShift)
 }
 
-// SetUsagefault Provides information on UsageFault exceptions
-func (r *RegisterCfsrType) SetUsagefault(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCfsrFieldUsagefaultMask)|(uint32(value)<<RegisterCfsrFieldUsagefaultShift))
+// ClearUsagefault Provides information on UsageFault exceptions
+//
+// ClearUsagefault clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCfsrType) ClearUsagefault(bits uint16) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCfsrFieldUsagefaultShift) & RegisterCfsrFieldUsagefaultMask))
 }
 
 // RegisterHfsrType Gives information about events that activate the HardFault handler
@@ -1601,14 +1551,18 @@ func (r *RegisterHfsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterHfsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterHfsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterHfsrType) HasBits(mask uint32) bool {
@@ -1626,13 +1580,11 @@ func (r *RegisterHfsrType) GetVecttbl() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterHfsrFieldVecttblMask) != 0
 }
 
-// SetVecttbl Indicates a HardFault on a vector table read during exception processing
-func (r *RegisterHfsrType) SetVecttbl(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHfsrFieldVecttblMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHfsrFieldVecttblMask)
-	}
+// ClearVecttbl Indicates a HardFault on a vector table read during exception processing
+//
+// ClearVecttbl clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHfsrType) ClearVecttbl() {
+	volatile.StoreUint32((*uint32)(r), RegisterHfsrFieldVecttblMask)
 }
 
 const (
@@ -1645,13 +1597,11 @@ func (r *RegisterHfsrType) GetForced() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterHfsrFieldForcedMask) != 0
 }
 
-// SetForced Indicates a forced HardFault, generated by escalation of a fault with configurable priority that cannot be handled, either because of priority or because it is disabled
-func (r *RegisterHfsrType) SetForced(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHfsrFieldForcedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHfsrFieldForcedMask)
-	}
+// ClearForced Indicates a forced HardFault, generated by escalation of a fault with configurable priority that cannot be handled, either because of priority or because it is disabled
+//
+// ClearForced clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHfsrType) ClearForced() {
+	volatile.StoreUint32((*uint32)(r), RegisterHfsrFieldForcedMask)
 }
 
 const (
@@ -1664,13 +1614,11 @@ func (r *RegisterHfsrType) GetDebugevt() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterHfsrFieldDebugevtMask) != 0
 }
 
-// SetDebugevt Reserved for Debug use. When writing to the register you must write 1 to this bit, otherwise behavior is unpredictable.
-func (r *RegisterHfsrType) SetDebugevt(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHfsrFieldDebugevtMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHfsrFieldDebugevtMask)
-	}
+// ClearDebugevt Reserved for Debug use. When writing to the register you must write 1 to this bit, otherwise behavior is unpredictable.
+//
+// ClearDebugevt clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHfsrType) ClearDebugevt() {
+	volatile.StoreUint32((*uint32)(r), RegisterHfsrFieldDebugevtMask)
 }
 
 // RegisterMmfarType Shows the address of the memory location that caused a Memory Protection Unit (MPU) fault

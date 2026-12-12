@@ -441,14 +441,18 @@ func (r *RegisterCtrl2Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrl2Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e007fff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrl2Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e007fff)&^mask)
 }
 
 func (r *RegisterCtrl2Type) HasBits(mask uint32) bool {
@@ -468,7 +472,7 @@ func (r *RegisterCtrl2Type) GetCssetuptime() uint8 {
 
 // SetCssetuptime (cycles-1) of PREP phase by SPI_CLK, which is the SPI_CS setup time. These bits are combined with SPI_MEM_CS_SETUP bit.
 func (r *RegisterCtrl2Type) SetCssetuptime(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrl2FieldCssetuptimeMask)|(uint32(value)<<RegisterCtrl2FieldCssetuptimeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e007fe0)|(uint32(value)<<RegisterCtrl2FieldCssetuptimeShift))
 }
 
 const (
@@ -483,7 +487,7 @@ func (r *RegisterCtrl2Type) GetCsholdtime() uint8 {
 
 // SetCsholdtime SPI Bus CS (SPI_CS) signal is delayed to inactive by SPI Bus clock (SPI_CLK), which is the SPI_CS hold time in non-ECC mode. These bits are combined with SPI_MEM_CS_HOLD bit.
 func (r *RegisterCtrl2Type) SetCsholdtime(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrl2FieldCsholdtimeMask)|(uint32(value)<<RegisterCtrl2FieldCsholdtimeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e007c1f)|(uint32(value)<<RegisterCtrl2FieldCsholdtimeShift))
 }
 
 const (
@@ -498,7 +502,7 @@ func (r *RegisterCtrl2Type) GetEcccsholdtime() uint8 {
 
 // SetEcccsholdtime SPI_MEM_CS_HOLD_TIME + SPI_MEM_ECC_CS_HOLD_TIME is the SPI_CS hold cycle in ECC mode when accessed flash.
 func (r *RegisterCtrl2Type) SetEcccsholdtime(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrl2FieldEcccsholdtimeMask)|(uint32(value)<<RegisterCtrl2FieldEcccsholdtimeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e0063ff)|(uint32(value)<<RegisterCtrl2FieldEcccsholdtimeShift))
 }
 
 const (
@@ -514,9 +518,9 @@ func (r *RegisterCtrl2Type) GetEccskippagecorner() bool {
 // SetEccskippagecorner 1: MSPI skips page corner when accesses flash. 0: Not skip page corner when accesses flash.
 func (r *RegisterCtrl2Type) SetEccskippagecorner(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrl2FieldEccskippagecornerMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e005fff)|RegisterCtrl2FieldEccskippagecornerMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrl2FieldEccskippagecornerMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e005fff)&^RegisterCtrl2FieldEccskippagecornerMask)
 	}
 }
 
@@ -533,9 +537,9 @@ func (r *RegisterCtrl2Type) GetEcc16to18byteen() bool {
 // SetEcc16to18byteen Set this bit to enable MSPI ECC 16 bytes data with 2 ECC bytes mode when accesses flash.
 func (r *RegisterCtrl2Type) SetEcc16to18byteen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrl2FieldEcc16to18byteenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e003fff)|RegisterCtrl2FieldEcc16to18byteenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrl2FieldEcc16to18byteenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e003fff)&^RegisterCtrl2FieldEcc16to18byteenMask)
 	}
 }
 
@@ -551,7 +555,7 @@ func (r *RegisterCtrl2Type) GetCsholddelay() uint8 {
 
 // SetCsholddelay These bits are used to set the minimum CS high time tSHSL between SPI burst transfer when accesses to flash. tSHSL is (SPI_MEM_CS_HOLD_DELAY[5:0] + 1) MSPI core clock cycles.
 func (r *RegisterCtrl2Type) SetCsholddelay(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrl2FieldCsholddelayMask)|(uint32(value)<<RegisterCtrl2FieldCsholddelayShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fff)|(uint32(value)<<RegisterCtrl2FieldCsholddelayShift))
 }
 
 const (
@@ -565,12 +569,10 @@ func (r *RegisterCtrl2Type) GetSyncreset() bool {
 }
 
 // SetSyncreset The FSM will be reset.
-func (r *RegisterCtrl2Type) SetSyncreset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrl2FieldSyncresetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrl2FieldSyncresetMask)
-	}
+//
+// SetSyncreset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrl2Type) SetSyncreset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7e007fff)|RegisterCtrl2FieldSyncresetMask)
 }
 
 // RegisterClockType SPI_CLK clock division register when SPI0 accesses to flash.
@@ -3308,14 +3310,18 @@ func (r *RegisterEccerraddrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEccerraddrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEccerraddrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterEccerraddrType) HasBits(mask uint32) bool {
@@ -3333,6 +3339,13 @@ func (r *RegisterEccerraddrType) GetEccerraddr() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterEccerraddrFieldEccerraddrMask) >> RegisterEccerraddrFieldEccerraddrShift)
 }
 
+// ClearEccerraddr These bits show the first MSPI ECC error address when SPI_FMEM_ECC_ERR_INT_EN/SPI_SMEM_ECC_ERR_INT_EN is set and accessed to flash/Ext_RAM, including ECC byte error and data error. It is cleared by when SPI_MEM_ECC_ERR_INT_CLR bit is set.
+//
+// ClearEccerraddr clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterEccerraddrType) ClearEccerraddr(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterEccerraddrFieldEccerraddrShift) & RegisterEccerraddrFieldEccerraddrMask))
+}
+
 // RegisterEccerrbitType MSPI ECC error bits register
 type RegisterEccerrbitType uint32
 
@@ -3344,14 +3357,18 @@ func (r *RegisterEccerrbitType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterEccerrbitType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterEccerrbitType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterEccerrbitType) HasBits(mask uint32) bool {
@@ -3369,6 +3386,13 @@ func (r *RegisterEccerrbitType) GetEccdataerrbit() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEccerrbitFieldEccdataerrbitMask) >> RegisterEccerrbitFieldEccdataerrbitShift)
 }
 
+// ClearEccdataerrbit It records the first ECC data error bit number when SPI_FMEM_ECC_ERR_INT_EN/SPI_SMEM_ECC_ERR_INT_EN is set and accessed to flash/Ext_RAM. The value ranges from 0~127, corresponding to the bit number in 16 data bytes. It is cleared by SPI_MEM_ECC_ERR_INT_CLR bit.
+//
+// ClearEccdataerrbit clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterEccerrbitType) ClearEccdataerrbit(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterEccerrbitFieldEccdataerrbitShift) & RegisterEccerrbitFieldEccdataerrbitMask))
+}
+
 const (
 	RegisterEccerrbitFieldEccchkerrbitShift = 13
 	RegisterEccerrbitFieldEccchkerrbitMask  = 0xe000
@@ -3379,6 +3403,13 @@ func (r *RegisterEccerrbitType) GetEccchkerrbit() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEccerrbitFieldEccchkerrbitMask) >> RegisterEccerrbitFieldEccchkerrbitShift)
 }
 
+// ClearEccchkerrbit When SPI_MEM_ECC_BYTE_ERR is set, these bits show the error bit number of ECC byte.
+//
+// ClearEccchkerrbit clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterEccerrbitType) ClearEccchkerrbit(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterEccerrbitFieldEccchkerrbitShift) & RegisterEccerrbitFieldEccchkerrbitMask))
+}
+
 const (
 	RegisterEccerrbitFieldEccbyteerrShift = 16
 	RegisterEccerrbitFieldEccbyteerrMask  = 0x10000
@@ -3387,6 +3418,13 @@ const (
 // GetEccbyteerr It records the first ECC byte error when SPI_FMEM_ECC_ERR_INT_EN/SPI_SMEM_ECC_ERR_INT_EN is set and accessed to flash/Ext_RAM. It is cleared by SPI_MEM_ECC_ERR_INT_CLR bit.
 func (r *RegisterEccerrbitType) GetEccbyteerr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterEccerrbitFieldEccbyteerrMask) != 0
+}
+
+// ClearEccbyteerr It records the first ECC byte error when SPI_FMEM_ECC_ERR_INT_EN/SPI_SMEM_ECC_ERR_INT_EN is set and accessed to flash/Ext_RAM. It is cleared by SPI_MEM_ECC_ERR_INT_CLR bit.
+//
+// ClearEccbyteerr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterEccerrbitType) ClearEccbyteerr() {
+	volatile.StoreUint32((*uint32)(r), RegisterEccerrbitFieldEccbyteerrMask)
 }
 
 const (
@@ -4461,14 +4499,18 @@ func (r *RegisterIntclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntclrType) HasBits(mask uint32) bool {
@@ -4481,13 +4523,11 @@ const (
 	RegisterIntclrFieldTotaltransendintclrMask  = 0x4
 )
 
-// SetTotaltransendintclr The clear bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt.
-func (r *RegisterIntclrType) SetTotaltransendintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTotaltransendintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTotaltransendintclrMask)
-	}
+// ClearTotaltransendintclr The clear bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt.
+//
+// ClearTotaltransendintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTotaltransendintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTotaltransendintclrMask)
 }
 
 const (
@@ -4495,13 +4535,11 @@ const (
 	RegisterIntclrFieldEccerrintclrMask  = 0x10
 )
 
-// SetEccerrintclr The clear bit for SPI_MEM_ECC_ERR_INT interrupt. SPI_MEM_ECC_ERR_ADDR and SPI_MEM_ECC_ERR_CNT will be cleared by the pulse of this bit.
-func (r *RegisterIntclrType) SetEccerrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldEccerrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldEccerrintclrMask)
-	}
+// ClearEccerrintclr The clear bit for SPI_MEM_ECC_ERR_INT interrupt. SPI_MEM_ECC_ERR_ADDR and SPI_MEM_ECC_ERR_CNT will be cleared by the pulse of this bit.
+//
+// ClearEccerrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearEccerrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldEccerrintclrMask)
 }
 
 // RegisterIntrawType SPI1 interrupt raw register
@@ -4515,14 +4553,18 @@ func (r *RegisterIntrawType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrawType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrawType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrawType) HasBits(mask uint32) bool {
@@ -4540,13 +4582,11 @@ func (r *RegisterIntrawType) GetTotaltransendintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTotaltransendintrawMask) != 0
 }
 
-// SetTotaltransendintraw The raw bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt. 1: Triggered when SPI1 transfer is done and flash is already idle. When WRSR/PP/SE/BE/CE is sent and PES/PER command is sent, this bit is set when WRSR/PP/SE/BE/CE is success. 0: Others.
-func (r *RegisterIntrawType) SetTotaltransendintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTotaltransendintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTotaltransendintrawMask)
-	}
+// ClearTotaltransendintraw The raw bit for SPI_MEM_TOTAL_TRANS_END_INT interrupt. 1: Triggered when SPI1 transfer is done and flash is already idle. When WRSR/PP/SE/BE/CE is sent and PES/PER command is sent, this bit is set when WRSR/PP/SE/BE/CE is success. 0: Others.
+//
+// ClearTotaltransendintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTotaltransendintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTotaltransendintrawMask)
 }
 
 const (
@@ -4559,13 +4599,11 @@ func (r *RegisterIntrawType) GetEccerrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldEccerrintrawMask) != 0
 }
 
-// SetEccerrintraw The raw bit for SPI_MEM_ECC_ERR_INT interrupt. When APB_CTRL_FECC_ERR_INT_EN is set and APB_CTRL_SECC_ERR_INT_EN is cleared, this bit is triggered when the error times of SPI0/1 ECC read flash are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN is cleared and APB_CTRL_SECC_ERR_INT_EN is set, this bit is triggered when the error times of SPI0/1 ECC read external RAM are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN and APB_CTRL_SECC_ERR_INT_EN are set, this bit is triggered when the total error times of SPI0/1 ECC read external RAM and flash are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN and APB_CTRL_SECC_ERR_INT_EN are cleared, this bit will not be triggered.
-func (r *RegisterIntrawType) SetEccerrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldEccerrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldEccerrintrawMask)
-	}
+// ClearEccerrintraw The raw bit for SPI_MEM_ECC_ERR_INT interrupt. When APB_CTRL_FECC_ERR_INT_EN is set and APB_CTRL_SECC_ERR_INT_EN is cleared, this bit is triggered when the error times of SPI0/1 ECC read flash are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN is cleared and APB_CTRL_SECC_ERR_INT_EN is set, this bit is triggered when the error times of SPI0/1 ECC read external RAM are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN and APB_CTRL_SECC_ERR_INT_EN are set, this bit is triggered when the total error times of SPI0/1 ECC read external RAM and flash are equal or bigger than APB_CTRL_ECC_ERR_INT_NUM. When APB_CTRL_FECC_ERR_INT_EN and APB_CTRL_SECC_ERR_INT_EN are cleared, this bit will not be triggered.
+//
+// ClearEccerrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearEccerrintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldEccerrintrawMask)
 }
 
 // RegisterIntstType SPI1 interrupt status register

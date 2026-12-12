@@ -50,14 +50,18 @@ func (r *RegisterIntrawType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrawType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrawType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrawType) HasBits(mask uint32) bool {
@@ -75,6 +79,13 @@ func (r *RegisterIntrawType) GetRxdoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRxdoneintrawMask) != 0
 }
 
+// ClearRxdoneintraw The raw interrupt status bit for the i2s_rx_done_int interrupt
+//
+// ClearRxdoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearRxdoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldRxdoneintrawMask)
+}
+
 const (
 	RegisterIntrawFieldTxdoneintrawShift = 1
 	RegisterIntrawFieldTxdoneintrawMask  = 0x2
@@ -83,6 +94,13 @@ const (
 // GetTxdoneintraw The raw interrupt status bit for the i2s_tx_done_int interrupt
 func (r *RegisterIntrawType) GetTxdoneintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTxdoneintrawMask) != 0
+}
+
+// ClearTxdoneintraw The raw interrupt status bit for the i2s_tx_done_int interrupt
+//
+// ClearTxdoneintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTxdoneintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTxdoneintrawMask)
 }
 
 const (
@@ -95,6 +113,13 @@ func (r *RegisterIntrawType) GetRxhungintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRxhungintrawMask) != 0
 }
 
+// ClearRxhungintraw The raw interrupt status bit for the i2s_rx_hung_int interrupt
+//
+// ClearRxhungintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearRxhungintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldRxhungintrawMask)
+}
+
 const (
 	RegisterIntrawFieldTxhungintrawShift = 3
 	RegisterIntrawFieldTxhungintrawMask  = 0x8
@@ -103,6 +128,13 @@ const (
 // GetTxhungintraw The raw interrupt status bit for the i2s_tx_hung_int interrupt
 func (r *RegisterIntrawType) GetTxhungintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTxhungintrawMask) != 0
+}
+
+// ClearTxhungintraw The raw interrupt status bit for the i2s_tx_hung_int interrupt
+//
+// ClearTxhungintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTxhungintraw() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrawFieldTxhungintrawMask)
 }
 
 // RegisterIntstType I2S interrupt status register.
@@ -284,14 +316,18 @@ func (r *RegisterIntclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntclrType) HasBits(mask uint32) bool {
@@ -304,13 +340,11 @@ const (
 	RegisterIntclrFieldRxdoneintclrMask  = 0x1
 )
 
-// SetRxdoneintclr Set this bit to clear the i2s_rx_done_int interrupt
-func (r *RegisterIntclrType) SetRxdoneintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldRxdoneintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldRxdoneintclrMask)
-	}
+// ClearRxdoneintclr Set this bit to clear the i2s_rx_done_int interrupt
+//
+// ClearRxdoneintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearRxdoneintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldRxdoneintclrMask)
 }
 
 const (
@@ -318,13 +352,11 @@ const (
 	RegisterIntclrFieldTxdoneintclrMask  = 0x2
 )
 
-// SetTxdoneintclr Set this bit to clear the i2s_tx_done_int interrupt
-func (r *RegisterIntclrType) SetTxdoneintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTxdoneintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTxdoneintclrMask)
-	}
+// ClearTxdoneintclr Set this bit to clear the i2s_tx_done_int interrupt
+//
+// ClearTxdoneintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTxdoneintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTxdoneintclrMask)
 }
 
 const (
@@ -332,13 +364,11 @@ const (
 	RegisterIntclrFieldRxhungintclrMask  = 0x4
 )
 
-// SetRxhungintclr Set this bit to clear the i2s_rx_hung_int interrupt
-func (r *RegisterIntclrType) SetRxhungintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldRxhungintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldRxhungintclrMask)
-	}
+// ClearRxhungintclr Set this bit to clear the i2s_rx_hung_int interrupt
+//
+// ClearRxhungintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearRxhungintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldRxhungintclrMask)
 }
 
 const (
@@ -346,13 +376,11 @@ const (
 	RegisterIntclrFieldTxhungintclrMask  = 0x8
 )
 
-// SetTxhungintclr Set this bit to clear the i2s_tx_hung_int interrupt
-func (r *RegisterIntclrType) SetTxhungintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTxhungintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTxhungintclrMask)
-	}
+// ClearTxhungintclr Set this bit to clear the i2s_tx_hung_int interrupt
+//
+// ClearTxhungintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTxhungintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTxhungintclrMask)
 }
 
 // RegisterRxconfType I2S RX configure register
@@ -366,14 +394,18 @@ func (r *RegisterRxconfType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterRxconfType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffeac)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterRxconfType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffeac)&^mask)
 }
 
 func (r *RegisterRxconfType) HasBits(mask uint32) bool {
@@ -387,12 +419,10 @@ const (
 )
 
 // SetRxreset Set this bit to reset receiver
-func (r *RegisterRxconfType) SetRxreset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxresetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxresetMask)
-	}
+//
+// SetRxreset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRxconfType) SetRxreset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffeac)|RegisterRxconfFieldRxresetMask)
 }
 
 const (
@@ -401,12 +431,10 @@ const (
 )
 
 // SetRxfiforeset Set this bit to reset Rx AFIFO
-func (r *RegisterRxconfType) SetRxfiforeset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxfiforesetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxfiforesetMask)
-	}
+//
+// SetRxfiforeset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRxconfType) SetRxfiforeset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffeac)|RegisterRxconfFieldRxfiforesetMask)
 }
 
 const (
@@ -422,9 +450,9 @@ func (r *RegisterRxconfType) GetRxstart() bool {
 // SetRxstart Set this bit to start receiving data
 func (r *RegisterRxconfType) SetRxstart(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxstartMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffea8)|RegisterRxconfFieldRxstartMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxstartMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffea8)&^RegisterRxconfFieldRxstartMask)
 	}
 }
 
@@ -441,9 +469,9 @@ func (r *RegisterRxconfType) GetRxslavemod() bool {
 // SetRxslavemod Set this bit to enable slave receiver mode
 func (r *RegisterRxconfType) SetRxslavemod(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxslavemodMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffea4)|RegisterRxconfFieldRxslavemodMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxslavemodMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffea4)&^RegisterRxconfFieldRxslavemodMask)
 	}
 }
 
@@ -460,9 +488,9 @@ func (r *RegisterRxconfType) GetRxmono() bool {
 // SetRxmono Set this bit to enable receiver in mono mode
 func (r *RegisterRxconfType) SetRxmono(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxmonoMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffe8c)|RegisterRxconfFieldRxmonoMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxmonoMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffe8c)&^RegisterRxconfFieldRxmonoMask)
 	}
 }
 
@@ -479,9 +507,9 @@ func (r *RegisterRxconfType) GetRxbigendian() bool {
 // SetRxbigendian I2S Rx byte endian, 1: low addr value to high addr. 0: low addr with low addr value.
 func (r *RegisterRxconfType) SetRxbigendian(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxbigendianMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffe2c)|RegisterRxconfFieldRxbigendianMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxbigendianMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffe2c)&^RegisterRxconfFieldRxbigendianMask)
 	}
 }
 
@@ -496,12 +524,10 @@ func (r *RegisterRxconfType) GetRxupdate() bool {
 }
 
 // SetRxupdate Set 1 to update I2S RX registers from APB clock domain to I2S RX clock domain. This bit will be cleared by hardware after update register done.
-func (r *RegisterRxconfType) SetRxupdate(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxupdateMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxupdateMask)
-	}
+//
+// SetRxupdate sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterRxconfType) SetRxupdate() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffeac)|RegisterRxconfFieldRxupdateMask)
 }
 
 const (
@@ -517,9 +543,9 @@ func (r *RegisterRxconfType) GetRxmonofstvld() bool {
 // SetRxmonofstvld 1: The first channel data value is valid in I2S RX mono mode. 0: The second channel data value is valid in I2S RX mono mode.
 func (r *RegisterRxconfType) SetRxmonofstvld(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxmonofstvldMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffcac)|RegisterRxconfFieldRxmonofstvldMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxmonofstvldMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ffcac)&^RegisterRxconfFieldRxmonofstvldMask)
 	}
 }
 
@@ -535,7 +561,7 @@ func (r *RegisterRxconfType) GetRxpcmconf() uint8 {
 
 // SetRxpcmconf I2S RX compress/decompress configuration bit. & 0 (atol): A-Law decompress, 1 (ltoa) : A-Law compress, 2 (utol) : u-Law decompress, 3 (ltou) : u-Law compress. &
 func (r *RegisterRxconfType) SetRxpcmconf(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxpcmconfMask)|(uint32(value)<<RegisterRxconfFieldRxpcmconfShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1ff2ac)|(uint32(value)<<RegisterRxconfFieldRxpcmconfShift))
 }
 
 const (
@@ -551,9 +577,9 @@ func (r *RegisterRxconfType) GetRxpcmbypass() bool {
 // SetRxpcmbypass Set this bit to bypass Compress/Decompress module for received data.
 func (r *RegisterRxconfType) SetRxpcmbypass(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxpcmbypassMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1feeac)|RegisterRxconfFieldRxpcmbypassMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxpcmbypassMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1feeac)&^RegisterRxconfFieldRxpcmbypassMask)
 	}
 }
 
@@ -569,7 +595,7 @@ func (r *RegisterRxconfType) GetRxstopmode() uint8 {
 
 // SetRxstopmode 0 : I2S Rx only stop when reg_rx_start is cleared. 1: Stop when reg_rx_start is 0 or in_suc_eof is 1. 2: Stop I2S RX when reg_rx_start is 0 or RX FIFO is full.
 func (r *RegisterRxconfType) SetRxstopmode(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxstopmodeMask)|(uint32(value)<<RegisterRxconfFieldRxstopmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1f9eac)|(uint32(value)<<RegisterRxconfFieldRxstopmodeShift))
 }
 
 const (
@@ -585,9 +611,9 @@ func (r *RegisterRxconfType) GetRxleftalign() bool {
 // SetRxleftalign 1: I2S RX left alignment mode. 0: I2S RX right alignment mode.
 func (r *RegisterRxconfType) SetRxleftalign(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxleftalignMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1f7eac)|RegisterRxconfFieldRxleftalignMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxleftalignMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1f7eac)&^RegisterRxconfFieldRxleftalignMask)
 	}
 }
 
@@ -604,9 +630,9 @@ func (r *RegisterRxconfType) GetRx24fillen() bool {
 // SetRx24fillen 1: store 24 channel bits to 32 bits. 0:store 24 channel bits to 24 bits.
 func (r *RegisterRxconfType) SetRx24fillen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRx24fillenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1efeac)|RegisterRxconfFieldRx24fillenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRx24fillenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1efeac)&^RegisterRxconfFieldRx24fillenMask)
 	}
 }
 
@@ -623,9 +649,9 @@ func (r *RegisterRxconfType) GetRxwsidlepol() bool {
 // SetRxwsidlepol 0: WS should be 0 when receiving left channel data, and WS is 1in right channel. 1: WS should be 1 when receiving left channel data, and WS is 0in right channel.
 func (r *RegisterRxconfType) SetRxwsidlepol(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxwsidlepolMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1dfeac)|RegisterRxconfFieldRxwsidlepolMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxwsidlepolMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1dfeac)&^RegisterRxconfFieldRxwsidlepolMask)
 	}
 }
 
@@ -642,9 +668,9 @@ func (r *RegisterRxconfType) GetRxbitorder() bool {
 // SetRxbitorder I2S Rx bit endian. 1:small endian, the LSB is received first. 0:big endian, the MSB is received first.
 func (r *RegisterRxconfType) SetRxbitorder(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxbitorderMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1bfeac)|RegisterRxconfFieldRxbitorderMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxbitorderMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1bfeac)&^RegisterRxconfFieldRxbitorderMask)
 	}
 }
 
@@ -661,9 +687,9 @@ func (r *RegisterRxconfType) GetRxtdmen() bool {
 // SetRxtdmen 1: Enable I2S TDM Rx mode . 0: Disable.
 func (r *RegisterRxconfType) SetRxtdmen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxtdmenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17feac)|RegisterRxconfFieldRxtdmenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxtdmenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x17feac)&^RegisterRxconfFieldRxtdmenMask)
 	}
 }
 
@@ -680,9 +706,9 @@ func (r *RegisterRxconfType) GetRxpdmen() bool {
 // SetRxpdmen 1: Enable I2S PDM Rx mode . 0: Disable.
 func (r *RegisterRxconfType) SetRxpdmen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRxconfFieldRxpdmenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffeac)|RegisterRxconfFieldRxpdmenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRxconfFieldRxpdmenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffeac)&^RegisterRxconfFieldRxpdmenMask)
 	}
 }
 
@@ -697,14 +723,18 @@ func (r *RegisterTxconfType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTxconfType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbeec)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTxconfType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbeec)&^mask)
 }
 
 func (r *RegisterTxconfType) HasBits(mask uint32) bool {
@@ -718,12 +748,10 @@ const (
 )
 
 // SetTxreset Set this bit to reset transmitter
-func (r *RegisterTxconfType) SetTxreset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxresetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxresetMask)
-	}
+//
+// SetTxreset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterTxconfType) SetTxreset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbeec)|RegisterTxconfFieldTxresetMask)
 }
 
 const (
@@ -732,12 +760,10 @@ const (
 )
 
 // SetTxfiforeset Set this bit to reset Tx AFIFO
-func (r *RegisterTxconfType) SetTxfiforeset(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxfiforesetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxfiforesetMask)
-	}
+//
+// SetTxfiforeset sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterTxconfType) SetTxfiforeset() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbeec)|RegisterTxconfFieldTxfiforesetMask)
 }
 
 const (
@@ -753,9 +779,9 @@ func (r *RegisterTxconfType) GetTxstart() bool {
 // SetTxstart Set this bit to start transmitting data
 func (r *RegisterTxconfType) SetTxstart(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxstartMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbee8)|RegisterTxconfFieldTxstartMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxstartMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbee8)&^RegisterTxconfFieldTxstartMask)
 	}
 }
 
@@ -772,9 +798,9 @@ func (r *RegisterTxconfType) GetTxslavemod() bool {
 // SetTxslavemod Set this bit to enable slave transmitter mode
 func (r *RegisterTxconfType) SetTxslavemod(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxslavemodMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbee4)|RegisterTxconfFieldTxslavemodMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxslavemodMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbee4)&^RegisterTxconfFieldTxslavemodMask)
 	}
 }
 
@@ -791,9 +817,9 @@ func (r *RegisterTxconfType) GetTxmono() bool {
 // SetTxmono Set this bit to enable transmitter in mono mode
 func (r *RegisterTxconfType) SetTxmono(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxmonoMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbecc)|RegisterTxconfFieldTxmonoMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxmonoMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbecc)&^RegisterTxconfFieldTxmonoMask)
 	}
 }
 
@@ -810,9 +836,9 @@ func (r *RegisterTxconfType) GetTxchanequal() bool {
 // SetTxchanequal 1: The value of Left channel data is equal to the value of right channel data in I2S TX mono mode or TDM channel select mode. 0: The invalid channel data is reg_i2s_single_data in I2S TX mono mode or TDM channel select mode.
 func (r *RegisterTxconfType) SetTxchanequal(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxchanequalMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbeac)|RegisterTxconfFieldTxchanequalMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxchanequalMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbeac)&^RegisterTxconfFieldTxchanequalMask)
 	}
 }
 
@@ -829,9 +855,9 @@ func (r *RegisterTxconfType) GetTxbigendian() bool {
 // SetTxbigendian I2S Tx byte endian, 1: low addr value to high addr. 0: low addr with low addr value.
 func (r *RegisterTxconfType) SetTxbigendian(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxbigendianMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbe6c)|RegisterTxconfFieldTxbigendianMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxbigendianMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbe6c)&^RegisterTxconfFieldTxbigendianMask)
 	}
 }
 
@@ -846,12 +872,10 @@ func (r *RegisterTxconfType) GetTxupdate() bool {
 }
 
 // SetTxupdate Set 1 to update I2S TX registers from APB clock domain to I2S TX clock domain. This bit will be cleared by hardware after update register done.
-func (r *RegisterTxconfType) SetTxupdate(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxupdateMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxupdateMask)
-	}
+//
+// SetTxupdate sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterTxconfType) SetTxupdate() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbeec)|RegisterTxconfFieldTxupdateMask)
 }
 
 const (
@@ -867,9 +891,9 @@ func (r *RegisterTxconfType) GetTxmonofstvld() bool {
 // SetTxmonofstvld 1: The first channel data value is valid in I2S TX mono mode. 0: The second channel data value is valid in I2S TX mono mode.
 func (r *RegisterTxconfType) SetTxmonofstvld(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxmonofstvldMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbcec)|RegisterTxconfFieldTxmonofstvldMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxmonofstvldMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fbcec)&^RegisterTxconfFieldTxmonofstvldMask)
 	}
 }
 
@@ -885,7 +909,7 @@ func (r *RegisterTxconfType) GetTxpcmconf() uint8 {
 
 // SetTxpcmconf I2S TX compress/decompress configuration bit. & 0 (atol): A-Law decompress, 1 (ltoa) : A-Law compress, 2 (utol) : u-Law decompress, 3 (ltou) : u-Law compress. &
 func (r *RegisterTxconfType) SetTxpcmconf(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxpcmconfMask)|(uint32(value)<<RegisterTxconfFieldTxpcmconfShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1fb2ec)|(uint32(value)<<RegisterTxconfFieldTxpcmconfShift))
 }
 
 const (
@@ -901,9 +925,9 @@ func (r *RegisterTxconfType) GetTxpcmbypass() bool {
 // SetTxpcmbypass Set this bit to bypass Compress/Decompress module for transmitted data.
 func (r *RegisterTxconfType) SetTxpcmbypass(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxpcmbypassMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1faeec)|RegisterTxconfFieldTxpcmbypassMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxpcmbypassMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1faeec)&^RegisterTxconfFieldTxpcmbypassMask)
 	}
 }
 
@@ -920,9 +944,9 @@ func (r *RegisterTxconfType) GetTxstopen() bool {
 // SetTxstopen Set this bit to stop disable output BCK signal and WS signal when tx FIFO is emtpy
 func (r *RegisterTxconfType) SetTxstopen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxstopenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1f9eec)|RegisterTxconfFieldTxstopenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxstopenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1f9eec)&^RegisterTxconfFieldTxstopenMask)
 	}
 }
 
@@ -939,9 +963,9 @@ func (r *RegisterTxconfType) GetTxleftalign() bool {
 // SetTxleftalign 1: I2S TX left alignment mode. 0: I2S TX right alignment mode.
 func (r *RegisterTxconfType) SetTxleftalign(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxleftalignMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1f3eec)|RegisterTxconfFieldTxleftalignMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxleftalignMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1f3eec)&^RegisterTxconfFieldTxleftalignMask)
 	}
 }
 
@@ -958,9 +982,9 @@ func (r *RegisterTxconfType) GetTx24fillen() bool {
 // SetTx24fillen 1: Sent 32 bits in 24 channel bits mode. 0: Sent 24 bits in 24 channel bits mode
 func (r *RegisterTxconfType) SetTx24fillen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTx24fillenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1ebeec)|RegisterTxconfFieldTx24fillenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTx24fillenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1ebeec)&^RegisterTxconfFieldTx24fillenMask)
 	}
 }
 
@@ -977,9 +1001,9 @@ func (r *RegisterTxconfType) GetTxwsidlepol() bool {
 // SetTxwsidlepol 0: WS should be 0 when sending left channel data, and WS is 1in right channel. 1: WS should be 1 when sending left channel data, and WS is 0in right channel.
 func (r *RegisterTxconfType) SetTxwsidlepol(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxwsidlepolMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1dbeec)|RegisterTxconfFieldTxwsidlepolMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxwsidlepolMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1dbeec)&^RegisterTxconfFieldTxwsidlepolMask)
 	}
 }
 
@@ -996,9 +1020,9 @@ func (r *RegisterTxconfType) GetTxbitorder() bool {
 // SetTxbitorder I2S Tx bit endian. 1:small endian, the LSB is sent first. 0:big endian, the MSB is sent first.
 func (r *RegisterTxconfType) SetTxbitorder(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxbitorderMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1bbeec)|RegisterTxconfFieldTxbitorderMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxbitorderMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf1bbeec)&^RegisterTxconfFieldTxbitorderMask)
 	}
 }
 
@@ -1015,9 +1039,9 @@ func (r *RegisterTxconfType) GetTxtdmen() bool {
 // SetTxtdmen 1: Enable I2S TDM Tx mode . 0: Disable.
 func (r *RegisterTxconfType) SetTxtdmen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxtdmenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf17beec)|RegisterTxconfFieldTxtdmenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxtdmenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf17beec)&^RegisterTxconfFieldTxtdmenMask)
 	}
 }
 
@@ -1034,9 +1058,9 @@ func (r *RegisterTxconfType) GetTxpdmen() bool {
 // SetTxpdmen 1: Enable I2S PDM Tx mode . 0: Disable.
 func (r *RegisterTxconfType) SetTxpdmen(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldTxpdmenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf0fbeec)|RegisterTxconfFieldTxpdmenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxpdmenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf0fbeec)&^RegisterTxconfFieldTxpdmenMask)
 	}
 }
 
@@ -1052,7 +1076,7 @@ func (r *RegisterTxconfType) GetTxchanmod() uint8 {
 
 // SetTxchanmod I2S transmitter channel mode configuration bits.
 func (r *RegisterTxconfType) SetTxchanmod(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldTxchanmodMask)|(uint32(value)<<RegisterTxconfFieldTxchanmodShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x81fbeec)|(uint32(value)<<RegisterTxconfFieldTxchanmodShift))
 }
 
 const (
@@ -1068,9 +1092,9 @@ func (r *RegisterTxconfType) GetSigloopback() bool {
 // SetSigloopback Enable signal loop back mode with transmitter module and receiver module sharing the same WS and BCK signals.
 func (r *RegisterTxconfType) SetSigloopback(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTxconfFieldSigloopbackMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x71fbeec)|RegisterTxconfFieldSigloopbackMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTxconfFieldSigloopbackMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x71fbeec)&^RegisterTxconfFieldSigloopbackMask)
 	}
 }
 

@@ -26,7 +26,7 @@ def XOSCPeripheral : PeripheralType<"XOSC", "Controls the crystal oscillator"> {
         Enum<"40_100MHZ", 3>,
       ]>,
       Field<"ENABLED", 12, 1, Read, "Oscillator is enabled but not necessarily running and stable, resets to 0">,
-      Field<"BADWRITE", 24, 1, ReadWrite, "An invalid value has been written to CTRL_ENABLE or CTRL_FREQ_RANGE or DORMANT">,
+      Field<"BADWRITE", 24, 1, ReadWriteOneToClear, "An invalid value has been written to CTRL_ENABLE or CTRL_FREQ_RANGE or DORMANT">,
       Field<"STABLE", 31, 1, Read, "Oscillator is running and stable">,
     ], "Crystal Oscillator Status">,
     Register<"DORMANT", 0x8, 32, [

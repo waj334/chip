@@ -1711,14 +1711,18 @@ func (r *RegisterIcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIcrType) HasBits(mask uint32) bool {
@@ -1731,18 +1735,11 @@ const (
 	RegisterIcrFieldCcrcfailcMask  = 0x1
 )
 
-// GetCcrcfailc CCRCFAIL flag clear bit Set by software to clear the CCRCFAIL flag.
-func (r *RegisterIcrType) GetCcrcfailc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCcrcfailcMask) != 0
-}
-
-// SetCcrcfailc CCRCFAIL flag clear bit Set by software to clear the CCRCFAIL flag.
-func (r *RegisterIcrType) SetCcrcfailc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCcrcfailcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCcrcfailcMask)
-	}
+// ClearCcrcfailc CCRCFAIL flag clear bit Set by software to clear the CCRCFAIL flag.
+//
+// ClearCcrcfailc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCcrcfailc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCcrcfailcMask)
 }
 
 const (
@@ -1750,18 +1747,11 @@ const (
 	RegisterIcrFieldDcrcfailcMask  = 0x2
 )
 
-// GetDcrcfailc DCRCFAIL flag clear bit Set by software to clear the DCRCFAIL flag.
-func (r *RegisterIcrType) GetDcrcfailc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldDcrcfailcMask) != 0
-}
-
-// SetDcrcfailc DCRCFAIL flag clear bit Set by software to clear the DCRCFAIL flag.
-func (r *RegisterIcrType) SetDcrcfailc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldDcrcfailcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldDcrcfailcMask)
-	}
+// ClearDcrcfailc DCRCFAIL flag clear bit Set by software to clear the DCRCFAIL flag.
+//
+// ClearDcrcfailc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearDcrcfailc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldDcrcfailcMask)
 }
 
 const (
@@ -1769,18 +1759,11 @@ const (
 	RegisterIcrFieldCtimeoutcMask  = 0x4
 )
 
-// GetCtimeoutc CTIMEOUT flag clear bit Set by software to clear the CTIMEOUT flag.
-func (r *RegisterIcrType) GetCtimeoutc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCtimeoutcMask) != 0
-}
-
-// SetCtimeoutc CTIMEOUT flag clear bit Set by software to clear the CTIMEOUT flag.
-func (r *RegisterIcrType) SetCtimeoutc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCtimeoutcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCtimeoutcMask)
-	}
+// ClearCtimeoutc CTIMEOUT flag clear bit Set by software to clear the CTIMEOUT flag.
+//
+// ClearCtimeoutc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCtimeoutc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCtimeoutcMask)
 }
 
 const (
@@ -1788,18 +1771,11 @@ const (
 	RegisterIcrFieldDtimeoutcMask  = 0x8
 )
 
-// GetDtimeoutc DTIMEOUT flag clear bit Set by software to clear the DTIMEOUT flag.
-func (r *RegisterIcrType) GetDtimeoutc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldDtimeoutcMask) != 0
-}
-
-// SetDtimeoutc DTIMEOUT flag clear bit Set by software to clear the DTIMEOUT flag.
-func (r *RegisterIcrType) SetDtimeoutc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldDtimeoutcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldDtimeoutcMask)
-	}
+// ClearDtimeoutc DTIMEOUT flag clear bit Set by software to clear the DTIMEOUT flag.
+//
+// ClearDtimeoutc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearDtimeoutc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldDtimeoutcMask)
 }
 
 const (
@@ -1807,18 +1783,11 @@ const (
 	RegisterIcrFieldTxunderrcMask  = 0x10
 )
 
-// GetTxunderrc TXUNDERR flag clear bit Set by software to clear TXUNDERR flag.
-func (r *RegisterIcrType) GetTxunderrc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldTxunderrcMask) != 0
-}
-
-// SetTxunderrc TXUNDERR flag clear bit Set by software to clear TXUNDERR flag.
-func (r *RegisterIcrType) SetTxunderrc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldTxunderrcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldTxunderrcMask)
-	}
+// ClearTxunderrc TXUNDERR flag clear bit Set by software to clear TXUNDERR flag.
+//
+// ClearTxunderrc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearTxunderrc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldTxunderrcMask)
 }
 
 const (
@@ -1826,18 +1795,11 @@ const (
 	RegisterIcrFieldRxoverrcMask  = 0x20
 )
 
-// GetRxoverrc RXOVERR flag clear bit Set by software to clear the RXOVERR flag.
-func (r *RegisterIcrType) GetRxoverrc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldRxoverrcMask) != 0
-}
-
-// SetRxoverrc RXOVERR flag clear bit Set by software to clear the RXOVERR flag.
-func (r *RegisterIcrType) SetRxoverrc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldRxoverrcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldRxoverrcMask)
-	}
+// ClearRxoverrc RXOVERR flag clear bit Set by software to clear the RXOVERR flag.
+//
+// ClearRxoverrc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearRxoverrc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldRxoverrcMask)
 }
 
 const (
@@ -1845,18 +1807,11 @@ const (
 	RegisterIcrFieldCmdrendcMask  = 0x40
 )
 
-// GetCmdrendc CMDREND flag clear bit Set by software to clear the CMDREND flag.
-func (r *RegisterIcrType) GetCmdrendc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCmdrendcMask) != 0
-}
-
-// SetCmdrendc CMDREND flag clear bit Set by software to clear the CMDREND flag.
-func (r *RegisterIcrType) SetCmdrendc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCmdrendcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCmdrendcMask)
-	}
+// ClearCmdrendc CMDREND flag clear bit Set by software to clear the CMDREND flag.
+//
+// ClearCmdrendc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCmdrendc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCmdrendcMask)
 }
 
 const (
@@ -1864,18 +1819,11 @@ const (
 	RegisterIcrFieldCmdsentcMask  = 0x80
 )
 
-// GetCmdsentc CMDSENT flag clear bit Set by software to clear the CMDSENT flag.
-func (r *RegisterIcrType) GetCmdsentc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCmdsentcMask) != 0
-}
-
-// SetCmdsentc CMDSENT flag clear bit Set by software to clear the CMDSENT flag.
-func (r *RegisterIcrType) SetCmdsentc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCmdsentcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCmdsentcMask)
-	}
+// ClearCmdsentc CMDSENT flag clear bit Set by software to clear the CMDSENT flag.
+//
+// ClearCmdsentc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCmdsentc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCmdsentcMask)
 }
 
 const (
@@ -1883,18 +1831,11 @@ const (
 	RegisterIcrFieldDataendcMask  = 0x100
 )
 
-// GetDataendc DATAEND flag clear bit Set by software to clear the DATAEND flag.
-func (r *RegisterIcrType) GetDataendc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldDataendcMask) != 0
-}
-
-// SetDataendc DATAEND flag clear bit Set by software to clear the DATAEND flag.
-func (r *RegisterIcrType) SetDataendc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldDataendcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldDataendcMask)
-	}
+// ClearDataendc DATAEND flag clear bit Set by software to clear the DATAEND flag.
+//
+// ClearDataendc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearDataendc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldDataendcMask)
 }
 
 const (
@@ -1902,18 +1843,11 @@ const (
 	RegisterIcrFieldDholdcMask  = 0x200
 )
 
-// GetDholdc DHOLD flag clear bit Set by software to clear the DHOLD flag.
-func (r *RegisterIcrType) GetDholdc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldDholdcMask) != 0
-}
-
-// SetDholdc DHOLD flag clear bit Set by software to clear the DHOLD flag.
-func (r *RegisterIcrType) SetDholdc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldDholdcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldDholdcMask)
-	}
+// ClearDholdc DHOLD flag clear bit Set by software to clear the DHOLD flag.
+//
+// ClearDholdc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearDholdc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldDholdcMask)
 }
 
 const (
@@ -1921,18 +1855,11 @@ const (
 	RegisterIcrFieldDbckendcMask  = 0x400
 )
 
-// GetDbckendc DBCKEND flag clear bit Set by software to clear the DBCKEND flag.
-func (r *RegisterIcrType) GetDbckendc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldDbckendcMask) != 0
-}
-
-// SetDbckendc DBCKEND flag clear bit Set by software to clear the DBCKEND flag.
-func (r *RegisterIcrType) SetDbckendc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldDbckendcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldDbckendcMask)
-	}
+// ClearDbckendc DBCKEND flag clear bit Set by software to clear the DBCKEND flag.
+//
+// ClearDbckendc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearDbckendc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldDbckendcMask)
 }
 
 const (
@@ -1940,18 +1867,11 @@ const (
 	RegisterIcrFieldDabortcMask  = 0x800
 )
 
-// GetDabortc DABORT flag clear bit Set by software to clear the DABORT flag.
-func (r *RegisterIcrType) GetDabortc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldDabortcMask) != 0
-}
-
-// SetDabortc DABORT flag clear bit Set by software to clear the DABORT flag.
-func (r *RegisterIcrType) SetDabortc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldDabortcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldDabortcMask)
-	}
+// ClearDabortc DABORT flag clear bit Set by software to clear the DABORT flag.
+//
+// ClearDabortc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearDabortc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldDabortcMask)
 }
 
 const (
@@ -1959,18 +1879,11 @@ const (
 	RegisterIcrFieldBusyd0endcMask  = 0x200000
 )
 
-// GetBusyd0endc BUSYD0END flag clear bit Set by software to clear the BUSYD0END flag.
-func (r *RegisterIcrType) GetBusyd0endc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldBusyd0endcMask) != 0
-}
-
-// SetBusyd0endc BUSYD0END flag clear bit Set by software to clear the BUSYD0END flag.
-func (r *RegisterIcrType) SetBusyd0endc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldBusyd0endcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldBusyd0endcMask)
-	}
+// ClearBusyd0endc BUSYD0END flag clear bit Set by software to clear the BUSYD0END flag.
+//
+// ClearBusyd0endc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearBusyd0endc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldBusyd0endcMask)
 }
 
 const (
@@ -1978,18 +1891,11 @@ const (
 	RegisterIcrFieldSdioitcMask  = 0x400000
 )
 
-// GetSdioitc SDIOIT flag clear bit Set by software to clear the SDIOIT flag.
-func (r *RegisterIcrType) GetSdioitc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldSdioitcMask) != 0
-}
-
-// SetSdioitc SDIOIT flag clear bit Set by software to clear the SDIOIT flag.
-func (r *RegisterIcrType) SetSdioitc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldSdioitcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldSdioitcMask)
-	}
+// ClearSdioitc SDIOIT flag clear bit Set by software to clear the SDIOIT flag.
+//
+// ClearSdioitc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearSdioitc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldSdioitcMask)
 }
 
 const (
@@ -1997,18 +1903,11 @@ const (
 	RegisterIcrFieldAckfailcMask  = 0x800000
 )
 
-// GetAckfailc ACKFAIL flag clear bit Set by software to clear the ACKFAIL flag.
-func (r *RegisterIcrType) GetAckfailc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldAckfailcMask) != 0
-}
-
-// SetAckfailc ACKFAIL flag clear bit Set by software to clear the ACKFAIL flag.
-func (r *RegisterIcrType) SetAckfailc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldAckfailcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldAckfailcMask)
-	}
+// ClearAckfailc ACKFAIL flag clear bit Set by software to clear the ACKFAIL flag.
+//
+// ClearAckfailc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearAckfailc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldAckfailcMask)
 }
 
 const (
@@ -2016,18 +1915,11 @@ const (
 	RegisterIcrFieldAcktimeoutcMask  = 0x1000000
 )
 
-// GetAcktimeoutc ACKTIMEOUT flag clear bit Set by software to clear the ACKTIMEOUT flag.
-func (r *RegisterIcrType) GetAcktimeoutc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldAcktimeoutcMask) != 0
-}
-
-// SetAcktimeoutc ACKTIMEOUT flag clear bit Set by software to clear the ACKTIMEOUT flag.
-func (r *RegisterIcrType) SetAcktimeoutc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldAcktimeoutcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldAcktimeoutcMask)
-	}
+// ClearAcktimeoutc ACKTIMEOUT flag clear bit Set by software to clear the ACKTIMEOUT flag.
+//
+// ClearAcktimeoutc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearAcktimeoutc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldAcktimeoutcMask)
 }
 
 const (
@@ -2035,18 +1927,11 @@ const (
 	RegisterIcrFieldVswendcMask  = 0x2000000
 )
 
-// GetVswendc VSWEND flag clear bit Set by software to clear the VSWEND flag.
-func (r *RegisterIcrType) GetVswendc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldVswendcMask) != 0
-}
-
-// SetVswendc VSWEND flag clear bit Set by software to clear the VSWEND flag.
-func (r *RegisterIcrType) SetVswendc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldVswendcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldVswendcMask)
-	}
+// ClearVswendc VSWEND flag clear bit Set by software to clear the VSWEND flag.
+//
+// ClearVswendc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearVswendc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldVswendcMask)
 }
 
 const (
@@ -2054,18 +1939,11 @@ const (
 	RegisterIcrFieldCkstopcMask  = 0x4000000
 )
 
-// GetCkstopc CKSTOP flag clear bit Set by software to clear the CKSTOP flag.
-func (r *RegisterIcrType) GetCkstopc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCkstopcMask) != 0
-}
-
-// SetCkstopc CKSTOP flag clear bit Set by software to clear the CKSTOP flag.
-func (r *RegisterIcrType) SetCkstopc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCkstopcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCkstopcMask)
-	}
+// ClearCkstopc CKSTOP flag clear bit Set by software to clear the CKSTOP flag.
+//
+// ClearCkstopc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCkstopc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCkstopcMask)
 }
 
 const (
@@ -2073,18 +1951,11 @@ const (
 	RegisterIcrFieldIdmatecMask  = 0x8000000
 )
 
-// GetIdmatec IDMA transfer error clear bit Set by software to clear the IDMATE flag.
-func (r *RegisterIcrType) GetIdmatec() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldIdmatecMask) != 0
-}
-
-// SetIdmatec IDMA transfer error clear bit Set by software to clear the IDMATE flag.
-func (r *RegisterIcrType) SetIdmatec(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldIdmatecMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldIdmatecMask)
-	}
+// ClearIdmatec IDMA transfer error clear bit Set by software to clear the IDMATE flag.
+//
+// ClearIdmatec clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearIdmatec() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldIdmatecMask)
 }
 
 const (
@@ -2092,18 +1963,11 @@ const (
 	RegisterIcrFieldIdmabtccMask  = 0x10000000
 )
 
-// GetIdmabtcc IDMA buffer transfer complete clear bit Set by software to clear the IDMABTC flag.
-func (r *RegisterIcrType) GetIdmabtcc() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldIdmabtccMask) != 0
-}
-
-// SetIdmabtcc IDMA buffer transfer complete clear bit Set by software to clear the IDMABTC flag.
-func (r *RegisterIcrType) SetIdmabtcc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldIdmabtccMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldIdmabtccMask)
-	}
+// ClearIdmabtcc IDMA buffer transfer complete clear bit Set by software to clear the IDMABTC flag.
+//
+// ClearIdmabtcc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearIdmabtcc() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldIdmabtccMask)
 }
 
 // RegisterMaskrType The interrupt mask register determines which status flags generate an interrupt request by setting the corresponding bit to 1.

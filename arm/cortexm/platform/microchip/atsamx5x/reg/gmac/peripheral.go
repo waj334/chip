@@ -1194,14 +1194,18 @@ func (r *RegisterTsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterTsrType) HasBits(mask uint32) bool {
@@ -1219,13 +1223,11 @@ func (r *RegisterTsrType) GetUbr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterTsrFieldUbrMask) != 0
 }
 
-// SetUbr Used Bit Read
-func (r *RegisterTsrType) SetUbr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTsrFieldUbrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTsrFieldUbrMask)
-	}
+// ClearUbr Used Bit Read
+//
+// ClearUbr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTsrType) ClearUbr() {
+	volatile.StoreUint32((*uint32)(r), RegisterTsrFieldUbrMask)
 }
 
 const (
@@ -1238,13 +1240,11 @@ func (r *RegisterTsrType) GetCol() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterTsrFieldColMask) != 0
 }
 
-// SetCol Collision Occurred
-func (r *RegisterTsrType) SetCol(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTsrFieldColMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTsrFieldColMask)
-	}
+// ClearCol Collision Occurred
+//
+// ClearCol clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTsrType) ClearCol() {
+	volatile.StoreUint32((*uint32)(r), RegisterTsrFieldColMask)
 }
 
 const (
@@ -1257,13 +1257,11 @@ func (r *RegisterTsrType) GetRle() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterTsrFieldRleMask) != 0
 }
 
-// SetRle Retry Limit Exceeded
-func (r *RegisterTsrType) SetRle(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTsrFieldRleMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTsrFieldRleMask)
-	}
+// ClearRle Retry Limit Exceeded
+//
+// ClearRle clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTsrType) ClearRle() {
+	volatile.StoreUint32((*uint32)(r), RegisterTsrFieldRleMask)
 }
 
 const (
@@ -1276,15 +1274,6 @@ func (r *RegisterTsrType) GetTxgo() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterTsrFieldTxgoMask) != 0
 }
 
-// SetTxgo Transmit Go
-func (r *RegisterTsrType) SetTxgo(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTsrFieldTxgoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTsrFieldTxgoMask)
-	}
-}
-
 const (
 	RegisterTsrFieldTfcShift = 4
 	RegisterTsrFieldTfcMask  = 0x10
@@ -1295,13 +1284,11 @@ func (r *RegisterTsrType) GetTfc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterTsrFieldTfcMask) != 0
 }
 
-// SetTfc Transmit Frame Corruption Due to AHB Error
-func (r *RegisterTsrType) SetTfc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTsrFieldTfcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTsrFieldTfcMask)
-	}
+// ClearTfc Transmit Frame Corruption Due to AHB Error
+//
+// ClearTfc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTsrType) ClearTfc() {
+	volatile.StoreUint32((*uint32)(r), RegisterTsrFieldTfcMask)
 }
 
 const (
@@ -1314,13 +1301,11 @@ func (r *RegisterTsrType) GetTxcomp() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterTsrFieldTxcompMask) != 0
 }
 
-// SetTxcomp Transmit Complete
-func (r *RegisterTsrType) SetTxcomp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTsrFieldTxcompMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTsrFieldTxcompMask)
-	}
+// ClearTxcomp Transmit Complete
+//
+// ClearTxcomp clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTsrType) ClearTxcomp() {
+	volatile.StoreUint32((*uint32)(r), RegisterTsrFieldTxcompMask)
 }
 
 const (
@@ -1333,13 +1318,11 @@ func (r *RegisterTsrType) GetUnd() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterTsrFieldUndMask) != 0
 }
 
-// SetUnd Transmit Underrun
-func (r *RegisterTsrType) SetUnd(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTsrFieldUndMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTsrFieldUndMask)
-	}
+// ClearUnd Transmit Underrun
+//
+// ClearUnd clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTsrType) ClearUnd() {
+	volatile.StoreUint32((*uint32)(r), RegisterTsrFieldUndMask)
 }
 
 const (
@@ -1352,13 +1335,11 @@ func (r *RegisterTsrType) GetHresp() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterTsrFieldHrespMask) != 0
 }
 
-// SetHresp HRESP Not OK
-func (r *RegisterTsrType) SetHresp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTsrFieldHrespMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTsrFieldHrespMask)
-	}
+// ClearHresp HRESP Not OK
+//
+// ClearHresp clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterTsrType) ClearHresp() {
+	volatile.StoreUint32((*uint32)(r), RegisterTsrFieldHrespMask)
 }
 
 // RegisterRbqbType Receive Buffer Queue Base Address
@@ -1454,14 +1435,18 @@ func (r *RegisterRsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterRsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterRsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterRsrType) HasBits(mask uint32) bool {
@@ -1479,13 +1464,11 @@ func (r *RegisterRsrType) GetBna() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRsrFieldBnaMask) != 0
 }
 
-// SetBna Buffer Not Available
-func (r *RegisterRsrType) SetBna(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRsrFieldBnaMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRsrFieldBnaMask)
-	}
+// ClearBna Buffer Not Available
+//
+// ClearBna clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRsrType) ClearBna() {
+	volatile.StoreUint32((*uint32)(r), RegisterRsrFieldBnaMask)
 }
 
 const (
@@ -1498,13 +1481,11 @@ func (r *RegisterRsrType) GetRec() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRsrFieldRecMask) != 0
 }
 
-// SetRec Frame Received
-func (r *RegisterRsrType) SetRec(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRsrFieldRecMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRsrFieldRecMask)
-	}
+// ClearRec Frame Received
+//
+// ClearRec clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRsrType) ClearRec() {
+	volatile.StoreUint32((*uint32)(r), RegisterRsrFieldRecMask)
 }
 
 const (
@@ -1517,13 +1498,11 @@ func (r *RegisterRsrType) GetRxovr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRsrFieldRxovrMask) != 0
 }
 
-// SetRxovr Receive Overrun
-func (r *RegisterRsrType) SetRxovr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRsrFieldRxovrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRsrFieldRxovrMask)
-	}
+// ClearRxovr Receive Overrun
+//
+// ClearRxovr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRsrType) ClearRxovr() {
+	volatile.StoreUint32((*uint32)(r), RegisterRsrFieldRxovrMask)
 }
 
 const (
@@ -1536,13 +1515,11 @@ func (r *RegisterRsrType) GetHno() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRsrFieldHnoMask) != 0
 }
 
-// SetHno HRESP Not OK
-func (r *RegisterRsrType) SetHno(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRsrFieldHnoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRsrFieldHnoMask)
-	}
+// ClearHno HRESP Not OK
+//
+// ClearHno clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterRsrType) ClearHno() {
+	volatile.StoreUint32((*uint32)(r), RegisterRsrFieldHnoMask)
 }
 
 // RegisterIsrType Interrupt Status Register
@@ -1577,17 +1554,10 @@ const (
 )
 
 // GetMfs Management Frame Sent
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetMfs() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldMfsMask) != 0
-}
-
-// SetMfs Management Frame Sent
-func (r *RegisterIsrType) SetMfs(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldMfsMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldMfsMask)
-	}
 }
 
 const (
@@ -1596,17 +1566,10 @@ const (
 )
 
 // GetRcomp Receive Complete
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetRcomp() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldRcompMask) != 0
-}
-
-// SetRcomp Receive Complete
-func (r *RegisterIsrType) SetRcomp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldRcompMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldRcompMask)
-	}
 }
 
 const (
@@ -1615,17 +1578,10 @@ const (
 )
 
 // GetRxubr RX Used Bit Read
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetRxubr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldRxubrMask) != 0
-}
-
-// SetRxubr RX Used Bit Read
-func (r *RegisterIsrType) SetRxubr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldRxubrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldRxubrMask)
-	}
 }
 
 const (
@@ -1634,17 +1590,10 @@ const (
 )
 
 // GetTxubr TX Used Bit Read
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetTxubr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldTxubrMask) != 0
-}
-
-// SetTxubr TX Used Bit Read
-func (r *RegisterIsrType) SetTxubr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldTxubrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldTxubrMask)
-	}
 }
 
 const (
@@ -1653,17 +1602,10 @@ const (
 )
 
 // GetTur Transmit Underrun
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetTur() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldTurMask) != 0
-}
-
-// SetTur Transmit Underrun
-func (r *RegisterIsrType) SetTur(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldTurMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldTurMask)
-	}
 }
 
 const (
@@ -1672,17 +1614,10 @@ const (
 )
 
 // GetRlex Retry Limit Exceeded
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetRlex() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldRlexMask) != 0
-}
-
-// SetRlex Retry Limit Exceeded
-func (r *RegisterIsrType) SetRlex(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldRlexMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldRlexMask)
-	}
 }
 
 const (
@@ -1691,17 +1626,10 @@ const (
 )
 
 // GetTfc Transmit Frame Corruption Due to AHB Error
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetTfc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldTfcMask) != 0
-}
-
-// SetTfc Transmit Frame Corruption Due to AHB Error
-func (r *RegisterIsrType) SetTfc(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldTfcMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldTfcMask)
-	}
 }
 
 const (
@@ -1710,17 +1638,10 @@ const (
 )
 
 // GetTcomp Transmit Complete
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetTcomp() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldTcompMask) != 0
-}
-
-// SetTcomp Transmit Complete
-func (r *RegisterIsrType) SetTcomp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldTcompMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldTcompMask)
-	}
 }
 
 const (
@@ -1729,17 +1650,10 @@ const (
 )
 
 // GetRovr Receive Overrun
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetRovr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldRovrMask) != 0
-}
-
-// SetRovr Receive Overrun
-func (r *RegisterIsrType) SetRovr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldRovrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldRovrMask)
-	}
 }
 
 const (
@@ -1748,17 +1662,10 @@ const (
 )
 
 // GetHresp HRESP Not OK
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetHresp() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldHrespMask) != 0
-}
-
-// SetHresp HRESP Not OK
-func (r *RegisterIsrType) SetHresp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldHrespMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldHrespMask)
-	}
 }
 
 const (
@@ -1767,17 +1674,10 @@ const (
 )
 
 // GetPfnz Pause Frame with Non-zero Pause Quantum Received
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetPfnz() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldPfnzMask) != 0
-}
-
-// SetPfnz Pause Frame with Non-zero Pause Quantum Received
-func (r *RegisterIsrType) SetPfnz(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldPfnzMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldPfnzMask)
-	}
 }
 
 const (
@@ -1786,17 +1686,10 @@ const (
 )
 
 // GetPtz Pause Time Zero
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetPtz() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldPtzMask) != 0
-}
-
-// SetPtz Pause Time Zero
-func (r *RegisterIsrType) SetPtz(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldPtzMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldPtzMask)
-	}
 }
 
 const (
@@ -1805,17 +1698,10 @@ const (
 )
 
 // GetPftr Pause Frame Transmitted
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetPftr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldPftrMask) != 0
-}
-
-// SetPftr Pause Frame Transmitted
-func (r *RegisterIsrType) SetPftr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldPftrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldPftrMask)
-	}
 }
 
 const (
@@ -1824,17 +1710,10 @@ const (
 )
 
 // GetDrqfr PTP Delay Request Frame Received
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetDrqfr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldDrqfrMask) != 0
-}
-
-// SetDrqfr PTP Delay Request Frame Received
-func (r *RegisterIsrType) SetDrqfr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldDrqfrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldDrqfrMask)
-	}
 }
 
 const (
@@ -1843,17 +1722,10 @@ const (
 )
 
 // GetSfr PTP Sync Frame Received
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetSfr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldSfrMask) != 0
-}
-
-// SetSfr PTP Sync Frame Received
-func (r *RegisterIsrType) SetSfr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldSfrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldSfrMask)
-	}
 }
 
 const (
@@ -1862,17 +1734,10 @@ const (
 )
 
 // GetDrqft PTP Delay Request Frame Transmitted
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetDrqft() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldDrqftMask) != 0
-}
-
-// SetDrqft PTP Delay Request Frame Transmitted
-func (r *RegisterIsrType) SetDrqft(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldDrqftMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldDrqftMask)
-	}
 }
 
 const (
@@ -1881,17 +1746,10 @@ const (
 )
 
 // GetSft PTP Sync Frame Transmitted
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetSft() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldSftMask) != 0
-}
-
-// SetSft PTP Sync Frame Transmitted
-func (r *RegisterIsrType) SetSft(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldSftMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldSftMask)
-	}
 }
 
 const (
@@ -1900,17 +1758,10 @@ const (
 )
 
 // GetPdrqfr PDelay Request Frame Received
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetPdrqfr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldPdrqfrMask) != 0
-}
-
-// SetPdrqfr PDelay Request Frame Received
-func (r *RegisterIsrType) SetPdrqfr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldPdrqfrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldPdrqfrMask)
-	}
 }
 
 const (
@@ -1919,17 +1770,10 @@ const (
 )
 
 // GetPdrsfr PDelay Response Frame Received
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetPdrsfr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldPdrsfrMask) != 0
-}
-
-// SetPdrsfr PDelay Response Frame Received
-func (r *RegisterIsrType) SetPdrsfr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldPdrsfrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldPdrsfrMask)
-	}
 }
 
 const (
@@ -1938,17 +1782,10 @@ const (
 )
 
 // GetPdrqft PDelay Request Frame Transmitted
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetPdrqft() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldPdrqftMask) != 0
-}
-
-// SetPdrqft PDelay Request Frame Transmitted
-func (r *RegisterIsrType) SetPdrqft(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldPdrqftMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldPdrqftMask)
-	}
 }
 
 const (
@@ -1957,17 +1794,10 @@ const (
 )
 
 // GetPdrsft PDelay Response Frame Transmitted
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetPdrsft() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldPdrsftMask) != 0
-}
-
-// SetPdrsft PDelay Response Frame Transmitted
-func (r *RegisterIsrType) SetPdrsft(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldPdrsftMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldPdrsftMask)
-	}
 }
 
 const (
@@ -1976,17 +1806,10 @@ const (
 )
 
 // GetSri TSU Seconds Register Increment
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetSri() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldSriMask) != 0
-}
-
-// SetSri TSU Seconds Register Increment
-func (r *RegisterIsrType) SetSri(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldSriMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldSriMask)
-	}
 }
 
 const (
@@ -1995,17 +1818,10 @@ const (
 )
 
 // GetWol Wake On LAN
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetWol() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldWolMask) != 0
-}
-
-// SetWol Wake On LAN
-func (r *RegisterIsrType) SetWol(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldWolMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldWolMask)
-	}
 }
 
 const (
@@ -2014,17 +1830,10 @@ const (
 )
 
 // GetTsucmp Tsu timer comparison
+//
+// Reading the register clears Mfs, Rcomp, Rxubr, Txubr, Tur, Rlex, Tfc, Tcomp, Rovr, Hresp, Pfnz, Ptz, Pftr, Drqfr, Sfr, Drqft, Sft, Pdrqfr, Pdrsfr, Pdrqft, Pdrsft, Sri, Wol, Tsucmp.
 func (r *RegisterIsrType) GetTsucmp() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIsrFieldTsucmpMask) != 0
-}
-
-// SetTsucmp Tsu timer comparison
-func (r *RegisterIsrType) SetTsucmp(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIsrFieldTsucmpMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIsrFieldTsucmpMask)
-	}
 }
 
 // RegisterIerType Interrupt Enable Register

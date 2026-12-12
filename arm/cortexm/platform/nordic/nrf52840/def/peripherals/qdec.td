@@ -125,54 +125,54 @@ def QDECPeripheral : PeripheralType<"QDEC", "Quadrature Decoder"> {
       ]>,
     ], "Shortcuts between local events and tasks">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"SAMPLERDY", 0, 1, ReadWrite, "Write '1' to enable interrupt for event SAMPLERDY", [
+      Field<"SAMPLERDY", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event SAMPLERDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"REPORTRDY", 1, 1, ReadWrite, "Write '1' to enable interrupt for event REPORTRDY", [
+      Field<"REPORTRDY", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event REPORTRDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ACCOF", 2, 1, ReadWrite, "Write '1' to enable interrupt for event ACCOF", [
+      Field<"ACCOF", 2, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ACCOF", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"DBLRDY", 3, 1, ReadWrite, "Write '1' to enable interrupt for event DBLRDY", [
+      Field<"DBLRDY", 3, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event DBLRDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"STOPPED", 4, 1, ReadWrite, "Write '1' to enable interrupt for event STOPPED", [
+      Field<"STOPPED", 4, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event STOPPED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"SAMPLERDY", 0, 1, ReadWrite, "Write '1' to disable interrupt for event SAMPLERDY", [
+      Field<"SAMPLERDY", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event SAMPLERDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"REPORTRDY", 1, 1, ReadWrite, "Write '1' to disable interrupt for event REPORTRDY", [
+      Field<"REPORTRDY", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event REPORTRDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ACCOF", 2, 1, ReadWrite, "Write '1' to disable interrupt for event ACCOF", [
+      Field<"ACCOF", 2, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ACCOF", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"DBLRDY", 3, 1, ReadWrite, "Write '1' to disable interrupt for event DBLRDY", [
+      Field<"DBLRDY", 3, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event DBLRDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"STOPPED", 4, 1, ReadWrite, "Write '1' to disable interrupt for event STOPPED", [
+      Field<"STOPPED", 4, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event STOPPED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

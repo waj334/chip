@@ -110,7 +110,7 @@ func (c *Usb) Start() error {
 	}
 
 	// 4. Software-reset the USB peripheral.
-	usbreg.Usb.Ctrla.SetSwrst(true)
+	usbreg.Usb.Ctrla.SetSwrst()
 	for usbreg.Usb.Syncbusy.GetSwrst() || usbreg.Usb.Ctrla.GetSwrst() {
 	}
 

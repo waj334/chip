@@ -212,14 +212,18 @@ func (r *RegisterTimer0cfg1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTimer0cfg1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTimer0cfg1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18)&^mask)
 }
 
 func (r *RegisterTimer0cfg1Type) HasBits(mask uint32) bool {
@@ -238,8 +242,10 @@ func (r *RegisterTimer0cfg1Type) GetTimer0start() uint8 {
 }
 
 // SetTimer0start PWM timer0 start and stop control. 0: if PWM timer0 starts, then stops at TEZ, 1: if timer0 starts, then stops at TEP, 2: PWM timer0 starts and runs on, 3: timer0 starts and stops at the next TEZ, 4: timer0 starts and stops at the next TEP. TEP here and below means the event that happens when the timer equals to period
-func (r *RegisterTimer0cfg1Type) SetTimer0start(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTimer0cfg1FieldTimer0startMask)|(uint32(value)<<RegisterTimer0cfg1FieldTimer0startShift))
+//
+// SetTimer0start sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterTimer0cfg1Type) SetTimer0start(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18)|((uint32(bits)<<RegisterTimer0cfg1FieldTimer0startShift)&RegisterTimer0cfg1FieldTimer0startMask))
 }
 
 const (
@@ -254,7 +260,7 @@ func (r *RegisterTimer0cfg1Type) GetTimer0mod() uint8 {
 
 // SetTimer0mod PWM timer0 working mode, 0: freeze, 1: increase mode, 2: decrease mode, 3: up-down mode
 func (r *RegisterTimer0cfg1Type) SetTimer0mod(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTimer0cfg1FieldTimer0modMask)|(uint32(value)<<RegisterTimer0cfg1FieldTimer0modShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterTimer0cfg1FieldTimer0modShift))
 }
 
 // RegisterTimer0syncType PWM timer0 sync function configuration register.
@@ -498,14 +504,18 @@ func (r *RegisterTimer1cfg1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTimer1cfg1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTimer1cfg1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18)&^mask)
 }
 
 func (r *RegisterTimer1cfg1Type) HasBits(mask uint32) bool {
@@ -524,8 +534,10 @@ func (r *RegisterTimer1cfg1Type) GetTimer1start() uint8 {
 }
 
 // SetTimer1start PWM timer1 start and stop control. 0: if PWM timer1 starts, then stops at TEZ, 1: if timer1 starts, then stops at TEP, 2: PWM timer1 starts and runs on, 3: timer1 starts and stops at the next TEZ, 4: timer1 starts and stops at the next TEP. TEP here and below means the event that happens when the timer equals to period
-func (r *RegisterTimer1cfg1Type) SetTimer1start(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTimer1cfg1FieldTimer1startMask)|(uint32(value)<<RegisterTimer1cfg1FieldTimer1startShift))
+//
+// SetTimer1start sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterTimer1cfg1Type) SetTimer1start(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18)|((uint32(bits)<<RegisterTimer1cfg1FieldTimer1startShift)&RegisterTimer1cfg1FieldTimer1startMask))
 }
 
 const (
@@ -540,7 +552,7 @@ func (r *RegisterTimer1cfg1Type) GetTimer1mod() uint8 {
 
 // SetTimer1mod PWM timer1 working mode, 0: freeze, 1: increase mode, 2: decrease mode, 3: up-down mode
 func (r *RegisterTimer1cfg1Type) SetTimer1mod(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTimer1cfg1FieldTimer1modMask)|(uint32(value)<<RegisterTimer1cfg1FieldTimer1modShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterTimer1cfg1FieldTimer1modShift))
 }
 
 // RegisterTimer1syncType PWM timer1 sync function configuration register.
@@ -784,14 +796,18 @@ func (r *RegisterTimer2cfg1Type) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTimer2cfg1Type) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTimer2cfg1Type) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18)&^mask)
 }
 
 func (r *RegisterTimer2cfg1Type) HasBits(mask uint32) bool {
@@ -810,8 +826,10 @@ func (r *RegisterTimer2cfg1Type) GetTimer2start() uint8 {
 }
 
 // SetTimer2start PWM timer2 start and stop control. 0: if PWM timer2 starts, then stops at TEZ, 1: if timer2 starts, then stops at TEP, 2: PWM timer2 starts and runs on, 3: timer2 starts and stops at the next TEZ, 4: timer2 starts and stops at the next TEP. TEP here and below means the event that happens when the timer equals to period
-func (r *RegisterTimer2cfg1Type) SetTimer2start(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTimer2cfg1FieldTimer2startMask)|(uint32(value)<<RegisterTimer2cfg1FieldTimer2startShift))
+//
+// SetTimer2start sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterTimer2cfg1Type) SetTimer2start(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18)|((uint32(bits)<<RegisterTimer2cfg1FieldTimer2startShift)&RegisterTimer2cfg1FieldTimer2startMask))
 }
 
 const (
@@ -826,7 +844,7 @@ func (r *RegisterTimer2cfg1Type) GetTimer2mod() uint8 {
 
 // SetTimer2mod PWM timer2 working mode, 0: freeze, 1: increase mode, 2: decrease mode, 3: up-down mode
 func (r *RegisterTimer2cfg1Type) SetTimer2mod(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterTimer2cfg1FieldTimer2modMask)|(uint32(value)<<RegisterTimer2cfg1FieldTimer2modShift))
+	volatile.StoreUint32((*uint32)(r), (uint32(value) << RegisterTimer2cfg1FieldTimer2modShift))
 }
 
 // RegisterTimer2syncType PWM timer2 sync function configuration register.
@@ -6456,14 +6474,18 @@ func (r *RegisterCaptimercfgType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCaptimercfgType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCaptimercfgType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1f)&^mask)
 }
 
 func (r *RegisterCaptimercfgType) HasBits(mask uint32) bool {
@@ -6484,9 +6506,9 @@ func (r *RegisterCaptimercfgType) GetCaptimeren() bool {
 // SetCaptimeren When set, capture timer incrementing under APB_clk is enabled.
 func (r *RegisterCaptimercfgType) SetCaptimeren(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCaptimercfgFieldCaptimerenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1e)|RegisterCaptimercfgFieldCaptimerenMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCaptimercfgFieldCaptimerenMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1e)&^RegisterCaptimercfgFieldCaptimerenMask)
 	}
 }
 
@@ -6503,9 +6525,9 @@ func (r *RegisterCaptimercfgType) GetCapsyncien() bool {
 // SetCapsyncien When set, capture timer sync is enabled.
 func (r *RegisterCaptimercfgType) SetCapsyncien(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCaptimercfgFieldCapsyncienMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1d)|RegisterCaptimercfgFieldCapsyncienMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCaptimercfgFieldCapsyncienMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1d)&^RegisterCaptimercfgFieldCapsyncienMask)
 	}
 }
 
@@ -6521,7 +6543,7 @@ func (r *RegisterCaptimercfgType) GetCapsyncisel() uint8 {
 
 // SetCapsyncisel capture module sync input selection. 0: none, 1: timer0 sync_out, 2: timer1 sync_out, 3: timer2 sync_out, 4: SYNC0 from GPIO matrix, 5: SYNC1 from GPIO matrix, 6: SYNC2 from GPIO matrix
 func (r *RegisterCaptimercfgType) SetCapsyncisel(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCaptimercfgFieldCapsynciselMask)|(uint32(value)<<RegisterCaptimercfgFieldCapsynciselShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3)|(uint32(value)<<RegisterCaptimercfgFieldCapsynciselShift))
 }
 
 const (
@@ -6530,12 +6552,10 @@ const (
 )
 
 // SetCapsyncsw Write 1 will force a capture timer sync, capture timer is loaded with value in phase register.
-func (r *RegisterCaptimercfgType) SetCapsyncsw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCaptimercfgFieldCapsyncswMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCaptimercfgFieldCapsyncswMask)
-	}
+//
+// SetCapsyncsw sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCaptimercfgType) SetCapsyncsw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1f)|RegisterCaptimercfgFieldCapsyncswMask)
 }
 
 // RegisterCaptimerphaseType Phase for capture timer sync
@@ -6590,14 +6610,18 @@ func (r *RegisterCapch0cfgType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCapch0cfgType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCapch0cfgType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfff)&^mask)
 }
 
 func (r *RegisterCapch0cfgType) HasBits(mask uint32) bool {
@@ -6618,9 +6642,9 @@ func (r *RegisterCapch0cfgType) GetCap0en() bool {
 // SetCap0en When set, capture on channel 0 is enabled
 func (r *RegisterCapch0cfgType) SetCap0en(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCapch0cfgFieldCap0enMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffe)|RegisterCapch0cfgFieldCap0enMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCapch0cfgFieldCap0enMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffe)&^RegisterCapch0cfgFieldCap0enMask)
 	}
 }
 
@@ -6636,7 +6660,7 @@ func (r *RegisterCapch0cfgType) GetCap0mode() uint8 {
 
 // SetCap0mode Edge of capture on channel 0 after prescaling. When bit0 is set to 1: enable capture on the negative edge, When bit1 is set to 1: enable capture on the positive edge.
 func (r *RegisterCapch0cfgType) SetCap0mode(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCapch0cfgFieldCap0modeMask)|(uint32(value)<<RegisterCapch0cfgFieldCap0modeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff9)|(uint32(value)<<RegisterCapch0cfgFieldCap0modeShift))
 }
 
 const (
@@ -6651,7 +6675,7 @@ func (r *RegisterCapch0cfgType) GetCap0prescale() uint8 {
 
 // SetCap0prescale Value of prescaling on possitive edge of CAP0. Prescale value = PWM_CAP0_PRESCALE + 1
 func (r *RegisterCapch0cfgType) SetCap0prescale(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCapch0cfgFieldCap0prescaleMask)|(uint32(value)<<RegisterCapch0cfgFieldCap0prescaleShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x807)|(uint32(value)<<RegisterCapch0cfgFieldCap0prescaleShift))
 }
 
 const (
@@ -6667,9 +6691,9 @@ func (r *RegisterCapch0cfgType) GetCap0ininvert() bool {
 // SetCap0ininvert when set, CAP0 form GPIO matrix is inverted before prescale
 func (r *RegisterCapch0cfgType) SetCap0ininvert(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCapch0cfgFieldCap0ininvertMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff)|RegisterCapch0cfgFieldCap0ininvertMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCapch0cfgFieldCap0ininvertMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff)&^RegisterCapch0cfgFieldCap0ininvertMask)
 	}
 }
 
@@ -6679,12 +6703,10 @@ const (
 )
 
 // SetCap0sw Write 1 will trigger a software forced capture on channel 0
-func (r *RegisterCapch0cfgType) SetCap0sw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCapch0cfgFieldCap0swMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCapch0cfgFieldCap0swMask)
-	}
+//
+// SetCap0sw sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCapch0cfgType) SetCap0sw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfff)|RegisterCapch0cfgFieldCap0swMask)
 }
 
 // RegisterCapch1cfgType Capture channel 1 configuration and enable
@@ -6698,14 +6720,18 @@ func (r *RegisterCapch1cfgType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCapch1cfgType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCapch1cfgType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfff)&^mask)
 }
 
 func (r *RegisterCapch1cfgType) HasBits(mask uint32) bool {
@@ -6726,9 +6752,9 @@ func (r *RegisterCapch1cfgType) GetCap1en() bool {
 // SetCap1en When set, capture on channel 2 is enabled
 func (r *RegisterCapch1cfgType) SetCap1en(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCapch1cfgFieldCap1enMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffe)|RegisterCapch1cfgFieldCap1enMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCapch1cfgFieldCap1enMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffe)&^RegisterCapch1cfgFieldCap1enMask)
 	}
 }
 
@@ -6744,7 +6770,7 @@ func (r *RegisterCapch1cfgType) GetCap1mode() uint8 {
 
 // SetCap1mode Edge of capture on channel 1 after prescaling. When bit0 is set to 1: enable capture on the negative edge, When bit1 is set to 1: enable capture on the positive edge.
 func (r *RegisterCapch1cfgType) SetCap1mode(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCapch1cfgFieldCap1modeMask)|(uint32(value)<<RegisterCapch1cfgFieldCap1modeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff9)|(uint32(value)<<RegisterCapch1cfgFieldCap1modeShift))
 }
 
 const (
@@ -6759,7 +6785,7 @@ func (r *RegisterCapch1cfgType) GetCap1prescale() uint8 {
 
 // SetCap1prescale Value of prescaling on possitive edge of CAP1. Prescale value = PWM_CAP1_PRESCALE + 1
 func (r *RegisterCapch1cfgType) SetCap1prescale(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCapch1cfgFieldCap1prescaleMask)|(uint32(value)<<RegisterCapch1cfgFieldCap1prescaleShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x807)|(uint32(value)<<RegisterCapch1cfgFieldCap1prescaleShift))
 }
 
 const (
@@ -6775,9 +6801,9 @@ func (r *RegisterCapch1cfgType) GetCap1ininvert() bool {
 // SetCap1ininvert when set, CAP1 form GPIO matrix is inverted before prescale
 func (r *RegisterCapch1cfgType) SetCap1ininvert(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCapch1cfgFieldCap1ininvertMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff)|RegisterCapch1cfgFieldCap1ininvertMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCapch1cfgFieldCap1ininvertMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff)&^RegisterCapch1cfgFieldCap1ininvertMask)
 	}
 }
 
@@ -6787,12 +6813,10 @@ const (
 )
 
 // SetCap1sw Write 1 will trigger a software forced capture on channel 1
-func (r *RegisterCapch1cfgType) SetCap1sw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCapch1cfgFieldCap1swMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCapch1cfgFieldCap1swMask)
-	}
+//
+// SetCap1sw sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCapch1cfgType) SetCap1sw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfff)|RegisterCapch1cfgFieldCap1swMask)
 }
 
 // RegisterCapch2cfgType Capture channel 2 configuration and enable
@@ -6806,14 +6830,18 @@ func (r *RegisterCapch2cfgType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCapch2cfgType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfff)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCapch2cfgType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfff)&^mask)
 }
 
 func (r *RegisterCapch2cfgType) HasBits(mask uint32) bool {
@@ -6834,9 +6862,9 @@ func (r *RegisterCapch2cfgType) GetCap2en() bool {
 // SetCap2en When set, capture on channel 2 is enabled
 func (r *RegisterCapch2cfgType) SetCap2en(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCapch2cfgFieldCap2enMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffe)|RegisterCapch2cfgFieldCap2enMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCapch2cfgFieldCap2enMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xffe)&^RegisterCapch2cfgFieldCap2enMask)
 	}
 }
 
@@ -6852,7 +6880,7 @@ func (r *RegisterCapch2cfgType) GetCap2mode() uint8 {
 
 // SetCap2mode Edge of capture on channel 2 after prescaling. When bit0 is set to 1: enable capture on the negative edge, When bit1 is set to 1: enable capture on the positive edge.
 func (r *RegisterCapch2cfgType) SetCap2mode(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCapch2cfgFieldCap2modeMask)|(uint32(value)<<RegisterCapch2cfgFieldCap2modeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff9)|(uint32(value)<<RegisterCapch2cfgFieldCap2modeShift))
 }
 
 const (
@@ -6867,7 +6895,7 @@ func (r *RegisterCapch2cfgType) GetCap2prescale() uint8 {
 
 // SetCap2prescale Value of prescaling on possitive edge of CAP2. Prescale value = PWM_CAP2_PRESCALE + 1
 func (r *RegisterCapch2cfgType) SetCap2prescale(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCapch2cfgFieldCap2prescaleMask)|(uint32(value)<<RegisterCapch2cfgFieldCap2prescaleShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x807)|(uint32(value)<<RegisterCapch2cfgFieldCap2prescaleShift))
 }
 
 const (
@@ -6883,9 +6911,9 @@ func (r *RegisterCapch2cfgType) GetCap2ininvert() bool {
 // SetCap2ininvert when set, CAP2 form GPIO matrix is inverted before prescale
 func (r *RegisterCapch2cfgType) SetCap2ininvert(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCapch2cfgFieldCap2ininvertMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff)|RegisterCapch2cfgFieldCap2ininvertMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCapch2cfgFieldCap2ininvertMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff)&^RegisterCapch2cfgFieldCap2ininvertMask)
 	}
 }
 
@@ -6895,12 +6923,10 @@ const (
 )
 
 // SetCap2sw Write 1 will trigger a software forced capture on channel 2
-func (r *RegisterCapch2cfgType) SetCap2sw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCapch2cfgFieldCap2swMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCapch2cfgFieldCap2swMask)
-	}
+//
+// SetCap2sw sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCapch2cfgType) SetCap2sw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xfff)|RegisterCapch2cfgFieldCap2swMask)
 }
 
 // RegisterCapch0Type Value of last capture on channel 0
@@ -7852,14 +7878,18 @@ func (r *RegisterIntrawType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrawType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrawType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)&^mask)
 }
 
 func (r *RegisterIntrawType) HasBits(mask uint32) bool {
@@ -7877,13 +7907,11 @@ func (r *RegisterIntrawType) GetTimer0stopintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTimer0stopintrawMask) != 0
 }
 
-// SetTimer0stopintraw The raw status bit for the interrupt triggered when the timer 0 stops.
-func (r *RegisterIntrawType) SetTimer0stopintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTimer0stopintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTimer0stopintrawMask)
-	}
+// ClearTimer0stopintraw The raw status bit for the interrupt triggered when the timer 0 stops.
+//
+// ClearTimer0stopintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTimer0stopintraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldTimer0stopintrawMask)
 }
 
 const (
@@ -7896,13 +7924,11 @@ func (r *RegisterIntrawType) GetTimer1stopintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTimer1stopintrawMask) != 0
 }
 
-// SetTimer1stopintraw The raw status bit for the interrupt triggered when the timer 1 stops.
-func (r *RegisterIntrawType) SetTimer1stopintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTimer1stopintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTimer1stopintrawMask)
-	}
+// ClearTimer1stopintraw The raw status bit for the interrupt triggered when the timer 1 stops.
+//
+// ClearTimer1stopintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTimer1stopintraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldTimer1stopintrawMask)
 }
 
 const (
@@ -7915,13 +7941,11 @@ func (r *RegisterIntrawType) GetTimer2stopintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTimer2stopintrawMask) != 0
 }
 
-// SetTimer2stopintraw The raw status bit for the interrupt triggered when the timer 2 stops.
-func (r *RegisterIntrawType) SetTimer2stopintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTimer2stopintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTimer2stopintrawMask)
-	}
+// ClearTimer2stopintraw The raw status bit for the interrupt triggered when the timer 2 stops.
+//
+// ClearTimer2stopintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTimer2stopintraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldTimer2stopintrawMask)
 }
 
 const (
@@ -7934,13 +7958,11 @@ func (r *RegisterIntrawType) GetTimer0tezintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTimer0tezintrawMask) != 0
 }
 
-// SetTimer0tezintraw The raw status bit for the interrupt triggered by a PWM timer 0 TEZ event.
-func (r *RegisterIntrawType) SetTimer0tezintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTimer0tezintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTimer0tezintrawMask)
-	}
+// ClearTimer0tezintraw The raw status bit for the interrupt triggered by a PWM timer 0 TEZ event.
+//
+// ClearTimer0tezintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTimer0tezintraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldTimer0tezintrawMask)
 }
 
 const (
@@ -7953,13 +7975,11 @@ func (r *RegisterIntrawType) GetTimer1tezintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTimer1tezintrawMask) != 0
 }
 
-// SetTimer1tezintraw The raw status bit for the interrupt triggered by a PWM timer 1 TEZ event.
-func (r *RegisterIntrawType) SetTimer1tezintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTimer1tezintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTimer1tezintrawMask)
-	}
+// ClearTimer1tezintraw The raw status bit for the interrupt triggered by a PWM timer 1 TEZ event.
+//
+// ClearTimer1tezintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTimer1tezintraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldTimer1tezintrawMask)
 }
 
 const (
@@ -7972,13 +7992,11 @@ func (r *RegisterIntrawType) GetTimer2tezintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTimer2tezintrawMask) != 0
 }
 
-// SetTimer2tezintraw The raw status bit for the interrupt triggered by a PWM timer 2 TEZ event.
-func (r *RegisterIntrawType) SetTimer2tezintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTimer2tezintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTimer2tezintrawMask)
-	}
+// ClearTimer2tezintraw The raw status bit for the interrupt triggered by a PWM timer 2 TEZ event.
+//
+// ClearTimer2tezintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTimer2tezintraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldTimer2tezintrawMask)
 }
 
 const (
@@ -7991,13 +8009,11 @@ func (r *RegisterIntrawType) GetTimer0tepintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTimer0tepintrawMask) != 0
 }
 
-// SetTimer0tepintraw The raw status bit for the interrupt triggered by a PWM timer 0 TEP event.
-func (r *RegisterIntrawType) SetTimer0tepintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTimer0tepintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTimer0tepintrawMask)
-	}
+// ClearTimer0tepintraw The raw status bit for the interrupt triggered by a PWM timer 0 TEP event.
+//
+// ClearTimer0tepintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTimer0tepintraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldTimer0tepintrawMask)
 }
 
 const (
@@ -8010,13 +8026,11 @@ func (r *RegisterIntrawType) GetTimer1tepintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTimer1tepintrawMask) != 0
 }
 
-// SetTimer1tepintraw The raw status bit for the interrupt triggered by a PWM timer 1 TEP event.
-func (r *RegisterIntrawType) SetTimer1tepintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTimer1tepintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTimer1tepintrawMask)
-	}
+// ClearTimer1tepintraw The raw status bit for the interrupt triggered by a PWM timer 1 TEP event.
+//
+// ClearTimer1tepintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTimer1tepintraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldTimer1tepintrawMask)
 }
 
 const (
@@ -8029,13 +8043,11 @@ func (r *RegisterIntrawType) GetTimer2tepintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTimer2tepintrawMask) != 0
 }
 
-// SetTimer2tepintraw The raw status bit for the interrupt triggered by a PWM timer 2 TEP event.
-func (r *RegisterIntrawType) SetTimer2tepintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTimer2tepintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTimer2tepintrawMask)
-	}
+// ClearTimer2tepintraw The raw status bit for the interrupt triggered by a PWM timer 2 TEP event.
+//
+// ClearTimer2tepintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearTimer2tepintraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldTimer2tepintrawMask)
 }
 
 const (
@@ -8048,13 +8060,11 @@ func (r *RegisterIntrawType) GetFault0intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldFault0intrawMask) != 0
 }
 
-// SetFault0intraw The raw status bit for the interrupt triggered when event_f0 starts.
-func (r *RegisterIntrawType) SetFault0intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldFault0intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldFault0intrawMask)
-	}
+// ClearFault0intraw The raw status bit for the interrupt triggered when event_f0 starts.
+//
+// ClearFault0intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearFault0intraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldFault0intrawMask)
 }
 
 const (
@@ -8067,13 +8077,11 @@ func (r *RegisterIntrawType) GetFault1intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldFault1intrawMask) != 0
 }
 
-// SetFault1intraw The raw status bit for the interrupt triggered when event_f1 starts.
-func (r *RegisterIntrawType) SetFault1intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldFault1intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldFault1intrawMask)
-	}
+// ClearFault1intraw The raw status bit for the interrupt triggered when event_f1 starts.
+//
+// ClearFault1intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearFault1intraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldFault1intrawMask)
 }
 
 const (
@@ -8086,13 +8094,11 @@ func (r *RegisterIntrawType) GetFault2intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldFault2intrawMask) != 0
 }
 
-// SetFault2intraw The raw status bit for the interrupt triggered when event_f2 starts.
-func (r *RegisterIntrawType) SetFault2intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldFault2intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldFault2intrawMask)
-	}
+// ClearFault2intraw The raw status bit for the interrupt triggered when event_f2 starts.
+//
+// ClearFault2intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearFault2intraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldFault2intrawMask)
 }
 
 const (
@@ -8105,13 +8111,11 @@ func (r *RegisterIntrawType) GetFault0clrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldFault0clrintrawMask) != 0
 }
 
-// SetFault0clrintraw The raw status bit for the interrupt triggered when event_f0 ends.
-func (r *RegisterIntrawType) SetFault0clrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldFault0clrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldFault0clrintrawMask)
-	}
+// ClearFault0clrintraw The raw status bit for the interrupt triggered when event_f0 ends.
+//
+// ClearFault0clrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearFault0clrintraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldFault0clrintrawMask)
 }
 
 const (
@@ -8124,13 +8128,11 @@ func (r *RegisterIntrawType) GetFault1clrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldFault1clrintrawMask) != 0
 }
 
-// SetFault1clrintraw The raw status bit for the interrupt triggered when event_f1 ends.
-func (r *RegisterIntrawType) SetFault1clrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldFault1clrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldFault1clrintrawMask)
-	}
+// ClearFault1clrintraw The raw status bit for the interrupt triggered when event_f1 ends.
+//
+// ClearFault1clrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearFault1clrintraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldFault1clrintrawMask)
 }
 
 const (
@@ -8143,13 +8145,11 @@ func (r *RegisterIntrawType) GetFault2clrintraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldFault2clrintrawMask) != 0
 }
 
-// SetFault2clrintraw The raw status bit for the interrupt triggered when event_f2 ends.
-func (r *RegisterIntrawType) SetFault2clrintraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldFault2clrintrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldFault2clrintrawMask)
-	}
+// ClearFault2clrintraw The raw status bit for the interrupt triggered when event_f2 ends.
+//
+// ClearFault2clrintraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearFault2clrintraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldFault2clrintrawMask)
 }
 
 const (
@@ -8165,9 +8165,9 @@ func (r *RegisterIntrawType) GetCmpr0teaintraw() bool {
 // SetCmpr0teaintraw The raw status bit for the interrupt triggered by a PWM operator 0 TEA event
 func (r *RegisterIntrawType) SetCmpr0teaintraw(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldCmpr0teaintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff0000)|RegisterIntrawFieldCmpr0teaintrawMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldCmpr0teaintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff0000)&^RegisterIntrawFieldCmpr0teaintrawMask)
 	}
 }
 
@@ -8184,9 +8184,9 @@ func (r *RegisterIntrawType) GetCmpr1teaintraw() bool {
 // SetCmpr1teaintraw The raw status bit for the interrupt triggered by a PWM operator 1 TEA event
 func (r *RegisterIntrawType) SetCmpr1teaintraw(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldCmpr1teaintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fe8000)|RegisterIntrawFieldCmpr1teaintrawMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldCmpr1teaintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fe8000)&^RegisterIntrawFieldCmpr1teaintrawMask)
 	}
 }
 
@@ -8203,9 +8203,9 @@ func (r *RegisterIntrawType) GetCmpr2teaintraw() bool {
 // SetCmpr2teaintraw The raw status bit for the interrupt triggered by a PWM operator 2 TEA event
 func (r *RegisterIntrawType) SetCmpr2teaintraw(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldCmpr2teaintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fd8000)|RegisterIntrawFieldCmpr2teaintrawMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldCmpr2teaintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fd8000)&^RegisterIntrawFieldCmpr2teaintrawMask)
 	}
 }
 
@@ -8222,9 +8222,9 @@ func (r *RegisterIntrawType) GetCmpr0tebintraw() bool {
 // SetCmpr0tebintraw The raw status bit for the interrupt triggered by a PWM operator 0 TEB event
 func (r *RegisterIntrawType) SetCmpr0tebintraw(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldCmpr0tebintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fb8000)|RegisterIntrawFieldCmpr0tebintrawMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldCmpr0tebintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fb8000)&^RegisterIntrawFieldCmpr0tebintrawMask)
 	}
 }
 
@@ -8241,9 +8241,9 @@ func (r *RegisterIntrawType) GetCmpr1tebintraw() bool {
 // SetCmpr1tebintraw The raw status bit for the interrupt triggered by a PWM operator 1 TEB event
 func (r *RegisterIntrawType) SetCmpr1tebintraw(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldCmpr1tebintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7f78000)|RegisterIntrawFieldCmpr1tebintrawMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldCmpr1tebintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7f78000)&^RegisterIntrawFieldCmpr1tebintrawMask)
 	}
 }
 
@@ -8260,9 +8260,9 @@ func (r *RegisterIntrawType) GetCmpr2tebintraw() bool {
 // SetCmpr2tebintraw The raw status bit for the interrupt triggered by a PWM operator 2 TEB event
 func (r *RegisterIntrawType) SetCmpr2tebintraw(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldCmpr2tebintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ef8000)|RegisterIntrawFieldCmpr2tebintrawMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldCmpr2tebintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ef8000)&^RegisterIntrawFieldCmpr2tebintrawMask)
 	}
 }
 
@@ -8279,9 +8279,9 @@ func (r *RegisterIntrawType) GetTz0cbcintraw() bool {
 // SetTz0cbcintraw The raw status bit for the interrupt triggered by a cycle-by-cycle mode action on PWM0.
 func (r *RegisterIntrawType) SetTz0cbcintraw(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTz0cbcintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7df8000)|RegisterIntrawFieldTz0cbcintrawMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTz0cbcintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7df8000)&^RegisterIntrawFieldTz0cbcintrawMask)
 	}
 }
 
@@ -8298,9 +8298,9 @@ func (r *RegisterIntrawType) GetTz1cbcintraw() bool {
 // SetTz1cbcintraw The raw status bit for the interrupt triggered by a cycle-by-cycle mode action on PWM1.
 func (r *RegisterIntrawType) SetTz1cbcintraw(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTz1cbcintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7bf8000)|RegisterIntrawFieldTz1cbcintrawMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTz1cbcintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7bf8000)&^RegisterIntrawFieldTz1cbcintrawMask)
 	}
 }
 
@@ -8317,9 +8317,9 @@ func (r *RegisterIntrawType) GetTz2cbcintraw() bool {
 // SetTz2cbcintraw The raw status bit for the interrupt triggered by a cycle-by-cycle mode action on PWM2.
 func (r *RegisterIntrawType) SetTz2cbcintraw(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTz2cbcintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77f8000)|RegisterIntrawFieldTz2cbcintrawMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTz2cbcintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x77f8000)&^RegisterIntrawFieldTz2cbcintrawMask)
 	}
 }
 
@@ -8336,9 +8336,9 @@ func (r *RegisterIntrawType) GetTz0ostintraw() bool {
 // SetTz0ostintraw The raw status bit for the interrupt triggered by a one-shot mode action on PWM0.
 func (r *RegisterIntrawType) SetTz0ostintraw(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTz0ostintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x6ff8000)|RegisterIntrawFieldTz0ostintrawMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTz0ostintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x6ff8000)&^RegisterIntrawFieldTz0ostintrawMask)
 	}
 }
 
@@ -8355,9 +8355,9 @@ func (r *RegisterIntrawType) GetTz1ostintraw() bool {
 // SetTz1ostintraw The raw status bit for the interrupt triggered by a one-shot mode action on PWM1.
 func (r *RegisterIntrawType) SetTz1ostintraw(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTz1ostintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x5ff8000)|RegisterIntrawFieldTz1ostintrawMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTz1ostintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x5ff8000)&^RegisterIntrawFieldTz1ostintrawMask)
 	}
 }
 
@@ -8374,9 +8374,9 @@ func (r *RegisterIntrawType) GetTz2ostintraw() bool {
 // SetTz2ostintraw The raw status bit for the interrupt triggered by a one-shot mode action on PWM2.
 func (r *RegisterIntrawType) SetTz2ostintraw(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldTz2ostintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff8000)|RegisterIntrawFieldTz2ostintrawMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldTz2ostintrawMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff8000)&^RegisterIntrawFieldTz2ostintrawMask)
 	}
 }
 
@@ -8390,13 +8390,11 @@ func (r *RegisterIntrawType) GetCap0intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldCap0intrawMask) != 0
 }
 
-// SetCap0intraw The raw status bit for the interrupt triggered by capture on channel 0.
-func (r *RegisterIntrawType) SetCap0intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldCap0intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldCap0intrawMask)
-	}
+// ClearCap0intraw The raw status bit for the interrupt triggered by capture on channel 0.
+//
+// ClearCap0intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearCap0intraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldCap0intrawMask)
 }
 
 const (
@@ -8409,13 +8407,11 @@ func (r *RegisterIntrawType) GetCap1intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldCap1intrawMask) != 0
 }
 
-// SetCap1intraw The raw status bit for the interrupt triggered by capture on channel 1.
-func (r *RegisterIntrawType) SetCap1intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldCap1intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldCap1intrawMask)
-	}
+// ClearCap1intraw The raw status bit for the interrupt triggered by capture on channel 1.
+//
+// ClearCap1intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearCap1intraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldCap1intrawMask)
 }
 
 const (
@@ -8428,13 +8424,11 @@ func (r *RegisterIntrawType) GetCap2intraw() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldCap2intrawMask) != 0
 }
 
-// SetCap2intraw The raw status bit for the interrupt triggered by capture on channel 2.
-func (r *RegisterIntrawType) SetCap2intraw(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrawFieldCap2intrawMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrawFieldCap2intrawMask)
-	}
+// ClearCap2intraw The raw status bit for the interrupt triggered by capture on channel 2.
+//
+// ClearCap2intraw clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrawType) ClearCap2intraw() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff8000)|RegisterIntrawFieldCap2intrawMask)
 }
 
 // RegisterIntstType Masked interrupt status
@@ -8774,14 +8768,18 @@ func (r *RegisterIntclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntclrType) HasBits(mask uint32) bool {
@@ -8794,13 +8792,11 @@ const (
 	RegisterIntclrFieldTimer0stopintclrMask  = 0x1
 )
 
-// SetTimer0stopintclr Set this bit to clear the interrupt triggered when the timer 0 stops.
-func (r *RegisterIntclrType) SetTimer0stopintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTimer0stopintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTimer0stopintclrMask)
-	}
+// ClearTimer0stopintclr Set this bit to clear the interrupt triggered when the timer 0 stops.
+//
+// ClearTimer0stopintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTimer0stopintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTimer0stopintclrMask)
 }
 
 const (
@@ -8808,13 +8804,11 @@ const (
 	RegisterIntclrFieldTimer1stopintclrMask  = 0x2
 )
 
-// SetTimer1stopintclr Set this bit to clear the interrupt triggered when the timer 1 stops.
-func (r *RegisterIntclrType) SetTimer1stopintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTimer1stopintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTimer1stopintclrMask)
-	}
+// ClearTimer1stopintclr Set this bit to clear the interrupt triggered when the timer 1 stops.
+//
+// ClearTimer1stopintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTimer1stopintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTimer1stopintclrMask)
 }
 
 const (
@@ -8822,13 +8816,11 @@ const (
 	RegisterIntclrFieldTimer2stopintclrMask  = 0x4
 )
 
-// SetTimer2stopintclr Set this bit to clear the interrupt triggered when the timer 2 stops.
-func (r *RegisterIntclrType) SetTimer2stopintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTimer2stopintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTimer2stopintclrMask)
-	}
+// ClearTimer2stopintclr Set this bit to clear the interrupt triggered when the timer 2 stops.
+//
+// ClearTimer2stopintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTimer2stopintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTimer2stopintclrMask)
 }
 
 const (
@@ -8836,13 +8828,11 @@ const (
 	RegisterIntclrFieldTimer0tezintclrMask  = 0x8
 )
 
-// SetTimer0tezintclr Set this bit to clear the interrupt triggered by a PWM timer 0 TEZ event.
-func (r *RegisterIntclrType) SetTimer0tezintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTimer0tezintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTimer0tezintclrMask)
-	}
+// ClearTimer0tezintclr Set this bit to clear the interrupt triggered by a PWM timer 0 TEZ event.
+//
+// ClearTimer0tezintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTimer0tezintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTimer0tezintclrMask)
 }
 
 const (
@@ -8850,13 +8840,11 @@ const (
 	RegisterIntclrFieldTimer1tezintclrMask  = 0x10
 )
 
-// SetTimer1tezintclr Set this bit to clear the interrupt triggered by a PWM timer 1 TEZ event.
-func (r *RegisterIntclrType) SetTimer1tezintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTimer1tezintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTimer1tezintclrMask)
-	}
+// ClearTimer1tezintclr Set this bit to clear the interrupt triggered by a PWM timer 1 TEZ event.
+//
+// ClearTimer1tezintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTimer1tezintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTimer1tezintclrMask)
 }
 
 const (
@@ -8864,13 +8852,11 @@ const (
 	RegisterIntclrFieldTimer2tezintclrMask  = 0x20
 )
 
-// SetTimer2tezintclr Set this bit to clear the interrupt triggered by a PWM timer 2 TEZ event.
-func (r *RegisterIntclrType) SetTimer2tezintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTimer2tezintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTimer2tezintclrMask)
-	}
+// ClearTimer2tezintclr Set this bit to clear the interrupt triggered by a PWM timer 2 TEZ event.
+//
+// ClearTimer2tezintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTimer2tezintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTimer2tezintclrMask)
 }
 
 const (
@@ -8878,13 +8864,11 @@ const (
 	RegisterIntclrFieldTimer0tepintclrMask  = 0x40
 )
 
-// SetTimer0tepintclr Set this bit to clear the interrupt triggered by a PWM timer 0 TEP event.
-func (r *RegisterIntclrType) SetTimer0tepintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTimer0tepintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTimer0tepintclrMask)
-	}
+// ClearTimer0tepintclr Set this bit to clear the interrupt triggered by a PWM timer 0 TEP event.
+//
+// ClearTimer0tepintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTimer0tepintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTimer0tepintclrMask)
 }
 
 const (
@@ -8892,13 +8876,11 @@ const (
 	RegisterIntclrFieldTimer1tepintclrMask  = 0x80
 )
 
-// SetTimer1tepintclr Set this bit to clear the interrupt triggered by a PWM timer 1 TEP event.
-func (r *RegisterIntclrType) SetTimer1tepintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTimer1tepintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTimer1tepintclrMask)
-	}
+// ClearTimer1tepintclr Set this bit to clear the interrupt triggered by a PWM timer 1 TEP event.
+//
+// ClearTimer1tepintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTimer1tepintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTimer1tepintclrMask)
 }
 
 const (
@@ -8906,13 +8888,11 @@ const (
 	RegisterIntclrFieldTimer2tepintclrMask  = 0x100
 )
 
-// SetTimer2tepintclr Set this bit to clear the interrupt triggered by a PWM timer 2 TEP event.
-func (r *RegisterIntclrType) SetTimer2tepintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTimer2tepintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTimer2tepintclrMask)
-	}
+// ClearTimer2tepintclr Set this bit to clear the interrupt triggered by a PWM timer 2 TEP event.
+//
+// ClearTimer2tepintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearTimer2tepintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTimer2tepintclrMask)
 }
 
 const (
@@ -8920,13 +8900,11 @@ const (
 	RegisterIntclrFieldFault0intclrMask  = 0x200
 )
 
-// SetFault0intclr Set this bit to clear the interrupt triggered when event_f0 starts.
-func (r *RegisterIntclrType) SetFault0intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldFault0intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldFault0intclrMask)
-	}
+// ClearFault0intclr Set this bit to clear the interrupt triggered when event_f0 starts.
+//
+// ClearFault0intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearFault0intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldFault0intclrMask)
 }
 
 const (
@@ -8934,13 +8912,11 @@ const (
 	RegisterIntclrFieldFault1intclrMask  = 0x400
 )
 
-// SetFault1intclr Set this bit to clear the interrupt triggered when event_f1 starts.
-func (r *RegisterIntclrType) SetFault1intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldFault1intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldFault1intclrMask)
-	}
+// ClearFault1intclr Set this bit to clear the interrupt triggered when event_f1 starts.
+//
+// ClearFault1intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearFault1intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldFault1intclrMask)
 }
 
 const (
@@ -8948,13 +8924,11 @@ const (
 	RegisterIntclrFieldFault2intclrMask  = 0x800
 )
 
-// SetFault2intclr Set this bit to clear the interrupt triggered when event_f2 starts.
-func (r *RegisterIntclrType) SetFault2intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldFault2intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldFault2intclrMask)
-	}
+// ClearFault2intclr Set this bit to clear the interrupt triggered when event_f2 starts.
+//
+// ClearFault2intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearFault2intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldFault2intclrMask)
 }
 
 const (
@@ -8962,13 +8936,11 @@ const (
 	RegisterIntclrFieldFault0clrintclrMask  = 0x1000
 )
 
-// SetFault0clrintclr Set this bit to clear the interrupt triggered when event_f0 ends.
-func (r *RegisterIntclrType) SetFault0clrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldFault0clrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldFault0clrintclrMask)
-	}
+// ClearFault0clrintclr Set this bit to clear the interrupt triggered when event_f0 ends.
+//
+// ClearFault0clrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearFault0clrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldFault0clrintclrMask)
 }
 
 const (
@@ -8976,13 +8948,11 @@ const (
 	RegisterIntclrFieldFault1clrintclrMask  = 0x2000
 )
 
-// SetFault1clrintclr Set this bit to clear the interrupt triggered when event_f1 ends.
-func (r *RegisterIntclrType) SetFault1clrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldFault1clrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldFault1clrintclrMask)
-	}
+// ClearFault1clrintclr Set this bit to clear the interrupt triggered when event_f1 ends.
+//
+// ClearFault1clrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearFault1clrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldFault1clrintclrMask)
 }
 
 const (
@@ -8990,13 +8960,11 @@ const (
 	RegisterIntclrFieldFault2clrintclrMask  = 0x4000
 )
 
-// SetFault2clrintclr Set this bit to clear the interrupt triggered when event_f2 ends.
-func (r *RegisterIntclrType) SetFault2clrintclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldFault2clrintclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldFault2clrintclrMask)
-	}
+// ClearFault2clrintclr Set this bit to clear the interrupt triggered when event_f2 ends.
+//
+// ClearFault2clrintclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearFault2clrintclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldFault2clrintclrMask)
 }
 
 const (
@@ -9007,9 +8975,9 @@ const (
 // SetCmpr0teaintclr Set this bit to clear the interrupt triggered by a PWM operator 0 TEA event
 func (r *RegisterIntclrType) SetCmpr0teaintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldCmpr0teaintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldCmpr0teaintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldCmpr0teaintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -9021,9 +8989,9 @@ const (
 // SetCmpr1teaintclr Set this bit to clear the interrupt triggered by a PWM operator 1 TEA event
 func (r *RegisterIntclrType) SetCmpr1teaintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldCmpr1teaintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldCmpr1teaintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldCmpr1teaintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -9035,9 +9003,9 @@ const (
 // SetCmpr2teaintclr Set this bit to clear the interrupt triggered by a PWM operator 2 TEA event
 func (r *RegisterIntclrType) SetCmpr2teaintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldCmpr2teaintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldCmpr2teaintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldCmpr2teaintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -9049,9 +9017,9 @@ const (
 // SetCmpr0tebintclr Set this bit to clear the interrupt triggered by a PWM operator 0 TEB event
 func (r *RegisterIntclrType) SetCmpr0tebintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldCmpr0tebintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldCmpr0tebintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldCmpr0tebintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -9063,9 +9031,9 @@ const (
 // SetCmpr1tebintclr Set this bit to clear the interrupt triggered by a PWM operator 1 TEB event
 func (r *RegisterIntclrType) SetCmpr1tebintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldCmpr1tebintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldCmpr1tebintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldCmpr1tebintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -9077,9 +9045,9 @@ const (
 // SetCmpr2tebintclr Set this bit to clear the interrupt triggered by a PWM operator 2 TEB event
 func (r *RegisterIntclrType) SetCmpr2tebintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldCmpr2tebintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldCmpr2tebintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldCmpr2tebintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -9091,9 +9059,9 @@ const (
 // SetTz0cbcintclr Set this bit to clear the interrupt triggered by a cycle-by-cycle mode action on PWM0.
 func (r *RegisterIntclrType) SetTz0cbcintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTz0cbcintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTz0cbcintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTz0cbcintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -9105,9 +9073,9 @@ const (
 // SetTz1cbcintclr Set this bit to clear the interrupt triggered by a cycle-by-cycle mode action on PWM1.
 func (r *RegisterIntclrType) SetTz1cbcintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTz1cbcintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTz1cbcintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTz1cbcintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -9119,9 +9087,9 @@ const (
 // SetTz2cbcintclr Set this bit to clear the interrupt triggered by a cycle-by-cycle mode action on PWM2.
 func (r *RegisterIntclrType) SetTz2cbcintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTz2cbcintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTz2cbcintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTz2cbcintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -9133,9 +9101,9 @@ const (
 // SetTz0ostintclr Set this bit to clear the interrupt triggered by a one-shot mode action on PWM0.
 func (r *RegisterIntclrType) SetTz0ostintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTz0ostintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTz0ostintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTz0ostintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -9147,9 +9115,9 @@ const (
 // SetTz1ostintclr Set this bit to clear the interrupt triggered by a one-shot mode action on PWM1.
 func (r *RegisterIntclrType) SetTz1ostintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTz1ostintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTz1ostintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTz1ostintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -9161,9 +9129,9 @@ const (
 // SetTz2ostintclr Set this bit to clear the interrupt triggered by a one-shot mode action on PWM2.
 func (r *RegisterIntclrType) SetTz2ostintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTz2ostintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldTz2ostintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTz2ostintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -9172,13 +9140,11 @@ const (
 	RegisterIntclrFieldCap0intclrMask  = 0x8000000
 )
 
-// SetCap0intclr Set this bit to clear the interrupt triggered by capture on channel 0.
-func (r *RegisterIntclrType) SetCap0intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldCap0intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldCap0intclrMask)
-	}
+// ClearCap0intclr Set this bit to clear the interrupt triggered by capture on channel 0.
+//
+// ClearCap0intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearCap0intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldCap0intclrMask)
 }
 
 const (
@@ -9186,13 +9152,11 @@ const (
 	RegisterIntclrFieldCap1intclrMask  = 0x10000000
 )
 
-// SetCap1intclr Set this bit to clear the interrupt triggered by capture on channel 1.
-func (r *RegisterIntclrType) SetCap1intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldCap1intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldCap1intclrMask)
-	}
+// ClearCap1intclr Set this bit to clear the interrupt triggered by capture on channel 1.
+//
+// ClearCap1intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearCap1intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldCap1intclrMask)
 }
 
 const (
@@ -9200,13 +9164,11 @@ const (
 	RegisterIntclrFieldCap2intclrMask  = 0x20000000
 )
 
-// SetCap2intclr Set this bit to clear the interrupt triggered by capture on channel 2.
-func (r *RegisterIntclrType) SetCap2intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldCap2intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldCap2intclrMask)
-	}
+// ClearCap2intclr Set this bit to clear the interrupt triggered by capture on channel 2.
+//
+// ClearCap2intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearCap2intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldCap2intclrMask)
 }
 
 // RegisterClkType MCPWM APB configuration register

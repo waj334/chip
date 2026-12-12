@@ -33,12 +33,15 @@ func (r Rng) Uint32() uint32 {
 	for !regs.Rng.Sr.GetDrdy() {
 		if regs.Rng.Sr.GetSeis() {
 			// Seed error: clear, disable, re-enable per RM recovery.
-			regs.Rng.Sr.SetSeis(false)
+			// SEIS and CEIS clear on writing 0 and ignore writing 1, so
+			// store 1 to the other flag rather than read-modify-write SR,
+			// which could clear a flag that set after the read.
+			regs.Rng.Sr.Store(regs.RegisterSrFieldCeisMask)
 			regs.Rng.Cr.SetRngen(false)
 			regs.Rng.Cr.SetRngen(true)
 		}
 		if regs.Rng.Sr.GetCeis() {
-			regs.Rng.Sr.SetCeis(false)
+			regs.Rng.Sr.Store(regs.RegisterSrFieldSeisMask)
 		}
 	}
 	return regs.Rng.Dr.GetRndata()

@@ -29,24 +29,24 @@ def ECBPeripheral : PeripheralType<"ECB", "AES ECB Mode Encryption"> {
       ]>,
     ], "ECB block encrypt aborted because of a STOPECB task or due to an error">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"ENDECB", 0, 1, ReadWrite, "Write '1' to enable interrupt for event ENDECB", [
+      Field<"ENDECB", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDECB", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ERRORECB", 1, 1, ReadWrite, "Write '1' to enable interrupt for event ERRORECB", [
+      Field<"ERRORECB", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ERRORECB", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"ENDECB", 0, 1, ReadWrite, "Write '1' to disable interrupt for event ENDECB", [
+      Field<"ENDECB", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDECB", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ERRORECB", 1, 1, ReadWrite, "Write '1' to disable interrupt for event ERRORECB", [
+      Field<"ERRORECB", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ERRORECB", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

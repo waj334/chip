@@ -6,7 +6,7 @@ include "base.td"
 def DACPeripheral : PeripheralType<"DAC", "Digital Analog Converter"> {
   let registers = [
     Register<"CTRLA", 0x0, 8, [
-      Field<"SWRST", 0, 1, ReadWrite, "Software Reset">,
+      Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"RUNSTDBY", 2, 1, ReadWrite, "Run in Standby">,
     ], "Control A">,
@@ -23,19 +23,19 @@ def DACPeripheral : PeripheralType<"DAC", "Digital Analog Converter"> {
       Field<"EMPTYEO", 1, 1, ReadWrite, "Data Buffer Empty Event Output">,
     ], "Event Control">,
     Register<"INTENCLR", 0x4, 8, [
-      Field<"UNDERRUN", 0, 1, ReadWrite, "Underrun Interrupt Enable">,
-      Field<"EMPTY", 1, 1, ReadWrite, "Data Buffer Empty Interrupt Enable">,
-      Field<"SYNCRDY", 2, 1, ReadWrite, "Synchronization Ready Interrupt Enable">,
+      Field<"UNDERRUN", 0, 1, ReadWriteOneToClear, "Underrun Interrupt Enable">,
+      Field<"EMPTY", 1, 1, ReadWriteOneToClear, "Data Buffer Empty Interrupt Enable">,
+      Field<"SYNCRDY", 2, 1, ReadWriteOneToClear, "Synchronization Ready Interrupt Enable">,
     ], "Interrupt Enable Clear">,
     Register<"INTENSET", 0x5, 8, [
-      Field<"UNDERRUN", 0, 1, ReadWrite, "Underrun Interrupt Enable">,
-      Field<"EMPTY", 1, 1, ReadWrite, "Data Buffer Empty Interrupt Enable">,
-      Field<"SYNCRDY", 2, 1, ReadWrite, "Synchronization Ready Interrupt Enable">,
+      Field<"UNDERRUN", 0, 1, ReadWriteOneToSet, "Underrun Interrupt Enable">,
+      Field<"EMPTY", 1, 1, ReadWriteOneToSet, "Data Buffer Empty Interrupt Enable">,
+      Field<"SYNCRDY", 2, 1, ReadWriteOneToSet, "Synchronization Ready Interrupt Enable">,
     ], "Interrupt Enable Set">,
     Register<"INTFLAG", 0x6, 8, [
-      Field<"UNDERRUN", 0, 1, ReadWrite, "Underrun">,
-      Field<"EMPTY", 1, 1, ReadWrite, "Data Buffer Empty">,
-      Field<"SYNCRDY", 2, 1, ReadWrite, "Synchronization Ready">,
+      Field<"UNDERRUN", 0, 1, ReadWriteOneToClear, "Underrun">,
+      Field<"EMPTY", 1, 1, ReadWriteOneToClear, "Data Buffer Empty">,
+      Field<"SYNCRDY", 2, 1, ReadWriteOneToClear, "Synchronization Ready">,
     ], "Interrupt Flag Status and Clear">,
     Register<"STATUS", 0x7, 8, [
       Field<"SYNCBUSY", 7, 1, ReadOnly, "Synchronization Busy Status">,

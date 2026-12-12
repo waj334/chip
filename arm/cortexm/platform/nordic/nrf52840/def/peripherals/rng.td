@@ -29,14 +29,14 @@ def RNGPeripheral : PeripheralType<"RNG", "Random Number Generator"> {
       ]>,
     ], "Shortcuts between local events and tasks">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"VALRDY", 0, 1, ReadWrite, "Write '1' to enable interrupt for event VALRDY", [
+      Field<"VALRDY", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event VALRDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"VALRDY", 0, 1, ReadWrite, "Write '1' to disable interrupt for event VALRDY", [
+      Field<"VALRDY", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event VALRDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

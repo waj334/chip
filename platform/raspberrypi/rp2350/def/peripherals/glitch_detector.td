@@ -36,13 +36,13 @@ def GLITCH_DETECTORPeripheral : PeripheralType<"GLITCH_DETECTOR", "Glitch detect
       Field<"LOCK", 0, 8, ReadWrite, "Write any nonzero value to disable writes to ARM, DISARM, SENSITIVITY and LOCK. This register is Secure read/write only.">,
     ], "">,
     Register<"TRIG_STATUS", 0x10, 32, [
-      Field<"DET0", 0, 1, ReadWrite>,
-      Field<"DET1", 1, 1, ReadWrite>,
-      Field<"DET2", 2, 1, ReadWrite>,
-      Field<"DET3", 3, 1, ReadWrite>,
+      Field<"DET0", 0, 1, ReadWriteOneToClear>,
+      Field<"DET1", 1, 1, ReadWriteOneToClear>,
+      Field<"DET2", 2, 1, ReadWriteOneToClear>,
+      Field<"DET3", 3, 1, ReadWriteOneToClear>,
     ], "Set when a detector output triggers. Write-1-clear. (May immediately return high if the detector remains in a failed state. Detectors can only be cleared by a full reset of the switched core power domain.) This register is Secure read/write only.">,
     Register<"TRIG_FORCE", 0x14, 32, [
-      Field<"TRIG_FORCE", 0, 4, ReadWrite>,
+      Field<"TRIG_FORCE", 0, 4, ReadWriteOneToClear>,
     ], "Simulate the firing of one or more detectors. Writing ones to this register will set the matching bits in STATUS_TRIG. If the glitch detectors are currently armed, writing ones will also immediately reset the switched core power domain, and set the reset reason latches in POWMAN_CHIP_RESET to indicate a glitch detector resets. This register is Secure read/write only.">,
   ];
 }

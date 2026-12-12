@@ -1047,14 +1047,18 @@ func (r *RegisterSaiaclrfrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSaiaclrfrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSaiaclrfrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSaiaclrfrType) HasBits(mask uint32) bool {
@@ -1067,18 +1071,11 @@ const (
 	RegisterSaiaclrfrFieldCovrudrMask  = 0x1
 )
 
-// GetCovrudr Clear overrun / underrun. This bit is write only. Programming this bit to 1 clears the OVRUDR flag in the SAI_xSR register. Reading this bit always returns the value 0.
-func (r *RegisterSaiaclrfrType) GetCovrudr() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSaiaclrfrFieldCovrudrMask) != 0
-}
-
-// SetCovrudr Clear overrun / underrun. This bit is write only. Programming this bit to 1 clears the OVRUDR flag in the SAI_xSR register. Reading this bit always returns the value 0.
-func (r *RegisterSaiaclrfrType) SetCovrudr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSaiaclrfrFieldCovrudrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSaiaclrfrFieldCovrudrMask)
-	}
+// ClearCovrudr Clear overrun / underrun. This bit is write only. Programming this bit to 1 clears the OVRUDR flag in the SAI_xSR register. Reading this bit always returns the value 0.
+//
+// ClearCovrudr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSaiaclrfrType) ClearCovrudr() {
+	volatile.StoreUint32((*uint32)(r), RegisterSaiaclrfrFieldCovrudrMask)
 }
 
 const (
@@ -1086,18 +1083,11 @@ const (
 	RegisterSaiaclrfrFieldCmutedetMask  = 0x2
 )
 
-// GetCmutedet Mute detection flag. This bit is write only. Programming this bit to 1 clears the MUTEDET flag in the SAI_xSR register. Reading this bit always returns the value 0.
-func (r *RegisterSaiaclrfrType) GetCmutedet() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSaiaclrfrFieldCmutedetMask) != 0
-}
-
-// SetCmutedet Mute detection flag. This bit is write only. Programming this bit to 1 clears the MUTEDET flag in the SAI_xSR register. Reading this bit always returns the value 0.
-func (r *RegisterSaiaclrfrType) SetCmutedet(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSaiaclrfrFieldCmutedetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSaiaclrfrFieldCmutedetMask)
-	}
+// ClearCmutedet Mute detection flag. This bit is write only. Programming this bit to 1 clears the MUTEDET flag in the SAI_xSR register. Reading this bit always returns the value 0.
+//
+// ClearCmutedet clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSaiaclrfrType) ClearCmutedet() {
+	volatile.StoreUint32((*uint32)(r), RegisterSaiaclrfrFieldCmutedetMask)
 }
 
 const (
@@ -1105,18 +1095,11 @@ const (
 	RegisterSaiaclrfrFieldCwckcfgMask  = 0x4
 )
 
-// GetCwckcfg Clear wrong clock configuration flag. This bit is write only. Programming this bit to 1 clears the WCKCFG flag in the SAI_xSR register. This bit is used only when the audio block is set as master (MODE[1] = 0) and NODIV = 0 in the SAI_xCR1 register. Reading this bit always returns the value 0.
-func (r *RegisterSaiaclrfrType) GetCwckcfg() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSaiaclrfrFieldCwckcfgMask) != 0
-}
-
-// SetCwckcfg Clear wrong clock configuration flag. This bit is write only. Programming this bit to 1 clears the WCKCFG flag in the SAI_xSR register. This bit is used only when the audio block is set as master (MODE[1] = 0) and NODIV = 0 in the SAI_xCR1 register. Reading this bit always returns the value 0.
-func (r *RegisterSaiaclrfrType) SetCwckcfg(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSaiaclrfrFieldCwckcfgMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSaiaclrfrFieldCwckcfgMask)
-	}
+// ClearCwckcfg Clear wrong clock configuration flag. This bit is write only. Programming this bit to 1 clears the WCKCFG flag in the SAI_xSR register. This bit is used only when the audio block is set as master (MODE[1] = 0) and NODIV = 0 in the SAI_xCR1 register. Reading this bit always returns the value 0.
+//
+// ClearCwckcfg clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSaiaclrfrType) ClearCwckcfg() {
+	volatile.StoreUint32((*uint32)(r), RegisterSaiaclrfrFieldCwckcfgMask)
 }
 
 const (
@@ -1124,18 +1107,11 @@ const (
 	RegisterSaiaclrfrFieldCcnrdyMask  = 0x10
 )
 
-// GetCcnrdy Clear Codec not ready flag. This bit is write only. Programming this bit to 1 clears the CNRDY flag in the SAI_xSR register. This bit is used only when the AC97 audio protocol is selected in the SAI_xCR1 register. Reading this bit always returns the value 0.
-func (r *RegisterSaiaclrfrType) GetCcnrdy() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSaiaclrfrFieldCcnrdyMask) != 0
-}
-
-// SetCcnrdy Clear Codec not ready flag. This bit is write only. Programming this bit to 1 clears the CNRDY flag in the SAI_xSR register. This bit is used only when the AC97 audio protocol is selected in the SAI_xCR1 register. Reading this bit always returns the value 0.
-func (r *RegisterSaiaclrfrType) SetCcnrdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSaiaclrfrFieldCcnrdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSaiaclrfrFieldCcnrdyMask)
-	}
+// ClearCcnrdy Clear Codec not ready flag. This bit is write only. Programming this bit to 1 clears the CNRDY flag in the SAI_xSR register. This bit is used only when the AC97 audio protocol is selected in the SAI_xCR1 register. Reading this bit always returns the value 0.
+//
+// ClearCcnrdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSaiaclrfrType) ClearCcnrdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterSaiaclrfrFieldCcnrdyMask)
 }
 
 const (
@@ -1143,18 +1119,11 @@ const (
 	RegisterSaiaclrfrFieldCafsdetMask  = 0x20
 )
 
-// GetCafsdet Clear anticipated frame synchronization detection flag. This bit is write only. Programming this bit to 1 clears the AFSDET flag in the SAI_xSR register. It is not used in AC97or SPDIF mode. Reading this bit always returns the value 0.
-func (r *RegisterSaiaclrfrType) GetCafsdet() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSaiaclrfrFieldCafsdetMask) != 0
-}
-
-// SetCafsdet Clear anticipated frame synchronization detection flag. This bit is write only. Programming this bit to 1 clears the AFSDET flag in the SAI_xSR register. It is not used in AC97or SPDIF mode. Reading this bit always returns the value 0.
-func (r *RegisterSaiaclrfrType) SetCafsdet(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSaiaclrfrFieldCafsdetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSaiaclrfrFieldCafsdetMask)
-	}
+// ClearCafsdet Clear anticipated frame synchronization detection flag. This bit is write only. Programming this bit to 1 clears the AFSDET flag in the SAI_xSR register. It is not used in AC97or SPDIF mode. Reading this bit always returns the value 0.
+//
+// ClearCafsdet clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSaiaclrfrType) ClearCafsdet() {
+	volatile.StoreUint32((*uint32)(r), RegisterSaiaclrfrFieldCafsdetMask)
 }
 
 const (
@@ -1162,18 +1131,11 @@ const (
 	RegisterSaiaclrfrFieldClfsdetMask  = 0x40
 )
 
-// GetClfsdet Clear late frame synchronization detection flag. This bit is write only. Programming this bit to 1 clears the LFSDET flag in the SAI_xSR register. This bit is not used in AC97or SPDIF mode Reading this bit always returns the value 0.
-func (r *RegisterSaiaclrfrType) GetClfsdet() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSaiaclrfrFieldClfsdetMask) != 0
-}
-
-// SetClfsdet Clear late frame synchronization detection flag. This bit is write only. Programming this bit to 1 clears the LFSDET flag in the SAI_xSR register. This bit is not used in AC97or SPDIF mode Reading this bit always returns the value 0.
-func (r *RegisterSaiaclrfrType) SetClfsdet(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSaiaclrfrFieldClfsdetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSaiaclrfrFieldClfsdetMask)
-	}
+// ClearClfsdet Clear late frame synchronization detection flag. This bit is write only. Programming this bit to 1 clears the LFSDET flag in the SAI_xSR register. This bit is not used in AC97or SPDIF mode Reading this bit always returns the value 0.
+//
+// ClearClfsdet clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSaiaclrfrType) ClearClfsdet() {
+	volatile.StoreUint32((*uint32)(r), RegisterSaiaclrfrFieldClfsdetMask)
 }
 
 // RegisterSaiadrType Data register
@@ -2165,14 +2127,18 @@ func (r *RegisterSaibclrfrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSaibclrfrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSaibclrfrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSaibclrfrType) HasBits(mask uint32) bool {
@@ -2185,18 +2151,11 @@ const (
 	RegisterSaibclrfrFieldCovrudrMask  = 0x1
 )
 
-// GetCovrudr Clear overrun / underrun. This bit is write only. Programming this bit to 1 clears the OVRUDR flag in the SAI_xSR register. Reading this bit always returns the value 0.
-func (r *RegisterSaibclrfrType) GetCovrudr() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSaibclrfrFieldCovrudrMask) != 0
-}
-
-// SetCovrudr Clear overrun / underrun. This bit is write only. Programming this bit to 1 clears the OVRUDR flag in the SAI_xSR register. Reading this bit always returns the value 0.
-func (r *RegisterSaibclrfrType) SetCovrudr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSaibclrfrFieldCovrudrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSaibclrfrFieldCovrudrMask)
-	}
+// ClearCovrudr Clear overrun / underrun. This bit is write only. Programming this bit to 1 clears the OVRUDR flag in the SAI_xSR register. Reading this bit always returns the value 0.
+//
+// ClearCovrudr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSaibclrfrType) ClearCovrudr() {
+	volatile.StoreUint32((*uint32)(r), RegisterSaibclrfrFieldCovrudrMask)
 }
 
 const (
@@ -2204,18 +2163,11 @@ const (
 	RegisterSaibclrfrFieldCmutedetMask  = 0x2
 )
 
-// GetCmutedet Mute detection flag. This bit is write only. Programming this bit to 1 clears the MUTEDET flag in the SAI_xSR register. Reading this bit always returns the value 0.
-func (r *RegisterSaibclrfrType) GetCmutedet() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSaibclrfrFieldCmutedetMask) != 0
-}
-
-// SetCmutedet Mute detection flag. This bit is write only. Programming this bit to 1 clears the MUTEDET flag in the SAI_xSR register. Reading this bit always returns the value 0.
-func (r *RegisterSaibclrfrType) SetCmutedet(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSaibclrfrFieldCmutedetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSaibclrfrFieldCmutedetMask)
-	}
+// ClearCmutedet Mute detection flag. This bit is write only. Programming this bit to 1 clears the MUTEDET flag in the SAI_xSR register. Reading this bit always returns the value 0.
+//
+// ClearCmutedet clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSaibclrfrType) ClearCmutedet() {
+	volatile.StoreUint32((*uint32)(r), RegisterSaibclrfrFieldCmutedetMask)
 }
 
 const (
@@ -2223,18 +2175,11 @@ const (
 	RegisterSaibclrfrFieldCwckcfgMask  = 0x4
 )
 
-// GetCwckcfg Clear wrong clock configuration flag. This bit is write only. Programming this bit to 1 clears the WCKCFG flag in the SAI_xSR register. This bit is used only when the audio block is set as master (MODE[1] = 0) and NODIV = 0 in the SAI_xCR1 register. Reading this bit always returns the value 0.
-func (r *RegisterSaibclrfrType) GetCwckcfg() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSaibclrfrFieldCwckcfgMask) != 0
-}
-
-// SetCwckcfg Clear wrong clock configuration flag. This bit is write only. Programming this bit to 1 clears the WCKCFG flag in the SAI_xSR register. This bit is used only when the audio block is set as master (MODE[1] = 0) and NODIV = 0 in the SAI_xCR1 register. Reading this bit always returns the value 0.
-func (r *RegisterSaibclrfrType) SetCwckcfg(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSaibclrfrFieldCwckcfgMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSaibclrfrFieldCwckcfgMask)
-	}
+// ClearCwckcfg Clear wrong clock configuration flag. This bit is write only. Programming this bit to 1 clears the WCKCFG flag in the SAI_xSR register. This bit is used only when the audio block is set as master (MODE[1] = 0) and NODIV = 0 in the SAI_xCR1 register. Reading this bit always returns the value 0.
+//
+// ClearCwckcfg clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSaibclrfrType) ClearCwckcfg() {
+	volatile.StoreUint32((*uint32)(r), RegisterSaibclrfrFieldCwckcfgMask)
 }
 
 const (
@@ -2242,18 +2187,11 @@ const (
 	RegisterSaibclrfrFieldCcnrdyMask  = 0x10
 )
 
-// GetCcnrdy Clear Codec not ready flag. This bit is write only. Programming this bit to 1 clears the CNRDY flag in the SAI_xSR register. This bit is used only when the AC97 audio protocol is selected in the SAI_xCR1 register. Reading this bit always returns the value 0.
-func (r *RegisterSaibclrfrType) GetCcnrdy() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSaibclrfrFieldCcnrdyMask) != 0
-}
-
-// SetCcnrdy Clear Codec not ready flag. This bit is write only. Programming this bit to 1 clears the CNRDY flag in the SAI_xSR register. This bit is used only when the AC97 audio protocol is selected in the SAI_xCR1 register. Reading this bit always returns the value 0.
-func (r *RegisterSaibclrfrType) SetCcnrdy(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSaibclrfrFieldCcnrdyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSaibclrfrFieldCcnrdyMask)
-	}
+// ClearCcnrdy Clear Codec not ready flag. This bit is write only. Programming this bit to 1 clears the CNRDY flag in the SAI_xSR register. This bit is used only when the AC97 audio protocol is selected in the SAI_xCR1 register. Reading this bit always returns the value 0.
+//
+// ClearCcnrdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSaibclrfrType) ClearCcnrdy() {
+	volatile.StoreUint32((*uint32)(r), RegisterSaibclrfrFieldCcnrdyMask)
 }
 
 const (
@@ -2261,18 +2199,11 @@ const (
 	RegisterSaibclrfrFieldCafsdetMask  = 0x20
 )
 
-// GetCafsdet Clear anticipated frame synchronization detection flag. This bit is write only. Programming this bit to 1 clears the AFSDET flag in the SAI_xSR register. It is not used in AC97or SPDIF mode. Reading this bit always returns the value 0.
-func (r *RegisterSaibclrfrType) GetCafsdet() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSaibclrfrFieldCafsdetMask) != 0
-}
-
-// SetCafsdet Clear anticipated frame synchronization detection flag. This bit is write only. Programming this bit to 1 clears the AFSDET flag in the SAI_xSR register. It is not used in AC97or SPDIF mode. Reading this bit always returns the value 0.
-func (r *RegisterSaibclrfrType) SetCafsdet(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSaibclrfrFieldCafsdetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSaibclrfrFieldCafsdetMask)
-	}
+// ClearCafsdet Clear anticipated frame synchronization detection flag. This bit is write only. Programming this bit to 1 clears the AFSDET flag in the SAI_xSR register. It is not used in AC97or SPDIF mode. Reading this bit always returns the value 0.
+//
+// ClearCafsdet clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSaibclrfrType) ClearCafsdet() {
+	volatile.StoreUint32((*uint32)(r), RegisterSaibclrfrFieldCafsdetMask)
 }
 
 const (
@@ -2280,18 +2211,11 @@ const (
 	RegisterSaibclrfrFieldClfsdetMask  = 0x40
 )
 
-// GetClfsdet Clear late frame synchronization detection flag. This bit is write only. Programming this bit to 1 clears the LFSDET flag in the SAI_xSR register. This bit is not used in AC97or SPDIF mode Reading this bit always returns the value 0.
-func (r *RegisterSaibclrfrType) GetClfsdet() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterSaibclrfrFieldClfsdetMask) != 0
-}
-
-// SetClfsdet Clear late frame synchronization detection flag. This bit is write only. Programming this bit to 1 clears the LFSDET flag in the SAI_xSR register. This bit is not used in AC97or SPDIF mode Reading this bit always returns the value 0.
-func (r *RegisterSaibclrfrType) SetClfsdet(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSaibclrfrFieldClfsdetMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSaibclrfrFieldClfsdetMask)
-	}
+// ClearClfsdet Clear late frame synchronization detection flag. This bit is write only. Programming this bit to 1 clears the LFSDET flag in the SAI_xSR register. This bit is not used in AC97or SPDIF mode Reading this bit always returns the value 0.
+//
+// ClearClfsdet clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSaibclrfrType) ClearClfsdet() {
+	volatile.StoreUint32((*uint32)(r), RegisterSaibclrfrFieldClfsdetMask)
 }
 
 // RegisterSaibdrType Data register

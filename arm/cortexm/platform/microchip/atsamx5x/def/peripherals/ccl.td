@@ -6,7 +6,7 @@ include "base.td"
 def CCLPeripheral : PeripheralType<"CCL", "Configurable Custom Logic"> {
   let registers = [
     Register<"CTRL", 0x0, 8, [
-      Field<"SWRST", 0, 1, ReadWrite, "Software Reset">,
+      Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"RUNSTDBY", 6, 1, ReadWrite, "Run in Standby">,
     ], "Control">,

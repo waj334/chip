@@ -277,224 +277,224 @@ def SAADCPeripheral : PeripheralType<"SAADC", "Successive approximation register
       ]>,
     ], "Enable or disable interrupt">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"STARTED", 0, 1, ReadWrite, "Write '1' to enable interrupt for event STARTED", [
+      Field<"STARTED", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event STARTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"END", 1, 1, ReadWrite, "Write '1' to enable interrupt for event END", [
+      Field<"END", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event END", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"DONE", 2, 1, ReadWrite, "Write '1' to enable interrupt for event DONE", [
+      Field<"DONE", 2, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event DONE", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"RESULTDONE", 3, 1, ReadWrite, "Write '1' to enable interrupt for event RESULTDONE", [
+      Field<"RESULTDONE", 3, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event RESULTDONE", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CALIBRATEDONE", 4, 1, ReadWrite, "Write '1' to enable interrupt for event CALIBRATEDONE", [
+      Field<"CALIBRATEDONE", 4, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CALIBRATEDONE", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"STOPPED", 5, 1, ReadWrite, "Write '1' to enable interrupt for event STOPPED", [
+      Field<"STOPPED", 5, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event STOPPED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH0LIMITH", 6, 1, ReadWrite, "Write '1' to enable interrupt for event CH0LIMITH", [
+      Field<"CH0LIMITH", 6, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH0LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH0LIMITL", 7, 1, ReadWrite, "Write '1' to enable interrupt for event CH0LIMITL", [
+      Field<"CH0LIMITL", 7, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH0LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH1LIMITH", 8, 1, ReadWrite, "Write '1' to enable interrupt for event CH1LIMITH", [
+      Field<"CH1LIMITH", 8, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH1LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH1LIMITL", 9, 1, ReadWrite, "Write '1' to enable interrupt for event CH1LIMITL", [
+      Field<"CH1LIMITL", 9, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH1LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH2LIMITH", 10, 1, ReadWrite, "Write '1' to enable interrupt for event CH2LIMITH", [
+      Field<"CH2LIMITH", 10, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH2LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH2LIMITL", 11, 1, ReadWrite, "Write '1' to enable interrupt for event CH2LIMITL", [
+      Field<"CH2LIMITL", 11, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH2LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH3LIMITH", 12, 1, ReadWrite, "Write '1' to enable interrupt for event CH3LIMITH", [
+      Field<"CH3LIMITH", 12, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH3LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH3LIMITL", 13, 1, ReadWrite, "Write '1' to enable interrupt for event CH3LIMITL", [
+      Field<"CH3LIMITL", 13, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH3LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH4LIMITH", 14, 1, ReadWrite, "Write '1' to enable interrupt for event CH4LIMITH", [
+      Field<"CH4LIMITH", 14, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH4LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH4LIMITL", 15, 1, ReadWrite, "Write '1' to enable interrupt for event CH4LIMITL", [
+      Field<"CH4LIMITL", 15, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH4LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH5LIMITH", 16, 1, ReadWrite, "Write '1' to enable interrupt for event CH5LIMITH", [
+      Field<"CH5LIMITH", 16, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH5LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH5LIMITL", 17, 1, ReadWrite, "Write '1' to enable interrupt for event CH5LIMITL", [
+      Field<"CH5LIMITL", 17, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH5LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH6LIMITH", 18, 1, ReadWrite, "Write '1' to enable interrupt for event CH6LIMITH", [
+      Field<"CH6LIMITH", 18, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH6LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH6LIMITL", 19, 1, ReadWrite, "Write '1' to enable interrupt for event CH6LIMITL", [
+      Field<"CH6LIMITL", 19, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH6LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH7LIMITH", 20, 1, ReadWrite, "Write '1' to enable interrupt for event CH7LIMITH", [
+      Field<"CH7LIMITH", 20, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH7LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"CH7LIMITL", 21, 1, ReadWrite, "Write '1' to enable interrupt for event CH7LIMITL", [
+      Field<"CH7LIMITL", 21, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event CH7LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"STARTED", 0, 1, ReadWrite, "Write '1' to disable interrupt for event STARTED", [
+      Field<"STARTED", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event STARTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"END", 1, 1, ReadWrite, "Write '1' to disable interrupt for event END", [
+      Field<"END", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event END", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"DONE", 2, 1, ReadWrite, "Write '1' to disable interrupt for event DONE", [
+      Field<"DONE", 2, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event DONE", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"RESULTDONE", 3, 1, ReadWrite, "Write '1' to disable interrupt for event RESULTDONE", [
+      Field<"RESULTDONE", 3, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event RESULTDONE", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CALIBRATEDONE", 4, 1, ReadWrite, "Write '1' to disable interrupt for event CALIBRATEDONE", [
+      Field<"CALIBRATEDONE", 4, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CALIBRATEDONE", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"STOPPED", 5, 1, ReadWrite, "Write '1' to disable interrupt for event STOPPED", [
+      Field<"STOPPED", 5, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event STOPPED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH0LIMITH", 6, 1, ReadWrite, "Write '1' to disable interrupt for event CH0LIMITH", [
+      Field<"CH0LIMITH", 6, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH0LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH0LIMITL", 7, 1, ReadWrite, "Write '1' to disable interrupt for event CH0LIMITL", [
+      Field<"CH0LIMITL", 7, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH0LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH1LIMITH", 8, 1, ReadWrite, "Write '1' to disable interrupt for event CH1LIMITH", [
+      Field<"CH1LIMITH", 8, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH1LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH1LIMITL", 9, 1, ReadWrite, "Write '1' to disable interrupt for event CH1LIMITL", [
+      Field<"CH1LIMITL", 9, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH1LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH2LIMITH", 10, 1, ReadWrite, "Write '1' to disable interrupt for event CH2LIMITH", [
+      Field<"CH2LIMITH", 10, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH2LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH2LIMITL", 11, 1, ReadWrite, "Write '1' to disable interrupt for event CH2LIMITL", [
+      Field<"CH2LIMITL", 11, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH2LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH3LIMITH", 12, 1, ReadWrite, "Write '1' to disable interrupt for event CH3LIMITH", [
+      Field<"CH3LIMITH", 12, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH3LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH3LIMITL", 13, 1, ReadWrite, "Write '1' to disable interrupt for event CH3LIMITL", [
+      Field<"CH3LIMITL", 13, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH3LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH4LIMITH", 14, 1, ReadWrite, "Write '1' to disable interrupt for event CH4LIMITH", [
+      Field<"CH4LIMITH", 14, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH4LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH4LIMITL", 15, 1, ReadWrite, "Write '1' to disable interrupt for event CH4LIMITL", [
+      Field<"CH4LIMITL", 15, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH4LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH5LIMITH", 16, 1, ReadWrite, "Write '1' to disable interrupt for event CH5LIMITH", [
+      Field<"CH5LIMITH", 16, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH5LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH5LIMITL", 17, 1, ReadWrite, "Write '1' to disable interrupt for event CH5LIMITL", [
+      Field<"CH5LIMITL", 17, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH5LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH6LIMITH", 18, 1, ReadWrite, "Write '1' to disable interrupt for event CH6LIMITH", [
+      Field<"CH6LIMITH", 18, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH6LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH6LIMITL", 19, 1, ReadWrite, "Write '1' to disable interrupt for event CH6LIMITL", [
+      Field<"CH6LIMITL", 19, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH6LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH7LIMITH", 20, 1, ReadWrite, "Write '1' to disable interrupt for event CH7LIMITH", [
+      Field<"CH7LIMITH", 20, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH7LIMITH", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"CH7LIMITL", 21, 1, ReadWrite, "Write '1' to disable interrupt for event CH7LIMITL", [
+      Field<"CH7LIMITL", 21, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event CH7LIMITL", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

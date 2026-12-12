@@ -93,14 +93,18 @@ func (r *RegisterCh0csrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh0csrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh0csrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)&^mask)
 }
 
 func (r *RegisterCh0csrType) HasBits(mask uint32) bool {
@@ -121,9 +125,9 @@ func (r *RegisterCh0csrType) GetEn() bool {
 // SetEn Enable the PWM channel.
 func (r *RegisterCh0csrType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)|RegisterCh0csrFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)&^RegisterCh0csrFieldEnMask)
 	}
 }
 
@@ -140,9 +144,9 @@ func (r *RegisterCh0csrType) GetPhcorrect() bool {
 // SetPhcorrect 1: Enable phase-correct modulation. 0: Trailing-edge
 func (r *RegisterCh0csrType) SetPhcorrect(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)|RegisterCh0csrFieldPhcorrectMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)&^RegisterCh0csrFieldPhcorrectMask)
 	}
 }
 
@@ -159,9 +163,9 @@ func (r *RegisterCh0csrType) GetAinv() bool {
 // SetAinv Invert output A
 func (r *RegisterCh0csrType) SetAinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)|RegisterCh0csrFieldAinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)&^RegisterCh0csrFieldAinvMask)
 	}
 }
 
@@ -178,9 +182,9 @@ func (r *RegisterCh0csrType) GetBinv() bool {
 // SetBinv Invert output B
 func (r *RegisterCh0csrType) SetBinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)|RegisterCh0csrFieldBinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)&^RegisterCh0csrFieldBinvMask)
 	}
 }
 
@@ -208,7 +212,7 @@ func (r *RegisterCh0csrType) GetDivmode() RegisterCh0csrFieldDivmodeEnumType {
 }
 
 func (r *RegisterCh0csrType) SetDivmode(value RegisterCh0csrFieldDivmodeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh0csrFieldDivmodeMask)|(uint32(value)<<RegisterCh0csrFieldDivmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|(uint32(value)<<RegisterCh0csrFieldDivmodeShift))
 }
 
 const (
@@ -222,12 +226,10 @@ func (r *RegisterCh0csrType) GetPhret() bool {
 }
 
 // SetPhret Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.
-func (r *RegisterCh0csrType) SetPhret(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0csrFieldPhretMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0csrFieldPhretMask)
-	}
+//
+// SetPhret sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh0csrType) SetPhret() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh0csrFieldPhretMask)
 }
 
 const (
@@ -241,12 +243,10 @@ func (r *RegisterCh0csrType) GetPhadv() bool {
 }
 
 // SetPhadv Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)
-func (r *RegisterCh0csrType) SetPhadv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh0csrFieldPhadvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh0csrFieldPhadvMask)
-	}
+//
+// SetPhadv sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh0csrType) SetPhadv() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh0csrFieldPhadvMask)
 }
 
 // RegisterCh0divType INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
@@ -442,14 +442,18 @@ func (r *RegisterCh1csrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh1csrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh1csrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)&^mask)
 }
 
 func (r *RegisterCh1csrType) HasBits(mask uint32) bool {
@@ -470,9 +474,9 @@ func (r *RegisterCh1csrType) GetEn() bool {
 // SetEn Enable the PWM channel.
 func (r *RegisterCh1csrType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)|RegisterCh1csrFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)&^RegisterCh1csrFieldEnMask)
 	}
 }
 
@@ -489,9 +493,9 @@ func (r *RegisterCh1csrType) GetPhcorrect() bool {
 // SetPhcorrect 1: Enable phase-correct modulation. 0: Trailing-edge
 func (r *RegisterCh1csrType) SetPhcorrect(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)|RegisterCh1csrFieldPhcorrectMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)&^RegisterCh1csrFieldPhcorrectMask)
 	}
 }
 
@@ -508,9 +512,9 @@ func (r *RegisterCh1csrType) GetAinv() bool {
 // SetAinv Invert output A
 func (r *RegisterCh1csrType) SetAinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)|RegisterCh1csrFieldAinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)&^RegisterCh1csrFieldAinvMask)
 	}
 }
 
@@ -527,9 +531,9 @@ func (r *RegisterCh1csrType) GetBinv() bool {
 // SetBinv Invert output B
 func (r *RegisterCh1csrType) SetBinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)|RegisterCh1csrFieldBinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)&^RegisterCh1csrFieldBinvMask)
 	}
 }
 
@@ -557,7 +561,7 @@ func (r *RegisterCh1csrType) GetDivmode() RegisterCh1csrFieldDivmodeEnumType {
 }
 
 func (r *RegisterCh1csrType) SetDivmode(value RegisterCh1csrFieldDivmodeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh1csrFieldDivmodeMask)|(uint32(value)<<RegisterCh1csrFieldDivmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|(uint32(value)<<RegisterCh1csrFieldDivmodeShift))
 }
 
 const (
@@ -571,12 +575,10 @@ func (r *RegisterCh1csrType) GetPhret() bool {
 }
 
 // SetPhret Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.
-func (r *RegisterCh1csrType) SetPhret(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1csrFieldPhretMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1csrFieldPhretMask)
-	}
+//
+// SetPhret sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh1csrType) SetPhret() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh1csrFieldPhretMask)
 }
 
 const (
@@ -590,12 +592,10 @@ func (r *RegisterCh1csrType) GetPhadv() bool {
 }
 
 // SetPhadv Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)
-func (r *RegisterCh1csrType) SetPhadv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh1csrFieldPhadvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh1csrFieldPhadvMask)
-	}
+//
+// SetPhadv sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh1csrType) SetPhadv() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh1csrFieldPhadvMask)
 }
 
 // RegisterCh1divType INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
@@ -791,14 +791,18 @@ func (r *RegisterCh2csrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh2csrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh2csrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)&^mask)
 }
 
 func (r *RegisterCh2csrType) HasBits(mask uint32) bool {
@@ -819,9 +823,9 @@ func (r *RegisterCh2csrType) GetEn() bool {
 // SetEn Enable the PWM channel.
 func (r *RegisterCh2csrType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)|RegisterCh2csrFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)&^RegisterCh2csrFieldEnMask)
 	}
 }
 
@@ -838,9 +842,9 @@ func (r *RegisterCh2csrType) GetPhcorrect() bool {
 // SetPhcorrect 1: Enable phase-correct modulation. 0: Trailing-edge
 func (r *RegisterCh2csrType) SetPhcorrect(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)|RegisterCh2csrFieldPhcorrectMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)&^RegisterCh2csrFieldPhcorrectMask)
 	}
 }
 
@@ -857,9 +861,9 @@ func (r *RegisterCh2csrType) GetAinv() bool {
 // SetAinv Invert output A
 func (r *RegisterCh2csrType) SetAinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)|RegisterCh2csrFieldAinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)&^RegisterCh2csrFieldAinvMask)
 	}
 }
 
@@ -876,9 +880,9 @@ func (r *RegisterCh2csrType) GetBinv() bool {
 // SetBinv Invert output B
 func (r *RegisterCh2csrType) SetBinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)|RegisterCh2csrFieldBinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)&^RegisterCh2csrFieldBinvMask)
 	}
 }
 
@@ -906,7 +910,7 @@ func (r *RegisterCh2csrType) GetDivmode() RegisterCh2csrFieldDivmodeEnumType {
 }
 
 func (r *RegisterCh2csrType) SetDivmode(value RegisterCh2csrFieldDivmodeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh2csrFieldDivmodeMask)|(uint32(value)<<RegisterCh2csrFieldDivmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|(uint32(value)<<RegisterCh2csrFieldDivmodeShift))
 }
 
 const (
@@ -920,12 +924,10 @@ func (r *RegisterCh2csrType) GetPhret() bool {
 }
 
 // SetPhret Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.
-func (r *RegisterCh2csrType) SetPhret(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2csrFieldPhretMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2csrFieldPhretMask)
-	}
+//
+// SetPhret sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh2csrType) SetPhret() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh2csrFieldPhretMask)
 }
 
 const (
@@ -939,12 +941,10 @@ func (r *RegisterCh2csrType) GetPhadv() bool {
 }
 
 // SetPhadv Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)
-func (r *RegisterCh2csrType) SetPhadv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh2csrFieldPhadvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh2csrFieldPhadvMask)
-	}
+//
+// SetPhadv sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh2csrType) SetPhadv() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh2csrFieldPhadvMask)
 }
 
 // RegisterCh2divType INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
@@ -1140,14 +1140,18 @@ func (r *RegisterCh3csrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh3csrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh3csrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)&^mask)
 }
 
 func (r *RegisterCh3csrType) HasBits(mask uint32) bool {
@@ -1168,9 +1172,9 @@ func (r *RegisterCh3csrType) GetEn() bool {
 // SetEn Enable the PWM channel.
 func (r *RegisterCh3csrType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)|RegisterCh3csrFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)&^RegisterCh3csrFieldEnMask)
 	}
 }
 
@@ -1187,9 +1191,9 @@ func (r *RegisterCh3csrType) GetPhcorrect() bool {
 // SetPhcorrect 1: Enable phase-correct modulation. 0: Trailing-edge
 func (r *RegisterCh3csrType) SetPhcorrect(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)|RegisterCh3csrFieldPhcorrectMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)&^RegisterCh3csrFieldPhcorrectMask)
 	}
 }
 
@@ -1206,9 +1210,9 @@ func (r *RegisterCh3csrType) GetAinv() bool {
 // SetAinv Invert output A
 func (r *RegisterCh3csrType) SetAinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)|RegisterCh3csrFieldAinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)&^RegisterCh3csrFieldAinvMask)
 	}
 }
 
@@ -1225,9 +1229,9 @@ func (r *RegisterCh3csrType) GetBinv() bool {
 // SetBinv Invert output B
 func (r *RegisterCh3csrType) SetBinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)|RegisterCh3csrFieldBinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)&^RegisterCh3csrFieldBinvMask)
 	}
 }
 
@@ -1255,7 +1259,7 @@ func (r *RegisterCh3csrType) GetDivmode() RegisterCh3csrFieldDivmodeEnumType {
 }
 
 func (r *RegisterCh3csrType) SetDivmode(value RegisterCh3csrFieldDivmodeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh3csrFieldDivmodeMask)|(uint32(value)<<RegisterCh3csrFieldDivmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|(uint32(value)<<RegisterCh3csrFieldDivmodeShift))
 }
 
 const (
@@ -1269,12 +1273,10 @@ func (r *RegisterCh3csrType) GetPhret() bool {
 }
 
 // SetPhret Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.
-func (r *RegisterCh3csrType) SetPhret(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3csrFieldPhretMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3csrFieldPhretMask)
-	}
+//
+// SetPhret sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh3csrType) SetPhret() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh3csrFieldPhretMask)
 }
 
 const (
@@ -1288,12 +1290,10 @@ func (r *RegisterCh3csrType) GetPhadv() bool {
 }
 
 // SetPhadv Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)
-func (r *RegisterCh3csrType) SetPhadv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh3csrFieldPhadvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh3csrFieldPhadvMask)
-	}
+//
+// SetPhadv sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh3csrType) SetPhadv() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh3csrFieldPhadvMask)
 }
 
 // RegisterCh3divType INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
@@ -1489,14 +1489,18 @@ func (r *RegisterCh4csrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh4csrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh4csrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)&^mask)
 }
 
 func (r *RegisterCh4csrType) HasBits(mask uint32) bool {
@@ -1517,9 +1521,9 @@ func (r *RegisterCh4csrType) GetEn() bool {
 // SetEn Enable the PWM channel.
 func (r *RegisterCh4csrType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)|RegisterCh4csrFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)&^RegisterCh4csrFieldEnMask)
 	}
 }
 
@@ -1536,9 +1540,9 @@ func (r *RegisterCh4csrType) GetPhcorrect() bool {
 // SetPhcorrect 1: Enable phase-correct modulation. 0: Trailing-edge
 func (r *RegisterCh4csrType) SetPhcorrect(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)|RegisterCh4csrFieldPhcorrectMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)&^RegisterCh4csrFieldPhcorrectMask)
 	}
 }
 
@@ -1555,9 +1559,9 @@ func (r *RegisterCh4csrType) GetAinv() bool {
 // SetAinv Invert output A
 func (r *RegisterCh4csrType) SetAinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)|RegisterCh4csrFieldAinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)&^RegisterCh4csrFieldAinvMask)
 	}
 }
 
@@ -1574,9 +1578,9 @@ func (r *RegisterCh4csrType) GetBinv() bool {
 // SetBinv Invert output B
 func (r *RegisterCh4csrType) SetBinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)|RegisterCh4csrFieldBinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)&^RegisterCh4csrFieldBinvMask)
 	}
 }
 
@@ -1604,7 +1608,7 @@ func (r *RegisterCh4csrType) GetDivmode() RegisterCh4csrFieldDivmodeEnumType {
 }
 
 func (r *RegisterCh4csrType) SetDivmode(value RegisterCh4csrFieldDivmodeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh4csrFieldDivmodeMask)|(uint32(value)<<RegisterCh4csrFieldDivmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|(uint32(value)<<RegisterCh4csrFieldDivmodeShift))
 }
 
 const (
@@ -1618,12 +1622,10 @@ func (r *RegisterCh4csrType) GetPhret() bool {
 }
 
 // SetPhret Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.
-func (r *RegisterCh4csrType) SetPhret(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4csrFieldPhretMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4csrFieldPhretMask)
-	}
+//
+// SetPhret sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh4csrType) SetPhret() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh4csrFieldPhretMask)
 }
 
 const (
@@ -1637,12 +1639,10 @@ func (r *RegisterCh4csrType) GetPhadv() bool {
 }
 
 // SetPhadv Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)
-func (r *RegisterCh4csrType) SetPhadv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh4csrFieldPhadvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh4csrFieldPhadvMask)
-	}
+//
+// SetPhadv sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh4csrType) SetPhadv() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh4csrFieldPhadvMask)
 }
 
 // RegisterCh4divType INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
@@ -1838,14 +1838,18 @@ func (r *RegisterCh5csrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh5csrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh5csrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)&^mask)
 }
 
 func (r *RegisterCh5csrType) HasBits(mask uint32) bool {
@@ -1866,9 +1870,9 @@ func (r *RegisterCh5csrType) GetEn() bool {
 // SetEn Enable the PWM channel.
 func (r *RegisterCh5csrType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)|RegisterCh5csrFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)&^RegisterCh5csrFieldEnMask)
 	}
 }
 
@@ -1885,9 +1889,9 @@ func (r *RegisterCh5csrType) GetPhcorrect() bool {
 // SetPhcorrect 1: Enable phase-correct modulation. 0: Trailing-edge
 func (r *RegisterCh5csrType) SetPhcorrect(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)|RegisterCh5csrFieldPhcorrectMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)&^RegisterCh5csrFieldPhcorrectMask)
 	}
 }
 
@@ -1904,9 +1908,9 @@ func (r *RegisterCh5csrType) GetAinv() bool {
 // SetAinv Invert output A
 func (r *RegisterCh5csrType) SetAinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)|RegisterCh5csrFieldAinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)&^RegisterCh5csrFieldAinvMask)
 	}
 }
 
@@ -1923,9 +1927,9 @@ func (r *RegisterCh5csrType) GetBinv() bool {
 // SetBinv Invert output B
 func (r *RegisterCh5csrType) SetBinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)|RegisterCh5csrFieldBinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)&^RegisterCh5csrFieldBinvMask)
 	}
 }
 
@@ -1953,7 +1957,7 @@ func (r *RegisterCh5csrType) GetDivmode() RegisterCh5csrFieldDivmodeEnumType {
 }
 
 func (r *RegisterCh5csrType) SetDivmode(value RegisterCh5csrFieldDivmodeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh5csrFieldDivmodeMask)|(uint32(value)<<RegisterCh5csrFieldDivmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|(uint32(value)<<RegisterCh5csrFieldDivmodeShift))
 }
 
 const (
@@ -1967,12 +1971,10 @@ func (r *RegisterCh5csrType) GetPhret() bool {
 }
 
 // SetPhret Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.
-func (r *RegisterCh5csrType) SetPhret(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5csrFieldPhretMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5csrFieldPhretMask)
-	}
+//
+// SetPhret sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh5csrType) SetPhret() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh5csrFieldPhretMask)
 }
 
 const (
@@ -1986,12 +1988,10 @@ func (r *RegisterCh5csrType) GetPhadv() bool {
 }
 
 // SetPhadv Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)
-func (r *RegisterCh5csrType) SetPhadv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh5csrFieldPhadvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh5csrFieldPhadvMask)
-	}
+//
+// SetPhadv sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh5csrType) SetPhadv() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh5csrFieldPhadvMask)
 }
 
 // RegisterCh5divType INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
@@ -2187,14 +2187,18 @@ func (r *RegisterCh6csrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh6csrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh6csrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)&^mask)
 }
 
 func (r *RegisterCh6csrType) HasBits(mask uint32) bool {
@@ -2215,9 +2219,9 @@ func (r *RegisterCh6csrType) GetEn() bool {
 // SetEn Enable the PWM channel.
 func (r *RegisterCh6csrType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)|RegisterCh6csrFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)&^RegisterCh6csrFieldEnMask)
 	}
 }
 
@@ -2234,9 +2238,9 @@ func (r *RegisterCh6csrType) GetPhcorrect() bool {
 // SetPhcorrect 1: Enable phase-correct modulation. 0: Trailing-edge
 func (r *RegisterCh6csrType) SetPhcorrect(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)|RegisterCh6csrFieldPhcorrectMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)&^RegisterCh6csrFieldPhcorrectMask)
 	}
 }
 
@@ -2253,9 +2257,9 @@ func (r *RegisterCh6csrType) GetAinv() bool {
 // SetAinv Invert output A
 func (r *RegisterCh6csrType) SetAinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)|RegisterCh6csrFieldAinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)&^RegisterCh6csrFieldAinvMask)
 	}
 }
 
@@ -2272,9 +2276,9 @@ func (r *RegisterCh6csrType) GetBinv() bool {
 // SetBinv Invert output B
 func (r *RegisterCh6csrType) SetBinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)|RegisterCh6csrFieldBinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)&^RegisterCh6csrFieldBinvMask)
 	}
 }
 
@@ -2302,7 +2306,7 @@ func (r *RegisterCh6csrType) GetDivmode() RegisterCh6csrFieldDivmodeEnumType {
 }
 
 func (r *RegisterCh6csrType) SetDivmode(value RegisterCh6csrFieldDivmodeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh6csrFieldDivmodeMask)|(uint32(value)<<RegisterCh6csrFieldDivmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|(uint32(value)<<RegisterCh6csrFieldDivmodeShift))
 }
 
 const (
@@ -2316,12 +2320,10 @@ func (r *RegisterCh6csrType) GetPhret() bool {
 }
 
 // SetPhret Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.
-func (r *RegisterCh6csrType) SetPhret(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6csrFieldPhretMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6csrFieldPhretMask)
-	}
+//
+// SetPhret sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh6csrType) SetPhret() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh6csrFieldPhretMask)
 }
 
 const (
@@ -2335,12 +2337,10 @@ func (r *RegisterCh6csrType) GetPhadv() bool {
 }
 
 // SetPhadv Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)
-func (r *RegisterCh6csrType) SetPhadv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh6csrFieldPhadvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh6csrFieldPhadvMask)
-	}
+//
+// SetPhadv sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh6csrType) SetPhadv() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh6csrFieldPhadvMask)
 }
 
 // RegisterCh6divType INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
@@ -2536,14 +2536,18 @@ func (r *RegisterCh7csrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh7csrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh7csrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)&^mask)
 }
 
 func (r *RegisterCh7csrType) HasBits(mask uint32) bool {
@@ -2564,9 +2568,9 @@ func (r *RegisterCh7csrType) GetEn() bool {
 // SetEn Enable the PWM channel.
 func (r *RegisterCh7csrType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)|RegisterCh7csrFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)&^RegisterCh7csrFieldEnMask)
 	}
 }
 
@@ -2583,9 +2587,9 @@ func (r *RegisterCh7csrType) GetPhcorrect() bool {
 // SetPhcorrect 1: Enable phase-correct modulation. 0: Trailing-edge
 func (r *RegisterCh7csrType) SetPhcorrect(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)|RegisterCh7csrFieldPhcorrectMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)&^RegisterCh7csrFieldPhcorrectMask)
 	}
 }
 
@@ -2602,9 +2606,9 @@ func (r *RegisterCh7csrType) GetAinv() bool {
 // SetAinv Invert output A
 func (r *RegisterCh7csrType) SetAinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)|RegisterCh7csrFieldAinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)&^RegisterCh7csrFieldAinvMask)
 	}
 }
 
@@ -2621,9 +2625,9 @@ func (r *RegisterCh7csrType) GetBinv() bool {
 // SetBinv Invert output B
 func (r *RegisterCh7csrType) SetBinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)|RegisterCh7csrFieldBinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)&^RegisterCh7csrFieldBinvMask)
 	}
 }
 
@@ -2651,7 +2655,7 @@ func (r *RegisterCh7csrType) GetDivmode() RegisterCh7csrFieldDivmodeEnumType {
 }
 
 func (r *RegisterCh7csrType) SetDivmode(value RegisterCh7csrFieldDivmodeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh7csrFieldDivmodeMask)|(uint32(value)<<RegisterCh7csrFieldDivmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|(uint32(value)<<RegisterCh7csrFieldDivmodeShift))
 }
 
 const (
@@ -2665,12 +2669,10 @@ func (r *RegisterCh7csrType) GetPhret() bool {
 }
 
 // SetPhret Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.
-func (r *RegisterCh7csrType) SetPhret(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7csrFieldPhretMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7csrFieldPhretMask)
-	}
+//
+// SetPhret sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh7csrType) SetPhret() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh7csrFieldPhretMask)
 }
 
 const (
@@ -2684,12 +2686,10 @@ func (r *RegisterCh7csrType) GetPhadv() bool {
 }
 
 // SetPhadv Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)
-func (r *RegisterCh7csrType) SetPhadv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh7csrFieldPhadvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh7csrFieldPhadvMask)
-	}
+//
+// SetPhadv sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh7csrType) SetPhadv() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh7csrFieldPhadvMask)
 }
 
 // RegisterCh7divType INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
@@ -2885,14 +2885,18 @@ func (r *RegisterCh8csrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh8csrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh8csrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)&^mask)
 }
 
 func (r *RegisterCh8csrType) HasBits(mask uint32) bool {
@@ -2913,9 +2917,9 @@ func (r *RegisterCh8csrType) GetEn() bool {
 // SetEn Enable the PWM channel.
 func (r *RegisterCh8csrType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)|RegisterCh8csrFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)&^RegisterCh8csrFieldEnMask)
 	}
 }
 
@@ -2932,9 +2936,9 @@ func (r *RegisterCh8csrType) GetPhcorrect() bool {
 // SetPhcorrect 1: Enable phase-correct modulation. 0: Trailing-edge
 func (r *RegisterCh8csrType) SetPhcorrect(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)|RegisterCh8csrFieldPhcorrectMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)&^RegisterCh8csrFieldPhcorrectMask)
 	}
 }
 
@@ -2951,9 +2955,9 @@ func (r *RegisterCh8csrType) GetAinv() bool {
 // SetAinv Invert output A
 func (r *RegisterCh8csrType) SetAinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)|RegisterCh8csrFieldAinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)&^RegisterCh8csrFieldAinvMask)
 	}
 }
 
@@ -2970,9 +2974,9 @@ func (r *RegisterCh8csrType) GetBinv() bool {
 // SetBinv Invert output B
 func (r *RegisterCh8csrType) SetBinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)|RegisterCh8csrFieldBinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)&^RegisterCh8csrFieldBinvMask)
 	}
 }
 
@@ -3000,7 +3004,7 @@ func (r *RegisterCh8csrType) GetDivmode() RegisterCh8csrFieldDivmodeEnumType {
 }
 
 func (r *RegisterCh8csrType) SetDivmode(value RegisterCh8csrFieldDivmodeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh8csrFieldDivmodeMask)|(uint32(value)<<RegisterCh8csrFieldDivmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|(uint32(value)<<RegisterCh8csrFieldDivmodeShift))
 }
 
 const (
@@ -3014,12 +3018,10 @@ func (r *RegisterCh8csrType) GetPhret() bool {
 }
 
 // SetPhret Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.
-func (r *RegisterCh8csrType) SetPhret(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8csrFieldPhretMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8csrFieldPhretMask)
-	}
+//
+// SetPhret sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh8csrType) SetPhret() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh8csrFieldPhretMask)
 }
 
 const (
@@ -3033,12 +3035,10 @@ func (r *RegisterCh8csrType) GetPhadv() bool {
 }
 
 // SetPhadv Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)
-func (r *RegisterCh8csrType) SetPhadv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh8csrFieldPhadvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh8csrFieldPhadvMask)
-	}
+//
+// SetPhadv sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh8csrType) SetPhadv() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh8csrFieldPhadvMask)
 }
 
 // RegisterCh8divType INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
@@ -3234,14 +3234,18 @@ func (r *RegisterCh9csrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh9csrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh9csrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)&^mask)
 }
 
 func (r *RegisterCh9csrType) HasBits(mask uint32) bool {
@@ -3262,9 +3266,9 @@ func (r *RegisterCh9csrType) GetEn() bool {
 // SetEn Enable the PWM channel.
 func (r *RegisterCh9csrType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)|RegisterCh9csrFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)&^RegisterCh9csrFieldEnMask)
 	}
 }
 
@@ -3281,9 +3285,9 @@ func (r *RegisterCh9csrType) GetPhcorrect() bool {
 // SetPhcorrect 1: Enable phase-correct modulation. 0: Trailing-edge
 func (r *RegisterCh9csrType) SetPhcorrect(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)|RegisterCh9csrFieldPhcorrectMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)&^RegisterCh9csrFieldPhcorrectMask)
 	}
 }
 
@@ -3300,9 +3304,9 @@ func (r *RegisterCh9csrType) GetAinv() bool {
 // SetAinv Invert output A
 func (r *RegisterCh9csrType) SetAinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)|RegisterCh9csrFieldAinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)&^RegisterCh9csrFieldAinvMask)
 	}
 }
 
@@ -3319,9 +3323,9 @@ func (r *RegisterCh9csrType) GetBinv() bool {
 // SetBinv Invert output B
 func (r *RegisterCh9csrType) SetBinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)|RegisterCh9csrFieldBinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)&^RegisterCh9csrFieldBinvMask)
 	}
 }
 
@@ -3349,7 +3353,7 @@ func (r *RegisterCh9csrType) GetDivmode() RegisterCh9csrFieldDivmodeEnumType {
 }
 
 func (r *RegisterCh9csrType) SetDivmode(value RegisterCh9csrFieldDivmodeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh9csrFieldDivmodeMask)|(uint32(value)<<RegisterCh9csrFieldDivmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|(uint32(value)<<RegisterCh9csrFieldDivmodeShift))
 }
 
 const (
@@ -3363,12 +3367,10 @@ func (r *RegisterCh9csrType) GetPhret() bool {
 }
 
 // SetPhret Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.
-func (r *RegisterCh9csrType) SetPhret(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9csrFieldPhretMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9csrFieldPhretMask)
-	}
+//
+// SetPhret sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh9csrType) SetPhret() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh9csrFieldPhretMask)
 }
 
 const (
@@ -3382,12 +3384,10 @@ func (r *RegisterCh9csrType) GetPhadv() bool {
 }
 
 // SetPhadv Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)
-func (r *RegisterCh9csrType) SetPhadv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh9csrFieldPhadvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh9csrFieldPhadvMask)
-	}
+//
+// SetPhadv sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh9csrType) SetPhadv() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh9csrFieldPhadvMask)
 }
 
 // RegisterCh9divType INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
@@ -3583,14 +3583,18 @@ func (r *RegisterCh10csrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh10csrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh10csrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)&^mask)
 }
 
 func (r *RegisterCh10csrType) HasBits(mask uint32) bool {
@@ -3611,9 +3615,9 @@ func (r *RegisterCh10csrType) GetEn() bool {
 // SetEn Enable the PWM channel.
 func (r *RegisterCh10csrType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)|RegisterCh10csrFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)&^RegisterCh10csrFieldEnMask)
 	}
 }
 
@@ -3630,9 +3634,9 @@ func (r *RegisterCh10csrType) GetPhcorrect() bool {
 // SetPhcorrect 1: Enable phase-correct modulation. 0: Trailing-edge
 func (r *RegisterCh10csrType) SetPhcorrect(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)|RegisterCh10csrFieldPhcorrectMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)&^RegisterCh10csrFieldPhcorrectMask)
 	}
 }
 
@@ -3649,9 +3653,9 @@ func (r *RegisterCh10csrType) GetAinv() bool {
 // SetAinv Invert output A
 func (r *RegisterCh10csrType) SetAinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)|RegisterCh10csrFieldAinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)&^RegisterCh10csrFieldAinvMask)
 	}
 }
 
@@ -3668,9 +3672,9 @@ func (r *RegisterCh10csrType) GetBinv() bool {
 // SetBinv Invert output B
 func (r *RegisterCh10csrType) SetBinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)|RegisterCh10csrFieldBinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)&^RegisterCh10csrFieldBinvMask)
 	}
 }
 
@@ -3698,7 +3702,7 @@ func (r *RegisterCh10csrType) GetDivmode() RegisterCh10csrFieldDivmodeEnumType {
 }
 
 func (r *RegisterCh10csrType) SetDivmode(value RegisterCh10csrFieldDivmodeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh10csrFieldDivmodeMask)|(uint32(value)<<RegisterCh10csrFieldDivmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|(uint32(value)<<RegisterCh10csrFieldDivmodeShift))
 }
 
 const (
@@ -3712,12 +3716,10 @@ func (r *RegisterCh10csrType) GetPhret() bool {
 }
 
 // SetPhret Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.
-func (r *RegisterCh10csrType) SetPhret(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10csrFieldPhretMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10csrFieldPhretMask)
-	}
+//
+// SetPhret sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh10csrType) SetPhret() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh10csrFieldPhretMask)
 }
 
 const (
@@ -3731,12 +3733,10 @@ func (r *RegisterCh10csrType) GetPhadv() bool {
 }
 
 // SetPhadv Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)
-func (r *RegisterCh10csrType) SetPhadv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh10csrFieldPhadvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh10csrFieldPhadvMask)
-	}
+//
+// SetPhadv sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh10csrType) SetPhadv() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh10csrFieldPhadvMask)
 }
 
 // RegisterCh10divType INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
@@ -3932,14 +3932,18 @@ func (r *RegisterCh11csrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCh11csrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCh11csrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)&^mask)
 }
 
 func (r *RegisterCh11csrType) HasBits(mask uint32) bool {
@@ -3960,9 +3964,9 @@ func (r *RegisterCh11csrType) GetEn() bool {
 // SetEn Enable the PWM channel.
 func (r *RegisterCh11csrType) SetEn(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)|RegisterCh11csrFieldEnMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11csrFieldEnMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3e)&^RegisterCh11csrFieldEnMask)
 	}
 }
 
@@ -3979,9 +3983,9 @@ func (r *RegisterCh11csrType) GetPhcorrect() bool {
 // SetPhcorrect 1: Enable phase-correct modulation. 0: Trailing-edge
 func (r *RegisterCh11csrType) SetPhcorrect(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)|RegisterCh11csrFieldPhcorrectMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11csrFieldPhcorrectMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3d)&^RegisterCh11csrFieldPhcorrectMask)
 	}
 }
 
@@ -3998,9 +4002,9 @@ func (r *RegisterCh11csrType) GetAinv() bool {
 // SetAinv Invert output A
 func (r *RegisterCh11csrType) SetAinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)|RegisterCh11csrFieldAinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11csrFieldAinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3b)&^RegisterCh11csrFieldAinvMask)
 	}
 }
 
@@ -4017,9 +4021,9 @@ func (r *RegisterCh11csrType) GetBinv() bool {
 // SetBinv Invert output B
 func (r *RegisterCh11csrType) SetBinv(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)|RegisterCh11csrFieldBinvMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11csrFieldBinvMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x37)&^RegisterCh11csrFieldBinvMask)
 	}
 }
 
@@ -4047,7 +4051,7 @@ func (r *RegisterCh11csrType) GetDivmode() RegisterCh11csrFieldDivmodeEnumType {
 }
 
 func (r *RegisterCh11csrType) SetDivmode(value RegisterCh11csrFieldDivmodeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCh11csrFieldDivmodeMask)|(uint32(value)<<RegisterCh11csrFieldDivmodeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xf)|(uint32(value)<<RegisterCh11csrFieldDivmodeShift))
 }
 
 const (
@@ -4061,12 +4065,10 @@ func (r *RegisterCh11csrType) GetPhret() bool {
 }
 
 // SetPhret Retard the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running.
-func (r *RegisterCh11csrType) SetPhret(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11csrFieldPhretMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11csrFieldPhretMask)
-	}
+//
+// SetPhret sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh11csrType) SetPhret() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh11csrFieldPhretMask)
 }
 
 const (
@@ -4080,12 +4082,10 @@ func (r *RegisterCh11csrType) GetPhadv() bool {
 }
 
 // SetPhadv Advance the phase of the counter by 1 count, while it is running. Self-clearing. Write a 1, and poll until low. Counter must be running at less than full speed (div_int + div_frac / 16 > 1)
-func (r *RegisterCh11csrType) SetPhadv(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCh11csrFieldPhadvMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCh11csrFieldPhadvMask)
-	}
+//
+// SetPhadv sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCh11csrType) SetPhadv() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f)|RegisterCh11csrFieldPhadvMask)
 }
 
 // RegisterCh11divType INT and FRAC form a fixed-point fractional number. Counting rate is system clock frequency divided by this number. Fractional division uses simple 1st-order sigma-delta.
@@ -4511,14 +4511,18 @@ func (r *RegisterIntrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrType) HasBits(mask uint32) bool {
@@ -4535,12 +4539,9 @@ func (r *RegisterIntrType) GetCh0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldCh0Mask) != 0
 }
 
-func (r *RegisterIntrType) SetCh0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldCh0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldCh0Mask)
-	}
+// ClearCh0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearCh0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldCh0Mask)
 }
 
 const (
@@ -4552,12 +4553,9 @@ func (r *RegisterIntrType) GetCh1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldCh1Mask) != 0
 }
 
-func (r *RegisterIntrType) SetCh1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldCh1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldCh1Mask)
-	}
+// ClearCh1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearCh1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldCh1Mask)
 }
 
 const (
@@ -4569,12 +4567,9 @@ func (r *RegisterIntrType) GetCh2() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldCh2Mask) != 0
 }
 
-func (r *RegisterIntrType) SetCh2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldCh2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldCh2Mask)
-	}
+// ClearCh2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearCh2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldCh2Mask)
 }
 
 const (
@@ -4586,12 +4581,9 @@ func (r *RegisterIntrType) GetCh3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldCh3Mask) != 0
 }
 
-func (r *RegisterIntrType) SetCh3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldCh3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldCh3Mask)
-	}
+// ClearCh3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearCh3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldCh3Mask)
 }
 
 const (
@@ -4603,12 +4595,9 @@ func (r *RegisterIntrType) GetCh4() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldCh4Mask) != 0
 }
 
-func (r *RegisterIntrType) SetCh4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldCh4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldCh4Mask)
-	}
+// ClearCh4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearCh4() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldCh4Mask)
 }
 
 const (
@@ -4620,12 +4609,9 @@ func (r *RegisterIntrType) GetCh5() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldCh5Mask) != 0
 }
 
-func (r *RegisterIntrType) SetCh5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldCh5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldCh5Mask)
-	}
+// ClearCh5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearCh5() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldCh5Mask)
 }
 
 const (
@@ -4637,12 +4623,9 @@ func (r *RegisterIntrType) GetCh6() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldCh6Mask) != 0
 }
 
-func (r *RegisterIntrType) SetCh6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldCh6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldCh6Mask)
-	}
+// ClearCh6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearCh6() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldCh6Mask)
 }
 
 const (
@@ -4654,12 +4637,9 @@ func (r *RegisterIntrType) GetCh7() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldCh7Mask) != 0
 }
 
-func (r *RegisterIntrType) SetCh7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldCh7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldCh7Mask)
-	}
+// ClearCh7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearCh7() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldCh7Mask)
 }
 
 const (
@@ -4671,12 +4651,9 @@ func (r *RegisterIntrType) GetCh8() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldCh8Mask) != 0
 }
 
-func (r *RegisterIntrType) SetCh8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldCh8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldCh8Mask)
-	}
+// ClearCh8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearCh8() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldCh8Mask)
 }
 
 const (
@@ -4688,12 +4665,9 @@ func (r *RegisterIntrType) GetCh9() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldCh9Mask) != 0
 }
 
-func (r *RegisterIntrType) SetCh9(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldCh9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldCh9Mask)
-	}
+// ClearCh9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearCh9() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldCh9Mask)
 }
 
 const (
@@ -4705,12 +4679,9 @@ func (r *RegisterIntrType) GetCh10() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldCh10Mask) != 0
 }
 
-func (r *RegisterIntrType) SetCh10(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldCh10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldCh10Mask)
-	}
+// ClearCh10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearCh10() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldCh10Mask)
 }
 
 const (
@@ -4722,12 +4693,9 @@ func (r *RegisterIntrType) GetCh11() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldCh11Mask) != 0
 }
 
-func (r *RegisterIntrType) SetCh11(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldCh11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldCh11Mask)
-	}
+// ClearCh11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearCh11() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldCh11Mask)
 }
 
 // RegisterIrq0inteType Interrupt Enable for irq0

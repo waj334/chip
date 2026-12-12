@@ -37,14 +37,18 @@ func (r *RegisterIntenclrType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint8) bool {
@@ -62,13 +66,11 @@ func (r *RegisterIntenclrType) GetCkrdy() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntenclrFieldCkrdyMask) != 0
 }
 
-// SetCkrdy Clock Ready Interrupt Enable
-func (r *RegisterIntenclrType) SetCkrdy(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntenclrFieldCkrdyMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntenclrFieldCkrdyMask)
-	}
+// ClearCkrdy Clock Ready Interrupt Enable
+//
+// ClearCkrdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearCkrdy() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntenclrFieldCkrdyMask)
 }
 
 // RegisterIntensetType Interrupt Enable Set
@@ -82,14 +84,18 @@ func (r *RegisterIntensetType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint8) bool {
@@ -108,12 +114,10 @@ func (r *RegisterIntensetType) GetCkrdy() bool {
 }
 
 // SetCkrdy Clock Ready Interrupt Enable
-func (r *RegisterIntensetType) SetCkrdy(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntensetFieldCkrdyMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntensetFieldCkrdyMask)
-	}
+//
+// SetCkrdy sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetCkrdy() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntensetFieldCkrdyMask)
 }
 
 // RegisterIntflagType Interrupt Flag Status and Clear
@@ -127,14 +131,18 @@ func (r *RegisterIntflagType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntflagType) HasBits(mask uint8) bool {
@@ -152,13 +160,11 @@ func (r *RegisterIntflagType) GetCkrdy() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntflagFieldCkrdyMask) != 0
 }
 
-// SetCkrdy Clock Ready
-func (r *RegisterIntflagType) SetCkrdy(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntflagFieldCkrdyMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntflagFieldCkrdyMask)
-	}
+// ClearCkrdy Clock Ready
+//
+// ClearCkrdy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearCkrdy() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntflagFieldCkrdyMask)
 }
 
 // RegisterHsdivType HS Clock Division

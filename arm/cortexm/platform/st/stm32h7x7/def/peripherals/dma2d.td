@@ -7,9 +7,9 @@ def DMA2DPeripheral : PeripheralType<"DMA2D", "DMA2D"> {
   let accessWidth = 32;
   let registers = [
     Register<"CR", 0x0, 32, [
-      Field<"START", 0, 1, ReadWrite, "Start This bit can be used to launch the DMA2D according to the parameters loaded in the various configuration registers">,
+      Field<"START", 0, 1, ReadWriteOneToSet, "Start This bit can be used to launch the DMA2D according to the parameters loaded in the various configuration registers">,
       Field<"SUSP", 1, 1, ReadWrite, "Suspend This bit can be used to suspend the current transfer. This bit is set and reset by software. It is automatically reset by hardware when the START bit is reset.">,
-      Field<"ABORT", 2, 1, ReadWrite, "Abort This bit can be used to abort the current transfer. This bit is set by software and is automatically reset by hardware when the START bit is reset.">,
+      Field<"ABORT", 2, 1, ReadWriteOneToSet, "Abort This bit can be used to abort the current transfer. This bit is set by software and is automatically reset by hardware when the START bit is reset.">,
       Field<"TEIE", 8, 1, ReadWrite, "Transfer error interrupt enable This bit is set and cleared by software.">,
       Field<"TCIE", 9, 1, ReadWrite, "Transfer complete interrupt enable This bit is set and cleared by software.">,
       Field<"TWIE", 10, 1, ReadWrite, "Transfer watermark interrupt enable This bit is set and cleared by software.">,
@@ -27,12 +27,12 @@ def DMA2DPeripheral : PeripheralType<"DMA2D", "DMA2D"> {
       Field<"CEIF", 5, 1, ReadWrite, "Configuration error interrupt flag This bit is set when the START bit of DMA2D_CR, DMA2DFGPFCCR or DMA2D_BGPFCCR is set and a wrong configuration has been programmed.">,
     ], "DMA2D Interrupt Status Register">,
     Register<"IFCR", 0x8, 32, [
-      Field<"CTEIF", 0, 1, ReadWrite, "Clear Transfer error interrupt flag Programming this bit to 1 clears the TEIF flag in the DMA2D_ISR register">,
-      Field<"CTCIF", 1, 1, ReadWrite, "Clear transfer complete interrupt flag Programming this bit to 1 clears the TCIF flag in the DMA2D_ISR register">,
-      Field<"CTWIF", 2, 1, ReadWrite, "Clear transfer watermark interrupt flag Programming this bit to 1 clears the TWIF flag in the DMA2D_ISR register">,
-      Field<"CAECIF", 3, 1, ReadWrite, "Clear CLUT access error interrupt flag Programming this bit to 1 clears the CAEIF flag in the DMA2D_ISR register">,
-      Field<"CCTCIF", 4, 1, ReadWrite, "Clear CLUT transfer complete interrupt flag Programming this bit to 1 clears the CTCIF flag in the DMA2D_ISR register">,
-      Field<"CCEIF", 5, 1, ReadWrite, "Clear configuration error interrupt flag Programming this bit to 1 clears the CEIF flag in the DMA2D_ISR register">,
+      Field<"CTEIF", 0, 1, WriteOneToClear, "Clear Transfer error interrupt flag Programming this bit to 1 clears the TEIF flag in the DMA2D_ISR register">,
+      Field<"CTCIF", 1, 1, WriteOneToClear, "Clear transfer complete interrupt flag Programming this bit to 1 clears the TCIF flag in the DMA2D_ISR register">,
+      Field<"CTWIF", 2, 1, WriteOneToClear, "Clear transfer watermark interrupt flag Programming this bit to 1 clears the TWIF flag in the DMA2D_ISR register">,
+      Field<"CAECIF", 3, 1, WriteOneToClear, "Clear CLUT access error interrupt flag Programming this bit to 1 clears the CAEIF flag in the DMA2D_ISR register">,
+      Field<"CCTCIF", 4, 1, WriteOneToClear, "Clear CLUT transfer complete interrupt flag Programming this bit to 1 clears the CTCIF flag in the DMA2D_ISR register">,
+      Field<"CCEIF", 5, 1, WriteOneToClear, "Clear configuration error interrupt flag Programming this bit to 1 clears the CEIF flag in the DMA2D_ISR register">,
     ], "DMA2D interrupt flag clear register">,
     Register<"FGMAR", 0xc, 32, [
       Field<"MA", 0, 32, ReadWrite, "Memory address Address of the data used for the foreground image. This register can only be written when data transfers are disabled. Once the data transfer has started, this register is read-only. The address alignment must match the image format selected e.g. a 32-bit per pixel format must be 32-bit aligned, a 16-bit per pixel format must be 16-bit aligned and a 4-bit per pixel format must be 8-bit aligned.">,
@@ -49,7 +49,7 @@ def DMA2DPeripheral : PeripheralType<"DMA2D", "DMA2D"> {
     Register<"FGPFCCR", 0x1c, 32, [
       Field<"CM", 0, 4, ReadWrite, "Color mode These bits defines the color format of the foreground image. They can only be written when data transfers are disabled. Once the transfer has started, they are read-only. others: meaningless">,
       Field<"CCM", 4, 1, ReadWrite, "CLUT color mode This bit defines the color format of the CLUT. It can only be written when the transfer is disabled. Once the CLUT transfer has started, this bit is read-only.">,
-      Field<"START", 5, 1, ReadWrite, "Start This bit can be set to start the automatic loading of the CLUT. It is automatically reset: ** at the end of the transfer ** when the transfer is aborted by the user application by setting the ABORT bit in DMA2D_CR ** when a transfer error occurs ** when the transfer has not started due to a configuration error or another transfer operation already ongoing (data transfer or automatic background CLUT transfer).">,
+      Field<"START", 5, 1, ReadWriteOneToSet, "Start This bit can be set to start the automatic loading of the CLUT. It is automatically reset: ** at the end of the transfer ** when the transfer is aborted by the user application by setting the ABORT bit in DMA2D_CR ** when a transfer error occurs ** when the transfer has not started due to a configuration error or another transfer operation already ongoing (data transfer or automatic background CLUT transfer).">,
       Field<"CS", 8, 8, ReadWrite, "CLUT size These bits define the size of the CLUT used for the foreground image. Once the CLUT transfer has started, this field is read-only. The number of CLUT entries is equal to CS[7:0] + 1.">,
       Field<"AM", 16, 2, ReadWrite, "Alpha mode These bits select the alpha channel value to be used for the foreground image. They can only be written data the transfer are disabled. Once the transfer has started, they become read-only. other configurations are meaningless">,
       Field<"CSS", 18, 2, ReadWrite, "Chroma Sub-Sampling These bits define the chroma sub-sampling mode for YCbCr color mode. Once the transfer has started, these bits are read-only. others: meaningless">,
@@ -65,7 +65,7 @@ def DMA2DPeripheral : PeripheralType<"DMA2D", "DMA2D"> {
     Register<"BGPFCCR", 0x24, 32, [
       Field<"CM", 0, 4, ReadWrite, "Color mode These bits define the color format of the foreground image. These bits can only be written when data transfers are disabled. Once the transfer has started, they are read-only. others: meaningless">,
       Field<"CCM", 4, 1, ReadWrite, "CLUT Color mode These bits define the color format of the CLUT. This register can only be written when the transfer is disabled. Once the CLUT transfer has started, this bit is read-only.">,
-      Field<"START", 5, 1, ReadWrite, "Start This bit is set to start the automatic loading of the CLUT. This bit is automatically reset: ** at the end of the transfer ** when the transfer is aborted by the user application by setting the ABORT bit in the DMA2D_CR ** when a transfer error occurs ** when the transfer has not started due to a configuration error or another transfer operation already on going (data transfer or automatic BackGround CLUT transfer).">,
+      Field<"START", 5, 1, ReadWriteOneToSet, "Start This bit is set to start the automatic loading of the CLUT. This bit is automatically reset: ** at the end of the transfer ** when the transfer is aborted by the user application by setting the ABORT bit in the DMA2D_CR ** when a transfer error occurs ** when the transfer has not started due to a configuration error or another transfer operation already on going (data transfer or automatic BackGround CLUT transfer).">,
       Field<"CS", 8, 8, ReadWrite, "CLUT size These bits define the size of the CLUT used for the BG. Once the CLUT transfer has started, this field is read-only. The number of CLUT entries is equal to CS[7:0] + 1.">,
       Field<"AM", 16, 2, ReadWrite, "Alpha mode These bits define which alpha channel value to be used for the background image. These bits can only be written when data transfers are disabled. Once the transfer has started, they are read-only. others: meaningless">,
       Field<"AI", 20, 1, ReadWrite, "Alpha Inverted This bit inverts the alpha value. Once the transfer has started, this bit is read-only.">,

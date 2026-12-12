@@ -61,7 +61,7 @@ def AESPeripheral : PeripheralType<"AES", "AES (Advanced Encryption Standard) Ac
       Field<"ENDIAN", 0, 6, ReadWrite, "endian. [1:0] key endian, [3:2] text_in endian or in_stream endian, [5:4] text_out endian or out_stream endian">,
     ], "AES Endian configure register">,
     Register<"TRIGGER", 0x48, 32, [
-      Field<"TRIGGER", 0, 1, Write, "Set this bit to start AES calculation.">,
+      Field<"TRIGGER", 0, 1, WriteOneToSet, "Set this bit to start AES calculation.">,
     ], "AES trigger register">,
     Register<"STATE", 0x4c, 32, [
       Field<"STATE", 0, 2, Read, "Those bits shows AES status. For typical AES, 0: idle, 1: busy. For DMA-AES, 0: idle, 1: busy, 2: calculation_done.">,
@@ -93,10 +93,10 @@ def AESPeripheral : PeripheralType<"AES", "AES (Advanced Encryption Standard) Ac
       Field<"REMAINDER_BIT_NUM", 0, 7, ReadWrite, "Those bits stores the number of remainder bit.">,
     ], "AES remainder bit number register">,
     Register<"CONTINUE", 0xa8, 32, [
-      Field<"CONTINUE", 0, 1, Write, "Set this bit to continue GCM operation.">,
+      Field<"CONTINUE", 0, 1, WriteOneToSet, "Set this bit to continue GCM operation.">,
     ], "AES continue register">,
     Register<"INT_CLEAR", 0xac, 32, [
-      Field<"INT_CLEAR", 0, 1, Write, "Set this bit to clear the AES interrupt.">,
+      Field<"INT_CLEAR", 0, 1, WriteOneToClear, "Set this bit to clear the AES interrupt.">,
     ], "AES Interrupt clear register">,
     Register<"INT_ENA", 0xb0, 32, [
       Field<"INT_ENA", 0, 1, ReadWrite, "Set this bit to enable interrupt that occurs when DMA-AES calculation is done.">,
@@ -105,7 +105,7 @@ def AESPeripheral : PeripheralType<"AES", "AES (Advanced Encryption Standard) Ac
       Field<"DATE", 0, 30, ReadWrite, "This bits stores the version information of AES.">,
     ], "AES version control register">,
     Register<"DMA_EXIT", 0xb8, 32, [
-      Field<"DMA_EXIT", 0, 1, Write, "Set this register to leave calculation done stage. Recommend to use it after software finishes reading DMA's output buffer.">,
+      Field<"DMA_EXIT", 0, 1, WriteOneToSet, "Set this register to leave calculation done stage. Recommend to use it after software finishes reading DMA's output buffer.">,
     ], "AES-DMA exit config">,
   ];
 }

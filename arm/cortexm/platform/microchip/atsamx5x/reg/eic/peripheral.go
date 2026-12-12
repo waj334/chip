@@ -39,14 +39,18 @@ func (r *RegisterCtrlaType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrlaType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), (volatile.LoadUint8((*uint8)(r))&0x12)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrlaType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), (volatile.LoadUint8((*uint8)(r))&0x12)&^mask)
 }
 
 func (r *RegisterCtrlaType) HasBits(mask uint8) bool {
@@ -65,12 +69,10 @@ func (r *RegisterCtrlaType) GetSwrst() bool {
 }
 
 // SetSwrst Software Reset
-func (r *RegisterCtrlaType) SetSwrst(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterCtrlaFieldSwrstMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterCtrlaFieldSwrstMask)
-	}
+//
+// SetSwrst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlaType) SetSwrst() {
+	volatile.StoreUint8((*uint8)(r), (volatile.LoadUint8((*uint8)(r))&0x12)|RegisterCtrlaFieldSwrstMask)
 }
 
 const (
@@ -86,9 +88,9 @@ func (r *RegisterCtrlaType) GetEnable() bool {
 // SetEnable Enable
 func (r *RegisterCtrlaType) SetEnable(value bool) {
 	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterCtrlaFieldEnableMask)
+		volatile.StoreUint8((*uint8)(r), (volatile.LoadUint8((*uint8)(r))&0x10)|RegisterCtrlaFieldEnableMask)
 	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterCtrlaFieldEnableMask)
+		volatile.StoreUint8((*uint8)(r), (volatile.LoadUint8((*uint8)(r))&0x10)&^RegisterCtrlaFieldEnableMask)
 	}
 }
 
@@ -113,9 +115,9 @@ func (r *RegisterCtrlaType) GetCksel() RegisterCtrlaFieldCkselEnumType {
 // SetCksel Clock Selection
 func (r *RegisterCtrlaType) SetCksel(value RegisterCtrlaFieldCkselEnumType) {
 	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterCtrlaFieldCkselMask)
+		volatile.StoreUint8((*uint8)(r), (volatile.LoadUint8((*uint8)(r))&0x2)|RegisterCtrlaFieldCkselMask)
 	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterCtrlaFieldCkselMask)
+		volatile.StoreUint8((*uint8)(r), (volatile.LoadUint8((*uint8)(r))&0x2)&^RegisterCtrlaFieldCkselMask)
 	}
 }
 
@@ -237,14 +239,18 @@ func (r *RegisterNmiflagType) Store(value uint16) {
 	volatile.StoreUint16((*uint16)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterNmiflagType) StoreBits(mask uint16) {
-	value := volatile.LoadUint16((*uint16)(r))
-	volatile.StoreUint16((*uint16)(r), value|mask)
+	volatile.StoreUint16((*uint16)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterNmiflagType) ClearBits(mask uint16) {
-	value := volatile.LoadUint16((*uint16)(r))
-	volatile.StoreUint16((*uint16)(r), value&^mask)
+	volatile.StoreUint16((*uint16)(r), 0)
 }
 
 func (r *RegisterNmiflagType) HasBits(mask uint16) bool {
@@ -262,13 +268,11 @@ func (r *RegisterNmiflagType) GetNmi() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterNmiflagFieldNmiMask) != 0
 }
 
-// SetNmi Non-Maskable Interrupt
-func (r *RegisterNmiflagType) SetNmi(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterNmiflagFieldNmiMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterNmiflagFieldNmiMask)
-	}
+// ClearNmi Non-Maskable Interrupt
+//
+// ClearNmi clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterNmiflagType) ClearNmi() {
+	volatile.StoreUint16((*uint16)(r), RegisterNmiflagFieldNmiMask)
 }
 
 // RegisterSyncbusyType Synchronization Busy
@@ -369,14 +373,18 @@ func (r *RegisterIntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint32) bool {
@@ -394,9 +402,11 @@ func (r *RegisterIntenclrType) GetExtint() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldExtintMask) >> RegisterIntenclrFieldExtintShift)
 }
 
-// SetExtint External Interrupt Enable
-func (r *RegisterIntenclrType) SetExtint(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldExtintMask)|(uint32(value)<<RegisterIntenclrFieldExtintShift))
+// ClearExtint External Interrupt Enable
+//
+// ClearExtint clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearExtint(bits uint16) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterIntenclrFieldExtintShift) & RegisterIntenclrFieldExtintMask))
 }
 
 // RegisterIntensetType Interrupt Enable Set
@@ -410,14 +420,18 @@ func (r *RegisterIntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint32) bool {
@@ -436,8 +450,10 @@ func (r *RegisterIntensetType) GetExtint() uint16 {
 }
 
 // SetExtint External Interrupt Enable
-func (r *RegisterIntensetType) SetExtint(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldExtintMask)|(uint32(value)<<RegisterIntensetFieldExtintShift))
+//
+// SetExtint sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetExtint(bits uint16) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterIntensetFieldExtintShift) & RegisterIntensetFieldExtintMask))
 }
 
 // RegisterIntflagType Interrupt Flag Status and Clear
@@ -451,14 +467,18 @@ func (r *RegisterIntflagType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntflagType) HasBits(mask uint32) bool {
@@ -476,9 +496,11 @@ func (r *RegisterIntflagType) GetExtint() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterIntflagFieldExtintMask) >> RegisterIntflagFieldExtintShift)
 }
 
-// SetExtint External Interrupt
-func (r *RegisterIntflagType) SetExtint(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIntflagFieldExtintMask)|(uint32(value)<<RegisterIntflagFieldExtintShift))
+// ClearExtint External Interrupt
+//
+// ClearExtint clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearExtint(bits uint16) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterIntflagFieldExtintShift) & RegisterIntflagFieldExtintMask))
 }
 
 // RegisterAsynchType External Interrupt Asynchronous Mode

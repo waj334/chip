@@ -1,6 +1,9 @@
 TABLEGEN_CSP ?= tablegen-csp
 
 generate-csp:
+	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/def/platform.td \
+					-out=$(CURDIR)/arm/cortexm \
+					-I=$(CURDIR)
 	TABLEGEN_CSP=$(TABLEGEN_CSP) sh $(CURDIR)/arm/cortexm/platform/st/stm32h7x7/generate.sh
 	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/qemu/mps2an500/def/platform.td \
 					-out=$(CURDIR)/arm/cortexm/platform/qemu/mps2an500 \
@@ -25,5 +28,11 @@ generate-csp:
 					-I=$(CURDIR)
 	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/nordic/nrf52840/def/platform.td \
 					-out=$(CURDIR)/arm/cortexm/platform/nordic/nrf52840 \
+					-I=$(CURDIR)
+	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/raspberrypi/rp2040/def/platform.td \
+					-out=$(CURDIR)/arm/cortexm/platform/raspberrypi/rp2040 \
+					-I=$(CURDIR)
+	$(TABLEGEN_CSP) -in=$(CURDIR)/riscv/platform/espressif/esp32c3/def/platform.td \
+					-out=$(CURDIR)/riscv/platform/espressif/esp32c3 \
 					-I=$(CURDIR)
 

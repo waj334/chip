@@ -495,14 +495,18 @@ func (r *RegisterIntenclrType) Store(value uint16) {
 	volatile.StoreUint16((*uint16)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint16) {
-	value := volatile.LoadUint16((*uint16)(r))
-	volatile.StoreUint16((*uint16)(r), value|mask)
+	volatile.StoreUint16((*uint16)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint16) {
-	value := volatile.LoadUint16((*uint16)(r))
-	volatile.StoreUint16((*uint16)(r), value&^mask)
+	volatile.StoreUint16((*uint16)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint16) bool {
@@ -520,13 +524,11 @@ func (r *RegisterIntenclrType) GetDone() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntenclrFieldDoneMask) != 0
 }
 
-// SetDone Command Done Interrupt Clear
-func (r *RegisterIntenclrType) SetDone(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntenclrFieldDoneMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntenclrFieldDoneMask)
-	}
+// ClearDone Command Done Interrupt Clear
+//
+// ClearDone clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDone() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntenclrFieldDoneMask)
 }
 
 const (
@@ -539,13 +541,11 @@ func (r *RegisterIntenclrType) GetAddre() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntenclrFieldAddreMask) != 0
 }
 
-// SetAddre Address Error
-func (r *RegisterIntenclrType) SetAddre(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntenclrFieldAddreMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntenclrFieldAddreMask)
-	}
+// ClearAddre Address Error
+//
+// ClearAddre clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearAddre() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntenclrFieldAddreMask)
 }
 
 const (
@@ -558,13 +558,11 @@ func (r *RegisterIntenclrType) GetProge() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntenclrFieldProgeMask) != 0
 }
 
-// SetProge Programming Error Interrupt Clear
-func (r *RegisterIntenclrType) SetProge(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntenclrFieldProgeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntenclrFieldProgeMask)
-	}
+// ClearProge Programming Error Interrupt Clear
+//
+// ClearProge clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearProge() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntenclrFieldProgeMask)
 }
 
 const (
@@ -577,13 +575,11 @@ func (r *RegisterIntenclrType) GetLocke() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntenclrFieldLockeMask) != 0
 }
 
-// SetLocke Lock Error Interrupt Clear
-func (r *RegisterIntenclrType) SetLocke(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntenclrFieldLockeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntenclrFieldLockeMask)
-	}
+// ClearLocke Lock Error Interrupt Clear
+//
+// ClearLocke clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearLocke() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntenclrFieldLockeMask)
 }
 
 const (
@@ -596,13 +592,11 @@ func (r *RegisterIntenclrType) GetEccse() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntenclrFieldEccseMask) != 0
 }
 
-// SetEccse ECC Single Error Interrupt Clear
-func (r *RegisterIntenclrType) SetEccse(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntenclrFieldEccseMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntenclrFieldEccseMask)
-	}
+// ClearEccse ECC Single Error Interrupt Clear
+//
+// ClearEccse clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEccse() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntenclrFieldEccseMask)
 }
 
 const (
@@ -615,13 +609,11 @@ func (r *RegisterIntenclrType) GetEccde() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntenclrFieldEccdeMask) != 0
 }
 
-// SetEccde ECC Dual Error Interrupt Clear
-func (r *RegisterIntenclrType) SetEccde(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntenclrFieldEccdeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntenclrFieldEccdeMask)
-	}
+// ClearEccde ECC Dual Error Interrupt Clear
+//
+// ClearEccde clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearEccde() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntenclrFieldEccdeMask)
 }
 
 const (
@@ -634,13 +626,11 @@ func (r *RegisterIntenclrType) GetNvme() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntenclrFieldNvmeMask) != 0
 }
 
-// SetNvme NVM Error Interrupt Clear
-func (r *RegisterIntenclrType) SetNvme(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntenclrFieldNvmeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntenclrFieldNvmeMask)
-	}
+// ClearNvme NVM Error Interrupt Clear
+//
+// ClearNvme clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearNvme() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntenclrFieldNvmeMask)
 }
 
 const (
@@ -653,13 +643,11 @@ func (r *RegisterIntenclrType) GetSusp() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntenclrFieldSuspMask) != 0
 }
 
-// SetSusp Suspended Write Or Erase Interrupt Clear
-func (r *RegisterIntenclrType) SetSusp(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntenclrFieldSuspMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntenclrFieldSuspMask)
-	}
+// ClearSusp Suspended Write Or Erase Interrupt Clear
+//
+// ClearSusp clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearSusp() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntenclrFieldSuspMask)
 }
 
 const (
@@ -672,13 +660,11 @@ func (r *RegisterIntenclrType) GetSeesfull() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntenclrFieldSeesfullMask) != 0
 }
 
-// SetSeesfull Active SEES Full Interrupt Clear
-func (r *RegisterIntenclrType) SetSeesfull(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntenclrFieldSeesfullMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntenclrFieldSeesfullMask)
-	}
+// ClearSeesfull Active SEES Full Interrupt Clear
+//
+// ClearSeesfull clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearSeesfull() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntenclrFieldSeesfullMask)
 }
 
 const (
@@ -691,13 +677,11 @@ func (r *RegisterIntenclrType) GetSeesovf() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntenclrFieldSeesovfMask) != 0
 }
 
-// SetSeesovf Active SEES Overflow Interrupt Clear
-func (r *RegisterIntenclrType) SetSeesovf(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntenclrFieldSeesovfMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntenclrFieldSeesovfMask)
-	}
+// ClearSeesovf Active SEES Overflow Interrupt Clear
+//
+// ClearSeesovf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearSeesovf() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntenclrFieldSeesovfMask)
 }
 
 const (
@@ -710,13 +694,11 @@ func (r *RegisterIntenclrType) GetSeewrc() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntenclrFieldSeewrcMask) != 0
 }
 
-// SetSeewrc SEE Write Completed Interrupt Clear
-func (r *RegisterIntenclrType) SetSeewrc(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntenclrFieldSeewrcMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntenclrFieldSeewrcMask)
-	}
+// ClearSeewrc SEE Write Completed Interrupt Clear
+//
+// ClearSeewrc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearSeewrc() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntenclrFieldSeewrcMask)
 }
 
 // RegisterIntensetType Interrupt Enable Set
@@ -730,14 +712,18 @@ func (r *RegisterIntensetType) Store(value uint16) {
 	volatile.StoreUint16((*uint16)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint16) {
-	value := volatile.LoadUint16((*uint16)(r))
-	volatile.StoreUint16((*uint16)(r), value|mask)
+	volatile.StoreUint16((*uint16)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint16) {
-	value := volatile.LoadUint16((*uint16)(r))
-	volatile.StoreUint16((*uint16)(r), value&^mask)
+	volatile.StoreUint16((*uint16)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint16) bool {
@@ -756,12 +742,10 @@ func (r *RegisterIntensetType) GetDone() bool {
 }
 
 // SetDone Command Done Interrupt Enable
-func (r *RegisterIntensetType) SetDone(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntensetFieldDoneMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntensetFieldDoneMask)
-	}
+//
+// SetDone sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDone() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntensetFieldDoneMask)
 }
 
 const (
@@ -775,12 +759,10 @@ func (r *RegisterIntensetType) GetAddre() bool {
 }
 
 // SetAddre Address Error Interrupt Enable
-func (r *RegisterIntensetType) SetAddre(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntensetFieldAddreMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntensetFieldAddreMask)
-	}
+//
+// SetAddre sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetAddre() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntensetFieldAddreMask)
 }
 
 const (
@@ -794,12 +776,10 @@ func (r *RegisterIntensetType) GetProge() bool {
 }
 
 // SetProge Programming Error Interrupt Enable
-func (r *RegisterIntensetType) SetProge(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntensetFieldProgeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntensetFieldProgeMask)
-	}
+//
+// SetProge sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetProge() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntensetFieldProgeMask)
 }
 
 const (
@@ -813,12 +793,10 @@ func (r *RegisterIntensetType) GetLocke() bool {
 }
 
 // SetLocke Lock Error Interrupt Enable
-func (r *RegisterIntensetType) SetLocke(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntensetFieldLockeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntensetFieldLockeMask)
-	}
+//
+// SetLocke sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetLocke() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntensetFieldLockeMask)
 }
 
 const (
@@ -832,12 +810,10 @@ func (r *RegisterIntensetType) GetEccse() bool {
 }
 
 // SetEccse ECC Single Error Interrupt Enable
-func (r *RegisterIntensetType) SetEccse(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntensetFieldEccseMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntensetFieldEccseMask)
-	}
+//
+// SetEccse sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEccse() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntensetFieldEccseMask)
 }
 
 const (
@@ -851,12 +827,10 @@ func (r *RegisterIntensetType) GetEccde() bool {
 }
 
 // SetEccde ECC Dual Error Interrupt Enable
-func (r *RegisterIntensetType) SetEccde(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntensetFieldEccdeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntensetFieldEccdeMask)
-	}
+//
+// SetEccde sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetEccde() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntensetFieldEccdeMask)
 }
 
 const (
@@ -870,12 +844,10 @@ func (r *RegisterIntensetType) GetNvme() bool {
 }
 
 // SetNvme NVM Error Interrupt Enable
-func (r *RegisterIntensetType) SetNvme(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntensetFieldNvmeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntensetFieldNvmeMask)
-	}
+//
+// SetNvme sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetNvme() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntensetFieldNvmeMask)
 }
 
 const (
@@ -889,12 +861,10 @@ func (r *RegisterIntensetType) GetSusp() bool {
 }
 
 // SetSusp Suspended Write Or Erase Interrupt Enable
-func (r *RegisterIntensetType) SetSusp(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntensetFieldSuspMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntensetFieldSuspMask)
-	}
+//
+// SetSusp sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetSusp() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntensetFieldSuspMask)
 }
 
 const (
@@ -908,12 +878,10 @@ func (r *RegisterIntensetType) GetSeesfull() bool {
 }
 
 // SetSeesfull Active SEES Full Interrupt Enable
-func (r *RegisterIntensetType) SetSeesfull(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntensetFieldSeesfullMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntensetFieldSeesfullMask)
-	}
+//
+// SetSeesfull sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetSeesfull() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntensetFieldSeesfullMask)
 }
 
 const (
@@ -927,12 +895,10 @@ func (r *RegisterIntensetType) GetSeesovf() bool {
 }
 
 // SetSeesovf Active SEES Overflow Interrupt Enable
-func (r *RegisterIntensetType) SetSeesovf(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntensetFieldSeesovfMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntensetFieldSeesovfMask)
-	}
+//
+// SetSeesovf sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetSeesovf() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntensetFieldSeesovfMask)
 }
 
 const (
@@ -946,12 +912,10 @@ func (r *RegisterIntensetType) GetSeewrc() bool {
 }
 
 // SetSeewrc SEE Write Completed Interrupt Enable
-func (r *RegisterIntensetType) SetSeewrc(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntensetFieldSeewrcMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntensetFieldSeewrcMask)
-	}
+//
+// SetSeewrc sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetSeewrc() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntensetFieldSeewrcMask)
 }
 
 // RegisterIntflagType Interrupt Flag Status and Clear
@@ -965,14 +929,18 @@ func (r *RegisterIntflagType) Store(value uint16) {
 	volatile.StoreUint16((*uint16)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagType) StoreBits(mask uint16) {
-	value := volatile.LoadUint16((*uint16)(r))
-	volatile.StoreUint16((*uint16)(r), value|mask)
+	volatile.StoreUint16((*uint16)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagType) ClearBits(mask uint16) {
-	value := volatile.LoadUint16((*uint16)(r))
-	volatile.StoreUint16((*uint16)(r), value&^mask)
+	volatile.StoreUint16((*uint16)(r), 0)
 }
 
 func (r *RegisterIntflagType) HasBits(mask uint16) bool {
@@ -990,13 +958,11 @@ func (r *RegisterIntflagType) GetDone() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntflagFieldDoneMask) != 0
 }
 
-// SetDone Command Done
-func (r *RegisterIntflagType) SetDone(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntflagFieldDoneMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntflagFieldDoneMask)
-	}
+// ClearDone Command Done
+//
+// ClearDone clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearDone() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntflagFieldDoneMask)
 }
 
 const (
@@ -1009,13 +975,11 @@ func (r *RegisterIntflagType) GetAddre() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntflagFieldAddreMask) != 0
 }
 
-// SetAddre Address Error
-func (r *RegisterIntflagType) SetAddre(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntflagFieldAddreMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntflagFieldAddreMask)
-	}
+// ClearAddre Address Error
+//
+// ClearAddre clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearAddre() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntflagFieldAddreMask)
 }
 
 const (
@@ -1028,13 +992,11 @@ func (r *RegisterIntflagType) GetProge() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntflagFieldProgeMask) != 0
 }
 
-// SetProge Programming Error
-func (r *RegisterIntflagType) SetProge(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntflagFieldProgeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntflagFieldProgeMask)
-	}
+// ClearProge Programming Error
+//
+// ClearProge clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearProge() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntflagFieldProgeMask)
 }
 
 const (
@@ -1047,13 +1009,11 @@ func (r *RegisterIntflagType) GetLocke() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntflagFieldLockeMask) != 0
 }
 
-// SetLocke Lock Error
-func (r *RegisterIntflagType) SetLocke(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntflagFieldLockeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntflagFieldLockeMask)
-	}
+// ClearLocke Lock Error
+//
+// ClearLocke clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearLocke() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntflagFieldLockeMask)
 }
 
 const (
@@ -1066,13 +1026,11 @@ func (r *RegisterIntflagType) GetEccse() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntflagFieldEccseMask) != 0
 }
 
-// SetEccse ECC Single Error
-func (r *RegisterIntflagType) SetEccse(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntflagFieldEccseMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntflagFieldEccseMask)
-	}
+// ClearEccse ECC Single Error
+//
+// ClearEccse clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearEccse() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntflagFieldEccseMask)
 }
 
 const (
@@ -1085,13 +1043,11 @@ func (r *RegisterIntflagType) GetEccde() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntflagFieldEccdeMask) != 0
 }
 
-// SetEccde ECC Dual Error
-func (r *RegisterIntflagType) SetEccde(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntflagFieldEccdeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntflagFieldEccdeMask)
-	}
+// ClearEccde ECC Dual Error
+//
+// ClearEccde clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearEccde() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntflagFieldEccdeMask)
 }
 
 const (
@@ -1104,13 +1060,11 @@ func (r *RegisterIntflagType) GetNvme() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntflagFieldNvmeMask) != 0
 }
 
-// SetNvme NVM Error
-func (r *RegisterIntflagType) SetNvme(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntflagFieldNvmeMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntflagFieldNvmeMask)
-	}
+// ClearNvme NVM Error
+//
+// ClearNvme clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearNvme() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntflagFieldNvmeMask)
 }
 
 const (
@@ -1123,13 +1077,11 @@ func (r *RegisterIntflagType) GetSusp() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntflagFieldSuspMask) != 0
 }
 
-// SetSusp Suspended Write Or Erase Operation
-func (r *RegisterIntflagType) SetSusp(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntflagFieldSuspMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntflagFieldSuspMask)
-	}
+// ClearSusp Suspended Write Or Erase Operation
+//
+// ClearSusp clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearSusp() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntflagFieldSuspMask)
 }
 
 const (
@@ -1142,13 +1094,11 @@ func (r *RegisterIntflagType) GetSeesfull() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntflagFieldSeesfullMask) != 0
 }
 
-// SetSeesfull Active SEES Full
-func (r *RegisterIntflagType) SetSeesfull(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntflagFieldSeesfullMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntflagFieldSeesfullMask)
-	}
+// ClearSeesfull Active SEES Full
+//
+// ClearSeesfull clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearSeesfull() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntflagFieldSeesfullMask)
 }
 
 const (
@@ -1161,13 +1111,11 @@ func (r *RegisterIntflagType) GetSeesovf() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntflagFieldSeesovfMask) != 0
 }
 
-// SetSeesovf Active SEES Overflow
-func (r *RegisterIntflagType) SetSeesovf(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntflagFieldSeesovfMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntflagFieldSeesovfMask)
-	}
+// ClearSeesovf Active SEES Overflow
+//
+// ClearSeesovf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearSeesovf() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntflagFieldSeesovfMask)
 }
 
 const (
@@ -1180,13 +1128,11 @@ func (r *RegisterIntflagType) GetSeewrc() bool {
 	return (volatile.LoadUint16((*uint16)(r)) & RegisterIntflagFieldSeewrcMask) != 0
 }
 
-// SetSeewrc SEE Write Completed
-func (r *RegisterIntflagType) SetSeewrc(value bool) {
-	if value {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))|RegisterIntflagFieldSeewrcMask)
-	} else {
-		volatile.StoreUint16((*uint16)(r), volatile.LoadUint16((*uint16)(r))&^RegisterIntflagFieldSeewrcMask)
-	}
+// ClearSeewrc SEE Write Completed
+//
+// ClearSeewrc clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearSeewrc() {
+	volatile.StoreUint16((*uint16)(r), RegisterIntflagFieldSeewrcMask)
 }
 
 // RegisterStatusType Status

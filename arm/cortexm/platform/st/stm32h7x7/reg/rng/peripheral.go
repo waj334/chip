@@ -111,14 +111,18 @@ func (r *RegisterSrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x60)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), uint32(0x60)&^mask)
 }
 
 func (r *RegisterSrType) HasBits(mask uint32) bool {
@@ -166,13 +170,11 @@ func (r *RegisterSrType) GetCeis() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldCeisMask) != 0
 }
 
-// SetCeis Clock error interrupt status This bit is set at the same time as CECS. It is cleared by writing it to 0. An interrupt is pending if IE = 1 in the RNG_CR register. Note: This bit is meaningless if CED (Clock error detection) bit in RNG_CR is equal to 1.
-func (r *RegisterSrType) SetCeis(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldCeisMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldCeisMask)
-	}
+// ClearCeis Clock error interrupt status This bit is set at the same time as CECS. It is cleared by writing it to 0. An interrupt is pending if IE = 1 in the RNG_CR register. Note: This bit is meaningless if CED (Clock error detection) bit in RNG_CR is equal to 1.
+//
+// ClearCeis clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearCeis() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x60)&^RegisterSrFieldCeisMask)
 }
 
 const (
@@ -185,13 +187,11 @@ func (r *RegisterSrType) GetSeis() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSrFieldSeisMask) != 0
 }
 
-// SetSeis Seed error interrupt status This bit is set at the same time as SECS. It is cleared by writing it to 0. ** More than 64 consecutive bits at the same value (0 or 1) ** More than 32 consecutive alternances of 0 and 1 (0101010101...01) An interrupt is pending if IE = 1 in the RNG_CR register.
-func (r *RegisterSrType) SetSeis(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterSrFieldSeisMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterSrFieldSeisMask)
-	}
+// ClearSeis Seed error interrupt status This bit is set at the same time as SECS. It is cleared by writing it to 0. ** More than 64 consecutive bits at the same value (0 or 1) ** More than 32 consecutive alternances of 0 and 1 (0101010101...01) An interrupt is pending if IE = 1 in the RNG_CR register.
+//
+// ClearSeis clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterSrType) ClearSeis() {
+	volatile.StoreUint32((*uint32)(r), uint32(0x60)&^RegisterSrFieldSeisMask)
 }
 
 // RegisterDrType The RNG_DR register is a read-only register that delivers a 32-bit random value when read. The content of this register is valid when DRDY= 1, even if RNGEN=0.

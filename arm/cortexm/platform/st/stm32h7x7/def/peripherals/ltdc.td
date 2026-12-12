@@ -34,8 +34,8 @@ def LTDCPeripheral : PeripheralType<"LTDC", "LCD-TFT Controller"> {
       Field<"HSPOL", 31, 1, ReadWrite, "Horizontal Synchronization Polarity">,
     ], "Global Control Register">,
     Register<"SRCR", 0x24, 32, [
-      Field<"IMR", 0, 1, ReadWrite, "Immediate Reload">,
-      Field<"VBR", 1, 1, ReadWrite, "Vertical Blanking Reload">,
+      Field<"IMR", 0, 1, ReadWriteOneToSet, "Immediate Reload">,
+      Field<"VBR", 1, 1, ReadWriteOneToSet, "Vertical Blanking Reload">,
     ], "Shadow Reload Configuration Register">,
     Register<"BCCR", 0x2c, 32, [
       Field<"BCBLUE", 0, 8, ReadWrite, "Background Color Blue value">,
@@ -55,10 +55,10 @@ def LTDCPeripheral : PeripheralType<"LTDC", "LCD-TFT Controller"> {
       Field<"RRIF", 3, 1, ReadWrite, "Register Reload Interrupt Flag">,
     ], "Interrupt Status Register">,
     Register<"ICR", 0x3c, 32, [
-      Field<"CLIF", 0, 1, ReadWrite, "Clears the Line Interrupt Flag">,
-      Field<"CFUIF", 1, 1, ReadWrite, "Clears the FIFO Underrun Interrupt flag">,
-      Field<"CTERRIF", 2, 1, ReadWrite, "Clears the Transfer Error Interrupt Flag">,
-      Field<"CRRIF", 3, 1, ReadWrite, "Clears Register Reload Interrupt Flag">,
+      Field<"CLIF", 0, 1, WriteOneToClear, "Clears the Line Interrupt Flag">,
+      Field<"CFUIF", 1, 1, WriteOneToClear, "Clears the FIFO Underrun Interrupt flag">,
+      Field<"CTERRIF", 2, 1, WriteOneToClear, "Clears the Transfer Error Interrupt Flag">,
+      Field<"CRRIF", 3, 1, WriteOneToClear, "Clears Register Reload Interrupt Flag">,
     ], "Interrupt Clear Register">,
     Register<"LIPCR", 0x40, 32, [
       Field<"LIPOS", 0, 11, ReadWrite, "Line Interrupt Position">,

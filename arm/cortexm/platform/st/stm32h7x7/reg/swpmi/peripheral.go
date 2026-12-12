@@ -508,14 +508,18 @@ func (r *RegisterIcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIcrType) HasBits(mask uint32) bool {
@@ -528,18 +532,11 @@ const (
 	RegisterIcrFieldCrxbffMask  = 0x1
 )
 
-// GetCrxbff Clear receive buffer full flag
-func (r *RegisterIcrType) GetCrxbff() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCrxbffMask) != 0
-}
-
-// SetCrxbff Clear receive buffer full flag
-func (r *RegisterIcrType) SetCrxbff(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCrxbffMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCrxbffMask)
-	}
+// ClearCrxbff Clear receive buffer full flag
+//
+// ClearCrxbff clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCrxbff() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCrxbffMask)
 }
 
 const (
@@ -547,18 +544,11 @@ const (
 	RegisterIcrFieldCtxbefMask  = 0x2
 )
 
-// GetCtxbef Clear transmit buffer empty flag
-func (r *RegisterIcrType) GetCtxbef() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCtxbefMask) != 0
-}
-
-// SetCtxbef Clear transmit buffer empty flag
-func (r *RegisterIcrType) SetCtxbef(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCtxbefMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCtxbefMask)
-	}
+// ClearCtxbef Clear transmit buffer empty flag
+//
+// ClearCtxbef clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCtxbef() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCtxbefMask)
 }
 
 const (
@@ -566,18 +556,11 @@ const (
 	RegisterIcrFieldCrxberfMask  = 0x4
 )
 
-// GetCrxberf Clear receive CRC error flag
-func (r *RegisterIcrType) GetCrxberf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCrxberfMask) != 0
-}
-
-// SetCrxberf Clear receive CRC error flag
-func (r *RegisterIcrType) SetCrxberf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCrxberfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCrxberfMask)
-	}
+// ClearCrxberf Clear receive CRC error flag
+//
+// ClearCrxberf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCrxberf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCrxberfMask)
 }
 
 const (
@@ -585,18 +568,11 @@ const (
 	RegisterIcrFieldCrxovrfMask  = 0x8
 )
 
-// GetCrxovrf Clear receive overrun error flag
-func (r *RegisterIcrType) GetCrxovrf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCrxovrfMask) != 0
-}
-
-// SetCrxovrf Clear receive overrun error flag
-func (r *RegisterIcrType) SetCrxovrf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCrxovrfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCrxovrfMask)
-	}
+// ClearCrxovrf Clear receive overrun error flag
+//
+// ClearCrxovrf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCrxovrf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCrxovrfMask)
 }
 
 const (
@@ -604,18 +580,11 @@ const (
 	RegisterIcrFieldCtxunrfMask  = 0x10
 )
 
-// GetCtxunrf Clear transmit underrun error flag
-func (r *RegisterIcrType) GetCtxunrf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCtxunrfMask) != 0
-}
-
-// SetCtxunrf Clear transmit underrun error flag
-func (r *RegisterIcrType) SetCtxunrf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCtxunrfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCtxunrfMask)
-	}
+// ClearCtxunrf Clear transmit underrun error flag
+//
+// ClearCtxunrf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCtxunrf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCtxunrfMask)
 }
 
 const (
@@ -623,18 +592,11 @@ const (
 	RegisterIcrFieldCtcfMask  = 0x80
 )
 
-// GetCtcf Clear transfer complete flag
-func (r *RegisterIcrType) GetCtcf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCtcfMask) != 0
-}
-
-// SetCtcf Clear transfer complete flag
-func (r *RegisterIcrType) SetCtcf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCtcfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCtcfMask)
-	}
+// ClearCtcf Clear transfer complete flag
+//
+// ClearCtcf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCtcf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCtcfMask)
 }
 
 const (
@@ -642,18 +604,11 @@ const (
 	RegisterIcrFieldCsrfMask  = 0x100
 )
 
-// GetCsrf Clear slave resume flag
-func (r *RegisterIcrType) GetCsrf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCsrfMask) != 0
-}
-
-// SetCsrf Clear slave resume flag
-func (r *RegisterIcrType) SetCsrf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCsrfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCsrfMask)
-	}
+// ClearCsrf Clear slave resume flag
+//
+// ClearCsrf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCsrf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCsrfMask)
 }
 
 const (
@@ -661,18 +616,11 @@ const (
 	RegisterIcrFieldCrdyfMask  = 0x800
 )
 
-// GetCrdyf Clear transceiver ready flag
-func (r *RegisterIcrType) GetCrdyf() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIcrFieldCrdyfMask) != 0
-}
-
-// SetCrdyf Clear transceiver ready flag
-func (r *RegisterIcrType) SetCrdyf(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIcrFieldCrdyfMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIcrFieldCrdyfMask)
-	}
+// ClearCrdyf Clear transceiver ready flag
+//
+// ClearCrdyf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIcrType) ClearCrdyf() {
+	volatile.StoreUint32((*uint32)(r), RegisterIcrFieldCrdyfMask)
 }
 
 // RegisterIerType SWPMI Interrupt Enable register

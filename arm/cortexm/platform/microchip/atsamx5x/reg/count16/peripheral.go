@@ -61,14 +61,18 @@ func (r *RegisterCtrlaType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrlaType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b330ffe)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrlaType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b330ffe)&^mask)
 }
 
 func (r *RegisterCtrlaType) HasBits(mask uint32) bool {
@@ -87,12 +91,10 @@ func (r *RegisterCtrlaType) GetSwrst() bool {
 }
 
 // SetSwrst Software Reset
-func (r *RegisterCtrlaType) SetSwrst(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlaFieldSwrstMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldSwrstMask)
-	}
+//
+// SetSwrst sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlaType) SetSwrst() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b330ffe)|RegisterCtrlaFieldSwrstMask)
 }
 
 const (
@@ -108,9 +110,9 @@ func (r *RegisterCtrlaType) GetEnable() bool {
 // SetEnable Enable
 func (r *RegisterCtrlaType) SetEnable(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlaFieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b330ffc)|RegisterCtrlaFieldEnableMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldEnableMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b330ffc)&^RegisterCtrlaFieldEnableMask)
 	}
 }
 
@@ -137,7 +139,7 @@ func (r *RegisterCtrlaType) GetMode() RegisterCtrlaFieldModeEnumType {
 
 // SetMode Timer Counter Mode
 func (r *RegisterCtrlaType) SetMode(value RegisterCtrlaFieldModeEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldModeMask)|(uint32(value)<<RegisterCtrlaFieldModeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b330ff2)|(uint32(value)<<RegisterCtrlaFieldModeShift))
 }
 
 type RegisterCtrlaFieldPrescsyncEnumType uint8
@@ -163,7 +165,7 @@ func (r *RegisterCtrlaType) GetPrescsync() RegisterCtrlaFieldPrescsyncEnumType {
 
 // SetPrescsync Prescaler and Counter Synchronization
 func (r *RegisterCtrlaType) SetPrescsync(value RegisterCtrlaFieldPrescsyncEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldPrescsyncMask)|(uint32(value)<<RegisterCtrlaFieldPrescsyncShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b330fce)|(uint32(value)<<RegisterCtrlaFieldPrescsyncShift))
 }
 
 const (
@@ -179,9 +181,9 @@ func (r *RegisterCtrlaType) GetRunstdby() bool {
 // SetRunstdby Run during Standby
 func (r *RegisterCtrlaType) SetRunstdby(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlaFieldRunstdbyMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b330fbe)|RegisterCtrlaFieldRunstdbyMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldRunstdbyMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b330fbe)&^RegisterCtrlaFieldRunstdbyMask)
 	}
 }
 
@@ -198,9 +200,9 @@ func (r *RegisterCtrlaType) GetOndemand() bool {
 // SetOndemand Clock On Demand
 func (r *RegisterCtrlaType) SetOndemand(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlaFieldOndemandMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b330f7e)|RegisterCtrlaFieldOndemandMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldOndemandMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b330f7e)&^RegisterCtrlaFieldOndemandMask)
 	}
 }
 
@@ -242,7 +244,7 @@ func (r *RegisterCtrlaType) GetPrescaler() RegisterCtrlaFieldPrescalerEnumType {
 
 // SetPrescaler Prescaler
 func (r *RegisterCtrlaType) SetPrescaler(value RegisterCtrlaFieldPrescalerEnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldPrescalerMask)|(uint32(value)<<RegisterCtrlaFieldPrescalerShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b3308fe)|(uint32(value)<<RegisterCtrlaFieldPrescalerShift))
 }
 
 const (
@@ -258,9 +260,9 @@ func (r *RegisterCtrlaType) GetAlock() bool {
 // SetAlock Auto Lock
 func (r *RegisterCtrlaType) SetAlock(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlaFieldAlockMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b3307fe)|RegisterCtrlaFieldAlockMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldAlockMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b3307fe)&^RegisterCtrlaFieldAlockMask)
 	}
 }
 
@@ -277,9 +279,9 @@ func (r *RegisterCtrlaType) GetCapten0() bool {
 // SetCapten0 Capture Channel 0 Enable
 func (r *RegisterCtrlaType) SetCapten0(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlaFieldCapten0Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b320ffe)|RegisterCtrlaFieldCapten0Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldCapten0Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b320ffe)&^RegisterCtrlaFieldCapten0Mask)
 	}
 }
 
@@ -296,9 +298,9 @@ func (r *RegisterCtrlaType) GetCapten1() bool {
 // SetCapten1 Capture Channel 1 Enable
 func (r *RegisterCtrlaType) SetCapten1(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlaFieldCapten1Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b310ffe)|RegisterCtrlaFieldCapten1Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldCapten1Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b310ffe)&^RegisterCtrlaFieldCapten1Mask)
 	}
 }
 
@@ -315,9 +317,9 @@ func (r *RegisterCtrlaType) GetCopen0() bool {
 // SetCopen0 Capture On Pin 0 Enable
 func (r *RegisterCtrlaType) SetCopen0(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlaFieldCopen0Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b230ffe)|RegisterCtrlaFieldCopen0Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldCopen0Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b230ffe)&^RegisterCtrlaFieldCopen0Mask)
 	}
 }
 
@@ -334,9 +336,9 @@ func (r *RegisterCtrlaType) GetCopen1() bool {
 // SetCopen1 Capture On Pin 1 Enable
 func (r *RegisterCtrlaType) SetCopen1(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlaFieldCopen1Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b130ffe)|RegisterCtrlaFieldCopen1Mask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldCopen1Mask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x1b130ffe)&^RegisterCtrlaFieldCopen1Mask)
 	}
 }
 
@@ -363,7 +365,7 @@ func (r *RegisterCtrlaType) GetCaptmode0() RegisterCtrlaFieldCaptmode0EnumType {
 
 // SetCaptmode0 Capture Mode Channel 0
 func (r *RegisterCtrlaType) SetCaptmode0(value RegisterCtrlaFieldCaptmode0EnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldCaptmode0Mask)|(uint32(value)<<RegisterCtrlaFieldCaptmode0Shift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x18330ffe)|(uint32(value)<<RegisterCtrlaFieldCaptmode0Shift))
 }
 
 type RegisterCtrlaFieldCaptmode1EnumType uint8
@@ -389,7 +391,7 @@ func (r *RegisterCtrlaType) GetCaptmode1() RegisterCtrlaFieldCaptmode1EnumType {
 
 // SetCaptmode1 Capture mode Channel 1
 func (r *RegisterCtrlaType) SetCaptmode1(value RegisterCtrlaFieldCaptmode1EnumType) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrlaFieldCaptmode1Mask)|(uint32(value)<<RegisterCtrlaFieldCaptmode1Shift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3330ffe)|(uint32(value)<<RegisterCtrlaFieldCaptmode1Shift))
 }
 
 // RegisterCtrlbclrType Control B Clear
@@ -403,14 +405,18 @@ func (r *RegisterCtrlbclrType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrlbclrType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrlbclrType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterCtrlbclrType) HasBits(mask uint8) bool {
@@ -428,13 +434,11 @@ func (r *RegisterCtrlbclrType) GetDir() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterCtrlbclrFieldDirMask) != 0
 }
 
-// SetDir Counter Direction
-func (r *RegisterCtrlbclrType) SetDir(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterCtrlbclrFieldDirMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterCtrlbclrFieldDirMask)
-	}
+// ClearDir Counter Direction
+//
+// ClearDir clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlbclrType) ClearDir() {
+	volatile.StoreUint8((*uint8)(r), RegisterCtrlbclrFieldDirMask)
 }
 
 const (
@@ -447,13 +451,11 @@ func (r *RegisterCtrlbclrType) GetLupd() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterCtrlbclrFieldLupdMask) != 0
 }
 
-// SetLupd Lock Update
-func (r *RegisterCtrlbclrType) SetLupd(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterCtrlbclrFieldLupdMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterCtrlbclrFieldLupdMask)
-	}
+// ClearLupd Lock Update
+//
+// ClearLupd clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlbclrType) ClearLupd() {
+	volatile.StoreUint8((*uint8)(r), RegisterCtrlbclrFieldLupdMask)
 }
 
 const (
@@ -466,13 +468,11 @@ func (r *RegisterCtrlbclrType) GetOneshot() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterCtrlbclrFieldOneshotMask) != 0
 }
 
-// SetOneshot One-Shot on Counter
-func (r *RegisterCtrlbclrType) SetOneshot(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterCtrlbclrFieldOneshotMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterCtrlbclrFieldOneshotMask)
-	}
+// ClearOneshot One-Shot on Counter
+//
+// ClearOneshot clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlbclrType) ClearOneshot() {
+	volatile.StoreUint8((*uint8)(r), RegisterCtrlbclrFieldOneshotMask)
 }
 
 type RegisterCtrlbclrFieldCmdEnumType uint8
@@ -505,9 +505,11 @@ func (r *RegisterCtrlbclrType) GetCmd() RegisterCtrlbclrFieldCmdEnumType {
 	return RegisterCtrlbclrFieldCmdEnumType((volatile.LoadUint8((*uint8)(r)) & RegisterCtrlbclrFieldCmdMask) >> RegisterCtrlbclrFieldCmdShift)
 }
 
-// SetCmd Command
-func (r *RegisterCtrlbclrType) SetCmd(value RegisterCtrlbclrFieldCmdEnumType) {
-	volatile.StoreUint8((*uint8)(r), (volatile.LoadUint8((*uint8)(r))&^RegisterCtrlbclrFieldCmdMask)|(uint8(value)<<RegisterCtrlbclrFieldCmdShift))
+// ClearCmd Command
+//
+// ClearCmd clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCtrlbclrType) ClearCmd(bits RegisterCtrlbclrFieldCmdEnumType) {
+	volatile.StoreUint8((*uint8)(r), ((uint8(bits) << RegisterCtrlbclrFieldCmdShift) & RegisterCtrlbclrFieldCmdMask))
 }
 
 // RegisterCtrlbsetType Control B Set
@@ -521,14 +523,18 @@ func (r *RegisterCtrlbsetType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrlbsetType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrlbsetType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterCtrlbsetType) HasBits(mask uint8) bool {
@@ -547,12 +553,10 @@ func (r *RegisterCtrlbsetType) GetDir() bool {
 }
 
 // SetDir Counter Direction
-func (r *RegisterCtrlbsetType) SetDir(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterCtrlbsetFieldDirMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterCtrlbsetFieldDirMask)
-	}
+//
+// SetDir sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlbsetType) SetDir() {
+	volatile.StoreUint8((*uint8)(r), RegisterCtrlbsetFieldDirMask)
 }
 
 const (
@@ -566,12 +570,10 @@ func (r *RegisterCtrlbsetType) GetLupd() bool {
 }
 
 // SetLupd Lock Update
-func (r *RegisterCtrlbsetType) SetLupd(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterCtrlbsetFieldLupdMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterCtrlbsetFieldLupdMask)
-	}
+//
+// SetLupd sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlbsetType) SetLupd() {
+	volatile.StoreUint8((*uint8)(r), RegisterCtrlbsetFieldLupdMask)
 }
 
 const (
@@ -585,12 +587,10 @@ func (r *RegisterCtrlbsetType) GetOneshot() bool {
 }
 
 // SetOneshot One-Shot on Counter
-func (r *RegisterCtrlbsetType) SetOneshot(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterCtrlbsetFieldOneshotMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterCtrlbsetFieldOneshotMask)
-	}
+//
+// SetOneshot sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlbsetType) SetOneshot() {
+	volatile.StoreUint8((*uint8)(r), RegisterCtrlbsetFieldOneshotMask)
 }
 
 type RegisterCtrlbsetFieldCmdEnumType uint8
@@ -624,8 +624,10 @@ func (r *RegisterCtrlbsetType) GetCmd() RegisterCtrlbsetFieldCmdEnumType {
 }
 
 // SetCmd Command
-func (r *RegisterCtrlbsetType) SetCmd(value RegisterCtrlbsetFieldCmdEnumType) {
-	volatile.StoreUint8((*uint8)(r), (volatile.LoadUint8((*uint8)(r))&^RegisterCtrlbsetFieldCmdMask)|(uint8(value)<<RegisterCtrlbsetFieldCmdShift))
+//
+// SetCmd sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCtrlbsetType) SetCmd(bits RegisterCtrlbsetFieldCmdEnumType) {
+	volatile.StoreUint8((*uint8)(r), ((uint8(bits) << RegisterCtrlbsetFieldCmdShift) & RegisterCtrlbsetFieldCmdMask))
 }
 
 // RegisterEvctrlType Event Control
@@ -801,14 +803,18 @@ func (r *RegisterIntenclrType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint8) bool {
@@ -826,13 +832,11 @@ func (r *RegisterIntenclrType) GetOvf() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntenclrFieldOvfMask) != 0
 }
 
-// SetOvf OVF Interrupt Disable
-func (r *RegisterIntenclrType) SetOvf(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntenclrFieldOvfMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntenclrFieldOvfMask)
-	}
+// ClearOvf OVF Interrupt Disable
+//
+// ClearOvf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearOvf() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntenclrFieldOvfMask)
 }
 
 const (
@@ -845,13 +849,11 @@ func (r *RegisterIntenclrType) GetErr() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntenclrFieldErrMask) != 0
 }
 
-// SetErr ERR Interrupt Disable
-func (r *RegisterIntenclrType) SetErr(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntenclrFieldErrMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntenclrFieldErrMask)
-	}
+// ClearErr ERR Interrupt Disable
+//
+// ClearErr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearErr() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntenclrFieldErrMask)
 }
 
 const (
@@ -864,13 +866,11 @@ func (r *RegisterIntenclrType) GetMc0() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntenclrFieldMc0Mask) != 0
 }
 
-// SetMc0 MC Interrupt Disable 0
-func (r *RegisterIntenclrType) SetMc0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntenclrFieldMc0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntenclrFieldMc0Mask)
-	}
+// ClearMc0 MC Interrupt Disable 0
+//
+// ClearMc0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearMc0() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntenclrFieldMc0Mask)
 }
 
 const (
@@ -883,13 +883,11 @@ func (r *RegisterIntenclrType) GetMc1() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntenclrFieldMc1Mask) != 0
 }
 
-// SetMc1 MC Interrupt Disable 1
-func (r *RegisterIntenclrType) SetMc1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntenclrFieldMc1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntenclrFieldMc1Mask)
-	}
+// ClearMc1 MC Interrupt Disable 1
+//
+// ClearMc1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearMc1() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntenclrFieldMc1Mask)
 }
 
 // RegisterIntensetType Interrupt Enable Set
@@ -903,14 +901,18 @@ func (r *RegisterIntensetType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint8) bool {
@@ -929,12 +931,10 @@ func (r *RegisterIntensetType) GetOvf() bool {
 }
 
 // SetOvf OVF Interrupt Enable
-func (r *RegisterIntensetType) SetOvf(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntensetFieldOvfMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntensetFieldOvfMask)
-	}
+//
+// SetOvf sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetOvf() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntensetFieldOvfMask)
 }
 
 const (
@@ -948,12 +948,10 @@ func (r *RegisterIntensetType) GetErr() bool {
 }
 
 // SetErr ERR Interrupt Enable
-func (r *RegisterIntensetType) SetErr(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntensetFieldErrMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntensetFieldErrMask)
-	}
+//
+// SetErr sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetErr() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntensetFieldErrMask)
 }
 
 const (
@@ -967,12 +965,10 @@ func (r *RegisterIntensetType) GetMc0() bool {
 }
 
 // SetMc0 MC Interrupt Enable 0
-func (r *RegisterIntensetType) SetMc0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntensetFieldMc0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntensetFieldMc0Mask)
-	}
+//
+// SetMc0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetMc0() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntensetFieldMc0Mask)
 }
 
 const (
@@ -986,12 +982,10 @@ func (r *RegisterIntensetType) GetMc1() bool {
 }
 
 // SetMc1 MC Interrupt Enable 1
-func (r *RegisterIntensetType) SetMc1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntensetFieldMc1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntensetFieldMc1Mask)
-	}
+//
+// SetMc1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetMc1() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntensetFieldMc1Mask)
 }
 
 // RegisterIntflagType Interrupt Flag Status and Clear
@@ -1005,14 +999,18 @@ func (r *RegisterIntflagType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntflagType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntflagType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterIntflagType) HasBits(mask uint8) bool {
@@ -1030,13 +1028,11 @@ func (r *RegisterIntflagType) GetOvf() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntflagFieldOvfMask) != 0
 }
 
-// SetOvf OVF Interrupt Flag
-func (r *RegisterIntflagType) SetOvf(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntflagFieldOvfMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntflagFieldOvfMask)
-	}
+// ClearOvf OVF Interrupt Flag
+//
+// ClearOvf clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearOvf() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntflagFieldOvfMask)
 }
 
 const (
@@ -1049,13 +1045,11 @@ func (r *RegisterIntflagType) GetErr() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntflagFieldErrMask) != 0
 }
 
-// SetErr ERR Interrupt Flag
-func (r *RegisterIntflagType) SetErr(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntflagFieldErrMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntflagFieldErrMask)
-	}
+// ClearErr ERR Interrupt Flag
+//
+// ClearErr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearErr() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntflagFieldErrMask)
 }
 
 const (
@@ -1068,13 +1062,11 @@ func (r *RegisterIntflagType) GetMc0() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntflagFieldMc0Mask) != 0
 }
 
-// SetMc0 MC Interrupt Flag 0
-func (r *RegisterIntflagType) SetMc0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntflagFieldMc0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntflagFieldMc0Mask)
-	}
+// ClearMc0 MC Interrupt Flag 0
+//
+// ClearMc0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearMc0() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntflagFieldMc0Mask)
 }
 
 const (
@@ -1087,13 +1079,11 @@ func (r *RegisterIntflagType) GetMc1() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterIntflagFieldMc1Mask) != 0
 }
 
-// SetMc1 MC Interrupt Flag 1
-func (r *RegisterIntflagType) SetMc1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterIntflagFieldMc1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterIntflagFieldMc1Mask)
-	}
+// ClearMc1 MC Interrupt Flag 1
+//
+// ClearMc1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntflagType) ClearMc1() {
+	volatile.StoreUint8((*uint8)(r), RegisterIntflagFieldMc1Mask)
 }
 
 // RegisterStatusType Status
@@ -1107,14 +1097,18 @@ func (r *RegisterStatusType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterStatusType) StoreBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value|mask)
+	volatile.StoreUint8((*uint8)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterStatusType) ClearBits(mask uint8) {
-	value := volatile.LoadUint8((*uint8)(r))
-	volatile.StoreUint8((*uint8)(r), value&^mask)
+	volatile.StoreUint8((*uint8)(r), 0)
 }
 
 func (r *RegisterStatusType) HasBits(mask uint8) bool {
@@ -1132,15 +1126,6 @@ func (r *RegisterStatusType) GetStop() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterStatusFieldStopMask) != 0
 }
 
-// SetStop Stop Status Flag
-func (r *RegisterStatusType) SetStop(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterStatusFieldStopMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterStatusFieldStopMask)
-	}
-}
-
 const (
 	RegisterStatusFieldSlaveShift = 1
 	RegisterStatusFieldSlaveMask  = 0x2
@@ -1149,15 +1134,6 @@ const (
 // GetSlave Slave Status Flag
 func (r *RegisterStatusType) GetSlave() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterStatusFieldSlaveMask) != 0
-}
-
-// SetSlave Slave Status Flag
-func (r *RegisterStatusType) SetSlave(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterStatusFieldSlaveMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterStatusFieldSlaveMask)
-	}
 }
 
 const (
@@ -1170,13 +1146,11 @@ func (r *RegisterStatusType) GetPerbufv() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterStatusFieldPerbufvMask) != 0
 }
 
-// SetPerbufv Synchronization Busy Status
-func (r *RegisterStatusType) SetPerbufv(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterStatusFieldPerbufvMask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterStatusFieldPerbufvMask)
-	}
+// ClearPerbufv Synchronization Busy Status
+//
+// ClearPerbufv clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterStatusType) ClearPerbufv() {
+	volatile.StoreUint8((*uint8)(r), RegisterStatusFieldPerbufvMask)
 }
 
 const (
@@ -1189,13 +1163,11 @@ func (r *RegisterStatusType) GetCcbufv0() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterStatusFieldCcbufv0Mask) != 0
 }
 
-// SetCcbufv0 Compare channel buffer 0 valid
-func (r *RegisterStatusType) SetCcbufv0(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterStatusFieldCcbufv0Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterStatusFieldCcbufv0Mask)
-	}
+// ClearCcbufv0 Compare channel buffer 0 valid
+//
+// ClearCcbufv0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterStatusType) ClearCcbufv0() {
+	volatile.StoreUint8((*uint8)(r), RegisterStatusFieldCcbufv0Mask)
 }
 
 const (
@@ -1208,13 +1180,11 @@ func (r *RegisterStatusType) GetCcbufv1() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterStatusFieldCcbufv1Mask) != 0
 }
 
-// SetCcbufv1 Compare channel buffer 1 valid
-func (r *RegisterStatusType) SetCcbufv1(value bool) {
-	if value {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterStatusFieldCcbufv1Mask)
-	} else {
-		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterStatusFieldCcbufv1Mask)
-	}
+// ClearCcbufv1 Compare channel buffer 1 valid
+//
+// ClearCcbufv1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterStatusType) ClearCcbufv1() {
+	volatile.StoreUint8((*uint8)(r), RegisterStatusFieldCcbufv1Mask)
 }
 
 // RegisterWaveType Waveform Generation Control

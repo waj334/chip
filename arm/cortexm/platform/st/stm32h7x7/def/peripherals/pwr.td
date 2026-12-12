@@ -49,7 +49,7 @@ def PWRPeripheral : PeripheralType<"PWR", "PWR"> {
       Field<"SBF", 6, 1, Read, "System Standby flag This bit is set by hardware and cleared only by a POR (Power-on Reset) or by setting the CPU1 CSSF bit">,
       Field<"SBF_D1", 7, 1, Read, "D1 domain DStandby flag This bit is set by hardware and cleared by any system reset or by setting the CPU1 CSSF bit. Once set, this bit can be cleared only when the D1 domain is no longer in DStandby mode.">,
       Field<"SBF_D2", 8, 1, Read, "D2 domain DStandby flag This bit is set by hardware and cleared by any system reset or by setting the CPU1 CSSF bit. Once set, this bit can be cleared only when the D2 domain is no longer in DStandby mode.">,
-      Field<"CSSF", 9, 1, ReadWrite, "Clear D1 domain CPU1 Standby, Stop and HOLD flags (always read as 0) This bit is cleared to 0 by hardware.">,
+      Field<"CSSF", 9, 1, WriteOneToClear, "Clear D1 domain CPU1 Standby, Stop and HOLD flags (always read as 0) This bit is cleared to 0 by hardware.">,
       Field<"RUN_D3", 11, 1, ReadWrite, "Keep system D3 domain in Run mode regardless of the CPU sub-systems modes">,
     ], "This register allows controlling CPU1 power.">,
     Register<"D3CR", 0x18, 32, [
@@ -61,7 +61,7 @@ def PWRPeripheral : PeripheralType<"PWR", "PWR"> {
       ]>,
     ], "This register allows controlling D3 domain power.Following reset VOSRDY will be read 1 by software">,
     Register<"WKUPCR", 0x20, 32, [
-      Field<"WKUPC", 0, 6, ReadWrite, "Clear Wakeup pin flag for WKUP. These bits are always read as 0.">,
+      Field<"WKUPC", 0, 6, WriteOneToClear, "Clear Wakeup pin flag for WKUP. These bits are always read as 0.">,
     ], "reset only by system reset, not reset by wakeup from Standby mode5 wait states are required when writing this register (when clearing a WKUPF bit in PWR_WKUPFR, the AHB write access will complete after the WKUPF has been cleared).">,
     Register<"WKUPFR", 0x24, 32, [
       Field<"WKUPF1", 0, 1, ReadWrite, "Wakeup pin WKUPF flag. This bit is set by hardware and cleared only by a Reset pin or by setting the WKUPCn+1 bit in the PWR wakeup clear register (PWR_WKUPCR).">,

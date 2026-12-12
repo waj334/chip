@@ -694,14 +694,18 @@ func (r *RegisterIntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint32) bool {
@@ -731,12 +735,10 @@ func (r *RegisterIntensetType) GetHfclkstarted() RegisterIntensetFieldHfclkstart
 }
 
 // SetHfclkstarted Write '1' to enable interrupt for event HFCLKSTARTED
-func (r *RegisterIntensetType) SetHfclkstarted(value RegisterIntensetFieldHfclkstartedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldHfclkstartedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldHfclkstartedMask)
-	}
+//
+// SetHfclkstarted sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetHfclkstarted() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldHfclkstartedMask)
 }
 
 type RegisterIntensetFieldLfclkstartedEnumType bool
@@ -761,12 +763,10 @@ func (r *RegisterIntensetType) GetLfclkstarted() RegisterIntensetFieldLfclkstart
 }
 
 // SetLfclkstarted Write '1' to enable interrupt for event LFCLKSTARTED
-func (r *RegisterIntensetType) SetLfclkstarted(value RegisterIntensetFieldLfclkstartedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldLfclkstartedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldLfclkstartedMask)
-	}
+//
+// SetLfclkstarted sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetLfclkstarted() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldLfclkstartedMask)
 }
 
 type RegisterIntensetFieldDoneEnumType bool
@@ -791,12 +791,10 @@ func (r *RegisterIntensetType) GetDone() RegisterIntensetFieldDoneEnumType {
 }
 
 // SetDone Write '1' to enable interrupt for event DONE
-func (r *RegisterIntensetType) SetDone(value RegisterIntensetFieldDoneEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDoneMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDoneMask)
-	}
+//
+// SetDone sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDone() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDoneMask)
 }
 
 type RegisterIntensetFieldCttoEnumType bool
@@ -821,12 +819,10 @@ func (r *RegisterIntensetType) GetCtto() RegisterIntensetFieldCttoEnumType {
 }
 
 // SetCtto Write '1' to enable interrupt for event CTTO
-func (r *RegisterIntensetType) SetCtto(value RegisterIntensetFieldCttoEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldCttoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldCttoMask)
-	}
+//
+// SetCtto sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetCtto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldCttoMask)
 }
 
 type RegisterIntensetFieldCtstartedEnumType bool
@@ -851,12 +847,10 @@ func (r *RegisterIntensetType) GetCtstarted() RegisterIntensetFieldCtstartedEnum
 }
 
 // SetCtstarted Write '1' to enable interrupt for event CTSTARTED
-func (r *RegisterIntensetType) SetCtstarted(value RegisterIntensetFieldCtstartedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldCtstartedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldCtstartedMask)
-	}
+//
+// SetCtstarted sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetCtstarted() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldCtstartedMask)
 }
 
 type RegisterIntensetFieldCtstoppedEnumType bool
@@ -881,12 +875,10 @@ func (r *RegisterIntensetType) GetCtstopped() RegisterIntensetFieldCtstoppedEnum
 }
 
 // SetCtstopped Write '1' to enable interrupt for event CTSTOPPED
-func (r *RegisterIntensetType) SetCtstopped(value RegisterIntensetFieldCtstoppedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldCtstoppedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldCtstoppedMask)
-	}
+//
+// SetCtstopped sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetCtstopped() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldCtstoppedMask)
 }
 
 // RegisterIntenclrType Disable interrupt
@@ -900,14 +892,18 @@ func (r *RegisterIntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint32) bool {
@@ -936,13 +932,11 @@ func (r *RegisterIntenclrType) GetHfclkstarted() RegisterIntenclrFieldHfclkstart
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldHfclkstartedMask) != 0
 }
 
-// SetHfclkstarted Write '1' to disable interrupt for event HFCLKSTARTED
-func (r *RegisterIntenclrType) SetHfclkstarted(value RegisterIntenclrFieldHfclkstartedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldHfclkstartedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldHfclkstartedMask)
-	}
+// ClearHfclkstarted Write '1' to disable interrupt for event HFCLKSTARTED
+//
+// ClearHfclkstarted clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearHfclkstarted() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldHfclkstartedMask)
 }
 
 type RegisterIntenclrFieldLfclkstartedEnumType bool
@@ -966,13 +960,11 @@ func (r *RegisterIntenclrType) GetLfclkstarted() RegisterIntenclrFieldLfclkstart
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldLfclkstartedMask) != 0
 }
 
-// SetLfclkstarted Write '1' to disable interrupt for event LFCLKSTARTED
-func (r *RegisterIntenclrType) SetLfclkstarted(value RegisterIntenclrFieldLfclkstartedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldLfclkstartedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldLfclkstartedMask)
-	}
+// ClearLfclkstarted Write '1' to disable interrupt for event LFCLKSTARTED
+//
+// ClearLfclkstarted clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearLfclkstarted() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldLfclkstartedMask)
 }
 
 type RegisterIntenclrFieldDoneEnumType bool
@@ -996,13 +988,11 @@ func (r *RegisterIntenclrType) GetDone() RegisterIntenclrFieldDoneEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDoneMask) != 0
 }
 
-// SetDone Write '1' to disable interrupt for event DONE
-func (r *RegisterIntenclrType) SetDone(value RegisterIntenclrFieldDoneEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDoneMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDoneMask)
-	}
+// ClearDone Write '1' to disable interrupt for event DONE
+//
+// ClearDone clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDone() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDoneMask)
 }
 
 type RegisterIntenclrFieldCttoEnumType bool
@@ -1026,13 +1016,11 @@ func (r *RegisterIntenclrType) GetCtto() RegisterIntenclrFieldCttoEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldCttoMask) != 0
 }
 
-// SetCtto Write '1' to disable interrupt for event CTTO
-func (r *RegisterIntenclrType) SetCtto(value RegisterIntenclrFieldCttoEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldCttoMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldCttoMask)
-	}
+// ClearCtto Write '1' to disable interrupt for event CTTO
+//
+// ClearCtto clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearCtto() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldCttoMask)
 }
 
 type RegisterIntenclrFieldCtstartedEnumType bool
@@ -1056,13 +1044,11 @@ func (r *RegisterIntenclrType) GetCtstarted() RegisterIntenclrFieldCtstartedEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldCtstartedMask) != 0
 }
 
-// SetCtstarted Write '1' to disable interrupt for event CTSTARTED
-func (r *RegisterIntenclrType) SetCtstarted(value RegisterIntenclrFieldCtstartedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldCtstartedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldCtstartedMask)
-	}
+// ClearCtstarted Write '1' to disable interrupt for event CTSTARTED
+//
+// ClearCtstarted clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearCtstarted() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldCtstartedMask)
 }
 
 type RegisterIntenclrFieldCtstoppedEnumType bool
@@ -1086,13 +1072,11 @@ func (r *RegisterIntenclrType) GetCtstopped() RegisterIntenclrFieldCtstoppedEnum
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldCtstoppedMask) != 0
 }
 
-// SetCtstopped Write '1' to disable interrupt for event CTSTOPPED
-func (r *RegisterIntenclrType) SetCtstopped(value RegisterIntenclrFieldCtstoppedEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldCtstoppedMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldCtstoppedMask)
-	}
+// ClearCtstopped Write '1' to disable interrupt for event CTSTOPPED
+//
+// ClearCtstopped clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearCtstopped() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldCtstoppedMask)
 }
 
 // RegisterHfclkrunType Status indicating that HFCLKSTART task has been triggered

@@ -1847,14 +1847,18 @@ func (r *RegisterBsrrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterBsrrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterBsrrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterBsrrType) HasBits(mask uint32) bool {
@@ -1867,18 +1871,11 @@ const (
 	RegisterBsrrFieldBs0Mask  = 0x1
 )
 
-// GetBs0 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs0() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs0Mask) != 0
-}
-
 // SetBs0 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs0Mask)
-	}
+//
+// SetBs0 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs0() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs0Mask)
 }
 
 const (
@@ -1886,18 +1883,11 @@ const (
 	RegisterBsrrFieldBs1Mask  = 0x2
 )
 
-// GetBs1 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs1Mask) != 0
-}
-
 // SetBs1 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs1Mask)
-	}
+//
+// SetBs1 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs1() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs1Mask)
 }
 
 const (
@@ -1905,18 +1895,11 @@ const (
 	RegisterBsrrFieldBs2Mask  = 0x4
 )
 
-// GetBs2 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs2Mask) != 0
-}
-
 // SetBs2 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs2Mask)
-	}
+//
+// SetBs2 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs2() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs2Mask)
 }
 
 const (
@@ -1924,18 +1907,11 @@ const (
 	RegisterBsrrFieldBs3Mask  = 0x8
 )
 
-// GetBs3 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs3Mask) != 0
-}
-
 // SetBs3 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs3Mask)
-	}
+//
+// SetBs3 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs3() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs3Mask)
 }
 
 const (
@@ -1943,18 +1919,11 @@ const (
 	RegisterBsrrFieldBs4Mask  = 0x10
 )
 
-// GetBs4 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs4Mask) != 0
-}
-
 // SetBs4 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs4Mask)
-	}
+//
+// SetBs4 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs4() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs4Mask)
 }
 
 const (
@@ -1962,18 +1931,11 @@ const (
 	RegisterBsrrFieldBs5Mask  = 0x20
 )
 
-// GetBs5 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs5Mask) != 0
-}
-
 // SetBs5 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs5Mask)
-	}
+//
+// SetBs5 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs5() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs5Mask)
 }
 
 const (
@@ -1981,18 +1943,11 @@ const (
 	RegisterBsrrFieldBs6Mask  = 0x40
 )
 
-// GetBs6 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs6Mask) != 0
-}
-
 // SetBs6 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs6Mask)
-	}
+//
+// SetBs6 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs6() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs6Mask)
 }
 
 const (
@@ -2000,18 +1955,11 @@ const (
 	RegisterBsrrFieldBs7Mask  = 0x80
 )
 
-// GetBs7 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs7Mask) != 0
-}
-
 // SetBs7 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs7Mask)
-	}
+//
+// SetBs7 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs7() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs7Mask)
 }
 
 const (
@@ -2019,18 +1967,11 @@ const (
 	RegisterBsrrFieldBs8Mask  = 0x100
 )
 
-// GetBs8 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs8() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs8Mask) != 0
-}
-
 // SetBs8 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs8Mask)
-	}
+//
+// SetBs8 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs8() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs8Mask)
 }
 
 const (
@@ -2038,18 +1979,11 @@ const (
 	RegisterBsrrFieldBs9Mask  = 0x200
 )
 
-// GetBs9 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs9() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs9Mask) != 0
-}
-
 // SetBs9 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs9(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs9Mask)
-	}
+//
+// SetBs9 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs9() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs9Mask)
 }
 
 const (
@@ -2057,18 +1991,11 @@ const (
 	RegisterBsrrFieldBs10Mask  = 0x400
 )
 
-// GetBs10 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs10() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs10Mask) != 0
-}
-
 // SetBs10 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs10(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs10Mask)
-	}
+//
+// SetBs10 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs10() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs10Mask)
 }
 
 const (
@@ -2076,18 +2003,11 @@ const (
 	RegisterBsrrFieldBs11Mask  = 0x800
 )
 
-// GetBs11 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs11() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs11Mask) != 0
-}
-
 // SetBs11 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs11(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs11Mask)
-	}
+//
+// SetBs11 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs11() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs11Mask)
 }
 
 const (
@@ -2095,18 +2015,11 @@ const (
 	RegisterBsrrFieldBs12Mask  = 0x1000
 )
 
-// GetBs12 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs12() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs12Mask) != 0
-}
-
 // SetBs12 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs12(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs12Mask)
-	}
+//
+// SetBs12 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs12() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs12Mask)
 }
 
 const (
@@ -2114,18 +2027,11 @@ const (
 	RegisterBsrrFieldBs13Mask  = 0x2000
 )
 
-// GetBs13 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs13() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs13Mask) != 0
-}
-
 // SetBs13 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs13(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs13Mask)
-	}
+//
+// SetBs13 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs13() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs13Mask)
 }
 
 const (
@@ -2133,18 +2039,11 @@ const (
 	RegisterBsrrFieldBs14Mask  = 0x4000
 )
 
-// GetBs14 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs14() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs14Mask) != 0
-}
-
 // SetBs14 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs14(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs14Mask)
-	}
+//
+// SetBs14 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs14() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs14Mask)
 }
 
 const (
@@ -2152,18 +2051,11 @@ const (
 	RegisterBsrrFieldBs15Mask  = 0x8000
 )
 
-// GetBs15 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) GetBs15() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBs15Mask) != 0
-}
-
 // SetBs15 Port x set bit y (y= 0..15) These bits are write-only. A read to these bits returns the value 0x0000.
-func (r *RegisterBsrrType) SetBs15(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBs15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBs15Mask)
-	}
+//
+// SetBs15 sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) SetBs15() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBs15Mask)
 }
 
 const (
@@ -2171,18 +2063,11 @@ const (
 	RegisterBsrrFieldBr0Mask  = 0x10000
 )
 
-// GetBr0 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr0() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr0Mask) != 0
-}
-
-// SetBr0 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr0Mask)
-	}
+// ClearBr0 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr0() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr0Mask)
 }
 
 const (
@@ -2190,18 +2075,11 @@ const (
 	RegisterBsrrFieldBr1Mask  = 0x20000
 )
 
-// GetBr1 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr1Mask) != 0
-}
-
-// SetBr1 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr1Mask)
-	}
+// ClearBr1 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr1() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr1Mask)
 }
 
 const (
@@ -2209,18 +2087,11 @@ const (
 	RegisterBsrrFieldBr2Mask  = 0x40000
 )
 
-// GetBr2 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr2Mask) != 0
-}
-
-// SetBr2 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr2Mask)
-	}
+// ClearBr2 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr2() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr2Mask)
 }
 
 const (
@@ -2228,18 +2099,11 @@ const (
 	RegisterBsrrFieldBr3Mask  = 0x80000
 )
 
-// GetBr3 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr3Mask) != 0
-}
-
-// SetBr3 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr3Mask)
-	}
+// ClearBr3 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr3() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr3Mask)
 }
 
 const (
@@ -2247,18 +2111,11 @@ const (
 	RegisterBsrrFieldBr4Mask  = 0x100000
 )
 
-// GetBr4 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr4Mask) != 0
-}
-
-// SetBr4 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr4Mask)
-	}
+// ClearBr4 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr4() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr4Mask)
 }
 
 const (
@@ -2266,18 +2123,11 @@ const (
 	RegisterBsrrFieldBr5Mask  = 0x200000
 )
 
-// GetBr5 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr5Mask) != 0
-}
-
-// SetBr5 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr5Mask)
-	}
+// ClearBr5 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr5() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr5Mask)
 }
 
 const (
@@ -2285,18 +2135,11 @@ const (
 	RegisterBsrrFieldBr6Mask  = 0x400000
 )
 
-// GetBr6 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr6Mask) != 0
-}
-
-// SetBr6 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr6Mask)
-	}
+// ClearBr6 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr6() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr6Mask)
 }
 
 const (
@@ -2304,18 +2147,11 @@ const (
 	RegisterBsrrFieldBr7Mask  = 0x800000
 )
 
-// GetBr7 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr7Mask) != 0
-}
-
-// SetBr7 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr7Mask)
-	}
+// ClearBr7 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr7() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr7Mask)
 }
 
 const (
@@ -2323,18 +2159,11 @@ const (
 	RegisterBsrrFieldBr8Mask  = 0x1000000
 )
 
-// GetBr8 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr8() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr8Mask) != 0
-}
-
-// SetBr8 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr8(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr8Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr8Mask)
-	}
+// ClearBr8 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr8 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr8() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr8Mask)
 }
 
 const (
@@ -2342,18 +2171,11 @@ const (
 	RegisterBsrrFieldBr9Mask  = 0x2000000
 )
 
-// GetBr9 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr9() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr9Mask) != 0
-}
-
-// SetBr9 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr9(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr9Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr9Mask)
-	}
+// ClearBr9 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr9 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr9() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr9Mask)
 }
 
 const (
@@ -2361,18 +2183,11 @@ const (
 	RegisterBsrrFieldBr10Mask  = 0x4000000
 )
 
-// GetBr10 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr10() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr10Mask) != 0
-}
-
-// SetBr10 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr10(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr10Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr10Mask)
-	}
+// ClearBr10 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr10 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr10() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr10Mask)
 }
 
 const (
@@ -2380,18 +2195,11 @@ const (
 	RegisterBsrrFieldBr11Mask  = 0x8000000
 )
 
-// GetBr11 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr11() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr11Mask) != 0
-}
-
-// SetBr11 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr11(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr11Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr11Mask)
-	}
+// ClearBr11 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr11 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr11() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr11Mask)
 }
 
 const (
@@ -2399,18 +2207,11 @@ const (
 	RegisterBsrrFieldBr12Mask  = 0x10000000
 )
 
-// GetBr12 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr12() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr12Mask) != 0
-}
-
-// SetBr12 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr12(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr12Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr12Mask)
-	}
+// ClearBr12 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr12 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr12() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr12Mask)
 }
 
 const (
@@ -2418,18 +2219,11 @@ const (
 	RegisterBsrrFieldBr13Mask  = 0x20000000
 )
 
-// GetBr13 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr13() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr13Mask) != 0
-}
-
-// SetBr13 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr13(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr13Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr13Mask)
-	}
+// ClearBr13 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr13 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr13() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr13Mask)
 }
 
 const (
@@ -2437,18 +2231,11 @@ const (
 	RegisterBsrrFieldBr14Mask  = 0x40000000
 )
 
-// GetBr14 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr14() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr14Mask) != 0
-}
-
-// SetBr14 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr14(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr14Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr14Mask)
-	}
+// ClearBr14 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr14 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr14() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr14Mask)
 }
 
 const (
@@ -2456,18 +2243,11 @@ const (
 	RegisterBsrrFieldBr15Mask  = 0x80000000
 )
 
-// GetBr15 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) GetBr15() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterBsrrFieldBr15Mask) != 0
-}
-
-// SetBr15 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
-func (r *RegisterBsrrType) SetBr15(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBsrrFieldBr15Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBsrrFieldBr15Mask)
-	}
+// ClearBr15 Port x reset bit y (y = 0..15) These bits are write-only. A read to these bits returns the value 0x0000. Note: If both BSx and BRx are set, BSx has priority.
+//
+// ClearBr15 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterBsrrType) ClearBr15() {
+	volatile.StoreUint32((*uint32)(r), RegisterBsrrFieldBr15Mask)
 }
 
 // RegisterLckrType This register is used to lock the configuration of the port bits when a correct write sequence is applied to bit 16 (LCKK). The value of bits [15:0] is used to lock the configuration of the GPIO. During the write sequence, the value of LCKR[15:0] must not change. When the LOCK sequence has been applied on a port bit, the value of this port bit can no longer be modified until the next MCU reset or peripheral reset.A specific write sequence is used to write to the GPIOx_LCKR register. Only word access (32-bit long) is allowed during this locking sequence.Each lock bit freezes a specific configuration register (control and alternate function registers).

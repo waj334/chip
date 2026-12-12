@@ -7,7 +7,7 @@ def POWMANPeripheral : PeripheralType<"POWMAN", "Controls vreg, bor, lposc, chip
   let accessWidth = 32;
   let registers = [
     Register<"BADPASSWD", 0x0, 32, [
-      Field<"BADPASSWD", 0, 1, ReadWrite>,
+      Field<"BADPASSWD", 0, 1, ReadWriteOneToClear>,
     ], "Indicates a bad password has been used">,
     Register<"VREG_CTRL", 0x4, 32, [
       Field<"HT_TH", 4, 3, ReadWrite, "high temperature protection threshold regulator power transistors are disabled when junction temperature exceeds threshold 000 - 100C 001 - 105C 010 - 110C 011 - 115C 100 - 120C 101 - 125C 110 - 135C 111 - 150C">,
@@ -56,7 +56,7 @@ def POWMANPeripheral : PeripheralType<"POWMAN", "Controls vreg, bor, lposc, chip
     ], "Low power oscillator control register.">,
     Register<"CHIP_RESET", 0x2c, 32, [
       Field<"DOUBLE_TAP", 0, 1, ReadWrite, "This flag is set by double-tapping RUN. It tells bootcode to go into the bootloader.">,
-      Field<"RESCUE_FLAG", 4, 1, ReadWrite, "This is set by a rescue reset from the RP-AP. Its purpose is to halt before the bootrom before booting from flash in order to recover from a boot lock-up. The debugger can then attach once the bootrom has been halted and flash some working code that does not lock up.">,
+      Field<"RESCUE_FLAG", 4, 1, ReadWriteOneToClear, "This is set by a rescue reset from the RP-AP. Its purpose is to halt before the bootrom before booting from flash in order to recover from a boot lock-up. The debugger can then attach once the bootrom has been halted and flash some working code that does not lock up.">,
       Field<"HAD_POR", 16, 1, Read, "Last reset was from the power-on reset This resets: double_tap flag yes DP yes RPAP yes rescue_flag yes timer yes powman yes swcore yes psm yes then starts the power sequencer">,
       Field<"HAD_BOR", 17, 1, Read, "Last reset was from the brown-out detection block This resets: double_tap flag yes DP yes RPAP yes rescue_flag yes timer yes powman yes swcore yes psm yes then starts the power sequencer">,
       Field<"HAD_RUN_LOW", 18, 1, Read, "Last reset was from the RUN pin This resets: double_tap flag no DP yes RPAP yes rescue_flag yes timer yes powman yes swcore yes psm yes then starts the power sequencer">,
@@ -92,8 +92,8 @@ def POWMANPeripheral : PeripheralType<"POWMAN", "Controls vreg, bor, lposc, chip
     Register<"STATE", 0x38, 32, [
       Field<"CURRENT", 0, 4, Read, "Indicates the current power state">,
       Field<"REQ", 4, 4, ReadWrite, "This is written by software or hardware to request a new power state">,
-      Field<"REQ_IGNORED", 8, 1, ReadWrite, "Indicates that a software state change request was ignored because it clashed with an ongoing hardware or debugger request">,
-      Field<"PWRUP_WHILE_WAITING", 9, 1, ReadWrite, "Indicates that a power state change request was ignored because of a pending power state change request">,
+      Field<"REQ_IGNORED", 8, 1, ReadWriteOneToClear, "Indicates that a software state change request was ignored because it clashed with an ongoing hardware or debugger request">,
+      Field<"PWRUP_WHILE_WAITING", 9, 1, ReadWriteOneToClear, "Indicates that a power state change request was ignored because of a pending power state change request">,
       Field<"BAD_SW_REQ", 10, 1, Read, "Invalid software initiated state request ignored">,
       Field<"BAD_HW_REQ", 11, 1, Read, "Invalid hardware initiated state request, power up requests actioned, power down requests ignored">,
       Field<"WAITING", 12, 1, Read, "Indicates the power manager has received a state change request and is waiting for other actions to complete before executing it">,
@@ -175,13 +175,13 @@ def POWMANPeripheral : PeripheralType<"POWMAN", "Controls vreg, bor, lposc, chip
     Register<"TIMER", 0x88, 32, [
       Field<"NONSEC_WRITE", 0, 1, ReadWrite, "Control whether Non-secure software can write to the timer registers. All other registers are hardwired to be inaccessible to Non-secure.">,
       Field<"RUN", 1, 1, ReadWrite, "Timer enable. Setting this bit loads the timer with the values within the SET_TIME registers, and causes the timer to begin counting up. Clearing this bit stops the timer from counting. Before enabling the timer, set the POWMAN_LPOSC_FREQ* and POWMAN_XOSC_FREQ* registers to configure the count rate, and initialise the current time by writing to SET_TIME_63TO48 through SET_TIME_15TO0. You must not write to the SET_TIME_x registers when the timer is running. Once configured, start the timer by setting POWMAN_TIMER_RUN=1. This will start the timer running from the LPOSC. When the XOSC is available switch the reference clock to XOSC then select it as the timer clock by setting POWMAN_TIMER_USE_XOSC=1">,
-      Field<"CLEAR", 2, 1, ReadWrite, "Clears the timer, does not disable the timer and does not affect the alarm. This control can be written at any time.">,
+      Field<"CLEAR", 2, 1, ReadWriteOneToSet, "Clears the timer, does not disable the timer and does not affect the alarm. This control can be written at any time.">,
       Field<"ALARM_ENAB", 4, 1, ReadWrite, "Enables the alarm. The alarm must be disabled while writing the alarm time.">,
       Field<"PWRUP_ON_ALARM", 5, 1, ReadWrite, "Alarm wakes the chip from low power mode">,
-      Field<"ALARM", 6, 1, ReadWrite, "Alarm has fired. Write to 1 to clear the alarm.">,
-      Field<"USE_LPOSC", 8, 1, ReadWrite, "Switch to lposc as the source of the 1kHz timer tick">,
-      Field<"USE_XOSC", 9, 1, ReadWrite, "switch to xosc as the source of the 1kHz timer tick">,
-      Field<"USE_GPIO_1KHZ", 10, 1, ReadWrite, "switch to gpio as the source of the 1kHz timer tick">,
+      Field<"ALARM", 6, 1, ReadWriteOneToClear, "Alarm has fired. Write to 1 to clear the alarm.">,
+      Field<"USE_LPOSC", 8, 1, ReadWriteOneToSet, "Switch to lposc as the source of the 1kHz timer tick">,
+      Field<"USE_XOSC", 9, 1, ReadWriteOneToSet, "switch to xosc as the source of the 1kHz timer tick">,
+      Field<"USE_GPIO_1KHZ", 10, 1, ReadWriteOneToSet, "switch to gpio as the source of the 1kHz timer tick">,
       Field<"USE_GPIO_1HZ", 13, 1, ReadWrite, "Selects the gpio source as the reference for the sec counter. The msec counter will continue to use the lposc or xosc reference.">,
       Field<"USING_XOSC", 16, 1, Read, "Timer is running from xosc">,
       Field<"USING_LPOSC", 17, 1, Read, "Timer is running from lposc">,
@@ -199,7 +199,7 @@ def POWMANPeripheral : PeripheralType<"POWMAN", "Controls vreg, bor, lposc, chip
         Enum<"level", 0>,
         Enum<"edge", 1>,
       ]>,
-      Field<"STATUS", 9, 1, ReadWrite, "Status of gpio wakeup. Write to 1 to clear a latched edge detect.">,
+      Field<"STATUS", 9, 1, ReadWriteOneToClear, "Status of gpio wakeup. Write to 1 to clear a latched edge detect.">,
       Field<"RAW_STATUS", 10, 1, Read, "Value of selected gpio pin (only if enable == 1)">,
     ], "4 GPIO powerup events can be configured to wake the chip up from a low power state. The pwrups are level/edge sensitive and can be set to trigger on a high/rising or low/falling event The number of gpios available depends on the package option. An invalid selection will be ignored source = 0 selects gpio0 . . source = 47 selects gpio47 source = 48 selects qspi_ss source = 49 selects qspi_sd0 source = 50 selects qspi_sd1 source = 51 selects qspi_sd2 source = 52 selects qspi_sd3 source = 53 selects qspi_sclk level = 0 triggers the pwrup when the source is low level = 1 triggers the pwrup when the source is high">,
     Register<"PWRUP1", 0x90, 32, [
@@ -213,7 +213,7 @@ def POWMANPeripheral : PeripheralType<"POWMAN", "Controls vreg, bor, lposc, chip
         Enum<"level", 0>,
         Enum<"edge", 1>,
       ]>,
-      Field<"STATUS", 9, 1, ReadWrite, "Status of gpio wakeup. Write to 1 to clear a latched edge detect.">,
+      Field<"STATUS", 9, 1, ReadWriteOneToClear, "Status of gpio wakeup. Write to 1 to clear a latched edge detect.">,
       Field<"RAW_STATUS", 10, 1, Read, "Value of selected gpio pin (only if enable == 1)">,
     ], "4 GPIO powerup events can be configured to wake the chip up from a low power state. The pwrups are level/edge sensitive and can be set to trigger on a high/rising or low/falling event The number of gpios available depends on the package option. An invalid selection will be ignored source = 0 selects gpio0 . . source = 47 selects gpio47 source = 48 selects qspi_ss source = 49 selects qspi_sd0 source = 50 selects qspi_sd1 source = 51 selects qspi_sd2 source = 52 selects qspi_sd3 source = 53 selects qspi_sclk level = 0 triggers the pwrup when the source is low level = 1 triggers the pwrup when the source is high">,
     Register<"PWRUP2", 0x94, 32, [
@@ -227,7 +227,7 @@ def POWMANPeripheral : PeripheralType<"POWMAN", "Controls vreg, bor, lposc, chip
         Enum<"level", 0>,
         Enum<"edge", 1>,
       ]>,
-      Field<"STATUS", 9, 1, ReadWrite, "Status of gpio wakeup. Write to 1 to clear a latched edge detect.">,
+      Field<"STATUS", 9, 1, ReadWriteOneToClear, "Status of gpio wakeup. Write to 1 to clear a latched edge detect.">,
       Field<"RAW_STATUS", 10, 1, Read, "Value of selected gpio pin (only if enable == 1)">,
     ], "4 GPIO powerup events can be configured to wake the chip up from a low power state. The pwrups are level/edge sensitive and can be set to trigger on a high/rising or low/falling event The number of gpios available depends on the package option. An invalid selection will be ignored source = 0 selects gpio0 . . source = 47 selects gpio47 source = 48 selects qspi_ss source = 49 selects qspi_sd0 source = 50 selects qspi_sd1 source = 51 selects qspi_sd2 source = 52 selects qspi_sd3 source = 53 selects qspi_sclk level = 0 triggers the pwrup when the source is low level = 1 triggers the pwrup when the source is high">,
     Register<"PWRUP3", 0x98, 32, [
@@ -241,7 +241,7 @@ def POWMANPeripheral : PeripheralType<"POWMAN", "Controls vreg, bor, lposc, chip
         Enum<"level", 0>,
         Enum<"edge", 1>,
       ]>,
-      Field<"STATUS", 9, 1, ReadWrite, "Status of gpio wakeup. Write to 1 to clear a latched edge detect.">,
+      Field<"STATUS", 9, 1, ReadWriteOneToClear, "Status of gpio wakeup. Write to 1 to clear a latched edge detect.">,
       Field<"RAW_STATUS", 10, 1, Read, "Value of selected gpio pin (only if enable == 1)">,
     ], "4 GPIO powerup events can be configured to wake the chip up from a low power state. The pwrups are level/edge sensitive and can be set to trigger on a high/rising or low/falling event The number of gpios available depends on the package option. An invalid selection will be ignored source = 0 selects gpio0 . . source = 47 selects gpio47 source = 48 selects qspi_ss source = 49 selects qspi_sd0 source = 50 selects qspi_sd1 source = 51 selects qspi_sd2 source = 52 selects qspi_sd3 source = 53 selects qspi_sclk level = 0 triggers the pwrup when the source is low level = 1 triggers the pwrup when the source is high">,
     Register<"CURRENT_PWRUP_REQ", 0x9c, 32, [
@@ -254,7 +254,7 @@ def POWMANPeripheral : PeripheralType<"POWMAN", "Controls vreg, bor, lposc, chip
       Field<"IGNORE", 0, 1, ReadWrite, "Ignore pwrup req from debugger. If pwrup req is asserted then this will prevent power down and set powerdown blocked. Set ignore to stop paying attention to pwrup_req">,
     ], "">,
     Register<"BOOTDIS", 0xa8, 32, [
-      Field<"NOW", 0, 1, ReadWrite, "When powman resets the PSM, the current value of BOOTDIS_NEXT is OR'd into BOOTDIS_NOW, and BOOTDIS_NEXT is cleared. The bootrom checks this flag before reading the BOOT0..3 registers. If it is set, the bootrom clears it, and ignores the BOOT registers. This prevents Secure software from diverting the boot path before a bootloader has had the chance to soft lock OTP pages containing sensitive data.">,
+      Field<"NOW", 0, 1, ReadWriteOneToClear, "When powman resets the PSM, the current value of BOOTDIS_NEXT is OR'd into BOOTDIS_NOW, and BOOTDIS_NEXT is cleared. The bootrom checks this flag before reading the BOOT0..3 registers. If it is set, the bootrom clears it, and ignores the BOOT registers. This prevents Secure software from diverting the boot path before a bootloader has had the chance to soft lock OTP pages containing sensitive data.">,
       Field<"NEXT", 1, 1, ReadWrite, "This flag always ORs writes into its current contents. It can be set but not cleared by software. The BOOTDIS_NEXT bit is OR'd into the BOOTDIS_NOW bit when the core is powered down. Simultaneously, the BOOTDIS_NEXT bit is cleared. Setting this bit means that the BOOT0..3 registers will be ignored following the next reset of the PSM by powman. This flag should be set by an early boot stage that has soft-locked OTP pages, to prevent later stages from unlocking it by power cycling.">,
     ], "Tell the bootrom to ignore the BOOT0..3 registers following the next PSM reset (e.g. the next core power down/up). If an early boot stage has soft-locked some OTP pages in order to protect their contents from later stages, there is a risk that Secure code running at a later stage can unlock the pages by powering the core up and down. This register can be used to ensure that the bootloader runs as normal on the next power up, preventing Secure code at a later stage from accessing OTP in its unlocked state. Should be used in conjunction with the OTP BOOTDIS register.">,
     Register<"DBGCONFIG", 0xac, 32, [
@@ -297,7 +297,7 @@ def POWMANPeripheral : PeripheralType<"POWMAN", "Controls vreg, bor, lposc, chip
       Field<"BOOT3", 0, 32, ReadWrite>,
     ], "Scratch register. Information persists in low power mode">,
     Register<"INTR", 0xe0, 32, [
-      Field<"VREG_OUTPUT_LOW", 0, 1, ReadWrite>,
+      Field<"VREG_OUTPUT_LOW", 0, 1, ReadWriteOneToClear>,
       Field<"TIMER", 1, 1, Read>,
       Field<"STATE_REQ_IGNORED", 2, 1, Read, "Source is state.req_ignored">,
       Field<"PWRUP_WHILE_WAITING", 3, 1, Read, "Source is state.pwrup_while_waiting">,

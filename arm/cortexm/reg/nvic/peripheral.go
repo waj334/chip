@@ -40,14 +40,18 @@ func (r *RegisterIserType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIserType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIserType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIserType) HasBits(mask uint32) bool {
@@ -66,8 +70,10 @@ func (r *RegisterIserType) GetSetena() uint32 {
 }
 
 // SetSetena Interrupt set-enable bits. For SETENA[m] in NVIC_ISERn, allows interrupt 32n+m to be accessed.
-func (r *RegisterIserType) SetSetena(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIserFieldSetenaMask)|(uint32(value)<<RegisterIserFieldSetenaShift))
+//
+// SetSetena sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIserType) SetSetena(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterIserFieldSetenaShift) & RegisterIserFieldSetenaMask))
 }
 
 // RegisterIcerType Clears, or reads the enable state of, a group of registers
@@ -81,14 +87,18 @@ func (r *RegisterIcerType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIcerType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIcerType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIcerType) HasBits(mask uint32) bool {
@@ -106,9 +116,11 @@ func (r *RegisterIcerType) GetClrena() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterIcerFieldClrenaMask) >> RegisterIcerFieldClrenaShift)
 }
 
-// SetClrena Interrupt clear-enable bits. For SETENA[m] in NVIC_ICERn, allows interrupt 32n+m to be accessed.
-func (r *RegisterIcerType) SetClrena(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIcerFieldClrenaMask)|(uint32(value)<<RegisterIcerFieldClrenaShift))
+// ClearClrena Interrupt clear-enable bits. For SETENA[m] in NVIC_ICERn, allows interrupt 32n+m to be accessed.
+//
+// ClearClrena clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIcerType) ClearClrena(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterIcerFieldClrenaShift) & RegisterIcerFieldClrenaMask))
 }
 
 // RegisterIsprType For a group of interrupts, changes interrupt status to pending, or shows the current pending status
@@ -122,14 +134,18 @@ func (r *RegisterIsprType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIsprType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIsprType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIsprType) HasBits(mask uint32) bool {
@@ -148,8 +164,10 @@ func (r *RegisterIsprType) GetSetpend() uint32 {
 }
 
 // SetSetpend Interrupt set-pending bits. For SETPEND[m] in NVIC_ISPRn, allows interrupt 32n + m to be accessed.
-func (r *RegisterIsprType) SetSetpend(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIsprFieldSetpendMask)|(uint32(value)<<RegisterIsprFieldSetpendShift))
+//
+// SetSetpend sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIsprType) SetSetpend(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterIsprFieldSetpendShift) & RegisterIsprFieldSetpendMask))
 }
 
 // RegisterIcprType For a group of interrupts, clears the interrupt pending status, or shows the current pending status
@@ -163,14 +181,18 @@ func (r *RegisterIcprType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIcprType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIcprType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIcprType) HasBits(mask uint32) bool {
@@ -188,9 +210,11 @@ func (r *RegisterIcprType) GetClrpend() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterIcprFieldClrpendMask) >> RegisterIcprFieldClrpendShift)
 }
 
-// SetClrpend Interrupt clear-pending bits. Clears the pending state of interrupt (m+(32*n)), or shows whether the state of the interrupt is pending
-func (r *RegisterIcprType) SetClrpend(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIcprFieldClrpendMask)|(uint32(value)<<RegisterIcprFieldClrpendShift))
+// ClearClrpend Interrupt clear-pending bits. Clears the pending state of interrupt (m+(32*n)), or shows whether the state of the interrupt is pending
+//
+// ClearClrpend clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIcprType) ClearClrpend(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterIcprFieldClrpendShift) & RegisterIcprFieldClrpendMask))
 }
 
 // RegisterIabrType For a group of interrupts, shows whether each interrupt is active

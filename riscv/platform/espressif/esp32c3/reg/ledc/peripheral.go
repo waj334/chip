@@ -1433,14 +1433,18 @@ func (r *RegisterIntclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntclrType) HasBits(mask uint32) bool {
@@ -1456,9 +1460,9 @@ const (
 // SetLstimer0ovfintclr reg_lstimer0_ovf_int_clr.
 func (r *RegisterIntclrType) SetLstimer0ovfintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldLstimer0ovfintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldLstimer0ovfintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldLstimer0ovfintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1470,9 +1474,9 @@ const (
 // SetLstimer1ovfintclr reg_lstimer1_ovf_int_clr.
 func (r *RegisterIntclrType) SetLstimer1ovfintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldLstimer1ovfintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldLstimer1ovfintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldLstimer1ovfintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1484,9 +1488,9 @@ const (
 // SetLstimer2ovfintclr reg_lstimer2_ovf_int_clr.
 func (r *RegisterIntclrType) SetLstimer2ovfintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldLstimer2ovfintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldLstimer2ovfintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldLstimer2ovfintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1498,9 +1502,9 @@ const (
 // SetLstimer3ovfintclr reg_lstimer3_ovf_int_clr.
 func (r *RegisterIntclrType) SetLstimer3ovfintclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldLstimer3ovfintclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldLstimer3ovfintclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldLstimer3ovfintclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1512,9 +1516,9 @@ const (
 // SetDutychngendlsch0intclr reg_duty_chng_end_lsch0_int_clr.
 func (r *RegisterIntclrType) SetDutychngendlsch0intclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldDutychngendlsch0intclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldDutychngendlsch0intclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldDutychngendlsch0intclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1526,9 +1530,9 @@ const (
 // SetDutychngendlsch1intclr reg_duty_chng_end_lsch1_int_clr.
 func (r *RegisterIntclrType) SetDutychngendlsch1intclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldDutychngendlsch1intclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldDutychngendlsch1intclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldDutychngendlsch1intclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1540,9 +1544,9 @@ const (
 // SetDutychngendlsch2intclr reg_duty_chng_end_lsch2_int_clr.
 func (r *RegisterIntclrType) SetDutychngendlsch2intclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldDutychngendlsch2intclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldDutychngendlsch2intclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldDutychngendlsch2intclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1554,9 +1558,9 @@ const (
 // SetDutychngendlsch3intclr reg_duty_chng_end_lsch3_int_clr.
 func (r *RegisterIntclrType) SetDutychngendlsch3intclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldDutychngendlsch3intclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldDutychngendlsch3intclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldDutychngendlsch3intclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1568,9 +1572,9 @@ const (
 // SetDutychngendlsch4intclr reg_duty_chng_end_lsch4_int_clr.
 func (r *RegisterIntclrType) SetDutychngendlsch4intclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldDutychngendlsch4intclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldDutychngendlsch4intclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldDutychngendlsch4intclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1579,13 +1583,11 @@ const (
 	RegisterIntclrFieldDutychngendlsch5intclrMask  = 0x200
 )
 
-// SetDutychngendlsch5intclr reg_duty_chng_end_lsch5_int_clr.
-func (r *RegisterIntclrType) SetDutychngendlsch5intclr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldDutychngendlsch5intclrMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldDutychngendlsch5intclrMask)
-	}
+// ClearDutychngendlsch5intclr reg_duty_chng_end_lsch5_int_clr.
+//
+// ClearDutychngendlsch5intclr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearDutychngendlsch5intclr() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldDutychngendlsch5intclrMask)
 }
 
 const (
@@ -1596,9 +1598,9 @@ const (
 // SetOvfcntlsch0intclr reg_ovf_cnt_lsch0_int_clr.
 func (r *RegisterIntclrType) SetOvfcntlsch0intclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldOvfcntlsch0intclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldOvfcntlsch0intclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldOvfcntlsch0intclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1610,9 +1612,9 @@ const (
 // SetOvfcntlsch1intclr reg_ovf_cnt_lsch1_int_clr.
 func (r *RegisterIntclrType) SetOvfcntlsch1intclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldOvfcntlsch1intclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldOvfcntlsch1intclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldOvfcntlsch1intclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1624,9 +1626,9 @@ const (
 // SetOvfcntlsch2intclr reg_ovf_cnt_lsch2_int_clr.
 func (r *RegisterIntclrType) SetOvfcntlsch2intclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldOvfcntlsch2intclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldOvfcntlsch2intclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldOvfcntlsch2intclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1638,9 +1640,9 @@ const (
 // SetOvfcntlsch3intclr reg_ovf_cnt_lsch3_int_clr.
 func (r *RegisterIntclrType) SetOvfcntlsch3intclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldOvfcntlsch3intclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldOvfcntlsch3intclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldOvfcntlsch3intclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1652,9 +1654,9 @@ const (
 // SetOvfcntlsch4intclr reg_ovf_cnt_lsch4_int_clr.
 func (r *RegisterIntclrType) SetOvfcntlsch4intclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldOvfcntlsch4intclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldOvfcntlsch4intclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldOvfcntlsch4intclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 
@@ -1666,9 +1668,9 @@ const (
 // SetOvfcntlsch5intclr reg_ovf_cnt_lsch5_int_clr.
 func (r *RegisterIntclrType) SetOvfcntlsch5intclr(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldOvfcntlsch5intclrMask)
+		volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldOvfcntlsch5intclrMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldOvfcntlsch5intclrMask)
+		volatile.StoreUint32((*uint32)(r), 0)
 	}
 }
 

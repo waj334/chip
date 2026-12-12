@@ -346,14 +346,18 @@ func (r *RegisterArmedType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterArmedType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterArmedType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterArmedType) HasBits(mask uint32) bool {
@@ -370,8 +374,9 @@ func (r *RegisterArmedType) GetArmed() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterArmedFieldArmedMask) >> RegisterArmedFieldArmedShift)
 }
 
-func (r *RegisterArmedType) SetArmed(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterArmedFieldArmedMask)|(uint32(value)<<RegisterArmedFieldArmedShift))
+// ClearArmed clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterArmedType) ClearArmed(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterArmedFieldArmedShift) & RegisterArmedFieldArmedMask))
 }
 
 // RegisterTimerawhType Raw read from bits 63:32 of time (no side effects)
@@ -653,14 +658,18 @@ func (r *RegisterIntrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntrType) HasBits(mask uint32) bool {
@@ -677,12 +686,9 @@ func (r *RegisterIntrType) GetAlarm0() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldAlarm0Mask) != 0
 }
 
-func (r *RegisterIntrType) SetAlarm0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldAlarm0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldAlarm0Mask)
-	}
+// ClearAlarm0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearAlarm0() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldAlarm0Mask)
 }
 
 const (
@@ -694,12 +700,9 @@ func (r *RegisterIntrType) GetAlarm1() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldAlarm1Mask) != 0
 }
 
-func (r *RegisterIntrType) SetAlarm1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldAlarm1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldAlarm1Mask)
-	}
+// ClearAlarm1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearAlarm1() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldAlarm1Mask)
 }
 
 const (
@@ -711,12 +714,9 @@ func (r *RegisterIntrType) GetAlarm2() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldAlarm2Mask) != 0
 }
 
-func (r *RegisterIntrType) SetAlarm2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldAlarm2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldAlarm2Mask)
-	}
+// ClearAlarm2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearAlarm2() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldAlarm2Mask)
 }
 
 const (
@@ -728,12 +728,9 @@ func (r *RegisterIntrType) GetAlarm3() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrFieldAlarm3Mask) != 0
 }
 
-func (r *RegisterIntrType) SetAlarm3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntrFieldAlarm3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntrFieldAlarm3Mask)
-	}
+// ClearAlarm3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntrType) ClearAlarm3() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntrFieldAlarm3Mask)
 }
 
 // RegisterInteType Interrupt Enable

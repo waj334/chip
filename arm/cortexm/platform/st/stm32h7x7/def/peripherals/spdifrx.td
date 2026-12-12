@@ -45,10 +45,10 @@ def SPDIFRXPeripheral : PeripheralType<"SPDIFRX", "Receiver Interface"> {
       Field<"WIDTH5", 16, 15, ReadWrite, "Duration of 5 symbols counted with SPDIF_CLK">,
     ], "Status register">,
     Register<"IFCR", 0xc, 32, [
-      Field<"PERRCF", 2, 1, ReadWrite, "Clears the Parity error flag">,
-      Field<"OVRCF", 3, 1, ReadWrite, "Clears the Overrun error flag">,
-      Field<"SBDCF", 4, 1, ReadWrite, "Clears the Synchronization Block Detected flag">,
-      Field<"SYNCDCF", 5, 1, ReadWrite, "Clears the Synchronization Done flag">,
+      Field<"PERRCF", 2, 1, WriteOneToClear, "Clears the Parity error flag">,
+      Field<"OVRCF", 3, 1, WriteOneToClear, "Clears the Overrun error flag">,
+      Field<"SBDCF", 4, 1, WriteOneToClear, "Clears the Synchronization Block Detected flag">,
+      Field<"SYNCDCF", 5, 1, WriteOneToClear, "Clears the Synchronization Done flag">,
     ], "Interrupt Flag Clear register">,
     Register<"DR_00", 0x10, 32, [
       Field<"DR", 0, 24, ReadWrite, "Parity Error bit">,

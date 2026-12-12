@@ -45,14 +45,18 @@ func (r *RegisterCrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33f02)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33f02)&^mask)
 }
 
 func (r *RegisterCrType) HasBits(mask uint32) bool {
@@ -71,12 +75,10 @@ func (r *RegisterCrType) GetStart() bool {
 }
 
 // SetStart Start This bit can be used to launch the DMA2D according to the parameters loaded in the various configuration registers
-func (r *RegisterCrType) SetStart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldStartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldStartMask)
-	}
+//
+// SetStart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCrType) SetStart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33f02)|RegisterCrFieldStartMask)
 }
 
 const (
@@ -92,9 +94,9 @@ func (r *RegisterCrType) GetSusp() bool {
 // SetSusp Suspend This bit can be used to suspend the current transfer. This bit is set and reset by software. It is automatically reset by hardware when the START bit is reset.
 func (r *RegisterCrType) SetSusp(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldSuspMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33f00)|RegisterCrFieldSuspMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldSuspMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33f00)&^RegisterCrFieldSuspMask)
 	}
 }
 
@@ -109,12 +111,10 @@ func (r *RegisterCrType) GetAbort() bool {
 }
 
 // SetAbort Abort This bit can be used to abort the current transfer. This bit is set by software and is automatically reset by hardware when the START bit is reset.
-func (r *RegisterCrType) SetAbort(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldAbortMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldAbortMask)
-	}
+//
+// SetAbort sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCrType) SetAbort() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33f02)|RegisterCrFieldAbortMask)
 }
 
 const (
@@ -130,9 +130,9 @@ func (r *RegisterCrType) GetTeie() bool {
 // SetTeie Transfer error interrupt enable This bit is set and cleared by software.
 func (r *RegisterCrType) SetTeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33e02)|RegisterCrFieldTeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldTeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33e02)&^RegisterCrFieldTeieMask)
 	}
 }
 
@@ -149,9 +149,9 @@ func (r *RegisterCrType) GetTcie() bool {
 // SetTcie Transfer complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterCrType) SetTcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33d02)|RegisterCrFieldTcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldTcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33d02)&^RegisterCrFieldTcieMask)
 	}
 }
 
@@ -168,9 +168,9 @@ func (r *RegisterCrType) GetTwie() bool {
 // SetTwie Transfer watermark interrupt enable This bit is set and cleared by software.
 func (r *RegisterCrType) SetTwie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldTwieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33b02)|RegisterCrFieldTwieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldTwieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33b02)&^RegisterCrFieldTwieMask)
 	}
 }
 
@@ -187,9 +187,9 @@ func (r *RegisterCrType) GetCaeie() bool {
 // SetCaeie CLUT access error interrupt enable This bit is set and cleared by software.
 func (r *RegisterCrType) SetCaeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldCaeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33702)|RegisterCrFieldCaeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldCaeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33702)&^RegisterCrFieldCaeieMask)
 	}
 }
 
@@ -206,9 +206,9 @@ func (r *RegisterCrType) GetCtcie() bool {
 // SetCtcie CLUT transfer complete interrupt enable This bit is set and cleared by software.
 func (r *RegisterCrType) SetCtcie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x32f02)|RegisterCrFieldCtcieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldCtcieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x32f02)&^RegisterCrFieldCtcieMask)
 	}
 }
 
@@ -225,9 +225,9 @@ func (r *RegisterCrType) GetCeie() bool {
 // SetCeie Configuration Error Interrupt Enable This bit is set and cleared by software.
 func (r *RegisterCrType) SetCeie(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCrFieldCeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x31f02)|RegisterCrFieldCeieMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldCeieMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x31f02)&^RegisterCrFieldCeieMask)
 	}
 }
 
@@ -243,7 +243,7 @@ func (r *RegisterCrType) GetMode() uint8 {
 
 // SetMode DMA2D mode This bit is set and cleared by software. It cannot be modified while a transfer is ongoing.
 func (r *RegisterCrType) SetMode(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCrFieldModeMask)|(uint32(value)<<RegisterCrFieldModeShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3f02)|(uint32(value)<<RegisterCrFieldModeShift))
 }
 
 // RegisterIsrType DMA2D Interrupt Status Register
@@ -397,14 +397,18 @@ func (r *RegisterIfcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIfcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIfcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIfcrType) HasBits(mask uint32) bool {
@@ -417,18 +421,11 @@ const (
 	RegisterIfcrFieldCteifMask  = 0x1
 )
 
-// GetCteif Clear Transfer error interrupt flag Programming this bit to 1 clears the TEIF flag in the DMA2D_ISR register
-func (r *RegisterIfcrType) GetCteif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCteifMask) != 0
-}
-
-// SetCteif Clear Transfer error interrupt flag Programming this bit to 1 clears the TEIF flag in the DMA2D_ISR register
-func (r *RegisterIfcrType) SetCteif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCteifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCteifMask)
-	}
+// ClearCteif Clear Transfer error interrupt flag Programming this bit to 1 clears the TEIF flag in the DMA2D_ISR register
+//
+// ClearCteif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCteif() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCteifMask)
 }
 
 const (
@@ -436,18 +433,11 @@ const (
 	RegisterIfcrFieldCtcifMask  = 0x2
 )
 
-// GetCtcif Clear transfer complete interrupt flag Programming this bit to 1 clears the TCIF flag in the DMA2D_ISR register
-func (r *RegisterIfcrType) GetCtcif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCtcifMask) != 0
-}
-
-// SetCtcif Clear transfer complete interrupt flag Programming this bit to 1 clears the TCIF flag in the DMA2D_ISR register
-func (r *RegisterIfcrType) SetCtcif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCtcifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCtcifMask)
-	}
+// ClearCtcif Clear transfer complete interrupt flag Programming this bit to 1 clears the TCIF flag in the DMA2D_ISR register
+//
+// ClearCtcif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCtcif() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCtcifMask)
 }
 
 const (
@@ -455,18 +445,11 @@ const (
 	RegisterIfcrFieldCtwifMask  = 0x4
 )
 
-// GetCtwif Clear transfer watermark interrupt flag Programming this bit to 1 clears the TWIF flag in the DMA2D_ISR register
-func (r *RegisterIfcrType) GetCtwif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCtwifMask) != 0
-}
-
-// SetCtwif Clear transfer watermark interrupt flag Programming this bit to 1 clears the TWIF flag in the DMA2D_ISR register
-func (r *RegisterIfcrType) SetCtwif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCtwifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCtwifMask)
-	}
+// ClearCtwif Clear transfer watermark interrupt flag Programming this bit to 1 clears the TWIF flag in the DMA2D_ISR register
+//
+// ClearCtwif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCtwif() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCtwifMask)
 }
 
 const (
@@ -474,18 +457,11 @@ const (
 	RegisterIfcrFieldCaecifMask  = 0x8
 )
 
-// GetCaecif Clear CLUT access error interrupt flag Programming this bit to 1 clears the CAEIF flag in the DMA2D_ISR register
-func (r *RegisterIfcrType) GetCaecif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCaecifMask) != 0
-}
-
-// SetCaecif Clear CLUT access error interrupt flag Programming this bit to 1 clears the CAEIF flag in the DMA2D_ISR register
-func (r *RegisterIfcrType) SetCaecif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCaecifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCaecifMask)
-	}
+// ClearCaecif Clear CLUT access error interrupt flag Programming this bit to 1 clears the CAEIF flag in the DMA2D_ISR register
+//
+// ClearCaecif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCaecif() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCaecifMask)
 }
 
 const (
@@ -493,18 +469,11 @@ const (
 	RegisterIfcrFieldCctcifMask  = 0x10
 )
 
-// GetCctcif Clear CLUT transfer complete interrupt flag Programming this bit to 1 clears the CTCIF flag in the DMA2D_ISR register
-func (r *RegisterIfcrType) GetCctcif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCctcifMask) != 0
-}
-
-// SetCctcif Clear CLUT transfer complete interrupt flag Programming this bit to 1 clears the CTCIF flag in the DMA2D_ISR register
-func (r *RegisterIfcrType) SetCctcif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCctcifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCctcifMask)
-	}
+// ClearCctcif Clear CLUT transfer complete interrupt flag Programming this bit to 1 clears the CTCIF flag in the DMA2D_ISR register
+//
+// ClearCctcif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCctcif() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCctcifMask)
 }
 
 const (
@@ -512,18 +481,11 @@ const (
 	RegisterIfcrFieldCceifMask  = 0x20
 )
 
-// GetCceif Clear configuration error interrupt flag Programming this bit to 1 clears the CEIF flag in the DMA2D_ISR register
-func (r *RegisterIfcrType) GetCceif() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterIfcrFieldCceifMask) != 0
-}
-
-// SetCceif Clear configuration error interrupt flag Programming this bit to 1 clears the CEIF flag in the DMA2D_ISR register
-func (r *RegisterIfcrType) SetCceif(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIfcrFieldCceifMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIfcrFieldCceifMask)
-	}
+// ClearCceif Clear configuration error interrupt flag Programming this bit to 1 clears the CEIF flag in the DMA2D_ISR register
+//
+// ClearCceif clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIfcrType) ClearCceif() {
+	volatile.StoreUint32((*uint32)(r), RegisterIfcrFieldCceifMask)
 }
 
 // RegisterFgmarType DMA2D foreground memory address register
@@ -701,14 +663,18 @@ func (r *RegisterFgpfccrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterFgpfccrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff3fff1f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterFgpfccrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff3fff1f)&^mask)
 }
 
 func (r *RegisterFgpfccrType) HasBits(mask uint32) bool {
@@ -728,7 +694,7 @@ func (r *RegisterFgpfccrType) GetCm() uint8 {
 
 // SetCm Color mode These bits defines the color format of the foreground image. They can only be written when data transfers are disabled. Once the transfer has started, they are read-only. others: meaningless
 func (r *RegisterFgpfccrType) SetCm(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterFgpfccrFieldCmMask)|(uint32(value)<<RegisterFgpfccrFieldCmShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff3fff10)|(uint32(value)<<RegisterFgpfccrFieldCmShift))
 }
 
 const (
@@ -744,9 +710,9 @@ func (r *RegisterFgpfccrType) GetCcm() bool {
 // SetCcm CLUT color mode This bit defines the color format of the CLUT. It can only be written when the transfer is disabled. Once the CLUT transfer has started, this bit is read-only.
 func (r *RegisterFgpfccrType) SetCcm(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFgpfccrFieldCcmMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff3fff0f)|RegisterFgpfccrFieldCcmMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFgpfccrFieldCcmMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff3fff0f)&^RegisterFgpfccrFieldCcmMask)
 	}
 }
 
@@ -761,12 +727,10 @@ func (r *RegisterFgpfccrType) GetStart() bool {
 }
 
 // SetStart Start This bit can be set to start the automatic loading of the CLUT. It is automatically reset: ** at the end of the transfer ** when the transfer is aborted by the user application by setting the ABORT bit in DMA2D_CR ** when a transfer error occurs ** when the transfer has not started due to a configuration error or another transfer operation already ongoing (data transfer or automatic background CLUT transfer).
-func (r *RegisterFgpfccrType) SetStart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFgpfccrFieldStartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFgpfccrFieldStartMask)
-	}
+//
+// SetStart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterFgpfccrType) SetStart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff3fff1f)|RegisterFgpfccrFieldStartMask)
 }
 
 const (
@@ -781,7 +745,7 @@ func (r *RegisterFgpfccrType) GetCs() uint8 {
 
 // SetCs CLUT size These bits define the size of the CLUT used for the foreground image. Once the CLUT transfer has started, this field is read-only. The number of CLUT entries is equal to CS[7:0] + 1.
 func (r *RegisterFgpfccrType) SetCs(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterFgpfccrFieldCsMask)|(uint32(value)<<RegisterFgpfccrFieldCsShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff3f001f)|(uint32(value)<<RegisterFgpfccrFieldCsShift))
 }
 
 const (
@@ -796,7 +760,7 @@ func (r *RegisterFgpfccrType) GetAm() uint8 {
 
 // SetAm Alpha mode These bits select the alpha channel value to be used for the foreground image. They can only be written data the transfer are disabled. Once the transfer has started, they become read-only. other configurations are meaningless
 func (r *RegisterFgpfccrType) SetAm(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterFgpfccrFieldAmMask)|(uint32(value)<<RegisterFgpfccrFieldAmShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff3cff1f)|(uint32(value)<<RegisterFgpfccrFieldAmShift))
 }
 
 const (
@@ -811,7 +775,7 @@ func (r *RegisterFgpfccrType) GetCss() uint8 {
 
 // SetCss Chroma Sub-Sampling These bits define the chroma sub-sampling mode for YCbCr color mode. Once the transfer has started, these bits are read-only. others: meaningless
 func (r *RegisterFgpfccrType) SetCss(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterFgpfccrFieldCssMask)|(uint32(value)<<RegisterFgpfccrFieldCssShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff33ff1f)|(uint32(value)<<RegisterFgpfccrFieldCssShift))
 }
 
 const (
@@ -827,9 +791,9 @@ func (r *RegisterFgpfccrType) GetAi() bool {
 // SetAi Alpha Inverted This bit inverts the alpha value. Once the transfer has started, this bit is read-only.
 func (r *RegisterFgpfccrType) SetAi(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFgpfccrFieldAiMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff2fff1f)|RegisterFgpfccrFieldAiMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFgpfccrFieldAiMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff2fff1f)&^RegisterFgpfccrFieldAiMask)
 	}
 }
 
@@ -846,9 +810,9 @@ func (r *RegisterFgpfccrType) GetRbs() bool {
 // SetRbs Red Blue Swap This bit allows to swap the R &amp; B to support BGR or ABGR color formats. Once the transfer has started, this bit is read-only.
 func (r *RegisterFgpfccrType) SetRbs(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterFgpfccrFieldRbsMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff1fff1f)|RegisterFgpfccrFieldRbsMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterFgpfccrFieldRbsMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff1fff1f)&^RegisterFgpfccrFieldRbsMask)
 	}
 }
 
@@ -864,7 +828,7 @@ func (r *RegisterFgpfccrType) GetAlpha() uint8 {
 
 // SetAlpha Alpha value These bits define a fixed alpha channel value which can replace the original alpha value or be multiplied by the original alpha value according to the alpha mode selected through the AM[1:0] bits. These bits can only be written when data transfers are disabled. Once a transfer has started, they become read-only.
 func (r *RegisterFgpfccrType) SetAlpha(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterFgpfccrFieldAlphaMask)|(uint32(value)<<RegisterFgpfccrFieldAlphaShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3fff1f)|(uint32(value)<<RegisterFgpfccrFieldAlphaShift))
 }
 
 // RegisterFgcolrType DMA2D foreground color register
@@ -949,14 +913,18 @@ func (r *RegisterBgpfccrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterBgpfccrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff33ff1f)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterBgpfccrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff33ff1f)&^mask)
 }
 
 func (r *RegisterBgpfccrType) HasBits(mask uint32) bool {
@@ -976,7 +944,7 @@ func (r *RegisterBgpfccrType) GetCm() uint8 {
 
 // SetCm Color mode These bits define the color format of the foreground image. These bits can only be written when data transfers are disabled. Once the transfer has started, they are read-only. others: meaningless
 func (r *RegisterBgpfccrType) SetCm(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterBgpfccrFieldCmMask)|(uint32(value)<<RegisterBgpfccrFieldCmShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff33ff10)|(uint32(value)<<RegisterBgpfccrFieldCmShift))
 }
 
 const (
@@ -992,9 +960,9 @@ func (r *RegisterBgpfccrType) GetCcm() bool {
 // SetCcm CLUT Color mode These bits define the color format of the CLUT. This register can only be written when the transfer is disabled. Once the CLUT transfer has started, this bit is read-only.
 func (r *RegisterBgpfccrType) SetCcm(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBgpfccrFieldCcmMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff33ff0f)|RegisterBgpfccrFieldCcmMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBgpfccrFieldCcmMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff33ff0f)&^RegisterBgpfccrFieldCcmMask)
 	}
 }
 
@@ -1009,12 +977,10 @@ func (r *RegisterBgpfccrType) GetStart() bool {
 }
 
 // SetStart Start This bit is set to start the automatic loading of the CLUT. This bit is automatically reset: ** at the end of the transfer ** when the transfer is aborted by the user application by setting the ABORT bit in the DMA2D_CR ** when a transfer error occurs ** when the transfer has not started due to a configuration error or another transfer operation already on going (data transfer or automatic BackGround CLUT transfer).
-func (r *RegisterBgpfccrType) SetStart(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBgpfccrFieldStartMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBgpfccrFieldStartMask)
-	}
+//
+// SetStart sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterBgpfccrType) SetStart() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff33ff1f)|RegisterBgpfccrFieldStartMask)
 }
 
 const (
@@ -1029,7 +995,7 @@ func (r *RegisterBgpfccrType) GetCs() uint8 {
 
 // SetCs CLUT size These bits define the size of the CLUT used for the BG. Once the CLUT transfer has started, this field is read-only. The number of CLUT entries is equal to CS[7:0] + 1.
 func (r *RegisterBgpfccrType) SetCs(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterBgpfccrFieldCsMask)|(uint32(value)<<RegisterBgpfccrFieldCsShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff33001f)|(uint32(value)<<RegisterBgpfccrFieldCsShift))
 }
 
 const (
@@ -1044,7 +1010,7 @@ func (r *RegisterBgpfccrType) GetAm() uint8 {
 
 // SetAm Alpha mode These bits define which alpha channel value to be used for the background image. These bits can only be written when data transfers are disabled. Once the transfer has started, they are read-only. others: meaningless
 func (r *RegisterBgpfccrType) SetAm(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterBgpfccrFieldAmMask)|(uint32(value)<<RegisterBgpfccrFieldAmShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff30ff1f)|(uint32(value)<<RegisterBgpfccrFieldAmShift))
 }
 
 const (
@@ -1060,9 +1026,9 @@ func (r *RegisterBgpfccrType) GetAi() bool {
 // SetAi Alpha Inverted This bit inverts the alpha value. Once the transfer has started, this bit is read-only.
 func (r *RegisterBgpfccrType) SetAi(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBgpfccrFieldAiMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff23ff1f)|RegisterBgpfccrFieldAiMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBgpfccrFieldAiMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff23ff1f)&^RegisterBgpfccrFieldAiMask)
 	}
 }
 
@@ -1079,9 +1045,9 @@ func (r *RegisterBgpfccrType) GetRbs() bool {
 // SetRbs Red Blue Swap This bit allows to swap the R &amp; B to support BGR or ABGR color formats. Once the transfer has started, this bit is read-only.
 func (r *RegisterBgpfccrType) SetRbs(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterBgpfccrFieldRbsMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff13ff1f)|RegisterBgpfccrFieldRbsMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterBgpfccrFieldRbsMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xff13ff1f)&^RegisterBgpfccrFieldRbsMask)
 	}
 }
 
@@ -1097,7 +1063,7 @@ func (r *RegisterBgpfccrType) GetAlpha() uint8 {
 
 // SetAlpha Alpha value These bits define a fixed alpha channel value which can replace the original alpha value or be multiplied with the original alpha value according to the alpha mode selected with bits AM[1: 0]. These bits can only be written when data transfers are disabled. Once the transfer has started, they are read-only.
 func (r *RegisterBgpfccrType) SetAlpha(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterBgpfccrFieldAlphaMask)|(uint32(value)<<RegisterBgpfccrFieldAlphaShift))
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x33ff1f)|(uint32(value)<<RegisterBgpfccrFieldAlphaShift))
 }
 
 // RegisterBgcolrType DMA2D background color register

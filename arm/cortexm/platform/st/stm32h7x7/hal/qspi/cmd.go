@@ -342,7 +342,7 @@ func (q QSpi) Abort() error {
 }
 
 func (q QSpi) abortImpl() error {
-	quadspi.Quadspi.Cr.SetAbort(true)
+	quadspi.Quadspi.Cr.SetAbort()
 
 	deadline := time.Now().Add(defaultTimeout)
 	for quadspi.Quadspi.Cr.GetAbort() {

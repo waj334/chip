@@ -27,14 +27,18 @@ func (r *RegisterStatType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterStatType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterStatType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterStatType) HasBits(mask uint32) bool {
@@ -79,13 +83,11 @@ func (r *RegisterStatType) GetWof() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterStatFieldWofMask) != 0
 }
 
-// SetWof FIFO was written when full. Write 1 to clear.
-func (r *RegisterStatType) SetWof(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterStatFieldWofMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterStatFieldWofMask)
-	}
+// ClearWof FIFO was written when full. Write 1 to clear.
+//
+// ClearWof clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterStatType) ClearWof() {
+	volatile.StoreUint32((*uint32)(r), RegisterStatFieldWofMask)
 }
 
 // RegisterFifoType Write access to FIFO

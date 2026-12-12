@@ -346,409 +346,409 @@ def USBDPeripheral : PeripheralType<"USBD", "Universal serial bus device"> {
       ]>,
     ], "Enable or disable interrupt">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"USBRESET", 0, 1, ReadWrite, "Write '1' to enable interrupt for event USBRESET", [
+      Field<"USBRESET", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event USBRESET", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"STARTED", 1, 1, ReadWrite, "Write '1' to enable interrupt for event STARTED", [
+      Field<"STARTED", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event STARTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPIN0", 2, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPIN[0]", [
+      Field<"ENDEPIN0", 2, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPIN[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPIN1", 3, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPIN[1]", [
+      Field<"ENDEPIN1", 3, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPIN[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPIN2", 4, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPIN[2]", [
+      Field<"ENDEPIN2", 4, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPIN[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPIN3", 5, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPIN[3]", [
+      Field<"ENDEPIN3", 5, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPIN[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPIN4", 6, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPIN[4]", [
+      Field<"ENDEPIN4", 6, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPIN[4]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPIN5", 7, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPIN[5]", [
+      Field<"ENDEPIN5", 7, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPIN[5]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPIN6", 8, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPIN[6]", [
+      Field<"ENDEPIN6", 8, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPIN[6]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPIN7", 9, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPIN[7]", [
+      Field<"ENDEPIN7", 9, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPIN[7]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"EP0DATADONE", 10, 1, ReadWrite, "Write '1' to enable interrupt for event EP0DATADONE", [
+      Field<"EP0DATADONE", 10, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event EP0DATADONE", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDISOIN", 11, 1, ReadWrite, "Write '1' to enable interrupt for event ENDISOIN", [
+      Field<"ENDISOIN", 11, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDISOIN", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPOUT0", 12, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPOUT[0]", [
+      Field<"ENDEPOUT0", 12, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPOUT[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPOUT1", 13, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPOUT[1]", [
+      Field<"ENDEPOUT1", 13, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPOUT[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPOUT2", 14, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPOUT[2]", [
+      Field<"ENDEPOUT2", 14, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPOUT[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPOUT3", 15, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPOUT[3]", [
+      Field<"ENDEPOUT3", 15, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPOUT[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPOUT4", 16, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPOUT[4]", [
+      Field<"ENDEPOUT4", 16, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPOUT[4]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPOUT5", 17, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPOUT[5]", [
+      Field<"ENDEPOUT5", 17, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPOUT[5]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPOUT6", 18, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPOUT[6]", [
+      Field<"ENDEPOUT6", 18, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPOUT[6]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDEPOUT7", 19, 1, ReadWrite, "Write '1' to enable interrupt for event ENDEPOUT[7]", [
+      Field<"ENDEPOUT7", 19, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDEPOUT[7]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDISOOUT", 20, 1, ReadWrite, "Write '1' to enable interrupt for event ENDISOOUT", [
+      Field<"ENDISOOUT", 20, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDISOOUT", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"SOF", 21, 1, ReadWrite, "Write '1' to enable interrupt for event SOF", [
+      Field<"SOF", 21, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event SOF", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"USBEVENT", 22, 1, ReadWrite, "Write '1' to enable interrupt for event USBEVENT", [
+      Field<"USBEVENT", 22, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event USBEVENT", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"EP0SETUP", 23, 1, ReadWrite, "Write '1' to enable interrupt for event EP0SETUP", [
+      Field<"EP0SETUP", 23, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event EP0SETUP", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"EPDATA", 24, 1, ReadWrite, "Write '1' to enable interrupt for event EPDATA", [
+      Field<"EPDATA", 24, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event EPDATA", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"USBRESET", 0, 1, ReadWrite, "Write '1' to disable interrupt for event USBRESET", [
+      Field<"USBRESET", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event USBRESET", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"STARTED", 1, 1, ReadWrite, "Write '1' to disable interrupt for event STARTED", [
+      Field<"STARTED", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event STARTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPIN0", 2, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPIN[0]", [
+      Field<"ENDEPIN0", 2, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPIN[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPIN1", 3, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPIN[1]", [
+      Field<"ENDEPIN1", 3, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPIN[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPIN2", 4, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPIN[2]", [
+      Field<"ENDEPIN2", 4, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPIN[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPIN3", 5, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPIN[3]", [
+      Field<"ENDEPIN3", 5, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPIN[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPIN4", 6, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPIN[4]", [
+      Field<"ENDEPIN4", 6, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPIN[4]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPIN5", 7, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPIN[5]", [
+      Field<"ENDEPIN5", 7, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPIN[5]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPIN6", 8, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPIN[6]", [
+      Field<"ENDEPIN6", 8, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPIN[6]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPIN7", 9, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPIN[7]", [
+      Field<"ENDEPIN7", 9, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPIN[7]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"EP0DATADONE", 10, 1, ReadWrite, "Write '1' to disable interrupt for event EP0DATADONE", [
+      Field<"EP0DATADONE", 10, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event EP0DATADONE", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDISOIN", 11, 1, ReadWrite, "Write '1' to disable interrupt for event ENDISOIN", [
+      Field<"ENDISOIN", 11, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDISOIN", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPOUT0", 12, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPOUT[0]", [
+      Field<"ENDEPOUT0", 12, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPOUT[0]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPOUT1", 13, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPOUT[1]", [
+      Field<"ENDEPOUT1", 13, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPOUT[1]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPOUT2", 14, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPOUT[2]", [
+      Field<"ENDEPOUT2", 14, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPOUT[2]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPOUT3", 15, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPOUT[3]", [
+      Field<"ENDEPOUT3", 15, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPOUT[3]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPOUT4", 16, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPOUT[4]", [
+      Field<"ENDEPOUT4", 16, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPOUT[4]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPOUT5", 17, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPOUT[5]", [
+      Field<"ENDEPOUT5", 17, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPOUT[5]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPOUT6", 18, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPOUT[6]", [
+      Field<"ENDEPOUT6", 18, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPOUT[6]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDEPOUT7", 19, 1, ReadWrite, "Write '1' to disable interrupt for event ENDEPOUT[7]", [
+      Field<"ENDEPOUT7", 19, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDEPOUT[7]", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDISOOUT", 20, 1, ReadWrite, "Write '1' to disable interrupt for event ENDISOOUT", [
+      Field<"ENDISOOUT", 20, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDISOOUT", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"SOF", 21, 1, ReadWrite, "Write '1' to disable interrupt for event SOF", [
+      Field<"SOF", 21, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event SOF", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"USBEVENT", 22, 1, ReadWrite, "Write '1' to disable interrupt for event USBEVENT", [
+      Field<"USBEVENT", 22, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event USBEVENT", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"EP0SETUP", 23, 1, ReadWrite, "Write '1' to disable interrupt for event EP0SETUP", [
+      Field<"EP0SETUP", 23, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event EP0SETUP", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"EPDATA", 24, 1, ReadWrite, "Write '1' to disable interrupt for event EPDATA", [
+      Field<"EPDATA", 24, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event EPDATA", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
     ], "Disable interrupt">,
     Register<"EVENTCAUSE", 0x400, 32, [
-      Field<"ISOOUTCRC", 0, 1, ReadWrite, "CRC error was detected on isochronous OUT endpoint 8. Write '1' to clear.", [
+      Field<"ISOOUTCRC", 0, 1, ReadWriteOneToClear, "CRC error was detected on isochronous OUT endpoint 8. Write '1' to clear.", [
         Enum<"NotDetected", 0, "No error detected">,
         Enum<"Detected", 1, "Error detected">,
       ]>,
-      Field<"SUSPEND", 8, 1, ReadWrite, "Signals that USB lines have been idle long enough for the device to enter suspend. Write '1' to clear.", [
+      Field<"SUSPEND", 8, 1, ReadWriteOneToClear, "Signals that USB lines have been idle long enough for the device to enter suspend. Write '1' to clear.", [
         Enum<"NotDetected", 0, "Suspend not detected">,
         Enum<"Detected", 1, "Suspend detected">,
       ]>,
-      Field<"RESUME", 9, 1, ReadWrite, "Signals that a RESUME condition (K state or activity restart) has been detected on USB lines. Write '1' to clear.", [
+      Field<"RESUME", 9, 1, ReadWriteOneToClear, "Signals that a RESUME condition (K state or activity restart) has been detected on USB lines. Write '1' to clear.", [
         Enum<"NotDetected", 0, "Resume not detected">,
         Enum<"Detected", 1, "Resume detected">,
       ]>,
-      Field<"USBWUALLOWED", 10, 1, ReadWrite, "USB MAC has been woken up and operational. Write '1' to clear.", [
+      Field<"USBWUALLOWED", 10, 1, ReadWriteOneToClear, "USB MAC has been woken up and operational. Write '1' to clear.", [
         Enum<"NotAllowed", 0, "Wake up not allowed">,
         Enum<"Allowed", 1, "Wake up allowed">,
       ]>,
-      Field<"READY", 11, 1, ReadWrite, "USB device is ready for normal operation. Write '1' to clear.", [
+      Field<"READY", 11, 1, ReadWriteOneToClear, "USB device is ready for normal operation. Write '1' to clear.", [
         Enum<"NotDetected", 0, "USBEVENT was not issued due to USBD peripheral ready">,
         Enum<"Ready", 1, "USBD peripheral is ready">,
       ]>,
     ], "Details on what caused the USBEVENT event">,
     Register<"EPSTATUS", 0x468, 32, [
-      Field<"EPIN0", 0, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPIN0", 0, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPIN1", 1, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPIN1", 1, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPIN2", 2, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPIN2", 2, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPIN3", 3, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPIN3", 3, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPIN4", 4, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPIN4", 4, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPIN5", 5, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPIN5", 5, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPIN6", 6, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPIN6", 6, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPIN7", 7, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPIN7", 7, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPIN8", 8, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPIN8", 8, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPOUT0", 16, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPOUT0", 16, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPOUT1", 17, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPOUT1", 17, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPOUT2", 18, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPOUT2", 18, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPOUT3", 19, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPOUT3", 19, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPOUT4", 20, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPOUT4", 20, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPOUT5", 21, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPOUT5", 21, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPOUT6", 22, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPOUT6", 22, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPOUT7", 23, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPOUT7", 23, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
-      Field<"EPOUT8", 24, 1, ReadWrite, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
+      Field<"EPOUT8", 24, 1, ReadWriteOneToClear, "Captured state of endpoint's EasyDMA registers. Write '1' to clear.", [
         Enum<"NoData", 0, "EasyDMA registers have not been captured for this endpoint">,
         Enum<"DataDone", 1, "EasyDMA registers have been captured for this endpoint">,
       ]>,
     ], "Provides information on which endpoint's EasyDMA registers have been captured">,
     Register<"EPDATASTATUS", 0x46c, 32, [
-      Field<"EPIN1", 1, 1, ReadWrite, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
+      Field<"EPIN1", 1, 1, ReadWriteOneToClear, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
         Enum<"NotDone", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"DataDone", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,
-      Field<"EPIN2", 2, 1, ReadWrite, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
+      Field<"EPIN2", 2, 1, ReadWriteOneToClear, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
         Enum<"NotDone", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"DataDone", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,
-      Field<"EPIN3", 3, 1, ReadWrite, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
+      Field<"EPIN3", 3, 1, ReadWriteOneToClear, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
         Enum<"NotDone", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"DataDone", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,
-      Field<"EPIN4", 4, 1, ReadWrite, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
+      Field<"EPIN4", 4, 1, ReadWriteOneToClear, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
         Enum<"NotDone", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"DataDone", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,
-      Field<"EPIN5", 5, 1, ReadWrite, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
+      Field<"EPIN5", 5, 1, ReadWriteOneToClear, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
         Enum<"NotDone", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"DataDone", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,
-      Field<"EPIN6", 6, 1, ReadWrite, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
+      Field<"EPIN6", 6, 1, ReadWriteOneToClear, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
         Enum<"NotDone", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"DataDone", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,
-      Field<"EPIN7", 7, 1, ReadWrite, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
+      Field<"EPIN7", 7, 1, ReadWriteOneToClear, "Acknowledged data transfer on this IN endpoint. Write '1' to clear.", [
         Enum<"NotDone", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"DataDone", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,
-      Field<"EPOUT1", 17, 1, ReadWrite, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
+      Field<"EPOUT1", 17, 1, ReadWriteOneToClear, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
         Enum<"NotStarted", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"Started", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,
-      Field<"EPOUT2", 18, 1, ReadWrite, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
+      Field<"EPOUT2", 18, 1, ReadWriteOneToClear, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
         Enum<"NotStarted", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"Started", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,
-      Field<"EPOUT3", 19, 1, ReadWrite, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
+      Field<"EPOUT3", 19, 1, ReadWriteOneToClear, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
         Enum<"NotStarted", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"Started", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,
-      Field<"EPOUT4", 20, 1, ReadWrite, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
+      Field<"EPOUT4", 20, 1, ReadWriteOneToClear, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
         Enum<"NotStarted", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"Started", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,
-      Field<"EPOUT5", 21, 1, ReadWrite, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
+      Field<"EPOUT5", 21, 1, ReadWriteOneToClear, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
         Enum<"NotStarted", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"Started", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,
-      Field<"EPOUT6", 22, 1, ReadWrite, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
+      Field<"EPOUT6", 22, 1, ReadWriteOneToClear, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
         Enum<"NotStarted", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"Started", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,
-      Field<"EPOUT7", 23, 1, ReadWrite, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
+      Field<"EPOUT7", 23, 1, ReadWriteOneToClear, "Acknowledged data transfer on this OUT endpoint. Write '1' to clear.", [
         Enum<"NotStarted", 0, "No acknowledged data transfer on this endpoint">,
         Enum<"Started", 1, "Acknowledged data transfer on this endpoint has occurred">,
       ]>,

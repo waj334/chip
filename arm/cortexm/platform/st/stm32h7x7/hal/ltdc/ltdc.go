@@ -599,11 +599,11 @@ func disableLayer(layer Layer) {
 }
 
 func reloadImmediate() {
-	regltdc.Ltdc.Srcr.SetImr(true)
+	regltdc.Ltdc.Srcr.SetImr()
 }
 
 func reloadVerticalBlank() {
-	regltdc.Ltdc.Srcr.SetVbr(true)
+	regltdc.Ltdc.Srcr.SetVbr()
 }
 
 func clearInterruptFlags() {
@@ -640,7 +640,7 @@ func (l LTDC) SetLayerFramebufferAndWait(
 	cortexm.DSB()
 
 	// Schedule shadow-register reload at the next vertical blank.
-	regltdc.Ltdc.Srcr.SetVbr(true)
+	regltdc.Ltdc.Srcr.SetVbr()
 	cortexm.DSB()
 
 	// VBR is cleared by hardware when the requested reload is applied.

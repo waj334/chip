@@ -389,103 +389,103 @@ def POWERPeripheral : PeripheralType<"POWER", "Power control"> {
       ]>,
     ], "USB 3.3 V supply ready">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"POFWARN", 2, 1, ReadWrite, "Write '1' to enable interrupt for event POFWARN", [
+      Field<"POFWARN", 2, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event POFWARN", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"SLEEPENTER", 5, 1, ReadWrite, "Write '1' to enable interrupt for event SLEEPENTER", [
+      Field<"SLEEPENTER", 5, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event SLEEPENTER", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"SLEEPEXIT", 6, 1, ReadWrite, "Write '1' to enable interrupt for event SLEEPEXIT", [
+      Field<"SLEEPEXIT", 6, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event SLEEPEXIT", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"USBDETECTED", 7, 1, ReadWrite, "Write '1' to enable interrupt for event USBDETECTED", [
+      Field<"USBDETECTED", 7, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event USBDETECTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"USBREMOVED", 8, 1, ReadWrite, "Write '1' to enable interrupt for event USBREMOVED", [
+      Field<"USBREMOVED", 8, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event USBREMOVED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"USBPWRRDY", 9, 1, ReadWrite, "Write '1' to enable interrupt for event USBPWRRDY", [
+      Field<"USBPWRRDY", 9, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event USBPWRRDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"POFWARN", 2, 1, ReadWrite, "Write '1' to disable interrupt for event POFWARN", [
+      Field<"POFWARN", 2, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event POFWARN", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"SLEEPENTER", 5, 1, ReadWrite, "Write '1' to disable interrupt for event SLEEPENTER", [
+      Field<"SLEEPENTER", 5, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event SLEEPENTER", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"SLEEPEXIT", 6, 1, ReadWrite, "Write '1' to disable interrupt for event SLEEPEXIT", [
+      Field<"SLEEPEXIT", 6, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event SLEEPEXIT", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"USBDETECTED", 7, 1, ReadWrite, "Write '1' to disable interrupt for event USBDETECTED", [
+      Field<"USBDETECTED", 7, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event USBDETECTED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"USBREMOVED", 8, 1, ReadWrite, "Write '1' to disable interrupt for event USBREMOVED", [
+      Field<"USBREMOVED", 8, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event USBREMOVED", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"USBPWRRDY", 9, 1, ReadWrite, "Write '1' to disable interrupt for event USBPWRRDY", [
+      Field<"USBPWRRDY", 9, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event USBPWRRDY", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
     ], "Disable interrupt">,
     Register<"RESETREAS", 0x400, 32, [
-      Field<"RESETPIN", 0, 1, ReadWrite, "Reset from pin-reset detected", [
+      Field<"RESETPIN", 0, 1, ReadWriteOneToClear, "Reset from pin-reset detected", [
         Enum<"NotDetected", 0, "Not detected">,
         Enum<"Detected", 1, "Detected">,
       ]>,
-      Field<"DOG", 1, 1, ReadWrite, "Reset from watchdog detected", [
+      Field<"DOG", 1, 1, ReadWriteOneToClear, "Reset from watchdog detected", [
         Enum<"NotDetected", 0, "Not detected">,
         Enum<"Detected", 1, "Detected">,
       ]>,
-      Field<"SREQ", 2, 1, ReadWrite, "Reset from soft reset detected", [
+      Field<"SREQ", 2, 1, ReadWriteOneToClear, "Reset from soft reset detected", [
         Enum<"NotDetected", 0, "Not detected">,
         Enum<"Detected", 1, "Detected">,
       ]>,
-      Field<"LOCKUP", 3, 1, ReadWrite, "Reset from CPU lock-up detected", [
+      Field<"LOCKUP", 3, 1, ReadWriteOneToClear, "Reset from CPU lock-up detected", [
         Enum<"NotDetected", 0, "Not detected">,
         Enum<"Detected", 1, "Detected">,
       ]>,
-      Field<"OFF", 16, 1, ReadWrite, "Reset due to wake up from System OFF mode when wakeup is triggered from DETECT signal from GPIO", [
+      Field<"OFF", 16, 1, ReadWriteOneToClear, "Reset due to wake up from System OFF mode when wakeup is triggered from DETECT signal from GPIO", [
         Enum<"NotDetected", 0, "Not detected">,
         Enum<"Detected", 1, "Detected">,
       ]>,
-      Field<"LPCOMP", 17, 1, ReadWrite, "Reset due to wake up from System OFF mode when wakeup is triggered from ANADETECT signal from LPCOMP", [
+      Field<"LPCOMP", 17, 1, ReadWriteOneToClear, "Reset due to wake up from System OFF mode when wakeup is triggered from ANADETECT signal from LPCOMP", [
         Enum<"NotDetected", 0, "Not detected">,
         Enum<"Detected", 1, "Detected">,
       ]>,
-      Field<"DIF", 18, 1, ReadWrite, "Reset due to wake up from System OFF mode when wakeup is triggered from entering into debug interface mode", [
+      Field<"DIF", 18, 1, ReadWriteOneToClear, "Reset due to wake up from System OFF mode when wakeup is triggered from entering into debug interface mode", [
         Enum<"NotDetected", 0, "Not detected">,
         Enum<"Detected", 1, "Detected">,
       ]>,
-      Field<"NFC", 19, 1, ReadWrite, "Reset due to wake up from System OFF mode by NFC field detect", [
+      Field<"NFC", 19, 1, ReadWriteOneToClear, "Reset due to wake up from System OFF mode by NFC field detect", [
         Enum<"NotDetected", 0, "Not detected">,
         Enum<"Detected", 1, "Detected">,
       ]>,
-      Field<"VBUS", 20, 1, ReadWrite, "Reset due to wake up from System OFF mode by VBUS rising into valid range", [
+      Field<"VBUS", 20, 1, ReadWriteOneToClear, "Reset due to wake up from System OFF mode by VBUS rising into valid range", [
         Enum<"NotDetected", 0, "Not detected">,
         Enum<"Detected", 1, "Detected">,
       ]>,

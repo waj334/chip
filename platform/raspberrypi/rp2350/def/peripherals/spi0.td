@@ -51,8 +51,8 @@ def SPI0Peripheral : PeripheralType<"SPI0"> {
       Field<"TXMIS", 3, 1, Read, "Gives the transmit FIFO masked interrupt state, after masking, of the SSPTXINTR interrupt">,
     ], "Masked interrupt status register, SSPMIS on page 3-11">,
     Register<"SSPICR", 0x20, 32, [
-      Field<"RORIC", 0, 1, ReadWrite, "Clears the SSPRORINTR interrupt">,
-      Field<"RTIC", 1, 1, ReadWrite, "Clears the SSPRTINTR interrupt">,
+      Field<"RORIC", 0, 1, ReadWriteOneToClear, "Clears the SSPRORINTR interrupt">,
+      Field<"RTIC", 1, 1, ReadWriteOneToClear, "Clears the SSPRTINTR interrupt">,
     ], "Interrupt clear register, SSPICR on page 3-11">,
     Register<"SSPDMACR", 0x24, 32, [
       Field<"RXDMAE", 0, 1, ReadWrite, "Receive DMA Enable. If this bit is set to 1, DMA for the receive FIFO is enabled.">,

@@ -211,14 +211,18 @@ func (r *RegisterTriggerType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterTriggerType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterTriggerType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterTriggerType) HasBits(mask uint32) bool {
@@ -232,12 +236,10 @@ const (
 )
 
 // SetTrigger Set this bit to 1 to start AES calculation.
-func (r *RegisterTriggerType) SetTrigger(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterTriggerFieldTriggerMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterTriggerFieldTriggerMask)
-	}
+//
+// SetTrigger sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterTriggerType) SetTrigger() {
+	volatile.StoreUint32((*uint32)(r), RegisterTriggerFieldTriggerMask)
 }
 
 // RegisterStateType AES state register
@@ -645,14 +647,18 @@ func (r *RegisterContinueType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterContinueType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterContinueType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterContinueType) HasBits(mask uint32) bool {
@@ -666,12 +672,10 @@ const (
 )
 
 // SetContinue Set this bit to 1 to continue GCM operation.
-func (r *RegisterContinueType) SetContinue(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterContinueFieldContinueMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterContinueFieldContinueMask)
-	}
+//
+// SetContinue sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterContinueType) SetContinue() {
+	volatile.StoreUint32((*uint32)(r), RegisterContinueFieldContinueMask)
 }
 
 // RegisterIntclrType AES Interrupt clear register
@@ -685,14 +689,18 @@ func (r *RegisterIntclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntclrType) HasBits(mask uint32) bool {
@@ -705,13 +713,11 @@ const (
 	RegisterIntclrFieldIntclearMask  = 0x1
 )
 
-// SetIntclear Set this bit to 1 to clear AES interrupt.
-func (r *RegisterIntclrType) SetIntclear(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldIntclearMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldIntclearMask)
-	}
+// ClearIntclear Set this bit to 1 to clear AES interrupt.
+//
+// ClearIntclear clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntclrType) ClearIntclear() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntclrFieldIntclearMask)
 }
 
 // RegisterIntenaType DMA-AES Interrupt enable register
@@ -811,14 +817,18 @@ func (r *RegisterDmaexitType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDmaexitType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDmaexitType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDmaexitType) HasBits(mask uint32) bool {
@@ -832,10 +842,8 @@ const (
 )
 
 // SetDmaexit Set this bit to 1 to exit AES operation. This field is only effective for DMA-AES operation.
-func (r *RegisterDmaexitType) SetDmaexit(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaexitFieldDmaexitMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaexitFieldDmaexitMask)
-	}
+//
+// SetDmaexit sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmaexitType) SetDmaexit() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmaexitFieldDmaexitMask)
 }

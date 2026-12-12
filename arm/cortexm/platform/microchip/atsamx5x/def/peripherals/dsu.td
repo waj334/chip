@@ -6,19 +6,19 @@ include "base.td"
 def DSUPeripheral : PeripheralType<"DSU", "Device Service Unit"> {
   let registers = [
     Register<"CTRL", 0x0, 8, [
-      Field<"SWRST", 0, 1, WriteOnly, "Software Reset">,
-      Field<"CRC", 2, 1, WriteOnly, "32-bit Cyclic Redundancy Code">,
-      Field<"MBIST", 3, 1, WriteOnly, "Memory built-in self-test">,
-      Field<"CE", 4, 1, WriteOnly, "Chip-Erase">,
-      Field<"ARR", 6, 1, WriteOnly, "Auxiliary Row Read">,
-      Field<"SMSA", 7, 1, WriteOnly, "Start Memory Stream Access">,
+      Field<"SWRST", 0, 1, WriteOneToSet, "Software Reset">,
+      Field<"CRC", 2, 1, WriteOneToSet, "32-bit Cyclic Redundancy Code">,
+      Field<"MBIST", 3, 1, WriteOneToSet, "Memory built-in self-test">,
+      Field<"CE", 4, 1, WriteOneToSet, "Chip-Erase">,
+      Field<"ARR", 6, 1, WriteOneToSet, "Auxiliary Row Read">,
+      Field<"SMSA", 7, 1, WriteOneToSet, "Start Memory Stream Access">,
     ], "Control">,
     Register<"STATUSA", 0x1, 8, [
-      Field<"DONE", 0, 1, ReadWrite, "Done">,
-      Field<"CRSTEXT", 1, 1, ReadWrite, "CPU Reset Phase Extension">,
-      Field<"BERR", 2, 1, ReadWrite, "Bus Error">,
-      Field<"FAIL", 3, 1, ReadWrite, "Failure">,
-      Field<"PERR", 4, 1, ReadWrite, "Protection Error">,
+      Field<"DONE", 0, 1, ReadWriteOneToClear, "Done">,
+      Field<"CRSTEXT", 1, 1, ReadWriteOneToClear, "CPU Reset Phase Extension">,
+      Field<"BERR", 2, 1, ReadWriteOneToClear, "Bus Error">,
+      Field<"FAIL", 3, 1, ReadWriteOneToClear, "Failure">,
+      Field<"PERR", 4, 1, ReadWriteOneToClear, "Protection Error">,
     ], "Status A">,
     Register<"STATUSB", 0x2, 8, [
       Field<"PROT", 0, 1, ReadOnly, "Protected">,

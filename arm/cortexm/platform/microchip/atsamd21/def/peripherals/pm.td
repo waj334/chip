@@ -72,13 +72,13 @@ def PMPeripheral : PeripheralType<"PM", "Power Manager"> {
       Field<"I2S", 20, 1, ReadWrite, "I2S APB Clock Enable">,
     ], "APBC Mask">,
     Register<"INTENCLR", 0x34, 8, [
-      Field<"CKRDY", 0, 1, ReadWrite, "Clock Ready Interrupt Enable">,
+      Field<"CKRDY", 0, 1, ReadWriteOneToClear, "Clock Ready Interrupt Enable">,
     ], "Interrupt Enable Clear">,
     Register<"INTENSET", 0x35, 8, [
-      Field<"CKRDY", 0, 1, ReadWrite, "Clock Ready Interrupt Enable">,
+      Field<"CKRDY", 0, 1, ReadWriteOneToSet, "Clock Ready Interrupt Enable">,
     ], "Interrupt Enable Set">,
     Register<"INTFLAG", 0x36, 8, [
-      Field<"CKRDY", 0, 1, ReadWrite, "Clock Ready">,
+      Field<"CKRDY", 0, 1, ReadWriteOneToClear, "Clock Ready">,
     ], "Interrupt Flag Status and Clear">,
     Register<"RCAUSE", 0x38, 8, [
       Field<"POR", 0, 1, ReadOnly, "Power On Reset">,

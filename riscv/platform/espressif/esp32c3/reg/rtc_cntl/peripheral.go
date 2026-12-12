@@ -3839,8 +3839,8 @@ const (
 	RegisterSdioconfField1p8readyMask  = 0x1000000
 )
 
-// Get1p8ready read only register for REG1P8_READY
-func (r *RegisterSdioconfType) Get1p8ready() bool {
+// GetN1p8ready read only register for REG1P8_READY
+func (r *RegisterSdioconfType) GetN1p8ready() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterSdioconfField1p8readyMask) != 0
 }
 

@@ -187,7 +187,7 @@ func (t TIM) Configure(config Config) error {
 
 	// Latch PSC/ARR. UG also sets UIF, so clear every status flag before
 	// enabling the update interrupt; initialization is not a real rollover.
-	_t.Egr.SetUg(true)
+	_t.Egr.SetUg()
 	_t.Sr.Store(0)
 	base[t] = 0
 
@@ -629,13 +629,13 @@ func generateCompareEvent(t TIM, channel int) {
 	_t := tim.Instances[t]
 	switch channel {
 	case 0:
-		_t.Egr.SetCc1g(true)
+		_t.Egr.SetCc1g()
 	case 1:
-		_t.Egr.SetCc2g(true)
+		_t.Egr.SetCc2g()
 	case 2:
-		_t.Egr.SetCc3g(true)
+		_t.Egr.SetCc3g()
 	case 3:
-		_t.Egr.SetCc4g(true)
+		_t.Egr.SetCc4g()
 	}
 }
 

@@ -895,14 +895,18 @@ func (r *RegisterLifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterLifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterLifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterLifcrType) HasBits(mask uint32) bool {
@@ -915,18 +919,11 @@ const (
 	RegisterLifcrFieldCfeif0Mask  = 0x1
 )
 
-// GetCfeif0 Stream x clear FIFO error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCfeif0() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCfeif0Mask) != 0
-}
-
-// SetCfeif0 Stream x clear FIFO error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCfeif0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCfeif0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCfeif0Mask)
-	}
+// ClearCfeif0 Stream x clear FIFO error interrupt flag (x = 3..0)
+//
+// ClearCfeif0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCfeif0() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCfeif0Mask)
 }
 
 const (
@@ -934,18 +931,11 @@ const (
 	RegisterLifcrFieldCdmeif0Mask  = 0x4
 )
 
-// GetCdmeif0 Stream x clear direct mode error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCdmeif0() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCdmeif0Mask) != 0
-}
-
-// SetCdmeif0 Stream x clear direct mode error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCdmeif0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCdmeif0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCdmeif0Mask)
-	}
+// ClearCdmeif0 Stream x clear direct mode error interrupt flag (x = 3..0)
+//
+// ClearCdmeif0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCdmeif0() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCdmeif0Mask)
 }
 
 const (
@@ -953,18 +943,11 @@ const (
 	RegisterLifcrFieldCteif0Mask  = 0x8
 )
 
-// GetCteif0 Stream x clear transfer error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCteif0() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCteif0Mask) != 0
-}
-
-// SetCteif0 Stream x clear transfer error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCteif0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCteif0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCteif0Mask)
-	}
+// ClearCteif0 Stream x clear transfer error interrupt flag (x = 3..0)
+//
+// ClearCteif0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCteif0() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCteif0Mask)
 }
 
 const (
@@ -972,18 +955,11 @@ const (
 	RegisterLifcrFieldChtif0Mask  = 0x10
 )
 
-// GetChtif0 Stream x clear half transfer interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetChtif0() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldChtif0Mask) != 0
-}
-
-// SetChtif0 Stream x clear half transfer interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetChtif0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldChtif0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldChtif0Mask)
-	}
+// ClearChtif0 Stream x clear half transfer interrupt flag (x = 3..0)
+//
+// ClearChtif0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearChtif0() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldChtif0Mask)
 }
 
 const (
@@ -991,18 +967,11 @@ const (
 	RegisterLifcrFieldCtcif0Mask  = 0x20
 )
 
-// GetCtcif0 Stream x clear transfer complete interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCtcif0() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCtcif0Mask) != 0
-}
-
-// SetCtcif0 Stream x clear transfer complete interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCtcif0(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCtcif0Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCtcif0Mask)
-	}
+// ClearCtcif0 Stream x clear transfer complete interrupt flag (x = 3..0)
+//
+// ClearCtcif0 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCtcif0() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCtcif0Mask)
 }
 
 const (
@@ -1010,18 +979,11 @@ const (
 	RegisterLifcrFieldCfeif1Mask  = 0x40
 )
 
-// GetCfeif1 Stream x clear FIFO error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCfeif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCfeif1Mask) != 0
-}
-
-// SetCfeif1 Stream x clear FIFO error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCfeif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCfeif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCfeif1Mask)
-	}
+// ClearCfeif1 Stream x clear FIFO error interrupt flag (x = 3..0)
+//
+// ClearCfeif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCfeif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCfeif1Mask)
 }
 
 const (
@@ -1029,18 +991,11 @@ const (
 	RegisterLifcrFieldCdmeif1Mask  = 0x100
 )
 
-// GetCdmeif1 Stream x clear direct mode error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCdmeif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCdmeif1Mask) != 0
-}
-
-// SetCdmeif1 Stream x clear direct mode error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCdmeif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCdmeif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCdmeif1Mask)
-	}
+// ClearCdmeif1 Stream x clear direct mode error interrupt flag (x = 3..0)
+//
+// ClearCdmeif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCdmeif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCdmeif1Mask)
 }
 
 const (
@@ -1048,18 +1003,11 @@ const (
 	RegisterLifcrFieldCteif1Mask  = 0x200
 )
 
-// GetCteif1 Stream x clear transfer error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCteif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCteif1Mask) != 0
-}
-
-// SetCteif1 Stream x clear transfer error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCteif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCteif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCteif1Mask)
-	}
+// ClearCteif1 Stream x clear transfer error interrupt flag (x = 3..0)
+//
+// ClearCteif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCteif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCteif1Mask)
 }
 
 const (
@@ -1067,18 +1015,11 @@ const (
 	RegisterLifcrFieldChtif1Mask  = 0x400
 )
 
-// GetChtif1 Stream x clear half transfer interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetChtif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldChtif1Mask) != 0
-}
-
-// SetChtif1 Stream x clear half transfer interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetChtif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldChtif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldChtif1Mask)
-	}
+// ClearChtif1 Stream x clear half transfer interrupt flag (x = 3..0)
+//
+// ClearChtif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearChtif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldChtif1Mask)
 }
 
 const (
@@ -1086,18 +1027,11 @@ const (
 	RegisterLifcrFieldCtcif1Mask  = 0x800
 )
 
-// GetCtcif1 Stream x clear transfer complete interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCtcif1() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCtcif1Mask) != 0
-}
-
-// SetCtcif1 Stream x clear transfer complete interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCtcif1(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCtcif1Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCtcif1Mask)
-	}
+// ClearCtcif1 Stream x clear transfer complete interrupt flag (x = 3..0)
+//
+// ClearCtcif1 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCtcif1() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCtcif1Mask)
 }
 
 const (
@@ -1105,18 +1039,11 @@ const (
 	RegisterLifcrFieldCfeif2Mask  = 0x10000
 )
 
-// GetCfeif2 Stream x clear FIFO error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCfeif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCfeif2Mask) != 0
-}
-
-// SetCfeif2 Stream x clear FIFO error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCfeif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCfeif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCfeif2Mask)
-	}
+// ClearCfeif2 Stream x clear FIFO error interrupt flag (x = 3..0)
+//
+// ClearCfeif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCfeif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCfeif2Mask)
 }
 
 const (
@@ -1124,18 +1051,11 @@ const (
 	RegisterLifcrFieldCdmeif2Mask  = 0x40000
 )
 
-// GetCdmeif2 Stream x clear direct mode error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCdmeif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCdmeif2Mask) != 0
-}
-
-// SetCdmeif2 Stream x clear direct mode error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCdmeif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCdmeif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCdmeif2Mask)
-	}
+// ClearCdmeif2 Stream x clear direct mode error interrupt flag (x = 3..0)
+//
+// ClearCdmeif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCdmeif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCdmeif2Mask)
 }
 
 const (
@@ -1143,18 +1063,11 @@ const (
 	RegisterLifcrFieldCteif2Mask  = 0x80000
 )
 
-// GetCteif2 Stream x clear transfer error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCteif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCteif2Mask) != 0
-}
-
-// SetCteif2 Stream x clear transfer error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCteif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCteif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCteif2Mask)
-	}
+// ClearCteif2 Stream x clear transfer error interrupt flag (x = 3..0)
+//
+// ClearCteif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCteif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCteif2Mask)
 }
 
 const (
@@ -1162,18 +1075,11 @@ const (
 	RegisterLifcrFieldChtif2Mask  = 0x100000
 )
 
-// GetChtif2 Stream x clear half transfer interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetChtif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldChtif2Mask) != 0
-}
-
-// SetChtif2 Stream x clear half transfer interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetChtif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldChtif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldChtif2Mask)
-	}
+// ClearChtif2 Stream x clear half transfer interrupt flag (x = 3..0)
+//
+// ClearChtif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearChtif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldChtif2Mask)
 }
 
 const (
@@ -1181,18 +1087,11 @@ const (
 	RegisterLifcrFieldCtcif2Mask  = 0x200000
 )
 
-// GetCtcif2 Stream x clear transfer complete interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCtcif2() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCtcif2Mask) != 0
-}
-
-// SetCtcif2 Stream x clear transfer complete interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCtcif2(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCtcif2Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCtcif2Mask)
-	}
+// ClearCtcif2 Stream x clear transfer complete interrupt flag (x = 3..0)
+//
+// ClearCtcif2 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCtcif2() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCtcif2Mask)
 }
 
 const (
@@ -1200,18 +1099,11 @@ const (
 	RegisterLifcrFieldCfeif3Mask  = 0x400000
 )
 
-// GetCfeif3 Stream x clear FIFO error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCfeif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCfeif3Mask) != 0
-}
-
-// SetCfeif3 Stream x clear FIFO error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCfeif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCfeif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCfeif3Mask)
-	}
+// ClearCfeif3 Stream x clear FIFO error interrupt flag (x = 3..0)
+//
+// ClearCfeif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCfeif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCfeif3Mask)
 }
 
 const (
@@ -1219,18 +1111,11 @@ const (
 	RegisterLifcrFieldCdmeif3Mask  = 0x1000000
 )
 
-// GetCdmeif3 Stream x clear direct mode error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCdmeif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCdmeif3Mask) != 0
-}
-
-// SetCdmeif3 Stream x clear direct mode error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCdmeif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCdmeif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCdmeif3Mask)
-	}
+// ClearCdmeif3 Stream x clear direct mode error interrupt flag (x = 3..0)
+//
+// ClearCdmeif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCdmeif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCdmeif3Mask)
 }
 
 const (
@@ -1238,18 +1123,11 @@ const (
 	RegisterLifcrFieldCteif3Mask  = 0x2000000
 )
 
-// GetCteif3 Stream x clear transfer error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCteif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCteif3Mask) != 0
-}
-
-// SetCteif3 Stream x clear transfer error interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCteif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCteif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCteif3Mask)
-	}
+// ClearCteif3 Stream x clear transfer error interrupt flag (x = 3..0)
+//
+// ClearCteif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCteif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCteif3Mask)
 }
 
 const (
@@ -1257,18 +1135,11 @@ const (
 	RegisterLifcrFieldChtif3Mask  = 0x4000000
 )
 
-// GetChtif3 Stream x clear half transfer interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetChtif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldChtif3Mask) != 0
-}
-
-// SetChtif3 Stream x clear half transfer interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetChtif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldChtif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldChtif3Mask)
-	}
+// ClearChtif3 Stream x clear half transfer interrupt flag (x = 3..0)
+//
+// ClearChtif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearChtif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldChtif3Mask)
 }
 
 const (
@@ -1276,18 +1147,11 @@ const (
 	RegisterLifcrFieldCtcif3Mask  = 0x8000000
 )
 
-// GetCtcif3 Stream x clear transfer complete interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) GetCtcif3() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterLifcrFieldCtcif3Mask) != 0
-}
-
-// SetCtcif3 Stream x clear transfer complete interrupt flag (x = 3..0)
-func (r *RegisterLifcrType) SetCtcif3(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterLifcrFieldCtcif3Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterLifcrFieldCtcif3Mask)
-	}
+// ClearCtcif3 Stream x clear transfer complete interrupt flag (x = 3..0)
+//
+// ClearCtcif3 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterLifcrType) ClearCtcif3() {
+	volatile.StoreUint32((*uint32)(r), RegisterLifcrFieldCtcif3Mask)
 }
 
 // RegisterHifcrType high interrupt flag clear register
@@ -1301,14 +1165,18 @@ func (r *RegisterHifcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterHifcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterHifcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterHifcrType) HasBits(mask uint32) bool {
@@ -1321,18 +1189,11 @@ const (
 	RegisterHifcrFieldCfeif4Mask  = 0x1
 )
 
-// GetCfeif4 Stream x clear FIFO error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCfeif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCfeif4Mask) != 0
-}
-
-// SetCfeif4 Stream x clear FIFO error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCfeif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCfeif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCfeif4Mask)
-	}
+// ClearCfeif4 Stream x clear FIFO error interrupt flag (x = 7..4)
+//
+// ClearCfeif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCfeif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCfeif4Mask)
 }
 
 const (
@@ -1340,18 +1201,11 @@ const (
 	RegisterHifcrFieldCdmeif4Mask  = 0x4
 )
 
-// GetCdmeif4 Stream x clear direct mode error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCdmeif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCdmeif4Mask) != 0
-}
-
-// SetCdmeif4 Stream x clear direct mode error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCdmeif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCdmeif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCdmeif4Mask)
-	}
+// ClearCdmeif4 Stream x clear direct mode error interrupt flag (x = 7..4)
+//
+// ClearCdmeif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCdmeif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCdmeif4Mask)
 }
 
 const (
@@ -1359,18 +1213,11 @@ const (
 	RegisterHifcrFieldCteif4Mask  = 0x8
 )
 
-// GetCteif4 Stream x clear transfer error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCteif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCteif4Mask) != 0
-}
-
-// SetCteif4 Stream x clear transfer error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCteif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCteif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCteif4Mask)
-	}
+// ClearCteif4 Stream x clear transfer error interrupt flag (x = 7..4)
+//
+// ClearCteif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCteif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCteif4Mask)
 }
 
 const (
@@ -1378,18 +1225,11 @@ const (
 	RegisterHifcrFieldChtif4Mask  = 0x10
 )
 
-// GetChtif4 Stream x clear half transfer interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetChtif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldChtif4Mask) != 0
-}
-
-// SetChtif4 Stream x clear half transfer interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetChtif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldChtif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldChtif4Mask)
-	}
+// ClearChtif4 Stream x clear half transfer interrupt flag (x = 7..4)
+//
+// ClearChtif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearChtif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldChtif4Mask)
 }
 
 const (
@@ -1397,18 +1237,11 @@ const (
 	RegisterHifcrFieldCtcif4Mask  = 0x20
 )
 
-// GetCtcif4 Stream x clear transfer complete interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCtcif4() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCtcif4Mask) != 0
-}
-
-// SetCtcif4 Stream x clear transfer complete interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCtcif4(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCtcif4Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCtcif4Mask)
-	}
+// ClearCtcif4 Stream x clear transfer complete interrupt flag (x = 7..4)
+//
+// ClearCtcif4 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCtcif4() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCtcif4Mask)
 }
 
 const (
@@ -1416,18 +1249,11 @@ const (
 	RegisterHifcrFieldCfeif5Mask  = 0x40
 )
 
-// GetCfeif5 Stream x clear FIFO error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCfeif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCfeif5Mask) != 0
-}
-
-// SetCfeif5 Stream x clear FIFO error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCfeif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCfeif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCfeif5Mask)
-	}
+// ClearCfeif5 Stream x clear FIFO error interrupt flag (x = 7..4)
+//
+// ClearCfeif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCfeif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCfeif5Mask)
 }
 
 const (
@@ -1435,18 +1261,11 @@ const (
 	RegisterHifcrFieldCdmeif5Mask  = 0x100
 )
 
-// GetCdmeif5 Stream x clear direct mode error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCdmeif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCdmeif5Mask) != 0
-}
-
-// SetCdmeif5 Stream x clear direct mode error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCdmeif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCdmeif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCdmeif5Mask)
-	}
+// ClearCdmeif5 Stream x clear direct mode error interrupt flag (x = 7..4)
+//
+// ClearCdmeif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCdmeif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCdmeif5Mask)
 }
 
 const (
@@ -1454,18 +1273,11 @@ const (
 	RegisterHifcrFieldCteif5Mask  = 0x200
 )
 
-// GetCteif5 Stream x clear transfer error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCteif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCteif5Mask) != 0
-}
-
-// SetCteif5 Stream x clear transfer error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCteif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCteif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCteif5Mask)
-	}
+// ClearCteif5 Stream x clear transfer error interrupt flag (x = 7..4)
+//
+// ClearCteif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCteif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCteif5Mask)
 }
 
 const (
@@ -1473,18 +1285,11 @@ const (
 	RegisterHifcrFieldChtif5Mask  = 0x400
 )
 
-// GetChtif5 Stream x clear half transfer interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetChtif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldChtif5Mask) != 0
-}
-
-// SetChtif5 Stream x clear half transfer interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetChtif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldChtif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldChtif5Mask)
-	}
+// ClearChtif5 Stream x clear half transfer interrupt flag (x = 7..4)
+//
+// ClearChtif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearChtif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldChtif5Mask)
 }
 
 const (
@@ -1492,18 +1297,11 @@ const (
 	RegisterHifcrFieldCtcif5Mask  = 0x800
 )
 
-// GetCtcif5 Stream x clear transfer complete interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCtcif5() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCtcif5Mask) != 0
-}
-
-// SetCtcif5 Stream x clear transfer complete interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCtcif5(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCtcif5Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCtcif5Mask)
-	}
+// ClearCtcif5 Stream x clear transfer complete interrupt flag (x = 7..4)
+//
+// ClearCtcif5 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCtcif5() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCtcif5Mask)
 }
 
 const (
@@ -1511,18 +1309,11 @@ const (
 	RegisterHifcrFieldCfeif6Mask  = 0x10000
 )
 
-// GetCfeif6 Stream x clear FIFO error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCfeif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCfeif6Mask) != 0
-}
-
-// SetCfeif6 Stream x clear FIFO error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCfeif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCfeif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCfeif6Mask)
-	}
+// ClearCfeif6 Stream x clear FIFO error interrupt flag (x = 7..4)
+//
+// ClearCfeif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCfeif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCfeif6Mask)
 }
 
 const (
@@ -1530,18 +1321,11 @@ const (
 	RegisterHifcrFieldCdmeif6Mask  = 0x40000
 )
 
-// GetCdmeif6 Stream x clear direct mode error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCdmeif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCdmeif6Mask) != 0
-}
-
-// SetCdmeif6 Stream x clear direct mode error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCdmeif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCdmeif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCdmeif6Mask)
-	}
+// ClearCdmeif6 Stream x clear direct mode error interrupt flag (x = 7..4)
+//
+// ClearCdmeif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCdmeif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCdmeif6Mask)
 }
 
 const (
@@ -1549,18 +1333,11 @@ const (
 	RegisterHifcrFieldCteif6Mask  = 0x80000
 )
 
-// GetCteif6 Stream x clear transfer error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCteif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCteif6Mask) != 0
-}
-
-// SetCteif6 Stream x clear transfer error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCteif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCteif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCteif6Mask)
-	}
+// ClearCteif6 Stream x clear transfer error interrupt flag (x = 7..4)
+//
+// ClearCteif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCteif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCteif6Mask)
 }
 
 const (
@@ -1568,18 +1345,11 @@ const (
 	RegisterHifcrFieldChtif6Mask  = 0x100000
 )
 
-// GetChtif6 Stream x clear half transfer interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetChtif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldChtif6Mask) != 0
-}
-
-// SetChtif6 Stream x clear half transfer interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetChtif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldChtif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldChtif6Mask)
-	}
+// ClearChtif6 Stream x clear half transfer interrupt flag (x = 7..4)
+//
+// ClearChtif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearChtif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldChtif6Mask)
 }
 
 const (
@@ -1587,18 +1357,11 @@ const (
 	RegisterHifcrFieldCtcif6Mask  = 0x200000
 )
 
-// GetCtcif6 Stream x clear transfer complete interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCtcif6() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCtcif6Mask) != 0
-}
-
-// SetCtcif6 Stream x clear transfer complete interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCtcif6(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCtcif6Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCtcif6Mask)
-	}
+// ClearCtcif6 Stream x clear transfer complete interrupt flag (x = 7..4)
+//
+// ClearCtcif6 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCtcif6() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCtcif6Mask)
 }
 
 const (
@@ -1606,18 +1369,11 @@ const (
 	RegisterHifcrFieldCfeif7Mask  = 0x400000
 )
 
-// GetCfeif7 Stream x clear FIFO error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCfeif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCfeif7Mask) != 0
-}
-
-// SetCfeif7 Stream x clear FIFO error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCfeif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCfeif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCfeif7Mask)
-	}
+// ClearCfeif7 Stream x clear FIFO error interrupt flag (x = 7..4)
+//
+// ClearCfeif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCfeif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCfeif7Mask)
 }
 
 const (
@@ -1625,18 +1381,11 @@ const (
 	RegisterHifcrFieldCdmeif7Mask  = 0x1000000
 )
 
-// GetCdmeif7 Stream x clear direct mode error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCdmeif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCdmeif7Mask) != 0
-}
-
-// SetCdmeif7 Stream x clear direct mode error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCdmeif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCdmeif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCdmeif7Mask)
-	}
+// ClearCdmeif7 Stream x clear direct mode error interrupt flag (x = 7..4)
+//
+// ClearCdmeif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCdmeif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCdmeif7Mask)
 }
 
 const (
@@ -1644,18 +1393,11 @@ const (
 	RegisterHifcrFieldCteif7Mask  = 0x2000000
 )
 
-// GetCteif7 Stream x clear transfer error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCteif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCteif7Mask) != 0
-}
-
-// SetCteif7 Stream x clear transfer error interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCteif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCteif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCteif7Mask)
-	}
+// ClearCteif7 Stream x clear transfer error interrupt flag (x = 7..4)
+//
+// ClearCteif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCteif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCteif7Mask)
 }
 
 const (
@@ -1663,18 +1405,11 @@ const (
 	RegisterHifcrFieldChtif7Mask  = 0x4000000
 )
 
-// GetChtif7 Stream x clear half transfer interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetChtif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldChtif7Mask) != 0
-}
-
-// SetChtif7 Stream x clear half transfer interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetChtif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldChtif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldChtif7Mask)
-	}
+// ClearChtif7 Stream x clear half transfer interrupt flag (x = 7..4)
+//
+// ClearChtif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearChtif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldChtif7Mask)
 }
 
 const (
@@ -1682,18 +1417,11 @@ const (
 	RegisterHifcrFieldCtcif7Mask  = 0x8000000
 )
 
-// GetCtcif7 Stream x clear transfer complete interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) GetCtcif7() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterHifcrFieldCtcif7Mask) != 0
-}
-
-// SetCtcif7 Stream x clear transfer complete interrupt flag (x = 7..4)
-func (r *RegisterHifcrType) SetCtcif7(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHifcrFieldCtcif7Mask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHifcrFieldCtcif7Mask)
-	}
+// ClearCtcif7 Stream x clear transfer complete interrupt flag (x = 7..4)
+//
+// ClearCtcif7 clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterHifcrType) ClearCtcif7() {
+	volatile.StoreUint32((*uint32)(r), RegisterHifcrFieldCtcif7Mask)
 }
 
 // RegisterS0crType stream x configuration register

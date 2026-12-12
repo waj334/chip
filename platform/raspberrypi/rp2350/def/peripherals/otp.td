@@ -781,7 +781,7 @@ def OTPPeripheral : PeripheralType<"OTP", "SNPS OTP control IF (SBPI and RPi wra
       Field<"PAYLOAD_SIZE_M1", 24, 4, ReadWrite, "Instruction payload size in bytes minus 1">,
       Field<"HAS_PAYLOAD", 28, 1, ReadWrite, "Instruction has payload (data to be written or to be read)">,
       Field<"IS_WR", 29, 1, ReadWrite, "Payload type is write">,
-      Field<"EXEC", 30, 1, ReadWrite, "Execute instruction">,
+      Field<"EXEC", 30, 1, ReadWriteOneToSet, "Execute instruction">,
     ], "Dispatch instructions to the SBPI interface, used for programming the OTP fuses.">,
     Register<"SBPI_WDATA_0", 0x104, 32, [
       Field<"SBPI_WDATA_0", 0, 32, ReadWrite>,
@@ -808,9 +808,9 @@ def OTPPeripheral : PeripheralType<"OTP", "SNPS OTP control IF (SBPI and RPi wra
       Field<"SBPI_RDATA_3", 0, 32, Read>,
     ], "Read payload bytes 15..12. Once read, the data in the register will automatically clear to 0.">,
     Register<"SBPI_STATUS", 0x124, 32, [
-      Field<"RDATA_VLD", 0, 1, ReadWrite, "Read command has returned data">,
-      Field<"INSTR_DONE", 4, 1, ReadWrite, "Last instruction done">,
-      Field<"INSTR_MISS", 8, 1, ReadWrite, "Last instruction missed (dropped), as the previous has not finished running">,
+      Field<"RDATA_VLD", 0, 1, ReadWriteOneToClear, "Read command has returned data">,
+      Field<"INSTR_DONE", 4, 1, ReadWriteOneToClear, "Last instruction done">,
+      Field<"INSTR_MISS", 8, 1, ReadWriteOneToClear, "Last instruction missed (dropped), as the previous has not finished running">,
       Field<"FLAG", 12, 1, Read, "SBPI flag">,
       Field<"MISO", 16, 8, Read, "SBPI MISO (master in - slave out): response from SBPI">,
     ], "">,
@@ -821,7 +821,7 @@ def OTPPeripheral : PeripheralType<"OTP", "SNPS OTP control IF (SBPI and RPi wra
     Register<"DBG", 0x12c, 32, [
       Field<"PSM_DONE", 0, 1, Read, "PSM done status flag">,
       Field<"BOOT_DONE", 1, 1, Read, "PSM boot done status flag">,
-      Field<"ROSC_UP_SEEN", 2, 1, ReadWrite, "Ring oscillator was seen up and running">,
+      Field<"ROSC_UP_SEEN", 2, 1, ReadWriteOneToClear, "Ring oscillator was seen up and running">,
       Field<"ROSC_UP", 3, 1, Read, "Ring oscillator is up and running">,
       Field<"PSM_STATE", 4, 4, Read, "Monitor the PSM FSM's state">,
       Field<"CUSTOMER_RMA_FLAG", 12, 1, Read, "The chip is in RMA mode">,
@@ -830,7 +830,7 @@ def OTPPeripheral : PeripheralType<"OTP", "SNPS OTP control IF (SBPI and RPi wra
       Field<"CNT", 0, 13, Read, "Number of locations that have at least one leaky bit. Note: This count is true only if the BIST was initiated without the fix option.">,
       Field<"CNT_MAX", 16, 12, ReadWrite, "The cnt_fail flag will be set if the number of leaky locations exceeds this number">,
       Field<"CNT_ENA", 28, 1, ReadWrite, "Enable the counter before the BIST function is initiated">,
-      Field<"CNT_CLR", 29, 1, ReadWrite, "Clear counter before use">,
+      Field<"CNT_CLR", 29, 1, ReadWriteOneToSet, "Clear counter before use">,
       Field<"CNT_FAIL", 30, 1, Read, "Flag if the count of address locations with at least one leaky bit exceeds cnt_max">,
     ], "During BIST, count address locations that have at least one leaky bit">,
     Register<"CRT_KEY_W0", 0x138, 32, [
@@ -893,15 +893,15 @@ def OTPPeripheral : PeripheralType<"OTP", "SNPS OTP control IF (SBPI and RPi wra
       ]>,
     ], "Get the current architecture select state of each core. Cores sample the current value of the ARCHSEL register when their warm reset is released, at which point the corresponding bit in this register will also update.">,
     Register<"BOOTDIS", 0x160, 32, [
-      Field<"NOW", 0, 1, ReadWrite, "When the core is powered down, the current value of BOOTDIS_NEXT is OR'd into BOOTDIS_NOW, and BOOTDIS_NEXT is cleared. The bootrom checks this flag before reading the boot scratch registers. If it is set, the bootrom clears it, and ignores the BOOT registers. This prevents Secure software from diverting the boot path before a bootloader has had the chance to soft lock OTP pages containing sensitive data.">,
+      Field<"NOW", 0, 1, ReadWriteOneToClear, "When the core is powered down, the current value of BOOTDIS_NEXT is OR'd into BOOTDIS_NOW, and BOOTDIS_NEXT is cleared. The bootrom checks this flag before reading the boot scratch registers. If it is set, the bootrom clears it, and ignores the BOOT registers. This prevents Secure software from diverting the boot path before a bootloader has had the chance to soft lock OTP pages containing sensitive data.">,
       Field<"NEXT", 1, 1, ReadWrite, "This flag always ORs writes into its current contents. It can be set but not cleared by software. The BOOTDIS_NEXT bit is OR'd into the BOOTDIS_NOW bit when the core is powered down. Simultaneously, the BOOTDIS_NEXT bit is cleared. Setting this bit means that the boot scratch registers will be ignored following the next core power down. This flag should be set by an early boot stage that has soft-locked OTP pages, to prevent later stages from unlocking it via watchdog reset.">,
     ], "Tell the bootrom to ignore scratch register boot vectors (both power manager and watchdog) on the next power up. If an early boot stage has soft-locked some OTP pages in order to protect their contents from later stages, there is a risk that Secure code running at a later stage can unlock the pages by performing a watchdog reset that resets the OTP. This register can be used to ensure that the bootloader runs as normal on the next power up, preventing Secure code at a later stage from accessing OTP in its unlocked state. Should be used in conjunction with the power manager BOOTDIS register.">,
     Register<"INTR", 0x164, 32, [
       Field<"SBPI_FLAG_N", 0, 1, Read>,
-      Field<"SBPI_WR_FAIL", 1, 1, ReadWrite>,
-      Field<"APB_DCTRL_FAIL", 2, 1, ReadWrite>,
-      Field<"APB_RD_SEC_FAIL", 3, 1, ReadWrite>,
-      Field<"APB_RD_NSEC_FAIL", 4, 1, ReadWrite>,
+      Field<"SBPI_WR_FAIL", 1, 1, ReadWriteOneToClear>,
+      Field<"APB_DCTRL_FAIL", 2, 1, ReadWriteOneToClear>,
+      Field<"APB_RD_SEC_FAIL", 3, 1, ReadWriteOneToClear>,
+      Field<"APB_RD_NSEC_FAIL", 4, 1, ReadWriteOneToClear>,
     ], "Raw Interrupts">,
     Register<"INTE", 0x168, 32, [
       Field<"SBPI_FLAG_N", 0, 1, ReadWrite>,

@@ -10304,14 +10304,18 @@ func (r *RegisterDmacsrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterDmacsrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterDmacsrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterDmacsrType) HasBits(mask uint32) bool {
@@ -10329,13 +10333,11 @@ func (r *RegisterDmacsrType) GetTi() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmacsrFieldTiMask) != 0
 }
 
-// SetTi Transmit Interrupt
-func (r *RegisterDmacsrType) SetTi(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacsrFieldTiMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacsrFieldTiMask)
-	}
+// ClearTi Transmit Interrupt
+//
+// ClearTi clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacsrType) ClearTi() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacsrFieldTiMask)
 }
 
 const (
@@ -10348,13 +10350,11 @@ func (r *RegisterDmacsrType) GetTps() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmacsrFieldTpsMask) != 0
 }
 
-// SetTps Transmit Process Stopped
-func (r *RegisterDmacsrType) SetTps(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacsrFieldTpsMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacsrFieldTpsMask)
-	}
+// ClearTps Transmit Process Stopped
+//
+// ClearTps clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacsrType) ClearTps() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacsrFieldTpsMask)
 }
 
 const (
@@ -10367,13 +10367,11 @@ func (r *RegisterDmacsrType) GetTbu() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmacsrFieldTbuMask) != 0
 }
 
-// SetTbu Transmit Buffer Unavailable
-func (r *RegisterDmacsrType) SetTbu(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacsrFieldTbuMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacsrFieldTbuMask)
-	}
+// ClearTbu Transmit Buffer Unavailable
+//
+// ClearTbu clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacsrType) ClearTbu() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacsrFieldTbuMask)
 }
 
 const (
@@ -10386,13 +10384,11 @@ func (r *RegisterDmacsrType) GetRi() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmacsrFieldRiMask) != 0
 }
 
-// SetRi Receive Interrupt
-func (r *RegisterDmacsrType) SetRi(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacsrFieldRiMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacsrFieldRiMask)
-	}
+// ClearRi Receive Interrupt
+//
+// ClearRi clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacsrType) ClearRi() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacsrFieldRiMask)
 }
 
 const (
@@ -10405,13 +10401,11 @@ func (r *RegisterDmacsrType) GetRbu() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmacsrFieldRbuMask) != 0
 }
 
-// SetRbu Receive Buffer Unavailable
-func (r *RegisterDmacsrType) SetRbu(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacsrFieldRbuMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacsrFieldRbuMask)
-	}
+// ClearRbu Receive Buffer Unavailable
+//
+// ClearRbu clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacsrType) ClearRbu() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacsrFieldRbuMask)
 }
 
 const (
@@ -10424,13 +10418,11 @@ func (r *RegisterDmacsrType) GetRps() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmacsrFieldRpsMask) != 0
 }
 
-// SetRps Receive Process Stopped
-func (r *RegisterDmacsrType) SetRps(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacsrFieldRpsMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacsrFieldRpsMask)
-	}
+// ClearRps Receive Process Stopped
+//
+// ClearRps clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacsrType) ClearRps() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacsrFieldRpsMask)
 }
 
 const (
@@ -10443,13 +10435,11 @@ func (r *RegisterDmacsrType) GetRwt() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmacsrFieldRwtMask) != 0
 }
 
-// SetRwt Receive Watchdog Timeout
-func (r *RegisterDmacsrType) SetRwt(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacsrFieldRwtMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacsrFieldRwtMask)
-	}
+// ClearRwt Receive Watchdog Timeout
+//
+// ClearRwt clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacsrType) ClearRwt() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacsrFieldRwtMask)
 }
 
 const (
@@ -10462,13 +10452,11 @@ func (r *RegisterDmacsrType) GetEt() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmacsrFieldEtMask) != 0
 }
 
-// SetEt Early Transmit Interrupt
-func (r *RegisterDmacsrType) SetEt(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacsrFieldEtMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacsrFieldEtMask)
-	}
+// ClearEt Early Transmit Interrupt
+//
+// ClearEt clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacsrType) ClearEt() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacsrFieldEtMask)
 }
 
 const (
@@ -10481,13 +10469,11 @@ func (r *RegisterDmacsrType) GetEr() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmacsrFieldErMask) != 0
 }
 
-// SetEr Early Receive Interrupt
-func (r *RegisterDmacsrType) SetEr(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacsrFieldErMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacsrFieldErMask)
-	}
+// ClearEr Early Receive Interrupt
+//
+// ClearEr clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacsrType) ClearEr() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacsrFieldErMask)
 }
 
 const (
@@ -10500,13 +10486,11 @@ func (r *RegisterDmacsrType) GetFbe() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmacsrFieldFbeMask) != 0
 }
 
-// SetFbe Fatal Bus Error
-func (r *RegisterDmacsrType) SetFbe(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacsrFieldFbeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacsrFieldFbeMask)
-	}
+// ClearFbe Fatal Bus Error
+//
+// ClearFbe clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacsrType) ClearFbe() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacsrFieldFbeMask)
 }
 
 const (
@@ -10519,13 +10503,11 @@ func (r *RegisterDmacsrType) GetCde() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmacsrFieldCdeMask) != 0
 }
 
-// SetCde Context Descriptor Error
-func (r *RegisterDmacsrType) SetCde(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacsrFieldCdeMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacsrFieldCdeMask)
-	}
+// ClearCde Context Descriptor Error
+//
+// ClearCde clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacsrType) ClearCde() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacsrFieldCdeMask)
 }
 
 const (
@@ -10538,13 +10520,11 @@ func (r *RegisterDmacsrType) GetAis() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmacsrFieldAisMask) != 0
 }
 
-// SetAis Abnormal Interrupt Summary
-func (r *RegisterDmacsrType) SetAis(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacsrFieldAisMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacsrFieldAisMask)
-	}
+// ClearAis Abnormal Interrupt Summary
+//
+// ClearAis clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacsrType) ClearAis() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacsrFieldAisMask)
 }
 
 const (
@@ -10557,13 +10537,11 @@ func (r *RegisterDmacsrType) GetNis() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmacsrFieldNisMask) != 0
 }
 
-// SetNis Normal Interrupt Summary
-func (r *RegisterDmacsrType) SetNis(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmacsrFieldNisMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmacsrFieldNisMask)
-	}
+// ClearNis Normal Interrupt Summary
+//
+// ClearNis clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterDmacsrType) ClearNis() {
+	volatile.StoreUint32((*uint32)(r), RegisterDmacsrFieldNisMask)
 }
 
 const (

@@ -197,14 +197,18 @@ func (r *RegisterIntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint32) bool {
@@ -234,12 +238,10 @@ func (r *RegisterIntensetType) GetDatardy() RegisterIntensetFieldDatardyEnumType
 }
 
 // SetDatardy Write '1' to enable interrupt for event DATARDY
-func (r *RegisterIntensetType) SetDatardy(value RegisterIntensetFieldDatardyEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntensetFieldDatardyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldDatardyMask)
-	}
+//
+// SetDatardy sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetDatardy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntensetFieldDatardyMask)
 }
 
 // RegisterIntenclrType Disable interrupt
@@ -253,14 +255,18 @@ func (r *RegisterIntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint32) bool {
@@ -289,13 +295,11 @@ func (r *RegisterIntenclrType) GetDatardy() RegisterIntenclrFieldDatardyEnumType
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldDatardyMask) != 0
 }
 
-// SetDatardy Write '1' to disable interrupt for event DATARDY
-func (r *RegisterIntenclrType) SetDatardy(value RegisterIntenclrFieldDatardyEnumType) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenclrFieldDatardyMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldDatardyMask)
-	}
+// ClearDatardy Write '1' to disable interrupt for event DATARDY
+//
+// ClearDatardy clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearDatardy() {
+	volatile.StoreUint32((*uint32)(r), RegisterIntenclrFieldDatardyMask)
 }
 
 // RegisterTempType Temperature in degC (0.25deg steps)

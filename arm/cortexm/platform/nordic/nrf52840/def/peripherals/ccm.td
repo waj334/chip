@@ -51,34 +51,34 @@ def CCMPeripheral : PeripheralType<"CCM", "AES CCM Mode Encryption"> {
       ]>,
     ], "Shortcuts between local events and tasks">,
     Register<"INTENSET", 0x304, 32, [
-      Field<"ENDKSGEN", 0, 1, ReadWrite, "Write '1' to enable interrupt for event ENDKSGEN", [
+      Field<"ENDKSGEN", 0, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDKSGEN", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ENDCRYPT", 1, 1, ReadWrite, "Write '1' to enable interrupt for event ENDCRYPT", [
+      Field<"ENDCRYPT", 1, 1, ReadWriteOneToSet, "Write '1' to enable interrupt for event ENDCRYPT", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
-      Field<"ERROR", 2, 1, ReadWrite, "Deprecated intsetfield - Write '1' to enable interrupt for event ERROR", [
+      Field<"ERROR", 2, 1, ReadWriteOneToSet, "Deprecated intsetfield - Write '1' to enable interrupt for event ERROR", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Set", 1, "Enable">,
       ]>,
     ], "Enable interrupt">,
     Register<"INTENCLR", 0x308, 32, [
-      Field<"ENDKSGEN", 0, 1, ReadWrite, "Write '1' to disable interrupt for event ENDKSGEN", [
+      Field<"ENDKSGEN", 0, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDKSGEN", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ENDCRYPT", 1, 1, ReadWrite, "Write '1' to disable interrupt for event ENDCRYPT", [
+      Field<"ENDCRYPT", 1, 1, ReadWriteOneToClear, "Write '1' to disable interrupt for event ENDCRYPT", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,
       ]>,
-      Field<"ERROR", 2, 1, ReadWrite, "Deprecated intclrfield - Write '1' to disable interrupt for event ERROR", [
+      Field<"ERROR", 2, 1, ReadWriteOneToClear, "Deprecated intclrfield - Write '1' to disable interrupt for event ERROR", [
         Enum<"Disabled", 0, "Read: Disabled">,
         Enum<"Enabled", 1, "Read: Enabled">,
         Enum<"Clear", 1, "Disable">,

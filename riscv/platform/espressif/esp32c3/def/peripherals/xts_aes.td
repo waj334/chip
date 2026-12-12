@@ -18,13 +18,13 @@ def XTS_AESPeripheral : PeripheralType<"XTS_AES", "XTS-AES-128 Flash Encryption"
       Field<"PHYSICAL_ADDRESS", 0, 30, ReadWrite, "Those bits stores the physical address. If linesize is 16-byte, the physical address should be aligned of 16 bytes. If linesize is 32-byte, the physical address should be aligned of 32 bytes.">,
     ], "XTS-AES physical address register">,
     Register<"TRIGGER", 0x4c, 32, [
-      Field<"TRIGGER", 0, 1, Write, "Set this bit to start manual encryption calculation">,
+      Field<"TRIGGER", 0, 1, WriteOneToSet, "Set this bit to start manual encryption calculation">,
     ], "XTS-AES trigger register">,
     Register<"RELEASE", 0x50, 32, [
-      Field<"RELEASE", 0, 1, Write, "Set this bit to release the manual encrypted result, after that the result will be visible to spi">,
+      Field<"RELEASE", 0, 1, WriteOneToSet, "Set this bit to release the manual encrypted result, after that the result will be visible to spi">,
     ], "XTS-AES release register">,
     Register<"DESTROY", 0x54, 32, [
-      Field<"DESTROY", 0, 1, Write, "Set this bit to destroy XTS-AES result.">,
+      Field<"DESTROY", 0, 1, WriteOneToSet, "Set this bit to destroy XTS-AES result.">,
     ], "XTS-AES destroy register">,
     Register<"STATE", 0x58, 32, [
       Field<"STATE", 0, 2, Read, "Those bits shows XTS-AES status. 0=IDLE, 1=WORK, 2=RELEASE, 3=USE. IDLE means that XTS-AES is idle. WORK means that XTS-AES is busy with calculation. RELEASE means the encrypted result is generated but not visible to mspi. USE means that the encrypted result is visible to mspi.">,

@@ -198,14 +198,18 @@ func (r *RegisterCntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCntensetType) HasBits(mask uint32) bool {
@@ -224,8 +228,10 @@ func (r *RegisterCntensetType) GetPn() uint8 {
 }
 
 // SetPn Event counter PMU_EVCNTR0-7 enable bit
-func (r *RegisterCntensetType) SetPn(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCntensetFieldPnMask)|(uint32(value)<<RegisterCntensetFieldPnShift))
+//
+// SetPn sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCntensetType) SetPn(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCntensetFieldPnShift) & RegisterCntensetFieldPnMask))
 }
 
 const (
@@ -239,8 +245,10 @@ func (r *RegisterCntensetType) GetC() uint32 {
 }
 
 // SetC CCNTR enable bit
-func (r *RegisterCntensetType) SetC(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCntensetFieldCMask)|(uint32(value)<<RegisterCntensetFieldCShift))
+//
+// SetC sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCntensetType) SetC(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCntensetFieldCShift) & RegisterCntensetFieldCMask))
 }
 
 // RegisterCntenclrType Disables the PMU_CCNTR register and PMU_EVCNTR0-7 registers
@@ -254,14 +262,18 @@ func (r *RegisterCntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterCntenclrType) HasBits(mask uint32) bool {
@@ -279,9 +291,11 @@ func (r *RegisterCntenclrType) GetPn() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCntenclrFieldPnMask) >> RegisterCntenclrFieldPnShift)
 }
 
-// SetPn Event counter PMU_EVCNTR0-7 enable bit
-func (r *RegisterCntenclrType) SetPn(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCntenclrFieldPnMask)|(uint32(value)<<RegisterCntenclrFieldPnShift))
+// ClearPn Event counter PMU_EVCNTR0-7 enable bit
+//
+// ClearPn clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCntenclrType) ClearPn(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCntenclrFieldPnShift) & RegisterCntenclrFieldPnMask))
 }
 
 const (
@@ -294,9 +308,11 @@ func (r *RegisterCntenclrType) GetC() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterCntenclrFieldCMask) >> RegisterCntenclrFieldCShift)
 }
 
-// SetC CCNTR disable bit
-func (r *RegisterCntenclrType) SetC(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCntenclrFieldCMask)|(uint32(value)<<RegisterCntenclrFieldCShift))
+// ClearC CCNTR disable bit
+//
+// ClearC clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterCntenclrType) ClearC(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterCntenclrFieldCShift) & RegisterCntenclrFieldCMask))
 }
 
 // RegisterIntensetType Enables the generation of interrupt requests on overflows from the PMU_CCNTR, and the event counter, PMU_EVCNTR.
@@ -310,14 +326,18 @@ func (r *RegisterIntensetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntensetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntensetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntensetType) HasBits(mask uint32) bool {
@@ -336,8 +356,10 @@ func (r *RegisterIntensetType) GetPn() uint8 {
 }
 
 // SetPn Event counter overflow interrupt request disable bit for PMU_EVCNTR0-7
-func (r *RegisterIntensetType) SetPn(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldPnMask)|(uint32(value)<<RegisterIntensetFieldPnShift))
+//
+// SetPn sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetPn(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterIntensetFieldPnShift) & RegisterIntensetFieldPnMask))
 }
 
 const (
@@ -351,8 +373,10 @@ func (r *RegisterIntensetType) GetC() uint32 {
 }
 
 // SetC CCNTR interrupt request enable bit
-func (r *RegisterIntensetType) SetC(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIntensetFieldCMask)|(uint32(value)<<RegisterIntensetFieldCShift))
+//
+// SetC sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIntensetType) SetC(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterIntensetFieldCShift) & RegisterIntensetFieldCMask))
 }
 
 // RegisterIntenclrType Disables the generation of interrupt requests on overflows from the PMU_CCNTR, and the event counters, PMU_EVCNTR
@@ -366,14 +390,18 @@ func (r *RegisterIntenclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterIntenclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterIntenclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterIntenclrType) HasBits(mask uint32) bool {
@@ -391,9 +419,11 @@ func (r *RegisterIntenclrType) GetPn() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldPnMask) >> RegisterIntenclrFieldPnShift)
 }
 
-// SetPn Event counter overflow interrupt request enable bit for PMU_EVCNTRn. Enable the overflow interrupt for PMU_EVCNTR0-7
-func (r *RegisterIntenclrType) SetPn(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldPnMask)|(uint32(value)<<RegisterIntenclrFieldPnShift))
+// ClearPn Event counter overflow interrupt request enable bit for PMU_EVCNTRn. Enable the overflow interrupt for PMU_EVCNTR0-7
+//
+// ClearPn clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearPn(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterIntenclrFieldPnShift) & RegisterIntenclrFieldPnMask))
 }
 
 const (
@@ -406,9 +436,11 @@ func (r *RegisterIntenclrType) GetC() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterIntenclrFieldCMask) >> RegisterIntenclrFieldCShift)
 }
 
-// SetC CCNTR overflow interrupt request disable bit
-func (r *RegisterIntenclrType) SetC(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterIntenclrFieldCMask)|(uint32(value)<<RegisterIntenclrFieldCShift))
+// ClearC CCNTR overflow interrupt request disable bit
+//
+// ClearC clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterIntenclrType) ClearC(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterIntenclrFieldCShift) & RegisterIntenclrFieldCMask))
 }
 
 // RegisterOvsclrType Contains the state of the overflow bit for the PMU_CCNTR, and each of the implemented event counters, PMU_EVCNTRn. Writing to this register clears these bits.
@@ -422,14 +454,18 @@ func (r *RegisterOvsclrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterOvsclrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterOvsclrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterOvsclrType) HasBits(mask uint32) bool {
@@ -447,9 +483,11 @@ func (r *RegisterOvsclrType) GetPn() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterOvsclrFieldPnMask) >> RegisterOvsclrFieldPnShift)
 }
 
-// SetPn Event counter overflow clear bit for PMU_EVCNTRn. Clears the PMU_EVCNTRn overflow bit
-func (r *RegisterOvsclrType) SetPn(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterOvsclrFieldPnMask)|(uint32(value)<<RegisterOvsclrFieldPnShift))
+// ClearPn Event counter overflow clear bit for PMU_EVCNTRn. Clears the PMU_EVCNTRn overflow bit
+//
+// ClearPn clears the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterOvsclrType) ClearPn(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterOvsclrFieldPnShift) & RegisterOvsclrFieldPnMask))
 }
 
 const (
@@ -462,13 +500,11 @@ func (r *RegisterOvsclrType) GetC() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterOvsclrFieldCMask) != 0
 }
 
-// SetC CCNTR overflow bit. Clears the PMU_CCNTR overflow bit.
-func (r *RegisterOvsclrType) SetC(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOvsclrFieldCMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOvsclrFieldCMask)
-	}
+// ClearC CCNTR overflow bit. Clears the PMU_CCNTR overflow bit.
+//
+// ClearC clears the field, leaving the other action fields of the register as they are.
+func (r *RegisterOvsclrType) ClearC() {
+	volatile.StoreUint32((*uint32)(r), RegisterOvsclrFieldCMask)
 }
 
 // RegisterSwincType Increments a counter that is configured to count the software increment event, event 0x00
@@ -482,14 +518,18 @@ func (r *RegisterSwincType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterSwincType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterSwincType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterSwincType) HasBits(mask uint32) bool {
@@ -502,14 +542,11 @@ const (
 	RegisterSwincFieldPnMask  = 0xff
 )
 
-// GetPn Event counter software increment bit for PMU_EVCNTRn. An event counter n, configured for SW_INCR events, increments on every write to bit n of this field.
-func (r *RegisterSwincType) GetPn() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterSwincFieldPnMask) >> RegisterSwincFieldPnShift)
-}
-
 // SetPn Event counter software increment bit for PMU_EVCNTRn. An event counter n, configured for SW_INCR events, increments on every write to bit n of this field.
-func (r *RegisterSwincType) SetPn(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterSwincFieldPnMask)|(uint32(value)<<RegisterSwincFieldPnShift))
+//
+// SetPn sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterSwincType) SetPn(bits uint8) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterSwincFieldPnShift) & RegisterSwincFieldPnMask))
 }
 
 // RegisterOvssetType Performance Monitoring Unit Overflow Flag Status Set Register
@@ -523,14 +560,18 @@ func (r *RegisterOvssetType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterOvssetType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterOvssetType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), 0)
 }
 
 func (r *RegisterOvssetType) HasBits(mask uint32) bool {
@@ -549,8 +590,10 @@ func (r *RegisterOvssetType) GetPn() uint32 {
 }
 
 // SetPn Event counter overflow set bit for PMU_EVCNTRn. Sets the overflow status for PMU_EVCNTRn.
-func (r *RegisterOvssetType) SetPn(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterOvssetFieldPnMask)|(uint32(value)<<RegisterOvssetFieldPnShift))
+//
+// SetPn sets the bits of the field that are set in bits, leaving the other bits and the other action fields of the register as they are.
+func (r *RegisterOvssetType) SetPn(bits uint32) {
+	volatile.StoreUint32((*uint32)(r), ((uint32(bits) << RegisterOvssetFieldPnShift) & RegisterOvssetFieldPnMask))
 }
 
 const (
@@ -564,12 +607,10 @@ func (r *RegisterOvssetType) GetC() bool {
 }
 
 // SetC CCNTR overflow bit. Sets the overflow status for PMU_CCNTR.
-func (r *RegisterOvssetType) SetC(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterOvssetFieldCMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterOvssetFieldCMask)
-	}
+//
+// SetC sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterOvssetType) SetC() {
+	volatile.StoreUint32((*uint32)(r), RegisterOvssetFieldCMask)
 }
 
 // RegisterTypeType Contains information regarding what the PMU supports
@@ -696,14 +737,18 @@ func (r *RegisterCtrlType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits writes 1 to the bits in mask on top of the readable plain
+// fields. Writing 1 to an action bit performs its action (clear, set or
+// toggle); the other action bits are written so that they do nothing.
 func (r *RegisterCtrlType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xa21)|mask)
 }
 
+// ClearBits writes 0 to the bits in mask on top of the readable plain
+// fields; writing 0 to a zero-to-clear flag clears it. The other action
+// bits are written so that they do nothing.
 func (r *RegisterCtrlType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xa21)&^mask)
 }
 
 func (r *RegisterCtrlType) HasBits(mask uint32) bool {
@@ -724,9 +769,9 @@ func (r *RegisterCtrlType) GetE() bool {
 // SetE Enable. Enable the event counters.
 func (r *RegisterCtrlType) SetE(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldEMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xa20)|RegisterCtrlFieldEMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldEMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xa20)&^RegisterCtrlFieldEMask)
 	}
 }
 
@@ -735,18 +780,11 @@ const (
 	RegisterCtrlFieldPMask  = 0x2
 )
 
-// GetP Event counter reset
-func (r *RegisterCtrlType) GetP() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlFieldPMask) != 0
-}
-
 // SetP Event counter reset
-func (r *RegisterCtrlType) SetP(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldPMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldPMask)
-	}
+//
+// SetP sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlType) SetP() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xa21)|RegisterCtrlFieldPMask)
 }
 
 const (
@@ -754,18 +792,11 @@ const (
 	RegisterCtrlFieldCMask  = 0x4
 )
 
-// GetC Cycle counter reset. Reset the PMU_CCNTR counter.
-func (r *RegisterCtrlType) GetC() bool {
-	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlFieldCMask) != 0
-}
-
 // SetC Cycle counter reset. Reset the PMU_CCNTR counter.
-func (r *RegisterCtrlType) SetC(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldCMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldCMask)
-	}
+//
+// SetC sets the field, leaving the other action fields of the register as they are.
+func (r *RegisterCtrlType) SetC() {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xa21)|RegisterCtrlFieldCMask)
 }
 
 const (
@@ -781,9 +812,9 @@ func (r *RegisterCtrlType) GetDp() bool {
 // SetDp Disable cycle counter when event counting is prohibited
 func (r *RegisterCtrlType) SetDp(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldDpMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xa01)|RegisterCtrlFieldDpMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldDpMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0xa01)&^RegisterCtrlFieldDpMask)
 	}
 }
 
@@ -800,9 +831,9 @@ func (r *RegisterCtrlType) GetFzo() bool {
 // SetFzo Freeze-on-overflow. Stops events being counted once PMU_OVSCLR or PMU_OVSSET is non-zero.
 func (r *RegisterCtrlType) SetFzo(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldFzoMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x821)|RegisterCtrlFieldFzoMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldFzoMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x821)&^RegisterCtrlFieldFzoMask)
 	}
 }
 
@@ -819,9 +850,9 @@ func (r *RegisterCtrlType) GetTro() bool {
 // SetTro Trace-on-overflow not supported in Cortex-M55. Therefore, this bit is 0b0.
 func (r *RegisterCtrlType) SetTro(value bool) {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlFieldTroMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x221)|RegisterCtrlFieldTroMask)
 	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlFieldTroMask)
+		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x221)&^RegisterCtrlFieldTroMask)
 	}
 }
 

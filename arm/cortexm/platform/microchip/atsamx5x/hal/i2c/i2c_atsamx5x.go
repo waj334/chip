@@ -215,7 +215,7 @@ func (i *I2CM) Configure(config Config) error {
 	i.SERCOM.SetEnabled(true)
 
 	inst := i2cm.Instances[i.SERCOM]
-	inst.Ctrla.SetSwrst(true)
+	inst.Ctrla.SetSwrst()
 	i.Synchronize()
 
 	inst.Ctrla.SetMode(i2cm.RegisterCtrlaFieldModeEnumI2c_master)
@@ -265,9 +265,9 @@ func (i *I2CM) Configure(config Config) error {
 	i.Irq0().Enable()
 	i.Irq1().Enable()
 	i.IrqMisc().Enable()
-	inst.Intenset.SetError(true)
-	inst.Intenset.SetSb(true)
-	inst.Intenset.SetMb(true)
+	inst.Intenset.SetError()
+	inst.Intenset.SetSb()
+	inst.Intenset.SetMb()
 
 	i.busMutex.Lock()
 	return nil
@@ -533,7 +533,7 @@ func irqMBHandler() {
 				}
 			}
 		}
-		inst.Intflag.SetMb(true)
+		inst.Intflag.Store(i2cm.RegisterIntflagFieldMbMask)
 	}
 }
 
@@ -581,7 +581,7 @@ func irqSBHandler() {
 				}
 			}
 		}
-		inst.Intflag.SetSb(true)
+		inst.Intflag.Store(i2cm.RegisterIntflagFieldSbMask)
 	}
 }
 
@@ -594,7 +594,7 @@ func irqERRORHandler() {
 	inst := i2cm.Instances[sercom]
 	if inst.Intflag.GetError() {
 		i.state = stateError
-		inst.Intflag.SetError(true)
+		inst.Intflag.Store(i2cm.RegisterIntflagFieldErrorMask)
 		i.busMutex.Unlock()
 	}
 }
