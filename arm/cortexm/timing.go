@@ -95,6 +95,10 @@ func sysTickHandler() {
 
 //go:export gosched runtime.gosched
 func gosched() {
-	// Set the PendSV flag
-	scb.Scb.Icsr.SetPendsvset(true)
+	// Set the PendSV flag with a plain store. ICSR's pend bits are
+	// write-one-to-set and writing zero to them does nothing, but a
+	// read-modify-write would write back a PENDSTSET bit read as 1 just
+	// before SysTick was taken and pend a second tick for the same
+	// millisecond, making the runtime clock run fast.
+	scb.Scb.Icsr.Store(scb.RegisterIcsrFieldPendsvsetMask)
 }
