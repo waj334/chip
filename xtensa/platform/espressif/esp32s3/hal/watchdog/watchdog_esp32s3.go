@@ -97,20 +97,20 @@ func Reboot() {
 	esp32s3.SystemReset()
 }
 
-// Reason is the cause of the last CPU reset (RTC_CNTL RESET_CAUSE_PROCPU).
+// Reason is the cause of the last CPU reset (RTC_CNTL RESET_CAUSE_PROCPU),
+// with ESP-IDF's ESP32-S3 codes.
 type Reason uint8
 
 const (
-	ReasonPowerOn        Reason = 0x01
+	ReasonPowerOn        Reason = 0x01 // also brownout and super watchdog
 	ReasonSoftwareSys    Reason = 0x03
 	ReasonDeepSleep      Reason = 0x05
 	ReasonTG0Watchdog    Reason = 0x07
 	ReasonTG1Watchdog    Reason = 0x08
 	ReasonRTCWatchdog    Reason = 0x09
-	ReasonIntrusion      Reason = 0x0B
-	ReasonTG0CPU         Reason = 0x0C // TG0 watchdog, CPU only
-	ReasonSoftwareCPU    Reason = 0x0D
-	ReasonRTCWatchdogCPU Reason = 0x0E
+	ReasonTG0CPU         Reason = 0x0B // TG0 watchdog, CPU only
+	ReasonSoftwareCPU    Reason = 0x0C
+	ReasonRTCWatchdogCPU Reason = 0x0D
 	ReasonBrownout       Reason = 0x0F
 	ReasonRTCWatchdogRTC Reason = 0x10
 	ReasonTG1CPU         Reason = 0x11
