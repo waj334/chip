@@ -115,7 +115,11 @@ def DROM : FlashMemoryRange<"DROM", 0x3F000000, KB<4032>, true, ReadOnly, "Flash
 def IRAM : MemoryRange<"IRAM", 0x40024000, KB<288>, true, ReadWrite, "SRAM, instruction bus">;
 def DRAM : MemoryRange<"DRAM", 0x3FFB4000, KB<288>, true, ReadWrite, "SRAM, data bus">;
 
-defvar memories = [ IROM, DROM, IRAM, DRAM ];
+// External (or in-package on ESP32-S2FN4R2) Quad SPI PSRAM mapped through
+// the 8 KB data cache's DRAM0 window (psram.go).
+def PSRAM : MemoryRange<"PSRAM", 0x3F500000, MB<2>, true, ReadWrite, "PSRAM, data bus">;
+
+defvar memories = [ IROM, DROM, IRAM, DRAM, PSRAM ];
 
 // Interrupt-matrix sources (ESP32-S2 TRM, "Interrupt Matrix"), numbered as
 // the matrix's map registers. The platform routes every enabled source to

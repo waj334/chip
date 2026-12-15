@@ -159,12 +159,14 @@ const (
 	regMeas2Mux    = 0x034
 	regAtten2      = 0x038
 	regPowerXpdSar = 0x03C
-	readerDataInv1 = 1 << 28
-	readerDataInv2 = 1 << 29
-	meas1AmpMask   = 0xFF << 24
-	meas1AmpPD     = 2 << 24 // FORCE_XPD_AMP: powered down
-	measDataMask   = 0xFFFF
-	measDone       = 1 << 16
+	readerClkDivMask = 0xFF
+	readerClkDiv1    = 1
+	readerDataInv1   = 1 << 28
+	readerDataInv2   = 1 << 29
+	meas1AmpMask     = 0xFF << 24
+	meas1AmpPD       = 3 << 24 // FORCE_XPD_AMP: powered down
+	measRaw13Mask    = 0x1FFF  // ESP32-S2 RTC SAR ADC outputs 13-bit raw codes
+	measDone         = 1 << 16
 	measStart      = 1 << 17
 	measStartForce = 1 << 18
 	measEnPadShift = 19
@@ -235,8 +237,8 @@ func initPeripheral() {
 
 	// Software starts conversions and picks the pad; the RTC controller
 	// (not the digital one) owns both units.
-	modify(regReader1Ctrl, readerDataInv1, 0)
-	modify(regReader2Ctrl, readerDataInv2, 0)
+	modify(regReader1Ctrl, readerDataInv1|readerClkDivMask, readerClkDiv1)
+	modify(regReader2Ctrl, readerDataInv2|readerClkDivMask, readerClkDiv1)
 	modify(regMeas1Mux, mux1DigForce, 0)
 	modify(regMeas1Ctrl2, 0, measStartForce|measEnPadForce)
 	modify(regMeas2Mux, 0, mux2RTCForce)
@@ -270,7 +272,10 @@ func calibrate(u Unit, atten Attenuation) uint16 {
 		for hi-lo > 1 {
 			mid := (hi + lo) / 2
 			setInitCode(u, uint16(mid))
-			if v, _ := convert(u, 0, atten); v == 0 {
+			// Disconnect external GPIO pads (padMask = 0) so only the
+			// internal ground switch drives the converter; hardware uses
+			// channel 0's attenuation when no pad bit is set.
+			if v, _ := convertRaw13(u, 0, 0, atten); v == 0 {
 				hi = mid
 			} else {
 				lo = mid
@@ -292,15 +297,15 @@ func calibrate(u Unit, atten Attenuation) uint16 {
 	return uint16((sum - min - max + (calibrateRounds-2)/2) / (calibrateRounds - 2))
 }
 
-// convert runs one conversion; the caller holds mutex.
-func convert(u Unit, channel uint8, atten Attenuation) (uint16, error) {
+// convertRaw13 runs one 13-bit hardware conversion; the caller holds mutex.
+func convertRaw13(u Unit, attenChannel uint8, padMask uint32, atten Attenuation) (uint16, error) {
 	attenReg, ctrl := uintptr(regAtten1), uintptr(regMeas1Ctrl2)
 	if u == Unit2 {
 		attenReg, ctrl = regAtten2, regMeas2Ctrl2
 	}
-	shift := 2 * uint32(channel)
+	shift := 2 * uint32(attenChannel)
 	modify(attenReg, 3<<shift, uint32(atten)<<shift)
-	modify(ctrl, measEnPadMask|measStart, 1<<(measEnPadShift+uint32(channel)))
+	modify(ctrl, measEnPadMask|measStart, (padMask<<measEnPadShift)&measEnPadMask)
 	modify(ctrl, 0, measStart)
 	start := esp32s2.Micros()
 	for load(ctrl)&measDone == 0 {
@@ -309,9 +314,18 @@ func convert(u Unit, channel uint8, atten Attenuation) (uint16, error) {
 			return 0, corehal.ErrTimeout
 		}
 	}
-	v := load(ctrl) & measDataMask & Max
+	v := load(ctrl) & measRaw13Mask
 	modify(ctrl, measStart, 0)
 	return uint16(v), nil
+}
+
+// convert runs one conversion scaled to 12 bits (0..Max); the caller holds mutex.
+func convert(u Unit, channel uint8, atten Attenuation) (uint16, error) {
+	v, err := convertRaw13(u, channel, 1<<uint32(channel), atten)
+	if err != nil {
+		return 0, err
+	}
+	return v >> 1, nil
 }
 
 // codeFor returns the unit's calibrated initial code for atten,

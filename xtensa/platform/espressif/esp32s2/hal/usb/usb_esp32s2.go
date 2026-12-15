@@ -22,9 +22,29 @@ var _ halusb.DeviceController = (*OTG)(nil)
 const (
 	otgBase = 0x6008_0000
 
-	usbWrapOTGConf = 0x3F43_9000
-	usbWrapPHYSel  = 1 << 2  // 0: internal PHY
-	usbWrapPadEn   = 1 << 18 // USB function on GPIO19/20
+	rtcUSBConf                = 0x3F40_810C
+	rtcUSBPadPullOverride     = 1 << 5
+	rtcUSBPadEnableOverride   = 1 << 11
+	rtcUSBTxEnOverride        = 1 << 16
+	rtcUSBResetDisable        = 1 << 17
+	rtcUSBIOMuxResetDisable   = 1 << 18
+	rtcUSBOverridePersistMask = rtcUSBPadPullOverride | rtcUSBPadEnableOverride |
+		rtcUSBTxEnOverride | rtcUSBResetDisable | rtcUSBIOMuxResetDisable
+
+	usbWrapOTGConf         = 0x3F43_9000
+	usbWrapPHYSel          = 1 << 2  // 0: internal PHY
+	usbWrapExchgOverride   = 1 << 5  // software D+/D- swap override
+	usbWrapVrefOverride    = 1 << 11 // software input threshold override
+	usbWrapPadPullOverride = 1 << 12 // software D+/D- pull override
+	usbWrapDpPullUp        = 1 << 13
+	usbWrapDpPullDown      = 1 << 14
+	usbWrapDmPullUp        = 1 << 15
+	usbWrapDmPullDown      = 1 << 16
+	usbWrapPullMask        = usbWrapDpPullUp | usbWrapDpPullDown | usbWrapDmPullUp | usbWrapDmPullDown
+	usbWrapPadEn           = 1 << 18 // USB function on GPIO19/20
+	usbWrapAHBClkForceOn   = 1 << 19
+	usbWrapPHYClkForceOn   = 1 << 20
+	usbWrapClkEn           = 1 << 31
 
 	efuseMAC0 = 0x3F41_A044 // RD_MAC_SPI_SYS_0: MAC bytes 2..5
 	efuseMAC1 = 0x3F41_A048 // RD_MAC_SPI_SYS_1: MAC bytes 0..1 in bits 0..15
@@ -68,11 +88,25 @@ func (c *OTG) Start() error {
 	}
 	c.started = true
 
+	// Clear any RTC USB pad overrides or reset-disable ("USB persist") flags
+	// left behind by the ROM USB-OTG loader.
+	volatile.StoreUint32(reg(rtcUSBConf), volatile.LoadUint32(reg(rtcUSBConf))&^rtcUSBOverridePersistMask)
+
 	esp32s2.PeriphUSB.Reset()
 
-	// Internal PHY on the USB pads.
+	// Full-speed USB pads use maximum pad drive strength (40 mA).
+	pin.GPIO19.SetDriveStrength(pin.Drive40mA)
+	pin.GPIO20.SetDriveStrength(pin.Drive40mA)
+
+	// Force the USB wrapper clocks on, route the internal PHY to GPIO19/20,
+	// and briefly hold both D+ and D- unpulled so the host hub cleanly sees
+	// any prior ROM USB-OTG session detach before we re-enumerate.
 	conf := volatile.LoadUint32(reg(usbWrapOTGConf))
-	volatile.StoreUint32(reg(usbWrapOTGConf), conf&^usbWrapPHYSel|usbWrapPadEn)
+	conf &^= usbWrapPHYSel | usbWrapExchgOverride | usbWrapVrefOverride | usbWrapPullMask
+	conf |= usbWrapPadEn | usbWrapAHBClkForceOn | usbWrapPHYClkForceOn | usbWrapClkEn
+	volatile.StoreUint32(reg(usbWrapOTGConf), conf|usbWrapPadPullOverride)
+	esp32s2.DelayMicros(15_000)
+	volatile.StoreUint32(reg(usbWrapOTGConf), conf&^usbWrapPadPullOverride)
 
 	// Device mode on a B connector with VBUS present: the OTG inputs come
 	// from constants, as ESP-IDF sets them (the board does not route VBUS

@@ -39,6 +39,12 @@ PROVIDE(Cache_Invalidate_ICache_All = 0x40018420);
 PROVIDE(Cache_Set_DCache_Mode = 0x40018074);
 PROVIDE(Cache_Invalidate_DCache_All = 0x4001842c);
 PROVIDE(Cache_Enable_DCache = 0x40018d58);
+PROVIDE(cache_dbus_mmu_set = 0x40018eb0);
+PROVIDE(ets_efuse_get_spiconfig = 0x4000e4a0);
+PROVIDE(SelectSpiQIO = 0x40015b88);
+PROVIDE(esp_rom_spi_set_op_mode = 0x400179e8);
+PROVIDE(esp_rom_spi_cmd_config = 0x40017c58);
+PROVIDE(esp_rom_spi_cmd_start = 0x40017ba8);
 PROVIDE(rom_i2c_readReg_Mask = 0x4000a9c4);
 PROVIDE(rom_i2c_writeReg_Mask = 0x4000aa00);
 
@@ -101,7 +107,23 @@ SECTIONS
         __trap_stack_top = .;
     } > DRAM
 
-    /* The heap fills the rest of SRAM below the boot stack. */
+    /* Internal SRAM reserved for DMA-capable allocators (such as Wi-Fi) when
+       the main heap lives in PSRAM; empty when HEAP is already DRAM. */
+    .internal_heap (NOLOAD) :
+    {
+        . = ALIGN(16);
+        __internal_heap_start = .;
+        . = (ORIGIN(HEAP) == ORIGIN(DRAM))
+            ? .
+            : ((ORIGIN(STACK) == ORIGIN(DRAM))
+                ? (ORIGIN(DRAM) + LENGTH(DRAM) - __total_stack_size)
+                : (ORIGIN(DRAM) + LENGTH(DRAM)));
+        . = ALIGN(16);
+        __internal_heap_end = .;
+    } > DRAM
+
+    /* The heap fills the rest of SRAM below the boot stack or, when
+       HEAP_REGION selects it (the psram tag), the whole of PSRAM. */
     .heap (NOLOAD) :
     {
         . = ALIGN(16);

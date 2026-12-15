@@ -1,9 +1,10 @@
 MEMORY
 {
- DROM (rx)  : ORIGIN = 0x003f000000, LENGTH = 4032K /* Flash, data bus */
- DRAM (rwx) : ORIGIN = 0x003ffb4000, LENGTH = 288K  /* SRAM, data bus */
- IRAM (rwx) : ORIGIN = 0x0040024000, LENGTH = 288K  /* SRAM, instruction bus */
- IROM (rx)  : ORIGIN = 0x0040080000, LENGTH = 7680K /* Flash, instruction bus */
+ DROM  (rx)  : ORIGIN = 0x003f000000, LENGTH = 4032K /* Flash, data bus */
+ PSRAM (rwx) : ORIGIN = 0x003f500000, LENGTH = 2M    /* PSRAM, data bus */
+ DRAM  (rwx) : ORIGIN = 0x003ffb4000, LENGTH = 288K  /* SRAM, data bus */
+ IRAM  (rwx) : ORIGIN = 0x0040024000, LENGTH = 288K  /* SRAM, instruction bus */
+ IROM  (rx)  : ORIGIN = 0x0040080000, LENGTH = 7680K /* Flash, instruction bus */
 #ifdef EXTRA_MEMORY_REGIONS
  EXTRA_MEMORY_REGIONS
 #endif
@@ -37,6 +38,15 @@ SECTIONS
 		. = ALIGN(32);
 		__drom_end = .;
 	} > DROM
+
+	.psram (NOLOAD) : ALIGN(32)
+	{
+		__psram_start = .;
+		KEEP(*(.psram))
+		KEEP(*(.psram.*))
+		. = ALIGN(32);
+		__psram_end = .;
+	} > PSRAM
 
 	.dram (NOLOAD) : ALIGN(32)
 	{

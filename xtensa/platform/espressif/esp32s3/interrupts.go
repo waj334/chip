@@ -105,11 +105,16 @@ func (intmatrix) Disable(i lx.Interrupt) {
 func (intmatrix) SetPriority(lx.Interrupt, uint8) {}
 
 // startDeviceInterrupts disconnects every source the ROM or the bootloader
-// left routed to core 0, except the cross-core interrupts the runtime
-// owns, and enables the device line. Core 0 runs it before startIPI.
+// left routed to core 0, except the cross-core interrupts the runtime owns
+// and sources a package init already enabled, and enables the device line.
+// Core 0 runs it before startIPI.
 func startDeviceInterrupts() {
 	for s := uint32(0); s < numSources; s++ {
 		if s == uint32(IrqFromCpuIntr0) || s == uint32(IrqFromCpuIntr1) {
+			continue
+		}
+		if enabledSources[s/32]&(1<<(s%32)) != 0 {
+			mapSource(s, deviceInterrupt)
 			continue
 		}
 		mapSource(s, unroutedInterrupt)

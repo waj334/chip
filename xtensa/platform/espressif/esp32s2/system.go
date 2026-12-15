@@ -144,15 +144,19 @@ func DelayMicros(us uint32) {
 
 const (
 	rtcOptions0 = 0x3F40_8000
+	rtcUSBConf  = 0x3F40_810C
 	rtcOptions1 = 0x3F40_8128
 
-	swSysRst          = 1 << 31
-	forceDownloadBoot = 1 << 0
+	swSysRst              = 1 << 31
+	forceDownloadBoot     = 1 << 0
+	rtcUSBResetDisable    = 1 << 17
+	rtcIOMuxResetDisable  = 1 << 18
 )
 
 // SystemReset resets the chip (digital system and CPU) through the RTC
 // controller; the bootloader runs again.
 func SystemReset() {
+	volatile.StoreUint32(reg32(rtcUSBConf), volatile.LoadUint32(reg32(rtcUSBConf))&^(rtcUSBResetDisable|rtcIOMuxResetDisable))
 	volatile.StoreUint32(reg32(rtcOptions0), volatile.LoadUint32(reg32(rtcOptions0))|swSysRst)
 	for {
 	}

@@ -83,9 +83,14 @@ func (intmatrix) Disable(i lx.Interrupt) {
 func (intmatrix) SetPriority(lx.Interrupt, uint8) {}
 
 // startDeviceInterrupts disconnects every source the ROM or the bootloader
-// left routed and enables the device line.
+// left routed (preserving sources a package init already enabled) and
+// enables the device line.
 func startDeviceInterrupts() {
 	for s := uint32(0); s < numSources; s++ {
+		if enabledSources[s/32]&(1<<(s%32)) != 0 {
+			mapSource(s, deviceInterrupt)
+			continue
+		}
 		mapSource(s, unroutedInterrupt)
 	}
 	lx.EnableCoreInterrupts(1 << deviceInterrupt)
