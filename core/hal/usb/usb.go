@@ -13,6 +13,16 @@ const (
 	EndpointInterrupt
 )
 
+// Speed is the bus speed a device controller attached at.
+type Speed uint8
+
+const (
+	// FullSpeed is 12 Mbit/s: 64-byte bulk packets, 1 ms frames.
+	FullSpeed Speed = iota
+	// HighSpeed is 480 Mbit/s: 512-byte bulk packets, 125 us microframes.
+	HighSpeed
+)
+
 // SetupPacket represents an 8-byte USB 2.0 control SETUP packet.
 type SetupPacket struct {
 	RequestType uint8
@@ -77,6 +87,10 @@ type DeviceController interface {
 
 	// Stall stalls endpoint ep.
 	Stall(ep uint8)
+
+	// Speed reports the speed negotiated at the last bus reset. A
+	// controller that only supports full speed always returns FullSpeed.
+	Speed() Speed
 
 	// SerialNumber writes an ASCII chip-unique serial string into dst and returns its length.
 	SerialNumber(dst []byte) int

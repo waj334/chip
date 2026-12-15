@@ -4,7 +4,7 @@ generate-csp:
 	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/def/platform.td \
 					-out=$(CURDIR)/arm/cortexm \
 					-I=$(CURDIR)
-	TABLEGEN_CSP=$(TABLEGEN_CSP) sh $(CURDIR)/arm/cortexm/platform/st/stm32h7x7/generate.sh
+	TABLEGEN_CSP=$(TABLEGEN_CSP) sh $(CURDIR)/arm/cortexm/platform/st/stm32h7/generate.sh
 	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/qemu/mps2an500/def/platform.td \
 					-out=$(CURDIR)/arm/cortexm/platform/qemu/mps2an500 \
 					-I=$(CURDIR)
@@ -14,8 +14,14 @@ generate-csp:
 	$(TABLEGEN_CSP) -in=$(CURDIR)/xtensa/platform/qemu/esp32s3sim/def/platform.td \
 					-out=$(CURDIR)/xtensa/platform/qemu/esp32s3sim \
 					-I=$(CURDIR)
+	$(TABLEGEN_CSP) -in=$(CURDIR)/xtensa/platform/qemu/esp32s2sim/def/platform.td \
+					-out=$(CURDIR)/xtensa/platform/qemu/esp32s2sim \
+					-I=$(CURDIR)
 	$(TABLEGEN_CSP) -in=$(CURDIR)/xtensa/platform/espressif/esp32s3/def/platform.td \
 					-out=$(CURDIR)/xtensa/platform/espressif/esp32s3 \
+					-I=$(CURDIR)
+	$(TABLEGEN_CSP) -in=$(CURDIR)/xtensa/platform/espressif/esp32s2/def/platform.td \
+					-out=$(CURDIR)/xtensa/platform/espressif/esp32s2 \
 					-I=$(CURDIR)
 	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/microchip/atsamd21/def/platform.td \
 					-out=$(CURDIR)/arm/cortexm/platform/microchip/atsamd21 \

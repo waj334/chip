@@ -1,4 +1,4 @@
-//go:build stm32h7x7 && stm32h757ai
+//go:build arm && !riscv && !xtensa && stm32h7x7 && stm32h757ai
 
 package stm32h7x7
 

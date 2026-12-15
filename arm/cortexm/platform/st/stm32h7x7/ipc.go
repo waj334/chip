@@ -7,6 +7,9 @@ import (
 	"volatile"
 
 	"pkg.si-go.dev/chip/arm/cortexm"
+
+	// The shared STM32H7 package sets SysTick and NVIC defaults.
+	_ "pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7"
 )
 
 const (
@@ -16,19 +19,19 @@ const (
 	rccGcrOff     uintptr = 0x000
 	rccAhb4EnrOff uintptr = 0x0E0
 
-	rccGcrBootC2Bit    uint32 = 1 << 3
+	rccGcrBootC2Bit     uint32 = 1 << 3
 	rccAhb4EnrHsemenBit uint32 = 1 << 25
 
 	// HSEM register offsets
-	hsemROff     uintptr = 0x000 // R[0..31]: 2-step write lock / write 0 unlock
-	hsemRlrOff   uintptr = 0x080 // RLR[0..31]: 1-step read lock
-	hsemC1IerOff uintptr = 0x100 // Core 1 (CM7) interrupt enable
-	hsemC1IcrOff uintptr = 0x104 // Core 1 (CM7) interrupt clear
-	hsemC1IsrOff uintptr = 0x108 // Core 1 (CM7) interrupt status
+	hsemROff      uintptr = 0x000 // R[0..31]: 2-step write lock / write 0 unlock
+	hsemRlrOff    uintptr = 0x080 // RLR[0..31]: 1-step read lock
+	hsemC1IerOff  uintptr = 0x100 // Core 1 (CM7) interrupt enable
+	hsemC1IcrOff  uintptr = 0x104 // Core 1 (CM7) interrupt clear
+	hsemC1IsrOff  uintptr = 0x108 // Core 1 (CM7) interrupt status
 	hsemC1MisrOff uintptr = 0x10C
-	hsemC2IerOff uintptr = 0x110 // Core 2 (CM4) interrupt enable
-	hsemC2IcrOff uintptr = 0x114 // Core 2 (CM4) interrupt clear
-	hsemC2IsrOff uintptr = 0x118 // Core 2 (CM4) interrupt status
+	hsemC2IerOff  uintptr = 0x110 // Core 2 (CM4) interrupt enable
+	hsemC2IcrOff  uintptr = 0x114 // Core 2 (CM4) interrupt clear
+	hsemC2IsrOff  uintptr = 0x118 // Core 2 (CM4) interrupt status
 	hsemC2MisrOff uintptr = 0x11C
 
 	hsemLockBit uint32 = 1 << 31

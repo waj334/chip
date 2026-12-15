@@ -10,7 +10,7 @@ Architecture runtimes, peripheral register definitions, startup/linker scripts, 
 | [`core/ringbuffer`](core/ringbuffer) | Lock-free / interrupt-safe generic ring buffer for UART, USB, and driver FIFOs |
 | [`arm/cortexm`](arm/cortexm) | Bare-metal ARMv6-M, ARMv7-M/EM, and ARMv8-M runtime (vector tables, PendSV context switching, SysTick, MPU/SCB/NVIC, I-Cache/D-Cache maintenance, FPU, multicore hooks) |
 | [`riscv/rv32`](riscv/rv32) | Bare-metal 32-bit RISC-V (`rv32imc`, `rv32imac`, Hazard3) runtime (trap vector & dedicated trap stack, machine-timer/software-interrupt context switching, SMP & AMP hooks, semihosting) |
-| [`xtensa/lx`](xtensa/lx) | Bare-metal Xtensa LX runtime for ESP32-S3 LX7 cores (exception vectors, register windows, interrupt context switching, single-core and dual-core SMP, semihosting) |
+| [`xtensa/lx`](xtensa/lx) | Bare-metal Xtensa LX runtime for ESP32-S2 and ESP32-S3 LX7 cores (exception vectors, register windows, interrupt context switching, single-core and dual-core SMP, semihosting) |
 
 ## Supported Microcontrollers
 
@@ -19,6 +19,7 @@ Architecture runtimes, peripheral register definitions, startup/linker scripts, 
 | Series | `--cpu` Targets | Core / ISA | Flash / SRAM | Platform Package | HAL Packages |
 | --- | --- | --- | --- | --- | --- |
 | **ESP32-C3** | `esp32c3` | 160 MHz RISC-V (`rv32imc_zicsr_zifencei`) | Up to 8 MB XIP Flash, 400 KB SRAM | [`riscv/platform/espressif/esp32c3`](riscv/platform/espressif/esp32c3) | `adc`, `dma` (GDMA), `i2c`, `pin` (IO MUX & GPIO matrix), `pwm` (LEDC), `rmt`, `rng`, `spi`, `timer`, `uart`, `usbserial`, `watchdog` |
+| **ESP32-S2** | `esp32s2` | Xtensa LX7, single-core, no FPU | External flash/PSRAM, 320 KB SRAM | [`xtensa/platform/espressif/esp32s2`](xtensa/platform/espressif/esp32s2) | `adc`, `dma` (copy DMA), `i2c`, `pin` (IO MUX & GPIO matrix), `pwm` (LEDC), `rmt`, `rng`, `spi`, `timer`, `uart`, `usb` (DWC2 OTG device), `watchdog` |
 | **ESP32-S3** | `esp32s3` | Dual-core Xtensa LX7, single-core & SMP | External flash/PSRAM, 512 KB SRAM | [`xtensa/platform/espressif/esp32s3`](xtensa/platform/espressif/esp32s3) | `adc`, `dma` (GDMA), `i2c`, `pin` (IO MUX & GPIO matrix), `pwm` (LEDC), `rmt`, `rng`, `spi`, `timer`, `uart`, `usbserial`, `watchdog` |
 
 ### Microchip (Atmel SAM)
@@ -57,4 +58,5 @@ Used by `sigoc test`, `sigoc flash`, and CI language-parity suites without physi
 | `mps2an521`, `mps2an521-cpu0`, `mps2an521-cpu1` | ARM MPS2+ AN521 | Dual Cortex-M33 (`fpv5-sp-d16`, SMP & AMP) | 4 MB Flash, 19 MB RAM | [`arm/cortexm/platform/qemu/mps2an521`](arm/cortexm/platform/qemu/mps2an521) |
 | `rv32virt` | QEMU RISC-V `virt` (`-bios none`) | 32-bit RISC-V (`rv32imac`, CLINT + PLIC + semihosting) | 120 MB RAM | [`riscv/platform/qemu/rv32virt`](riscv/platform/qemu/rv32virt) |
 | `esp32s3sim` | Espressif QEMU `sim` | Dual Xtensa LX7, simcall semihosting | 128 MB RAM, 64 KB ROM | [`xtensa/platform/qemu/esp32s3sim`](xtensa/platform/qemu/esp32s3sim) |
+| `esp32s2sim` | Espressif QEMU `sim` (`-cpu esp32s3`) | ESP32-S2 code (Xtensa LX7, soft-float, no S32C1I) on an S3 core, simcall semihosting | 128 MB RAM, 64 KB ROM | [`xtensa/platform/qemu/esp32s2sim`](xtensa/platform/qemu/esp32s2sim) |
 | `esp32s3qemu` | Espressif QEMU `esp32s3` | Whole-chip ESP32-S3, dual-core SMP | Flash boot, internal SRAM, 16 MB emulated PSRAM heap | [`xtensa/platform/espressif/esp32s3`](xtensa/platform/espressif/esp32s3) |

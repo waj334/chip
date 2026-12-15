@@ -1,7 +1,6 @@
 package cortexm
 
 import (
-	"fmt"
 	"nonstandard"
 	"unsafe"
 )
@@ -26,14 +25,14 @@ type basicExceptionFrame struct {
 }
 
 func (e basicExceptionFrame) Dump() {
-	fmt.Printf("R0: %#x\n", e.R0)
-	fmt.Printf("R1: %#x\n", e.R1)
-	fmt.Printf("R2: %#x\n", e.R2)
-	fmt.Printf("R3: %#x\n", e.R3)
-	fmt.Printf("R12: %#x\n", e.R12)
-	fmt.Printf("LR: %#x\n", e.LR)
-	fmt.Printf("PC: %#x\n", e.PC)
-	fmt.Printf("PSR: %#x\n", e.PSR)
+	printHexLine("R0: ", e.R0)
+	printHexLine("R1: ", e.R1)
+	printHexLine("R2: ", e.R2)
+	printHexLine("R3: ", e.R3)
+	printHexLine("R12: ", e.R12)
+	printHexLine("LR: ", e.LR)
+	printHexLine("PC: ", e.PC)
+	printHexLine("PSR: ", e.PSR)
 }
 
 type exceptionFrame struct {

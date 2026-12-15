@@ -1,7 +1,5 @@
 package cortexm
 
-import "fmt"
-
 //go:extern runtime.allowAllocFromInterrupt
 var allowAllocFromInterrupt = false
 
@@ -14,10 +12,11 @@ func currentLastRestorePSP() uintptr
 //go:export hardfault runtime.hardfault
 func hardfault(estack *exceptionFrame) {
 	allowAllocFromInterrupt = false
-	fmt.Printf("core=%d lastExcReturn=%#x\n", CoreID(), currentLastExcReturn())
-	fmt.Printf("lastRestorePSP=%#x\n", currentLastRestorePSP())
-	fmt.Println("---- STACK FRAME ----")
+	print("core=", CoreID(), " ")
+	printHexLine("lastExcReturn=", currentLastExcReturn())
+	printHexLine("lastRestorePSP=", currentLastRestorePSP())
+	print("---- STACK FRAME ----\n")
 	estack.Dump()
-	fmt.Println("---------------------")
+	print("---------------------\n")
 	abort()
 }

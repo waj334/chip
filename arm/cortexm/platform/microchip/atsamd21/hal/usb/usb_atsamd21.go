@@ -294,6 +294,10 @@ func (c *Usb) Stall(ep uint8) {
 	)
 }
 
+// Speed implements usb.DeviceController: the controller only supports
+// full speed.
+func (c *Usb) Speed() halusb.Speed { return halusb.FullSpeed }
+
 func (c *Usb) SerialNumber(dst []byte) int {
 	const hexDigits = "0123456789ABCDEF"
 	words := [4]uint32{

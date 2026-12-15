@@ -8,6 +8,15 @@ ENTRY(ResetHandler)
 
 SECTIONS
 {
+    /*
+     * Loaded sections ahead of the program, outside the TEXT region: for
+     * example a boot stub in internal flash that must run before TEXT can be
+     * fetched (memory-mapped external flash).
+     */
+    #ifdef PRE_PROGRAM_SECTIONS
+        PRE_PROGRAM_SECTIONS
+    #endif
+
     /* Code, read-only data, init arrays. */
     #ifdef TEXT_OFFSET
     .text (ORIGIN(TEXT) + (TEXT_OFFSET)) :
