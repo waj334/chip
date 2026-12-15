@@ -174,7 +174,7 @@ def SRAM_BACKUP : MemoryRange<"SRAM_BACKUP", 0x38800000, KB<4>, true, ReadWrite,
 // the W25Q64 most STM32H750 core boards carry.
 def QSPI8M : FlashMemoryRange<"QSPI", 0x90000000, MB<8>, true, Read, "QUADSPI flash, memory-mapped (8MB)">;
 
-class STM32H7x3Flash<string ChipName, string ProbeRsChip, string ExternalLoader = ""> : FlashConfig<
+class STM32H7x3Flash<string ChipName, string ProbeRsChip> : FlashConfig<
     "",
     "swd",
     4000,
@@ -184,9 +184,7 @@ class STM32H7x3Flash<string ChipName, string ProbeRsChip, string ExternalLoader 
     ProbeRsChip,
     "",
     "target/stm32h7x.cfg",
-    "0483:df11",
-    0, "", "", "",
-    ExternalLoader>;
+    "0483:df11">;
 
 defvar H750Memories = [
     FLASH128K,
@@ -202,34 +200,18 @@ defvar H750Memories = [
 ];
 
 class STM32H7x3Variant<string Name, string ChipName, string ProbeRsChip, list<MemoryRange> Memories,
-    MemoryRange DefaultTextRegion, list<string> Tags = [], string Description = "",
-    string ExternalLoader = "">
+    MemoryRange DefaultTextRegion, list<string> Tags = [], string Description = "">
       : CortexMVariant<Name, Memories, interrupts, KB<4>, !listconcat(tags, Tags), Description,
           DefaultTextRegion, SRAM_AXI, SRAM_AXI, SRAM_AXI,
-          STM32H7x3Flash<ChipName, ProbeRsChip, ExternalLoader>>;
+          STM32H7x3Flash<ChipName, ProbeRsChip>>;
 
-// A variant whose program runs from memory-mapped QSPI flash. The boot vector
-// table and __qspi_boot (qspiboot_*.S) go at the start of internal flash;
-// .flash itself is a NOLOAD placement section, so they get their own loaded
-// output section. The programmer writes the QSPI half with its built-in
-// algorithm for the W25Q64 on the pins qspiboot.S uses.
-class STM32H7x3QSPIVariant<string Name, string ChipName, string ProbeRsChip, list<MemoryRange> Memories,
-    list<string> Tags = [], string Description = "">
-      : STM32H7x3Variant<Name, ChipName, ProbeRsChip, Memories, QSPI8M, Tags, Description,
-          "stm32h750-w25q64"> {
-  let linkerDefines = [
-      "PRE_PROGRAM_SECTIONS .qspi_boot : ALIGN(4) { KEEP(*(.qspi_boot.vectors)) KEEP(*(.qspi_boot.text)) } > FLASH"
-  ];
-}
-
+// A program that outgrows the internal flash runs from QSPI flash without a
+// variant of its own: its target.yaml sets regions.text to QSPI, and a
+// board package supplies the boot stub that enables memory-mapped mode (see
+// pkg.si-go.dev/board/fanke/fk750m1, tag qspi_boot).
 defvar allVariants = [
     STM32H7x3Variant<"STM32H750VB", "STM32H750VB", "STM32H750VBTx", H750Memories, FLASH128K, [],
         "STM32H750VB: program in the 128 KB internal flash">,
-    // Programs that outgrow the internal flash run from QSPI flash. The
-    // "qspi" tag places the vector table and start-up code (which enables
-    // memory-mapped QSPI) in internal flash and everything else in QSPI.
-    STM32H7x3QSPIVariant<"STM32H750VB-QSPI", "STM32H750VB", "STM32H750VBTx", H750Memories, [ "qspi" ],
-        "STM32H750VB: start-up in internal flash, program in memory-mapped QSPI flash">,
 ];
 
 def STM32H7x3 : Series<"STM32H7x3", CortexM7> {

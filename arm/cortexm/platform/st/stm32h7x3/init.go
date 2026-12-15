@@ -1,4 +1,4 @@
-//go:build stm32h750vb || stm32h750vb_qspi
+//go:build stm32h750vb
 
 package stm32h7x3
 
