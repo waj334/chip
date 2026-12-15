@@ -324,11 +324,9 @@ func (q QSpi) AutoPoll(cmd *Command, match, mask uint32, intervalCycles uint16, 
 		runtime.Gosched()
 	}
 
-	if cmd.Direction != DirNone && int(volatile.LoadInt32(&state.index)) != len(cmd.Data) {
-		state.mutex.Unlock()
-		return ErrTransfer
-	}
-
+	// The status bytes stay in the peripheral: auto-poll moves no data
+	// through the FIFO, so there is no byte count to check. A match ends
+	// with SMF, a failure with TEF (lastError).
 	state.mutex.Unlock()
 	return state.lastError
 }

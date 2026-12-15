@@ -44,7 +44,34 @@ func quadspiHandler() {
 	length := len(data)
 	index := int(volatile.LoadInt32(&state.index))
 
-	// FIFO service.
+	// FIFO service. FTF follows the live FIFO level, so read it from the
+	// register on every pass rather than from the sr snapshot.
+	if sr.GetFtf() {
+		dr := (*uint8)(unsafe.Pointer(&quadspi.Quadspi.Dr))
+		switch dir {
+		case 2:
+			// Indirect write: fill the FIFO while it has room.
+			for index < length && quadspi.Quadspi.Sr.GetFtf() {
+				volatile.StoreUint8(dr, data[index])
+				index++
+			}
+			if index >= length {
+				// Everything is queued; only TCF (or TEF) is left.
+				cr.SetFtie(false)
+			}
+		case 1:
+			// Indirect read: drain what has arrived. A read longer than the
+			// FIFO stalls until it is drained.
+			for index < length && quadspi.Quadspi.Sr.GetFlevel() != 0 {
+				data[index] = volatile.LoadUint8(dr)
+				index++
+			}
+		default:
+			cr.SetFtie(false)
+		}
+		volatile.StoreInt32(&state.index, int32(index))
+	}
+
 	if sr.GetTcf() {
 		// For indirect RX, TCF can arrive while the final bytes are still sitting
 		// in the FIFO below/around the FIFO threshold. Drain them before done.
