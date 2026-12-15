@@ -7,7 +7,7 @@ include "arm/cortexm/registers.td"
 include "arm/cortexm/variant.td"
 include "arm/family.td"
 
-include "arm/cortexm/platform/st/stm32h7x7/def/peripherals.td"
+include "arm/cortexm/platform/st/stm32h7/def/peripherals.td"
 
 defvar interrupts = [
   Interrupt<"WWDG2", 0, "Window Watchdog interrupt">,
@@ -154,7 +154,7 @@ defvar interrupts = [
   Interrupt<"WKUP", 149, "WKUP1 to WKUP6 pins">,
 ];
 
-defvar tags = [ "stm32h7x7" ];
+defvar tags = [ "stm32h7", "stm32h7x7" ];
 
 def Flash512K_1 : FlashMemoryRange<"FLASH1", 0x08000000, KB<512>, true, ReadWrite, "Flash memory bank 1">;
 def Flash512K_2 : FlashMemoryRange<"FLASH2", 0x08100000, KB<512>, true, ReadWrite, "Flash memory bank 2">;

@@ -340,6 +340,10 @@ func (c *UsbCtrl) Stall(ep uint8) {
 	volatile.StoreUint32(epBufCtrlReg(ep, false), bufCtrlStall)
 }
 
+// Speed implements usb.DeviceController: the controller only supports
+// full speed.
+func (c *UsbCtrl) Speed() usb.Speed { return usb.FullSpeed }
+
 func (c *UsbCtrl) SerialNumber(dst []byte) int {
 	const idStr = "RP2040-SIGO"
 	n := copy(dst, idStr)

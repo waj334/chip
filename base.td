@@ -212,7 +212,8 @@ class FlashConfig<
     int UF2FamilyID = 0,
     string QEMUMachine = "",
     string QEMUCPU = "",
-    string ESPChip = "">
+    string ESPChip = "",
+    string ExternalLoader = "">
 {
     string defaultProgrammer = DefaultProgrammer;
     string debugInterface = DebugInterface;
@@ -230,6 +231,10 @@ class FlashConfig<
     // Espressif chip for the ESP app image and the esptool programmer
     // (esp32c3, esp32c6, ...).
     string espChip = ESPChip;
+    // Built-in flash algorithm (sigoc's programmer/flm) for external flash
+    // the variant's start-up code assumes, such as QSPI flash a program
+    // runs from.
+    string externalLoader = ExternalLoader;
 }
 
 def UnsetFlashConfig : FlashConfig;

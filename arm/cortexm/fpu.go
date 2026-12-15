@@ -3,8 +3,6 @@
 package cortexm
 
 import (
-	"fmt"
-
 	"pkg.si-go.dev/chip/arm/cortexm/reg/fpu"
 	"pkg.si-go.dev/chip/arm/cortexm/reg/scb"
 )
@@ -17,9 +15,9 @@ type extendedExceptionFrame struct {
 
 func (e extendedExceptionFrame) Dump() {
 	for i := range e.Sn {
-		fmt.Printf("S%d: %e\n", i, e.Sn[i])
+		print("S", i, ": ", e.Sn[i], "\n")
 	}
-	fmt.Printf("FPSCR: %#x\n", e.FPSCR)
+	printHexLine("FPSCR: ", e.FPSCR)
 }
 
 type extendedGoroutineContext struct {

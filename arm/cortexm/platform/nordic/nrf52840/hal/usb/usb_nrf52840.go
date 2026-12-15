@@ -363,6 +363,10 @@ func (u *Usbd) Stall(ep uint8) {
 	usbd.Usbd.Epstall.Store(uint32(ep) | (1 << 8))            // Stall OUT
 }
 
+// Speed implements usb.DeviceController: the controller only supports
+// full speed.
+func (u *Usbd) Speed() coreusb.Speed { return coreusb.FullSpeed }
+
 func (u *Usbd) SerialNumber(dst []byte) int {
 	const hexDigits = "0123456789ABCDEF"
 	id := nrf52840.DeviceID()
