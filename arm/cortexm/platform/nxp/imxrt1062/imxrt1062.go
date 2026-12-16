@@ -116,12 +116,12 @@ func postinit() {
 	setARMClock(CPUFrequencyHz)
 
 	// Ungate core infrastructure clocks (IOMUXC, IOMUXC_GPR, IOMUXC_SNVS, OCOTP, GPIO1..5).
-	ccm.Ccm.Ccgr0.StoreBits(3 << 30)                         // GPIO2
-	ccm.Ccm.Ccgr1.StoreBits((3 << 26) | (3 << 12))           // GPIO1, PIT
-	ccm.Ccm.Ccgr2.StoreBits((3 << 26) | (3 << 12) | (3 << 4)) // GPIO3, OCOTP, IOMUXC_SNVS
+	ccm.Ccm.Ccgr0.StoreBits(3 << 30)                                       // GPIO2
+	ccm.Ccm.Ccgr1.StoreBits((3 << 26) | (3 << 12))                         // GPIO1, PIT
+	ccm.Ccm.Ccgr2.StoreBits((3 << 26) | (3 << 12) | (3 << 4))              // GPIO3, OCOTP, IOMUXC_SNVS
 	ccm.Ccm.Ccgr3.StoreBits((3 << 30) | (3 << 28) | (3 << 18) | (3 << 12)) // IOMUXC_SNVS_GPR, OCRAM, FLEXRAM, GPIO4
-	ccm.Ccm.Ccgr4.StoreBits((3 << 4) | (3 << 2))             // IOMUXC_GPR, IOMUXC
-	ccm.Ccm.Ccgr5.StoreBits((3 << 30) | (3 << 28))           // SNVS_LP, SNVS_HP
+	ccm.Ccm.Ccgr4.StoreBits((3 << 4) | (3 << 2))                           // IOMUXC_GPR, IOMUXC
+	ccm.Ccm.Ccgr5.StoreBits((3 << 30) | (3 << 28))                         // SNVS_LP, SNVS_HP
 
 	// Peripheral clock roots:
 	// - PERCLK (GPT1/GPT2/PIT): 24 MHz osc / 1 = 24 MHz
@@ -567,7 +567,7 @@ func InitPSRAM() uint32 {
 	ccm.Ccm.Ccgr7.StoreBits(3 << 2) // CG1 = FLEXSPI2
 
 	fs := flexspi.Flexspi2
-	fs.Mcr0.StoreBits(1 << 1) // MDIS
+	fs.Mcr0.StoreBits(1 << 1)                                        // MDIS
 	fs.Mcr0.Store((0xFF << 24) | (0xFF << 16) | (1 << 4) | (1 << 1)) // AHBGRANTWAIT=0xFF, IPGRANTWAIT=0xFF, RXCLKSRC=1, MDIS=1
 	fs.Mcr1.Store(0xFFFF_FFFF)
 	fs.Mcr2.Store(0x20 << 24) // RESUMEWAIT=0x20

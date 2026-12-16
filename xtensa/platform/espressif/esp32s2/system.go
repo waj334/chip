@@ -80,18 +80,18 @@ func raiseCPUClock() {
 // 80 MHz whichever clock the CPU runs from (ESP-IDF configures it the same
 // way).
 const (
-	systimerBase      = 0x3F42_3000
-	systimerConf      = systimerBase + 0x00
-	systimerStep      = systimerBase + 0x10
-	systimerUnit0Op   = systimerBase + 0x38
-	systimerUnit0Hi   = systimerBase + 0x3C
-	systimerUnit0Lo   = systimerBase + 0x40
-	systimerClkEn     = 1 << 31
-	systimerUpdate    = 1 << 31
-	systimerValid     = 1 << 30
-	systimerXtalStep  = 2
-	systimerPLLStep   = 1
-	systimerPLLShift  = 10
+	systimerBase     = 0x3F42_3000
+	systimerConf     = systimerBase + 0x00
+	systimerStep     = systimerBase + 0x10
+	systimerUnit0Op  = systimerBase + 0x38
+	systimerUnit0Hi  = systimerBase + 0x3C
+	systimerUnit0Lo  = systimerBase + 0x40
+	systimerClkEn    = 1 << 31
+	systimerUpdate   = 1 << 31
+	systimerValid    = 1 << 30
+	systimerXtalStep = 2
+	systimerPLLStep  = 1
+	systimerPLLShift = 10
 	// SystimerFrequency is the system timer's count rate.
 	SystimerFrequency = 80_000_000
 )
@@ -147,10 +147,10 @@ const (
 	rtcUSBConf  = 0x3F40_810C
 	rtcOptions1 = 0x3F40_8128
 
-	swSysRst              = 1 << 31
-	forceDownloadBoot     = 1 << 0
-	rtcUSBResetDisable    = 1 << 17
-	rtcIOMuxResetDisable  = 1 << 18
+	swSysRst             = 1 << 31
+	forceDownloadBoot    = 1 << 0
+	rtcUSBResetDisable   = 1 << 17
+	rtcIOMuxResetDisable = 1 << 18
 )
 
 // SystemReset resets the chip (digital system and CPU) through the RTC

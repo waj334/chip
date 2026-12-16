@@ -233,7 +233,7 @@ func (s *SPI) Transfer(tx, rx []byte) error {
 	inFlight := 0
 
 	for rxIdx < total {
-		for txIdx < total && inFlight < fifoCap && ((hw.Fsr.Load()&0x1F) < 14) {
+		for txIdx < total && inFlight < fifoCap && ((hw.Fsr.Load() & 0x1F) < 14) {
 			var b byte
 			if txIdx < len(tx) {
 				b = tx[txIdx]

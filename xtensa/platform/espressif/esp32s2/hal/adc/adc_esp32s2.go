@@ -149,16 +149,16 @@ func (a *SARADC) Read(channel int) (uint16, error) {
 const (
 	sensBase = 0x3F40_8800
 
-	regReader1Ctrl = 0x000
-	regMeas1Ctrl1  = 0x008
-	regMeas1Ctrl2  = 0x00C
-	regMeas1Mux    = 0x010
-	regAtten1      = 0x014
-	regReader2Ctrl = 0x024
-	regMeas2Ctrl2  = 0x030
-	regMeas2Mux    = 0x034
-	regAtten2      = 0x038
-	regPowerXpdSar = 0x03C
+	regReader1Ctrl   = 0x000
+	regMeas1Ctrl1    = 0x008
+	regMeas1Ctrl2    = 0x00C
+	regMeas1Mux      = 0x010
+	regAtten1        = 0x014
+	regReader2Ctrl   = 0x024
+	regMeas2Ctrl2    = 0x030
+	regMeas2Mux      = 0x034
+	regAtten2        = 0x038
+	regPowerXpdSar   = 0x03C
 	readerClkDivMask = 0xFF
 	readerClkDiv1    = 1
 	readerDataInv1   = 1 << 28
@@ -167,17 +167,17 @@ const (
 	meas1AmpPD       = 3 << 24 // FORCE_XPD_AMP: powered down
 	measRaw13Mask    = 0x1FFF  // ESP32-S2 RTC SAR ADC outputs 13-bit raw codes
 	measDone         = 1 << 16
-	measStart      = 1 << 17
-	measStartForce = 1 << 18
-	measEnPadShift = 19
-	measEnPadMask  = 0xFFF << measEnPadShift
-	measEnPadForce = 1 << 31
-	mux1DigForce   = 1 << 31
-	mux2RTCForce   = 1 << 31
-	xpdSarMask     = 3 << 29
-	xpdSarPowerUp  = 3 << 29
-	sarClkEn       = 1 << 31 // SAR_POWER_XPD_SAR SARCLK_EN
-	meas1ClkGateEn = 1 << 23 // SAR_MEAS1_CTRL1 RTC_SARADC_CLKGATE_EN
+	measStart        = 1 << 17
+	measStartForce   = 1 << 18
+	measEnPadShift   = 19
+	measEnPadMask    = 0xFFF << measEnPadShift
+	measEnPadForce   = 1 << 31
+	mux1DigForce     = 1 << 31
+	mux2RTCForce     = 1 << 31
+	xpdSarMask       = 3 << 29
+	xpdSarPowerUp    = 3 << 29
+	sarClkEn         = 1 << 31 // SAR_POWER_XPD_SAR SARCLK_EN
+	meas1ClkGateEn   = 1 << 23 // SAR_MEAS1_CTRL1 RTC_SARADC_CLKGATE_EN
 
 	// APB_SARADC's arbiter grants ADC2 to the RTC controller.
 	arbCtrl         = 0x3F44_0038

@@ -106,11 +106,11 @@ type dTD struct {
 // controllerDMA holds 2048-byte-aligned queue heads, 32-byte-aligned transfer
 // descriptors, and DMA buffers in uncached DTCM.
 type controllerDMA struct {
-	qh    [numQH]dQH                  // 16 * 64 = 1024 B (2048-B aligned)
-	rxTD  [numEndpoints]dTD           // 8 * 32  = 256 B  (32-B aligned)
-	txTD  [numEndpoints]dTD           // 8 * 32  = 256 B
-	zlpTD [numEndpoints]dTD           // 8 * 32  = 256 B  (chained ZLP descriptors)
-	pad   [256]byte                   // pads total struct size to a multiple of 2048 B
+	qh    [numQH]dQH        // 16 * 64 = 1024 B (2048-B aligned)
+	rxTD  [numEndpoints]dTD // 8 * 32  = 256 B  (32-B aligned)
+	txTD  [numEndpoints]dTD // 8 * 32  = 256 B
+	zlpTD [numEndpoints]dTD // 8 * 32  = 256 B  (chained ZLP descriptors)
+	pad   [256]byte         // pads total struct size to a multiple of 2048 B
 	rxBuf [numEndpoints][maxEPBufSize]byte
 	txBuf [numEndpoints][maxEPBufSize]byte
 }

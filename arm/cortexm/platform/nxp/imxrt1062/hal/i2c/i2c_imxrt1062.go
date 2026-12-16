@@ -58,16 +58,16 @@ const (
 	mcrRTF uint32 = 1 << 8
 	mcrRRF uint32 = 1 << 9
 
-	msrTDF uint32 = 1 << 0
-	msrRDF uint32 = 1 << 1
-	msrEPF uint32 = 1 << 8
-	msrSDF uint32 = 1 << 9
-	msrNDF uint32 = 1 << 10
-	msrALF uint32 = 1 << 11
-	msrFEF uint32 = 1 << 12
+	msrTDF  uint32 = 1 << 0
+	msrRDF  uint32 = 1 << 1
+	msrEPF  uint32 = 1 << 8
+	msrSDF  uint32 = 1 << 9
+	msrNDF  uint32 = 1 << 10
+	msrALF  uint32 = 1 << 11
+	msrFEF  uint32 = 1 << 12
 	msrPLTF uint32 = 1 << 13
-	msrMBF uint32 = 1 << 24
-	msrBBF uint32 = 1 << 25
+	msrMBF  uint32 = 1 << 24
+	msrBBF  uint32 = 1 << 25
 
 	// MTDR command codes (bits 10:8).
 	cmdTxData uint32 = 0 << 8

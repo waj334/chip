@@ -57,13 +57,13 @@ func (d *Device) initLocked() {
 	hw.Scmisc.Store((1 << 16) | 32) // RTY_CT=1, LRUN_MAX=32
 	hw.Frqmin.Store(1600)
 	hw.Frqmax().Store(30000)
-	hw.Scml().Store((122 << 16) | 317)  // MONO_RNG=122, MONO_MAX=317
-	hw.Scr1l().Store((80 << 16) | 107)  // RUN1_RNG=80,  RUN1_MAX=107
-	hw.Scr2l().Store((55 << 16) | 62)   // RUN2_RNG=55,  RUN2_MAX=62
-	hw.Scr3l().Store((39 << 16) | 39)   // RUN3_RNG=39,  RUN3_MAX=39
-	hw.Scr4l().Store((26 << 16) | 26)   // RUN4_RNG=26,  RUN4_MAX=26
-	hw.Scr5l().Store((18 << 16) | 18)   // RUN5_RNG=18,  RUN5_MAX=18
-	hw.Scr6pl().Store((17 << 16) | 17)  // RUN6P_RNG=17, RUN6P_MAX=17
+	hw.Scml().Store((122 << 16) | 317) // MONO_RNG=122, MONO_MAX=317
+	hw.Scr1l().Store((80 << 16) | 107) // RUN1_RNG=80,  RUN1_MAX=107
+	hw.Scr2l().Store((55 << 16) | 62)  // RUN2_RNG=55,  RUN2_MAX=62
+	hw.Scr3l().Store((39 << 16) | 39)  // RUN3_RNG=39,  RUN3_MAX=39
+	hw.Scr4l().Store((26 << 16) | 26)  // RUN4_RNG=26,  RUN4_MAX=26
+	hw.Scr5l().Store((18 << 16) | 18)  // RUN5_RNG=18,  RUN5_MAX=18
+	hw.Scr6pl().Store((17 << 16) | 17) // RUN6P_RNG=17, RUN6P_MAX=17
 	hw.Pkrmax.Store(1600)
 	hw.Pkrrng.Store(570)
 

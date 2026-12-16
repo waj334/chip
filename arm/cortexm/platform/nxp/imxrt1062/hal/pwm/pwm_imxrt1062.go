@@ -46,16 +46,16 @@ type PinConfig struct {
 // Submodule represents one 16-bit FlexPWM submodule (module 0..3, sub 0..3).
 // It implements core/hal/pwm.Group.
 type Submodule struct {
-	mod       uint8
-	sub       uint8
+	mod        uint8
+	sub        uint8
 	configured bool
-	align     corepwm.Alignment
+	align      corepwm.Alignment
 	prescShift uint8
-	modulo    uint16 // full-scale ticks (100% duty)
-	freqHz    uint32
-	duty      [3]uint16
-	polarity  [3]corepwm.Polarity
-	enabled   [3]bool
+	modulo     uint16 // full-scale ticks (100% duty)
+	freqHz     uint32
+	duty       [3]uint16
+	polarity   [3]corepwm.Polarity
+	enabled    [3]bool
 }
 
 // Channel drives one output (A, B, or X) of a FlexPWM Submodule.
@@ -83,21 +83,21 @@ var (
 
 // Submodule register byte offsets within one 0x60-byte submodule stride (verified in pwm1.td).
 const (
-	smStride      = 0x60
-	smOffINIT     = 0x02
-	smOffCTRL2    = 0x04
-	smOffCTRL     = 0x06
-	smOffVAL0     = 0x0A
-	smOffVAL1     = 0x0E
-	smOffVAL2     = 0x12
-	smOffVAL3     = 0x16
-	smOffVAL4     = 0x1A
-	smOffVAL5     = 0x1E
-	smOffOCTRL    = 0x22
-	smOffDISMAP0  = 0x2C
-	smOffDISMAP1  = 0x2E
-	smOffDTCNT0   = 0x30
-	smOffDTCNT1   = 0x32
+	smStride     = 0x60
+	smOffINIT    = 0x02
+	smOffCTRL2   = 0x04
+	smOffCTRL    = 0x06
+	smOffVAL0    = 0x0A
+	smOffVAL1    = 0x0E
+	smOffVAL2    = 0x12
+	smOffVAL3    = 0x16
+	smOffVAL4    = 0x1A
+	smOffVAL5    = 0x1E
+	smOffOCTRL   = 0x22
+	smOffDISMAP0 = 0x2C
+	smOffDISMAP1 = 0x2E
+	smOffDTCNT0  = 0x30
+	smOffDTCNT1  = 0x32
 )
 
 func smReg16(mod, sub uint8, off uintptr) *uint16 {

@@ -52,15 +52,15 @@ const (
 	psramCmdFastReadQuad uint32 = 0xEB
 	psramFastReadDummy   uint32 = 6
 
-	psramCS1Mask        uint8  = 1 << 1
-	psramWPDefaultGPIO  uint8  = 28
-	romSpiQioMode       uint32 = 0
-	romSpiSlowRdMode    uint32 = 5
-	mmuAccessSPIRAM     uint32  = 1 << 16
-	mmuPageKB           uint32  = 64
-	mmuPageBytes        uintptr = 64 << 10
-	extmemDcacheCtrl1   uintptr = 0x6180_0004
-	dcacheBusMaskAll    uint32  = 0x7
+	psramCS1Mask       uint8   = 1 << 1
+	psramWPDefaultGPIO uint8   = 28
+	romSpiQioMode      uint32  = 0
+	romSpiSlowRdMode   uint32  = 5
+	mmuAccessSPIRAM    uint32  = 1 << 16
+	mmuPageKB          uint32  = 64
+	mmuPageBytes       uintptr = 64 << 10
+	extmemDcacheCtrl1  uintptr = 0x6180_0004
+	dcacheBusMaskAll   uint32  = 0x7
 )
 
 // romSpiCmd matches the mask ROM's esp_rom_spiflash_common_cmd_t layout.

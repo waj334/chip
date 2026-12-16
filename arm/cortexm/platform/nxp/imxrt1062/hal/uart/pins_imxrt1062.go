@@ -7,12 +7,12 @@ package uart
 import "pkg.si-go.dev/chip/arm/cortexm/platform/nxp/imxrt1062/hal/pin"
 
 type pinMux struct {
-	p         pin.Pin
-	inst      uint8
-	isTX      bool
-	alt       uint8
-	daisyOff  uint16
-	daisyVal  uint8
+	p        pin.Pin
+	inst     uint8
+	isTX     bool
+	alt      uint8
+	daisyOff uint16
+	daisyVal uint8
 }
 
 var lpuartPinMuxes = [...]pinMux{
