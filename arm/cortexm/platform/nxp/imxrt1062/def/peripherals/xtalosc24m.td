@@ -1,0 +1,463 @@
+#ifndef _PERIPHERALS_XTALOSC24M_TD
+#define _PERIPHERALS_XTALOSC24M_TD
+
+include "base.td"
+
+def XTALOSC24MPeripheral : PeripheralType<"XTALOSC24M", "XTALOSC24M"> {
+  let accessWidth = 32;
+  let registers = [
+    Register<"MISC0", 0x150, 32, [
+      Field<"REFTOP_PWD", 0, 1, ReadWrite, "Control bit to power-down the analog bandgap reference circuitry">,
+      Field<"REFTOP_SELFBIASOFF", 3, 1, ReadWrite, "Control bit to disable the self-bias circuit in the analog bandgap", [
+        Enum<"REFTOP_SELFBIASOFF_0", 0, "Uses coarse bias currents for startup">,
+        Enum<"REFTOP_SELFBIASOFF_1", 1, "Uses bandgap-based bias currents for best performance.">,
+      ]>,
+      Field<"REFTOP_VBGADJ", 4, 3, ReadWrite, "Not related to oscillator.", [
+        Enum<"REFTOP_VBGADJ_0", 0, "Nominal VBG">,
+        Enum<"REFTOP_VBGADJ_1", 1, "VBG+0.78%">,
+        Enum<"REFTOP_VBGADJ_2", 2, "VBG+1.56%">,
+        Enum<"REFTOP_VBGADJ_3", 3, "VBG+2.34%">,
+        Enum<"REFTOP_VBGADJ_4", 4, "VBG-0.78%">,
+        Enum<"REFTOP_VBGADJ_5", 5, "VBG-1.56%">,
+        Enum<"REFTOP_VBGADJ_6", 6, "VBG-2.34%">,
+        Enum<"REFTOP_VBGADJ_7", 7, "VBG-3.12%">,
+      ]>,
+      Field<"REFTOP_VBGUP", 7, 1, ReadWrite, "Status bit that signals the analog bandgap voltage is up and stable">,
+      Field<"STOP_MODE_CONFIG", 10, 2, ReadWrite, "Configure the analog behavior in stop mode.Not related to oscillator.", [
+        Enum<"STOP_MODE_CONFIG_0", 0, "All analog except rtc powered down on stop mode assertion. XtalOsc=on, RCOsc=off;">,
+        Enum<"STOP_MODE_CONFIG_1", 1, "Certain analog functions such as certain regulators left up. XtalOsc=on, RCOsc=off;">,
+        Enum<"STOP_MODE_CONFIG_2", 2, "XtalOsc=off, RCOsc=on, Old BG=on, New BG=off.">,
+        Enum<"STOP_MODE_CONFIG_3", 3, "XtalOsc=off, RCOsc=on, Old BG=off, New BG=on.">,
+      ]>,
+      Field<"DISCON_HIGH_SNVS", 12, 1, ReadWrite, "This bit controls a switch from VDD_HIGH_IN to VDD_SNVS_IN.", [
+        Enum<"DISCON_HIGH_SNVS_0", 0, "Turn on the switch">,
+        Enum<"DISCON_HIGH_SNVS_1", 1, "Turn off the switch">,
+      ]>,
+      Field<"OSC_I", 13, 2, ReadWrite, "This field determines the bias current in the 24MHz oscillator", [
+        Enum<"NOMINAL", 0, "Nominal">,
+        Enum<"MINUS_12_5_PERCENT", 1, "Decrease current by 12.5%">,
+        Enum<"MINUS_25_PERCENT", 2, "Decrease current by 25.0%">,
+        Enum<"MINUS_37_5_PERCENT", 3, "Decrease current by 37.5%">,
+      ]>,
+      Field<"OSC_XTALOK", 15, 1, Read, "Status bit that signals that the output of the 24-MHz crystal oscillator is stable">,
+      Field<"OSC_XTALOK_EN", 16, 1, ReadWrite, "This bit enables the detector that signals when the 24MHz crystal oscillator is stable.">,
+      Field<"CLKGATE_CTRL", 25, 1, ReadWrite, "This bit allows disabling the clock gate (always ungated) for the xtal 24MHz clock that clocks the digital logic in the analog block", [
+        Enum<"ALLOW_AUTO_GATE", 0, "Allow the logic to automatically gate the clock when the XTAL is powered down.">,
+        Enum<"NO_AUTO_GATE", 1, "Prevent the logic from ever gating off the clock.">,
+      ]>,
+      Field<"CLKGATE_DELAY", 26, 3, ReadWrite, "This field specifies the delay between powering up the XTAL 24MHz clock and releasing the clock to the digital logic inside the analog block", [
+        Enum<"CLKGATE_DELAY_0", 0, "0.5ms">,
+        Enum<"CLKGATE_DELAY_1", 1, "1.0ms">,
+        Enum<"CLKGATE_DELAY_2", 2, "2.0ms">,
+        Enum<"CLKGATE_DELAY_3", 3, "3.0ms">,
+        Enum<"CLKGATE_DELAY_4", 4, "4.0ms">,
+        Enum<"CLKGATE_DELAY_5", 5, "5.0ms">,
+        Enum<"CLKGATE_DELAY_6", 6, "6.0ms">,
+        Enum<"CLKGATE_DELAY_7", 7, "7.0ms">,
+      ]>,
+      Field<"RTC_XTAL_SOURCE", 29, 1, Read, "This field indicates which chip source is being used for the rtc clock.", [
+        Enum<"RTC_XTAL_SOURCE_0", 0, "Internal ring oscillator">,
+        Enum<"RTC_XTAL_SOURCE_1", 1, "RTC_XTAL">,
+      ]>,
+      Field<"XTAL_24M_PWD", 30, 1, ReadWrite, "This field powers down the 24M crystal oscillator if set true.">,
+      Field<"VID_PLL_PREDIV", 31, 1, ReadWrite, "Predivider for the source clock of the PLL's. Not related to oscillator.", [
+        Enum<"VID_PLL_PREDIV_0", 0, "Divide by 1">,
+        Enum<"VID_PLL_PREDIV_1", 1, "Divide by 2">,
+      ]>,
+    ], "Miscellaneous Register 0">,
+    Register<"MISC0_SET", 0x154, 32, [
+      Field<"REFTOP_PWD", 0, 1, ReadWrite, "Control bit to power-down the analog bandgap reference circuitry">,
+      Field<"REFTOP_SELFBIASOFF", 3, 1, ReadWrite, "Control bit to disable the self-bias circuit in the analog bandgap", [
+        Enum<"REFTOP_SELFBIASOFF_0", 0, "Uses coarse bias currents for startup">,
+        Enum<"REFTOP_SELFBIASOFF_1", 1, "Uses bandgap-based bias currents for best performance.">,
+      ]>,
+      Field<"REFTOP_VBGADJ", 4, 3, ReadWrite, "Not related to oscillator.", [
+        Enum<"REFTOP_VBGADJ_0", 0, "Nominal VBG">,
+        Enum<"REFTOP_VBGADJ_1", 1, "VBG+0.78%">,
+        Enum<"REFTOP_VBGADJ_2", 2, "VBG+1.56%">,
+        Enum<"REFTOP_VBGADJ_3", 3, "VBG+2.34%">,
+        Enum<"REFTOP_VBGADJ_4", 4, "VBG-0.78%">,
+        Enum<"REFTOP_VBGADJ_5", 5, "VBG-1.56%">,
+        Enum<"REFTOP_VBGADJ_6", 6, "VBG-2.34%">,
+        Enum<"REFTOP_VBGADJ_7", 7, "VBG-3.12%">,
+      ]>,
+      Field<"REFTOP_VBGUP", 7, 1, ReadWrite, "Status bit that signals the analog bandgap voltage is up and stable">,
+      Field<"STOP_MODE_CONFIG", 10, 2, ReadWrite, "Configure the analog behavior in stop mode.Not related to oscillator.", [
+        Enum<"STOP_MODE_CONFIG_0", 0, "All analog except rtc powered down on stop mode assertion. XtalOsc=on, RCOsc=off;">,
+        Enum<"STOP_MODE_CONFIG_1", 1, "Certain analog functions such as certain regulators left up. XtalOsc=on, RCOsc=off;">,
+        Enum<"STOP_MODE_CONFIG_2", 2, "XtalOsc=off, RCOsc=on, Old BG=on, New BG=off.">,
+        Enum<"STOP_MODE_CONFIG_3", 3, "XtalOsc=off, RCOsc=on, Old BG=off, New BG=on.">,
+      ]>,
+      Field<"DISCON_HIGH_SNVS", 12, 1, ReadWrite, "This bit controls a switch from VDD_HIGH_IN to VDD_SNVS_IN.", [
+        Enum<"DISCON_HIGH_SNVS_0", 0, "Turn on the switch">,
+        Enum<"DISCON_HIGH_SNVS_1", 1, "Turn off the switch">,
+      ]>,
+      Field<"OSC_I", 13, 2, ReadWrite, "This field determines the bias current in the 24MHz oscillator", [
+        Enum<"NOMINAL", 0, "Nominal">,
+        Enum<"MINUS_12_5_PERCENT", 1, "Decrease current by 12.5%">,
+        Enum<"MINUS_25_PERCENT", 2, "Decrease current by 25.0%">,
+        Enum<"MINUS_37_5_PERCENT", 3, "Decrease current by 37.5%">,
+      ]>,
+      Field<"OSC_XTALOK", 15, 1, Read, "Status bit that signals that the output of the 24-MHz crystal oscillator is stable">,
+      Field<"OSC_XTALOK_EN", 16, 1, ReadWrite, "This bit enables the detector that signals when the 24MHz crystal oscillator is stable.">,
+      Field<"CLKGATE_CTRL", 25, 1, ReadWrite, "This bit allows disabling the clock gate (always ungated) for the xtal 24MHz clock that clocks the digital logic in the analog block", [
+        Enum<"ALLOW_AUTO_GATE", 0, "Allow the logic to automatically gate the clock when the XTAL is powered down.">,
+        Enum<"NO_AUTO_GATE", 1, "Prevent the logic from ever gating off the clock.">,
+      ]>,
+      Field<"CLKGATE_DELAY", 26, 3, ReadWrite, "This field specifies the delay between powering up the XTAL 24MHz clock and releasing the clock to the digital logic inside the analog block", [
+        Enum<"CLKGATE_DELAY_0", 0, "0.5ms">,
+        Enum<"CLKGATE_DELAY_1", 1, "1.0ms">,
+        Enum<"CLKGATE_DELAY_2", 2, "2.0ms">,
+        Enum<"CLKGATE_DELAY_3", 3, "3.0ms">,
+        Enum<"CLKGATE_DELAY_4", 4, "4.0ms">,
+        Enum<"CLKGATE_DELAY_5", 5, "5.0ms">,
+        Enum<"CLKGATE_DELAY_6", 6, "6.0ms">,
+        Enum<"CLKGATE_DELAY_7", 7, "7.0ms">,
+      ]>,
+      Field<"RTC_XTAL_SOURCE", 29, 1, Read, "This field indicates which chip source is being used for the rtc clock.", [
+        Enum<"RTC_XTAL_SOURCE_0", 0, "Internal ring oscillator">,
+        Enum<"RTC_XTAL_SOURCE_1", 1, "RTC_XTAL">,
+      ]>,
+      Field<"XTAL_24M_PWD", 30, 1, ReadWrite, "This field powers down the 24M crystal oscillator if set true.">,
+      Field<"VID_PLL_PREDIV", 31, 1, ReadWrite, "Predivider for the source clock of the PLL's. Not related to oscillator.", [
+        Enum<"VID_PLL_PREDIV_0", 0, "Divide by 1">,
+        Enum<"VID_PLL_PREDIV_1", 1, "Divide by 2">,
+      ]>,
+    ], "Miscellaneous Register 0">,
+    Register<"MISC0_CLR", 0x158, 32, [
+      Field<"REFTOP_PWD", 0, 1, ReadWrite, "Control bit to power-down the analog bandgap reference circuitry">,
+      Field<"REFTOP_SELFBIASOFF", 3, 1, ReadWrite, "Control bit to disable the self-bias circuit in the analog bandgap", [
+        Enum<"REFTOP_SELFBIASOFF_0", 0, "Uses coarse bias currents for startup">,
+        Enum<"REFTOP_SELFBIASOFF_1", 1, "Uses bandgap-based bias currents for best performance.">,
+      ]>,
+      Field<"REFTOP_VBGADJ", 4, 3, ReadWrite, "Not related to oscillator.", [
+        Enum<"REFTOP_VBGADJ_0", 0, "Nominal VBG">,
+        Enum<"REFTOP_VBGADJ_1", 1, "VBG+0.78%">,
+        Enum<"REFTOP_VBGADJ_2", 2, "VBG+1.56%">,
+        Enum<"REFTOP_VBGADJ_3", 3, "VBG+2.34%">,
+        Enum<"REFTOP_VBGADJ_4", 4, "VBG-0.78%">,
+        Enum<"REFTOP_VBGADJ_5", 5, "VBG-1.56%">,
+        Enum<"REFTOP_VBGADJ_6", 6, "VBG-2.34%">,
+        Enum<"REFTOP_VBGADJ_7", 7, "VBG-3.12%">,
+      ]>,
+      Field<"REFTOP_VBGUP", 7, 1, ReadWrite, "Status bit that signals the analog bandgap voltage is up and stable">,
+      Field<"STOP_MODE_CONFIG", 10, 2, ReadWrite, "Configure the analog behavior in stop mode.Not related to oscillator.", [
+        Enum<"STOP_MODE_CONFIG_0", 0, "All analog except rtc powered down on stop mode assertion. XtalOsc=on, RCOsc=off;">,
+        Enum<"STOP_MODE_CONFIG_1", 1, "Certain analog functions such as certain regulators left up. XtalOsc=on, RCOsc=off;">,
+        Enum<"STOP_MODE_CONFIG_2", 2, "XtalOsc=off, RCOsc=on, Old BG=on, New BG=off.">,
+        Enum<"STOP_MODE_CONFIG_3", 3, "XtalOsc=off, RCOsc=on, Old BG=off, New BG=on.">,
+      ]>,
+      Field<"DISCON_HIGH_SNVS", 12, 1, ReadWrite, "This bit controls a switch from VDD_HIGH_IN to VDD_SNVS_IN.", [
+        Enum<"DISCON_HIGH_SNVS_0", 0, "Turn on the switch">,
+        Enum<"DISCON_HIGH_SNVS_1", 1, "Turn off the switch">,
+      ]>,
+      Field<"OSC_I", 13, 2, ReadWrite, "This field determines the bias current in the 24MHz oscillator", [
+        Enum<"NOMINAL", 0, "Nominal">,
+        Enum<"MINUS_12_5_PERCENT", 1, "Decrease current by 12.5%">,
+        Enum<"MINUS_25_PERCENT", 2, "Decrease current by 25.0%">,
+        Enum<"MINUS_37_5_PERCENT", 3, "Decrease current by 37.5%">,
+      ]>,
+      Field<"OSC_XTALOK", 15, 1, Read, "Status bit that signals that the output of the 24-MHz crystal oscillator is stable">,
+      Field<"OSC_XTALOK_EN", 16, 1, ReadWrite, "This bit enables the detector that signals when the 24MHz crystal oscillator is stable.">,
+      Field<"CLKGATE_CTRL", 25, 1, ReadWrite, "This bit allows disabling the clock gate (always ungated) for the xtal 24MHz clock that clocks the digital logic in the analog block", [
+        Enum<"ALLOW_AUTO_GATE", 0, "Allow the logic to automatically gate the clock when the XTAL is powered down.">,
+        Enum<"NO_AUTO_GATE", 1, "Prevent the logic from ever gating off the clock.">,
+      ]>,
+      Field<"CLKGATE_DELAY", 26, 3, ReadWrite, "This field specifies the delay between powering up the XTAL 24MHz clock and releasing the clock to the digital logic inside the analog block", [
+        Enum<"CLKGATE_DELAY_0", 0, "0.5ms">,
+        Enum<"CLKGATE_DELAY_1", 1, "1.0ms">,
+        Enum<"CLKGATE_DELAY_2", 2, "2.0ms">,
+        Enum<"CLKGATE_DELAY_3", 3, "3.0ms">,
+        Enum<"CLKGATE_DELAY_4", 4, "4.0ms">,
+        Enum<"CLKGATE_DELAY_5", 5, "5.0ms">,
+        Enum<"CLKGATE_DELAY_6", 6, "6.0ms">,
+        Enum<"CLKGATE_DELAY_7", 7, "7.0ms">,
+      ]>,
+      Field<"RTC_XTAL_SOURCE", 29, 1, Read, "This field indicates which chip source is being used for the rtc clock.", [
+        Enum<"RTC_XTAL_SOURCE_0", 0, "Internal ring oscillator">,
+        Enum<"RTC_XTAL_SOURCE_1", 1, "RTC_XTAL">,
+      ]>,
+      Field<"XTAL_24M_PWD", 30, 1, ReadWrite, "This field powers down the 24M crystal oscillator if set true.">,
+      Field<"VID_PLL_PREDIV", 31, 1, ReadWrite, "Predivider for the source clock of the PLL's. Not related to oscillator.", [
+        Enum<"VID_PLL_PREDIV_0", 0, "Divide by 1">,
+        Enum<"VID_PLL_PREDIV_1", 1, "Divide by 2">,
+      ]>,
+    ], "Miscellaneous Register 0">,
+    Register<"MISC0_TOG", 0x15c, 32, [
+      Field<"REFTOP_PWD", 0, 1, ReadWrite, "Control bit to power-down the analog bandgap reference circuitry">,
+      Field<"REFTOP_SELFBIASOFF", 3, 1, ReadWrite, "Control bit to disable the self-bias circuit in the analog bandgap", [
+        Enum<"REFTOP_SELFBIASOFF_0", 0, "Uses coarse bias currents for startup">,
+        Enum<"REFTOP_SELFBIASOFF_1", 1, "Uses bandgap-based bias currents for best performance.">,
+      ]>,
+      Field<"REFTOP_VBGADJ", 4, 3, ReadWrite, "Not related to oscillator.", [
+        Enum<"REFTOP_VBGADJ_0", 0, "Nominal VBG">,
+        Enum<"REFTOP_VBGADJ_1", 1, "VBG+0.78%">,
+        Enum<"REFTOP_VBGADJ_2", 2, "VBG+1.56%">,
+        Enum<"REFTOP_VBGADJ_3", 3, "VBG+2.34%">,
+        Enum<"REFTOP_VBGADJ_4", 4, "VBG-0.78%">,
+        Enum<"REFTOP_VBGADJ_5", 5, "VBG-1.56%">,
+        Enum<"REFTOP_VBGADJ_6", 6, "VBG-2.34%">,
+        Enum<"REFTOP_VBGADJ_7", 7, "VBG-3.12%">,
+      ]>,
+      Field<"REFTOP_VBGUP", 7, 1, ReadWrite, "Status bit that signals the analog bandgap voltage is up and stable">,
+      Field<"STOP_MODE_CONFIG", 10, 2, ReadWrite, "Configure the analog behavior in stop mode.Not related to oscillator.", [
+        Enum<"STOP_MODE_CONFIG_0", 0, "All analog except rtc powered down on stop mode assertion. XtalOsc=on, RCOsc=off;">,
+        Enum<"STOP_MODE_CONFIG_1", 1, "Certain analog functions such as certain regulators left up. XtalOsc=on, RCOsc=off;">,
+        Enum<"STOP_MODE_CONFIG_2", 2, "XtalOsc=off, RCOsc=on, Old BG=on, New BG=off.">,
+        Enum<"STOP_MODE_CONFIG_3", 3, "XtalOsc=off, RCOsc=on, Old BG=off, New BG=on.">,
+      ]>,
+      Field<"DISCON_HIGH_SNVS", 12, 1, ReadWrite, "This bit controls a switch from VDD_HIGH_IN to VDD_SNVS_IN.", [
+        Enum<"DISCON_HIGH_SNVS_0", 0, "Turn on the switch">,
+        Enum<"DISCON_HIGH_SNVS_1", 1, "Turn off the switch">,
+      ]>,
+      Field<"OSC_I", 13, 2, ReadWrite, "This field determines the bias current in the 24MHz oscillator", [
+        Enum<"NOMINAL", 0, "Nominal">,
+        Enum<"MINUS_12_5_PERCENT", 1, "Decrease current by 12.5%">,
+        Enum<"MINUS_25_PERCENT", 2, "Decrease current by 25.0%">,
+        Enum<"MINUS_37_5_PERCENT", 3, "Decrease current by 37.5%">,
+      ]>,
+      Field<"OSC_XTALOK", 15, 1, Read, "Status bit that signals that the output of the 24-MHz crystal oscillator is stable">,
+      Field<"OSC_XTALOK_EN", 16, 1, ReadWrite, "This bit enables the detector that signals when the 24MHz crystal oscillator is stable.">,
+      Field<"CLKGATE_CTRL", 25, 1, ReadWrite, "This bit allows disabling the clock gate (always ungated) for the xtal 24MHz clock that clocks the digital logic in the analog block", [
+        Enum<"ALLOW_AUTO_GATE", 0, "Allow the logic to automatically gate the clock when the XTAL is powered down.">,
+        Enum<"NO_AUTO_GATE", 1, "Prevent the logic from ever gating off the clock.">,
+      ]>,
+      Field<"CLKGATE_DELAY", 26, 3, ReadWrite, "This field specifies the delay between powering up the XTAL 24MHz clock and releasing the clock to the digital logic inside the analog block", [
+        Enum<"CLKGATE_DELAY_0", 0, "0.5ms">,
+        Enum<"CLKGATE_DELAY_1", 1, "1.0ms">,
+        Enum<"CLKGATE_DELAY_2", 2, "2.0ms">,
+        Enum<"CLKGATE_DELAY_3", 3, "3.0ms">,
+        Enum<"CLKGATE_DELAY_4", 4, "4.0ms">,
+        Enum<"CLKGATE_DELAY_5", 5, "5.0ms">,
+        Enum<"CLKGATE_DELAY_6", 6, "6.0ms">,
+        Enum<"CLKGATE_DELAY_7", 7, "7.0ms">,
+      ]>,
+      Field<"RTC_XTAL_SOURCE", 29, 1, Read, "This field indicates which chip source is being used for the rtc clock.", [
+        Enum<"RTC_XTAL_SOURCE_0", 0, "Internal ring oscillator">,
+        Enum<"RTC_XTAL_SOURCE_1", 1, "RTC_XTAL">,
+      ]>,
+      Field<"XTAL_24M_PWD", 30, 1, ReadWrite, "This field powers down the 24M crystal oscillator if set true.">,
+      Field<"VID_PLL_PREDIV", 31, 1, ReadWrite, "Predivider for the source clock of the PLL's. Not related to oscillator.", [
+        Enum<"VID_PLL_PREDIV_0", 0, "Divide by 1">,
+        Enum<"VID_PLL_PREDIV_1", 1, "Divide by 2">,
+      ]>,
+    ], "Miscellaneous Register 0">,
+    Register<"LOWPWR_CTRL", 0x270, 32, [
+      Field<"RC_OSC_EN", 0, 1, ReadWrite, "RC Osc. enable control.", [
+        Enum<"RC_OSC_EN_0", 0, "Use XTAL OSC to source the 24MHz clock">,
+        Enum<"RC_OSC_EN_1", 1, "Use RC OSC">,
+      ]>,
+      Field<"OSC_SEL", 4, 1, ReadWrite, "Select the source for the 24MHz clock.", [
+        Enum<"OSC_SEL_0", 0, "XTAL OSC">,
+        Enum<"OSC_SEL_1", 1, "RC OSC">,
+      ]>,
+      Field<"LPBG_SEL", 5, 1, ReadWrite, "Bandgap select. Not related to oscillator.", [
+        Enum<"LPBG_SEL_0", 0, "Normal power bandgap">,
+        Enum<"LPBG_SEL_1", 1, "Low power bandgap">,
+      ]>,
+      Field<"LPBG_TEST", 6, 1, ReadWrite, "Low power bandgap test bit. Not related to oscillator.">,
+      Field<"REFTOP_IBIAS_OFF", 7, 1, ReadWrite, "Low power reftop ibias disable. Not related to oscillator.">,
+      Field<"L1_PWRGATE", 8, 1, ReadWrite, "L1 power gate control. Used as software override. Not related to oscillator.">,
+      Field<"L2_PWRGATE", 9, 1, ReadWrite, "L2 power gate control. Used as software override. Not related to oscillator.">,
+      Field<"CPU_PWRGATE", 10, 1, ReadWrite, "CPU power gate control. Used as software override. Test purpose only Not related to oscillator.">,
+      Field<"DISPLAY_PWRGATE", 11, 1, ReadWrite, "Display logic power gate control. Used as software override. Not related to oscillator.">,
+      Field<"RCOSC_CG_OVERRIDE", 13, 1, ReadWrite, "For debug purposes only">,
+      Field<"XTALOSC_PWRUP_DELAY", 14, 2, ReadWrite, "Specifies the time delay between when the 24MHz xtal is powered up until it is stable and ready to use", [
+        Enum<"XTALOSC_PWRUP_DELAY_0", 0, "0.25ms">,
+        Enum<"XTALOSC_PWRUP_DELAY_1", 1, "0.5ms">,
+        Enum<"XTALOSC_PWRUP_DELAY_2", 2, "1ms">,
+        Enum<"XTALOSC_PWRUP_DELAY_3", 3, "2ms">,
+      ]>,
+      Field<"XTALOSC_PWRUP_STAT", 16, 1, Read, "Status of the 24MHz xtal oscillator.", [
+        Enum<"XTALOSC_PWRUP_STAT_0", 0, "Not stable">,
+        Enum<"XTALOSC_PWRUP_STAT_1", 1, "Stable and ready to use">,
+      ]>,
+      Field<"MIX_PWRGATE", 17, 1, ReadWrite, "Display power gate control. Used as software mask. Set to zero to force ungated.">,
+      Field<"GPU_PWRGATE", 18, 1, ReadWrite, "GPU power gate control. Used as software mask. Set to zero to force ungated.">,
+    ], "XTAL OSC (LP) Control Register">,
+    Register<"LOWPWR_CTRL_SET", 0x274, 32, [
+      Field<"RC_OSC_EN", 0, 1, ReadWrite, "RC Osc. enable control.", [
+        Enum<"RC_OSC_EN_0", 0, "Use XTAL OSC to source the 24MHz clock">,
+        Enum<"RC_OSC_EN_1", 1, "Use RC OSC">,
+      ]>,
+      Field<"OSC_SEL", 4, 1, ReadWrite, "Select the source for the 24MHz clock.", [
+        Enum<"OSC_SEL_0", 0, "XTAL OSC">,
+        Enum<"OSC_SEL_1", 1, "RC OSC">,
+      ]>,
+      Field<"LPBG_SEL", 5, 1, ReadWrite, "Bandgap select. Not related to oscillator.", [
+        Enum<"LPBG_SEL_0", 0, "Normal power bandgap">,
+        Enum<"LPBG_SEL_1", 1, "Low power bandgap">,
+      ]>,
+      Field<"LPBG_TEST", 6, 1, ReadWrite, "Low power bandgap test bit. Not related to oscillator.">,
+      Field<"REFTOP_IBIAS_OFF", 7, 1, ReadWrite, "Low power reftop ibias disable. Not related to oscillator.">,
+      Field<"L1_PWRGATE", 8, 1, ReadWrite, "L1 power gate control. Used as software override. Not related to oscillator.">,
+      Field<"L2_PWRGATE", 9, 1, ReadWrite, "L2 power gate control. Used as software override. Not related to oscillator.">,
+      Field<"CPU_PWRGATE", 10, 1, ReadWrite, "CPU power gate control. Used as software override. Test purpose only Not related to oscillator.">,
+      Field<"DISPLAY_PWRGATE", 11, 1, ReadWrite, "Display logic power gate control. Used as software override. Not related to oscillator.">,
+      Field<"RCOSC_CG_OVERRIDE", 13, 1, ReadWrite, "For debug purposes only">,
+      Field<"XTALOSC_PWRUP_DELAY", 14, 2, ReadWrite, "Specifies the time delay between when the 24MHz xtal is powered up until it is stable and ready to use", [
+        Enum<"XTALOSC_PWRUP_DELAY_0", 0, "0.25ms">,
+        Enum<"XTALOSC_PWRUP_DELAY_1", 1, "0.5ms">,
+        Enum<"XTALOSC_PWRUP_DELAY_2", 2, "1ms">,
+        Enum<"XTALOSC_PWRUP_DELAY_3", 3, "2ms">,
+      ]>,
+      Field<"XTALOSC_PWRUP_STAT", 16, 1, Read, "Status of the 24MHz xtal oscillator.", [
+        Enum<"XTALOSC_PWRUP_STAT_0", 0, "Not stable">,
+        Enum<"XTALOSC_PWRUP_STAT_1", 1, "Stable and ready to use">,
+      ]>,
+      Field<"MIX_PWRGATE", 17, 1, ReadWrite, "Display power gate control. Used as software mask. Set to zero to force ungated.">,
+      Field<"GPU_PWRGATE", 18, 1, ReadWrite, "GPU power gate control. Used as software mask. Set to zero to force ungated.">,
+    ], "XTAL OSC (LP) Control Register">,
+    Register<"LOWPWR_CTRL_CLR", 0x278, 32, [
+      Field<"RC_OSC_EN", 0, 1, ReadWrite, "RC Osc. enable control.", [
+        Enum<"RC_OSC_EN_0", 0, "Use XTAL OSC to source the 24MHz clock">,
+        Enum<"RC_OSC_EN_1", 1, "Use RC OSC">,
+      ]>,
+      Field<"OSC_SEL", 4, 1, ReadWrite, "Select the source for the 24MHz clock.", [
+        Enum<"OSC_SEL_0", 0, "XTAL OSC">,
+        Enum<"OSC_SEL_1", 1, "RC OSC">,
+      ]>,
+      Field<"LPBG_SEL", 5, 1, ReadWrite, "Bandgap select. Not related to oscillator.", [
+        Enum<"LPBG_SEL_0", 0, "Normal power bandgap">,
+        Enum<"LPBG_SEL_1", 1, "Low power bandgap">,
+      ]>,
+      Field<"LPBG_TEST", 6, 1, ReadWrite, "Low power bandgap test bit. Not related to oscillator.">,
+      Field<"REFTOP_IBIAS_OFF", 7, 1, ReadWrite, "Low power reftop ibias disable. Not related to oscillator.">,
+      Field<"L1_PWRGATE", 8, 1, ReadWrite, "L1 power gate control. Used as software override. Not related to oscillator.">,
+      Field<"L2_PWRGATE", 9, 1, ReadWrite, "L2 power gate control. Used as software override. Not related to oscillator.">,
+      Field<"CPU_PWRGATE", 10, 1, ReadWrite, "CPU power gate control. Used as software override. Test purpose only Not related to oscillator.">,
+      Field<"DISPLAY_PWRGATE", 11, 1, ReadWrite, "Display logic power gate control. Used as software override. Not related to oscillator.">,
+      Field<"RCOSC_CG_OVERRIDE", 13, 1, ReadWrite, "For debug purposes only">,
+      Field<"XTALOSC_PWRUP_DELAY", 14, 2, ReadWrite, "Specifies the time delay between when the 24MHz xtal is powered up until it is stable and ready to use", [
+        Enum<"XTALOSC_PWRUP_DELAY_0", 0, "0.25ms">,
+        Enum<"XTALOSC_PWRUP_DELAY_1", 1, "0.5ms">,
+        Enum<"XTALOSC_PWRUP_DELAY_2", 2, "1ms">,
+        Enum<"XTALOSC_PWRUP_DELAY_3", 3, "2ms">,
+      ]>,
+      Field<"XTALOSC_PWRUP_STAT", 16, 1, Read, "Status of the 24MHz xtal oscillator.", [
+        Enum<"XTALOSC_PWRUP_STAT_0", 0, "Not stable">,
+        Enum<"XTALOSC_PWRUP_STAT_1", 1, "Stable and ready to use">,
+      ]>,
+      Field<"MIX_PWRGATE", 17, 1, ReadWrite, "Display power gate control. Used as software mask. Set to zero to force ungated.">,
+      Field<"GPU_PWRGATE", 18, 1, ReadWrite, "GPU power gate control. Used as software mask. Set to zero to force ungated.">,
+    ], "XTAL OSC (LP) Control Register">,
+    Register<"LOWPWR_CTRL_TOG", 0x27c, 32, [
+      Field<"RC_OSC_EN", 0, 1, ReadWrite, "RC Osc. enable control.", [
+        Enum<"RC_OSC_EN_0", 0, "Use XTAL OSC to source the 24MHz clock">,
+        Enum<"RC_OSC_EN_1", 1, "Use RC OSC">,
+      ]>,
+      Field<"OSC_SEL", 4, 1, ReadWrite, "Select the source for the 24MHz clock.", [
+        Enum<"OSC_SEL_0", 0, "XTAL OSC">,
+        Enum<"OSC_SEL_1", 1, "RC OSC">,
+      ]>,
+      Field<"LPBG_SEL", 5, 1, ReadWrite, "Bandgap select. Not related to oscillator.", [
+        Enum<"LPBG_SEL_0", 0, "Normal power bandgap">,
+        Enum<"LPBG_SEL_1", 1, "Low power bandgap">,
+      ]>,
+      Field<"LPBG_TEST", 6, 1, ReadWrite, "Low power bandgap test bit. Not related to oscillator.">,
+      Field<"REFTOP_IBIAS_OFF", 7, 1, ReadWrite, "Low power reftop ibias disable. Not related to oscillator.">,
+      Field<"L1_PWRGATE", 8, 1, ReadWrite, "L1 power gate control. Used as software override. Not related to oscillator.">,
+      Field<"L2_PWRGATE", 9, 1, ReadWrite, "L2 power gate control. Used as software override. Not related to oscillator.">,
+      Field<"CPU_PWRGATE", 10, 1, ReadWrite, "CPU power gate control. Used as software override. Test purpose only Not related to oscillator.">,
+      Field<"DISPLAY_PWRGATE", 11, 1, ReadWrite, "Display logic power gate control. Used as software override. Not related to oscillator.">,
+      Field<"RCOSC_CG_OVERRIDE", 13, 1, ReadWrite, "For debug purposes only">,
+      Field<"XTALOSC_PWRUP_DELAY", 14, 2, ReadWrite, "Specifies the time delay between when the 24MHz xtal is powered up until it is stable and ready to use", [
+        Enum<"XTALOSC_PWRUP_DELAY_0", 0, "0.25ms">,
+        Enum<"XTALOSC_PWRUP_DELAY_1", 1, "0.5ms">,
+        Enum<"XTALOSC_PWRUP_DELAY_2", 2, "1ms">,
+        Enum<"XTALOSC_PWRUP_DELAY_3", 3, "2ms">,
+      ]>,
+      Field<"XTALOSC_PWRUP_STAT", 16, 1, Read, "Status of the 24MHz xtal oscillator.", [
+        Enum<"XTALOSC_PWRUP_STAT_0", 0, "Not stable">,
+        Enum<"XTALOSC_PWRUP_STAT_1", 1, "Stable and ready to use">,
+      ]>,
+      Field<"MIX_PWRGATE", 17, 1, ReadWrite, "Display power gate control. Used as software mask. Set to zero to force ungated.">,
+      Field<"GPU_PWRGATE", 18, 1, ReadWrite, "GPU power gate control. Used as software mask. Set to zero to force ungated.">,
+    ], "XTAL OSC (LP) Control Register">,
+    Register<"OSC_CONFIG0", 0x2a0, 32, [
+      Field<"START", 0, 1, ReadWrite, "Start/stop bit for the RC tuning calculation logic. If stopped the tuning logic is reset.">,
+      Field<"ENABLE", 1, 1, ReadWrite, "Enables the tuning logic to calculate new RC tuning values">,
+      Field<"BYPASS", 2, 1, ReadWrite, "Bypasses any calculated RC tuning value and uses the programmed register value.">,
+      Field<"INVERT", 3, 1, ReadWrite, "Invert the stepping of the calculated RC tuning value.">,
+      Field<"RC_OSC_PROG", 4, 8, ReadWrite, "RC osc. tuning values.">,
+      Field<"HYST_PLUS", 12, 4, ReadWrite, "Positive hysteresis value">,
+      Field<"HYST_MINUS", 16, 4, ReadWrite, "Negative hysteresis value">,
+      Field<"RC_OSC_PROG_CUR", 24, 8, ReadWrite, "The current tuning value in use.">,
+    ], "XTAL OSC Configuration 0 Register">,
+    Register<"OSC_CONFIG0_SET", 0x2a4, 32, [
+      Field<"START", 0, 1, ReadWrite, "Start/stop bit for the RC tuning calculation logic. If stopped the tuning logic is reset.">,
+      Field<"ENABLE", 1, 1, ReadWrite, "Enables the tuning logic to calculate new RC tuning values">,
+      Field<"BYPASS", 2, 1, ReadWrite, "Bypasses any calculated RC tuning value and uses the programmed register value.">,
+      Field<"INVERT", 3, 1, ReadWrite, "Invert the stepping of the calculated RC tuning value.">,
+      Field<"RC_OSC_PROG", 4, 8, ReadWrite, "RC osc. tuning values.">,
+      Field<"HYST_PLUS", 12, 4, ReadWrite, "Positive hysteresis value">,
+      Field<"HYST_MINUS", 16, 4, ReadWrite, "Negative hysteresis value">,
+      Field<"RC_OSC_PROG_CUR", 24, 8, ReadWrite, "The current tuning value in use.">,
+    ], "XTAL OSC Configuration 0 Register">,
+    Register<"OSC_CONFIG0_CLR", 0x2a8, 32, [
+      Field<"START", 0, 1, ReadWrite, "Start/stop bit for the RC tuning calculation logic. If stopped the tuning logic is reset.">,
+      Field<"ENABLE", 1, 1, ReadWrite, "Enables the tuning logic to calculate new RC tuning values">,
+      Field<"BYPASS", 2, 1, ReadWrite, "Bypasses any calculated RC tuning value and uses the programmed register value.">,
+      Field<"INVERT", 3, 1, ReadWrite, "Invert the stepping of the calculated RC tuning value.">,
+      Field<"RC_OSC_PROG", 4, 8, ReadWrite, "RC osc. tuning values.">,
+      Field<"HYST_PLUS", 12, 4, ReadWrite, "Positive hysteresis value">,
+      Field<"HYST_MINUS", 16, 4, ReadWrite, "Negative hysteresis value">,
+      Field<"RC_OSC_PROG_CUR", 24, 8, ReadWrite, "The current tuning value in use.">,
+    ], "XTAL OSC Configuration 0 Register">,
+    Register<"OSC_CONFIG0_TOG", 0x2ac, 32, [
+      Field<"START", 0, 1, ReadWrite, "Start/stop bit for the RC tuning calculation logic. If stopped the tuning logic is reset.">,
+      Field<"ENABLE", 1, 1, ReadWrite, "Enables the tuning logic to calculate new RC tuning values">,
+      Field<"BYPASS", 2, 1, ReadWrite, "Bypasses any calculated RC tuning value and uses the programmed register value.">,
+      Field<"INVERT", 3, 1, ReadWrite, "Invert the stepping of the calculated RC tuning value.">,
+      Field<"RC_OSC_PROG", 4, 8, ReadWrite, "RC osc. tuning values.">,
+      Field<"HYST_PLUS", 12, 4, ReadWrite, "Positive hysteresis value">,
+      Field<"HYST_MINUS", 16, 4, ReadWrite, "Negative hysteresis value">,
+      Field<"RC_OSC_PROG_CUR", 24, 8, ReadWrite, "The current tuning value in use.">,
+    ], "XTAL OSC Configuration 0 Register">,
+    Register<"OSC_CONFIG1", 0x2b0, 32, [
+      Field<"COUNT_RC_TRG", 0, 12, ReadWrite, "The target count used to tune the RC OSC frequency">,
+      Field<"COUNT_RC_CUR", 20, 12, ReadWrite, "The current tuning value in use.">,
+    ], "XTAL OSC Configuration 1 Register">,
+    Register<"OSC_CONFIG1_SET", 0x2b4, 32, [
+      Field<"COUNT_RC_TRG", 0, 12, ReadWrite, "The target count used to tune the RC OSC frequency">,
+      Field<"COUNT_RC_CUR", 20, 12, ReadWrite, "The current tuning value in use.">,
+    ], "XTAL OSC Configuration 1 Register">,
+    Register<"OSC_CONFIG1_CLR", 0x2b8, 32, [
+      Field<"COUNT_RC_TRG", 0, 12, ReadWrite, "The target count used to tune the RC OSC frequency">,
+      Field<"COUNT_RC_CUR", 20, 12, ReadWrite, "The current tuning value in use.">,
+    ], "XTAL OSC Configuration 1 Register">,
+    Register<"OSC_CONFIG1_TOG", 0x2bc, 32, [
+      Field<"COUNT_RC_TRG", 0, 12, ReadWrite, "The target count used to tune the RC OSC frequency">,
+      Field<"COUNT_RC_CUR", 20, 12, ReadWrite, "The current tuning value in use.">,
+    ], "XTAL OSC Configuration 1 Register">,
+    Register<"OSC_CONFIG2", 0x2c0, 32, [
+      Field<"COUNT_1M_TRG", 0, 12, ReadWrite, "The target count used to tune the 1MHz clock frequency">,
+      Field<"ENABLE_1M", 16, 1, ReadWrite, "Enable the 1MHz clock output. 0 - disabled; 1 - enabled.">,
+      Field<"MUX_1M", 17, 1, ReadWrite, "Mux the corrected or uncorrected 1MHz clock to the output">,
+      Field<"CLK_1M_ERR_FL", 31, 1, ReadWrite, "Flag indicates that the count_1m count wasn't reached within 1 32kHz period">,
+    ], "XTAL OSC Configuration 2 Register">,
+    Register<"OSC_CONFIG2_SET", 0x2c4, 32, [
+      Field<"COUNT_1M_TRG", 0, 12, ReadWrite, "The target count used to tune the 1MHz clock frequency">,
+      Field<"ENABLE_1M", 16, 1, ReadWrite, "Enable the 1MHz clock output. 0 - disabled; 1 - enabled.">,
+      Field<"MUX_1M", 17, 1, ReadWrite, "Mux the corrected or uncorrected 1MHz clock to the output">,
+      Field<"CLK_1M_ERR_FL", 31, 1, ReadWrite, "Flag indicates that the count_1m count wasn't reached within 1 32kHz period">,
+    ], "XTAL OSC Configuration 2 Register">,
+    Register<"OSC_CONFIG2_CLR", 0x2c8, 32, [
+      Field<"COUNT_1M_TRG", 0, 12, ReadWrite, "The target count used to tune the 1MHz clock frequency">,
+      Field<"ENABLE_1M", 16, 1, ReadWrite, "Enable the 1MHz clock output. 0 - disabled; 1 - enabled.">,
+      Field<"MUX_1M", 17, 1, ReadWrite, "Mux the corrected or uncorrected 1MHz clock to the output">,
+      Field<"CLK_1M_ERR_FL", 31, 1, ReadWrite, "Flag indicates that the count_1m count wasn't reached within 1 32kHz period">,
+    ], "XTAL OSC Configuration 2 Register">,
+    Register<"OSC_CONFIG2_TOG", 0x2cc, 32, [
+      Field<"COUNT_1M_TRG", 0, 12, ReadWrite, "The target count used to tune the 1MHz clock frequency">,
+      Field<"ENABLE_1M", 16, 1, ReadWrite, "Enable the 1MHz clock output. 0 - disabled; 1 - enabled.">,
+      Field<"MUX_1M", 17, 1, ReadWrite, "Mux the corrected or uncorrected 1MHz clock to the output">,
+      Field<"CLK_1M_ERR_FL", 31, 1, ReadWrite, "Flag indicates that the count_1m count wasn't reached within 1 32kHz period">,
+    ], "XTAL OSC Configuration 2 Register">,
+  ];
+}
+
+class XTALOSC24MInstance<string Name, int Base> : PeripheralInstance<Name, Base, XTALOSC24MPeripheral>;
+def XTALOSC24M : XTALOSC24MInstance<"XTALOSC24M", 0x400d8000>;
+
+#endif // _PERIPHERALS_XTALOSC24M_TD

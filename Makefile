@@ -35,6 +35,9 @@ generate-csp:
 	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/nordic/nrf52840/def/platform.td \
 					-out=$(CURDIR)/arm/cortexm/platform/nordic/nrf52840 \
 					-I=$(CURDIR)
+	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/nxp/imxrt1062/def/platform.td \
+					-out=$(CURDIR)/arm/cortexm/platform/nxp/imxrt1062 \
+					-I=$(CURDIR)
 	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/platform/raspberrypi/rp2040/def/platform.td \
 					-out=$(CURDIR)/arm/cortexm/platform/raspberrypi/rp2040 \
 					-I=$(CURDIR)

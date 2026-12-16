@@ -35,6 +35,12 @@ Architecture runtimes, peripheral register definitions, startup/linker scripts, 
 | --- | --- | --- | --- | --- | --- |
 | **nRF52840** | `nrf52840` | 64 MHz ARM Cortex-M4F (`armv7em`, `fpv4-sp-d16`) | 1 MB Flash (+ XIP QSPI), 256 KB SRAM | [`arm/cortexm/platform/nordic/nrf52840`](arm/cortexm/platform/nordic/nrf52840) | `adc` (SAADC), `crypto` (ECB/CMAC/CCM/AAR), `i2c` (TWIM), `nfct` (13.56 MHz NFC-A), `pdm` (digital mic), `pin` (GPIO + GPIOTE), `ppi`, `pwm`, `qspi`, `radio` (2.4 GHz multi-protocol), `rng` (TRNG), `rtc`, `spi` (32 MHz SPIM), `temp`, `timer`, `uart` (UARTE), `usb` (USBD), `watchdog` |
 
+### NXP Semiconductors
+
+| Series | `--cpu` Targets | Core / ISA | Flash / SRAM | Platform Package | HAL Packages |
+| --- | --- | --- | --- | --- | --- |
+| **i.MX RT1062** | `imxrt1062` | 600 MHz ARM Cortex-M7 (`armv7em`, `fpv5-d16`) | External FlexSPI1 XIP QSPI Flash, 512 KB FlexRAM (128 KB ITCM + 384 KB DTCM) + 512 KB OCRAM2 + optional FlexSPI2 QSPI PSRAM (`-tags psram`) | [`arm/cortexm/platform/nxp/imxrt1062`](arm/cortexm/platform/nxp/imxrt1062) | `adc`, `i2c` (LPI2C), `pin` (IOMUXC + fast GPIO6–9), `pwm` (FlexPWM), `rng` (TRNG), `spi` (LPSPI), `timer` (GPT + PIT), `uart` (LPUART), `usb` (ChipIdea High-Speed 480 Mbit/s OTG device) |
+
 ### Raspberry Pi
 
 | Series | `--cpu` Targets | Core / ISA | Flash / SRAM | Platform Package | HAL Packages |
