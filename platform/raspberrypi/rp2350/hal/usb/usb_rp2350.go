@@ -65,11 +65,12 @@ const (
 )
 
 type epTransferState struct {
-	maxPacket uint16
-	pidIn     uint8
-	pidOut    uint8
+	inMaxPacket  uint16
+	outMaxPacket uint16
+	pidIn        uint8
+	pidOut       uint8
 
-	txStaging [256]byte
+	txStaging [512]byte
 	txTotal   uint16
 	txOffset  uint16
 	txActive  bool
@@ -154,7 +155,7 @@ func (c *UsbCtrl) Start() error {
 	c.pendingAddr = 0
 	c.hasPendingAddr = false
 	for i := range c.eps {
-		c.eps[i] = epTransferState{maxPacket: epMaxPkt}
+		c.eps[i] = epTransferState{inMaxPacket: epMaxPkt, outMaxPacket: epMaxPkt}
 	}
 
 	// Route USB controller to internal PHY with softconnect and VBUS detect override.
@@ -195,38 +196,52 @@ func (c *UsbCtrl) ConfigureEndpoint(ep uint8, epType usb.EndpointType, inEnabled
 		maxPacketSize = epMaxPkt
 	}
 	st := &c.eps[ep]
-	st.maxPacket = maxPacketSize
-	st.pidIn = 0
-	st.pidOut = 0
-	st.txActive = false
-	st.txNeedZLP = false
-	st.ep0DeferredArmOut = false
-
-	volatile.StoreUint32(epBufCtrlReg(ep, true), 0)
-	volatile.StoreUint32(epBufCtrlReg(ep, false), 0)
 
 	if ep == 0 {
+		st.inMaxPacket = maxPacketSize
+		st.outMaxPacket = maxPacketSize
+		st.pidIn = 0
+		st.pidOut = 0
+		st.txActive = false
+		st.txNeedZLP = false
+		st.ep0DeferredArmOut = false
+		volatile.StoreUint32(epBufCtrlReg(0, true), 0)
+		volatile.StoreUint32(epBufCtrlReg(0, false), 0)
 		return
 	}
 
 	if epType == usb.EndpointDisabled {
-		volatile.StoreUint32(epCtrlReg(ep, true), 0)
-		volatile.StoreUint32(epCtrlReg(ep, false), 0)
+		if inEnabled || (!inEnabled && !outEnabled) {
+			st.txActive = false
+			st.txNeedZLP = false
+			volatile.StoreUint32(epBufCtrlReg(ep, true), 0)
+			volatile.StoreUint32(epCtrlReg(ep, true), 0)
+		}
+		if outEnabled || (!inEnabled && !outEnabled) {
+			volatile.StoreUint32(epBufCtrlReg(ep, false), 0)
+			volatile.StoreUint32(epCtrlReg(ep, false), 0)
+		}
 		return
 	}
 
+	// Preserve any already-configured opposite direction when independent
+	// composite functions allocate IN and OUT on the same endpoint number.
 	hwType := uint32(epType-1) & 0x3
 	if inEnabled {
+		st.inMaxPacket = maxPacketSize
+		st.pidIn = 0
+		st.txActive = false
+		st.txNeedZLP = false
+		volatile.StoreUint32(epBufCtrlReg(ep, true), 0)
 		inOff := uint32(epDPRAMOffset(ep, true))
 		volatile.StoreUint32(epCtrlReg(ep, true), epCtrlEnable|epCtrlIntPerBuff|(hwType<<epCtrlTypeShift)|inOff)
-	} else {
-		volatile.StoreUint32(epCtrlReg(ep, true), 0)
 	}
 	if outEnabled {
+		st.outMaxPacket = maxPacketSize
+		st.pidOut = 0
+		volatile.StoreUint32(epBufCtrlReg(ep, false), 0)
 		outOff := uint32(epDPRAMOffset(ep, false))
 		volatile.StoreUint32(epCtrlReg(ep, false), epCtrlEnable|epCtrlIntPerBuff|(hwType<<epCtrlTypeShift)|outOff)
-	} else {
-		volatile.StoreUint32(epCtrlReg(ep, false), 0)
 	}
 }
 
@@ -242,13 +257,17 @@ func (c *UsbCtrl) armOutNow(ep uint8) {
 	if ep >= maxEndpoints {
 		return
 	}
+	reg := epBufCtrlReg(ep, false)
+	if ep != 0 && (volatile.LoadUint32(reg)&bufCtrlAvailable) != 0 {
+		return
+	}
 	st := &c.eps[ep]
-	val := uint32(st.maxPacket) & bufCtrlLenMask
+	val := uint32(st.outMaxPacket) & bufCtrlLenMask
 	if st.pidOut != 0 {
 		val |= bufCtrlData1Pid
 	}
 	st.pidOut ^= 1
-	writeBufCtrlAvailable(epBufCtrlReg(ep, false), val)
+	writeBufCtrlAvailable(reg, val)
 }
 
 func (c *UsbCtrl) ArmOut(ep uint8) {
@@ -267,8 +286,8 @@ func (c *UsbCtrl) sendNextChunk(ep uint8) {
 	st := &c.eps[ep]
 	rem := st.txTotal - st.txOffset
 	pktLen := rem
-	if pktLen > st.maxPacket {
-		pktLen = st.maxPacket
+	if pktLen > st.inMaxPacket {
+		pktLen = st.inMaxPacket
 	}
 
 	bufOff := uintptr(epDPRAMOffset(ep, true))
@@ -277,7 +296,7 @@ func (c *UsbCtrl) sendNextChunk(ep uint8) {
 		copy(dst[:pktLen], st.txStaging[st.txOffset:st.txOffset+pktLen])
 	}
 	st.txOffset += pktLen
-	if pktLen < st.maxPacket {
+	if pktLen < st.inMaxPacket {
 		st.txNeedZLP = false
 	}
 
@@ -306,7 +325,7 @@ func (c *UsbCtrl) Send(ep uint8, data []byte, zlpIfExactMultiple bool) {
 	st.txTotal = uint16(n)
 	st.txOffset = 0
 	st.txActive = true
-	st.txNeedZLP = zlpIfExactMultiple && n > 0 && (uint16(n)%st.maxPacket == 0)
+	st.txNeedZLP = zlpIfExactMultiple && n > 0 && (uint16(n)%st.inMaxPacket == 0)
 	c.sendNextChunk(ep)
 }
 
@@ -421,6 +440,14 @@ func usbctrlIrqHandler() {
 		volatile.StoreUint32(usbReg(regAddrEndp), 0)
 		c.pendingAddr = 0
 		c.hasPendingAddr = false
+		for ep := uint8(1); ep < maxEndpoints; ep++ {
+			volatile.StoreUint32(epBufCtrlReg(ep, true), 0)
+			volatile.StoreUint32(epBufCtrlReg(ep, false), 0)
+			volatile.StoreUint32(epCtrlReg(ep, true), 0)
+			volatile.StoreUint32(epCtrlReg(ep, false), 0)
+			c.eps[ep].txActive = false
+			c.eps[ep].txNeedZLP = false
+		}
 		if c.cb.OnBusReset != nil {
 			c.cb.OnBusReset(c.cb.Context)
 		}
