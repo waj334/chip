@@ -1,3 +1,5 @@
+//go:build rp2040
+
 // Package halfduplex runs a half-duplex (3-wire) SPI bus on an RP2040 PIO
 // state machine: one GPIO carries data in both directions, beside a clock
 // and an active-low chip select. Each transaction writes a 32-bit header
