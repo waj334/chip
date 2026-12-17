@@ -2,6 +2,12 @@
 .thumb
 .text
 
+// Call-frame information lets a debugger unwind out of PendSvHandler. Its
+// return address is the EXC_RETURN value in LR; from there GDB's M-profile
+// exception unwinder reads the interrupted context's hardware frame. SiGo
+// firmware keeps .debug_frame, not .eh_frame.
+.cfi_sections .debug_frame
+
 // Keep these offsets in sync with runtime.goroutine on 32-bit Cortex-M:
 //
 //   type goroutine struct {
@@ -60,6 +66,7 @@
 .type PendSvHandler, %function
 .thumb_func
 PendSvHandler:
+    .cfi_startproc
     // PendSV must run with interrupts masked while the outgoing context is
     // captured, the scheduler updates the goroutine ring, and the incoming
     // context is restored.
@@ -68,13 +75,20 @@ PendSvHandler:
     // Resolve this CPU core's cpuSlot and load its active currentGoroutine.
 #ifdef SIGO_SMP
     push {r0, lr}
+    .cfi_def_cfa_offset 8
+    .cfi_offset lr, -4
     bl runtime.currentCPUSlot
     mov r3, r0
 #ifdef __thumb2__
     pop {r0, lr}
+    .cfi_def_cfa_offset 0
+    .cfi_restore lr
 #else
     pop {r0, r2}
+    .cfi_def_cfa_offset 0
+    .cfi_register lr, r2
     mov lr, r2
+    .cfi_restore lr
 #endif
 #else
     ldr r3, =runtime.cpus
@@ -235,13 +249,20 @@ PendSvHandler:
     // Preserve the hardware-supplied EXC_RETURN across the Go scheduler call.
     // Push two words so MSP remains 8-byte aligned at the call boundary.
     push {r1, lr}
+    .cfi_def_cfa_offset 8
+    .cfi_offset lr, -4
     bl runtime.schedule
 #ifdef __thumb2__
     pop {r1, lr}
+    .cfi_def_cfa_offset 0
+    .cfi_restore lr
 #else
     // Thumb-1 POP cannot target LR directly.
     pop {r1, r2}
+    .cfi_def_cfa_offset 0
+    .cfi_register lr, r2
     mov lr, r2
+    .cfi_restore lr
 #endif
 
     // schedule() returns false when the interrupted goroutine should continue.
@@ -253,13 +274,20 @@ PendSvHandler:
     // Resolve this core's cpuSlot and check incoming vs outgoing goroutine.
 #ifdef SIGO_SMP
     push {r0, lr}
+    .cfi_def_cfa_offset 8
+    .cfi_offset lr, -4
     bl runtime.currentCPUSlot
     mov r1, r0
 #ifdef __thumb2__
     pop {r0, lr}
+    .cfi_def_cfa_offset 0
+    .cfi_restore lr
 #else
     pop {r0, r2}
+    .cfi_def_cfa_offset 0
+    .cfi_register lr, r2
     mov lr, r2
+    .cfi_restore lr
 #endif
 #else
     ldr r1, =runtime.cpus
@@ -369,6 +397,9 @@ PendSvHandler:
 #ifdef __thumb2__
     ldmia r0!, {r4-r12}                // r12 receives saved EXC_RETURN
     mov lr, r12
+    // LR now holds the incoming EXC_RETURN but PSP still points at the
+    // outgoing frame: there is no consistent caller until PSP is switched.
+    .cfi_undefined lr
 
 #ifdef __ARM_FP
     tst lr, #0x10
@@ -391,17 +422,22 @@ PendSvHandler:
     mov r11, r3
     ldr r3, [r0, #32]
     mov lr, r3
+    .cfi_undefined lr
     adds r0, r0, #SOFTWARE_CONTEXT_SIZE
 #endif
 
     // Record the exact state used for exception return in this core's cpuSlot.
 #ifdef SIGO_SMP
     push {r0, r4}
+    .cfi_def_cfa_offset 8
+    .cfi_offset r4, -4
     mov r4, lr
     bl runtime.currentCPUSlot
     mov lr, r4
     mov r2, r0
     pop {r0, r4}
+    .cfi_def_cfa_offset 0
+    .cfi_restore r4
 #else
     ldr r2, =runtime.cpus
 #endif
@@ -410,6 +446,8 @@ PendSvHandler:
     str r0, [r2, #CPU_LAST_RESTORE_PSP_OFFSET]
 
     msr psp, r0
+    // The caller is now the incoming goroutine, described by LR and PSP.
+    .cfi_same_value lr
     isb
     cpsie i
     bx lr
@@ -434,6 +472,7 @@ PendSvHandler:
 .Lstack_overflow:
     bkpt #3                            // stack bounds/guard violation
     b .Lstack_overflow
+    .cfi_endproc
 
 .size PendSvHandler, .-PendSvHandler
 .align 4
