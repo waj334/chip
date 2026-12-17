@@ -127,6 +127,7 @@ func _entry() {
 
 	for {
 		WFE()
+		pollDebugStandalone()
 		gosched()
 	}
 }
