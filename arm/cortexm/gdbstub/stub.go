@@ -498,8 +498,9 @@ func insertSWBreakpoint(addr uint32) bool {
 	}
 
 	// Attempt to patch 0xBE00 in RAM/ITCM and verify readback; if the address
-	// resides in non-writable Flash or XIP memory, automatically promote to FPB.
-	if !mpuAllowsRange(addr, 2, true) {
+	// resides in non-writable Flash or XIP memory (including RP2350's writable
+	// 16 KB XIP cache at 0x10000000..0x1FFFFFFF), promote directly to FPB.
+	if isXIPOrFlashAperture(addr) || !mpuAllowsRange(addr, 2, true) {
 		return insertHWBreakpoint(addr)
 	}
 	orig, ok := probeRead16(uintptr(addr))
@@ -526,6 +527,14 @@ func insertSWBreakpoint(addr uint32) bool {
 		}
 	}
 	return insertHWBreakpoint(addr)
+}
+
+func isXIPOrFlashAperture(addr uint32) bool {
+	// STM32 internal Flash (0x08000000..0x0FFFFFFF), RP2350 XIP QSPI cache
+	// (0x10000000..0x1FFFFFFF, whose cache lines accept dirty writes and later
+	// evict them), and Cortex-M7 FlexSPI/QSPI/OCTOSPI XIP (0x60000000..0x9FFFFFFF).
+	return (addr >= 0x0800_0000 && addr < 0x2000_0000) ||
+		(addr >= 0x6000_0000 && addr < 0xA000_0000)
 }
 
 func removeSWBreakpoint(addr uint32) bool {
