@@ -119,6 +119,10 @@ func initGoroutine(gptr unsafe.Pointer) {
 	estack.PSR = defaultPsrValue // T-bit set on armv7-m
 	estack.PC = uintptr(nonstandard.PointerOf(startGoroutine)) | thumbEnabledBit
 	estack.R0 = uintptr(gptr) // startGoroutine(g)
+	// startGoroutine never returns. A zero return address marks it as the
+	// outermost frame, so a debugger's backtrace stops there instead of
+	// unwinding through whatever the new stack memory held.
+	estack.LR = 0
 
 	// Reserve the basic software-saved context (r4-r11 + EXC_RETURN, 9 words)
 	// immediately below the hardware frame. No FP (s16-s31) slots: a fresh
