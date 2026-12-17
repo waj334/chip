@@ -738,6 +738,10 @@ func ResetToBootloader() {
 		usb1.Usb1.Usbcmd.Store(0)
 		usbphy1.Usbphy1.Ctrlset.Store(1 << 31) // SFTRST
 	}
+	// Clear DEMCR.MON_EN so bkpt #251 signals the MKL02 bootloader IC rather
+	// than routing to an on-target DebugMonitorHandler when built with gdbstub.
+	demcr := (*uint32)(unsafe.Pointer(uintptr(0xE000_EDFC)))
+	volatile.StoreUint32(demcr, volatile.LoadUint32(demcr)&^(1<<16))
 	cortexm.DSB()
 	if ocotp.Ocotp.Cfg5.Load()&0x02 == 0 {
 		for {

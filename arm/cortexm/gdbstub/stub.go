@@ -37,6 +37,11 @@ const (
 	regSHPR3   uintptr = 0xE000ED20 // PRI_12 (DebugMonitor) is bits [7:0]
 	regDFSR    uintptr = 0xE000ED30
 	regCLIDR   uintptr = 0xE000ED78
+	regMPUType uintptr = 0xE000ED90
+	regMPUCtrl uintptr = 0xE000ED94
+	regMPURNR  uintptr = 0xE000ED98
+	regMPURBAR uintptr = 0xE000ED9C
+	regMPURASR uintptr = 0xE000EDA0
 	regDHCSR   uintptr = 0xE000EDF0
 	regDEMCR   uintptr = 0xE000EDFC
 	regICIMVAU uintptr = 0xE000EF58
@@ -228,9 +233,8 @@ func Init() {
 	}
 	initialized = true
 
-	// Detect L1 I/D caches via SCB->CLIDR (non-zero on Cortex-M7/M55/M85).
-	clidr, ok := probeRead32(regCLIDR)
-	hasCaches = ok && (clidr&0x7) != 0
+	// Detect L1 I/D caches via SCB->CLIDR (non-zero on Cortex-M7/M55/M85; RAZ on Cortex-M3/M4/M33).
+	hasCaches = (mmioLoad32(regCLIDR) & 0x7) != 0
 
 	// Detect ARMv8-M Mainline DWT architecture (Cortex-M33/M55/M85 have PartNo 0xD2x/0xD3x).
 	cpuid := mmioLoad32(regCPUID)
@@ -260,8 +264,11 @@ func Init() {
 	dsb()
 	isb()
 
-	// Do not override an external SWD/JTAG probe that already has halting debug active.
+	// Do not override an external SWD/JTAG probe (or companion bootloader IC
+	// such as Teensy 4.x MKL02) that already holds DHCSR.C_DEBUGEN active;
+	// DEMCR.MON_PEND async halts remain functional while keeping USB IRQ elevated.
 	if (mmioLoad32(regDHCSR) & dhcsrDebugEn) != 0 {
+		ElevateUSBPriorities()
 		return
 	}
 
@@ -273,36 +280,36 @@ func Init() {
 	dsb()
 	isb()
 
-	// Unlock CoreSight software locks on Cortex-M7 if implemented.
-	unlockCoreSight(regDWTLSR, regDWTLAR)
-	unlockCoreSight(regFPBLSR, regFPBLAR)
+	// Unlock DWT CoreSight software lock on Cortex-M7 if implemented (FPB has no LAR).
+	if (mmioLoad32(regDWTLSR) & 0x1) != 0 {
+		mmioStore32(regDWTLAR, coreSightUnlockKey)
+		dsb()
+	}
 
 	// Probe FPB revision and code comparator count.
-	if fpCtrl, ok := probeRead32(regFPBCtrl); ok {
-		fpbRev = uint8((fpCtrl >> 28) & 0xF)
-		nCode := uint8(((fpCtrl >> 4) & 0xF) | (((fpCtrl >> 12) & 0x7) << 4))
-		if nCode > maxHWBreakpoints {
-			nCode = maxHWBreakpoints
-		}
-		numFPBCode = nCode
-		for i := uint8(0); i < numFPBCode; i++ {
-			_ = probeWrite32(regFPBComp0+uintptr(i)*4, 0)
-		}
-		if numFPBCode > 0 {
-			_ = probeWrite32(regFPBCtrl, 0x3) // KEY | ENABLE
-		}
+	fpCtrl := mmioLoad32(regFPBCtrl)
+	fpbRev = uint8((fpCtrl >> 28) & 0xF)
+	nCode := uint8(((fpCtrl >> 4) & 0xF) | (((fpCtrl >> 12) & 0x7) << 4))
+	if nCode > maxHWBreakpoints {
+		nCode = maxHWBreakpoints
+	}
+	numFPBCode = nCode
+	for i := uint8(0); i < numFPBCode; i++ {
+		mmioStore32(regFPBComp0+uintptr(i)*4, 0)
+	}
+	if numFPBCode > 0 {
+		mmioStore32(regFPBCtrl, 0x3) // KEY | ENABLE
 	}
 
 	// Probe DWT comparator count.
-	if dwtCtrl, ok := probeRead32(regDWTCtrl); ok {
-		nComp := uint8((dwtCtrl >> 28) & 0xF)
-		if nComp > maxWatchpoints {
-			nComp = maxWatchpoints
-		}
-		numDWTComp = nComp
-		for i := uint8(0); i < numDWTComp; i++ {
-			_ = probeWrite32(regDWTFunc+uintptr(i)*16, 0)
-		}
+	dwtCtrl := mmioLoad32(regDWTCtrl)
+	nComp := uint8((dwtCtrl >> 28) & 0xF)
+	if nComp > maxWatchpoints {
+		nComp = maxWatchpoints
+	}
+	numDWTComp = nComp
+	for i := uint8(0); i < numDWTComp; i++ {
+		mmioStore32(regDWTFunc+uintptr(i)*16, 0)
 	}
 
 	// Clear stale DFSR flags and activate DebugMonitor exceptions.
@@ -312,13 +319,6 @@ func Init() {
 	isb()
 
 	ElevateUSBPriorities()
-}
-
-func unlockCoreSight(lsrAddr, larAddr uintptr) {
-	if lsr, ok := probeRead32(lsrAddr); ok && (lsr&0x1) != 0 {
-		_ = probeWrite32(larAddr, coreSightUnlockKey)
-		dsb()
-	}
 }
 
 // RegisterUSBIRQ records a platform USB controller NVIC interrupt number so its
@@ -499,6 +499,9 @@ func insertSWBreakpoint(addr uint32) bool {
 
 	// Attempt to patch 0xBE00 in RAM/ITCM and verify readback; if the address
 	// resides in non-writable Flash or XIP memory, automatically promote to FPB.
+	if !mpuAllowsRange(addr, 2, true) {
+		return insertHWBreakpoint(addr)
+	}
 	orig, ok := probeRead16(uintptr(addr))
 	if !ok {
 		return false
@@ -669,9 +672,109 @@ func clearAllBreakpointsAndWatchpoints() {
 	isb()
 }
 
+// mpuAllowsByte checks ARMv7-M PMSAv7 MPU permissions in software before
+// issuing a probe access when the MPU is active. On SoCs like NXP i.MX RT1062,
+// unmapped AXI regions (e.g. unclocked SEMC 0x80000000..0xDFFFFFFF) rely on an
+// MPU no-access background region to prevent AXI bus stalls, and XIP Flash is
+// mapped read-only in the MPU.
+func mpuAllowsByte(addr uint32, write bool) bool {
+	if isARMv8MDWT {
+		return true
+	}
+	// System Control Space / PPB (0xE0000000..0xE00FFFFF) always bypasses the MPU.
+	if addr >= 0xE0000000 && addr < 0xE0100000 {
+		return true
+	}
+	ctrl := mmioLoad32(regMPUCtrl)
+	if (ctrl & 1) == 0 {
+		return true
+	}
+	dregion := (mmioLoad32(regMPUType) >> 8) & 0xFF
+	if dregion == 0 {
+		return true
+	}
+
+	savedRNR := mmioLoad32(regMPURNR)
+	matched := false
+	var matchedRASR uint32
+
+	for r := uint32(0); r < dregion; r++ {
+		mmioStore32(regMPURNR, r)
+		rasr := mmioLoad32(regMPURASR)
+		if (rasr & 1) == 0 {
+			continue
+		}
+		rbar := mmioLoad32(regMPURBAR)
+		sizeField := (rasr >> 1) & 0x1F
+		if sizeField < 4 {
+			continue
+		}
+		if sizeField >= 31 {
+			if (rasr & 0xFF00) != 0 {
+				subIdx := (addr >> 29) & 7
+				if ((rasr >> (8 + subIdx)) & 1) != 0 {
+					continue
+				}
+			}
+		} else {
+			sizeLog2 := sizeField + 1
+			mask := ^((uint32(1) << sizeLog2) - 1)
+			base := rbar & mask
+			if (addr & mask) != base {
+				continue
+			}
+			if sizeLog2 >= 8 && (rasr&0xFF00) != 0 {
+				subIdx := (addr - base) >> (sizeLog2 - 3)
+				if ((rasr >> (8 + subIdx)) & 1) != 0 {
+					continue
+				}
+			}
+		}
+		matched = true
+		matchedRASR = rasr
+	}
+	mmioStore32(regMPURNR, savedRNR)
+
+	if !matched {
+		// PRIVDEFENA (bit 2) allows privileged accesses to use the default memory map.
+		return (ctrl & (1 << 2)) != 0
+	}
+	ap := (matchedRASR >> 24) & 0x7
+	if ap == 0 {
+		return false
+	}
+	if write && ap >= 5 {
+		return false
+	}
+	return true
+}
+
+func mpuAllowsRange(addr uint32, length uint32, write bool) bool {
+	if length == 0 {
+		return true
+	}
+	end := addr + length - 1
+	if end < addr {
+		return false
+	}
+	if !mpuAllowsByte(addr, write) || !mpuAllowsByte(end, write) {
+		return false
+	}
+	// Also check 32-byte boundary crossings inside the span (minimum PMSAv7 region size is 32 B).
+	for cur := (addr &^ 31) + 32; cur <= end && cur >= addr; cur += 32 {
+		if !mpuAllowsByte(cur, write) {
+			return false
+		}
+	}
+	return true
+}
+
 // readMemorySafe reads len(dst) bytes from target memory using fault-safe probes
 // and masks any active 0xBE00 software breakpoints with their saved instructions.
 func readMemorySafe(addr uint32, dst []byte) bool {
+	if !mpuAllowsRange(addr, uint32(len(dst)), false) {
+		return false
+	}
 	n := len(dst)
 	off := 0
 	for off < n {
@@ -728,6 +831,9 @@ func readMemorySafe(addr uint32, dst []byte) bool {
 // writeMemorySafe writes src to target memory using fault-safe probes, keeping
 // any overlapping active software breakpoints intact.
 func writeMemorySafe(addr uint32, src []byte) bool {
+	if !mpuAllowsRange(addr, uint32(len(src)), true) {
+		return false
+	}
 	n := len(src)
 	off := 0
 	for off < n {

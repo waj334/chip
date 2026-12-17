@@ -284,6 +284,9 @@ func (c *Controller) EnableSOF(enabled bool) {
 
 // Speed returns the negotiated bus speed (HighSpeed 480 Mbit/s or FullSpeed 12 Mbit/s).
 func (c *Controller) Speed() coreusb.Speed {
+	if (ccm.Ccm.Ccgr6.Load() & 0x3) == 0 {
+		return coreusb.FullSpeed
+	}
 	u := usb1.Instances[c.index]
 	if u.Portsc1.Load()&portsc1HSP != 0 {
 		return coreusb.HighSpeed

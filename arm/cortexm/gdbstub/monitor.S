@@ -157,6 +157,13 @@ DebugMonitorHandler:
     ands r0, r0, r12
     beq 1f
     str r0, [r3]                    // W1C latched fault bits
+    // Also clear SHCSR.MEMFAULTPENDED (bit 13) | BUSFAULTPENDED (bit 14) | USGFAULTPENDED (bit 12)
+    // while FAULTMASK is still 1 so chips with SHCSR.*FAULTENA=1 (e.g. i.MX RT1062)
+    // do not vector into BusFaultHandler when FAULTMASK/PRIMASK clear.
+    ldr r3, =0xE000ED24             // SCB->SHCSR
+    ldr r0, [r3]
+    bic r0, r0, #0x7000
+    str r0, [r3]
     movs r0, #0
     b 2f
 1:
