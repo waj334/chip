@@ -53,9 +53,12 @@ type Usbd struct {
 	epInBuf      [numEndpoints][maxPacket]byte
 	epOutBuf     [numEndpoints][maxPacket]byte
 	epMaxPkt     [numEndpoints]uint16
-	epInNeedZLP  [numEndpoints]bool
-	epOutEnabled uint8
-	epInEnabled  uint8
+	epInNeedZLP   [numEndpoints]bool
+	epOutEnabled  uint8
+	epInEnabled   uint8
+	epOutArmed    uint8
+	epOutPending  uint8
+	epOutHwPrimed uint8
 }
 
 var (
@@ -138,6 +141,9 @@ func (u *Usbd) Start() error {
 
 	u.epInEnabled = 0x01
 	u.epOutEnabled = 0x01
+	u.epOutArmed = 0
+	u.epOutPending = 0
+	u.epOutHwPrimed = 0
 	u.epMaxPkt[0] = 64
 	u.ep0InActive = false
 	u.ep0WaitingOut = false
@@ -193,6 +199,9 @@ func (u *Usbd) ConfigureEndpoint(ep uint8, epType coreusb.EndpointType, inEnable
 	if epType == coreusb.EndpointDisabled {
 		u.epInEnabled &^= bit
 		u.epOutEnabled &^= bit
+		u.epOutArmed &^= bit
+		u.epOutPending &^= bit
+		u.epOutHwPrimed &^= bit
 	} else {
 		if inEnabled {
 			u.epInEnabled |= bit
@@ -207,11 +216,17 @@ func (u *Usbd) ConfigureEndpoint(ep uint8, epType coreusb.EndpointType, inEnable
 		if outEnabled {
 			u.epOutEnabled |= bit
 			if ep > 0 {
+				u.epOutArmed &^= bit
+				u.epOutPending &^= bit
+				u.epOutHwPrimed &^= bit
 				hw.Dtoggle.Store(uint32(ep) | (1 << 8)) // Clear OUT to DATA0
 				hw.Epstall.Store(uint32(ep))            // Unstall OUT
 			}
 		} else if ep > 0 {
 			u.epOutEnabled &^= bit
+			u.epOutArmed &^= bit
+			u.epOutPending &^= bit
+			u.epOutHwPrimed &^= bit
 		}
 	}
 	hw.Epinen.Store(uint32(u.epInEnabled))
@@ -244,8 +259,26 @@ func (u *Usbd) ArmOut(ep uint8) {
 		}
 		return
 	}
-	// Writing any value to SIZE.EPOUT[ep] enables USBD to accept an OUT packet.
-	hw.Size.Epout[ep].Store(0)
+	bit := uint8(1) << ep
+	state := cortexm.DisableInterrupts()
+	if (u.epOutPending & bit) != 0 {
+		u.epOutPending &^= bit
+		u.epOutArmed &^= bit
+		data := u.readEPOutDMA(ep)
+		cortexm.EnableInterrupts(state)
+		if u.cb.OnTransferComplete != nil {
+			u.cb.OnTransferComplete(u.cb.Context, ep, false, data)
+		}
+		return
+	}
+	u.epOutArmed |= bit
+	if (u.epOutHwPrimed & bit) == 0 {
+		u.epOutHwPrimed |= bit
+		// Writing any value to SIZE.EPOUT[ep] primes USBD to accept the first OUT packet;
+		// subsequent packets are auto-primed on TASKS_STARTEPOUT completion.
+		hw.Size.Epout[ep].Store(0)
+	}
+	cortexm.EnableInterrupts(state)
 }
 
 func (u *Usbd) startEPInDMA(ep uint8, src []byte) {
@@ -399,6 +432,9 @@ func (u *Usbd) handleIRQ() {
 		u.ep0HasOutData = false
 		u.epInEnabled = 0x01
 		u.epOutEnabled = 0x01
+		u.epOutArmed = 0
+		u.epOutPending = 0
+		u.epOutHwPrimed = 0
 		hw.Epinen.Store(1)
 		hw.Epouten.Store(1)
 		if u.cb.OnBusReset != nil {
@@ -466,10 +502,18 @@ func (u *Usbd) handleIRQ() {
 
 		// Endpoints 1..7 OUT data received from host (bits 17..23).
 		for ep := uint8(1); ep < numEndpoints; ep++ {
+			bit := uint8(1) << ep
 			if status&(uint32(1)<<(16+ep)) != 0 {
-				data := u.readEPOutDMA(ep)
-				if u.cb.OnTransferComplete != nil {
-					u.cb.OnTransferComplete(u.cb.Context, ep, false, data)
+				if (u.epOutArmed & bit) != 0 {
+					u.epOutArmed &^= bit
+					data := u.readEPOutDMA(ep)
+					if u.cb.OnTransferComplete != nil {
+						u.cb.OnTransferComplete(u.cb.Context, ep, false, data)
+					}
+				} else {
+					// Hold the packet in USBD's internal buffer so hardware NAKs
+					// further OUT packets until ArmOut(ep) is explicitly called.
+					u.epOutPending |= bit
 				}
 			}
 		}
