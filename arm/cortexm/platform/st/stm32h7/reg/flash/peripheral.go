@@ -40,6 +40,7 @@ type _regsFlash struct {
 	Crceadd1r RegisterCrceadd1rType
 	Crcdatar  RegisterCrcdatarType
 	Eccfa1r   RegisterEccfa1rType
+	_         [156]byte
 }
 
 func (p *_regsFlash) Prarprg() *RegisterPrarprgType {

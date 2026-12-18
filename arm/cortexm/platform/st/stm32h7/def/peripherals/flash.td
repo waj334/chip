@@ -7,6 +7,8 @@ def FlashPeripheral : RepeatingPeripheralType<"Flash", 2, "Flash"> {
   let accessWidth = 32;
   let count = 2;
   let arrayLabel = "Bank";
+  // Bank 2's registers are 0x100 above bank 1's.
+  let size = 0x100;
   let registers = [
     Register<"ACR", 0x0, 32, [
       Field<"LATENCY", 0, 3, ReadWrite, "Read latency">,
