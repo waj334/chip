@@ -419,6 +419,10 @@ func rspCommandLoop() rspAction {
 			return rspActionContinue
 
 		case 's', 'S':
+			if haltingDebugEnabled() {
+				sendReplyStr(errHaltingDebug)
+				break
+			}
 			if pkt[0] == 's' && len(pkt) > 1 {
 				if addr, used := parseHexUint32(pkt[1:]); used > 0 {
 					_ = writeGDBReg(15, addr)
@@ -497,6 +501,10 @@ func handleVPacket(pkt []byte) rspAction {
 		}
 		switch rest[0] {
 		case 's', 'S':
+			if haltingDebugEnabled() {
+				sendReplyStr(errHaltingDebug)
+				return rspActionNone
+			}
 			attached.Store(1)
 			prepareSingleStep()
 			return rspActionStep
@@ -624,6 +632,18 @@ func handleMemWriteBin(body []byte) {
 	sendReplyStr("OK")
 }
 
+// errHaltingDebug refuses breakpoints, watchpoints and steps while another
+// debugger holds halting debug: GDB shows the text after "E.".
+const errHaltingDebug = "E.halting debug is enabled (DHCSR.C_DEBUGEN, held by a probe or, on a Teensy 4.x, its bootloader chip), so breakpoints and steps would halt the core instead of entering the stub"
+
+// haltingDebugEnabled reports whether a debugger holds DHCSR.C_DEBUGEN. Debug
+// events then halt the core rather than enter DebugMonitor; on a Teensy 4.x
+// the MKL02 bootloader chip holds it and takes a halt as a request to reboot
+// into HalfKay.
+func haltingDebugEnabled() bool {
+	return (mmioLoad32(regDHCSR) & dhcsrDebugEn) != 0
+}
+
 func handleBreakWatch(insert bool, body []byte) {
 	if len(body) < 3 || body[1] != ',' {
 		sendReplyStr("E01")
@@ -633,6 +653,11 @@ func handleBreakWatch(insert bool, body []byte) {
 	addr, kindOrLen, _, ok := parseAddrLen(body[2:], 0)
 	if !ok {
 		sendReplyStr("E01")
+		return
+	}
+
+	if insert && btype >= '0' && btype <= '4' && haltingDebugEnabled() {
+		sendReplyStr(errHaltingDebug)
 		return
 	}
 
