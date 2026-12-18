@@ -101,4 +101,12 @@ func gosched() {
 	// before SysTick was taken and pend a second tick for the same
 	// millisecond, making the runtime clock run fast.
 	scb.Scb.Icsr.Store(scb.RegisterIcsrFieldPendsvsetMask)
+
+	// Take PendSV here, as ARM recommends after setting PENDSVSET: without
+	// the barriers the store lands a few instructions later, in the
+	// epilogue, where LLVM's ARM CFI is stale (it emits none for epilogues)
+	// and debuggers unwind a parked goroutine into garbage. In a handler,
+	// or with interrupts masked, PendSV stays pending as before.
+	DSB()
+	ISB()
 }
