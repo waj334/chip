@@ -5,11 +5,13 @@ package cortexm
 import "unsafe"
 
 const (
-	smpEnabled   = true
-	maxSMPCores  = 4
-	lockIDLibc   = 1
+	smpEnabled            = true
+	maxSMPCores           = 4
+	lockIDLibc            = 1
 	IPIReasonSched uint32 = 1
 	IPIReasonSTW   uint32 = 2
+	// IPIReasonDebug asks a core to stop for the GDB stub (-tags gdbstub).
+	IPIReasonDebug uint32 = 4
 )
 
 //sigo:extern __stack_size
@@ -53,6 +55,10 @@ func SecondaryCoreMSPTop(core uint32) uintptr {
 // HandleIPI must be called from the platform's cross-core doorbell/FIFO ISR
 // after clearing the hardware interrupt pending status.
 func HandleIPI(reason uint32) {
+	if reason&IPIReasonDebug != 0 {
+		debugIPI()
+		reason &^= IPIReasonDebug
+	}
 	handleIPIAsm(reason)
 }
 
@@ -110,6 +116,7 @@ func EntrySecondary() {
 	initVTOR()
 	initFPU()
 	secondaryCorePostInit()
+	debugInitCore()
 	initSecondaryCoreRuntime()
 	initSysTick()
 

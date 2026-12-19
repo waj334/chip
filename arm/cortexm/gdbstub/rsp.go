@@ -199,50 +199,59 @@ func sendReplyStr(s string) {
 	sendReply(replyBuf[:n])
 }
 
+// sendStopReply reports stopCore's stop, naming its thread (core n is
+// thread n+1) on a multi-core chip.
 func sendStopReply() {
+	st := &stops[stopCore]
 	n := 0
 	replyBuf[n] = 'T'
-	replyBuf[n+1] = hexChars[(lastStopSignal>>4)&0xF]
-	replyBuf[n+2] = hexChars[lastStopSignal&0xF]
+	replyBuf[n+1] = hexChars[(st.signal>>4)&0xF]
+	replyBuf[n+2] = hexChars[st.signal&0xF]
 	n += 3
 
-	switch lastStopWatchKind {
+	switch st.watchKind {
 	case watchWrite:
 		n += appendStr(replyBuf[n:], "watch:")
-		n += appendBEHex32Trim(replyBuf[n:], lastStopWatchAddr)
+		n += appendBEHex32Trim(replyBuf[n:], st.watchAddr)
 		replyBuf[n] = ';'
 		n++
 	case watchRead:
 		n += appendStr(replyBuf[n:], "rwatch:")
-		n += appendBEHex32Trim(replyBuf[n:], lastStopWatchAddr)
+		n += appendBEHex32Trim(replyBuf[n:], st.watchAddr)
 		replyBuf[n] = ';'
 		n++
 	case watchAccess:
 		n += appendStr(replyBuf[n:], "awatch:")
-		n += appendBEHex32Trim(replyBuf[n:], lastStopWatchAddr)
+		n += appendBEHex32Trim(replyBuf[n:], st.watchAddr)
 		replyBuf[n] = ';'
 		n++
 	default:
-		if lastStopSWBreak {
+		if st.swBreak {
 			n += appendStr(replyBuf[n:], "swbreak:;")
-		} else if lastStopHWBreak {
+		} else if st.hwBreak {
 			n += appendStr(replyBuf[n:], "hwbreak:;")
 		}
 	}
+	if numCores > 1 {
+		n += appendStr(replyBuf[n:], "thread:")
+		n += appendBEHex32Trim(replyBuf[n:], stopCore+1)
+		replyBuf[n] = ';'
+		n++
+	}
 
-	if sp, ok := readGDBReg(13); ok {
+	if sp, ok := readGDBReg(stopCore, 13); ok {
 		n += appendStr(replyBuf[n:], "0d:")
 		n += appendLEHex32(replyBuf[n:], sp)
 		replyBuf[n] = ';'
 		n++
 	}
-	if lr, ok := readGDBReg(14); ok {
+	if lr, ok := readGDBReg(stopCore, 14); ok {
 		n += appendStr(replyBuf[n:], "0e:")
 		n += appendLEHex32(replyBuf[n:], lr)
 		replyBuf[n] = ';'
 		n++
 	}
-	if pc, ok := readGDBReg(15); ok {
+	if pc, ok := readGDBReg(stopCore, 15); ok {
 		n += appendStr(replyBuf[n:], "0f:")
 		n += appendLEHex32(replyBuf[n:], pc)
 		replyBuf[n] = ';'
@@ -341,15 +350,36 @@ func rspCommandLoop() rspAction {
 			}
 
 		case 'H':
+			// Hg<tid> picks the registers g, G, p and P use; Hc<tid> the core
+			// c and s resume. 0 and -1 (any, all) keep the choice.
+			if len(pkt) < 2 {
+				sendReplyStr("E01")
+				continue
+			}
+			if core, ok := parseThread(pkt[2:]); ok {
+				if pkt[1] == 'g' {
+					selCore = core
+				} else {
+					contCore = core
+				}
+			}
 			sendReplyStr("OK")
 
 		case 'T':
+			if tid, used := parseHexUint32(pkt[1:]); used > 0 && tid > numCores {
+				sendReplyStr("E01")
+				continue
+			}
 			sendReplyStr("OK")
 
 		case 'g':
+			if !coreAvailable(selCore) {
+				sendReplyStr("E01")
+				continue
+			}
 			n := 0
-			for r := 0; r < numGDBRegs; r++ {
-				v, _ := readGDBReg(r)
+			for r := 0; r <= regPSP; r++ {
+				v, _ := readGDBReg(selCore, r)
 				n += appendLEHex32(replyBuf[n:], v)
 			}
 			sendReply(replyBuf[:n])
@@ -357,9 +387,13 @@ func rspCommandLoop() rspAction {
 		case 'G':
 			hexData := pkt[1:]
 			ok := true
+			if !coreAvailable(selCore) {
+				sendReplyStr("E01")
+				continue
+			}
 			for r := 0; r < numGDBRegs && (r+1)*8 <= len(hexData); r++ {
 				v, parsed := parseLEHex32(hexData[r*8 : (r+1)*8])
-				if !parsed || !writeGDBReg(r, v) {
+				if !parsed || !writeGDBReg(selCore, r, v) {
 					ok = false
 					break
 				}
@@ -376,7 +410,11 @@ func rspCommandLoop() rspAction {
 				sendReplyStr("E01")
 				continue
 			}
-			v, ok := readGDBReg(int(regNum))
+			if !coreAvailable(selCore) {
+				sendReplyStr("E01")
+				continue
+			}
+			v, ok := readGDBReg(selCore, int(regNum))
 			if !ok {
 				sendReplyStr("E01")
 				continue
@@ -391,7 +429,7 @@ func rspCommandLoop() rspAction {
 				continue
 			}
 			v, ok := parseLEHex32(pkt[1+used+1:])
-			if !ok || !writeGDBReg(int(regNum), v) {
+			if !ok || !coreAvailable(selCore) || !writeGDBReg(selCore, int(regNum), v) {
 				sendReplyStr("E01")
 				continue
 			}
@@ -411,8 +449,8 @@ func rspCommandLoop() rspAction {
 
 		case 'c', 'C':
 			if pkt[0] == 'c' && len(pkt) > 1 {
-				if addr, used := parseHexUint32(pkt[1:]); used > 0 {
-					_ = writeGDBReg(15, addr)
+				if addr, used := parseHexUint32(pkt[1:]); used > 0 && coreAvailable(contCore) {
+					_ = writeGDBReg(contCore, 15, addr)
 				}
 			}
 			attached.Store(1)
@@ -424,12 +462,12 @@ func rspCommandLoop() rspAction {
 				break
 			}
 			if pkt[0] == 's' && len(pkt) > 1 {
-				if addr, used := parseHexUint32(pkt[1:]); used > 0 {
-					_ = writeGDBReg(15, addr)
+				if addr, used := parseHexUint32(pkt[1:]); used > 0 && coreAvailable(contCore) {
+					_ = writeGDBReg(contCore, 15, addr)
 				}
 			}
 			attached.Store(1)
-			prepareSingleStep()
+			stepCore = contCore
 			return rspActionStep
 
 		case 'v':
@@ -465,9 +503,18 @@ func handleQuery(pkt []byte) {
 		attached.Store(1)
 		sendReplyStr("PacketSize=210;QStartNoAckMode+;swbreak+;hwbreak+")
 	case equalsStr(pkt, "qC"):
-		sendReplyStr("QC1")
+		n := appendStr(replyBuf[:], "QC")
+		n += appendBEHex32Trim(replyBuf[n:], stopCore+1)
+		sendReply(replyBuf[:n])
 	case equalsStr(pkt, "qfThreadInfo"):
-		sendReplyStr("m1")
+		// A thread per core: core n is thread n+1.
+		n := appendStr(replyBuf[:], "m1")
+		for c := uint32(1); c < numCores; c++ {
+			replyBuf[n] = ','
+			n++
+			n += appendBEHex32Trim(replyBuf[n:], c+1)
+		}
+		sendReply(replyBuf[:n])
 	case equalsStr(pkt, "qsThreadInfo"):
 		sendReplyStr("l")
 	case hasPrefix(pkt, "qAttached"):
@@ -506,7 +553,17 @@ func handleVPacket(pkt []byte) rspAction {
 				return rspActionNone
 			}
 			attached.Store(1)
-			prepareSingleStep()
+			// vCont;s:<tid>[;c]: step that thread's core; the other cores
+			// stay parked.
+			stepCore = contCore
+			if _, tid, ok := cutByte(rest, ':'); ok {
+				if end := indexByte(tid, ';'); end >= 0 {
+					tid = tid[:end]
+				}
+				if core, ok := parseThread(tid); ok {
+					stepCore = core
+				}
+			}
 			return rspActionStep
 		case 'c', 'C':
 			attached.Store(1)
@@ -525,6 +582,35 @@ func handleVPacket(pkt []byte) rspAction {
 	}
 	sendReply(nil)
 	return rspActionNone
+}
+
+// parseThread parses an RSP thread id: core n is thread n+1. ok is false for
+// 0 and -1 (any, all) and for an id that names no core.
+func parseThread(b []byte) (uint32, bool) {
+	if len(b) == 0 || b[0] == '-' {
+		return 0, false
+	}
+	tid, used := parseHexUint32(b)
+	if used == 0 || tid == 0 || tid > numCores {
+		return 0, false
+	}
+	return tid - 1, true
+}
+
+func indexByte(b []byte, c byte) int {
+	for i := range b {
+		if b[i] == c {
+			return i
+		}
+	}
+	return -1
+}
+
+func cutByte(b []byte, c byte) (before, after []byte, found bool) {
+	if i := indexByte(b, c); i >= 0 {
+		return b[:i], b[i+1:], true
+	}
+	return b, nil, false
 }
 
 func parseAddrLen(body []byte, sep byte) (addr, length uint32, rest []byte, ok bool) {

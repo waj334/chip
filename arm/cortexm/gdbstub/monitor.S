@@ -2,11 +2,20 @@
 .syntax unified
 .thumb
 
+// A debug stack and a saved context per core (gdbstub.maxCores, which is 2):
+// on a multi-core chip each core enters DebugMonitorHandler on its own.
+#if defined(SIGO_NUM_CORES) && SIGO_NUM_CORES >= 2
+#define GDBSTUB_CORES 2
+#else
+#define GDBSTUB_CORES 1
+#endif
+#define GDBSTUB_STACK 1536
+
 .section .bss.gdbstub_stack, "aw", %nobits
 .balign 8
 .global gdbstub_stack
 gdbstub_stack:
-    .space 1536
+    .space GDBSTUB_STACK * GDBSTUB_CORES
 .global gdbstub_stack_top
 gdbstub_stack_top:
 
@@ -25,7 +34,7 @@ gdbstub_stack_top:
 .balign 8
 .global gdbstub_ctx
 gdbstub_ctx:
-    .space 128
+    .space 128 * GDBSTUB_CORES
 
 .section .bss.gdbstub_probe_ok, "aw", %nobits
 .balign 4
@@ -33,15 +42,38 @@ gdbstub_ctx:
 gdbstub_probe_ok:
     .space 4
 
+// uint32_t gdbstub_core_index(void): the calling core's index. It may
+// clobber r0 alone. A multi-core platform overrides this default (core 0).
+.section .text.gdbstub_core_index, "ax", %progbits
+.weak gdbstub_core_index
+.type gdbstub_core_index, %function
+.thumb_func
+gdbstub_core_index:
+    movs r0, #0
+    bx lr
+.size gdbstub_core_index, .-gdbstub_core_index
+
 .section .text.DebugMonitorHandler, "ax", %progbits
 .global DebugMonitorHandler
 .type DebugMonitorHandler, %function
 .thumb_func
 DebugMonitorHandler:
-    mrs r0, primask
+    mrs r1, primask
     cpsid i
 
+    // r12 = this core's index; r0..r3 and r12 are stacked by the exception.
+#if GDBSTUB_CORES > 1
+    mov r3, lr
+    bl gdbstub_core_index
+    mov lr, r3
+    and r12, r0, #(GDBSTUB_CORES - 1)
+#else
+    mov r12, #0
+#endif
+    mov r0, r1                      // r0 = primask
+
     ldr r1, =gdbstub_ctx
+    add r1, r1, r12, lsl #7         // this core's 128-byte context
     stmia r1, {r4-r11}
     str r0, [r1, #44]
 
@@ -70,6 +102,9 @@ DebugMonitorHandler:
     // Switch MSP to dedicated debug stack so paused goroutine stacks (PSP) and
     // any interrupted handler stack are never touched by the RSP loop.
     ldr r2, =gdbstub_stack_top
+    movw r3, #GDBSTUB_STACK
+    mul r3, r3, r12
+    sub r2, r2, r3                  // this core's debug stack
     msr msp, r2
     isb sy
 
@@ -81,10 +116,15 @@ DebugMonitorHandler:
     cpsie i
     isb sy
 
+    // r4 (callee-saved, its value already in the context) keeps the core
+    // index across the call; onTrap(core uint32) takes it in r0.
+    mov r4, r12
+    mov r0, r12
     bl gdbstub_onTrap
 
     cpsid i
     ldr r1, =gdbstub_ctx
+    add r1, r1, r4, lsl #7
 
 #ifdef __ARM_FP
     ldr r2, [r1, #56]

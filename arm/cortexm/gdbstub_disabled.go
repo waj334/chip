@@ -3,3 +3,7 @@
 package cortexm
 
 func pollDebugStandalone() {}
+
+func debugIPI() {}
+
+func debugInitCore() {}

@@ -13,3 +13,14 @@ func pollDebugStandalone() {
 		gdbstub.EnsureStandaloneStarted()
 	}
 }
+
+// debugIPI handles an IPIReasonDebug interrupt: the GDB stub's request that
+// this core stop.
+func debugIPI() {
+	gdbstub.OnDebugIPI()
+}
+
+// debugInitCore sets up the GDB stub's debugging on a secondary core.
+func debugInitCore() {
+	gdbstub.InitCore()
+}

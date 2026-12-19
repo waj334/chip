@@ -87,8 +87,11 @@ type debugContext struct {
 	s16to31   [16]uint32
 }
 
+// gdbstub_ctx holds each core's context, saved by DebugMonitorHandler
+// (monitor.S reserves one per core the chip has, up to maxCores).
+//
 //sigo:extern gdbstub_ctx
-var gdbstub_ctx debugContext
+var gdbstub_ctx [maxCores]debugContext
 
 //sigo:extern gdbstub_probe_ok
 var gdbstub_probe_ok uint32
@@ -174,21 +177,29 @@ var (
 	usbIRQs    [maxUSBIRQs]int16
 	numUSBIRQs uint8
 
-	inTrap           atomic.Uint32
-	attached         atomic.Uint32
-	ctrlCPending     atomic.Uint32
-	waitBarrier      atomic.Uint32
-	stepping         bool
-	savedUserBasePri uint32
-	tempSWBypassIdx  int8 = -1
-	tempHWBypassIdx  int8 = -1
+	inTrap       atomic.Uint32
+	attached     atomic.Uint32
+	ctrlCPending atomic.Uint32
+	waitBarrier  atomic.Uint32
 
-	lastStopSignal    uint8 = 5
-	lastStopWatchKind watchKind
-	lastStopWatchAddr uint32
-	lastStopSWBreak   bool
-	lastStopHWBreak   bool
+	// Single-step state, per core: each core steps on its own DebugMonitor.
+	stepping         [maxCores]bool
+	savedUserBasePri [maxCores]uint32
+	tempSWBypassIdx  = [maxCores]int8{-1, -1}
+	tempHWBypassIdx  = [maxCores]int8{-1, -1}
+
+	// stops holds why each core last stopped.
+	stops = [maxCores]stopInfo{{signal: 5}, {signal: 5}}
 )
+
+// stopInfo is why a core stopped, for its stop reply.
+type stopInfo struct {
+	signal    uint8
+	watchKind watchKind
+	watchAddr uint32
+	swBreak   bool
+	hwBreak   bool
+}
 
 func mmioLoad32(addr uintptr) uint32 {
 	return volatile.LoadUint32((*uint32)(unsafe.Pointer(addr)))
@@ -469,6 +480,7 @@ func insertHWBreakpoint(addr uint32) bool {
 			dsb()
 			isb()
 			hwBPs[i] = hwBreakpoint{addr: addr, active: true}
+			debugUnitsChanged()
 			return true
 		}
 	}
@@ -485,8 +497,11 @@ func removeHWBreakpoint(addr uint32) bool {
 	dsb()
 	isb()
 	hwBPs[idx] = hwBreakpoint{}
-	if int8(idx) == tempHWBypassIdx {
-		tempHWBypassIdx = -1
+	debugUnitsChanged()
+	for c := range tempHWBypassIdx {
+		if int8(idx) == tempHWBypassIdx[c] {
+			tempHWBypassIdx[c] = -1
+		}
 	}
 	return true
 }
@@ -544,8 +559,10 @@ func removeSWBreakpoint(addr uint32) bool {
 		_ = probeWrite16(uintptr(addr), swBPs[idx].origInsn)
 		syncICacheAddr(addr)
 		swBPs[idx] = swBreakpoint{}
-		if int8(idx) == tempSWBypassIdx {
-			tempSWBypassIdx = -1
+		for c := range tempSWBypassIdx {
+			if int8(idx) == tempSWBypassIdx[c] {
+				tempSWBypassIdx[c] = -1
+			}
 		}
 		return true
 	}
@@ -636,6 +653,7 @@ func insertWatchpoint(addr, length uint32, kind watchKind) bool {
 				kind:   kind,
 				active: true,
 			}
+			debugUnitsChanged()
 			return true
 		}
 	}
@@ -649,6 +667,7 @@ func removeWatchpoint(addr, length uint32, kind watchKind) bool {
 			dsb()
 			isb()
 			wps[i] = hwWatchpoint{}
+			debugUnitsChanged()
 			return true
 		}
 	}
@@ -675,10 +694,13 @@ func clearAllBreakpointsAndWatchpoints() {
 			wps[i] = hwWatchpoint{}
 		}
 	}
-	tempSWBypassIdx = -1
-	tempHWBypassIdx = -1
+	for c := range tempSWBypassIdx {
+		tempSWBypassIdx[c] = -1
+		tempHWBypassIdx[c] = -1
+	}
 	dsb()
 	isb()
+	debugUnitsChanged()
 }
 
 // mpuAllowsByte checks ARMv7-M PMSAv7 MPU permissions in software before
@@ -893,16 +915,17 @@ func writeMemorySafe(addr uint32, src []byte) bool {
 	return true
 }
 
-func exceptionFrameBase() uintptr {
-	if (gdbstub_ctx.excReturn & 0x4) != 0 {
-		return uintptr(gdbstub_ctx.psp)
+func exceptionFrameBase(core uint32) uintptr {
+	c := &gdbstub_ctx[core]
+	if (c.excReturn & 0x4) != 0 {
+		return uintptr(c.psp)
 	}
-	return uintptr(gdbstub_ctx.msp)
+	return uintptr(c.msp)
 }
 
-func exceptionFrameSize(frameBase uintptr) uint32 {
+func exceptionFrameSize(core uint32, frameBase uintptr) uint32 {
 	size := uint32(32)
-	if (gdbstub_ctx.excReturn & 0x10) == 0 {
+	if (gdbstub_ctx[core].excReturn & 0x10) == 0 {
 		size += 72
 	}
 	xpsr := volatile.LoadUint32((*uint32)(unsafe.Pointer(frameBase + 28)))
@@ -912,17 +935,19 @@ func exceptionFrameSize(frameBase uintptr) uint32 {
 	return size
 }
 
-func readGDBReg(reg int) (uint32, bool) {
-	frame := exceptionFrameBase()
+// readGDBReg reads register reg of core's saved context.
+func readGDBReg(core uint32, reg int) (uint32, bool) {
+	frame := exceptionFrameBase(core)
+	ctx := &gdbstub_ctx[core]
 	switch {
 	case reg >= 0 && reg <= 3:
 		return volatile.LoadUint32((*uint32)(unsafe.Pointer(frame + uintptr(reg)*4))), true
 	case reg >= 4 && reg <= 11:
-		return gdbstub_ctx.r4to11[reg-4], true
+		return ctx.r4to11[reg-4], true
 	case reg == 12:
 		return volatile.LoadUint32((*uint32)(unsafe.Pointer(frame + 16))), true
 	case reg == 13: // sp prior to exception stacking
-		return uint32(frame) + exceptionFrameSize(frame), true
+		return uint32(frame) + exceptionFrameSize(core, frame), true
 	case reg == 14: // lr
 		return volatile.LoadUint32((*uint32)(unsafe.Pointer(frame + 20))), true
 	case reg == 15: // pc
@@ -930,40 +955,61 @@ func readGDBReg(reg int) (uint32, bool) {
 	case reg == 16: // xpsr
 		return volatile.LoadUint32((*uint32)(unsafe.Pointer(frame + 28))), true
 	case hasHardwareFPU && reg >= 17 && reg <= 32: // s0..s15
-		if gdbstub_ctx.fpActive != 0 {
+		if ctx.fpActive != 0 {
 			return volatile.LoadUint32((*uint32)(unsafe.Pointer(frame + 32 + uintptr(reg-17)*4))), true
 		}
 		return 0, true
 	case hasHardwareFPU && reg >= 33 && reg <= 48: // s16..s31
-		if gdbstub_ctx.fpActive != 0 {
-			return gdbstub_ctx.s16to31[reg-33], true
+		if ctx.fpActive != 0 {
+			return ctx.s16to31[reg-33], true
 		}
 		return 0, true
 	case hasHardwareFPU && reg == 49: // fpscr
-		if gdbstub_ctx.fpActive != 0 {
+		if ctx.fpActive != 0 {
 			return volatile.LoadUint32((*uint32)(unsafe.Pointer(frame + 32 + 16*4))), true
 		}
 		return 0, true
+	case reg == regMSP, reg == regPSP:
+		// The interrupted code's stack pointers (org.gnu.gdb.arm.m-system),
+		// read only: the one the exception frame went on is sp's value.
+		onPSP := (ctx.excReturn & 0x4) != 0
+		if (reg == regPSP) == onPSP {
+			return uint32(frame) + exceptionFrameSize(core, frame), true
+		}
+		if reg == regPSP {
+			return ctx.psp, true
+		}
+		return ctx.msp, true
 	default:
 		return 0, false
 	}
 }
 
-func writeGDBReg(reg int, val uint32) bool {
-	frame := exceptionFrameBase()
+// regMSP and regPSP follow the core and FPU registers in the g packet: the
+// stack pointers of handler and thread mode. On a core stopped in an
+// interrupt handler, psp is where the running goroutine's stack is.
+const (
+	regMSP = numGDBRegs
+	regPSP = numGDBRegs + 1
+)
+
+// writeGDBReg writes register reg of core's saved context.
+func writeGDBReg(core uint32, reg int, val uint32) bool {
+	frame := exceptionFrameBase(core)
+	ctx := &gdbstub_ctx[core]
 	switch {
 	case reg >= 0 && reg <= 3:
 		volatile.StoreUint32((*uint32)(unsafe.Pointer(frame+uintptr(reg)*4)), val)
 		return true
 	case reg >= 4 && reg <= 11:
-		gdbstub_ctx.r4to11[reg-4] = val
+		ctx.r4to11[reg-4] = val
 		return true
 	case reg == 12:
 		volatile.StoreUint32((*uint32)(unsafe.Pointer(frame+16)), val)
 		return true
 	case reg == 13:
 		// Adjust saved PSP/MSP by relocating the hardware exception frame to val - frameSize.
-		fSize := exceptionFrameSize(frame)
+		fSize := exceptionFrameSize(core, frame)
 		newBase := uintptr(val - fSize)
 		if newBase != frame {
 			words := int(fSize / 4)
@@ -979,10 +1025,10 @@ func writeGDBReg(reg int, val uint32) bool {
 				}
 			}
 			// Clear STKALIGN bit if newBase is already 8-byte aligned and fSize included pad.
-			if (gdbstub_ctx.excReturn & 0x4) != 0 {
-				gdbstub_ctx.psp = uint32(newBase)
+			if (ctx.excReturn & 0x4) != 0 {
+				ctx.psp = uint32(newBase)
 			} else {
-				gdbstub_ctx.msp = uint32(newBase)
+				ctx.msp = uint32(newBase)
 			}
 		}
 		return true
@@ -1002,17 +1048,17 @@ func writeGDBReg(reg int, val uint32) bool {
 		volatile.StoreUint32((*uint32)(unsafe.Pointer(frame+28)), cleaned)
 		return true
 	case hasHardwareFPU && reg >= 17 && reg <= 32:
-		if gdbstub_ctx.fpActive != 0 {
+		if ctx.fpActive != 0 {
 			volatile.StoreUint32((*uint32)(unsafe.Pointer(frame+32+uintptr(reg-17)*4)), val)
 		}
 		return true
 	case hasHardwareFPU && reg >= 33 && reg <= 48:
-		if gdbstub_ctx.fpActive != 0 {
-			gdbstub_ctx.s16to31[reg-33] = val
+		if ctx.fpActive != 0 {
+			ctx.s16to31[reg-33] = val
 		}
 		return true
 	case hasHardwareFPU && reg == 49:
-		if gdbstub_ctx.fpActive != 0 {
+		if ctx.fpActive != 0 {
 			volatile.StoreUint32((*uint32)(unsafe.Pointer(frame+32+16*4)), val)
 		}
 		return true
@@ -1021,56 +1067,61 @@ func writeGDBReg(reg int, val uint32) bool {
 	}
 }
 
-func prepareSingleStep() {
-	pc, _ := readGDBReg(15)
+// prepareSingleStep arms a single step of core, which must be the calling
+// core: DEMCR and the FPB are each core's own.
+func prepareSingleStep(core uint32) {
+	ctx := &gdbstub_ctx[core]
+	pc, _ := readGDBReg(core, 15)
 	pc &^= 1
 
 	// Temporarily bypass an active breakpoint at the current PC for this single step.
 	if swIdx := findSWBP(pc); swIdx >= 0 {
 		_ = probeWrite16(uintptr(pc), swBPs[swIdx].origInsn)
 		syncICacheAddr(pc)
-		tempSWBypassIdx = int8(swIdx)
+		tempSWBypassIdx[core] = int8(swIdx)
 	}
 	if hwIdx := findHWBP(pc); hwIdx >= 0 {
 		_ = probeWrite32(regFPBComp0+uintptr(hwIdx)*4, 0)
 		dsb()
 		isb()
-		tempHWBypassIdx = int8(hwIdx)
+		tempHWBypassIdx[core] = int8(hwIdx)
 	}
 
-	if !stepping {
-		savedUserBasePri = gdbstub_ctx.basepri
-		stepping = true
+	if !stepping[core] {
+		savedUserBasePri[core] = ctx.basepri
+		stepping[core] = true
 	}
 	// Mask app interrupts and SysTick/PendSV during single-step while keeping
 	// USB (1*step) and DebugMonitor (2*step) unmasked.
-	if gdbstub_ctx.basepri == 0 || uint8(gdbstub_ctx.basepri) > stepBasePri {
-		gdbstub_ctx.basepri = uint32(stepBasePri)
+	if ctx.basepri == 0 || uint8(ctx.basepri) > stepBasePri {
+		ctx.basepri = uint32(stepBasePri)
 	}
 	mmioStore32(regDEMCR, mmioLoad32(regDEMCR)|demcrMonStep)
 	dsb()
 	isb()
 }
 
-func restoreAfterSingleStep() {
+// restoreAfterSingleStep undoes prepareSingleStep on core, the calling core.
+func restoreAfterSingleStep(core uint32) {
+	ctx := &gdbstub_ctx[core]
 	mmioStore32(regDEMCR, mmioLoad32(regDEMCR)&^demcrMonStep)
-	if stepping {
-		if gdbstub_ctx.basepri == uint32(stepBasePri) {
-			gdbstub_ctx.basepri = savedUserBasePri
+	if stepping[core] {
+		if ctx.basepri == uint32(stepBasePri) {
+			ctx.basepri = savedUserBasePri[core]
 		}
-		stepping = false
+		stepping[core] = false
 	}
-	if tempSWBypassIdx >= 0 {
-		idx := int(tempSWBypassIdx)
-		tempSWBypassIdx = -1
+	if tempSWBypassIdx[core] >= 0 {
+		idx := int(tempSWBypassIdx[core])
+		tempSWBypassIdx[core] = -1
 		if idx < maxSWBreakpoints && swBPs[idx].active {
 			_ = probeWrite16(uintptr(swBPs[idx].addr), bkptInsn)
 			syncICacheAddr(swBPs[idx].addr)
 		}
 	}
-	if tempHWBypassIdx >= 0 {
-		idx := int(tempHWBypassIdx)
-		tempHWBypassIdx = -1
+	if tempHWBypassIdx[core] >= 0 {
+		idx := int(tempHWBypassIdx[core])
+		tempHWBypassIdx[core] = -1
 		if idx < int(numFPBCode) && hwBPs[idx].active {
 			if compVal, ok := encodeFPBComp(hwBPs[idx].addr); ok {
 				_ = probeWrite32(regFPBComp0+uintptr(idx)*4, compVal)
@@ -1088,78 +1139,4 @@ func systemReset() {
 	for {
 		wfi()
 	}
-}
-
-// onTrap is invoked on the dedicated debug stack by DebugMonitorHandler in monitor.S.
-//
-//sigo:export onTrap gdbstub_onTrap
-//sigo:required onTrap
-func onTrap() {
-	inTrap.Store(1)
-
-	dfsr := mmioLoad32(regDFSR)
-	mmioStore32(regDFSR, dfsr&dfsrAllMask)
-	mmioStore32(regDEMCR, mmioLoad32(regDEMCR)&^(demcrMonStep|demcrMonPend))
-	restoreAfterSingleStep()
-
-	// Ensure USB IRQ remains higher urgency than DebugMonitorHandler.
-	ElevateUSBPriorities()
-
-	// Freeze non-debug application USB functions while halted.
-	transportSetFrozen(true)
-
-	// Classify stop reason.
-	lastStopSignal = 5 // SIGTRAP
-	lastStopWatchKind = watchNone
-	lastStopWatchAddr = 0
-	lastStopSWBreak = false
-	lastStopHWBreak = false
-
-	wasCtrlC := ctrlCPending.Swap(0) != 0
-	wasWaitBarrier := waitBarrier.Swap(0) != 0
-
-	pc, _ := readGDBReg(15)
-	pcAligned := pc &^ 1
-
-	if (dfsr & dfsrDwtTrap) != 0 {
-		for i := uint8(0); i < numDWTComp; i++ {
-			fn, ok := probeRead32(regDWTFunc + uintptr(i)*16)
-			if ok && (fn&dwtFuncMatched) != 0 && wps[i].active {
-				lastStopWatchKind = wps[i].kind
-				lastStopWatchAddr = wps[i].addr
-				break
-			}
-		}
-	} else if (dfsr & dfsrBkpt) != 0 {
-		if findSWBP(pcAligned) >= 0 {
-			lastStopSWBreak = true
-		} else if findHWBP(pcAligned) >= 0 {
-			lastStopHWBreak = true
-		} else {
-			// Hardcoded BKPT instruction in user code (e.g. gdbstub.Breakpoint()):
-			// advance stacked PC past the 16-bit BKPT so 'continue' proceeds cleanly.
-			insn, ok := probeRead16(uintptr(pcAligned))
-			if ok && (insn&0xFF00) == 0xBE00 {
-				_ = writeGDBReg(15, pcAligned+2)
-			}
-		}
-	} else if wasCtrlC && !wasWaitBarrier {
-		lastStopSignal = 2 // SIGINT
-	}
-
-	// If a GDB session is already attached, immediately send the asynchronous stop reply.
-	if attached.Load() != 0 {
-		sendStopReply()
-	}
-
-	// Run synchronous RSP command loop until GDB resumes ('c', 's', 'D', 'k').
-	action := rspCommandLoop()
-
-	if action == rspActionContinue || action == rspActionDetach {
-		pm := disableIRQs()
-		transportSetFrozen(false)
-		restoreIRQs(pm)
-	}
-
-	inTrap.Store(0)
 }
