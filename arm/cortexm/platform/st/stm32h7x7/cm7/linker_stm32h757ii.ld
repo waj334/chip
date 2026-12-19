@@ -38,6 +38,9 @@ SECTIONS
 {
 	.itcm (NOLOAD) : ALIGN(32)
 	{
+#ifdef NIL_GUARD_SIZE
+		. += (ORIGIN(TEXT) != ORIGIN(ITCM) && ABSOLUTE(.) < (NIL_GUARD_SIZE)) ? ((NIL_GUARD_SIZE) - ABSOLUTE(.)) : 0;
+#endif
 		__itcm_start = .;
 		KEEP(*(.itcm))
 		KEEP(*(.itcm.*))

@@ -29,6 +29,9 @@ SECTIONS
 {
 	.flash (NOLOAD) : ALIGN(32)
 	{
+#ifdef NIL_GUARD_SIZE
+		. += (ORIGIN(TEXT) != ORIGIN(FLASH) && ABSOLUTE(.) < (NIL_GUARD_SIZE)) ? ((NIL_GUARD_SIZE) - ABSOLUTE(.)) : 0;
+#endif
 		__flash_start = .;
 		KEEP(*(.flash))
 		KEEP(*(.flash.*))

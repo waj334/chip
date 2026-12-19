@@ -30,6 +30,15 @@ SECTIONS
 
         KEEP(*(.isr_vector))
 
+        /*
+         * A nilguard build makes accesses to [0, NIL_GUARD_SIZE) fault: no
+         * code or data may sit there. The vector table may, since vector
+         * fetches ignore the MPU.
+         */
+        #ifdef NIL_GUARD_SIZE
+            . += (ABSOLUTE(.) < (NIL_GUARD_SIZE)) ? ((NIL_GUARD_SIZE) - ABSOLUTE(.)) : 0;
+        #endif
+
         #ifdef POST_VECTOR_SECTIONS
             POST_VECTOR_SECTIONS
         #endif

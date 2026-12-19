@@ -30,6 +30,9 @@ SECTIONS
 {
 	.ssram1 (NOLOAD) : ALIGN(32)
 	{
+#ifdef NIL_GUARD_SIZE
+		. += (ORIGIN(TEXT) != ORIGIN(SSRAM1) && ABSOLUTE(.) < (NIL_GUARD_SIZE)) ? ((NIL_GUARD_SIZE) - ABSOLUTE(.)) : 0;
+#endif
 		__ssram1_start = .;
 		KEEP(*(.ssram1))
 		KEEP(*(.ssram1.*))

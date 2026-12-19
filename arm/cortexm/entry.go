@@ -80,6 +80,9 @@ func _entry() {
 	// Point VTOR at this image's vector table (e.g. when linked at a bootloader offset).
 	initVTOR()
 
+	// Make accesses near address 0 fault, if the build relies on that.
+	initNilGuard()
+
 	// Run pre-initialization code.
 	preinit()
 

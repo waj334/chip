@@ -11,6 +11,9 @@ func currentLastRestorePSP() uintptr
 
 //go:export hardfault runtime.hardfault
 func hardfault(estack *exceptionFrame) {
+	if recoverNilFault(&estack.basicExceptionFrame) {
+		return
+	}
 	allowAllocFromInterrupt = false
 	print("core=", CoreID(), " ")
 	printHexLine("lastExcReturn=", currentLastExcReturn())

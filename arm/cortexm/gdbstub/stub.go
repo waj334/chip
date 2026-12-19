@@ -736,6 +736,9 @@ func mpuAllowsByte(addr uint32, write bool) bool {
 			continue
 		}
 		rbar := mmioLoad32(regMPURBAR)
+		if ignoreNilGuardRegion && isNilGuardRegion(r, dregion, rbar, rasr) {
+			continue
+		}
 		sizeField := (rasr >> 1) & 0x1F
 		if sizeField < 4 {
 			continue
@@ -778,6 +781,14 @@ func mpuAllowsByte(addr uint32, write bool) bool {
 		return false
 	}
 	return true
+}
+
+// isNilGuardRegion reports whether MPU region r is the one
+// cortexm.initNilGuard sets up: the highest region, covering the first 4 KB
+// with no access.
+func isNilGuardRegion(r, dregion, rbar, rasr uint32) bool {
+	const guardRASR = 1<<28 | 11<<1 | 1 // XN, AP=000, 4 KB, enabled
+	return r == dregion-1 && rbar&^0x1F == 0 && rasr == guardRASR
 }
 
 func mpuAllowsRange(addr uint32, length uint32, write bool) bool {

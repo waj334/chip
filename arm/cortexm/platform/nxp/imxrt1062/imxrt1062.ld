@@ -82,9 +82,14 @@ SECTIONS
     /*
      * Hot functions placed in zero-wait-state ITCM (//sigo:section .fastcode).
      * The first 32 bytes of ITCM (0x00000000..0x0000001F) are reserved so the
-     * MPU traps NULL pointer dereferences.
+     * MPU traps NULL pointer dereferences; with the nilguard tag the whole
+     * guard (NIL_GUARD_SIZE bytes) is.
      */
+#ifdef NIL_GUARD_SIZE
+    .fastcode (ORIGIN(ITCM) + (NIL_GUARD_SIZE)) : ALIGN(8)
+#else
     .fastcode (ORIGIN(ITCM) + 32) : ALIGN(8)
+#endif
     {
         __fastcode_start = .;
         KEEP(*(.fastcode .fastcode.*))
