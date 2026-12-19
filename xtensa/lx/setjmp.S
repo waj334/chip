@@ -2,7 +2,7 @@
 // picolibc without its machine code (see SiGo's sysroot.mk), so the runtime
 // provides these for defer and panic.
 //
-// jmp_buf (runtime.jmp_buf, 160 bytes; 24 used):
+// jmp_buf (runtime.jmp_buf, 24 bytes):
 //   0  setjmp's a0: the return address into its caller, with the call size
 //   4  setjmp's a1
 //   8  the caller's a0-a3, from the base save area below setjmp's a1
