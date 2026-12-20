@@ -3,6 +3,7 @@
 package lptim
 
 import (
+	"runtime"
 	"unsafe"
 	"volatile"
 )
@@ -839,22 +840,29 @@ func (r *RegisterCrType) SetRstare(value bool) {
 // RegisterCmpType Compare Register
 type RegisterCmpType uint32
 
+// Load reads the register. A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCmpType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
+// Store writes value without waiting for the write to complete: see
+// StoreAndWait.
 func (r *RegisterCmpType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits sets the bits in mask and waits for the write to complete.
 func (r *RegisterCmpType) StoreBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value|mask)
+	r.WaitWrite()
 }
 
+// ClearBits clears the bits in mask and waits for the write to complete.
 func (r *RegisterCmpType) ClearBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value&^mask)
+	r.WaitWrite()
 }
 
 func (r *RegisterCmpType) HasBits(mask uint32) bool {
@@ -868,34 +876,75 @@ const (
 )
 
 // GetCmp Compare value
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCmpType) GetCmp() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterCmpFieldCmpMask) >> RegisterCmpFieldCmpShift)
 }
 
 // SetCmp Compare value
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCmpType) SetCmp(value uint16) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCmpFieldCmpMask)|(uint32(value)<<RegisterCmpFieldCmpShift))
+	r.WaitWrite()
+}
+
+// WriteComplete reports whether the last write to the register has
+// completed: ISR.CMPOK is set. Until then the register must not be written
+// again, and a read may return a stale value.
+//
+// WaitWrite clears the flag, so WriteComplete reports false again after
+// it until the next write completes.
+func (r *RegisterCmpType) WriteComplete() bool {
+	return volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), -20)))&0x8 != 0
+}
+
+// WaitWrite waits, yielding, until the last write to the register has
+// completed (ISR.CMPOK is set),
+// then clears the flag through ICR.CMPOKCF so that the next write can be
+// waited for. It does not time out: the peripheral's
+// clock must be running.
+func (r *RegisterCmpType) WaitWrite() {
+	for !(volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), -20)))&0x8 != 0) {
+		runtime.Gosched()
+	}
+	volatile.StoreUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), -16)), 0x8)
+}
+
+// StoreAndWait stores value, then waits for the write to complete (see
+// WaitWrite).
+func (r *RegisterCmpType) StoreAndWait(value uint32) {
+	r.Store(value)
+	r.WaitWrite()
 }
 
 // RegisterArrType Autoreload Register
 type RegisterArrType uint32
 
+// Load reads the register. A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterArrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
+// Store writes value without waiting for the write to complete: see
+// StoreAndWait.
 func (r *RegisterArrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits sets the bits in mask and waits for the write to complete.
 func (r *RegisterArrType) StoreBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value|mask)
+	r.WaitWrite()
 }
 
+// ClearBits clears the bits in mask and waits for the write to complete.
 func (r *RegisterArrType) ClearBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value&^mask)
+	r.WaitWrite()
 }
 
 func (r *RegisterArrType) HasBits(mask uint32) bool {
@@ -909,13 +958,47 @@ const (
 )
 
 // GetArr Auto reload value
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterArrType) GetArr() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterArrFieldArrMask) >> RegisterArrFieldArrShift)
 }
 
 // SetArr Auto reload value
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterArrType) SetArr(value uint16) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterArrFieldArrMask)|(uint32(value)<<RegisterArrFieldArrShift))
+	r.WaitWrite()
+}
+
+// WriteComplete reports whether the last write to the register has
+// completed: ISR.ARROK is set. Until then the register must not be written
+// again, and a read may return a stale value.
+//
+// WaitWrite clears the flag, so WriteComplete reports false again after
+// it until the next write completes.
+func (r *RegisterArrType) WriteComplete() bool {
+	return volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), -24)))&0x10 != 0
+}
+
+// WaitWrite waits, yielding, until the last write to the register has
+// completed (ISR.ARROK is set),
+// then clears the flag through ICR.ARROKCF so that the next write can be
+// waited for. It does not time out: the peripheral's
+// clock must be running.
+func (r *RegisterArrType) WaitWrite() {
+	for !(volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), -24)))&0x10 != 0) {
+		runtime.Gosched()
+	}
+	volatile.StoreUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), -20)), 0x10)
+}
+
+// StoreAndWait stores value, then waits for the write to complete (see
+// WaitWrite).
+func (r *RegisterArrType) StoreAndWait(value uint32) {
+	r.Store(value)
+	r.WaitWrite()
 }
 
 // RegisterCntType Counter Register

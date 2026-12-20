@@ -3,6 +3,9 @@
 
 include "base.td"
 
+// The Layer1 and Layer2 registers except LTDC_LxCLUTWR are shadowed: writes
+// take effect on a reload through LTDC_SRCR, and reads return the active value
+// until then (RM0399 33.4.1 "Reload shadow registers", 33.7.6).
 def LTDCPeripheral : PeripheralType<"LTDC", "LCD-TFT Controller"> {
   let accessWidth = 32;
   let registers = [
@@ -73,48 +76,48 @@ def LTDCPeripheral : PeripheralType<"LTDC", "LCD-TFT Controller"> {
       Field<"VSYNCS", 2, 1, ReadWrite, "Vertical Synchronization display Status">,
       Field<"HSYNCS", 3, 1, ReadWrite, "Horizontal Synchronization display Status">,
     ], "Current Display Status Register">,
-    Register<"L1CR", 0x84, 32, [
+    ShadowedRegister<"L1CR", 0x84, 32, [
       Field<"LEN", 0, 1, ReadWrite, "Layer Enable">,
       Field<"COLKEN", 1, 1, ReadWrite, "Color Keying Enable">,
       Field<"CLUTEN", 4, 1, ReadWrite, "Color Look-Up Table Enable">,
     ], "Layerx Control Register">,
-    Register<"L1WHPCR", 0x88, 32, [
+    ShadowedRegister<"L1WHPCR", 0x88, 32, [
       Field<"WHSTPOS", 0, 12, ReadWrite, "Window Horizontal Start Position">,
       Field<"WHSPPOS", 16, 12, ReadWrite, "Window Horizontal Stop Position">,
     ], "Layerx Window Horizontal Position Configuration Register">,
-    Register<"L1WVPCR", 0x8c, 32, [
+    ShadowedRegister<"L1WVPCR", 0x8c, 32, [
       Field<"WVSTPOS", 0, 11, ReadWrite, "Window Vertical Start Position">,
       Field<"WVSPPOS", 16, 11, ReadWrite, "Window Vertical Stop Position">,
     ], "Layerx Window Vertical Position Configuration Register">,
-    Register<"L1CKCR", 0x90, 32, [
+    ShadowedRegister<"L1CKCR", 0x90, 32, [
       Field<"CKBLUE", 0, 8, ReadWrite, "Color Key Blue value">,
       Field<"CKGREEN", 8, 8, ReadWrite, "Color Key Green value">,
       Field<"CKRED", 16, 8, ReadWrite, "Color Key Red value">,
     ], "Layerx Color Keying Configuration Register">,
-    Register<"L1PFCR", 0x94, 32, [
+    ShadowedRegister<"L1PFCR", 0x94, 32, [
       Field<"PF", 0, 3, ReadWrite, "Pixel Format">,
     ], "Layerx Pixel Format Configuration Register">,
-    Register<"L1CACR", 0x98, 32, [
+    ShadowedRegister<"L1CACR", 0x98, 32, [
       Field<"CONSTA", 0, 8, ReadWrite, "Constant Alpha">,
     ], "Layerx Constant Alpha Configuration Register">,
-    Register<"L1DCCR", 0x9c, 32, [
+    ShadowedRegister<"L1DCCR", 0x9c, 32, [
       Field<"DCBLUE", 0, 8, ReadWrite, "Default Color Blue">,
       Field<"DCGREEN", 8, 8, ReadWrite, "Default Color Green">,
       Field<"DCRED", 16, 8, ReadWrite, "Default Color Red">,
       Field<"DCALPHA", 24, 8, ReadWrite, "Default Color Alpha">,
     ], "Layerx Default Color Configuration Register">,
-    Register<"L1BFCR", 0xa0, 32, [
+    ShadowedRegister<"L1BFCR", 0xa0, 32, [
       Field<"BF2", 0, 3, ReadWrite, "Blending Factor 2">,
       Field<"BF1", 8, 3, ReadWrite, "Blending Factor 1">,
     ], "Layerx Blending Factors Configuration Register">,
-    Register<"L1CFBAR", 0xac, 32, [
+    ShadowedRegister<"L1CFBAR", 0xac, 32, [
       Field<"CFBADD", 0, 32, ReadWrite, "Color Frame Buffer Start Address">,
     ], "Layerx Color Frame Buffer Address Register">,
-    Register<"L1CFBLR", 0xb0, 32, [
+    ShadowedRegister<"L1CFBLR", 0xb0, 32, [
       Field<"CFBLL", 0, 13, ReadWrite, "Color Frame Buffer Line Length">,
       Field<"CFBP", 16, 13, ReadWrite, "Color Frame Buffer Pitch in bytes">,
     ], "Layerx Color Frame Buffer Length Register">,
-    Register<"L1CFBLNR", 0xb4, 32, [
+    ShadowedRegister<"L1CFBLNR", 0xb4, 32, [
       Field<"CFBLNBR", 0, 11, ReadWrite, "Frame Buffer Line Number">,
     ], "Layerx ColorFrame Buffer Line Number Register">,
     Register<"L1CLUTWR", 0xc4, 32, [
@@ -123,48 +126,48 @@ def LTDCPeripheral : PeripheralType<"LTDC", "LCD-TFT Controller"> {
       Field<"RED", 16, 8, ReadWrite, "Red value">,
       Field<"CLUTADD", 24, 8, ReadWrite, "CLUT Address">,
     ], "Layerx CLUT Write Register">,
-    Register<"L2CR", 0x104, 32, [
+    ShadowedRegister<"L2CR", 0x104, 32, [
       Field<"LEN", 0, 1, ReadWrite, "Layer Enable">,
       Field<"COLKEN", 1, 1, ReadWrite, "Color Keying Enable">,
       Field<"CLUTEN", 4, 1, ReadWrite, "Color Look-Up Table Enable">,
     ], "Layerx Control Register">,
-    Register<"L2WHPCR", 0x108, 32, [
+    ShadowedRegister<"L2WHPCR", 0x108, 32, [
       Field<"WHSTPOS", 0, 12, ReadWrite, "Window Horizontal Start Position">,
       Field<"WHSPPOS", 16, 12, ReadWrite, "Window Horizontal Stop Position">,
     ], "Layerx Window Horizontal Position Configuration Register">,
-    Register<"L2WVPCR", 0x10c, 32, [
+    ShadowedRegister<"L2WVPCR", 0x10c, 32, [
       Field<"WVSTPOS", 0, 11, ReadWrite, "Window Vertical Start Position">,
       Field<"WVSPPOS", 16, 11, ReadWrite, "Window Vertical Stop Position">,
     ], "Layerx Window Vertical Position Configuration Register">,
-    Register<"L2CKCR", 0x110, 32, [
+    ShadowedRegister<"L2CKCR", 0x110, 32, [
       Field<"CKBLUE", 0, 8, ReadWrite, "Color Key Blue value">,
       Field<"CKGREEN", 8, 8, ReadWrite, "Color Key Green value">,
       Field<"CKRED", 16, 8, ReadWrite, "Color Key Red value">,
     ], "Layerx Color Keying Configuration Register">,
-    Register<"L2PFCR", 0x114, 32, [
+    ShadowedRegister<"L2PFCR", 0x114, 32, [
       Field<"PF", 0, 3, ReadWrite, "Pixel Format">,
     ], "Layerx Pixel Format Configuration Register">,
-    Register<"L2CACR", 0x118, 32, [
+    ShadowedRegister<"L2CACR", 0x118, 32, [
       Field<"CONSTA", 0, 8, ReadWrite, "Constant Alpha">,
     ], "Layerx Constant Alpha Configuration Register">,
-    Register<"L2DCCR", 0x11c, 32, [
+    ShadowedRegister<"L2DCCR", 0x11c, 32, [
       Field<"DCBLUE", 0, 8, ReadWrite, "Default Color Blue">,
       Field<"DCGREEN", 8, 8, ReadWrite, "Default Color Green">,
       Field<"DCRED", 16, 8, ReadWrite, "Default Color Red">,
       Field<"DCALPHA", 24, 8, ReadWrite, "Default Color Alpha">,
     ], "Layerx Default Color Configuration Register">,
-    Register<"L2BFCR", 0x120, 32, [
+    ShadowedRegister<"L2BFCR", 0x120, 32, [
       Field<"BF2", 0, 3, ReadWrite, "Blending Factor 2">,
       Field<"BF1", 8, 3, ReadWrite, "Blending Factor 1">,
     ], "Layerx Blending Factors Configuration Register">,
-    Register<"L2CFBAR", 0x12c, 32, [
+    ShadowedRegister<"L2CFBAR", 0x12c, 32, [
       Field<"CFBADD", 0, 32, ReadWrite, "Color Frame Buffer Start Address">,
     ], "Layerx Color Frame Buffer Address Register">,
-    Register<"L2CFBLR", 0x130, 32, [
+    ShadowedRegister<"L2CFBLR", 0x130, 32, [
       Field<"CFBLL", 0, 13, ReadWrite, "Color Frame Buffer Line Length">,
       Field<"CFBP", 16, 13, ReadWrite, "Color Frame Buffer Pitch in bytes">,
     ], "Layerx Color Frame Buffer Length Register">,
-    Register<"L2CFBLNR", 0x134, 32, [
+    ShadowedRegister<"L2CFBLNR", 0x134, 32, [
       Field<"CFBLNBR", 0, 11, ReadWrite, "Frame Buffer Line Number">,
     ], "Layerx ColorFrame Buffer Line Number Register">,
     Register<"L2CLUTWR", 0x144, 32, [

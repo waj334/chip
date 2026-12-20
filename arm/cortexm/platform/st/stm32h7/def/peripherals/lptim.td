@@ -3,6 +3,10 @@
 
 include "base.td"
 
+// LPTIM_ARR and LPTIM_CMP writes complete in the LPTIM clock domain:
+// LPTIM_ISR.ARROK/CMPOK are set then, and writing again before is
+// unpredictable (RM0399 45.4.11 "Register update"). The writes only complete
+// while the LPTIM is enabled.
 def LPTIMPeripheral : PeripheralType<"LPTIM", "Low power timer"> {
   let accessWidth = 32;
   let registers = [
@@ -55,10 +59,10 @@ def LPTIMPeripheral : PeripheralType<"LPTIM", "Low power timer"> {
       Field<"COUNTRST", 3, 1, ReadWriteOneToSet, "Counter reset">,
       Field<"RSTARE", 4, 1, ReadWrite, "Reset after read enable">,
     ], "Control Register">,
-    Register<"CMP", 0x14, 32, [
+    SyncedRegister<"CMP", 0x14, 32, WriteSync<"ISR", "CMPOK", true, "ICR", "CMPOKCF">, [
       Field<"CMP", 0, 16, ReadWrite, "Compare value">,
     ], "Compare Register">,
-    Register<"ARR", 0x18, 32, [
+    SyncedRegister<"ARR", 0x18, 32, WriteSync<"ISR", "ARROK", true, "ICR", "ARROKCF">, [
       Field<"ARR", 0, 16, ReadWrite, "Auto reload value">,
     ], "Autoreload Register">,
     Register<"CNT", 0x1c, 32, [

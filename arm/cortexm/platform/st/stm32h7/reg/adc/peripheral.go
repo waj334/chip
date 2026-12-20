@@ -2301,22 +2301,13 @@ func (r *RegisterDrType) SetRdata(value uint16) {
 // RegisterJsqrType ADC group injected sequencer register
 type RegisterJsqrType uint32
 
+// Load reads the register. Writes to the register are queued: a read returns the entry in use, not the last value written.
 func (r *RegisterJsqrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterJsqrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterJsqrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterJsqrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterJsqrType) HasBits(mask uint32) bool {
@@ -2330,13 +2321,10 @@ const (
 )
 
 // GetJl ADC group injected sequencer scan length
+//
+// Writes to the register are queued: a read returns the entry in use, not the last value written.
 func (r *RegisterJsqrType) GetJl() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterJsqrFieldJlMask) >> RegisterJsqrFieldJlShift)
-}
-
-// SetJl ADC group injected sequencer scan length
-func (r *RegisterJsqrType) SetJl(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterJsqrFieldJlMask)|(uint32(value)<<RegisterJsqrFieldJlShift))
 }
 
 const (
@@ -2345,13 +2333,10 @@ const (
 )
 
 // GetJextsel ADC group injected external trigger source
+//
+// Writes to the register are queued: a read returns the entry in use, not the last value written.
 func (r *RegisterJsqrType) GetJextsel() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterJsqrFieldJextselMask) >> RegisterJsqrFieldJextselShift)
-}
-
-// SetJextsel ADC group injected external trigger source
-func (r *RegisterJsqrType) SetJextsel(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterJsqrFieldJextselMask)|(uint32(value)<<RegisterJsqrFieldJextselShift))
 }
 
 const (
@@ -2360,13 +2345,10 @@ const (
 )
 
 // GetJexten ADC group injected external trigger polarity
+//
+// Writes to the register are queued: a read returns the entry in use, not the last value written.
 func (r *RegisterJsqrType) GetJexten() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterJsqrFieldJextenMask) >> RegisterJsqrFieldJextenShift)
-}
-
-// SetJexten ADC group injected external trigger polarity
-func (r *RegisterJsqrType) SetJexten(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterJsqrFieldJextenMask)|(uint32(value)<<RegisterJsqrFieldJextenShift))
 }
 
 const (
@@ -2375,13 +2357,10 @@ const (
 )
 
 // GetJsq1 ADC group injected sequencer rank 1
+//
+// Writes to the register are queued: a read returns the entry in use, not the last value written.
 func (r *RegisterJsqrType) GetJsq1() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterJsqrFieldJsq1Mask) >> RegisterJsqrFieldJsq1Shift)
-}
-
-// SetJsq1 ADC group injected sequencer rank 1
-func (r *RegisterJsqrType) SetJsq1(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterJsqrFieldJsq1Mask)|(uint32(value)<<RegisterJsqrFieldJsq1Shift))
 }
 
 const (
@@ -2390,13 +2369,10 @@ const (
 )
 
 // GetJsq2 ADC group injected sequencer rank 2
+//
+// Writes to the register are queued: a read returns the entry in use, not the last value written.
 func (r *RegisterJsqrType) GetJsq2() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterJsqrFieldJsq2Mask) >> RegisterJsqrFieldJsq2Shift)
-}
-
-// SetJsq2 ADC group injected sequencer rank 2
-func (r *RegisterJsqrType) SetJsq2(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterJsqrFieldJsq2Mask)|(uint32(value)<<RegisterJsqrFieldJsq2Shift))
 }
 
 const (
@@ -2405,13 +2381,10 @@ const (
 )
 
 // GetJsq3 ADC group injected sequencer rank 3
+//
+// Writes to the register are queued: a read returns the entry in use, not the last value written.
 func (r *RegisterJsqrType) GetJsq3() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterJsqrFieldJsq3Mask) >> RegisterJsqrFieldJsq3Shift)
-}
-
-// SetJsq3 ADC group injected sequencer rank 3
-func (r *RegisterJsqrType) SetJsq3(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterJsqrFieldJsq3Mask)|(uint32(value)<<RegisterJsqrFieldJsq3Shift))
 }
 
 const (
@@ -2420,13 +2393,96 @@ const (
 )
 
 // GetJsq4 ADC group injected sequencer rank 4
+//
+// Writes to the register are queued: a read returns the entry in use, not the last value written.
 func (r *RegisterJsqrType) GetJsq4() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterJsqrFieldJsq4Mask) >> RegisterJsqrFieldJsq4Shift)
 }
 
-// SetJsq4 ADC group injected sequencer rank 4
-func (r *RegisterJsqrType) SetJsq4(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterJsqrFieldJsq4Mask)|(uint32(value)<<RegisterJsqrFieldJsq4Shift))
+// RegisterJsqrValue is a whole value of the JSQR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// writes to the register are queued: a read returns the entry in use, not the last value written.
+type RegisterJsqrValue uint32
+
+// LoadValue reads the register. Writes to the register are queued: a read returns the entry in use, not the last value written.
+func (r *RegisterJsqrType) LoadValue() RegisterJsqrValue {
+	return RegisterJsqrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterJsqrType) StoreValue(v RegisterJsqrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetJl returns the JL field of v.
+func (v RegisterJsqrValue) GetJl() uint8 {
+	return uint8((v & RegisterJsqrFieldJlMask) >> RegisterJsqrFieldJlShift)
+}
+
+// WithJl returns v with the JL field set to value.
+func (v RegisterJsqrValue) WithJl(value uint8) RegisterJsqrValue {
+	return (v &^ RegisterJsqrFieldJlMask) | ((RegisterJsqrValue(value) << RegisterJsqrFieldJlShift) & RegisterJsqrFieldJlMask)
+}
+
+// GetJextsel returns the JEXTSEL field of v.
+func (v RegisterJsqrValue) GetJextsel() uint8 {
+	return uint8((v & RegisterJsqrFieldJextselMask) >> RegisterJsqrFieldJextselShift)
+}
+
+// WithJextsel returns v with the JEXTSEL field set to value.
+func (v RegisterJsqrValue) WithJextsel(value uint8) RegisterJsqrValue {
+	return (v &^ RegisterJsqrFieldJextselMask) | ((RegisterJsqrValue(value) << RegisterJsqrFieldJextselShift) & RegisterJsqrFieldJextselMask)
+}
+
+// GetJexten returns the JEXTEN field of v.
+func (v RegisterJsqrValue) GetJexten() uint8 {
+	return uint8((v & RegisterJsqrFieldJextenMask) >> RegisterJsqrFieldJextenShift)
+}
+
+// WithJexten returns v with the JEXTEN field set to value.
+func (v RegisterJsqrValue) WithJexten(value uint8) RegisterJsqrValue {
+	return (v &^ RegisterJsqrFieldJextenMask) | ((RegisterJsqrValue(value) << RegisterJsqrFieldJextenShift) & RegisterJsqrFieldJextenMask)
+}
+
+// GetJsq1 returns the JSQ1 field of v.
+func (v RegisterJsqrValue) GetJsq1() uint8 {
+	return uint8((v & RegisterJsqrFieldJsq1Mask) >> RegisterJsqrFieldJsq1Shift)
+}
+
+// WithJsq1 returns v with the JSQ1 field set to value.
+func (v RegisterJsqrValue) WithJsq1(value uint8) RegisterJsqrValue {
+	return (v &^ RegisterJsqrFieldJsq1Mask) | ((RegisterJsqrValue(value) << RegisterJsqrFieldJsq1Shift) & RegisterJsqrFieldJsq1Mask)
+}
+
+// GetJsq2 returns the JSQ2 field of v.
+func (v RegisterJsqrValue) GetJsq2() uint8 {
+	return uint8((v & RegisterJsqrFieldJsq2Mask) >> RegisterJsqrFieldJsq2Shift)
+}
+
+// WithJsq2 returns v with the JSQ2 field set to value.
+func (v RegisterJsqrValue) WithJsq2(value uint8) RegisterJsqrValue {
+	return (v &^ RegisterJsqrFieldJsq2Mask) | ((RegisterJsqrValue(value) << RegisterJsqrFieldJsq2Shift) & RegisterJsqrFieldJsq2Mask)
+}
+
+// GetJsq3 returns the JSQ3 field of v.
+func (v RegisterJsqrValue) GetJsq3() uint8 {
+	return uint8((v & RegisterJsqrFieldJsq3Mask) >> RegisterJsqrFieldJsq3Shift)
+}
+
+// WithJsq3 returns v with the JSQ3 field set to value.
+func (v RegisterJsqrValue) WithJsq3(value uint8) RegisterJsqrValue {
+	return (v &^ RegisterJsqrFieldJsq3Mask) | ((RegisterJsqrValue(value) << RegisterJsqrFieldJsq3Shift) & RegisterJsqrFieldJsq3Mask)
+}
+
+// GetJsq4 returns the JSQ4 field of v.
+func (v RegisterJsqrValue) GetJsq4() uint8 {
+	return uint8((v & RegisterJsqrFieldJsq4Mask) >> RegisterJsqrFieldJsq4Shift)
+}
+
+// WithJsq4 returns v with the JSQ4 field set to value.
+func (v RegisterJsqrValue) WithJsq4(value uint8) RegisterJsqrValue {
+	return (v &^ RegisterJsqrFieldJsq4Mask) | ((RegisterJsqrValue(value) << RegisterJsqrFieldJsq4Shift) & RegisterJsqrFieldJsq4Mask)
 }
 
 // RegisterOfr1Type ADC offset number 1 register

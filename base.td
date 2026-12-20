@@ -143,6 +143,47 @@ class RepeatingField<string Name, int Count, int Offset, int Width, AccessMode A
     let count = Count;
 }
 
+// What reading a register returns relative to what was last written to it.
+// Neither the SVD format nor vendor SVDs carry this: set it by hand from the
+// reference manual.
+class ReadBack<string Value> : StringValue<Value>;
+
+// Reads return the last value written. Per-field read-modify-write setters are
+// safe. The default.
+def ReadsWritten : ReadBack<"">;
+
+// Writes go to a shadow copy that becomes active on a reload the software or
+// the hardware triggers; reads return the active value until then (STM32 LTDC
+// layer registers). A read-modify-write before the reload rebuilds from the
+// old value and drops the earlier pending write, so the generator emits no
+// per-field setters: build the whole value and store it once.
+def ReadsActive : ReadBack<"active">;
+
+// Writes are queued and reads return the entry in use (STM32 ADC_JSQR context
+// queue). Every write is a whole new entry, so the generator emits no per-field
+// setters: build the whole value and store it once.
+def ReadsQueueHead : ReadBack<"queue">;
+
+// A register whose writes complete some time after the bus write, when a status
+// flag in the same peripheral says so (writes that cross into another clock
+// domain: STM32 IWDG_PR/RLR/WINR, LPTIM_ARR/CMP). Writing again before then is
+// ignored or unpredictable, and reads may be stale.
+//
+// Register and Field name the status flag, in a register of the same
+// peripheral type. The write has completed when the flag reads DoneValue. If
+// ClearRegister and ClearField are set, the flag stays at DoneValue until the
+// software writes 1 to that field, and the generated code does so after each
+// completed write so that the next write can be waited for.
+class WriteSync<string Register, string Field, bit DoneValue, string ClearRegister = "", string ClearField = ""> {
+    string statusRegister = Register;
+    string statusField = Field;
+    bit doneValue = DoneValue;
+    string clearRegister = ClearRegister;
+    string clearField = ClearField;
+}
+
+def NoWriteSync : WriteSync<"", "", false>;
+
 // Describes a register containing fields that can be read from of written.
 class Register<string Name, int Offset, int Width, list<Field> Fields = [], string Description = "",
   Bit Alignment = Bit<32>>
@@ -150,6 +191,27 @@ class Register<string Name, int Offset, int Width, list<Field> Fields = [], stri
     list<Field> fields = Fields;
     int count = 1;
     int alignment = Alignment.value;
+    ReadBack readBack = ReadsWritten;
+    WriteSync writeSync = NoWriteSync;
+}
+
+// A Register with ReadsActive: shadowed until a reload.
+class ShadowedRegister<string Name, int Offset, int Width, list<Field> Fields = [], string Description = "">
+        : Register<Name, Offset, Width, Fields, Description> {
+    let readBack = ReadsActive;
+}
+
+// A Register with ReadsQueueHead: writes queue, reads return the entry in use.
+class QueuedRegister<string Name, int Offset, int Width, list<Field> Fields = [], string Description = "">
+        : Register<Name, Offset, Width, Fields, Description> {
+    let readBack = ReadsQueueHead;
+}
+
+// A Register whose writes complete when Sync's status flag says so.
+class SyncedRegister<string Name, int Offset, int Width, WriteSync Sync, list<Field> Fields = [],
+  string Description = "">
+        : Register<Name, Offset, Width, Fields, Description> {
+    let writeSync = Sync;
 }
 
 class RepeatingRegister<string Name, int Count, int Offset, int Width, list<Field> Fields = [], string Description = "">

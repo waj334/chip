@@ -1074,22 +1074,13 @@ func (r *RegisterCdsrType) SetHsyncs(value bool) {
 // RegisterL1crType Layerx Control Register
 type RegisterL1crType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1crType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL1crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL1crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL1crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL1crType) HasBits(mask uint32) bool {
@@ -1103,17 +1094,10 @@ const (
 )
 
 // GetLen Layer Enable
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1crType) GetLen() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterL1crFieldLenMask) != 0
-}
-
-// SetLen Layer Enable
-func (r *RegisterL1crType) SetLen(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterL1crFieldLenMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterL1crFieldLenMask)
-	}
 }
 
 const (
@@ -1122,17 +1106,10 @@ const (
 )
 
 // GetColken Color Keying Enable
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1crType) GetColken() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterL1crFieldColkenMask) != 0
-}
-
-// SetColken Color Keying Enable
-func (r *RegisterL1crType) SetColken(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterL1crFieldColkenMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterL1crFieldColkenMask)
-	}
 }
 
 const (
@@ -1141,38 +1118,77 @@ const (
 )
 
 // GetCluten Color Look-Up Table Enable
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1crType) GetCluten() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterL1crFieldClutenMask) != 0
 }
 
-// SetCluten Color Look-Up Table Enable
-func (r *RegisterL1crType) SetCluten(value bool) {
+// RegisterL1crValue is a whole value of the L1CR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL1crValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL1crType) LoadValue() RegisterL1crValue {
+	return RegisterL1crValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL1crType) StoreValue(v RegisterL1crValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetLen returns the LEN field of v.
+func (v RegisterL1crValue) GetLen() bool {
+	return v&RegisterL1crFieldLenMask != 0
+}
+
+// WithLen returns v with the LEN field set to value.
+func (v RegisterL1crValue) WithLen(value bool) RegisterL1crValue {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterL1crFieldClutenMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterL1crFieldClutenMask)
+		return v | RegisterL1crFieldLenMask
 	}
+	return v &^ RegisterL1crFieldLenMask
+}
+
+// GetColken returns the COLKEN field of v.
+func (v RegisterL1crValue) GetColken() bool {
+	return v&RegisterL1crFieldColkenMask != 0
+}
+
+// WithColken returns v with the COLKEN field set to value.
+func (v RegisterL1crValue) WithColken(value bool) RegisterL1crValue {
+	if value {
+		return v | RegisterL1crFieldColkenMask
+	}
+	return v &^ RegisterL1crFieldColkenMask
+}
+
+// GetCluten returns the CLUTEN field of v.
+func (v RegisterL1crValue) GetCluten() bool {
+	return v&RegisterL1crFieldClutenMask != 0
+}
+
+// WithCluten returns v with the CLUTEN field set to value.
+func (v RegisterL1crValue) WithCluten(value bool) RegisterL1crValue {
+	if value {
+		return v | RegisterL1crFieldClutenMask
+	}
+	return v &^ RegisterL1crFieldClutenMask
 }
 
 // RegisterL1whpcrType Layerx Window Horizontal Position Configuration Register
 type RegisterL1whpcrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1whpcrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL1whpcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL1whpcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL1whpcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL1whpcrType) HasBits(mask uint32) bool {
@@ -1186,13 +1202,10 @@ const (
 )
 
 // GetWhstpos Window Horizontal Start Position
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1whpcrType) GetWhstpos() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL1whpcrFieldWhstposMask) >> RegisterL1whpcrFieldWhstposShift)
-}
-
-// SetWhstpos Window Horizontal Start Position
-func (r *RegisterL1whpcrType) SetWhstpos(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1whpcrFieldWhstposMask)|(uint32(value)<<RegisterL1whpcrFieldWhstposShift))
 }
 
 const (
@@ -1201,34 +1214,58 @@ const (
 )
 
 // GetWhsppos Window Horizontal Stop Position
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1whpcrType) GetWhsppos() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL1whpcrFieldWhspposMask) >> RegisterL1whpcrFieldWhspposShift)
 }
 
-// SetWhsppos Window Horizontal Stop Position
-func (r *RegisterL1whpcrType) SetWhsppos(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1whpcrFieldWhspposMask)|(uint32(value)<<RegisterL1whpcrFieldWhspposShift))
+// RegisterL1whpcrValue is a whole value of the L1WHPCR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL1whpcrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL1whpcrType) LoadValue() RegisterL1whpcrValue {
+	return RegisterL1whpcrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL1whpcrType) StoreValue(v RegisterL1whpcrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetWhstpos returns the WHSTPOS field of v.
+func (v RegisterL1whpcrValue) GetWhstpos() uint16 {
+	return uint16((v & RegisterL1whpcrFieldWhstposMask) >> RegisterL1whpcrFieldWhstposShift)
+}
+
+// WithWhstpos returns v with the WHSTPOS field set to value.
+func (v RegisterL1whpcrValue) WithWhstpos(value uint16) RegisterL1whpcrValue {
+	return (v &^ RegisterL1whpcrFieldWhstposMask) | ((RegisterL1whpcrValue(value) << RegisterL1whpcrFieldWhstposShift) & RegisterL1whpcrFieldWhstposMask)
+}
+
+// GetWhsppos returns the WHSPPOS field of v.
+func (v RegisterL1whpcrValue) GetWhsppos() uint16 {
+	return uint16((v & RegisterL1whpcrFieldWhspposMask) >> RegisterL1whpcrFieldWhspposShift)
+}
+
+// WithWhsppos returns v with the WHSPPOS field set to value.
+func (v RegisterL1whpcrValue) WithWhsppos(value uint16) RegisterL1whpcrValue {
+	return (v &^ RegisterL1whpcrFieldWhspposMask) | ((RegisterL1whpcrValue(value) << RegisterL1whpcrFieldWhspposShift) & RegisterL1whpcrFieldWhspposMask)
 }
 
 // RegisterL1wvpcrType Layerx Window Vertical Position Configuration Register
 type RegisterL1wvpcrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1wvpcrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL1wvpcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL1wvpcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL1wvpcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL1wvpcrType) HasBits(mask uint32) bool {
@@ -1242,13 +1279,10 @@ const (
 )
 
 // GetWvstpos Window Vertical Start Position
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1wvpcrType) GetWvstpos() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL1wvpcrFieldWvstposMask) >> RegisterL1wvpcrFieldWvstposShift)
-}
-
-// SetWvstpos Window Vertical Start Position
-func (r *RegisterL1wvpcrType) SetWvstpos(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1wvpcrFieldWvstposMask)|(uint32(value)<<RegisterL1wvpcrFieldWvstposShift))
 }
 
 const (
@@ -1257,34 +1291,58 @@ const (
 )
 
 // GetWvsppos Window Vertical Stop Position
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1wvpcrType) GetWvsppos() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL1wvpcrFieldWvspposMask) >> RegisterL1wvpcrFieldWvspposShift)
 }
 
-// SetWvsppos Window Vertical Stop Position
-func (r *RegisterL1wvpcrType) SetWvsppos(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1wvpcrFieldWvspposMask)|(uint32(value)<<RegisterL1wvpcrFieldWvspposShift))
+// RegisterL1wvpcrValue is a whole value of the L1WVPCR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL1wvpcrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL1wvpcrType) LoadValue() RegisterL1wvpcrValue {
+	return RegisterL1wvpcrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL1wvpcrType) StoreValue(v RegisterL1wvpcrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetWvstpos returns the WVSTPOS field of v.
+func (v RegisterL1wvpcrValue) GetWvstpos() uint16 {
+	return uint16((v & RegisterL1wvpcrFieldWvstposMask) >> RegisterL1wvpcrFieldWvstposShift)
+}
+
+// WithWvstpos returns v with the WVSTPOS field set to value.
+func (v RegisterL1wvpcrValue) WithWvstpos(value uint16) RegisterL1wvpcrValue {
+	return (v &^ RegisterL1wvpcrFieldWvstposMask) | ((RegisterL1wvpcrValue(value) << RegisterL1wvpcrFieldWvstposShift) & RegisterL1wvpcrFieldWvstposMask)
+}
+
+// GetWvsppos returns the WVSPPOS field of v.
+func (v RegisterL1wvpcrValue) GetWvsppos() uint16 {
+	return uint16((v & RegisterL1wvpcrFieldWvspposMask) >> RegisterL1wvpcrFieldWvspposShift)
+}
+
+// WithWvsppos returns v with the WVSPPOS field set to value.
+func (v RegisterL1wvpcrValue) WithWvsppos(value uint16) RegisterL1wvpcrValue {
+	return (v &^ RegisterL1wvpcrFieldWvspposMask) | ((RegisterL1wvpcrValue(value) << RegisterL1wvpcrFieldWvspposShift) & RegisterL1wvpcrFieldWvspposMask)
 }
 
 // RegisterL1ckcrType Layerx Color Keying Configuration Register
 type RegisterL1ckcrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1ckcrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL1ckcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL1ckcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL1ckcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL1ckcrType) HasBits(mask uint32) bool {
@@ -1298,13 +1356,10 @@ const (
 )
 
 // GetCkblue Color Key Blue value
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1ckcrType) GetCkblue() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL1ckcrFieldCkblueMask) >> RegisterL1ckcrFieldCkblueShift)
-}
-
-// SetCkblue Color Key Blue value
-func (r *RegisterL1ckcrType) SetCkblue(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1ckcrFieldCkblueMask)|(uint32(value)<<RegisterL1ckcrFieldCkblueShift))
 }
 
 const (
@@ -1313,13 +1368,10 @@ const (
 )
 
 // GetCkgreen Color Key Green value
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1ckcrType) GetCkgreen() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL1ckcrFieldCkgreenMask) >> RegisterL1ckcrFieldCkgreenShift)
-}
-
-// SetCkgreen Color Key Green value
-func (r *RegisterL1ckcrType) SetCkgreen(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1ckcrFieldCkgreenMask)|(uint32(value)<<RegisterL1ckcrFieldCkgreenShift))
 }
 
 const (
@@ -1328,34 +1380,68 @@ const (
 )
 
 // GetCkred Color Key Red value
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1ckcrType) GetCkred() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL1ckcrFieldCkredMask) >> RegisterL1ckcrFieldCkredShift)
 }
 
-// SetCkred Color Key Red value
-func (r *RegisterL1ckcrType) SetCkred(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1ckcrFieldCkredMask)|(uint32(value)<<RegisterL1ckcrFieldCkredShift))
+// RegisterL1ckcrValue is a whole value of the L1CKCR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL1ckcrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL1ckcrType) LoadValue() RegisterL1ckcrValue {
+	return RegisterL1ckcrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL1ckcrType) StoreValue(v RegisterL1ckcrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetCkblue returns the CKBLUE field of v.
+func (v RegisterL1ckcrValue) GetCkblue() uint8 {
+	return uint8((v & RegisterL1ckcrFieldCkblueMask) >> RegisterL1ckcrFieldCkblueShift)
+}
+
+// WithCkblue returns v with the CKBLUE field set to value.
+func (v RegisterL1ckcrValue) WithCkblue(value uint8) RegisterL1ckcrValue {
+	return (v &^ RegisterL1ckcrFieldCkblueMask) | ((RegisterL1ckcrValue(value) << RegisterL1ckcrFieldCkblueShift) & RegisterL1ckcrFieldCkblueMask)
+}
+
+// GetCkgreen returns the CKGREEN field of v.
+func (v RegisterL1ckcrValue) GetCkgreen() uint8 {
+	return uint8((v & RegisterL1ckcrFieldCkgreenMask) >> RegisterL1ckcrFieldCkgreenShift)
+}
+
+// WithCkgreen returns v with the CKGREEN field set to value.
+func (v RegisterL1ckcrValue) WithCkgreen(value uint8) RegisterL1ckcrValue {
+	return (v &^ RegisterL1ckcrFieldCkgreenMask) | ((RegisterL1ckcrValue(value) << RegisterL1ckcrFieldCkgreenShift) & RegisterL1ckcrFieldCkgreenMask)
+}
+
+// GetCkred returns the CKRED field of v.
+func (v RegisterL1ckcrValue) GetCkred() uint8 {
+	return uint8((v & RegisterL1ckcrFieldCkredMask) >> RegisterL1ckcrFieldCkredShift)
+}
+
+// WithCkred returns v with the CKRED field set to value.
+func (v RegisterL1ckcrValue) WithCkred(value uint8) RegisterL1ckcrValue {
+	return (v &^ RegisterL1ckcrFieldCkredMask) | ((RegisterL1ckcrValue(value) << RegisterL1ckcrFieldCkredShift) & RegisterL1ckcrFieldCkredMask)
 }
 
 // RegisterL1pfcrType Layerx Pixel Format Configuration Register
 type RegisterL1pfcrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1pfcrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL1pfcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL1pfcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL1pfcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL1pfcrType) HasBits(mask uint32) bool {
@@ -1369,34 +1455,48 @@ const (
 )
 
 // GetPf Pixel Format
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1pfcrType) GetPf() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL1pfcrFieldPfMask) >> RegisterL1pfcrFieldPfShift)
 }
 
-// SetPf Pixel Format
-func (r *RegisterL1pfcrType) SetPf(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1pfcrFieldPfMask)|(uint32(value)<<RegisterL1pfcrFieldPfShift))
+// RegisterL1pfcrValue is a whole value of the L1PFCR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL1pfcrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL1pfcrType) LoadValue() RegisterL1pfcrValue {
+	return RegisterL1pfcrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL1pfcrType) StoreValue(v RegisterL1pfcrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetPf returns the PF field of v.
+func (v RegisterL1pfcrValue) GetPf() uint8 {
+	return uint8((v & RegisterL1pfcrFieldPfMask) >> RegisterL1pfcrFieldPfShift)
+}
+
+// WithPf returns v with the PF field set to value.
+func (v RegisterL1pfcrValue) WithPf(value uint8) RegisterL1pfcrValue {
+	return (v &^ RegisterL1pfcrFieldPfMask) | ((RegisterL1pfcrValue(value) << RegisterL1pfcrFieldPfShift) & RegisterL1pfcrFieldPfMask)
 }
 
 // RegisterL1cacrType Layerx Constant Alpha Configuration Register
 type RegisterL1cacrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1cacrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL1cacrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL1cacrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL1cacrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL1cacrType) HasBits(mask uint32) bool {
@@ -1410,34 +1510,48 @@ const (
 )
 
 // GetConsta Constant Alpha
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1cacrType) GetConsta() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL1cacrFieldConstaMask) >> RegisterL1cacrFieldConstaShift)
 }
 
-// SetConsta Constant Alpha
-func (r *RegisterL1cacrType) SetConsta(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1cacrFieldConstaMask)|(uint32(value)<<RegisterL1cacrFieldConstaShift))
+// RegisterL1cacrValue is a whole value of the L1CACR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL1cacrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL1cacrType) LoadValue() RegisterL1cacrValue {
+	return RegisterL1cacrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL1cacrType) StoreValue(v RegisterL1cacrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetConsta returns the CONSTA field of v.
+func (v RegisterL1cacrValue) GetConsta() uint8 {
+	return uint8((v & RegisterL1cacrFieldConstaMask) >> RegisterL1cacrFieldConstaShift)
+}
+
+// WithConsta returns v with the CONSTA field set to value.
+func (v RegisterL1cacrValue) WithConsta(value uint8) RegisterL1cacrValue {
+	return (v &^ RegisterL1cacrFieldConstaMask) | ((RegisterL1cacrValue(value) << RegisterL1cacrFieldConstaShift) & RegisterL1cacrFieldConstaMask)
 }
 
 // RegisterL1dccrType Layerx Default Color Configuration Register
 type RegisterL1dccrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1dccrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL1dccrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL1dccrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL1dccrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL1dccrType) HasBits(mask uint32) bool {
@@ -1451,13 +1565,10 @@ const (
 )
 
 // GetDcblue Default Color Blue
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1dccrType) GetDcblue() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL1dccrFieldDcblueMask) >> RegisterL1dccrFieldDcblueShift)
-}
-
-// SetDcblue Default Color Blue
-func (r *RegisterL1dccrType) SetDcblue(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1dccrFieldDcblueMask)|(uint32(value)<<RegisterL1dccrFieldDcblueShift))
 }
 
 const (
@@ -1466,13 +1577,10 @@ const (
 )
 
 // GetDcgreen Default Color Green
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1dccrType) GetDcgreen() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL1dccrFieldDcgreenMask) >> RegisterL1dccrFieldDcgreenShift)
-}
-
-// SetDcgreen Default Color Green
-func (r *RegisterL1dccrType) SetDcgreen(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1dccrFieldDcgreenMask)|(uint32(value)<<RegisterL1dccrFieldDcgreenShift))
 }
 
 const (
@@ -1481,13 +1589,10 @@ const (
 )
 
 // GetDcred Default Color Red
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1dccrType) GetDcred() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL1dccrFieldDcredMask) >> RegisterL1dccrFieldDcredShift)
-}
-
-// SetDcred Default Color Red
-func (r *RegisterL1dccrType) SetDcred(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1dccrFieldDcredMask)|(uint32(value)<<RegisterL1dccrFieldDcredShift))
 }
 
 const (
@@ -1496,34 +1601,78 @@ const (
 )
 
 // GetDcalpha Default Color Alpha
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1dccrType) GetDcalpha() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL1dccrFieldDcalphaMask) >> RegisterL1dccrFieldDcalphaShift)
 }
 
-// SetDcalpha Default Color Alpha
-func (r *RegisterL1dccrType) SetDcalpha(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1dccrFieldDcalphaMask)|(uint32(value)<<RegisterL1dccrFieldDcalphaShift))
+// RegisterL1dccrValue is a whole value of the L1DCCR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL1dccrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL1dccrType) LoadValue() RegisterL1dccrValue {
+	return RegisterL1dccrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL1dccrType) StoreValue(v RegisterL1dccrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetDcblue returns the DCBLUE field of v.
+func (v RegisterL1dccrValue) GetDcblue() uint8 {
+	return uint8((v & RegisterL1dccrFieldDcblueMask) >> RegisterL1dccrFieldDcblueShift)
+}
+
+// WithDcblue returns v with the DCBLUE field set to value.
+func (v RegisterL1dccrValue) WithDcblue(value uint8) RegisterL1dccrValue {
+	return (v &^ RegisterL1dccrFieldDcblueMask) | ((RegisterL1dccrValue(value) << RegisterL1dccrFieldDcblueShift) & RegisterL1dccrFieldDcblueMask)
+}
+
+// GetDcgreen returns the DCGREEN field of v.
+func (v RegisterL1dccrValue) GetDcgreen() uint8 {
+	return uint8((v & RegisterL1dccrFieldDcgreenMask) >> RegisterL1dccrFieldDcgreenShift)
+}
+
+// WithDcgreen returns v with the DCGREEN field set to value.
+func (v RegisterL1dccrValue) WithDcgreen(value uint8) RegisterL1dccrValue {
+	return (v &^ RegisterL1dccrFieldDcgreenMask) | ((RegisterL1dccrValue(value) << RegisterL1dccrFieldDcgreenShift) & RegisterL1dccrFieldDcgreenMask)
+}
+
+// GetDcred returns the DCRED field of v.
+func (v RegisterL1dccrValue) GetDcred() uint8 {
+	return uint8((v & RegisterL1dccrFieldDcredMask) >> RegisterL1dccrFieldDcredShift)
+}
+
+// WithDcred returns v with the DCRED field set to value.
+func (v RegisterL1dccrValue) WithDcred(value uint8) RegisterL1dccrValue {
+	return (v &^ RegisterL1dccrFieldDcredMask) | ((RegisterL1dccrValue(value) << RegisterL1dccrFieldDcredShift) & RegisterL1dccrFieldDcredMask)
+}
+
+// GetDcalpha returns the DCALPHA field of v.
+func (v RegisterL1dccrValue) GetDcalpha() uint8 {
+	return uint8((v & RegisterL1dccrFieldDcalphaMask) >> RegisterL1dccrFieldDcalphaShift)
+}
+
+// WithDcalpha returns v with the DCALPHA field set to value.
+func (v RegisterL1dccrValue) WithDcalpha(value uint8) RegisterL1dccrValue {
+	return (v &^ RegisterL1dccrFieldDcalphaMask) | ((RegisterL1dccrValue(value) << RegisterL1dccrFieldDcalphaShift) & RegisterL1dccrFieldDcalphaMask)
 }
 
 // RegisterL1bfcrType Layerx Blending Factors Configuration Register
 type RegisterL1bfcrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1bfcrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL1bfcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL1bfcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL1bfcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL1bfcrType) HasBits(mask uint32) bool {
@@ -1537,13 +1686,10 @@ const (
 )
 
 // GetBf2 Blending Factor 2
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1bfcrType) GetBf2() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL1bfcrFieldBf2Mask) >> RegisterL1bfcrFieldBf2Shift)
-}
-
-// SetBf2 Blending Factor 2
-func (r *RegisterL1bfcrType) SetBf2(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1bfcrFieldBf2Mask)|(uint32(value)<<RegisterL1bfcrFieldBf2Shift))
 }
 
 const (
@@ -1552,34 +1698,58 @@ const (
 )
 
 // GetBf1 Blending Factor 1
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1bfcrType) GetBf1() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL1bfcrFieldBf1Mask) >> RegisterL1bfcrFieldBf1Shift)
 }
 
-// SetBf1 Blending Factor 1
-func (r *RegisterL1bfcrType) SetBf1(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1bfcrFieldBf1Mask)|(uint32(value)<<RegisterL1bfcrFieldBf1Shift))
+// RegisterL1bfcrValue is a whole value of the L1BFCR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL1bfcrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL1bfcrType) LoadValue() RegisterL1bfcrValue {
+	return RegisterL1bfcrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL1bfcrType) StoreValue(v RegisterL1bfcrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetBf2 returns the BF2 field of v.
+func (v RegisterL1bfcrValue) GetBf2() uint8 {
+	return uint8((v & RegisterL1bfcrFieldBf2Mask) >> RegisterL1bfcrFieldBf2Shift)
+}
+
+// WithBf2 returns v with the BF2 field set to value.
+func (v RegisterL1bfcrValue) WithBf2(value uint8) RegisterL1bfcrValue {
+	return (v &^ RegisterL1bfcrFieldBf2Mask) | ((RegisterL1bfcrValue(value) << RegisterL1bfcrFieldBf2Shift) & RegisterL1bfcrFieldBf2Mask)
+}
+
+// GetBf1 returns the BF1 field of v.
+func (v RegisterL1bfcrValue) GetBf1() uint8 {
+	return uint8((v & RegisterL1bfcrFieldBf1Mask) >> RegisterL1bfcrFieldBf1Shift)
+}
+
+// WithBf1 returns v with the BF1 field set to value.
+func (v RegisterL1bfcrValue) WithBf1(value uint8) RegisterL1bfcrValue {
+	return (v &^ RegisterL1bfcrFieldBf1Mask) | ((RegisterL1bfcrValue(value) << RegisterL1bfcrFieldBf1Shift) & RegisterL1bfcrFieldBf1Mask)
 }
 
 // RegisterL1cfbarType Layerx Color Frame Buffer Address Register
 type RegisterL1cfbarType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1cfbarType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL1cfbarType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL1cfbarType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL1cfbarType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL1cfbarType) HasBits(mask uint32) bool {
@@ -1593,34 +1763,48 @@ const (
 )
 
 // GetCfbadd Color Frame Buffer Start Address
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1cfbarType) GetCfbadd() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterL1cfbarFieldCfbaddMask) >> RegisterL1cfbarFieldCfbaddShift)
 }
 
-// SetCfbadd Color Frame Buffer Start Address
-func (r *RegisterL1cfbarType) SetCfbadd(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1cfbarFieldCfbaddMask)|(uint32(value)<<RegisterL1cfbarFieldCfbaddShift))
+// RegisterL1cfbarValue is a whole value of the L1CFBAR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL1cfbarValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL1cfbarType) LoadValue() RegisterL1cfbarValue {
+	return RegisterL1cfbarValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL1cfbarType) StoreValue(v RegisterL1cfbarValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetCfbadd returns the CFBADD field of v.
+func (v RegisterL1cfbarValue) GetCfbadd() uint32 {
+	return uint32((v & RegisterL1cfbarFieldCfbaddMask) >> RegisterL1cfbarFieldCfbaddShift)
+}
+
+// WithCfbadd returns v with the CFBADD field set to value.
+func (v RegisterL1cfbarValue) WithCfbadd(value uint32) RegisterL1cfbarValue {
+	return (v &^ RegisterL1cfbarFieldCfbaddMask) | ((RegisterL1cfbarValue(value) << RegisterL1cfbarFieldCfbaddShift) & RegisterL1cfbarFieldCfbaddMask)
 }
 
 // RegisterL1cfblrType Layerx Color Frame Buffer Length Register
 type RegisterL1cfblrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1cfblrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL1cfblrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL1cfblrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL1cfblrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL1cfblrType) HasBits(mask uint32) bool {
@@ -1634,13 +1818,10 @@ const (
 )
 
 // GetCfbll Color Frame Buffer Line Length
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1cfblrType) GetCfbll() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL1cfblrFieldCfbllMask) >> RegisterL1cfblrFieldCfbllShift)
-}
-
-// SetCfbll Color Frame Buffer Line Length
-func (r *RegisterL1cfblrType) SetCfbll(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1cfblrFieldCfbllMask)|(uint32(value)<<RegisterL1cfblrFieldCfbllShift))
 }
 
 const (
@@ -1649,34 +1830,58 @@ const (
 )
 
 // GetCfbp Color Frame Buffer Pitch in bytes
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1cfblrType) GetCfbp() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL1cfblrFieldCfbpMask) >> RegisterL1cfblrFieldCfbpShift)
 }
 
-// SetCfbp Color Frame Buffer Pitch in bytes
-func (r *RegisterL1cfblrType) SetCfbp(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1cfblrFieldCfbpMask)|(uint32(value)<<RegisterL1cfblrFieldCfbpShift))
+// RegisterL1cfblrValue is a whole value of the L1CFBLR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL1cfblrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL1cfblrType) LoadValue() RegisterL1cfblrValue {
+	return RegisterL1cfblrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL1cfblrType) StoreValue(v RegisterL1cfblrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetCfbll returns the CFBLL field of v.
+func (v RegisterL1cfblrValue) GetCfbll() uint16 {
+	return uint16((v & RegisterL1cfblrFieldCfbllMask) >> RegisterL1cfblrFieldCfbllShift)
+}
+
+// WithCfbll returns v with the CFBLL field set to value.
+func (v RegisterL1cfblrValue) WithCfbll(value uint16) RegisterL1cfblrValue {
+	return (v &^ RegisterL1cfblrFieldCfbllMask) | ((RegisterL1cfblrValue(value) << RegisterL1cfblrFieldCfbllShift) & RegisterL1cfblrFieldCfbllMask)
+}
+
+// GetCfbp returns the CFBP field of v.
+func (v RegisterL1cfblrValue) GetCfbp() uint16 {
+	return uint16((v & RegisterL1cfblrFieldCfbpMask) >> RegisterL1cfblrFieldCfbpShift)
+}
+
+// WithCfbp returns v with the CFBP field set to value.
+func (v RegisterL1cfblrValue) WithCfbp(value uint16) RegisterL1cfblrValue {
+	return (v &^ RegisterL1cfblrFieldCfbpMask) | ((RegisterL1cfblrValue(value) << RegisterL1cfblrFieldCfbpShift) & RegisterL1cfblrFieldCfbpMask)
 }
 
 // RegisterL1cfblnrType Layerx ColorFrame Buffer Line Number Register
 type RegisterL1cfblnrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1cfblnrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL1cfblnrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL1cfblnrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL1cfblnrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL1cfblnrType) HasBits(mask uint32) bool {
@@ -1690,13 +1895,36 @@ const (
 )
 
 // GetCfblnbr Frame Buffer Line Number
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL1cfblnrType) GetCfblnbr() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL1cfblnrFieldCfblnbrMask) >> RegisterL1cfblnrFieldCfblnbrShift)
 }
 
-// SetCfblnbr Frame Buffer Line Number
-func (r *RegisterL1cfblnrType) SetCfblnbr(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL1cfblnrFieldCfblnbrMask)|(uint32(value)<<RegisterL1cfblnrFieldCfblnbrShift))
+// RegisterL1cfblnrValue is a whole value of the L1CFBLNR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL1cfblnrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL1cfblnrType) LoadValue() RegisterL1cfblnrValue {
+	return RegisterL1cfblnrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL1cfblnrType) StoreValue(v RegisterL1cfblnrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetCfblnbr returns the CFBLNBR field of v.
+func (v RegisterL1cfblnrValue) GetCfblnbr() uint16 {
+	return uint16((v & RegisterL1cfblnrFieldCfblnbrMask) >> RegisterL1cfblnrFieldCfblnbrShift)
+}
+
+// WithCfblnbr returns v with the CFBLNBR field set to value.
+func (v RegisterL1cfblnrValue) WithCfblnbr(value uint16) RegisterL1cfblnrValue {
+	return (v &^ RegisterL1cfblnrFieldCfblnbrMask) | ((RegisterL1cfblnrValue(value) << RegisterL1cfblnrFieldCfblnbrShift) & RegisterL1cfblnrFieldCfblnbrMask)
 }
 
 // RegisterL1clutwrType Layerx CLUT Write Register
@@ -1788,22 +2016,13 @@ func (r *RegisterL1clutwrType) SetClutadd(value uint8) {
 // RegisterL2crType Layerx Control Register
 type RegisterL2crType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2crType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL2crType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL2crType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL2crType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL2crType) HasBits(mask uint32) bool {
@@ -1817,17 +2036,10 @@ const (
 )
 
 // GetLen Layer Enable
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2crType) GetLen() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterL2crFieldLenMask) != 0
-}
-
-// SetLen Layer Enable
-func (r *RegisterL2crType) SetLen(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterL2crFieldLenMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterL2crFieldLenMask)
-	}
 }
 
 const (
@@ -1836,17 +2048,10 @@ const (
 )
 
 // GetColken Color Keying Enable
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2crType) GetColken() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterL2crFieldColkenMask) != 0
-}
-
-// SetColken Color Keying Enable
-func (r *RegisterL2crType) SetColken(value bool) {
-	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterL2crFieldColkenMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterL2crFieldColkenMask)
-	}
 }
 
 const (
@@ -1855,38 +2060,77 @@ const (
 )
 
 // GetCluten Color Look-Up Table Enable
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2crType) GetCluten() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterL2crFieldClutenMask) != 0
 }
 
-// SetCluten Color Look-Up Table Enable
-func (r *RegisterL2crType) SetCluten(value bool) {
+// RegisterL2crValue is a whole value of the L2CR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL2crValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL2crType) LoadValue() RegisterL2crValue {
+	return RegisterL2crValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL2crType) StoreValue(v RegisterL2crValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetLen returns the LEN field of v.
+func (v RegisterL2crValue) GetLen() bool {
+	return v&RegisterL2crFieldLenMask != 0
+}
+
+// WithLen returns v with the LEN field set to value.
+func (v RegisterL2crValue) WithLen(value bool) RegisterL2crValue {
 	if value {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterL2crFieldClutenMask)
-	} else {
-		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterL2crFieldClutenMask)
+		return v | RegisterL2crFieldLenMask
 	}
+	return v &^ RegisterL2crFieldLenMask
+}
+
+// GetColken returns the COLKEN field of v.
+func (v RegisterL2crValue) GetColken() bool {
+	return v&RegisterL2crFieldColkenMask != 0
+}
+
+// WithColken returns v with the COLKEN field set to value.
+func (v RegisterL2crValue) WithColken(value bool) RegisterL2crValue {
+	if value {
+		return v | RegisterL2crFieldColkenMask
+	}
+	return v &^ RegisterL2crFieldColkenMask
+}
+
+// GetCluten returns the CLUTEN field of v.
+func (v RegisterL2crValue) GetCluten() bool {
+	return v&RegisterL2crFieldClutenMask != 0
+}
+
+// WithCluten returns v with the CLUTEN field set to value.
+func (v RegisterL2crValue) WithCluten(value bool) RegisterL2crValue {
+	if value {
+		return v | RegisterL2crFieldClutenMask
+	}
+	return v &^ RegisterL2crFieldClutenMask
 }
 
 // RegisterL2whpcrType Layerx Window Horizontal Position Configuration Register
 type RegisterL2whpcrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2whpcrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL2whpcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL2whpcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL2whpcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL2whpcrType) HasBits(mask uint32) bool {
@@ -1900,13 +2144,10 @@ const (
 )
 
 // GetWhstpos Window Horizontal Start Position
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2whpcrType) GetWhstpos() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL2whpcrFieldWhstposMask) >> RegisterL2whpcrFieldWhstposShift)
-}
-
-// SetWhstpos Window Horizontal Start Position
-func (r *RegisterL2whpcrType) SetWhstpos(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2whpcrFieldWhstposMask)|(uint32(value)<<RegisterL2whpcrFieldWhstposShift))
 }
 
 const (
@@ -1915,34 +2156,58 @@ const (
 )
 
 // GetWhsppos Window Horizontal Stop Position
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2whpcrType) GetWhsppos() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL2whpcrFieldWhspposMask) >> RegisterL2whpcrFieldWhspposShift)
 }
 
-// SetWhsppos Window Horizontal Stop Position
-func (r *RegisterL2whpcrType) SetWhsppos(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2whpcrFieldWhspposMask)|(uint32(value)<<RegisterL2whpcrFieldWhspposShift))
+// RegisterL2whpcrValue is a whole value of the L2WHPCR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL2whpcrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL2whpcrType) LoadValue() RegisterL2whpcrValue {
+	return RegisterL2whpcrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL2whpcrType) StoreValue(v RegisterL2whpcrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetWhstpos returns the WHSTPOS field of v.
+func (v RegisterL2whpcrValue) GetWhstpos() uint16 {
+	return uint16((v & RegisterL2whpcrFieldWhstposMask) >> RegisterL2whpcrFieldWhstposShift)
+}
+
+// WithWhstpos returns v with the WHSTPOS field set to value.
+func (v RegisterL2whpcrValue) WithWhstpos(value uint16) RegisterL2whpcrValue {
+	return (v &^ RegisterL2whpcrFieldWhstposMask) | ((RegisterL2whpcrValue(value) << RegisterL2whpcrFieldWhstposShift) & RegisterL2whpcrFieldWhstposMask)
+}
+
+// GetWhsppos returns the WHSPPOS field of v.
+func (v RegisterL2whpcrValue) GetWhsppos() uint16 {
+	return uint16((v & RegisterL2whpcrFieldWhspposMask) >> RegisterL2whpcrFieldWhspposShift)
+}
+
+// WithWhsppos returns v with the WHSPPOS field set to value.
+func (v RegisterL2whpcrValue) WithWhsppos(value uint16) RegisterL2whpcrValue {
+	return (v &^ RegisterL2whpcrFieldWhspposMask) | ((RegisterL2whpcrValue(value) << RegisterL2whpcrFieldWhspposShift) & RegisterL2whpcrFieldWhspposMask)
 }
 
 // RegisterL2wvpcrType Layerx Window Vertical Position Configuration Register
 type RegisterL2wvpcrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2wvpcrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL2wvpcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL2wvpcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL2wvpcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL2wvpcrType) HasBits(mask uint32) bool {
@@ -1956,13 +2221,10 @@ const (
 )
 
 // GetWvstpos Window Vertical Start Position
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2wvpcrType) GetWvstpos() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL2wvpcrFieldWvstposMask) >> RegisterL2wvpcrFieldWvstposShift)
-}
-
-// SetWvstpos Window Vertical Start Position
-func (r *RegisterL2wvpcrType) SetWvstpos(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2wvpcrFieldWvstposMask)|(uint32(value)<<RegisterL2wvpcrFieldWvstposShift))
 }
 
 const (
@@ -1971,34 +2233,58 @@ const (
 )
 
 // GetWvsppos Window Vertical Stop Position
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2wvpcrType) GetWvsppos() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL2wvpcrFieldWvspposMask) >> RegisterL2wvpcrFieldWvspposShift)
 }
 
-// SetWvsppos Window Vertical Stop Position
-func (r *RegisterL2wvpcrType) SetWvsppos(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2wvpcrFieldWvspposMask)|(uint32(value)<<RegisterL2wvpcrFieldWvspposShift))
+// RegisterL2wvpcrValue is a whole value of the L2WVPCR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL2wvpcrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL2wvpcrType) LoadValue() RegisterL2wvpcrValue {
+	return RegisterL2wvpcrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL2wvpcrType) StoreValue(v RegisterL2wvpcrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetWvstpos returns the WVSTPOS field of v.
+func (v RegisterL2wvpcrValue) GetWvstpos() uint16 {
+	return uint16((v & RegisterL2wvpcrFieldWvstposMask) >> RegisterL2wvpcrFieldWvstposShift)
+}
+
+// WithWvstpos returns v with the WVSTPOS field set to value.
+func (v RegisterL2wvpcrValue) WithWvstpos(value uint16) RegisterL2wvpcrValue {
+	return (v &^ RegisterL2wvpcrFieldWvstposMask) | ((RegisterL2wvpcrValue(value) << RegisterL2wvpcrFieldWvstposShift) & RegisterL2wvpcrFieldWvstposMask)
+}
+
+// GetWvsppos returns the WVSPPOS field of v.
+func (v RegisterL2wvpcrValue) GetWvsppos() uint16 {
+	return uint16((v & RegisterL2wvpcrFieldWvspposMask) >> RegisterL2wvpcrFieldWvspposShift)
+}
+
+// WithWvsppos returns v with the WVSPPOS field set to value.
+func (v RegisterL2wvpcrValue) WithWvsppos(value uint16) RegisterL2wvpcrValue {
+	return (v &^ RegisterL2wvpcrFieldWvspposMask) | ((RegisterL2wvpcrValue(value) << RegisterL2wvpcrFieldWvspposShift) & RegisterL2wvpcrFieldWvspposMask)
 }
 
 // RegisterL2ckcrType Layerx Color Keying Configuration Register
 type RegisterL2ckcrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2ckcrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL2ckcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL2ckcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL2ckcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL2ckcrType) HasBits(mask uint32) bool {
@@ -2012,13 +2298,10 @@ const (
 )
 
 // GetCkblue Color Key Blue value
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2ckcrType) GetCkblue() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL2ckcrFieldCkblueMask) >> RegisterL2ckcrFieldCkblueShift)
-}
-
-// SetCkblue Color Key Blue value
-func (r *RegisterL2ckcrType) SetCkblue(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2ckcrFieldCkblueMask)|(uint32(value)<<RegisterL2ckcrFieldCkblueShift))
 }
 
 const (
@@ -2027,13 +2310,10 @@ const (
 )
 
 // GetCkgreen Color Key Green value
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2ckcrType) GetCkgreen() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL2ckcrFieldCkgreenMask) >> RegisterL2ckcrFieldCkgreenShift)
-}
-
-// SetCkgreen Color Key Green value
-func (r *RegisterL2ckcrType) SetCkgreen(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2ckcrFieldCkgreenMask)|(uint32(value)<<RegisterL2ckcrFieldCkgreenShift))
 }
 
 const (
@@ -2042,34 +2322,68 @@ const (
 )
 
 // GetCkred Color Key Red value
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2ckcrType) GetCkred() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL2ckcrFieldCkredMask) >> RegisterL2ckcrFieldCkredShift)
 }
 
-// SetCkred Color Key Red value
-func (r *RegisterL2ckcrType) SetCkred(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2ckcrFieldCkredMask)|(uint32(value)<<RegisterL2ckcrFieldCkredShift))
+// RegisterL2ckcrValue is a whole value of the L2CKCR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL2ckcrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL2ckcrType) LoadValue() RegisterL2ckcrValue {
+	return RegisterL2ckcrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL2ckcrType) StoreValue(v RegisterL2ckcrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetCkblue returns the CKBLUE field of v.
+func (v RegisterL2ckcrValue) GetCkblue() uint8 {
+	return uint8((v & RegisterL2ckcrFieldCkblueMask) >> RegisterL2ckcrFieldCkblueShift)
+}
+
+// WithCkblue returns v with the CKBLUE field set to value.
+func (v RegisterL2ckcrValue) WithCkblue(value uint8) RegisterL2ckcrValue {
+	return (v &^ RegisterL2ckcrFieldCkblueMask) | ((RegisterL2ckcrValue(value) << RegisterL2ckcrFieldCkblueShift) & RegisterL2ckcrFieldCkblueMask)
+}
+
+// GetCkgreen returns the CKGREEN field of v.
+func (v RegisterL2ckcrValue) GetCkgreen() uint8 {
+	return uint8((v & RegisterL2ckcrFieldCkgreenMask) >> RegisterL2ckcrFieldCkgreenShift)
+}
+
+// WithCkgreen returns v with the CKGREEN field set to value.
+func (v RegisterL2ckcrValue) WithCkgreen(value uint8) RegisterL2ckcrValue {
+	return (v &^ RegisterL2ckcrFieldCkgreenMask) | ((RegisterL2ckcrValue(value) << RegisterL2ckcrFieldCkgreenShift) & RegisterL2ckcrFieldCkgreenMask)
+}
+
+// GetCkred returns the CKRED field of v.
+func (v RegisterL2ckcrValue) GetCkred() uint8 {
+	return uint8((v & RegisterL2ckcrFieldCkredMask) >> RegisterL2ckcrFieldCkredShift)
+}
+
+// WithCkred returns v with the CKRED field set to value.
+func (v RegisterL2ckcrValue) WithCkred(value uint8) RegisterL2ckcrValue {
+	return (v &^ RegisterL2ckcrFieldCkredMask) | ((RegisterL2ckcrValue(value) << RegisterL2ckcrFieldCkredShift) & RegisterL2ckcrFieldCkredMask)
 }
 
 // RegisterL2pfcrType Layerx Pixel Format Configuration Register
 type RegisterL2pfcrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2pfcrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL2pfcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL2pfcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL2pfcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL2pfcrType) HasBits(mask uint32) bool {
@@ -2083,34 +2397,48 @@ const (
 )
 
 // GetPf Pixel Format
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2pfcrType) GetPf() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL2pfcrFieldPfMask) >> RegisterL2pfcrFieldPfShift)
 }
 
-// SetPf Pixel Format
-func (r *RegisterL2pfcrType) SetPf(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2pfcrFieldPfMask)|(uint32(value)<<RegisterL2pfcrFieldPfShift))
+// RegisterL2pfcrValue is a whole value of the L2PFCR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL2pfcrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL2pfcrType) LoadValue() RegisterL2pfcrValue {
+	return RegisterL2pfcrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL2pfcrType) StoreValue(v RegisterL2pfcrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetPf returns the PF field of v.
+func (v RegisterL2pfcrValue) GetPf() uint8 {
+	return uint8((v & RegisterL2pfcrFieldPfMask) >> RegisterL2pfcrFieldPfShift)
+}
+
+// WithPf returns v with the PF field set to value.
+func (v RegisterL2pfcrValue) WithPf(value uint8) RegisterL2pfcrValue {
+	return (v &^ RegisterL2pfcrFieldPfMask) | ((RegisterL2pfcrValue(value) << RegisterL2pfcrFieldPfShift) & RegisterL2pfcrFieldPfMask)
 }
 
 // RegisterL2cacrType Layerx Constant Alpha Configuration Register
 type RegisterL2cacrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2cacrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL2cacrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL2cacrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL2cacrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL2cacrType) HasBits(mask uint32) bool {
@@ -2124,34 +2452,48 @@ const (
 )
 
 // GetConsta Constant Alpha
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2cacrType) GetConsta() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL2cacrFieldConstaMask) >> RegisterL2cacrFieldConstaShift)
 }
 
-// SetConsta Constant Alpha
-func (r *RegisterL2cacrType) SetConsta(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2cacrFieldConstaMask)|(uint32(value)<<RegisterL2cacrFieldConstaShift))
+// RegisterL2cacrValue is a whole value of the L2CACR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL2cacrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL2cacrType) LoadValue() RegisterL2cacrValue {
+	return RegisterL2cacrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL2cacrType) StoreValue(v RegisterL2cacrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetConsta returns the CONSTA field of v.
+func (v RegisterL2cacrValue) GetConsta() uint8 {
+	return uint8((v & RegisterL2cacrFieldConstaMask) >> RegisterL2cacrFieldConstaShift)
+}
+
+// WithConsta returns v with the CONSTA field set to value.
+func (v RegisterL2cacrValue) WithConsta(value uint8) RegisterL2cacrValue {
+	return (v &^ RegisterL2cacrFieldConstaMask) | ((RegisterL2cacrValue(value) << RegisterL2cacrFieldConstaShift) & RegisterL2cacrFieldConstaMask)
 }
 
 // RegisterL2dccrType Layerx Default Color Configuration Register
 type RegisterL2dccrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2dccrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL2dccrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL2dccrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL2dccrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL2dccrType) HasBits(mask uint32) bool {
@@ -2165,13 +2507,10 @@ const (
 )
 
 // GetDcblue Default Color Blue
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2dccrType) GetDcblue() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL2dccrFieldDcblueMask) >> RegisterL2dccrFieldDcblueShift)
-}
-
-// SetDcblue Default Color Blue
-func (r *RegisterL2dccrType) SetDcblue(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2dccrFieldDcblueMask)|(uint32(value)<<RegisterL2dccrFieldDcblueShift))
 }
 
 const (
@@ -2180,13 +2519,10 @@ const (
 )
 
 // GetDcgreen Default Color Green
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2dccrType) GetDcgreen() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL2dccrFieldDcgreenMask) >> RegisterL2dccrFieldDcgreenShift)
-}
-
-// SetDcgreen Default Color Green
-func (r *RegisterL2dccrType) SetDcgreen(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2dccrFieldDcgreenMask)|(uint32(value)<<RegisterL2dccrFieldDcgreenShift))
 }
 
 const (
@@ -2195,13 +2531,10 @@ const (
 )
 
 // GetDcred Default Color Red
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2dccrType) GetDcred() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL2dccrFieldDcredMask) >> RegisterL2dccrFieldDcredShift)
-}
-
-// SetDcred Default Color Red
-func (r *RegisterL2dccrType) SetDcred(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2dccrFieldDcredMask)|(uint32(value)<<RegisterL2dccrFieldDcredShift))
 }
 
 const (
@@ -2210,34 +2543,78 @@ const (
 )
 
 // GetDcalpha Default Color Alpha
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2dccrType) GetDcalpha() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL2dccrFieldDcalphaMask) >> RegisterL2dccrFieldDcalphaShift)
 }
 
-// SetDcalpha Default Color Alpha
-func (r *RegisterL2dccrType) SetDcalpha(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2dccrFieldDcalphaMask)|(uint32(value)<<RegisterL2dccrFieldDcalphaShift))
+// RegisterL2dccrValue is a whole value of the L2DCCR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL2dccrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL2dccrType) LoadValue() RegisterL2dccrValue {
+	return RegisterL2dccrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL2dccrType) StoreValue(v RegisterL2dccrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetDcblue returns the DCBLUE field of v.
+func (v RegisterL2dccrValue) GetDcblue() uint8 {
+	return uint8((v & RegisterL2dccrFieldDcblueMask) >> RegisterL2dccrFieldDcblueShift)
+}
+
+// WithDcblue returns v with the DCBLUE field set to value.
+func (v RegisterL2dccrValue) WithDcblue(value uint8) RegisterL2dccrValue {
+	return (v &^ RegisterL2dccrFieldDcblueMask) | ((RegisterL2dccrValue(value) << RegisterL2dccrFieldDcblueShift) & RegisterL2dccrFieldDcblueMask)
+}
+
+// GetDcgreen returns the DCGREEN field of v.
+func (v RegisterL2dccrValue) GetDcgreen() uint8 {
+	return uint8((v & RegisterL2dccrFieldDcgreenMask) >> RegisterL2dccrFieldDcgreenShift)
+}
+
+// WithDcgreen returns v with the DCGREEN field set to value.
+func (v RegisterL2dccrValue) WithDcgreen(value uint8) RegisterL2dccrValue {
+	return (v &^ RegisterL2dccrFieldDcgreenMask) | ((RegisterL2dccrValue(value) << RegisterL2dccrFieldDcgreenShift) & RegisterL2dccrFieldDcgreenMask)
+}
+
+// GetDcred returns the DCRED field of v.
+func (v RegisterL2dccrValue) GetDcred() uint8 {
+	return uint8((v & RegisterL2dccrFieldDcredMask) >> RegisterL2dccrFieldDcredShift)
+}
+
+// WithDcred returns v with the DCRED field set to value.
+func (v RegisterL2dccrValue) WithDcred(value uint8) RegisterL2dccrValue {
+	return (v &^ RegisterL2dccrFieldDcredMask) | ((RegisterL2dccrValue(value) << RegisterL2dccrFieldDcredShift) & RegisterL2dccrFieldDcredMask)
+}
+
+// GetDcalpha returns the DCALPHA field of v.
+func (v RegisterL2dccrValue) GetDcalpha() uint8 {
+	return uint8((v & RegisterL2dccrFieldDcalphaMask) >> RegisterL2dccrFieldDcalphaShift)
+}
+
+// WithDcalpha returns v with the DCALPHA field set to value.
+func (v RegisterL2dccrValue) WithDcalpha(value uint8) RegisterL2dccrValue {
+	return (v &^ RegisterL2dccrFieldDcalphaMask) | ((RegisterL2dccrValue(value) << RegisterL2dccrFieldDcalphaShift) & RegisterL2dccrFieldDcalphaMask)
 }
 
 // RegisterL2bfcrType Layerx Blending Factors Configuration Register
 type RegisterL2bfcrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2bfcrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL2bfcrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL2bfcrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL2bfcrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL2bfcrType) HasBits(mask uint32) bool {
@@ -2251,13 +2628,10 @@ const (
 )
 
 // GetBf2 Blending Factor 2
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2bfcrType) GetBf2() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL2bfcrFieldBf2Mask) >> RegisterL2bfcrFieldBf2Shift)
-}
-
-// SetBf2 Blending Factor 2
-func (r *RegisterL2bfcrType) SetBf2(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2bfcrFieldBf2Mask)|(uint32(value)<<RegisterL2bfcrFieldBf2Shift))
 }
 
 const (
@@ -2266,34 +2640,58 @@ const (
 )
 
 // GetBf1 Blending Factor 1
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2bfcrType) GetBf1() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterL2bfcrFieldBf1Mask) >> RegisterL2bfcrFieldBf1Shift)
 }
 
-// SetBf1 Blending Factor 1
-func (r *RegisterL2bfcrType) SetBf1(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2bfcrFieldBf1Mask)|(uint32(value)<<RegisterL2bfcrFieldBf1Shift))
+// RegisterL2bfcrValue is a whole value of the L2BFCR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL2bfcrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL2bfcrType) LoadValue() RegisterL2bfcrValue {
+	return RegisterL2bfcrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL2bfcrType) StoreValue(v RegisterL2bfcrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetBf2 returns the BF2 field of v.
+func (v RegisterL2bfcrValue) GetBf2() uint8 {
+	return uint8((v & RegisterL2bfcrFieldBf2Mask) >> RegisterL2bfcrFieldBf2Shift)
+}
+
+// WithBf2 returns v with the BF2 field set to value.
+func (v RegisterL2bfcrValue) WithBf2(value uint8) RegisterL2bfcrValue {
+	return (v &^ RegisterL2bfcrFieldBf2Mask) | ((RegisterL2bfcrValue(value) << RegisterL2bfcrFieldBf2Shift) & RegisterL2bfcrFieldBf2Mask)
+}
+
+// GetBf1 returns the BF1 field of v.
+func (v RegisterL2bfcrValue) GetBf1() uint8 {
+	return uint8((v & RegisterL2bfcrFieldBf1Mask) >> RegisterL2bfcrFieldBf1Shift)
+}
+
+// WithBf1 returns v with the BF1 field set to value.
+func (v RegisterL2bfcrValue) WithBf1(value uint8) RegisterL2bfcrValue {
+	return (v &^ RegisterL2bfcrFieldBf1Mask) | ((RegisterL2bfcrValue(value) << RegisterL2bfcrFieldBf1Shift) & RegisterL2bfcrFieldBf1Mask)
 }
 
 // RegisterL2cfbarType Layerx Color Frame Buffer Address Register
 type RegisterL2cfbarType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2cfbarType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL2cfbarType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL2cfbarType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL2cfbarType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL2cfbarType) HasBits(mask uint32) bool {
@@ -2307,34 +2705,48 @@ const (
 )
 
 // GetCfbadd Color Frame Buffer Start Address
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2cfbarType) GetCfbadd() uint32 {
 	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterL2cfbarFieldCfbaddMask) >> RegisterL2cfbarFieldCfbaddShift)
 }
 
-// SetCfbadd Color Frame Buffer Start Address
-func (r *RegisterL2cfbarType) SetCfbadd(value uint32) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2cfbarFieldCfbaddMask)|(uint32(value)<<RegisterL2cfbarFieldCfbaddShift))
+// RegisterL2cfbarValue is a whole value of the L2CFBAR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL2cfbarValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL2cfbarType) LoadValue() RegisterL2cfbarValue {
+	return RegisterL2cfbarValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL2cfbarType) StoreValue(v RegisterL2cfbarValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetCfbadd returns the CFBADD field of v.
+func (v RegisterL2cfbarValue) GetCfbadd() uint32 {
+	return uint32((v & RegisterL2cfbarFieldCfbaddMask) >> RegisterL2cfbarFieldCfbaddShift)
+}
+
+// WithCfbadd returns v with the CFBADD field set to value.
+func (v RegisterL2cfbarValue) WithCfbadd(value uint32) RegisterL2cfbarValue {
+	return (v &^ RegisterL2cfbarFieldCfbaddMask) | ((RegisterL2cfbarValue(value) << RegisterL2cfbarFieldCfbaddShift) & RegisterL2cfbarFieldCfbaddMask)
 }
 
 // RegisterL2cfblrType Layerx Color Frame Buffer Length Register
 type RegisterL2cfblrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2cfblrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL2cfblrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL2cfblrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL2cfblrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL2cfblrType) HasBits(mask uint32) bool {
@@ -2348,13 +2760,10 @@ const (
 )
 
 // GetCfbll Color Frame Buffer Line Length
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2cfblrType) GetCfbll() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL2cfblrFieldCfbllMask) >> RegisterL2cfblrFieldCfbllShift)
-}
-
-// SetCfbll Color Frame Buffer Line Length
-func (r *RegisterL2cfblrType) SetCfbll(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2cfblrFieldCfbllMask)|(uint32(value)<<RegisterL2cfblrFieldCfbllShift))
 }
 
 const (
@@ -2363,34 +2772,58 @@ const (
 )
 
 // GetCfbp Color Frame Buffer Pitch in bytes
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2cfblrType) GetCfbp() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL2cfblrFieldCfbpMask) >> RegisterL2cfblrFieldCfbpShift)
 }
 
-// SetCfbp Color Frame Buffer Pitch in bytes
-func (r *RegisterL2cfblrType) SetCfbp(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2cfblrFieldCfbpMask)|(uint32(value)<<RegisterL2cfblrFieldCfbpShift))
+// RegisterL2cfblrValue is a whole value of the L2CFBLR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL2cfblrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL2cfblrType) LoadValue() RegisterL2cfblrValue {
+	return RegisterL2cfblrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL2cfblrType) StoreValue(v RegisterL2cfblrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetCfbll returns the CFBLL field of v.
+func (v RegisterL2cfblrValue) GetCfbll() uint16 {
+	return uint16((v & RegisterL2cfblrFieldCfbllMask) >> RegisterL2cfblrFieldCfbllShift)
+}
+
+// WithCfbll returns v with the CFBLL field set to value.
+func (v RegisterL2cfblrValue) WithCfbll(value uint16) RegisterL2cfblrValue {
+	return (v &^ RegisterL2cfblrFieldCfbllMask) | ((RegisterL2cfblrValue(value) << RegisterL2cfblrFieldCfbllShift) & RegisterL2cfblrFieldCfbllMask)
+}
+
+// GetCfbp returns the CFBP field of v.
+func (v RegisterL2cfblrValue) GetCfbp() uint16 {
+	return uint16((v & RegisterL2cfblrFieldCfbpMask) >> RegisterL2cfblrFieldCfbpShift)
+}
+
+// WithCfbp returns v with the CFBP field set to value.
+func (v RegisterL2cfblrValue) WithCfbp(value uint16) RegisterL2cfblrValue {
+	return (v &^ RegisterL2cfblrFieldCfbpMask) | ((RegisterL2cfblrValue(value) << RegisterL2cfblrFieldCfbpShift) & RegisterL2cfblrFieldCfbpMask)
 }
 
 // RegisterL2cfblnrType Layerx ColorFrame Buffer Line Number Register
 type RegisterL2cfblnrType uint32
 
+// Load reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2cfblnrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
 func (r *RegisterL2cfblnrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
-}
-
-func (r *RegisterL2cfblnrType) StoreBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value|mask)
-}
-
-func (r *RegisterL2cfblnrType) ClearBits(mask uint32) {
-	value := volatile.LoadUint32((*uint32)(r))
-	volatile.StoreUint32((*uint32)(r), value&^mask)
 }
 
 func (r *RegisterL2cfblnrType) HasBits(mask uint32) bool {
@@ -2404,13 +2837,36 @@ const (
 )
 
 // GetCfblnbr Frame Buffer Line Number
+//
+// The register is shadowed: a read returns the active value, not a value written since the last reload.
 func (r *RegisterL2cfblnrType) GetCfblnbr() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterL2cfblnrFieldCfblnbrMask) >> RegisterL2cfblnrFieldCfblnbrShift)
 }
 
-// SetCfblnbr Frame Buffer Line Number
-func (r *RegisterL2cfblnrType) SetCfblnbr(value uint16) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterL2cfblnrFieldCfblnbrMask)|(uint32(value)<<RegisterL2cfblnrFieldCfblnbrShift))
+// RegisterL2cfblnrValue is a whole value of the L2CFBLNR register, built with the With
+// methods and written with StoreValue. The register has no per-field
+// setters, because they would rebuild the value from a read:
+// the register is shadowed: a read returns the active value, not a value written since the last reload.
+type RegisterL2cfblnrValue uint32
+
+// LoadValue reads the register. The register is shadowed: a read returns the active value, not a value written since the last reload.
+func (r *RegisterL2cfblnrType) LoadValue() RegisterL2cfblnrValue {
+	return RegisterL2cfblnrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store.
+func (r *RegisterL2cfblnrType) StoreValue(v RegisterL2cfblnrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+}
+
+// GetCfblnbr returns the CFBLNBR field of v.
+func (v RegisterL2cfblnrValue) GetCfblnbr() uint16 {
+	return uint16((v & RegisterL2cfblnrFieldCfblnbrMask) >> RegisterL2cfblnrFieldCfblnbrShift)
+}
+
+// WithCfblnbr returns v with the CFBLNBR field set to value.
+func (v RegisterL2cfblnrValue) WithCfblnbr(value uint16) RegisterL2cfblnrValue {
+	return (v &^ RegisterL2cfblnrFieldCfblnbrMask) | ((RegisterL2cfblnrValue(value) << RegisterL2cfblnrFieldCfblnbrShift) & RegisterL2cfblnrFieldCfblnbrMask)
 }
 
 // RegisterL2clutwrType Layerx CLUT Write Register

@@ -152,7 +152,9 @@ def ADCPeripheral : PeripheralType<"ADC", "Analog to Digital Converter"> {
     Register<"DR", 0x40, 32, [
       Field<"RDATA", 0, 16, ReadWrite, "ADC group regular conversion data">,
     ], "ADC group regular conversion data register">,
-    Register<"JSQR", 0x4c, 32, [
+    // Writes go into a two-entry context queue, and reads return the context
+    // in use (RM0399 26.4.22 "Queue of context for injected conversions").
+    QueuedRegister<"JSQR", 0x4c, 32, [
       Field<"JL", 0, 2, ReadWrite, "ADC group injected sequencer scan length">,
       Field<"JEXTSEL", 2, 5, ReadWrite, "ADC group injected external trigger source">,
       Field<"JEXTEN", 7, 2, ReadWrite, "ADC group injected external trigger polarity">,
