@@ -1,6 +1,7 @@
 package ltdc
 
 import (
+	"runtime"
 	"time"
 	"unsafe"
 
@@ -79,7 +80,16 @@ type LayerConfig struct {
 
 	// 0 = transparent, 255 = opaque.
 	Alpha uint8
+
+	// CLUT is the color lookup table for the indexed formats (L8, AL44 and
+	// AL88). Configuration loads it and enables the layer's CLUT; nil leaves
+	// the CLUT disabled.
+	CLUT *CLUT
 }
+
+// CLUT is a layer's color lookup table: entry i is the 0x00RRGGBB color that
+// index i of an L8, AL44 or AL88 pixel scans out as.
+type CLUT [256]uint32
 
 type Config struct {
 	Enable bool
@@ -154,10 +164,14 @@ func (l LTDC) Configure(cfg Config) error {
 	configureBackground(cfg)
 
 	if prepared.layerEnabled[0] {
-		configureLayer(Layer1, cfg.Timing, prepared.layers[0])
+		if err := configureLayer(Layer1, cfg.Timing, prepared.layers[0]); err != nil {
+			return err
+		}
 	}
 	if prepared.layerEnabled[1] {
-		configureLayer(Layer2, cfg.Timing, prepared.layers[1])
+		if err := configureLayer(Layer2, cfg.Timing, prepared.layers[1]); err != nil {
+			return err
+		}
 	}
 
 	clearInterruptFlags()
@@ -213,7 +227,9 @@ func (l LTDC) ConfigureLayer(layer Layer, t Timing, cfg LayerConfig, verticalBla
 		return err
 	}
 
-	configureLayer(layer, t, normalized)
+	if err := configureLayer(layer, t, normalized); err != nil {
+		return err
+	}
 	if verticalBlank {
 		reloadVerticalBlank()
 	} else {
@@ -225,9 +241,9 @@ func (l LTDC) ConfigureLayer(layer Layer, t Timing, cfg LayerConfig, verticalBla
 func (l LTDC) EnableLayer(layer Layer, verticalBlank bool) error {
 	switch layer {
 	case Layer1:
-		regltdc.Ltdc.L1cr.SetLen(true)
+		regltdc.Ltdc.L1cr.StoreValue(regltdc.Ltdc.L1cr.LoadValue().WithLen(true))
 	case Layer2:
-		regltdc.Ltdc.L2cr.SetLen(true)
+		regltdc.Ltdc.L2cr.StoreValue(regltdc.Ltdc.L2cr.LoadValue().WithLen(true))
 	default:
 		return corehal.ErrInvalidConfig
 	}
@@ -366,6 +382,109 @@ func computeTimingRegs(t Timing) (timingRegs, error) {
 	return regs, nil
 }
 
+// LoadCLUT writes clut into layer's color lookup table. The LTDC only accepts
+// CLUT writes while the layer is disabled or during vertical blanking: use
+// LoadCLUTInVerticalBlank on a layer that is scanning out. The table takes
+// effect at once, without a shadow reload.
+func (l LTDC) LoadCLUT(layer Layer, clut *CLUT) error {
+	if clut == nil {
+		return corehal.ErrInvalidConfig
+	}
+	switch layer {
+	case Layer1, Layer2:
+	default:
+		return corehal.ErrInvalidConfig
+	}
+	loadCLUT(layer, clut)
+	return nil
+}
+
+// LoadCLUTInVerticalBlank waits for the start of the next vertical blanking
+// period and then writes clut into layer's color lookup table, so a palette
+// change never tears. Writing 256 entries takes a few microseconds, well
+// inside the blanking period of any panel.
+func (l LTDC) LoadCLUTInVerticalBlank(layer Layer, clut *CLUT, timeout time.Duration) error {
+	if clut == nil {
+		return corehal.ErrInvalidConfig
+	}
+	switch layer {
+	case Layer1, Layer2:
+	default:
+		return corehal.ErrInvalidConfig
+	}
+	if err := l.WaitVerticalBlank(timeout); err != nil {
+		return err
+	}
+	loadCLUT(layer, clut)
+	return nil
+}
+
+// EnableCLUT turns layer's color lookup table on or off. The change goes
+// through the shadow registers: it applies at once or, with verticalBlank,
+// at the next vertical blanking period.
+func (l LTDC) EnableCLUT(layer Layer, enable bool, verticalBlank bool) error {
+	switch layer {
+	case Layer1:
+		regltdc.Ltdc.L1cr.StoreValue(regltdc.Ltdc.L1cr.LoadValue().WithCluten(enable))
+	case Layer2:
+		regltdc.Ltdc.L2cr.StoreValue(regltdc.Ltdc.L2cr.LoadValue().WithCluten(enable))
+	default:
+		return corehal.ErrInvalidConfig
+	}
+
+	if verticalBlank {
+		reloadVerticalBlank()
+	} else {
+		reloadImmediate()
+	}
+	return nil
+}
+
+// WaitVerticalBlank waits for the start of the next vertical blanking
+// period. It requests a shadow-register reload at vertical blank (SRCR.VBR)
+// and waits for the LTDC to clear the request, which it does at the first
+// line after the active area; any shadow register writes still pending take
+// effect then too. It returns ErrInvalidState if the LTDC is disabled and
+// ErrTimeout if no blanking period starts within timeout.
+func (l LTDC) WaitVerticalBlank(timeout time.Duration) error {
+	if !l.Enabled() {
+		return corehal.ErrInvalidState
+	}
+
+	cortexm.DSB()
+	regltdc.Ltdc.Srcr.SetVbr()
+	cortexm.DSB()
+
+	deadline := time.Now().Add(timeout)
+	for regltdc.Ltdc.Srcr.GetVbr() {
+		if time.Now().After(deadline) {
+			return corehal.ErrTimeout
+		}
+	}
+	return nil
+}
+
+func loadCLUT(layer Layer, clut *CLUT) {
+	if layer == Layer1 {
+		for i, c := range clut {
+			regltdc.Ltdc.L1clutwr.Store(uint32(i)<<24 | c&0x00ffffff)
+		}
+	} else {
+		for i, c := range clut {
+			regltdc.Ltdc.L2clutwr.Store(uint32(i)<<24 | c&0x00ffffff)
+		}
+	}
+}
+
+func isIndexed(format PixelFormat) bool {
+	switch format {
+	case PixelFormatL8, PixelFormatAL44, PixelFormatAL88:
+		return true
+	default:
+		return false
+	}
+}
+
 func normalizeLayer(layer LayerConfig) (LayerConfig, error) {
 	if layer.X1 == 0 {
 		x1 := uint32(layer.X0) + uint32(layer.Width)
@@ -408,6 +527,9 @@ func validateLayer(t Timing, layer LayerConfig) error {
 
 	bpp := bytesPerPixel(layer.Format)
 	if bpp == 0 {
+		return corehal.ErrInvalidConfig
+	}
+	if layer.CLUT != nil && !isIndexed(layer.Format) {
 		return corehal.ErrInvalidConfig
 	}
 
@@ -512,7 +634,7 @@ func configureBackground(cfg Config) {
 	regltdc.Ltdc.Bccr.Store(value)
 }
 
-func configureLayer(layerIndex Layer, t Timing, layer LayerConfig) {
+func configureLayer(layerIndex Layer, t Timing, layer LayerConfig) error {
 	hsync := uint32(t.HSYNC)
 	hbp := uint32(t.HBP)
 	vsync := uint32(t.VSYNC)
@@ -546,10 +668,17 @@ func configureLayer(layerIndex Layer, t Timing, layer LayerConfig) {
 	cfblr := (pitch << 16) | lineLength
 	cfblnr := uint32(layer.Height)
 
+	if layer.CLUT != nil {
+		// LxCLUTWR may only be written in blanking or while the layer is
+		// disabled (RM0399 33.7.25), and LEN=0 only takes effect at a
+		// reload, so a scanning layer must be turned off and reloaded first.
+		if err := disableLayerAndWait(layerIndex); err != nil {
+			return err
+		}
+	}
+
 	switch layerIndex {
 	case Layer1:
-		regltdc.Ltdc.L1cr.SetLen(false)
-
 		regltdc.Ltdc.L1whpcr.Store(whpcr)
 		regltdc.Ltdc.L1wvpcr.Store(wvpcr)
 		regltdc.Ltdc.L1ckcr.Store(0)
@@ -561,15 +690,18 @@ func configureLayer(layerIndex Layer, t Timing, layer LayerConfig) {
 		regltdc.Ltdc.L1cfblr.Store(cfblr)
 		regltdc.Ltdc.L1cfblnr.Store(cfblnr)
 
-		regltdc.Ltdc.L1cr.SetColken(false)
-		regltdc.Ltdc.L1cr.SetCluten(false)
-		if layer.Enabled {
-			regltdc.Ltdc.L1cr.SetLen(true)
+		if layer.CLUT != nil {
+			// The layer is disabled (see above), so the CLUT is writable.
+			loadCLUT(layerIndex, layer.CLUT)
 		}
+		// One store: LxCR reads back the active value until the next
+		// reload, so a read-modify-write here would drop bits written
+		// since the last one (such as CLUTEN).
+		regltdc.Ltdc.L1cr.StoreValue(regltdc.RegisterL1crValue(0).
+			WithCluten(layer.CLUT != nil).
+			WithLen(layer.Enabled))
 
 	case Layer2:
-		regltdc.Ltdc.L2cr.SetLen(false)
-
 		regltdc.Ltdc.L2whpcr.Store(whpcr)
 		regltdc.Ltdc.L2wvpcr.Store(wvpcr)
 		regltdc.Ltdc.L2ckcr.Store(0)
@@ -581,20 +713,75 @@ func configureLayer(layerIndex Layer, t Timing, layer LayerConfig) {
 		regltdc.Ltdc.L2cfblr.Store(cfblr)
 		regltdc.Ltdc.L2cfblnr.Store(cfblnr)
 
-		regltdc.Ltdc.L2cr.SetColken(false)
-		regltdc.Ltdc.L2cr.SetCluten(false)
-		if layer.Enabled {
-			regltdc.Ltdc.L2cr.SetLen(true)
+		if layer.CLUT != nil {
+			// The layer is disabled (see above), so the CLUT is writable.
+			loadCLUT(layerIndex, layer.CLUT)
 		}
+		// One store: LxCR reads back the active value until the next
+		// reload, so a read-modify-write here would drop bits written
+		// since the last one (such as CLUTEN).
+		regltdc.Ltdc.L2cr.StoreValue(regltdc.RegisterL2crValue(0).
+			WithCluten(layer.CLUT != nil).
+			WithLen(layer.Enabled))
 	}
+	return nil
 }
 
 func disableLayer(layer Layer) {
 	switch layer {
 	case Layer1:
-		regltdc.Ltdc.L1cr.SetLen(false)
+		regltdc.Ltdc.L1cr.StoreValue(regltdc.Ltdc.L1cr.LoadValue().WithLen(false))
 	case Layer2:
-		regltdc.Ltdc.L2cr.SetLen(false)
+		regltdc.Ltdc.L2cr.StoreValue(regltdc.Ltdc.L2cr.LoadValue().WithLen(false))
+	}
+}
+
+// disableLayerAndWait turns layer off and waits until that is in effect. It
+// does nothing if the active LxCR already has the layer off. With the LTDC
+// running, the reload happens at the next vertical blank so the layer does
+// not vanish mid-frame; otherwise it is immediate.
+func disableLayerAndWait(layer Layer) error {
+	switch layer {
+	case Layer1:
+		cr := regltdc.Ltdc.L1cr.LoadValue()
+		if !cr.GetLen() {
+			return nil
+		}
+		regltdc.Ltdc.L1cr.StoreValue(cr.WithLen(false))
+	case Layer2:
+		cr := regltdc.Ltdc.L2cr.LoadValue()
+		if !cr.GetLen() {
+			return nil
+		}
+		regltdc.Ltdc.L2cr.StoreValue(cr.WithLen(false))
+	default:
+		return corehal.ErrInvalidConfig
+	}
+	return reloadAndWait(reloadTimeout)
+}
+
+// reloadAndWait reloads the shadow registers and waits until the reload is
+// done: at the next vertical blank if the LTDC is running, otherwise at once.
+func reloadAndWait(timeout time.Duration) error {
+	vertical := regltdc.Ltdc.Gcr.GetLtdcen()
+	cortexm.DSB()
+	if vertical {
+		reloadVerticalBlank()
+	} else {
+		reloadImmediate()
+	}
+	cortexm.DSB()
+
+	deadline := time.Now().Add(timeout)
+	for {
+		srcr := regltdc.Ltdc.Srcr.Load()
+		if srcr&(regltdc.RegisterSrcrFieldVbrMask|regltdc.RegisterSrcrFieldImrMask) == 0 {
+			return nil
+		}
+		if time.Now().After(deadline) {
+			return corehal.ErrTimeout
+		}
+		runtime.Gosched()
 	}
 }
 
