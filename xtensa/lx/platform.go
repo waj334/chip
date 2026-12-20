@@ -174,6 +174,25 @@ func SetCompare0(v uint32) {
 	`, asm.In(v))
 }
 
+// ArmCompare0 sets CCOMPARE0 to deadline and returns the deadline it set: a
+// timer tick's next deadline. A deadline CCOUNT has passed, because ticks
+// were missed with interrupts masked, moves to one period from now. So does
+// one CCOUNT passes before the write takes effect, which under an emulator
+// happens when the host deschedules the core in between: the comparator
+// interrupts only as CCOUNT reaches it, and would otherwise stay silent
+// until CCOUNT wraps (107 s at 40 MHz).
+func ArmCompare0(deadline, period uint32) uint32 {
+	for {
+		if now := CycleCount(); int32(deadline-now) <= 0 {
+			deadline = now + period
+		}
+		SetCompare0(deadline)
+		if int32(deadline-CycleCount()) > 0 {
+			return deadline
+		}
+	}
+}
+
 // WaitForInterrupt sleeps until an interrupt arrives, with interrupts
 // enabled while it waits.
 func WaitForInterrupt() {

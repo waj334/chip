@@ -33,8 +33,7 @@ var nextTick uint32
 
 //sigo:export _lx_start_timer
 func startTimer() {
-	nextTick = lx.CycleCount() + ticksPerMillis
-	lx.SetCompare0(nextTick)
+	nextTick = lx.ArmCompare0(lx.CycleCount()+ticksPerMillis, ticksPerMillis)
 	lx.EnableCoreInterrupts(1 << timer0Interrupt)
 }
 
@@ -42,13 +41,9 @@ func startTimer() {
 func interrupt() {
 	pending := lx.PendingInterrupts()
 	if pending&(1<<timer0Interrupt) != 0 {
-		nextTick += ticksPerMillis
-		if now := lx.CycleCount(); int32(nextTick-now) <= 0 {
-			// Skip ticks missed while interrupts were masked.
-			nextTick = now + ticksPerMillis
-		}
-		// Writing CCOMPARE0 also clears the interrupt.
-		lx.SetCompare0(nextTick)
+		// Writing CCOMPARE0 also clears the interrupt. Ticks missed while
+		// interrupts were masked are skipped.
+		nextTick = lx.ArmCompare0(nextTick+ticksPerMillis, ticksPerMillis)
 		lx.Tick()
 		pending &^= 1 << timer0Interrupt
 	}

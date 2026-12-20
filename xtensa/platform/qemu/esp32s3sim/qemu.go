@@ -54,8 +54,7 @@ var nextTick [2]uint32
 // startCoreTimer arms the calling core's 1 ms tick.
 func startCoreTimer() {
 	c := lx.CoreID()
-	nextTick[c] = lx.CycleCount() + ticksPerMillis
-	lx.SetCompare0(nextTick[c])
+	nextTick[c] = lx.ArmCompare0(lx.CycleCount()+ticksPerMillis, ticksPerMillis)
 	lx.EnableCoreInterrupts(1 << timer0Interrupt)
 }
 
@@ -69,13 +68,9 @@ func interrupt() {
 	c := lx.CoreID()
 	pending := lx.PendingInterrupts()
 	if pending&(1<<timer0Interrupt) != 0 {
-		nextTick[c] += ticksPerMillis
-		if now := lx.CycleCount(); int32(nextTick[c]-now) <= 0 {
-			// Skip ticks missed while interrupts were masked.
-			nextTick[c] = now + ticksPerMillis
-		}
-		// Writing CCOMPARE0 also clears the interrupt.
-		lx.SetCompare0(nextTick[c])
+		// Writing CCOMPARE0 also clears the interrupt. Ticks missed while
+		// interrupts were masked are skipped.
+		nextTick[c] = lx.ArmCompare0(nextTick[c]+ticksPerMillis, ticksPerMillis)
 		if c == 0 {
 			// Core 0 keeps time.
 			lx.Tick()
