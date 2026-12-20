@@ -231,6 +231,13 @@ func (c *OTG) configurePinsAndClocks() {
 		}
 		rcc.Rcc.Ahb1enr.SetUsb1otgen(true)
 		_ = rcc.Rcc.Ahb1enr.Load()
+		// Start from the controller's reset state: a bootloader that ran
+		// USB before this program (the GIGA's DFU bootloader, say) leaves
+		// the core configured.
+		rcc.Rcc.Ahb1rstr.SetUsb1otgrst(true)
+		_ = rcc.Rcc.Ahb1rstr.Load()
+		rcc.Rcc.Ahb1rstr.SetUsb1otgrst(false)
+		_ = rcc.Rcc.Ahb1rstr.Load()
 	} else {
 		dm, dp := c.cfg.DM, c.cfg.DP
 		if dm == pin.NoPin {
@@ -244,6 +251,11 @@ func (c *OTG) configurePinsAndClocks() {
 		rcc.Rcc.Ahb1lpenr.SetUsb2ulpilpen(false)
 		rcc.Rcc.Ahb1enr.SetUsb2otgen(true)
 		_ = rcc.Rcc.Ahb1enr.Load()
+		// See above: start from the controller's reset state.
+		rcc.Rcc.Ahb1rstr.SetUsb2otgrst(true)
+		_ = rcc.Rcc.Ahb1rstr.Load()
+		rcc.Rcc.Ahb1rstr.SetUsb2otgrst(false)
+		_ = rcc.Rcc.Ahb1rstr.Load()
 	}
 }
 

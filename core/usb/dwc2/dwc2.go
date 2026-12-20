@@ -248,6 +248,10 @@ func (c *Core) SelectPHY(ulpi bool) {
 // SoftReset waits for the AHB master to go idle and resets the core.
 func (c *Core) SoftReset() {
 	c.waitBits(rGRSTCTL, grstctlAHBIDL, true, 500_000)
+	// The reset completes in the PHY clock domain: give the PHY selected
+	// just before (SelectPHY) time to start its clock, or CSRST can stay
+	// set for good. The STM32H7's internal FS PHY needed this.
+	c.settle(10_000)
 	c.set(rGRSTCTL, grstctlCSRST)
 	c.waitBits(rGRSTCTL, grstctlCSRST, false, 500_000)
 	c.settle(10_000)
