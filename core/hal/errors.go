@@ -10,6 +10,7 @@ const (
 	ErrBusy             Error = "busy"
 	ErrNotReady         Error = "no ready"
 	ErrTimeout          Error = "timeout"
+	ErrNotSupported     Error = "not supported"
 )
 
 type Error string
