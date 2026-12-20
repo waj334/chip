@@ -3,6 +3,7 @@
 package rtc
 
 import (
+	"runtime"
 	"unsafe"
 	"volatile"
 )
@@ -1734,22 +1735,29 @@ func (r *RegisterRtcssrType) SetSs(value uint16) {
 // RegisterRtcshiftrType This register is write protected. The write access procedure is described in RTC register write protection on page9.
 type RegisterRtcshiftrType uint32
 
+// Load reads the register. A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterRtcshiftrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
+// Store writes value without waiting for the write to complete: see
+// StoreAndWait.
 func (r *RegisterRtcshiftrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits sets the bits in mask and waits for the write to complete.
 func (r *RegisterRtcshiftrType) StoreBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value|mask)
+	r.WaitWrite()
 }
 
+// ClearBits clears the bits in mask and waits for the write to complete.
 func (r *RegisterRtcshiftrType) ClearBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value&^mask)
+	r.WaitWrite()
 }
 
 func (r *RegisterRtcshiftrType) HasBits(mask uint32) bool {
@@ -1763,13 +1771,18 @@ const (
 )
 
 // GetSubfs Subtract a fraction of a second These bits are write only and is always read as zero. Writing to this bit has no effect when a shift operation is pending (when SHPF=1, in RTC_ISR). The value which is written to SUBFS is added to the synchronous prescaler counter. Since this counter counts down, this operation effectively subtracts from (delays) the clock by: Delay (seconds) = SUBFS / (PREDIV_S + 1) A fraction of a second can effectively be added to the clock (advancing the clock) when the ADD1S function is used in conjunction with SUBFS, effectively advancing the clock by: Advance (seconds) = (1 - (SUBFS / (PREDIV_S + 1))). Note: Writing to SUBFS causes RSF to be cleared. Software can then wait until RSF=1 to be sure that the shadow registers have been updated with the shifted time.
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterRtcshiftrType) GetSubfs() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterRtcshiftrFieldSubfsMask) >> RegisterRtcshiftrFieldSubfsShift)
 }
 
 // SetSubfs Subtract a fraction of a second These bits are write only and is always read as zero. Writing to this bit has no effect when a shift operation is pending (when SHPF=1, in RTC_ISR). The value which is written to SUBFS is added to the synchronous prescaler counter. Since this counter counts down, this operation effectively subtracts from (delays) the clock by: Delay (seconds) = SUBFS / (PREDIV_S + 1) A fraction of a second can effectively be added to the clock (advancing the clock) when the ADD1S function is used in conjunction with SUBFS, effectively advancing the clock by: Advance (seconds) = (1 - (SUBFS / (PREDIV_S + 1))). Note: Writing to SUBFS causes RSF to be cleared. Software can then wait until RSF=1 to be sure that the shadow registers have been updated with the shifted time.
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterRtcshiftrType) SetSubfs(value uint16) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterRtcshiftrFieldSubfsMask)|(uint32(value)<<RegisterRtcshiftrFieldSubfsShift))
+	r.WaitWrite()
 }
 
 const (
@@ -1778,17 +1791,87 @@ const (
 )
 
 // GetAdd1s Add one second This bit is write only and is always read as zero. Writing to this bit has no effect when a shift operation is pending (when SHPF=1, in RTC_ISR). This function is intended to be used with SUBFS (see description below) in order to effectively add a fraction of a second to the clock in an atomic operation.
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterRtcshiftrType) GetAdd1s() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtcshiftrFieldAdd1sMask) != 0
 }
 
 // SetAdd1s Add one second This bit is write only and is always read as zero. Writing to this bit has no effect when a shift operation is pending (when SHPF=1, in RTC_ISR). This function is intended to be used with SUBFS (see description below) in order to effectively add a fraction of a second to the clock in an atomic operation.
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterRtcshiftrType) SetAdd1s(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtcshiftrFieldAdd1sMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtcshiftrFieldAdd1sMask)
 	}
+	r.WaitWrite()
+}
+
+// RegisterRtcshiftrValue is a whole value of the RTC_SHIFTR register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterRtcshiftrValue uint32
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterRtcshiftrType) LoadValue() RegisterRtcshiftrValue {
+	return RegisterRtcshiftrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterRtcshiftrType) StoreValue(v RegisterRtcshiftrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+	r.WaitWrite()
+}
+
+// GetSubfs returns the SUBFS field of v.
+func (v RegisterRtcshiftrValue) GetSubfs() uint16 {
+	return uint16((v & RegisterRtcshiftrFieldSubfsMask) >> RegisterRtcshiftrFieldSubfsShift)
+}
+
+// WithSubfs returns v with the SUBFS field set to value.
+func (v RegisterRtcshiftrValue) WithSubfs(value uint16) RegisterRtcshiftrValue {
+	return (v &^ RegisterRtcshiftrFieldSubfsMask) | ((RegisterRtcshiftrValue(value) << RegisterRtcshiftrFieldSubfsShift) & RegisterRtcshiftrFieldSubfsMask)
+}
+
+// GetAdd1s returns the ADD1S field of v.
+func (v RegisterRtcshiftrValue) GetAdd1s() bool {
+	return v&RegisterRtcshiftrFieldAdd1sMask != 0
+}
+
+// WithAdd1s returns v with the ADD1S field set to value.
+func (v RegisterRtcshiftrValue) WithAdd1s(value bool) RegisterRtcshiftrValue {
+	if value {
+		return v | RegisterRtcshiftrFieldAdd1sMask
+	}
+	return v &^ RegisterRtcshiftrFieldAdd1sMask
+}
+
+// WriteComplete reports whether the last write to the register has
+// completed: RTC_ISR.SHPF is clear. Until then the register must not be written
+// again, and a read may return a stale value.
+func (r *RegisterRtcshiftrType) WriteComplete() bool {
+	return volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), -32)))&0x8 == 0
+}
+
+// WaitWrite waits, yielding, until the last write to the register has
+// completed (RTC_ISR.SHPF is clear). It does not time out: the peripheral's
+// clock must be running.
+func (r *RegisterRtcshiftrType) WaitWrite() {
+	for !(volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), -32)))&0x8 == 0) {
+		runtime.Gosched()
+	}
+}
+
+// StoreAndWait stores value, then waits for the write to complete (see
+// WaitWrite).
+func (r *RegisterRtcshiftrType) StoreAndWait(value uint32) {
+	r.Store(value)
+	r.WaitWrite()
 }
 
 // RegisterRtctstrType The content of this register is valid only when TSF is set to 1 in RTC_ISR. It is cleared when TSF bit is reset.
@@ -2075,22 +2158,29 @@ func (r *RegisterRtctsssrType) SetSs(value uint16) {
 // RegisterRtccalrType This register is write protected. The write access procedure is described in RTC register write protection on page9.
 type RegisterRtccalrType uint32
 
+// Load reads the register. A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterRtccalrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
+// Store writes value without waiting for the write to complete: see
+// StoreAndWait.
 func (r *RegisterRtccalrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits sets the bits in mask and waits for the write to complete.
 func (r *RegisterRtccalrType) StoreBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value|mask)
+	r.WaitWrite()
 }
 
+// ClearBits clears the bits in mask and waits for the write to complete.
 func (r *RegisterRtccalrType) ClearBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value&^mask)
+	r.WaitWrite()
 }
 
 func (r *RegisterRtccalrType) HasBits(mask uint32) bool {
@@ -2104,13 +2194,18 @@ const (
 )
 
 // GetCalm Calibration minus The frequency of the calendar is reduced by masking CALM out of 220 RTCCLK pulses (32 seconds if the input frequency is 32768 Hz). This decreases the frequency of the calendar with a resolution of 0.9537 ppm. To increase the frequency of the calendar, this feature should be used in conjunction with CALP. See Section24.3.12: RTC smooth digital calibration on page13.
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterRtccalrType) GetCalm() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterRtccalrFieldCalmMask) >> RegisterRtccalrFieldCalmShift)
 }
 
 // SetCalm Calibration minus The frequency of the calendar is reduced by masking CALM out of 220 RTCCLK pulses (32 seconds if the input frequency is 32768 Hz). This decreases the frequency of the calendar with a resolution of 0.9537 ppm. To increase the frequency of the calendar, this feature should be used in conjunction with CALP. See Section24.3.12: RTC smooth digital calibration on page13.
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterRtccalrType) SetCalm(value uint16) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterRtccalrFieldCalmMask)|(uint32(value)<<RegisterRtccalrFieldCalmShift))
+	r.WaitWrite()
 }
 
 const (
@@ -2119,17 +2214,22 @@ const (
 )
 
 // GetCalw16 Use a 16-second calibration cycle period When CALW16 is set to 1, the 16-second calibration cycle period is selected.This bit must not be set to 1 if CALW8=1. Note: CALM[0] is stuck at 0 when CALW16= 1. Refer to Section24.3.12: RTC smooth digital calibration.
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterRtccalrType) GetCalw16() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtccalrFieldCalw16Mask) != 0
 }
 
 // SetCalw16 Use a 16-second calibration cycle period When CALW16 is set to 1, the 16-second calibration cycle period is selected.This bit must not be set to 1 if CALW8=1. Note: CALM[0] is stuck at 0 when CALW16= 1. Refer to Section24.3.12: RTC smooth digital calibration.
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterRtccalrType) SetCalw16(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtccalrFieldCalw16Mask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtccalrFieldCalw16Mask)
 	}
+	r.WaitWrite()
 }
 
 const (
@@ -2138,17 +2238,22 @@ const (
 )
 
 // GetCalw8 Use an 8-second calibration cycle period When CALW8 is set to 1, the 8-second calibration cycle period is selected. Note: CALM[1:0] are stuck at 00; when CALW8= 1. Refer to Section24.3.12: RTC smooth digital calibration.
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterRtccalrType) GetCalw8() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtccalrFieldCalw8Mask) != 0
 }
 
 // SetCalw8 Use an 8-second calibration cycle period When CALW8 is set to 1, the 8-second calibration cycle period is selected. Note: CALM[1:0] are stuck at 00; when CALW8= 1. Refer to Section24.3.12: RTC smooth digital calibration.
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterRtccalrType) SetCalw8(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtccalrFieldCalw8Mask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtccalrFieldCalw8Mask)
 	}
+	r.WaitWrite()
 }
 
 const (
@@ -2157,17 +2262,113 @@ const (
 )
 
 // GetCalp Increase frequency of RTC by 488.5 ppm This feature is intended to be used in conjunction with CALM, which lowers the frequency of the calendar with a fine resolution. if the input frequency is 32768 Hz, the number of RTCCLK pulses added during a 32-second window is calculated as follows: (512 * CALP) - CALM. Refer to Section24.3.12: RTC smooth digital calibration.
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterRtccalrType) GetCalp() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterRtccalrFieldCalpMask) != 0
 }
 
 // SetCalp Increase frequency of RTC by 488.5 ppm This feature is intended to be used in conjunction with CALM, which lowers the frequency of the calendar with a fine resolution. if the input frequency is 32768 Hz, the number of RTCCLK pulses added during a 32-second window is calculated as follows: (512 * CALP) - CALM. Refer to Section24.3.12: RTC smooth digital calibration.
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterRtccalrType) SetCalp(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterRtccalrFieldCalpMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterRtccalrFieldCalpMask)
 	}
+	r.WaitWrite()
+}
+
+// RegisterRtccalrValue is a whole value of the RTC_CALR register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterRtccalrValue uint32
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterRtccalrType) LoadValue() RegisterRtccalrValue {
+	return RegisterRtccalrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterRtccalrType) StoreValue(v RegisterRtccalrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+	r.WaitWrite()
+}
+
+// GetCalm returns the CALM field of v.
+func (v RegisterRtccalrValue) GetCalm() uint16 {
+	return uint16((v & RegisterRtccalrFieldCalmMask) >> RegisterRtccalrFieldCalmShift)
+}
+
+// WithCalm returns v with the CALM field set to value.
+func (v RegisterRtccalrValue) WithCalm(value uint16) RegisterRtccalrValue {
+	return (v &^ RegisterRtccalrFieldCalmMask) | ((RegisterRtccalrValue(value) << RegisterRtccalrFieldCalmShift) & RegisterRtccalrFieldCalmMask)
+}
+
+// GetCalw16 returns the CALW16 field of v.
+func (v RegisterRtccalrValue) GetCalw16() bool {
+	return v&RegisterRtccalrFieldCalw16Mask != 0
+}
+
+// WithCalw16 returns v with the CALW16 field set to value.
+func (v RegisterRtccalrValue) WithCalw16(value bool) RegisterRtccalrValue {
+	if value {
+		return v | RegisterRtccalrFieldCalw16Mask
+	}
+	return v &^ RegisterRtccalrFieldCalw16Mask
+}
+
+// GetCalw8 returns the CALW8 field of v.
+func (v RegisterRtccalrValue) GetCalw8() bool {
+	return v&RegisterRtccalrFieldCalw8Mask != 0
+}
+
+// WithCalw8 returns v with the CALW8 field set to value.
+func (v RegisterRtccalrValue) WithCalw8(value bool) RegisterRtccalrValue {
+	if value {
+		return v | RegisterRtccalrFieldCalw8Mask
+	}
+	return v &^ RegisterRtccalrFieldCalw8Mask
+}
+
+// GetCalp returns the CALP field of v.
+func (v RegisterRtccalrValue) GetCalp() bool {
+	return v&RegisterRtccalrFieldCalpMask != 0
+}
+
+// WithCalp returns v with the CALP field set to value.
+func (v RegisterRtccalrValue) WithCalp(value bool) RegisterRtccalrValue {
+	if value {
+		return v | RegisterRtccalrFieldCalpMask
+	}
+	return v &^ RegisterRtccalrFieldCalpMask
+}
+
+// WriteComplete reports whether the last write to the register has
+// completed: RTC_ISR.RECALPF is clear. Until then the register must not be written
+// again, and a read may return a stale value.
+func (r *RegisterRtccalrType) WriteComplete() bool {
+	return volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), -48)))&0x10000 == 0
+}
+
+// WaitWrite waits, yielding, until the last write to the register has
+// completed (RTC_ISR.RECALPF is clear). It does not time out: the peripheral's
+// clock must be running.
+func (r *RegisterRtccalrType) WaitWrite() {
+	for !(volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), -48)))&0x10000 == 0) {
+		runtime.Gosched()
+	}
+}
+
+// StoreAndWait stores value, then waits for the write to complete (see
+// WaitWrite).
+func (r *RegisterRtccalrType) StoreAndWait(value uint32) {
+	r.Store(value)
+	r.WaitWrite()
 }
 
 // RegisterRtctampcrType RTC tamper and alternate function configuration register

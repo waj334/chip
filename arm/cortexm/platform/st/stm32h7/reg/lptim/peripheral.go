@@ -890,6 +890,35 @@ func (r *RegisterCmpType) SetCmp(value uint16) {
 	r.WaitWrite()
 }
 
+// RegisterCmpValue is a whole value of the CMP register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterCmpValue uint32
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterCmpType) LoadValue() RegisterCmpValue {
+	return RegisterCmpValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterCmpType) StoreValue(v RegisterCmpValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+	r.WaitWrite()
+}
+
+// GetCmp returns the CMP field of v.
+func (v RegisterCmpValue) GetCmp() uint16 {
+	return uint16((v & RegisterCmpFieldCmpMask) >> RegisterCmpFieldCmpShift)
+}
+
+// WithCmp returns v with the CMP field set to value.
+func (v RegisterCmpValue) WithCmp(value uint16) RegisterCmpValue {
+	return (v &^ RegisterCmpFieldCmpMask) | ((RegisterCmpValue(value) << RegisterCmpFieldCmpShift) & RegisterCmpFieldCmpMask)
+}
+
 // WriteComplete reports whether the last write to the register has
 // completed: ISR.CMPOK is set. Until then the register must not be written
 // again, and a read may return a stale value.
@@ -970,6 +999,35 @@ func (r *RegisterArrType) GetArr() uint16 {
 func (r *RegisterArrType) SetArr(value uint16) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterArrFieldArrMask)|(uint32(value)<<RegisterArrFieldArrShift))
 	r.WaitWrite()
+}
+
+// RegisterArrValue is a whole value of the ARR register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterArrValue uint32
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterArrType) LoadValue() RegisterArrValue {
+	return RegisterArrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterArrType) StoreValue(v RegisterArrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+	r.WaitWrite()
+}
+
+// GetArr returns the ARR field of v.
+func (v RegisterArrValue) GetArr() uint16 {
+	return uint16((v & RegisterArrFieldArrMask) >> RegisterArrFieldArrShift)
+}
+
+// WithArr returns v with the ARR field set to value.
+func (v RegisterArrValue) WithArr(value uint16) RegisterArrValue {
+	return (v &^ RegisterArrFieldArrMask) | ((RegisterArrValue(value) << RegisterArrFieldArrShift) & RegisterArrFieldArrMask)
 }
 
 // WriteComplete reports whether the last write to the register has

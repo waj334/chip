@@ -112,7 +112,9 @@ def RTCPeripheral : PeripheralType<"RTC", "RTC"> {
     Register<"RTC_SSR", 0x28, 32, [
       Field<"SS", 0, 16, ReadWrite, "Sub second value SS[15:0] is the value in the synchronous prescaler counter. The fraction of a second is given by the formula below: Second fraction = (PREDIV_S - SS) / (PREDIV_S + 1) Note: SS can be larger than PREDIV_S only after a shift operation. In that case, the correct time/date is one second less than as indicated by RTC_TR/RTC_DR.">,
     ], "RTC sub second register">,
-    Register<"RTC_SHIFTR", 0x2c, 32, [
+    // A write starts a shift that completes when RTC_ISR.SHPF clears (RM0399
+    // "RTC synchronization").
+    SyncedRegister<"RTC_SHIFTR", 0x2c, 32, WriteSync<"RTC_ISR", "SHPF", false>, [
       Field<"SUBFS", 0, 15, ReadWrite, "Subtract a fraction of a second These bits are write only and is always read as zero. Writing to this bit has no effect when a shift operation is pending (when SHPF=1, in RTC_ISR). The value which is written to SUBFS is added to the synchronous prescaler counter. Since this counter counts down, this operation effectively subtracts from (delays) the clock by: Delay (seconds) = SUBFS / (PREDIV_S + 1) A fraction of a second can effectively be added to the clock (advancing the clock) when the ADD1S function is used in conjunction with SUBFS, effectively advancing the clock by: Advance (seconds) = (1 - (SUBFS / (PREDIV_S + 1))). Note: Writing to SUBFS causes RSF to be cleared. Software can then wait until RSF=1 to be sure that the shadow registers have been updated with the shifted time.">,
       Field<"ADD1S", 31, 1, ReadWrite, "Add one second This bit is write only and is always read as zero. Writing to this bit has no effect when a shift operation is pending (when SHPF=1, in RTC_ISR). This function is intended to be used with SUBFS (see description below) in order to effectively add a fraction of a second to the clock in an atomic operation.">,
     ], "This register is write protected. The write access procedure is described in RTC register write protection on page9.">,
@@ -135,7 +137,9 @@ def RTCPeripheral : PeripheralType<"RTC", "RTC"> {
     Register<"RTC_TSSSR", 0x38, 32, [
       Field<"SS", 0, 16, ReadWrite, "Sub second value SS[15:0] is the value of the synchronous prescaler counter when the timestamp event occurred.">,
     ], "The content of this register is valid only when RTC_ISR/TSF is set. It is cleared when the RTC_ISR/TSF bit is reset.">,
-    Register<"RTC_CALR", 0x3c, 32, [
+    // A write is applied when RTC_ISR.RECALPF clears, and RTC_CALR must not be
+    // written again before then (RM0399 "Re-calibration on-the-fly").
+    SyncedRegister<"RTC_CALR", 0x3c, 32, WriteSync<"RTC_ISR", "RECALPF", false>, [
       Field<"CALM", 0, 9, ReadWrite, "Calibration minus The frequency of the calendar is reduced by masking CALM out of 220 RTCCLK pulses (32 seconds if the input frequency is 32768 Hz). This decreases the frequency of the calendar with a resolution of 0.9537 ppm. To increase the frequency of the calendar, this feature should be used in conjunction with CALP. See Section24.3.12: RTC smooth digital calibration on page13.">,
       Field<"CALW16", 13, 1, ReadWrite, "Use a 16-second calibration cycle period When CALW16 is set to 1, the 16-second calibration cycle period is selected.This bit must not be set to 1 if CALW8=1. Note: CALM[0] is stuck at 0 when CALW16= 1. Refer to Section24.3.12: RTC smooth digital calibration.">,
       Field<"CALW8", 14, 1, ReadWrite, "Use an 8-second calibration cycle period When CALW8 is set to 1, the 8-second calibration cycle period is selected. Note: CALM[1:0] are stuck at 00; when CALW8= 1. Refer to Section24.3.12: RTC smooth digital calibration.">,

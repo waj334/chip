@@ -3,6 +3,7 @@
 package ccm
 
 import (
+	"runtime"
 	"unsafe"
 	"volatile"
 )
@@ -304,22 +305,29 @@ func (r *RegisterCcsrType) SetPll3swclksel(value RegisterCcsrFieldPll3_sw_clk_se
 // RegisterCacrrType CCM Arm Clock Root Register
 type RegisterCacrrType uint32
 
+// Load reads the register. A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCacrrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
+// Store writes value without waiting for the write to complete: see
+// StoreAndWait.
 func (r *RegisterCacrrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits sets the bits in mask and waits for the write to complete.
 func (r *RegisterCacrrType) StoreBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value|mask)
+	r.WaitWrite()
 }
 
+// ClearBits clears the bits in mask and waits for the write to complete.
 func (r *RegisterCacrrType) ClearBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value&^mask)
+	r.WaitWrite()
 }
 
 func (r *RegisterCacrrType) HasBits(mask uint32) bool {
@@ -359,34 +367,98 @@ const (
 )
 
 // GetArmpodf Divider for ARM clock root
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCacrrType) GetArmpodf() RegisterCacrrFieldArm_podfEnumType {
 	return RegisterCacrrFieldArm_podfEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCacrrFieldArmpodfMask) >> RegisterCacrrFieldArmpodfShift)
 }
 
 // SetArmpodf Divider for ARM clock root
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCacrrType) SetArmpodf(value RegisterCacrrFieldArm_podfEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCacrrFieldArmpodfMask)|(uint32(value)<<RegisterCacrrFieldArmpodfShift))
+	r.WaitWrite()
+}
+
+// RegisterCacrrValue is a whole value of the CACRR register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterCacrrValue uint32
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterCacrrType) LoadValue() RegisterCacrrValue {
+	return RegisterCacrrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterCacrrType) StoreValue(v RegisterCacrrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+	r.WaitWrite()
+}
+
+// GetArmpodf returns the ARM_PODF field of v.
+func (v RegisterCacrrValue) GetArmpodf() RegisterCacrrFieldArm_podfEnumType {
+	return RegisterCacrrFieldArm_podfEnumType((v & RegisterCacrrFieldArmpodfMask) >> RegisterCacrrFieldArmpodfShift)
+}
+
+// WithArmpodf returns v with the ARM_PODF field set to value.
+func (v RegisterCacrrValue) WithArmpodf(value RegisterCacrrFieldArm_podfEnumType) RegisterCacrrValue {
+	return (v &^ RegisterCacrrFieldArmpodfMask) | ((RegisterCacrrValue(value) << RegisterCacrrFieldArmpodfShift) & RegisterCacrrFieldArmpodfMask)
+}
+
+// WriteComplete reports whether the last write to the register has
+// completed: CDHIPR.ARM_PODF_BUSY is clear. Until then the register must not be written
+// again, and a read may return a stale value.
+func (r *RegisterCacrrType) WriteComplete() bool {
+	return volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 56)))&0x10000 == 0
+}
+
+// WaitWrite waits, yielding, until the last write to the register has
+// completed (CDHIPR.ARM_PODF_BUSY is clear). It does not time out: the peripheral's
+// clock must be running.
+func (r *RegisterCacrrType) WaitWrite() {
+	for !(volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 56)))&0x10000 == 0) {
+		runtime.Gosched()
+	}
+}
+
+// StoreAndWait stores value, then waits for the write to complete (see
+// WaitWrite).
+func (r *RegisterCacrrType) StoreAndWait(value uint32) {
+	r.Store(value)
+	r.WaitWrite()
 }
 
 // RegisterCbcdrType CCM Bus Clock Divider Register
 type RegisterCbcdrType uint32
 
+// Load reads the register. A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcdrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
+// Store writes value without waiting for the write to complete: see
+// StoreAndWait.
 func (r *RegisterCbcdrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits sets the bits in mask and waits for the write to complete.
 func (r *RegisterCbcdrType) StoreBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value|mask)
+	r.WaitWrite()
 }
 
+// ClearBits clears the bits in mask and waits for the write to complete.
 func (r *RegisterCbcdrType) ClearBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value&^mask)
+	r.WaitWrite()
 }
 
 func (r *RegisterCbcdrType) HasBits(mask uint32) bool {
@@ -408,17 +480,22 @@ const (
 )
 
 // GetSemcclksel SEMC clock source select
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcdrType) GetSemcclksel() RegisterCbcdrFieldSemc_clk_selEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCbcdrFieldSemcclkselMask) != 0
 }
 
 // SetSemcclksel SEMC clock source select
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcdrType) SetSemcclksel(value RegisterCbcdrFieldSemc_clk_selEnumType) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCbcdrFieldSemcclkselMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCbcdrFieldSemcclkselMask)
 	}
+	r.WaitWrite()
 }
 
 type RegisterCbcdrFieldSemc_alt_clk_selEnumType bool
@@ -435,17 +512,22 @@ const (
 )
 
 // GetSemcaltclksel SEMC alternative clock select
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcdrType) GetSemcaltclksel() RegisterCbcdrFieldSemc_alt_clk_selEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCbcdrFieldSemcaltclkselMask) != 0
 }
 
 // SetSemcaltclksel SEMC alternative clock select
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcdrType) SetSemcaltclksel(value RegisterCbcdrFieldSemc_alt_clk_selEnumType) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCbcdrFieldSemcaltclkselMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCbcdrFieldSemcaltclkselMask)
 	}
+	r.WaitWrite()
 }
 
 type RegisterCbcdrFieldIpg_podfEnumType uint8
@@ -468,13 +550,18 @@ const (
 )
 
 // GetIpgpodf Divider for ipg podf.
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcdrType) GetIpgpodf() RegisterCbcdrFieldIpg_podfEnumType {
 	return RegisterCbcdrFieldIpg_podfEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCbcdrFieldIpgpodfMask) >> RegisterCbcdrFieldIpgpodfShift)
 }
 
 // SetIpgpodf Divider for ipg podf.
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcdrType) SetIpgpodf(value RegisterCbcdrFieldIpg_podfEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCbcdrFieldIpgpodfMask)|(uint32(value)<<RegisterCbcdrFieldIpgpodfShift))
+	r.WaitWrite()
 }
 
 type RegisterCbcdrFieldAhb_podfEnumType uint8
@@ -509,13 +596,18 @@ const (
 )
 
 // GetAhbpodf Divider for AHB PODF
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcdrType) GetAhbpodf() RegisterCbcdrFieldAhb_podfEnumType {
 	return RegisterCbcdrFieldAhb_podfEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCbcdrFieldAhbpodfMask) >> RegisterCbcdrFieldAhbpodfShift)
 }
 
 // SetAhbpodf Divider for AHB PODF
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcdrType) SetAhbpodf(value RegisterCbcdrFieldAhb_podfEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCbcdrFieldAhbpodfMask)|(uint32(value)<<RegisterCbcdrFieldAhbpodfShift))
+	r.WaitWrite()
 }
 
 type RegisterCbcdrFieldSemc_podfEnumType uint8
@@ -550,13 +642,18 @@ const (
 )
 
 // GetSemcpodf Post divider for SEMC clock
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcdrType) GetSemcpodf() RegisterCbcdrFieldSemc_podfEnumType {
 	return RegisterCbcdrFieldSemc_podfEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCbcdrFieldSemcpodfMask) >> RegisterCbcdrFieldSemcpodfShift)
 }
 
 // SetSemcpodf Post divider for SEMC clock
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcdrType) SetSemcpodf(value RegisterCbcdrFieldSemc_podfEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCbcdrFieldSemcpodfMask)|(uint32(value)<<RegisterCbcdrFieldSemcpodfShift))
+	r.WaitWrite()
 }
 
 type RegisterCbcdrFieldPeriph_clk_selEnumType bool
@@ -573,17 +670,22 @@ const (
 )
 
 // GetPeriphclksel Selector for peripheral main clock
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcdrType) GetPeriphclksel() RegisterCbcdrFieldPeriph_clk_selEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCbcdrFieldPeriphclkselMask) != 0
 }
 
 // SetPeriphclksel Selector for peripheral main clock
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcdrType) SetPeriphclksel(value RegisterCbcdrFieldPeriph_clk_selEnumType) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCbcdrFieldPeriphclkselMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCbcdrFieldPeriphclkselMask)
 	}
+	r.WaitWrite()
 }
 
 type RegisterCbcdrFieldPeriph_clk2_podfEnumType uint8
@@ -618,34 +720,167 @@ const (
 )
 
 // GetPeriphclk2podf Divider for periph_clk2_podf.
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcdrType) GetPeriphclk2podf() RegisterCbcdrFieldPeriph_clk2_podfEnumType {
 	return RegisterCbcdrFieldPeriph_clk2_podfEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCbcdrFieldPeriphclk2podfMask) >> RegisterCbcdrFieldPeriphclk2podfShift)
 }
 
 // SetPeriphclk2podf Divider for periph_clk2_podf.
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcdrType) SetPeriphclk2podf(value RegisterCbcdrFieldPeriph_clk2_podfEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCbcdrFieldPeriphclk2podfMask)|(uint32(value)<<RegisterCbcdrFieldPeriphclk2podfShift))
+	r.WaitWrite()
+}
+
+// RegisterCbcdrValue is a whole value of the CBCDR register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterCbcdrValue uint32
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterCbcdrType) LoadValue() RegisterCbcdrValue {
+	return RegisterCbcdrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterCbcdrType) StoreValue(v RegisterCbcdrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+	r.WaitWrite()
+}
+
+// GetSemcclksel returns the SEMC_CLK_SEL field of v.
+func (v RegisterCbcdrValue) GetSemcclksel() RegisterCbcdrFieldSemc_clk_selEnumType {
+	return RegisterCbcdrFieldSemc_clk_selEnumType(v&RegisterCbcdrFieldSemcclkselMask != 0)
+}
+
+// WithSemcclksel returns v with the SEMC_CLK_SEL field set to value.
+func (v RegisterCbcdrValue) WithSemcclksel(value RegisterCbcdrFieldSemc_clk_selEnumType) RegisterCbcdrValue {
+	if value {
+		return v | RegisterCbcdrFieldSemcclkselMask
+	}
+	return v &^ RegisterCbcdrFieldSemcclkselMask
+}
+
+// GetSemcaltclksel returns the SEMC_ALT_CLK_SEL field of v.
+func (v RegisterCbcdrValue) GetSemcaltclksel() RegisterCbcdrFieldSemc_alt_clk_selEnumType {
+	return RegisterCbcdrFieldSemc_alt_clk_selEnumType(v&RegisterCbcdrFieldSemcaltclkselMask != 0)
+}
+
+// WithSemcaltclksel returns v with the SEMC_ALT_CLK_SEL field set to value.
+func (v RegisterCbcdrValue) WithSemcaltclksel(value RegisterCbcdrFieldSemc_alt_clk_selEnumType) RegisterCbcdrValue {
+	if value {
+		return v | RegisterCbcdrFieldSemcaltclkselMask
+	}
+	return v &^ RegisterCbcdrFieldSemcaltclkselMask
+}
+
+// GetIpgpodf returns the IPG_PODF field of v.
+func (v RegisterCbcdrValue) GetIpgpodf() RegisterCbcdrFieldIpg_podfEnumType {
+	return RegisterCbcdrFieldIpg_podfEnumType((v & RegisterCbcdrFieldIpgpodfMask) >> RegisterCbcdrFieldIpgpodfShift)
+}
+
+// WithIpgpodf returns v with the IPG_PODF field set to value.
+func (v RegisterCbcdrValue) WithIpgpodf(value RegisterCbcdrFieldIpg_podfEnumType) RegisterCbcdrValue {
+	return (v &^ RegisterCbcdrFieldIpgpodfMask) | ((RegisterCbcdrValue(value) << RegisterCbcdrFieldIpgpodfShift) & RegisterCbcdrFieldIpgpodfMask)
+}
+
+// GetAhbpodf returns the AHB_PODF field of v.
+func (v RegisterCbcdrValue) GetAhbpodf() RegisterCbcdrFieldAhb_podfEnumType {
+	return RegisterCbcdrFieldAhb_podfEnumType((v & RegisterCbcdrFieldAhbpodfMask) >> RegisterCbcdrFieldAhbpodfShift)
+}
+
+// WithAhbpodf returns v with the AHB_PODF field set to value.
+func (v RegisterCbcdrValue) WithAhbpodf(value RegisterCbcdrFieldAhb_podfEnumType) RegisterCbcdrValue {
+	return (v &^ RegisterCbcdrFieldAhbpodfMask) | ((RegisterCbcdrValue(value) << RegisterCbcdrFieldAhbpodfShift) & RegisterCbcdrFieldAhbpodfMask)
+}
+
+// GetSemcpodf returns the SEMC_PODF field of v.
+func (v RegisterCbcdrValue) GetSemcpodf() RegisterCbcdrFieldSemc_podfEnumType {
+	return RegisterCbcdrFieldSemc_podfEnumType((v & RegisterCbcdrFieldSemcpodfMask) >> RegisterCbcdrFieldSemcpodfShift)
+}
+
+// WithSemcpodf returns v with the SEMC_PODF field set to value.
+func (v RegisterCbcdrValue) WithSemcpodf(value RegisterCbcdrFieldSemc_podfEnumType) RegisterCbcdrValue {
+	return (v &^ RegisterCbcdrFieldSemcpodfMask) | ((RegisterCbcdrValue(value) << RegisterCbcdrFieldSemcpodfShift) & RegisterCbcdrFieldSemcpodfMask)
+}
+
+// GetPeriphclksel returns the PERIPH_CLK_SEL field of v.
+func (v RegisterCbcdrValue) GetPeriphclksel() RegisterCbcdrFieldPeriph_clk_selEnumType {
+	return RegisterCbcdrFieldPeriph_clk_selEnumType(v&RegisterCbcdrFieldPeriphclkselMask != 0)
+}
+
+// WithPeriphclksel returns v with the PERIPH_CLK_SEL field set to value.
+func (v RegisterCbcdrValue) WithPeriphclksel(value RegisterCbcdrFieldPeriph_clk_selEnumType) RegisterCbcdrValue {
+	if value {
+		return v | RegisterCbcdrFieldPeriphclkselMask
+	}
+	return v &^ RegisterCbcdrFieldPeriphclkselMask
+}
+
+// GetPeriphclk2podf returns the PERIPH_CLK2_PODF field of v.
+func (v RegisterCbcdrValue) GetPeriphclk2podf() RegisterCbcdrFieldPeriph_clk2_podfEnumType {
+	return RegisterCbcdrFieldPeriph_clk2_podfEnumType((v & RegisterCbcdrFieldPeriphclk2podfMask) >> RegisterCbcdrFieldPeriphclk2podfShift)
+}
+
+// WithPeriphclk2podf returns v with the PERIPH_CLK2_PODF field set to value.
+func (v RegisterCbcdrValue) WithPeriphclk2podf(value RegisterCbcdrFieldPeriph_clk2_podfEnumType) RegisterCbcdrValue {
+	return (v &^ RegisterCbcdrFieldPeriphclk2podfMask) | ((RegisterCbcdrValue(value) << RegisterCbcdrFieldPeriphclk2podfShift) & RegisterCbcdrFieldPeriphclk2podfMask)
+}
+
+// WriteComplete reports whether the last write to the register has
+// completed: CDHIPR.{SEMC_PODF_BUSY, AHB_PODF_BUSY, PERIPH_CLK_SEL_BUSY} are clear. Until then the register must not be written
+// again, and a read may return a stale value.
+func (r *RegisterCbcdrType) WriteComplete() bool {
+	return volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 52)))&0x23 == 0
+}
+
+// WaitWrite waits, yielding, until the last write to the register has
+// completed (CDHIPR.{SEMC_PODF_BUSY, AHB_PODF_BUSY, PERIPH_CLK_SEL_BUSY} are clear). It does not time out: the peripheral's
+// clock must be running.
+func (r *RegisterCbcdrType) WaitWrite() {
+	for !(volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 52)))&0x23 == 0) {
+		runtime.Gosched()
+	}
+}
+
+// StoreAndWait stores value, then waits for the write to complete (see
+// WaitWrite).
+func (r *RegisterCbcdrType) StoreAndWait(value uint32) {
+	r.Store(value)
+	r.WaitWrite()
 }
 
 // RegisterCbcmrType CCM Bus Clock Multiplexer Register
 type RegisterCbcmrType uint32
 
+// Load reads the register. A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcmrType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
+// Store writes value without waiting for the write to complete: see
+// StoreAndWait.
 func (r *RegisterCbcmrType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits sets the bits in mask and waits for the write to complete.
 func (r *RegisterCbcmrType) StoreBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value|mask)
+	r.WaitWrite()
 }
 
+// ClearBits clears the bits in mask and waits for the write to complete.
 func (r *RegisterCbcmrType) ClearBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value&^mask)
+	r.WaitWrite()
 }
 
 func (r *RegisterCbcmrType) HasBits(mask uint32) bool {
@@ -673,13 +908,18 @@ const (
 )
 
 // GetLpspiclksel Selector for lpspi clock multiplexer
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcmrType) GetLpspiclksel() RegisterCbcmrFieldLpspi_clk_selEnumType {
 	return RegisterCbcmrFieldLpspi_clk_selEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCbcmrFieldLpspiclkselMask) >> RegisterCbcmrFieldLpspiclkselShift)
 }
 
 // SetLpspiclksel Selector for lpspi clock multiplexer
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcmrType) SetLpspiclksel(value RegisterCbcmrFieldLpspi_clk_selEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCbcmrFieldLpspiclkselMask)|(uint32(value)<<RegisterCbcmrFieldLpspiclkselShift))
+	r.WaitWrite()
 }
 
 type RegisterCbcmrFieldFlexspi2_clk_selEnumType uint8
@@ -702,13 +942,18 @@ const (
 )
 
 // GetFlexspi2clksel Selector for flexspi2 clock multiplexer
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcmrType) GetFlexspi2clksel() RegisterCbcmrFieldFlexspi2_clk_selEnumType {
 	return RegisterCbcmrFieldFlexspi2_clk_selEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCbcmrFieldFlexspi2clkselMask) >> RegisterCbcmrFieldFlexspi2clkselShift)
 }
 
 // SetFlexspi2clksel Selector for flexspi2 clock multiplexer
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcmrType) SetFlexspi2clksel(value RegisterCbcmrFieldFlexspi2_clk_selEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCbcmrFieldFlexspi2clkselMask)|(uint32(value)<<RegisterCbcmrFieldFlexspi2clkselShift))
+	r.WaitWrite()
 }
 
 type RegisterCbcmrFieldPeriph_clk2_selEnumType uint8
@@ -728,13 +973,18 @@ const (
 )
 
 // GetPeriphclk2sel Selector for peripheral clk2 clock multiplexer
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcmrType) GetPeriphclk2sel() RegisterCbcmrFieldPeriph_clk2_selEnumType {
 	return RegisterCbcmrFieldPeriph_clk2_selEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCbcmrFieldPeriphclk2selMask) >> RegisterCbcmrFieldPeriphclk2selShift)
 }
 
 // SetPeriphclk2sel Selector for peripheral clk2 clock multiplexer
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcmrType) SetPeriphclk2sel(value RegisterCbcmrFieldPeriph_clk2_selEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCbcmrFieldPeriphclk2selMask)|(uint32(value)<<RegisterCbcmrFieldPeriphclk2selShift))
+	r.WaitWrite()
 }
 
 type RegisterCbcmrFieldTrace_clk_selEnumType uint8
@@ -757,13 +1007,18 @@ const (
 )
 
 // GetTraceclksel Selector for Trace clock multiplexer
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcmrType) GetTraceclksel() RegisterCbcmrFieldTrace_clk_selEnumType {
 	return RegisterCbcmrFieldTrace_clk_selEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCbcmrFieldTraceclkselMask) >> RegisterCbcmrFieldTraceclkselShift)
 }
 
 // SetTraceclksel Selector for Trace clock multiplexer
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcmrType) SetTraceclksel(value RegisterCbcmrFieldTrace_clk_selEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCbcmrFieldTraceclkselMask)|(uint32(value)<<RegisterCbcmrFieldTraceclkselShift))
+	r.WaitWrite()
 }
 
 type RegisterCbcmrFieldPre_periph_clk_selEnumType uint8
@@ -786,13 +1041,18 @@ const (
 )
 
 // GetPreperiphclksel Selector for pre_periph clock multiplexer
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcmrType) GetPreperiphclksel() RegisterCbcmrFieldPre_periph_clk_selEnumType {
 	return RegisterCbcmrFieldPre_periph_clk_selEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCbcmrFieldPreperiphclkselMask) >> RegisterCbcmrFieldPreperiphclkselShift)
 }
 
 // SetPreperiphclksel Selector for pre_periph clock multiplexer
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcmrType) SetPreperiphclksel(value RegisterCbcmrFieldPre_periph_clk_selEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCbcmrFieldPreperiphclkselMask)|(uint32(value)<<RegisterCbcmrFieldPreperiphclkselShift))
+	r.WaitWrite()
 }
 
 type RegisterCbcmrFieldLcdif_podfEnumType uint8
@@ -827,13 +1087,18 @@ const (
 )
 
 // GetLcdifpodf Post-divider for LCDIF clock.
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcmrType) GetLcdifpodf() RegisterCbcmrFieldLcdif_podfEnumType {
 	return RegisterCbcmrFieldLcdif_podfEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCbcmrFieldLcdifpodfMask) >> RegisterCbcmrFieldLcdifpodfShift)
 }
 
 // SetLcdifpodf Post-divider for LCDIF clock.
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcmrType) SetLcdifpodf(value RegisterCbcmrFieldLcdif_podfEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCbcmrFieldLcdifpodfMask)|(uint32(value)<<RegisterCbcmrFieldLcdifpodfShift))
+	r.WaitWrite()
 }
 
 type RegisterCbcmrFieldLpspi_podfEnumType uint8
@@ -868,13 +1133,18 @@ const (
 )
 
 // GetLpspipodf Divider for LPSPI. Divider should be updated when output clock is gated.
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcmrType) GetLpspipodf() RegisterCbcmrFieldLpspi_podfEnumType {
 	return RegisterCbcmrFieldLpspi_podfEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCbcmrFieldLpspipodfMask) >> RegisterCbcmrFieldLpspipodfShift)
 }
 
 // SetLpspipodf Divider for LPSPI. Divider should be updated when output clock is gated.
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcmrType) SetLpspipodf(value RegisterCbcmrFieldLpspi_podfEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCbcmrFieldLpspipodfMask)|(uint32(value)<<RegisterCbcmrFieldLpspipodfShift))
+	r.WaitWrite()
 }
 
 type RegisterCbcmrFieldFlexspi2_podfEnumType uint8
@@ -909,13 +1179,140 @@ const (
 )
 
 // GetFlexspi2podf Divider for flexspi2 clock root.
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCbcmrType) GetFlexspi2podf() RegisterCbcmrFieldFlexspi2_podfEnumType {
 	return RegisterCbcmrFieldFlexspi2_podfEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCbcmrFieldFlexspi2podfMask) >> RegisterCbcmrFieldFlexspi2podfShift)
 }
 
 // SetFlexspi2podf Divider for flexspi2 clock root.
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCbcmrType) SetFlexspi2podf(value RegisterCbcmrFieldFlexspi2_podfEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCbcmrFieldFlexspi2podfMask)|(uint32(value)<<RegisterCbcmrFieldFlexspi2podfShift))
+	r.WaitWrite()
+}
+
+// RegisterCbcmrValue is a whole value of the CBCMR register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterCbcmrValue uint32
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterCbcmrType) LoadValue() RegisterCbcmrValue {
+	return RegisterCbcmrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterCbcmrType) StoreValue(v RegisterCbcmrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+	r.WaitWrite()
+}
+
+// GetLpspiclksel returns the LPSPI_CLK_SEL field of v.
+func (v RegisterCbcmrValue) GetLpspiclksel() RegisterCbcmrFieldLpspi_clk_selEnumType {
+	return RegisterCbcmrFieldLpspi_clk_selEnumType((v & RegisterCbcmrFieldLpspiclkselMask) >> RegisterCbcmrFieldLpspiclkselShift)
+}
+
+// WithLpspiclksel returns v with the LPSPI_CLK_SEL field set to value.
+func (v RegisterCbcmrValue) WithLpspiclksel(value RegisterCbcmrFieldLpspi_clk_selEnumType) RegisterCbcmrValue {
+	return (v &^ RegisterCbcmrFieldLpspiclkselMask) | ((RegisterCbcmrValue(value) << RegisterCbcmrFieldLpspiclkselShift) & RegisterCbcmrFieldLpspiclkselMask)
+}
+
+// GetFlexspi2clksel returns the FLEXSPI2_CLK_SEL field of v.
+func (v RegisterCbcmrValue) GetFlexspi2clksel() RegisterCbcmrFieldFlexspi2_clk_selEnumType {
+	return RegisterCbcmrFieldFlexspi2_clk_selEnumType((v & RegisterCbcmrFieldFlexspi2clkselMask) >> RegisterCbcmrFieldFlexspi2clkselShift)
+}
+
+// WithFlexspi2clksel returns v with the FLEXSPI2_CLK_SEL field set to value.
+func (v RegisterCbcmrValue) WithFlexspi2clksel(value RegisterCbcmrFieldFlexspi2_clk_selEnumType) RegisterCbcmrValue {
+	return (v &^ RegisterCbcmrFieldFlexspi2clkselMask) | ((RegisterCbcmrValue(value) << RegisterCbcmrFieldFlexspi2clkselShift) & RegisterCbcmrFieldFlexspi2clkselMask)
+}
+
+// GetPeriphclk2sel returns the PERIPH_CLK2_SEL field of v.
+func (v RegisterCbcmrValue) GetPeriphclk2sel() RegisterCbcmrFieldPeriph_clk2_selEnumType {
+	return RegisterCbcmrFieldPeriph_clk2_selEnumType((v & RegisterCbcmrFieldPeriphclk2selMask) >> RegisterCbcmrFieldPeriphclk2selShift)
+}
+
+// WithPeriphclk2sel returns v with the PERIPH_CLK2_SEL field set to value.
+func (v RegisterCbcmrValue) WithPeriphclk2sel(value RegisterCbcmrFieldPeriph_clk2_selEnumType) RegisterCbcmrValue {
+	return (v &^ RegisterCbcmrFieldPeriphclk2selMask) | ((RegisterCbcmrValue(value) << RegisterCbcmrFieldPeriphclk2selShift) & RegisterCbcmrFieldPeriphclk2selMask)
+}
+
+// GetTraceclksel returns the TRACE_CLK_SEL field of v.
+func (v RegisterCbcmrValue) GetTraceclksel() RegisterCbcmrFieldTrace_clk_selEnumType {
+	return RegisterCbcmrFieldTrace_clk_selEnumType((v & RegisterCbcmrFieldTraceclkselMask) >> RegisterCbcmrFieldTraceclkselShift)
+}
+
+// WithTraceclksel returns v with the TRACE_CLK_SEL field set to value.
+func (v RegisterCbcmrValue) WithTraceclksel(value RegisterCbcmrFieldTrace_clk_selEnumType) RegisterCbcmrValue {
+	return (v &^ RegisterCbcmrFieldTraceclkselMask) | ((RegisterCbcmrValue(value) << RegisterCbcmrFieldTraceclkselShift) & RegisterCbcmrFieldTraceclkselMask)
+}
+
+// GetPreperiphclksel returns the PRE_PERIPH_CLK_SEL field of v.
+func (v RegisterCbcmrValue) GetPreperiphclksel() RegisterCbcmrFieldPre_periph_clk_selEnumType {
+	return RegisterCbcmrFieldPre_periph_clk_selEnumType((v & RegisterCbcmrFieldPreperiphclkselMask) >> RegisterCbcmrFieldPreperiphclkselShift)
+}
+
+// WithPreperiphclksel returns v with the PRE_PERIPH_CLK_SEL field set to value.
+func (v RegisterCbcmrValue) WithPreperiphclksel(value RegisterCbcmrFieldPre_periph_clk_selEnumType) RegisterCbcmrValue {
+	return (v &^ RegisterCbcmrFieldPreperiphclkselMask) | ((RegisterCbcmrValue(value) << RegisterCbcmrFieldPreperiphclkselShift) & RegisterCbcmrFieldPreperiphclkselMask)
+}
+
+// GetLcdifpodf returns the LCDIF_PODF field of v.
+func (v RegisterCbcmrValue) GetLcdifpodf() RegisterCbcmrFieldLcdif_podfEnumType {
+	return RegisterCbcmrFieldLcdif_podfEnumType((v & RegisterCbcmrFieldLcdifpodfMask) >> RegisterCbcmrFieldLcdifpodfShift)
+}
+
+// WithLcdifpodf returns v with the LCDIF_PODF field set to value.
+func (v RegisterCbcmrValue) WithLcdifpodf(value RegisterCbcmrFieldLcdif_podfEnumType) RegisterCbcmrValue {
+	return (v &^ RegisterCbcmrFieldLcdifpodfMask) | ((RegisterCbcmrValue(value) << RegisterCbcmrFieldLcdifpodfShift) & RegisterCbcmrFieldLcdifpodfMask)
+}
+
+// GetLpspipodf returns the LPSPI_PODF field of v.
+func (v RegisterCbcmrValue) GetLpspipodf() RegisterCbcmrFieldLpspi_podfEnumType {
+	return RegisterCbcmrFieldLpspi_podfEnumType((v & RegisterCbcmrFieldLpspipodfMask) >> RegisterCbcmrFieldLpspipodfShift)
+}
+
+// WithLpspipodf returns v with the LPSPI_PODF field set to value.
+func (v RegisterCbcmrValue) WithLpspipodf(value RegisterCbcmrFieldLpspi_podfEnumType) RegisterCbcmrValue {
+	return (v &^ RegisterCbcmrFieldLpspipodfMask) | ((RegisterCbcmrValue(value) << RegisterCbcmrFieldLpspipodfShift) & RegisterCbcmrFieldLpspipodfMask)
+}
+
+// GetFlexspi2podf returns the FLEXSPI2_PODF field of v.
+func (v RegisterCbcmrValue) GetFlexspi2podf() RegisterCbcmrFieldFlexspi2_podfEnumType {
+	return RegisterCbcmrFieldFlexspi2_podfEnumType((v & RegisterCbcmrFieldFlexspi2podfMask) >> RegisterCbcmrFieldFlexspi2podfShift)
+}
+
+// WithFlexspi2podf returns v with the FLEXSPI2_PODF field set to value.
+func (v RegisterCbcmrValue) WithFlexspi2podf(value RegisterCbcmrFieldFlexspi2_podfEnumType) RegisterCbcmrValue {
+	return (v &^ RegisterCbcmrFieldFlexspi2podfMask) | ((RegisterCbcmrValue(value) << RegisterCbcmrFieldFlexspi2podfShift) & RegisterCbcmrFieldFlexspi2podfMask)
+}
+
+// WriteComplete reports whether the last write to the register has
+// completed: CDHIPR.PERIPH2_CLK_SEL_BUSY is clear. Until then the register must not be written
+// again, and a read may return a stale value.
+func (r *RegisterCbcmrType) WriteComplete() bool {
+	return volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 48)))&0x8 == 0
+}
+
+// WaitWrite waits, yielding, until the last write to the register has
+// completed (CDHIPR.PERIPH2_CLK_SEL_BUSY is clear). It does not time out: the peripheral's
+// clock must be running.
+func (r *RegisterCbcmrType) WaitWrite() {
+	for !(volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 48)))&0x8 == 0) {
+		runtime.Gosched()
+	}
+}
+
+// StoreAndWait stores value, then waits for the write to complete (see
+// WaitWrite).
+func (r *RegisterCbcmrType) StoreAndWait(value uint32) {
+	r.Store(value)
+	r.WaitWrite()
 }
 
 // RegisterCscmr1Type CCM Serial Clock Multiplexer Register 1

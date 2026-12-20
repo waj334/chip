@@ -248,10 +248,6 @@ func setARMClock(freq uint32) {
 		cbcdrIPGMask     = 0x3 << 8
 		cbcmrPeriph2Mask = 0x3 << 12
 		cbcmrPrePeriph   = 0x3 << 18
-		cdhiprPeriph2Bsy = 1 << 3
-		cdhiprPeriphBsy  = 1 << 5
-		cdhiprARMBsy     = 1 << 16
-		cdhiprAHBBsy     = 1 << 1
 
 		pllArmLock      = 1 << 31
 		pllArmBypass    = 1 << 16
@@ -292,14 +288,10 @@ func setARMClock(freq uint32) {
 		}
 		if (cbcmr & cbcmrPeriph2Mask) != (sel << 12) {
 			cbcmr = (cbcmr &^ cbcmrPeriph2Mask) | (sel << 12)
-			ccm.Ccm.Cbcmr.Store(cbcmr)
-			for ccm.Ccm.Cdhipr.Load()&cdhiprPeriph2Bsy != 0 {
-			}
+			ccm.Ccm.Cbcmr.StoreAndWait(cbcmr)
 		}
 		cbcdr |= cbcdrPeriphSel
-		ccm.Ccm.Cbcdr.Store(cbcdr)
-		for ccm.Ccm.Cdhipr.Load()&cdhiprPeriphBsy != 0 {
-		}
+		ccm.Ccm.Cbcdr.StoreAndWait(cbcdr)
 	}
 
 	// 3. Compute PLL1 multiplier and dividers: PLL1 = 24 MHz * mult / 2.
@@ -334,16 +326,12 @@ func setARMClock(freq uint32) {
 
 	// 5. Set ARM_PODF, AHB_PODF, IPG_PODF, and PRE_PERIPH_CLK_SEL = 3 (divided PLL1).
 	if (ccm.Ccm.Cacrr.Load() & 0x7) != (divARM - 1) {
-		ccm.Ccm.Cacrr.Store(divARM - 1)
-		for ccm.Ccm.Cdhipr.Load()&cdhiprARMBsy != 0 {
-		}
+		ccm.Ccm.Cacrr.StoreAndWait(divARM - 1)
 	}
 	cbcdr = ccm.Ccm.Cbcdr.Load()
 	if (cbcdr & cbcdrAHBMask) != ((divAHB - 1) << 10) {
 		cbcdr = (cbcdr &^ cbcdrAHBMask) | ((divAHB - 1) << 10)
-		ccm.Ccm.Cbcdr.Store(cbcdr)
-		for ccm.Ccm.Cdhipr.Load()&cdhiprAHBBsy != 0 {
-		}
+		ccm.Ccm.Cbcdr.StoreAndWait(cbcdr)
 	}
 	divIPG := (freq + 149_999_999) / 150_000_000
 	if divIPG > 4 {
@@ -363,8 +351,6 @@ func setARMClock(freq uint32) {
 
 	// 6. Switch back from PERIPH_CLK2 onto PRE_PERIPH_CLK (PLL1).
 	ccm.Ccm.Cbcdr.ClearBits(cbcdrPeriphSel)
-	for ccm.Ccm.Cdhipr.Load()&cdhiprPeriphBsy != 0 {
-	}
 
 	cpuFreqHz = freq
 	ipgFreqHz = freq / divIPG

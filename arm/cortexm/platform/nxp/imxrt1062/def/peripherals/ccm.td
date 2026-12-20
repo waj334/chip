@@ -42,7 +42,9 @@ def CCMPeripheral : PeripheralType<"CCM", "CCM"> {
         Enum<"PLL3_SW_CLK_SEL_1", 1, "pll3 bypass clock">,
       ]>,
     ], "CCM Clock Switcher Register">,
-    Register<"CACRR", 0x10, 32, [
+    // ARM_PODF changes go through a handshake: CDHIPR.ARM_PODF_BUSY is set
+    // until the new divider is applied (i.MX RT1060 RM, CCM_CDHIPR).
+    SyncedRegister<"CACRR", 0x10, 32, WriteSync<"CDHIPR", "ARM_PODF_BUSY", false>, [
       Field<"ARM_PODF", 0, 3, ReadWrite, "Divider for ARM clock root", [
         Enum<"ARM_PODF_0", 0, "divide by 1">,
         Enum<"ARM_PODF_1", 1, "divide by 2">,
@@ -54,7 +56,9 @@ def CCMPeripheral : PeripheralType<"CCM", "CCM"> {
         Enum<"ARM_PODF_7", 7, "divide by 8">,
       ]>,
     ], "CCM Arm Clock Root Register">,
-    Register<"CBCDR", 0x14, 32, [
+    // SEMC_PODF, AHB_PODF and PERIPH_CLK_SEL changes complete when their
+    // CDHIPR busy flags clear (i.MX RT1060 RM, CCM_CDHIPR).
+    SyncedRegister<"CBCDR", 0x14, 32, WriteSync<"CDHIPR", "SEMC_PODF_BUSY|AHB_PODF_BUSY|PERIPH_CLK_SEL_BUSY", false>, [
       Field<"SEMC_CLK_SEL", 6, 1, ReadWrite, "SEMC clock source select", [
         Enum<"SEMC_CLK_SEL_0", 0, "Periph_clk output will be used as SEMC clock root">,
         Enum<"SEMC_CLK_SEL_1", 1, "SEMC alternative clock will be used as SEMC clock root">,
@@ -104,7 +108,9 @@ def CCMPeripheral : PeripheralType<"CCM", "CCM"> {
         Enum<"PERIPH_CLK2_PODF_7", 7, "divide by 8">,
       ]>,
     ], "CCM Bus Clock Divider Register">,
-    Register<"CBCMR", 0x18, 32, [
+    // PERIPH2_CLK_SEL changes complete when CDHIPR.PERIPH2_CLK_SEL_BUSY clears
+    // (i.MX RT1060 RM, CCM_CDHIPR).
+    SyncedRegister<"CBCMR", 0x18, 32, WriteSync<"CDHIPR", "PERIPH2_CLK_SEL_BUSY", false>, [
       Field<"LPSPI_CLK_SEL", 4, 2, ReadWrite, "Selector for lpspi clock multiplexer", [
         Enum<"LPSPI_CLK_SEL_0", 0, "derive clock from PLL3 PFD1 clk">,
         Enum<"LPSPI_CLK_SEL_1", 1, "derive clock from PLL3 PFD0">,

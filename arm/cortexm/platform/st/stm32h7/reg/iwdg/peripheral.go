@@ -120,6 +120,35 @@ func (r *RegisterPrType) SetPr(value uint8) {
 	r.WaitWrite()
 }
 
+// RegisterPrValue is a whole value of the PR register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterPrValue uint32
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterPrType) LoadValue() RegisterPrValue {
+	return RegisterPrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterPrType) StoreValue(v RegisterPrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+	r.WaitWrite()
+}
+
+// GetPr returns the PR field of v.
+func (v RegisterPrValue) GetPr() uint8 {
+	return uint8((v & RegisterPrFieldPrMask) >> RegisterPrFieldPrShift)
+}
+
+// WithPr returns v with the PR field set to value.
+func (v RegisterPrValue) WithPr(value uint8) RegisterPrValue {
+	return (v &^ RegisterPrFieldPrMask) | ((RegisterPrValue(value) << RegisterPrFieldPrShift) & RegisterPrFieldPrMask)
+}
+
 // WriteComplete reports whether the last write to the register has
 // completed: SR.PVU is clear. Until then the register must not be written
 // again, and a read may return a stale value.
@@ -194,6 +223,35 @@ func (r *RegisterRlrType) GetRl() uint16 {
 func (r *RegisterRlrType) SetRl(value uint16) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterRlrFieldRlMask)|(uint32(value)<<RegisterRlrFieldRlShift))
 	r.WaitWrite()
+}
+
+// RegisterRlrValue is a whole value of the RLR register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterRlrValue uint32
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterRlrType) LoadValue() RegisterRlrValue {
+	return RegisterRlrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterRlrType) StoreValue(v RegisterRlrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+	r.WaitWrite()
+}
+
+// GetRl returns the RL field of v.
+func (v RegisterRlrValue) GetRl() uint16 {
+	return uint16((v & RegisterRlrFieldRlMask) >> RegisterRlrFieldRlShift)
+}
+
+// WithRl returns v with the RL field set to value.
+func (v RegisterRlrValue) WithRl(value uint16) RegisterRlrValue {
+	return (v &^ RegisterRlrFieldRlMask) | ((RegisterRlrValue(value) << RegisterRlrFieldRlShift) & RegisterRlrFieldRlMask)
 }
 
 // WriteComplete reports whether the last write to the register has
@@ -353,6 +411,35 @@ func (r *RegisterWinrType) GetWin() uint16 {
 func (r *RegisterWinrType) SetWin(value uint16) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterWinrFieldWinMask)|(uint32(value)<<RegisterWinrFieldWinShift))
 	r.WaitWrite()
+}
+
+// RegisterWinrValue is a whole value of the WINR register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterWinrValue uint32
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterWinrType) LoadValue() RegisterWinrValue {
+	return RegisterWinrValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterWinrType) StoreValue(v RegisterWinrValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+	r.WaitWrite()
+}
+
+// GetWin returns the WIN field of v.
+func (v RegisterWinrValue) GetWin() uint16 {
+	return uint16((v & RegisterWinrFieldWinMask) >> RegisterWinrFieldWinShift)
+}
+
+// WithWin returns v with the WIN field set to value.
+func (v RegisterWinrValue) WithWin(value uint16) RegisterWinrValue {
+	return (v &^ RegisterWinrFieldWinMask) | ((RegisterWinrValue(value) << RegisterWinrFieldWinShift) & RegisterWinrFieldWinMask)
 }
 
 // WriteComplete reports whether the last write to the register has
