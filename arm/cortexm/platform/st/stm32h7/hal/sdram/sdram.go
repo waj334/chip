@@ -5,6 +5,7 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/hal/pin"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/reg/fmc"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/reg/rcc"
+	corehal "pkg.si-go.dev/chip/core/hal"
 )
 
 const (
@@ -128,11 +129,17 @@ type Config struct {
 	BA   [2]pin.Pin  // SDRAM Bank Address
 	NBL  [4]pin.Pin  // SDRAM Output Byte Mask for write accesses (memory signal name: DQM[3:0]
 
-	RT                 uint32 // Refresh rate in the number of SDCLK clock cycles between the refresh cycles
+	// RT is the refresh timer count (FMC_SDRTR.COUNT, 1 to 8191): the number
+	// of SDCLK cycles between refresh cycles, which RM0399 gives as the
+	// refresh period / number of rows - 20. Configure shifts it into place.
+	RT                 uint32
 	PowerUpDelayCycles uint32
 }
 
 func Configure(config Config) error {
+	if config.RT == 0 || config.RT > fmc.RegisterSdrtrFieldCountMask>>fmc.RegisterSdrtrFieldCountShift {
+		return corehal.ErrInvalidConfig
+	}
 	config0 := config.Bank[SDRAM0]
 	config1 := config.Bank[SDRAM1]
 
@@ -259,8 +266,8 @@ func Configure(config Config) error {
 		sendSDRAMCommand(sdcmdTargetBank2, cmdLoadModeReg, 1, config1.LoadMode)
 	}
 
-	// Program the refresh rate.
-	fmc.Fmc.Sdrtr.Store(config.RT)
+	// Program the refresh rate. COUNT is bits 13:1; bit 0 (CRE) is written 0.
+	fmc.Fmc.Sdrtr.Store(config.RT << fmc.RegisterSdrtrFieldCountShift)
 
 	return nil
 }
