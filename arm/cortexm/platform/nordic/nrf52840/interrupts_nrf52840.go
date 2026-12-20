@@ -1,4 +1,4 @@
-//go:build arm && !riscv && nrf52840 && nrf52840
+//go:build arm && !riscv && !xtensa && nrf52840 && nrf52840
 
 package nrf52840
 

@@ -1,4 +1,4 @@
-//go:build mps2an500 && mps2an500
+//go:build arm && !riscv && !xtensa && mps2an500 && mps2an500
 
 package mps2an500
 

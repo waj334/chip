@@ -1,4 +1,4 @@
-//go:build rp2040 && rp2040
+//go:build arm && !riscv && !xtensa && rp2040 && rp2040
 
 package rp2040
 

@@ -1,4 +1,4 @@
-//go:build arm && !riscv && (rp2350 || rp2350_riscv)
+//go:build arm && !riscv && !xtensa && (rp2350 || rp2350_riscv)
 
 package rp2350
 

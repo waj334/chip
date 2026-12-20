@@ -1,3 +1,5 @@
+//go:build riscv
+
 .section .text.DefaultInterruptHandler, "ax", @progbits
 .global  DefaultInterruptHandler
 .type    DefaultInterruptHandler, @function

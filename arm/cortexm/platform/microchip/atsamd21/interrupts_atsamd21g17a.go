@@ -1,4 +1,4 @@
-//go:build atsamd21 && atsamd21g17a
+//go:build arm && !riscv && !xtensa && atsamd21 && atsamd21g17a
 
 package atsamd21
 

@@ -1,4 +1,4 @@
-//go:build atsamx5x && atsame51j18a
+//go:build arm && !riscv && !xtensa && atsamx5x && atsame51j18a
 
 package atsamx5x
 

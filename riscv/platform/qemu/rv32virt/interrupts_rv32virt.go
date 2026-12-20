@@ -1,4 +1,4 @@
-//go:build rv32virt && rv32virt
+//go:build riscv && rv32virt && rv32virt
 
 package rv32virt
 

@@ -1,3 +1,5 @@
+//go:build arm && !riscv && !xtensa
+
 .syntax unified
 .thumb
 

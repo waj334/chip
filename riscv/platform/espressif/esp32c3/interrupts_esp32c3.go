@@ -1,4 +1,4 @@
-//go:build esp32c3 && esp32c3
+//go:build riscv && esp32c3 && esp32c3
 
 package esp32c3
 
