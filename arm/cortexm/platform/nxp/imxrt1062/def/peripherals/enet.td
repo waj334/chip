@@ -327,8 +327,7 @@ def ENETPeripheral : PeripheralType<"ENET", "Ethernet MAC-NET Core"> {
         Enum<"SHIFT16_1", 1, "Instructs the MAC to write two additional bytes in front of each frame received into the RX FIFO.">,
       ]>,
     ], "Receive Accelerator Function Configuration">,
-    Register<"RMON_T_DROP", 0x200, 32, [
-    ], "Reserved Statistic Register">,
+    Register<"RMON_T_DROP", 0x200, 32, [], "Reserved Statistic Register">,
     Register<"RMON_T_PACKETS", 0x204, 32, [
       Field<"TXPKTS", 0, 16, Read, "Packet count">,
     ], "Tx Packet Count Statistic Register">,
@@ -380,8 +379,7 @@ def ENETPeripheral : PeripheralType<"ENET", "Ethernet MAC-NET Core"> {
     Register<"RMON_T_OCTETS", 0x244, 32, [
       Field<"TXOCTS", 0, 32, Read, "Number of transmit octets">,
     ], "Tx Octets Statistic Register">,
-    Register<"IEEE_T_DROP", 0x248, 32, [
-    ], "Reserved Statistic Register">,
+    Register<"IEEE_T_DROP", 0x248, 32, [], "Reserved Statistic Register">,
     Register<"IEEE_T_FRAME_OK", 0x24c, 32, [
       Field<"COUNT", 0, 16, Read, "Number of frames transmitted OK">,
     ], "Frames Transmitted OK Statistic Register">,
@@ -439,8 +437,7 @@ def ENETPeripheral : PeripheralType<"ENET", "Ethernet MAC-NET Core"> {
     Register<"RMON_R_JAB", 0x2a0, 32, [
       Field<"COUNT", 0, 16, Read, "Number of receive packets greater than MAX_FL and bad CRC">,
     ], "Rx Packets Greater Than MAX_FL Bytes and Bad CRC Statistic Register">,
-    Register<"RMON_R_RESVD_0", 0x2a4, 32, [
-    ], "Reserved Statistic Register">,
+    Register<"RMON_R_RESVD_0", 0x2a4, 32, [], "Reserved Statistic Register">,
     Register<"RMON_R_P64", 0x2a8, 32, [
       Field<"COUNT", 0, 16, Read, "Number of 64-byte receive packets">,
     ], "Rx 64-Byte Packets Statistic Register">,

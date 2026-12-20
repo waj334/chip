@@ -6,8 +6,7 @@ include "base.td"
 def RNGPeripheral : PeripheralType<"RNG", "Hardware Random Number Generator"> {
   let accessWidth = 32;
   let registers = [
-    Register<"DATA", 0xb0, 32, [
-    ], "Random number data">,
+    Register<"DATA", 0xb0, 32, [], "Random number data">,
   ];
 }
 

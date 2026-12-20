@@ -7,7 +7,12 @@ def PACPeripheral : PeripheralType<"PAC", "Peripheral Access Controller"> {
   let registers = [
     Register<"WRCTRL", 0x0, 32, [
       Field<"PERID", 0, 16, ReadWrite, "Peripheral identifier">,
-      Field<"KEY", 16, 8, ReadWrite, "Peripheral access control key", [ Enum<"OFF", 0, "No action">, Enum<"CLR", 1, "Clear protection">, Enum<"SET", 2, "Set protection">, Enum<"SETLCK", 3, "Set and lock protection"> ]>,
+      Field<"KEY", 16, 8, ReadWrite, "Peripheral access control key", [
+        Enum<"OFF", 0, "No action">,
+        Enum<"CLR", 1, "Clear protection">,
+        Enum<"SET", 2, "Set protection">,
+        Enum<"SETLCK", 3, "Set and lock protection">,
+      ]>,
     ], "Write control">,
     Register<"EVCTRL", 0x4, 8, [
       Field<"ERREO", 0, 1, ReadWrite, "Peripheral acess error event output">,

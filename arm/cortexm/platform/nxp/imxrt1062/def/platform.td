@@ -138,16 +138,16 @@ defvar peripherals = [
 ];
 
 // Indexable instance tables (generated as <pkg>.Instances).
-def GPIOInstances    : PeripheralGroup<[ GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GPIO8, GPIO9 ]>;
-def LPUARTInstances  : PeripheralGroup<[ LPUART1, LPUART2, LPUART3, LPUART4, LPUART5, LPUART6, LPUART7, LPUART8 ]>;
-def LPSPIInstances   : PeripheralGroup<[ LPSPI1, LPSPI2, LPSPI3, LPSPI4 ]>;
-def LPI2CInstances   : PeripheralGroup<[ LPI2C1, LPI2C2, LPI2C3, LPI2C4 ]>;
-def GPTInstances     : PeripheralGroup<[ GPT1, GPT2 ]>;
-def ADCInstances     : PeripheralGroup<[ ADC1, ADC2 ]>;
-def PWMInstances     : PeripheralGroup<[ PWM1, PWM2, PWM3, PWM4 ]>;
+def GPIOInstances : PeripheralGroup<[ GPIO1, GPIO2, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GPIO8, GPIO9 ]>;
+def LPUARTInstances : PeripheralGroup<[ LPUART1, LPUART2, LPUART3, LPUART4, LPUART5, LPUART6, LPUART7, LPUART8 ]>;
+def LPSPIInstances : PeripheralGroup<[ LPSPI1, LPSPI2, LPSPI3, LPSPI4 ]>;
+def LPI2CInstances : PeripheralGroup<[ LPI2C1, LPI2C2, LPI2C3, LPI2C4 ]>;
+def GPTInstances : PeripheralGroup<[ GPT1, GPT2 ]>;
+def ADCInstances : PeripheralGroup<[ ADC1, ADC2 ]>;
+def PWMInstances : PeripheralGroup<[ PWM1, PWM2, PWM3, PWM4 ]>;
 def FLEXSPIInstances : PeripheralGroup<[ FLEXSPI, FLEXSPI2 ]>;
-def USBInstances     : PeripheralGroup<[ USB1, USB2 ]>;
-def USBPHYInstances  : PeripheralGroup<[ USBPHY1, USBPHY2 ]>;
+def USBInstances : PeripheralGroup<[ USB1, USB2 ]>;
+def USBPHYInstances : PeripheralGroup<[ USBPHY1, USBPHY2 ]>;
 
 defvar interrupts = [
   Interrupt<"DMA0_DMA16", 0>,
@@ -312,11 +312,11 @@ defvar interrupts = [
 
 defvar tags = [ "nxp", "imxrt", "imxrt1062", "mimxrt1062", "cm7" ];
 
-def ITCM   : MemoryRange<"ITCM",   0x00000000, KB<128>,  true,  ReadWrite, "Instruction TCM (4 x 32 KB FlexRAM banks)">;
-def DTCM   : MemoryRange<"DTCM",   0x20000000, KB<384>,  false, ReadWrite, "Data TCM (12 x 32 KB FlexRAM banks, uncached)">;
-def OCRAM2 : MemoryRange<"OCRAM2", 0x20200000, KB<512>,  true,  ReadWrite, "On-chip RAM 2 (512 KB AXI SRAM)">;
-def FLASH  : FlashMemoryRange<"FLASH", 0x60000000, KB<7936>, true, ReadOnly, "FlexSPI1 XIP QSPI flash (8 MB minus EEPROM/restore area)">;
-def PSRAM  : MemoryRange<"PSRAM",  0x70000000, MB<16>,   false, ReadWrite, "Optional external QSPI PSRAM on FlexSPI2 (up to 16 MB)">;
+def ITCM : MemoryRange<"ITCM", 0x00000000, KB<128>, true, ReadWrite, "Instruction TCM (4 x 32 KB FlexRAM banks)">;
+def DTCM : MemoryRange<"DTCM", 0x20000000, KB<384>, false, ReadWrite, "Data TCM (12 x 32 KB FlexRAM banks, uncached)">;
+def OCRAM2 : MemoryRange<"OCRAM2", 0x20200000, KB<512>, true, ReadWrite, "On-chip RAM 2 (512 KB AXI SRAM)">;
+def FLASH : FlashMemoryRange<"FLASH", 0x60000000, KB<7936>, true, ReadOnly, "FlexSPI1 XIP QSPI flash (8 MB minus EEPROM/restore area)">;
+def PSRAM : MemoryRange<"PSRAM", 0x70000000, MB<16>, false, ReadWrite, "Optional external QSPI PSRAM on FlexSPI2 (up to 16 MB)">;
 
 defvar memories = [ ITCM, DTCM, OCRAM2, FLASH, PSRAM ];
 
@@ -343,7 +343,7 @@ def IMXRT1062 : Series<"IMXRT1062", CortexM7> {
   let variants = allVariants;
   let peripheralTypes = peripherals;
   let runtimePackages = [
-      "pkg.si-go.dev/chip/arm/cortexm/platform/nxp/imxrt1062/def"
+    "pkg.si-go.dev/chip/arm/cortexm/platform/nxp/imxrt1062/def",
   ];
 }
 

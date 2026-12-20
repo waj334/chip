@@ -115,7 +115,10 @@ def CAN_CAN_TXEFEPeripheral : PeripheralType<"CAN_TXEFE", "Tx Event FIFO Element
       Field<"DLC", 16, 4, ReadWrite, "Data Length Code">,
       Field<"BRS", 20, 1, ReadWrite, "Bit Rate Switch">,
       Field<"FDF", 21, 1, ReadWrite, "FD Format">,
-      Field<"ET", 22, 2, ReadWrite, "Event Type", [ Enum<"TXE", 1, "Tx event">, Enum<"TXC", 2, "Transmission in spite of cancellation"> ]>,
+      Field<"ET", 22, 2, ReadWrite, "Event Type", [
+        Enum<"TXE", 1, "Tx event">,
+        Enum<"TXC", 2, "Transmission in spite of cancellation">,
+      ]>,
       Field<"MM", 24, 8, ReadWrite, "Message Marker">,
     ], "Tx Event FIFO Element 1">,
   ];
@@ -126,8 +129,21 @@ def CAN_CAN_SIDFEPeripheral : PeripheralType<"CAN_SIDFE", "Standard Message ID F
     Register<"CAN_SIDFE_0", 0x0, 32, [
       Field<"SFID2", 0, 11, ReadWrite, "Standard Filter ID 2">,
       Field<"SFID1", 16, 11, ReadWrite, "Standard Filter ID 1">,
-      Field<"SFEC", 27, 3, ReadWrite, "Standard Filter Element Configuration", [ Enum<"DISABLE", 0, "Disable filter element">, Enum<"STF0M", 1, "Store in Rx FIFO 0 if filter match">, Enum<"STF1M", 2, "Store in Rx FIFO 1 if filter match">, Enum<"REJECT", 3, "Reject ID if filter match">, Enum<"PRIORITY", 4, "Set priority if filter match">, Enum<"PRIF0M", 5, "Set priority and store in FIFO 0 if filter match">, Enum<"PRIF1M", 6, "Set priority and store in FIFO 1 if filter match">, Enum<"STRXBUF", 7, "Store into Rx Buffer"> ]>,
-      Field<"SFT", 30, 2, ReadWrite, "Standard Filter Type", [ Enum<"RANGE", 0, "Range filter from SFID1 to SFID2">, Enum<"DUAL", 1, "Dual ID filter for SFID1 or SFID2">, Enum<"CLASSIC", 2, "Classic filter"> ]>,
+      Field<"SFEC", 27, 3, ReadWrite, "Standard Filter Element Configuration", [
+        Enum<"DISABLE", 0, "Disable filter element">,
+        Enum<"STF0M", 1, "Store in Rx FIFO 0 if filter match">,
+        Enum<"STF1M", 2, "Store in Rx FIFO 1 if filter match">,
+        Enum<"REJECT", 3, "Reject ID if filter match">,
+        Enum<"PRIORITY", 4, "Set priority if filter match">,
+        Enum<"PRIF0M", 5, "Set priority and store in FIFO 0 if filter match">,
+        Enum<"PRIF1M", 6, "Set priority and store in FIFO 1 if filter match">,
+        Enum<"STRXBUF", 7, "Store into Rx Buffer">,
+      ]>,
+      Field<"SFT", 30, 2, ReadWrite, "Standard Filter Type", [
+        Enum<"RANGE", 0, "Range filter from SFID1 to SFID2">,
+        Enum<"DUAL", 1, "Dual ID filter for SFID1 or SFID2">,
+        Enum<"CLASSIC", 2, "Classic filter">,
+      ]>,
     ], "Standard Message ID Filter Element 0">,
   ];
 }
@@ -136,11 +152,25 @@ def CAN_CAN_XIDFEPeripheral : PeripheralType<"CAN_XIDFE", "Extended Message ID F
   let registers = [
     Register<"CAN_XIDFE_0", 0x0, 32, [
       Field<"EFID1", 0, 29, ReadWrite, "Extended Filter ID 1">,
-      Field<"EFEC", 29, 3, ReadWrite, "Extended Filter Element Configuration", [ Enum<"DISABLE", 0, "Disable filter element">, Enum<"STF0M", 1, "Store in Rx FIFO 0 if filter match">, Enum<"STF1M", 2, "Store in Rx FIFO 1 if filter match">, Enum<"REJECT", 3, "Reject ID if filter match">, Enum<"PRIORITY", 4, "Set priority if filter match">, Enum<"PRIF0M", 5, "Set priority and store in FIFO 0 if filter match">, Enum<"PRIF1M", 6, "Set priority and store in FIFO 1 if filter match">, Enum<"STRXBUF", 7, "Store into Rx Buffer"> ]>,
+      Field<"EFEC", 29, 3, ReadWrite, "Extended Filter Element Configuration", [
+        Enum<"DISABLE", 0, "Disable filter element">,
+        Enum<"STF0M", 1, "Store in Rx FIFO 0 if filter match">,
+        Enum<"STF1M", 2, "Store in Rx FIFO 1 if filter match">,
+        Enum<"REJECT", 3, "Reject ID if filter match">,
+        Enum<"PRIORITY", 4, "Set priority if filter match">,
+        Enum<"PRIF0M", 5, "Set priority and store in FIFO 0 if filter match">,
+        Enum<"PRIF1M", 6, "Set priority and store in FIFO 1 if filter match">,
+        Enum<"STRXBUF", 7, "Store into Rx Buffer">,
+      ]>,
     ], "Extended Message ID Filter Element 0">,
     Register<"CAN_XIDFE_1", 0x4, 32, [
       Field<"EFID2", 0, 29, ReadWrite, "Extended Filter ID 2">,
-      Field<"EFT", 30, 2, ReadWrite, "Extended Filter Type", [ Enum<"RANGEM", 0, "Range filter from EFID1 to EFID2">, Enum<"DUAL", 1, "Dual ID filter for EFID1 or EFID2">, Enum<"CLASSIC", 2, "Classic filter">, Enum<"RANGE", 3, "Range filter from EFID1 to EFID2 with no XIDAM mask"> ]>,
+      Field<"EFT", 30, 2, ReadWrite, "Extended Filter Type", [
+        Enum<"RANGEM", 0, "Range filter from EFID1 to EFID2">,
+        Enum<"DUAL", 1, "Dual ID filter for EFID1 or EFID2">,
+        Enum<"CLASSIC", 2, "Classic filter">,
+        Enum<"RANGE", 3, "Range filter from EFID1 to EFID2 with no XIDAM mask">,
+      ]>,
     ], "Extended Message ID Filter Element 1">,
   ];
 }
@@ -156,7 +186,12 @@ def CANPeripheral : PeripheralType<"CAN", "Control Area Network"> {
       Field<"ETV", 0, 32, ReadOnly, "Endianness Test Value">,
     ], "Endian">,
     Register<"MRCFG", 0x8, 32, [
-      Field<"QOS", 0, 2, ReadWrite, "Quality of Service", [ Enum<"DISABLE", 0, "Background (no sensitive operation)">, Enum<"LOW", 1, "Sensitive Bandwidth">, Enum<"MEDIUM", 2, "Sensitive Latency">, Enum<"HIGH", 3, "Critical Latency"> ]>,
+      Field<"QOS", 0, 2, ReadWrite, "Quality of Service", [
+        Enum<"DISABLE", 0, "Background (no sensitive operation)">,
+        Enum<"LOW", 1, "Sensitive Bandwidth">,
+        Enum<"MEDIUM", 2, "Sensitive Latency">,
+        Enum<"HIGH", 3, "Critical Latency">,
+      ]>,
     ], "Message RAM Configuration">,
     Register<"DBTP", 0xc, 32, [
       Field<"DSJW", 0, 4, ReadWrite, "Data (Re)Synchronization Jump Width">,
@@ -167,7 +202,12 @@ def CANPeripheral : PeripheralType<"CAN", "Control Area Network"> {
     ], "Fast Bit Timing and Prescaler">,
     Register<"TEST", 0x10, 32, [
       Field<"LBCK", 4, 1, ReadWrite, "Loop Back Mode">,
-      Field<"TX", 5, 2, ReadWrite, "Control of Transmit Pin", [ Enum<"CORE", 0, "TX controlled by CAN core">, Enum<"SAMPLE", 1, "TX monitoring sample point">, Enum<"DOMINANT", 2, "Dominant (0) level at pin CAN_TX">, Enum<"RECESSIVE", 3, "Recessive (1) level at pin CAN_TX"> ]>,
+      Field<"TX", 5, 2, ReadWrite, "Control of Transmit Pin", [
+        Enum<"CORE", 0, "TX controlled by CAN core">,
+        Enum<"SAMPLE", 1, "TX monitoring sample point">,
+        Enum<"DOMINANT", 2, "Dominant (0) level at pin CAN_TX">,
+        Enum<"RECESSIVE", 3, "Recessive (1) level at pin CAN_TX">,
+      ]>,
       Field<"RX", 7, 1, ReadWrite, "Receive Pin">,
     ], "Test">,
     Register<"RWD", 0x14, 32, [
@@ -197,7 +237,11 @@ def CANPeripheral : PeripheralType<"CAN", "Control Area Network"> {
       Field<"NSJW", 25, 7, ReadWrite, "Nominal (Re)Synchronization Jump Width">,
     ], "Nominal Bit Timing and Prescaler">,
     Register<"TSCC", 0x20, 32, [
-      Field<"TSS", 0, 2, ReadWrite, "Timestamp Select", [ Enum<"ZERO", 0, "Timestamp counter value always 0x0000">, Enum<"INC", 1, "Timestamp counter value incremented by TCP">, Enum<"EXT", 2, "External timestamp counter value used"> ]>,
+      Field<"TSS", 0, 2, ReadWrite, "Timestamp Select", [
+        Enum<"ZERO", 0, "Timestamp counter value always 0x0000">,
+        Enum<"INC", 1, "Timestamp counter value incremented by TCP">,
+        Enum<"EXT", 2, "External timestamp counter value used">,
+      ]>,
       Field<"TCP", 16, 4, ReadWrite, "Timestamp Counter Prescaler">,
     ], "Timestamp Counter Configuration">,
     Register<"TSCV", 0x24, 32, [
@@ -205,7 +249,12 @@ def CANPeripheral : PeripheralType<"CAN", "Control Area Network"> {
     ], "Timestamp Counter Value">,
     Register<"TOCC", 0x28, 32, [
       Field<"ETOC", 0, 1, ReadWrite, "Enable Timeout Counter">,
-      Field<"TOS", 1, 2, ReadWrite, "Timeout Select", [ Enum<"CONT", 0, "Continuout operation">, Enum<"TXEF", 1, "Timeout controlled by TX Event FIFO">, Enum<"RXF0", 2, "Timeout controlled by Rx FIFO 0">, Enum<"RXF1", 3, "Timeout controlled by Rx FIFO 1"> ]>,
+      Field<"TOS", 1, 2, ReadWrite, "Timeout Select", [
+        Enum<"CONT", 0, "Continuout operation">,
+        Enum<"TXEF", 1, "Timeout controlled by TX Event FIFO">,
+        Enum<"RXF0", 2, "Timeout controlled by Rx FIFO 0">,
+        Enum<"RXF1", 3, "Timeout controlled by Rx FIFO 1">,
+      ]>,
       Field<"TOP", 16, 16, ReadWrite, "Timeout Period">,
     ], "Timeout Counter Configuration">,
     Register<"TOCV", 0x2c, 32, [
@@ -218,12 +267,35 @@ def CANPeripheral : PeripheralType<"CAN", "Control Area Network"> {
       Field<"CEL", 16, 8, ReadOnly, "CAN Error Logging">,
     ], "Error Counter">,
     Register<"PSR", 0x44, 32, [
-      Field<"LEC", 0, 3, ReadOnly, "Last Error Code", [ Enum<"NONE", 0, "No Error">, Enum<"STUFF", 1, "Stuff Error">, Enum<"FORM", 2, "Form Error">, Enum<"ACK", 3, "Ack Error">, Enum<"BIT1", 4, "Bit1 Error">, Enum<"BIT0", 5, "Bit0 Error">, Enum<"CRC", 6, "CRC Error">, Enum<"NC", 7, "No Change"> ]>,
-      Field<"ACT", 3, 2, ReadOnly, "Activity", [ Enum<"SYNC", 0, "Node is synchronizing on CAN communication">, Enum<"IDLE", 1, "Node is neither receiver nor transmitter">, Enum<"RX", 2, "Node is operating as receiver">, Enum<"TX", 3, "Node is operating as transmitter"> ]>,
+      Field<"LEC", 0, 3, ReadOnly, "Last Error Code", [
+        Enum<"NONE", 0, "No Error">,
+        Enum<"STUFF", 1, "Stuff Error">,
+        Enum<"FORM", 2, "Form Error">,
+        Enum<"ACK", 3, "Ack Error">,
+        Enum<"BIT1", 4, "Bit1 Error">,
+        Enum<"BIT0", 5, "Bit0 Error">,
+        Enum<"CRC", 6, "CRC Error">,
+        Enum<"NC", 7, "No Change">,
+      ]>,
+      Field<"ACT", 3, 2, ReadOnly, "Activity", [
+        Enum<"SYNC", 0, "Node is synchronizing on CAN communication">,
+        Enum<"IDLE", 1, "Node is neither receiver nor transmitter">,
+        Enum<"RX", 2, "Node is operating as receiver">,
+        Enum<"TX", 3, "Node is operating as transmitter">,
+      ]>,
       Field<"EP", 5, 1, ReadOnly, "Error Passive">,
       Field<"EW", 6, 1, ReadOnly, "Warning Status">,
       Field<"BO", 7, 1, ReadOnly, "Bus_Off Status">,
-      Field<"DLEC", 8, 3, ReadOnly, "Data Phase Last Error Code", [ Enum<"NONE", 0, "No Error">, Enum<"STUFF", 1, "Stuff Error">, Enum<"FORM", 2, "Form Error">, Enum<"ACK", 3, "Ack Error">, Enum<"BIT1", 4, "Bit1 Error">, Enum<"BIT0", 5, "Bit0 Error">, Enum<"CRC", 6, "CRC Error">, Enum<"NC", 7, "No Change"> ]>,
+      Field<"DLEC", 8, 3, ReadOnly, "Data Phase Last Error Code", [
+        Enum<"NONE", 0, "No Error">,
+        Enum<"STUFF", 1, "Stuff Error">,
+        Enum<"FORM", 2, "Form Error">,
+        Enum<"ACK", 3, "Ack Error">,
+        Enum<"BIT1", 4, "Bit1 Error">,
+        Enum<"BIT0", 5, "Bit0 Error">,
+        Enum<"CRC", 6, "CRC Error">,
+        Enum<"NC", 7, "No Change">,
+      ]>,
       Field<"RESI", 11, 1, ReadOnly, "ESI flag of last received CAN FD Message">,
       Field<"RBRS", 12, 1, ReadOnly, "BRS flag of last received CAN FD Message">,
       Field<"RFDF", 13, 1, ReadOnly, "Received a CAN FD Message">,
@@ -337,8 +409,16 @@ def CANPeripheral : PeripheralType<"CAN", "Control Area Network"> {
     Register<"GFC", 0x80, 32, [
       Field<"RRFE", 0, 1, ReadWrite, "Reject Remote Frames Extended">,
       Field<"RRFS", 1, 1, ReadWrite, "Reject Remote Frames Standard">,
-      Field<"ANFE", 2, 2, ReadWrite, "Accept Non-matching Frames Extended", [ Enum<"RXF0", 0, "Accept in Rx FIFO 0">, Enum<"RXF1", 1, "Accept in Rx FIFO 1">, Enum<"REJECT", 2, "Reject"> ]>,
-      Field<"ANFS", 4, 2, ReadWrite, "Accept Non-matching Frames Standard", [ Enum<"RXF0", 0, "Accept in Rx FIFO 0">, Enum<"RXF1", 1, "Accept in Rx FIFO 1">, Enum<"REJECT", 2, "Reject"> ]>,
+      Field<"ANFE", 2, 2, ReadWrite, "Accept Non-matching Frames Extended", [
+        Enum<"RXF0", 0, "Accept in Rx FIFO 0">,
+        Enum<"RXF1", 1, "Accept in Rx FIFO 1">,
+        Enum<"REJECT", 2, "Reject">,
+      ]>,
+      Field<"ANFS", 4, 2, ReadWrite, "Accept Non-matching Frames Standard", [
+        Enum<"RXF0", 0, "Accept in Rx FIFO 0">,
+        Enum<"RXF1", 1, "Accept in Rx FIFO 1">,
+        Enum<"REJECT", 2, "Reject">,
+      ]>,
     ], "Global Filter Configuration">,
     Register<"SIDFC", 0x84, 32, [
       Field<"FLSSA", 0, 16, ReadWrite, "Filter List Standard Start Address">,
@@ -353,7 +433,12 @@ def CANPeripheral : PeripheralType<"CAN", "Control Area Network"> {
     ], "Extended ID AND Mask">,
     Register<"HPMS", 0x94, 32, [
       Field<"BIDX", 0, 6, ReadOnly, "Buffer Index">,
-      Field<"MSI", 6, 2, ReadOnly, "Message Storage Indicator", [ Enum<"NONE", 0, "No FIFO selected">, Enum<"LOST", 1, "FIFO message lost">, Enum<"FIFO0", 2, "Message stored in FIFO 0">, Enum<"FIFO1", 3, "Message stored in FIFO 1"> ]>,
+      Field<"MSI", 6, 2, ReadOnly, "Message Storage Indicator", [
+        Enum<"NONE", 0, "No FIFO selected">,
+        Enum<"LOST", 1, "FIFO message lost">,
+        Enum<"FIFO0", 2, "Message stored in FIFO 0">,
+        Enum<"FIFO1", 3, "Message stored in FIFO 1">,
+      ]>,
       Field<"FIDX", 8, 7, ReadOnly, "Filter Index">,
       Field<"FLST", 15, 1, ReadOnly, "Filter List">,
     ], "High Priority Message Status">,
@@ -456,15 +541,47 @@ def CANPeripheral : PeripheralType<"CAN", "Control Area Network"> {
       Field<"F1PI", 16, 6, ReadOnly, "Rx FIFO 1 Put Index">,
       Field<"F1F", 24, 1, ReadOnly, "Rx FIFO 1 Full">,
       Field<"RF1L", 25, 1, ReadOnly, "Rx FIFO 1 Message Lost">,
-      Field<"DMS", 30, 2, ReadOnly, "Debug Message Status", [ Enum<"IDLE", 0, "Idle state">, Enum<"DBGA", 1, "Debug message A received">, Enum<"DBGB", 2, "Debug message A/B received">, Enum<"DBGC", 3, "Debug message A/B/C received, DMA request set"> ]>,
+      Field<"DMS", 30, 2, ReadOnly, "Debug Message Status", [
+        Enum<"IDLE", 0, "Idle state">,
+        Enum<"DBGA", 1, "Debug message A received">,
+        Enum<"DBGB", 2, "Debug message A/B received">,
+        Enum<"DBGC", 3, "Debug message A/B/C received, DMA request set">,
+      ]>,
     ], "Rx FIFO 1 Status">,
     Register<"RXF1A", 0xb8, 32, [
       Field<"F1AI", 0, 6, ReadWrite, "Rx FIFO 1 Acknowledge Index">,
     ], "Rx FIFO 1 Acknowledge">,
     Register<"RXESC", 0xbc, 32, [
-      Field<"F0DS", 0, 3, ReadWrite, "Rx FIFO 0 Data Field Size", [ Enum<"DATA8", 0, "8 byte data field">, Enum<"DATA12", 1, "12 byte data field">, Enum<"DATA16", 2, "16 byte data field">, Enum<"DATA20", 3, "20 byte data field">, Enum<"DATA24", 4, "24 byte data field">, Enum<"DATA32", 5, "32 byte data field">, Enum<"DATA48", 6, "48 byte data field">, Enum<"DATA64", 7, "64 byte data field"> ]>,
-      Field<"F1DS", 4, 3, ReadWrite, "Rx FIFO 1 Data Field Size", [ Enum<"DATA8", 0, "8 byte data field">, Enum<"DATA12", 1, "12 byte data field">, Enum<"DATA16", 2, "16 byte data field">, Enum<"DATA20", 3, "20 byte data field">, Enum<"DATA24", 4, "24 byte data field">, Enum<"DATA32", 5, "32 byte data field">, Enum<"DATA48", 6, "48 byte data field">, Enum<"DATA64", 7, "64 byte data field"> ]>,
-      Field<"RBDS", 8, 3, ReadWrite, "Rx Buffer Data Field Size", [ Enum<"DATA8", 0, "8 byte data field">, Enum<"DATA12", 1, "12 byte data field">, Enum<"DATA16", 2, "16 byte data field">, Enum<"DATA20", 3, "20 byte data field">, Enum<"DATA24", 4, "24 byte data field">, Enum<"DATA32", 5, "32 byte data field">, Enum<"DATA48", 6, "48 byte data field">, Enum<"DATA64", 7, "64 byte data field"> ]>,
+      Field<"F0DS", 0, 3, ReadWrite, "Rx FIFO 0 Data Field Size", [
+        Enum<"DATA8", 0, "8 byte data field">,
+        Enum<"DATA12", 1, "12 byte data field">,
+        Enum<"DATA16", 2, "16 byte data field">,
+        Enum<"DATA20", 3, "20 byte data field">,
+        Enum<"DATA24", 4, "24 byte data field">,
+        Enum<"DATA32", 5, "32 byte data field">,
+        Enum<"DATA48", 6, "48 byte data field">,
+        Enum<"DATA64", 7, "64 byte data field">,
+      ]>,
+      Field<"F1DS", 4, 3, ReadWrite, "Rx FIFO 1 Data Field Size", [
+        Enum<"DATA8", 0, "8 byte data field">,
+        Enum<"DATA12", 1, "12 byte data field">,
+        Enum<"DATA16", 2, "16 byte data field">,
+        Enum<"DATA20", 3, "20 byte data field">,
+        Enum<"DATA24", 4, "24 byte data field">,
+        Enum<"DATA32", 5, "32 byte data field">,
+        Enum<"DATA48", 6, "48 byte data field">,
+        Enum<"DATA64", 7, "64 byte data field">,
+      ]>,
+      Field<"RBDS", 8, 3, ReadWrite, "Rx Buffer Data Field Size", [
+        Enum<"DATA8", 0, "8 byte data field">,
+        Enum<"DATA12", 1, "12 byte data field">,
+        Enum<"DATA16", 2, "16 byte data field">,
+        Enum<"DATA20", 3, "20 byte data field">,
+        Enum<"DATA24", 4, "24 byte data field">,
+        Enum<"DATA32", 5, "32 byte data field">,
+        Enum<"DATA48", 6, "48 byte data field">,
+        Enum<"DATA64", 7, "64 byte data field">,
+      ]>,
     ], "Rx Buffer / FIFO Element Size Configuration">,
     Register<"TXBC", 0xc0, 32, [
       Field<"TBSA", 0, 16, ReadWrite, "Tx Buffers Start Address">,
@@ -479,7 +596,16 @@ def CANPeripheral : PeripheralType<"CAN", "Control Area Network"> {
       Field<"TFQF", 21, 1, ReadOnly, "Tx FIFO/Queue Full">,
     ], "Tx FIFO / Queue Status">,
     Register<"TXESC", 0xc8, 32, [
-      Field<"TBDS", 0, 3, ReadWrite, "Tx Buffer Data Field Size", [ Enum<"DATA8", 0, "8 byte data field">, Enum<"DATA12", 1, "12 byte data field">, Enum<"DATA16", 2, "16 byte data field">, Enum<"DATA20", 3, "20 byte data field">, Enum<"DATA24", 4, "24 byte data field">, Enum<"DATA32", 5, "32 byte data field">, Enum<"DATA48", 6, "48 byte data field">, Enum<"DATA64", 7, "64 byte data field"> ]>,
+      Field<"TBDS", 0, 3, ReadWrite, "Tx Buffer Data Field Size", [
+        Enum<"DATA8", 0, "8 byte data field">,
+        Enum<"DATA12", 1, "12 byte data field">,
+        Enum<"DATA16", 2, "16 byte data field">,
+        Enum<"DATA20", 3, "20 byte data field">,
+        Enum<"DATA24", 4, "24 byte data field">,
+        Enum<"DATA32", 5, "32 byte data field">,
+        Enum<"DATA48", 6, "48 byte data field">,
+        Enum<"DATA64", 7, "64 byte data field">,
+      ]>,
     ], "Tx Buffer Element Size Configuration">,
     Register<"TXBRP", 0xcc, 32, [
       Field<"TRP0", 0, 1, ReadOnly, "Transmission Request Pending 0">,

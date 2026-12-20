@@ -15,8 +15,7 @@ def TCMPeripheral : PeripheralType<"TCM", "TCM Security Gate"> {
       Field<"NUMBLKS", 8, 4, ReadWrite, "This value is used to calculate the number of TCM blocks">,
       Field<"PRESENT", 31, 1, ReadWrite, "Determines if the TGU is present">,
     ], "Provides access to configuration values for the ITGU">,
-    RepeatingRegister<"ITGU_LUT", 16, 0x10, 32, [
-    ], "Identifying the ITGU blocks as being Secure or Non-secure">,
+    RepeatingRegister<"ITGU_LUT", 16, 0x10, 32, [], "Identifying the ITGU blocks as being Secure or Non-secure">,
     Register<"DTGU_CTRL", 0x100, 32, [
       Field<"DBFEN", 0, 1, ReadWrite, "Enable data side BusFault for TGU fault">,
       Field<"DEREN", 1, 1, ReadWrite, "Enable Slave AHB (S-AHB) error response for TGU fault">,
@@ -26,8 +25,7 @@ def TCMPeripheral : PeripheralType<"TCM", "TCM Security Gate"> {
       Field<"NUMBLKS", 8, 4, ReadWrite, "This value is used to calculate the number of TCM blocks">,
       Field<"PRESENT", 31, 1, ReadWrite, "Determines if the TGU is present">,
     ], "Provides access to configuration values for the DTGU">,
-    RepeatingRegister<"DTGU_LUT", 16, 0x110, 32, [
-    ], "Identifying the DTGU blocks as being Secure or Non-secure">,
+    RepeatingRegister<"DTGU_LUT", 16, 0x110, 32, [], "Identifying the DTGU blocks as being Secure or Non-secure">,
   ];
 }
 

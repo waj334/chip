@@ -6,8 +6,7 @@ include "base.td"
 def IOMUXC_GPRPeripheral : PeripheralType<"IOMUXC_GPR", "IOMUXC_GPR"> {
   let accessWidth = 32;
   let registers = [
-    Register<"GPR0", 0x0, 32, [
-    ], "GPR0 General Purpose Register">,
+    Register<"GPR0", 0x0, 32, [], "GPR0 General Purpose Register">,
     Register<"GPR1", 0x4, 32, [
       Field<"SAI1_MCLK1_SEL", 0, 3, ReadWrite, "SAI1 MCLK1 source select", [
         Enum<"SAI1_MCLK1_SEL_0", 0, "ccm.ssi1_clk_root">,
@@ -992,8 +991,7 @@ def IOMUXC_GPRPeripheral : PeripheralType<"IOMUXC_GPR", "IOMUXC_GPR"> {
         Enum<"LPUART8_IPG_DOZE_1", 1, "in doze mode">,
       ]>,
     ], "GPR8 General Purpose Register">,
-    Register<"GPR9", 0x24, 32, [
-    ], "GPR9 General Purpose Register">,
+    Register<"GPR9", 0x24, 32, [], "GPR9 General Purpose Register">,
     Register<"GPR10", 0x28, 32, [
       Field<"NIDEN", 0, 1, ReadWrite, "ARM non-secure (non-invasive) debug enable", [
         Enum<"NIDEN_0", 0, "Debug turned off.">,
@@ -1196,8 +1194,7 @@ def IOMUXC_GPRPeripheral : PeripheralType<"IOMUXC_GPR", "IOMUXC_GPR"> {
         Enum<"CM7_CFGDTCMSZ_10", 10, "512 KB">,
       ]>,
     ], "GPR14 General Purpose Register">,
-    Register<"GPR15", 0x3c, 32, [
-    ], "GPR15 General Purpose Register">,
+    Register<"GPR15", 0x3c, 32, [], "GPR15 General Purpose Register">,
     Register<"GPR16", 0x40, 32, [
       Field<"INIT_ITCM_EN", 0, 1, ReadWrite, "ITCM enable initialization out of reset", [
         Enum<"INIT_ITCM_EN_0", 0, "ITCM is disabled">,

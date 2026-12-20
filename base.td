@@ -2,16 +2,16 @@
 #define _BASE_TD
 
 class Object<string Name, string Description = ""> {
-    string name = Name;
-    string description = Description;
+  string name = Name;
+  string description = Description;
 }
 
 class StringValue<string Value> {
-    string value = Value;
+  string value = Value;
 }
 
 class FPU<string Value, list<string> Features = []> : StringValue<Value> {
-    list<string> features = Features;
+  list<string> features = Features;
 }
 
 def NoFPU : FPU<"nofpu">;
@@ -43,43 +43,43 @@ def ReadClear : AccessMode<"RC">;
 
 class Family<string Name> : Object<Name>;
 class Architecture<
-      string Name,
-      Family Fam,
-      string Arch,
-      string Triple,
-      int PointerSize,
-      int PointerAlignment,
-      int StackAlignment,
-      int MinHeapAlignment,
-      FPU Fpu = NoFPU> : Object<Name> {
-    Family family = Fam;
-    FPU fpu = Fpu;
-    string triple = Triple;
-    string arch = Arch;
+    string Name,
+    Family Fam,
+    string Arch,
+    string Triple,
+    int PointerSize,
+    int PointerAlignment,
+    int StackAlignment,
+    int MinHeapAlignment,
+    FPU Fpu = NoFPU> : Object<Name> {
+  Family family = Fam;
+  FPU fpu = Fpu;
+  string triple = Triple;
+  string arch = Arch;
 
-    int pointerSize = PointerSize;
-    int pointerAlignment = PointerAlignment;
-    int stackAlignment = StackAlignment;
-    int minimumHeapAlignment = MinHeapAlignment;
+  int pointerSize = PointerSize;
+  int pointerAlignment = PointerAlignment;
+  int stackAlignment = StackAlignment;
+  int minimumHeapAlignment = MinHeapAlignment;
 
-    list<string> runtimePackages = [];
-    list<string> tags = [];
-    list<string> features = [];
+  list<string> runtimePackages = [];
+  list<string> tags = [];
+  list<string> features = [];
 
-    // Clang target flags after --target for C, assembly and linker-script
-    // preprocessing. Empty means sigoc derives them for Cortex-M.
-    list<string> cflags = [];
+  // Clang target flags after --target for C, assembly and linker-script
+  // preprocessing. Empty means sigoc derives them for Cortex-M.
+  list<string> cflags = [];
 
-    // Directory under SiGo's sysroots/. Empty means sigoc derives it from
-    // the triple and the float mode (armv7em-fp, armv6m-nofp, ...).
-    string sysroot = "";
+  // Directory under SiGo's sysroots/. Empty means sigoc derives it from
+  // the triple and the float mode (armv7em-fp, armv6m-nofp, ...).
+  string sysroot = "";
 }
 
 def UnsetFamily : Family<"">;
 def UnsetArchitecture : Architecture<"", UnsetFamily, "", "", 0, 0, 0, 0>;
 
 class Quantity<int Value, int Multiplier = 1> {
-    int value = !mul(Value, Multiplier);
+  int value = !mul(Value, Multiplier);
 }
 
 class Bit<int Value> : Quantity<Value>;
@@ -88,10 +88,10 @@ class Byte<int Value> : Quantity<Value>;
 class ByteAlignment<int Value> : Byte<Value>;
 
 class MemoryUnit<int Value, int Multiplier> : Quantity<Value, Multiplier>;
-class B<int Value>  : MemoryUnit<Value, 1>;
+class B<int Value> : MemoryUnit<Value, 1>;
 class KB<int Value> : MemoryUnit<Value, 1024>;
-class MB<int Value> : MemoryUnit<Value, 1048576>;     // 1024 * 1024
-class GB<int Value> : MemoryUnit<Value, 1073741824>;  // 1024 * 1024 * 1024
+class MB<int Value> : MemoryUnit<Value, 1048576>;    // 1024 * 1024
+class GB<int Value> : MemoryUnit<Value, 1073741824>; // 1024 * 1024 * 1024
 
 class Range<int Offset, int Width> {
   int offset = Offset;
@@ -104,18 +104,17 @@ class MemoryRange<string Name, int Origin, MemoryUnit Size, bit Executable = fal
     string Description = "",
     Bit Align = Bit<32>,
     bit NonVolatile = false>
-        : Object<Name, Description>, Range<Origin, Size.value>
-{
-    AccessMode access = Access;
-    bit executable = Executable;
-    int align = Align.value;
-    bit nonVolatile = NonVolatile;
+    : Object<Name, Description>, Range<Origin, Size.value> {
+  AccessMode access = Access;
+  bit executable = Executable;
+  int align = Align.value;
+  bit nonVolatile = NonVolatile;
 }
 
 class FlashMemoryRange<string Name, int Origin, MemoryUnit Size, bit Executable = true, AccessMode Access = ReadWrite,
     string Description = "",
     Bit Align = Bit<32>>
-        : MemoryRange<Name, Origin, Size, Executable, Access, Description, Align, true>;
+    : MemoryRange<Name, Origin, Size, Executable, Access, Description, Align, true>;
 
 defvar Executable = true;
 
@@ -125,22 +124,21 @@ def UnsetMemoryRange : MemoryRange<"", 0x0, B<0>>;
 
 // Describes an acceptable value for a field.
 class Enum<string Name, int Val, string Description = ""> : Object<Name, Description> {
-    int value = Val;
+  int value = Val;
 }
 
 // Describes a field within a register that a value can be read from and/or written to.
 class Field<string Name, int Offset, int Width, AccessMode Access, string Description = "", list<Enum> Enums = []>
-        : Object<Name, Description>, BitRange<Offset, Width> {
-    AccessMode access = Access;
-    list<Enum> enums = Enums;
-    int count = 1;
+    : Object<Name, Description>, BitRange<Offset, Width> {
+  AccessMode access = Access;
+  list<Enum> enums = Enums;
+  int count = 1;
 }
 
 class RepeatingField<string Name, int Count, int Offset, int Width, AccessMode Access, string Description = "",
     list<Enum> Enums = []>
-        : Field<Name, Offset, Width, Access, Description, Enums>
-{
-    let count = Count;
+    : Field<Name, Offset, Width, Access, Description, Enums> {
+  let count = Count;
 }
 
 // What reading a register returns relative to what was last written to it.
@@ -175,88 +173,87 @@ def ReadsQueueHead : ReadBack<"queue">;
 // software writes 1 to that field, and the generated code does so after each
 // completed write so that the next write can be waited for.
 class WriteSync<string Register, string Field, bit DoneValue, string ClearRegister = "", string ClearField = ""> {
-    string statusRegister = Register;
-    string statusField = Field;
-    bit doneValue = DoneValue;
-    string clearRegister = ClearRegister;
-    string clearField = ClearField;
+  string statusRegister = Register;
+  string statusField = Field;
+  bit doneValue = DoneValue;
+  string clearRegister = ClearRegister;
+  string clearField = ClearField;
 }
 
 def NoWriteSync : WriteSync<"", "", false>;
 
 // Describes a register containing fields that can be read from of written.
 class Register<string Name, int Offset, int Width, list<Field> Fields = [], string Description = "",
-  Bit Alignment = Bit<32>>
-        : Object<Name, Description>, ByteRange<Offset, Width> {
-    list<Field> fields = Fields;
-    int count = 1;
-    int alignment = Alignment.value;
-    ReadBack readBack = ReadsWritten;
-    WriteSync writeSync = NoWriteSync;
+    Bit Alignment = Bit<32>>
+    : Object<Name, Description>, ByteRange<Offset, Width> {
+  list<Field> fields = Fields;
+  int count = 1;
+  int alignment = Alignment.value;
+  ReadBack readBack = ReadsWritten;
+  WriteSync writeSync = NoWriteSync;
 }
 
 // A Register with ReadsActive: shadowed until a reload.
 class ShadowedRegister<string Name, int Offset, int Width, list<Field> Fields = [], string Description = "">
-        : Register<Name, Offset, Width, Fields, Description> {
-    let readBack = ReadsActive;
+    : Register<Name, Offset, Width, Fields, Description> {
+  let readBack = ReadsActive;
 }
 
 // A Register with ReadsQueueHead: writes queue, reads return the entry in use.
 class QueuedRegister<string Name, int Offset, int Width, list<Field> Fields = [], string Description = "">
-        : Register<Name, Offset, Width, Fields, Description> {
-    let readBack = ReadsQueueHead;
+    : Register<Name, Offset, Width, Fields, Description> {
+  let readBack = ReadsQueueHead;
 }
 
 // A Register whose writes complete when Sync's status flag says so.
 class SyncedRegister<string Name, int Offset, int Width, WriteSync Sync, list<Field> Fields = [],
-  string Description = "">
-        : Register<Name, Offset, Width, Fields, Description> {
-    let writeSync = Sync;
+    string Description = "">
+    : Register<Name, Offset, Width, Fields, Description> {
+  let writeSync = Sync;
 }
 
 class RepeatingRegister<string Name, int Count, int Offset, int Width, list<Field> Fields = [], string Description = "">
-    : Register<Name, Offset, Width, Fields, Description>
-{
-    let count = Count;
+    : Register<Name, Offset, Width, Fields, Description> {
+  let count = Count;
 }
 
 class PeripheralSubgroup<string Name, int Offset, int Count, Object SubgroupType, int Stride = 0>
-        : Object<Name> {
-    int offset = Offset;
-    int count = Count;
-    int stride = Stride;
-    Object type = SubgroupType;
+    : Object<Name> {
+  int offset = Offset;
+  int count = Count;
+  int stride = Stride;
+  Object type = SubgroupType;
 }
 
 // Describes the prototype of a peripheral.
 class PeripheralType<string Name, string Description = ""> : Object<Name, Description> {
-    list<Register> registers = [];
-    list<PeripheralSubgroup> subgroups = [];
-    int accessWidth = 32;
-    int count = 1;
-    int size = 0;
-    string arrayLabel = "";
+  list<Register> registers = [];
+  list<PeripheralSubgroup> subgroups = [];
+  int accessWidth = 32;
+  int count = 1;
+  int size = 0;
+  string arrayLabel = "";
 }
 
 class RepeatingPeripheralType<string Name, int Count, string Description = ""> : PeripheralType<Name, Description> {
-    int count = Count;
+  int count = Count;
 }
 
 class PeripheralInstance<string Name, int Base, PeripheralType Type, string Description = "", list<string> Tags = []>
-        : Object<Name, Description> {
-    int base = Base;
-    PeripheralType type = Type;
-    list<string> tags = Tags;
+    : Object<Name, Description> {
+  int base = Base;
+  PeripheralType type = Type;
+  list<string> tags = Tags;
 }
 
 // Describes a grouping of peripherals. Memboers of the group MUST be the same derived type.
 class PeripheralGroup<list<PeripheralInstance> Instances, string Description = "">
-        : Object<"Instances", Description> {
-    list<PeripheralInstance> instances = Instances;
+    : Object<"Instances", Description> {
+  list<PeripheralInstance> instances = Instances;
 }
 
 class Interrupt<string Name, int Line, string Description = ""> : Object<Name, Description> {
-    int line = Line;
+  int line = Line;
 }
 
 // Programming and debug probe defaults for a chip series or variant.
@@ -274,24 +271,23 @@ class FlashConfig<
     int UF2FamilyID = 0,
     string QEMUMachine = "",
     string QEMUCPU = "",
-    string ESPChip = "">
-{
-    string defaultProgrammer = DefaultProgrammer;
-    string debugInterface = DebugInterface;
-    int defaultSpeedKHz = DefaultSpeedKHz;
-    string jlinkDevice = JLinkDevice;
-    string jlinkCore = JLinkCore;
-    string jlinkVendor = JLinkVendor;
-    string probeRsChip = ProbeRsChip;
-    string openocdInterface = OpenOCDInterface;
-    string openocdTarget = OpenOCDTarget;
-    string dfuVidPid = DFUVidPid;
-    int uf2FamilyID = UF2FamilyID;
-    string qemuMachine = QEMUMachine;
-    string qemuCPU = QEMUCPU;
-    // Espressif chip for the ESP app image and the esptool programmer
-    // (esp32c3, esp32c6, ...).
-    string espChip = ESPChip;
+    string ESPChip = ""> {
+  string defaultProgrammer = DefaultProgrammer;
+  string debugInterface = DebugInterface;
+  int defaultSpeedKHz = DefaultSpeedKHz;
+  string jlinkDevice = JLinkDevice;
+  string jlinkCore = JLinkCore;
+  string jlinkVendor = JLinkVendor;
+  string probeRsChip = ProbeRsChip;
+  string openocdInterface = OpenOCDInterface;
+  string openocdTarget = OpenOCDTarget;
+  string dfuVidPid = DFUVidPid;
+  int uf2FamilyID = UF2FamilyID;
+  string qemuMachine = QEMUMachine;
+  string qemuCPU = QEMUCPU;
+  // Espressif chip for the ESP app image and the esptool programmer
+  // (esp32c3, esp32c6, ...).
+  string espChip = ESPChip;
 }
 
 def UnsetFlashConfig : FlashConfig;
@@ -306,38 +302,38 @@ class Variant<string Name, list<MemoryRange> Memories = [], list<Interrupt> Inte
     FlashConfig Flash = UnsetFlashConfig,
     int NumCores = 1,
     MemoryRange DefaultIPCRegion = UnsetMemoryRange>
-        : Object<Name, Description> {
-    list<MemoryRange> memories = Memories;
-    list<Interrupt> interrupts = Interrupts;
-    int stackSize = StackSize.value;
-    list<string> tags = Tags;
-    string defaultTextRegion = DefaultTextRegion.name;
-    string defaultRAMRegion = DefaultRAMRegion.name;
-    string defaultHeapRegion = DefaultHeapRegion.name;
-    string defaultStackRegion = DefaultStackRegion.name;
-    string defaultIPCRegion = DefaultIPCRegion.name;
-    int numCores = NumCores;
-    FlashConfig flash = Flash;
-    // Optional per-variant architecture override (e.g. RP2350-RISCV sharing
-    // the RP2350 series with Cortex-M33). Empty name inherits Series.arch.
-    Architecture arch = UnsetArchitecture;
-    // Extra preprocessor definitions emitted into the generated linker script
-    // before <program.ld> is included (e.g. "POST_VECTOR_SECTIONS KEEP(*(.foo))").
-    list<string> linkerDefines = [];
-    // The program layout the generated linker script includes last: the
-    // architecture's program.ld unless a platform needs its own (e.g. a
-    // memory map with flash-mapped code and data buses).
-    string programLayout = "";
+    : Object<Name, Description> {
+  list<MemoryRange> memories = Memories;
+  list<Interrupt> interrupts = Interrupts;
+  int stackSize = StackSize.value;
+  list<string> tags = Tags;
+  string defaultTextRegion = DefaultTextRegion.name;
+  string defaultRAMRegion = DefaultRAMRegion.name;
+  string defaultHeapRegion = DefaultHeapRegion.name;
+  string defaultStackRegion = DefaultStackRegion.name;
+  string defaultIPCRegion = DefaultIPCRegion.name;
+  int numCores = NumCores;
+  FlashConfig flash = Flash;
+  // Optional per-variant architecture override (e.g. RP2350-RISCV sharing
+  // the RP2350 series with Cortex-M33). Empty name inherits Series.arch.
+  Architecture arch = UnsetArchitecture;
+  // Extra preprocessor definitions emitted into the generated linker script
+  // before <program.ld> is included (e.g. "POST_VECTOR_SECTIONS KEEP(*(.foo))").
+  list<string> linkerDefines = [];
+  // The program layout the generated linker script includes last: the
+  // architecture's program.ld unless a platform needs its own (e.g. a
+  // memory map with flash-mapped code and data buses).
+  string programLayout = "";
 }
 
 class Series<string Name, Architecture Arch, string Description = ""> : Object<Name, Description> {
-    Architecture arch = Arch;
-    list<Variant> variants = [];
-    list<PeripheralType> peripheralTypes = [];
-    list<string> runtimePackages = [];
-    bit internal = false;
-    int numCores = 1;
-    FlashConfig flash = UnsetFlashConfig;
+  Architecture arch = Arch;
+  list<Variant> variants = [];
+  list<PeripheralType> peripheralTypes = [];
+  list<string> runtimePackages = [];
+  bit internal = false;
+  int numCores = 1;
+  FlashConfig flash = UnsetFlashConfig;
 }
 
 #endif // _BASE_TD

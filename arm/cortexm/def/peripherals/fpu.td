@@ -25,8 +25,7 @@ def FPUPeripheral : PeripheralType<"FPU", "Floating-point and MVE Extension"> {
       Field<"LSPEN", 30, 1, ReadWrite, "Automatic state preservation enable">,
       Field<"ASPEN", 31, 1, ReadWrite, "Automatic state preservation enable">,
     ], "Holds control data for the Floating Point Unit">,
-    Register<"FPCAR", 0x4, 32, [
-    ], "Holds the location of the unpopulated floating-point register space allocated on an exception stack frame">,
+    Register<"FPCAR", 0x4, 32, [], "Holds the location of the unpopulated floating-point register space allocated on an exception stack frame">,
     Register<"FPDSCR", 0x8, 32, [
       Field<"LTPSIZE", 16, 3, ReadWrite, "Default value for FPSCR.LTPSIZE">,
       Field<"FZ16", 19, 1, ReadWrite, "Default value for FPSCR.FZ16">,

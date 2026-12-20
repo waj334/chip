@@ -7,13 +7,38 @@ def DMAC_DMAC_DESCRIPTORPeripheral : PeripheralType<"DMAC_DESCRIPTOR", "Direct M
   let registers = [
     Register<"BTCTRL", 0x0, 16, [
       Field<"VALID", 0, 1, ReadWrite, "Descriptor Valid">,
-      Field<"EVOSEL", 1, 2, ReadWrite, "Event Output Selection", [ Enum<"DISABLE", 0, "Event generation disabled">, Enum<"BLOCK", 1, "Event strobe when block transfer complete">, Enum<"BEAT", 3, "Event strobe when beat transfer complete"> ]>,
-      Field<"BLOCKACT", 3, 2, ReadWrite, "Block Action", [ Enum<"NOACT", 0, "Channel will be disabled if it is the last block transfer in the transaction">, Enum<"INT", 1, "Channel will be disabled if it is the last block transfer in the transaction and block interrupt">, Enum<"SUSPEND", 2, "Channel suspend operation is completed">, Enum<"BOTH", 3, "Both channel suspend operation and block interrupt"> ]>,
-      Field<"BEATSIZE", 8, 2, ReadWrite, "Beat Size", [ Enum<"BYTE", 0, "8-bit bus transfer">, Enum<"HWORD", 1, "16-bit bus transfer">, Enum<"WORD", 2, "32-bit bus transfer"> ]>,
+      Field<"EVOSEL", 1, 2, ReadWrite, "Event Output Selection", [
+        Enum<"DISABLE", 0, "Event generation disabled">,
+        Enum<"BLOCK", 1, "Event strobe when block transfer complete">,
+        Enum<"BEAT", 3, "Event strobe when beat transfer complete">,
+      ]>,
+      Field<"BLOCKACT", 3, 2, ReadWrite, "Block Action", [
+        Enum<"NOACT", 0, "Channel will be disabled if it is the last block transfer in the transaction">,
+        Enum<"INT", 1, "Channel will be disabled if it is the last block transfer in the transaction and block interrupt">,
+        Enum<"SUSPEND", 2, "Channel suspend operation is completed">,
+        Enum<"BOTH", 3, "Both channel suspend operation and block interrupt">,
+      ]>,
+      Field<"BEATSIZE", 8, 2, ReadWrite, "Beat Size", [
+        Enum<"BYTE", 0, "8-bit bus transfer">,
+        Enum<"HWORD", 1, "16-bit bus transfer">,
+        Enum<"WORD", 2, "32-bit bus transfer">,
+      ]>,
       Field<"SRCINC", 10, 1, ReadWrite, "Source Address Increment Enable">,
       Field<"DSTINC", 11, 1, ReadWrite, "Destination Address Increment Enable">,
-      Field<"STEPSEL", 12, 1, ReadWrite, "Step Selection", [ Enum<"DST", 0, "Step size settings apply to the destination address">, Enum<"SRC", 1, "Step size settings apply to the source address"> ]>,
-      Field<"STEPSIZE", 13, 3, ReadWrite, "Address Increment Step Size", [ Enum<"X1", 0, "Next ADDR = ADDR + (1<<BEATSIZE) * 1">, Enum<"X2", 1, "Next ADDR = ADDR + (1<<BEATSIZE) * 2">, Enum<"X4", 2, "Next ADDR = ADDR + (1<<BEATSIZE) * 4">, Enum<"X8", 3, "Next ADDR = ADDR + (1<<BEATSIZE) * 8">, Enum<"X16", 4, "Next ADDR = ADDR + (1<<BEATSIZE) * 16">, Enum<"X32", 5, "Next ADDR = ADDR + (1<<BEATSIZE) * 32">, Enum<"X64", 6, "Next ADDR = ADDR + (1<<BEATSIZE) * 64">, Enum<"X128", 7, "Next ADDR = ADDR + (1<<BEATSIZE) * 128"> ]>,
+      Field<"STEPSEL", 12, 1, ReadWrite, "Step Selection", [
+        Enum<"DST", 0, "Step size settings apply to the destination address">,
+        Enum<"SRC", 1, "Step size settings apply to the source address">,
+      ]>,
+      Field<"STEPSIZE", 13, 3, ReadWrite, "Address Increment Step Size", [
+        Enum<"X1", 0, "Next ADDR = ADDR + (1<<BEATSIZE) * 1">,
+        Enum<"X2", 1, "Next ADDR = ADDR + (1<<BEATSIZE) * 2">,
+        Enum<"X4", 2, "Next ADDR = ADDR + (1<<BEATSIZE) * 4">,
+        Enum<"X8", 3, "Next ADDR = ADDR + (1<<BEATSIZE) * 8">,
+        Enum<"X16", 4, "Next ADDR = ADDR + (1<<BEATSIZE) * 16">,
+        Enum<"X32", 5, "Next ADDR = ADDR + (1<<BEATSIZE) * 32">,
+        Enum<"X64", 6, "Next ADDR = ADDR + (1<<BEATSIZE) * 64">,
+        Enum<"X128", 7, "Next ADDR = ADDR + (1<<BEATSIZE) * 128">,
+      ]>,
     ], "Block Transfer Control">,
     Register<"BTCNT", 0x2, 16, [
       Field<"BTCNT", 0, 16, ReadWrite, "Block Transfer Count">,
@@ -42,9 +67,19 @@ def DMACPeripheral : PeripheralType<"DMAC", "Direct Memory Access Controller"> {
       Field<"LVLEN3", 11, 1, ReadWrite, "Priority Level 3 Enable">,
     ], "Control">,
     Register<"CRCCTRL", 0x2, 16, [
-      Field<"CRCBEATSIZE", 0, 2, ReadWrite, "CRC Beat Size", [ Enum<"BYTE", 0, "8-bit bus transfer">, Enum<"HWORD", 1, "16-bit bus transfer">, Enum<"WORD", 2, "32-bit bus transfer"> ]>,
-      Field<"CRCPOLY", 2, 2, ReadWrite, "CRC Polynomial Type", [ Enum<"CRC16", 0, "CRC-16 (CRC-CCITT)">, Enum<"CRC32", 1, "CRC32 (IEEE 802.3)"> ]>,
-      Field<"CRCSRC", 8, 6, ReadWrite, "CRC Input Source", [ Enum<"NOACT", 0, "No action">, Enum<"IO", 1, "I/O interface"> ]>,
+      Field<"CRCBEATSIZE", 0, 2, ReadWrite, "CRC Beat Size", [
+        Enum<"BYTE", 0, "8-bit bus transfer">,
+        Enum<"HWORD", 1, "16-bit bus transfer">,
+        Enum<"WORD", 2, "32-bit bus transfer">,
+      ]>,
+      Field<"CRCPOLY", 2, 2, ReadWrite, "CRC Polynomial Type", [
+        Enum<"CRC16", 0, "CRC-16 (CRC-CCITT)">,
+        Enum<"CRC32", 1, "CRC32 (IEEE 802.3)">,
+      ]>,
+      Field<"CRCSRC", 8, 6, ReadWrite, "CRC Input Source", [
+        Enum<"NOACT", 0, "No action">,
+        Enum<"IO", 1, "I/O interface">,
+      ]>,
     ], "CRC Control">,
     Register<"CRCDATAIN", 0x4, 32, [
       Field<"CRCDATAIN", 0, 32, ReadWrite, "CRC Data Input">,
@@ -60,9 +95,24 @@ def DMACPeripheral : PeripheralType<"DMAC", "Direct Memory Access Controller"> {
       Field<"DBGRUN", 0, 1, ReadWrite, "Debug Run">,
     ], "Debug Control">,
     Register<"QOSCTRL", 0xe, 8, [
-      Field<"WRBQOS", 0, 2, ReadWrite, "Write-Back Quality of Service", [ Enum<"DISABLE", 0, "Background (no sensitive operation)">, Enum<"LOW", 1, "Sensitive Bandwidth">, Enum<"MEDIUM", 2, "Sensitive Latency">, Enum<"HIGH", 3, "Critical Latency"> ]>,
-      Field<"FQOS", 2, 2, ReadWrite, "Fetch Quality of Service", [ Enum<"DISABLE", 0, "Background (no sensitive operation)">, Enum<"LOW", 1, "Sensitive Bandwidth">, Enum<"MEDIUM", 2, "Sensitive Latency">, Enum<"HIGH", 3, "Critical Latency"> ]>,
-      Field<"DQOS", 4, 2, ReadWrite, "Data Transfer Quality of Service", [ Enum<"DISABLE", 0, "Background (no sensitive operation)">, Enum<"LOW", 1, "Sensitive Bandwidth">, Enum<"MEDIUM", 2, "Sensitive Latency">, Enum<"HIGH", 3, "Critical Latency"> ]>,
+      Field<"WRBQOS", 0, 2, ReadWrite, "Write-Back Quality of Service", [
+        Enum<"DISABLE", 0, "Background (no sensitive operation)">,
+        Enum<"LOW", 1, "Sensitive Bandwidth">,
+        Enum<"MEDIUM", 2, "Sensitive Latency">,
+        Enum<"HIGH", 3, "Critical Latency">,
+      ]>,
+      Field<"FQOS", 2, 2, ReadWrite, "Fetch Quality of Service", [
+        Enum<"DISABLE", 0, "Background (no sensitive operation)">,
+        Enum<"LOW", 1, "Sensitive Bandwidth">,
+        Enum<"MEDIUM", 2, "Sensitive Latency">,
+        Enum<"HIGH", 3, "Critical Latency">,
+      ]>,
+      Field<"DQOS", 4, 2, ReadWrite, "Data Transfer Quality of Service", [
+        Enum<"DISABLE", 0, "Background (no sensitive operation)">,
+        Enum<"LOW", 1, "Sensitive Bandwidth">,
+        Enum<"MEDIUM", 2, "Sensitive Latency">,
+        Enum<"HIGH", 3, "Critical Latency">,
+      ]>,
     ], "QOS Control">,
     Register<"SWTRIGCTRL", 0x10, 32, [
       Field<"SWTRIG0", 0, 1, ReadWrite, "Channel 0 Software Trigger">,
@@ -162,13 +212,36 @@ def DMACPeripheral : PeripheralType<"DMAC", "Direct Memory Access Controller"> {
       Field<"ENABLE", 1, 1, ReadWrite, "Channel Enable">,
     ], "Channel Control A">,
     Register<"CHCTRLB", 0x44, 32, [
-      Field<"EVACT", 0, 3, ReadWrite, "Event Input Action", [ Enum<"NOACT", 0, "No action">, Enum<"TRIG", 1, "Transfer and periodic transfer trigger">, Enum<"CTRIG", 2, "Conditional transfer trigger">, Enum<"CBLOCK", 3, "Conditional block transfer">, Enum<"SUSPEND", 4, "Channel suspend operation">, Enum<"RESUME", 5, "Channel resume operation">, Enum<"SSKIP", 6, "Skip next block suspend action"> ]>,
+      Field<"EVACT", 0, 3, ReadWrite, "Event Input Action", [
+        Enum<"NOACT", 0, "No action">,
+        Enum<"TRIG", 1, "Transfer and periodic transfer trigger">,
+        Enum<"CTRIG", 2, "Conditional transfer trigger">,
+        Enum<"CBLOCK", 3, "Conditional block transfer">,
+        Enum<"SUSPEND", 4, "Channel suspend operation">,
+        Enum<"RESUME", 5, "Channel resume operation">,
+        Enum<"SSKIP", 6, "Skip next block suspend action">,
+      ]>,
       Field<"EVIE", 3, 1, ReadWrite, "Channel Event Input Enable">,
       Field<"EVOE", 4, 1, ReadWrite, "Channel Event Output Enable">,
-      Field<"LVL", 5, 2, ReadWrite, "Channel Arbitration Level", [ Enum<"LVL0", 0, "Channel Priority Level 0">, Enum<"LVL1", 1, "Channel Priority Level 1">, Enum<"LVL2", 2, "Channel Priority Level 2">, Enum<"LVL3", 3, "Channel Priority Level 3"> ]>,
-      Field<"TRIGSRC", 8, 6, ReadWrite, "Trigger Source", [ Enum<"DISABLE", 0, "Only software/event triggers"> ]>,
-      Field<"TRIGACT", 22, 2, ReadWrite, "Trigger Action", [ Enum<"BLOCK", 0, "One trigger required for each block transfer">, Enum<"BEAT", 2, "One trigger required for each beat transfer">, Enum<"TRANSACTION", 3, "One trigger required for each transaction"> ]>,
-      Field<"CMD", 24, 2, ReadWrite, "Software Command", [ Enum<"NOACT", 0, "No action">, Enum<"SUSPEND", 1, "Channel suspend operation">, Enum<"RESUME", 2, "Channel resume operation"> ]>,
+      Field<"LVL", 5, 2, ReadWrite, "Channel Arbitration Level", [
+        Enum<"LVL0", 0, "Channel Priority Level 0">,
+        Enum<"LVL1", 1, "Channel Priority Level 1">,
+        Enum<"LVL2", 2, "Channel Priority Level 2">,
+        Enum<"LVL3", 3, "Channel Priority Level 3">,
+      ]>,
+      Field<"TRIGSRC", 8, 6, ReadWrite, "Trigger Source", [
+        Enum<"DISABLE", 0, "Only software/event triggers">,
+      ]>,
+      Field<"TRIGACT", 22, 2, ReadWrite, "Trigger Action", [
+        Enum<"BLOCK", 0, "One trigger required for each block transfer">,
+        Enum<"BEAT", 2, "One trigger required for each beat transfer">,
+        Enum<"TRANSACTION", 3, "One trigger required for each transaction">,
+      ]>,
+      Field<"CMD", 24, 2, ReadWrite, "Software Command", [
+        Enum<"NOACT", 0, "No action">,
+        Enum<"SUSPEND", 1, "Channel suspend operation">,
+        Enum<"RESUME", 2, "Channel resume operation">,
+      ]>,
     ], "Channel Control B">,
     Register<"CHINTENCLR", 0x4c, 8, [
       Field<"TERR", 0, 1, ReadWriteOneToClear, "Channel Transfer Error Interrupt Enable">,

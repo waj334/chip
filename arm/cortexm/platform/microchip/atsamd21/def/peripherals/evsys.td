@@ -13,12 +13,23 @@ def EVSYSPeripheral : PeripheralType<"EVSYS", "Event System Interface"> {
       Field<"CHANNEL", 0, 4, ReadWrite, "Channel Selection">,
       Field<"SWEVT", 8, 1, ReadWrite, "Software Event">,
       Field<"EVGEN", 16, 7, ReadWrite, "Event Generator Selection">,
-      Field<"PATH", 24, 2, ReadWrite, "Path Selection", [ Enum<"SYNCHRONOUS", 0, "Synchronous path">, Enum<"RESYNCHRONIZED", 1, "Resynchronized path">, Enum<"ASYNCHRONOUS", 2, "Asynchronous path"> ]>,
-      Field<"EDGSEL", 26, 2, ReadWrite, "Edge Detection Selection", [ Enum<"NO_EVT_OUTPUT", 0, "No event output when using the resynchronized or synchronous path">, Enum<"RISING_EDGE", 1, "Event detection only on the rising edge of the signal from the event generator when using the resynchronized or synchronous path">, Enum<"FALLING_EDGE", 2, "Event detection only on the falling edge of the signal from the event generator when using the resynchronized or synchronous path">, Enum<"BOTH_EDGES", 3, "Event detection on rising and falling edges of the signal from the event generator when using the resynchronized or synchronous path"> ]>,
+      Field<"PATH", 24, 2, ReadWrite, "Path Selection", [
+        Enum<"SYNCHRONOUS", 0, "Synchronous path">,
+        Enum<"RESYNCHRONIZED", 1, "Resynchronized path">,
+        Enum<"ASYNCHRONOUS", 2, "Asynchronous path">,
+      ]>,
+      Field<"EDGSEL", 26, 2, ReadWrite, "Edge Detection Selection", [
+        Enum<"NO_EVT_OUTPUT", 0, "No event output when using the resynchronized or synchronous path">,
+        Enum<"RISING_EDGE", 1, "Event detection only on the rising edge of the signal from the event generator when using the resynchronized or synchronous path">,
+        Enum<"FALLING_EDGE", 2, "Event detection only on the falling edge of the signal from the event generator when using the resynchronized or synchronous path">,
+        Enum<"BOTH_EDGES", 3, "Event detection on rising and falling edges of the signal from the event generator when using the resynchronized or synchronous path">,
+      ]>,
     ], "Channel">,
     Register<"USER", 0x8, 16, [
       Field<"USER", 0, 5, ReadWrite, "User Multiplexer Selection">,
-      Field<"CHANNEL", 8, 5, ReadWrite, "Channel Event Selection", [ Enum<"V_0", 0, "No Channel Output Selected"> ]>,
+      Field<"CHANNEL", 8, 5, ReadWrite, "Channel Event Selection", [
+        Enum<"V_0", 0, "No Channel Output Selected">,
+      ]>,
     ], "User Multiplexer">,
     Register<"CHSTATUS", 0xc, 32, [
       Field<"USRRDY0", 0, 1, ReadOnly, "Channel 0 User Ready">,

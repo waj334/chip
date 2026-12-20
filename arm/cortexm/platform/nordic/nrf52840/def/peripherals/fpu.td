@@ -6,8 +6,7 @@ include "base.td"
 def FPUPeripheral : PeripheralType<"FPU", "FPU"> {
   let accessWidth = 32;
   let registers = [
-    Register<"UNUSED", 0x0, 32, [
-    ], "Unused.">,
+    Register<"UNUSED", 0x0, 32, [], "Unused.">,
   ];
 }
 

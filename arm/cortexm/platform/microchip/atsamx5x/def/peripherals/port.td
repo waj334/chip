@@ -50,7 +50,12 @@ def PORTPeripheral : RepeatingPeripheralType<"PORT", 4, "Port Module"> {
     ], "Write Configuration">,
     Register<"EVCTRL", 0x2c, 32, [
       Field<"PID0", 0, 5, ReadWrite, "PORT Event Pin Identifier 0">,
-      Field<"EVACT0", 5, 2, ReadWrite, "PORT Event Action 0", [ Enum<"OUT", 0, "Event output to pin">, Enum<"SET", 1, "Set output register of pin on event">, Enum<"CLR", 2, "Clear output register of pin on event">, Enum<"TGL", 3, "Toggle output register of pin on event"> ]>,
+      Field<"EVACT0", 5, 2, ReadWrite, "PORT Event Action 0", [
+        Enum<"OUT", 0, "Event output to pin">,
+        Enum<"SET", 1, "Set output register of pin on event">,
+        Enum<"CLR", 2, "Clear output register of pin on event">,
+        Enum<"TGL", 3, "Toggle output register of pin on event">,
+      ]>,
       Field<"PORTEI0", 7, 1, ReadWrite, "PORT Event Input Enable 0">,
       Field<"PID1", 8, 5, ReadWrite, "PORT Event Pin Identifier 1">,
       Field<"EVACT1", 13, 2, ReadWrite, "PORT Event Action 1">,

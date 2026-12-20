@@ -31,15 +31,15 @@ def MPS2AN500Flash : FlashConfig {
 }
 
 defvar allVariants = [
-    CortexMVariant<"MPS2AN500", memories, interrupts, KB<64>, tags,
-        "QEMU mps2-an500 (Cortex-M7)", SSRAM1, SSRAM23, PSRAM, SSRAM23, MPS2AN500Flash>,
+  CortexMVariant<"MPS2AN500", memories, interrupts, KB<64>, tags,
+      "QEMU mps2-an500 (Cortex-M7)", SSRAM1, SSRAM23, PSRAM, SSRAM23, MPS2AN500Flash>,
 ];
 
 def MPS2AN500 : Series<"MPS2AN500", CortexM7> {
   let variants = allVariants;
   let peripheralTypes = [];
   let runtimePackages = [
-      "pkg.si-go.dev/chip/arm/cortexm/platform/qemu/mps2an500/def"
+    "pkg.si-go.dev/chip/arm/cortexm/platform/qemu/mps2an500/def",
   ];
 }
 

@@ -9,13 +9,11 @@ def PMUPeripheral : PeripheralType<"PMU", "Performance Monitoring Unit Extension
     RepeatingRegister<"EVCNTR", 8, 0x0, 32, [
       Field<"COUNTER", 0, 16, ReadWrite, "The counter counts whenever the selected event occurs, and either of the following conditions are met: SecureNoninvasiveDebugAllowed()==TRUE; The source of the event is Non-secure and NoninvasiveDebugAllowed()==TRUE.">,
     ], "Holds performance counter, which count events">,
-    Register<"CCNTR", 0x7c, 32, [
-    ], "Holds the value of the cycle counter, which counts processor clock cycles">,
+    Register<"CCNTR", 0x7c, 32, [], "Holds the value of the cycle counter, which counts processor clock cycles">,
     RepeatingRegister<"EVTYPER", 8, 0x400, 32, [
       Field<"EVTCOUNT", 0, 16, ReadWrite, "The event number of the event that is counted by event counter PMU_EVCNTR0-7">,
     ], "Configures the event counter">,
-    Register<"CCFILTR", 0x47c, 32, [
-    ], "This register is RES0">,
+    Register<"CCFILTR", 0x47c, 32, [], "This register is RES0">,
     Register<"CNTENSET", 0xc00, 32, [
       Field<"PN", 0, 8, ReadWriteOneToSet, "Event counter PMU_EVCNTR0-7 enable bit">,
       Field<"C", 8, 24, ReadWriteOneToSet, "CCNTR enable bit">,

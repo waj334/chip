@@ -40,7 +40,11 @@ def ACPeripheral : PeripheralType<"AC", "Analog Comparators"> {
     Register<"STATUSA", 0x7, 8, [
       Field<"STATE0", 0, 1, ReadOnly, "Comparator 0 Current State">,
       Field<"STATE1", 1, 1, ReadOnly, "Comparator 1 Current State">,
-      Field<"WSTATE0", 4, 2, ReadOnly, "Window 0 Current State", [ Enum<"ABOVE", 0, "Signal is above window">, Enum<"INSIDE", 1, "Signal is inside window">, Enum<"BELOW", 2, "Signal is below window"> ]>,
+      Field<"WSTATE0", 4, 2, ReadOnly, "Window 0 Current State", [
+        Enum<"ABOVE", 0, "Signal is above window">,
+        Enum<"INSIDE", 1, "Signal is inside window">,
+        Enum<"BELOW", 2, "Signal is below window">,
+      ]>,
     ], "Status A">,
     Register<"STATUSB", 0x8, 8, [
       Field<"READY0", 0, 1, ReadOnly, "Comparator 0 Ready">,
@@ -51,7 +55,12 @@ def ACPeripheral : PeripheralType<"AC", "Analog Comparators"> {
     ], "Debug Control">,
     Register<"WINCTRL", 0xa, 8, [
       Field<"WEN0", 0, 1, ReadWrite, "Window 0 Mode Enable">,
-      Field<"WINTSEL0", 1, 2, ReadWrite, "Window 0 Interrupt Selection", [ Enum<"ABOVE", 0, "Interrupt on signal above window">, Enum<"INSIDE", 1, "Interrupt on signal inside window">, Enum<"BELOW", 2, "Interrupt on signal below window">, Enum<"OUTSIDE", 3, "Interrupt on signal outside window"> ]>,
+      Field<"WINTSEL0", 1, 2, ReadWrite, "Window 0 Interrupt Selection", [
+        Enum<"ABOVE", 0, "Interrupt on signal above window">,
+        Enum<"INSIDE", 1, "Interrupt on signal inside window">,
+        Enum<"BELOW", 2, "Interrupt on signal below window">,
+        Enum<"OUTSIDE", 3, "Interrupt on signal outside window">,
+      ]>,
     ], "Window Control">,
     RepeatingRegister<"SCALER", 2, 0xc, 8, [
       Field<"VALUE", 0, 6, ReadWrite, "Scaler Value">,
@@ -59,16 +68,50 @@ def ACPeripheral : PeripheralType<"AC", "Analog Comparators"> {
     RepeatingRegister<"COMPCTRL", 2, 0x10, 32, [
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"SINGLE", 2, 1, ReadWrite, "Single-Shot Mode">,
-      Field<"INTSEL", 3, 2, ReadWrite, "Interrupt Selection", [ Enum<"TOGGLE", 0, "Interrupt on comparator output toggle">, Enum<"RISING", 1, "Interrupt on comparator output rising">, Enum<"FALLING", 2, "Interrupt on comparator output falling">, Enum<"EOC", 3, "Interrupt on end of comparison (single-shot mode only)"> ]>,
+      Field<"INTSEL", 3, 2, ReadWrite, "Interrupt Selection", [
+        Enum<"TOGGLE", 0, "Interrupt on comparator output toggle">,
+        Enum<"RISING", 1, "Interrupt on comparator output rising">,
+        Enum<"FALLING", 2, "Interrupt on comparator output falling">,
+        Enum<"EOC", 3, "Interrupt on end of comparison (single-shot mode only)">,
+      ]>,
       Field<"RUNSTDBY", 6, 1, ReadWrite, "Run in Standby">,
-      Field<"MUXNEG", 8, 3, ReadWrite, "Negative Input Mux Selection", [ Enum<"PIN0", 0, "I/O pin 0">, Enum<"PIN1", 1, "I/O pin 1">, Enum<"PIN2", 2, "I/O pin 2">, Enum<"PIN3", 3, "I/O pin 3">, Enum<"GND", 4, "Ground">, Enum<"VSCALE", 5, "VDD scaler">, Enum<"BANDGAP", 6, "Internal bandgap voltage">, Enum<"DAC", 7, "DAC output"> ]>,
-      Field<"MUXPOS", 12, 3, ReadWrite, "Positive Input Mux Selection", [ Enum<"PIN0", 0, "I/O pin 0">, Enum<"PIN1", 1, "I/O pin 1">, Enum<"PIN2", 2, "I/O pin 2">, Enum<"PIN3", 3, "I/O pin 3">, Enum<"VSCALE", 4, "VDD Scaler"> ]>,
+      Field<"MUXNEG", 8, 3, ReadWrite, "Negative Input Mux Selection", [
+        Enum<"PIN0", 0, "I/O pin 0">,
+        Enum<"PIN1", 1, "I/O pin 1">,
+        Enum<"PIN2", 2, "I/O pin 2">,
+        Enum<"PIN3", 3, "I/O pin 3">,
+        Enum<"GND", 4, "Ground">,
+        Enum<"VSCALE", 5, "VDD scaler">,
+        Enum<"BANDGAP", 6, "Internal bandgap voltage">,
+        Enum<"DAC", 7, "DAC output">,
+      ]>,
+      Field<"MUXPOS", 12, 3, ReadWrite, "Positive Input Mux Selection", [
+        Enum<"PIN0", 0, "I/O pin 0">,
+        Enum<"PIN1", 1, "I/O pin 1">,
+        Enum<"PIN2", 2, "I/O pin 2">,
+        Enum<"PIN3", 3, "I/O pin 3">,
+        Enum<"VSCALE", 4, "VDD Scaler">,
+      ]>,
       Field<"SWAP", 15, 1, ReadWrite, "Swap Inputs and Invert">,
-      Field<"SPEED", 16, 2, ReadWrite, "Speed Selection", [ Enum<"HIGH", 3, "High speed"> ]>,
+      Field<"SPEED", 16, 2, ReadWrite, "Speed Selection", [
+        Enum<"HIGH", 3, "High speed">,
+      ]>,
       Field<"HYSTEN", 19, 1, ReadWrite, "Hysteresis Enable">,
-      Field<"HYST", 20, 2, ReadWrite, "Hysteresis Level", [ Enum<"HYST50", 0, "50mV">, Enum<"HYST100", 1, "100mV">, Enum<"HYST150", 2, "150mV"> ]>,
-      Field<"FLEN", 24, 3, ReadWrite, "Filter Length", [ Enum<"OFF", 0, "No filtering">, Enum<"MAJ3", 1, "3-bit majority function (2 of 3)">, Enum<"MAJ5", 2, "5-bit majority function (3 of 5)"> ]>,
-      Field<"OUT", 28, 2, ReadWrite, "Output", [ Enum<"OFF", 0, "The output of COMPn is not routed to the COMPn I/O port">, Enum<"ASYNC", 1, "The asynchronous output of COMPn is routed to the COMPn I/O port">, Enum<"SYNC", 2, "The synchronous output (including filtering) of COMPn is routed to the COMPn I/O port"> ]>,
+      Field<"HYST", 20, 2, ReadWrite, "Hysteresis Level", [
+        Enum<"HYST50", 0, "50mV">,
+        Enum<"HYST100", 1, "100mV">,
+        Enum<"HYST150", 2, "150mV">,
+      ]>,
+      Field<"FLEN", 24, 3, ReadWrite, "Filter Length", [
+        Enum<"OFF", 0, "No filtering">,
+        Enum<"MAJ3", 1, "3-bit majority function (2 of 3)">,
+        Enum<"MAJ5", 2, "5-bit majority function (3 of 5)">,
+      ]>,
+      Field<"OUT", 28, 2, ReadWrite, "Output", [
+        Enum<"OFF", 0, "The output of COMPn is not routed to the COMPn I/O port">,
+        Enum<"ASYNC", 1, "The asynchronous output of COMPn is routed to the COMPn I/O port">,
+        Enum<"SYNC", 2, "The synchronous output (including filtering) of COMPn is routed to the COMPn I/O port">,
+      ]>,
     ], "Comparator Control n">,
     Register<"SYNCBUSY", 0x20, 32, [
       Field<"SWRST", 0, 1, ReadOnly, "Software Reset Synchronization Busy">,

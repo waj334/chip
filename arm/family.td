@@ -28,12 +28,12 @@ class ARMArchitecture<
     int StackAlignment = 8,
     int MinHeapAlignment = 8,
     FPU Fpu = NoFPU> : Architecture<Name, ARM, Arch, Triple,
-      PointerSize, PointerAlignment, StackAlignment, MinHeapAlignment, Fpu>;
+        PointerSize, PointerAlignment, StackAlignment, MinHeapAlignment, Fpu>;
 
 class CortexMArchitecture<string Name, string Arch, string Triple, list<string> Tags, FPU Fpu = NoFPU>
-        : ARMArchitecture<Name, Arch, Triple, 4, 4, 8, 8, Fpu> {
-    let tags = !listconcat([ "arm", "cortexm" ], Tags);
-    let runtimePackages = [ "pkg.si-go.dev/chip/arm/cortexm" ];
+    : ARMArchitecture<Name, Arch, Triple, 4, 4, 8, 8, Fpu> {
+  let tags = !listconcat([ "arm", "cortexm" ], Tags);
+  let runtimePackages = [ "pkg.si-go.dev/chip/arm/cortexm" ];
 }
 
 def CortexM0 : CortexMArchitecture<"cortex-m0", "thumb", "armv6m-none-eabi", [ "cortexm0", "armv6m", "thumb" ]>;

@@ -19,8 +19,7 @@ def ROMCPeripheral : PeripheralType<"ROMC", "ROMC"> {
         Enum<"DIS_1", 1, "Disable all ROMC functions: data fixing, and opcode patching">,
       ]>,
     ], "ROMC Control Register">,
-    Register<"ROMPATCHENH", 0xf8, 32, [
-    ], "ROMC Enable Register High">,
+    Register<"ROMPATCHENH", 0xf8, 32, [], "ROMC Enable Register High">,
     Register<"ROMPATCHENL", 0xfc, 32, [
       Field<"ENABLE", 0, 16, ReadWrite, "Enable Address Comparator - This bit enables the corresponding address comparator to trigger an event", [
         Enum<"ENABLE_0", 0, "Address comparator disabled">,

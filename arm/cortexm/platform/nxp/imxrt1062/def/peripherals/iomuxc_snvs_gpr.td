@@ -6,12 +6,9 @@ include "base.td"
 def IOMUXC_SNVS_GPRPeripheral : PeripheralType<"IOMUXC_SNVS_GPR", "IOMUXC"> {
   let accessWidth = 32;
   let registers = [
-    Register<"GPR0", 0x0, 32, [
-    ], "GPR0 General Purpose Register">,
-    Register<"GPR1", 0x4, 32, [
-    ], "GPR1 General Purpose Register">,
-    Register<"GPR2", 0x8, 32, [
-    ], "GPR2 General Purpose Register">,
+    Register<"GPR0", 0x0, 32, [], "GPR0 General Purpose Register">,
+    Register<"GPR1", 0x4, 32, [], "GPR1 General Purpose Register">,
+    Register<"GPR2", 0x8, 32, [], "GPR2 General Purpose Register">,
     Register<"GPR3", 0xc, 32, [
       Field<"LPSR_MODE_ENABLE", 0, 1, ReadWrite, "Set to enable LPSR mode.">,
       Field<"DCDC_STATUS_CAPT_CLR", 1, 1, ReadWrite, "DCDC captured status clear">,

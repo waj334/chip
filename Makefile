@@ -1,4 +1,5 @@
 TABLEGEN_CSP ?= tablegen-csp
+TABLEGEN_FMT ?= tablegen-fmt
 
 generate-csp:
 	$(TABLEGEN_CSP) -in=$(CURDIR)/arm/cortexm/def/platform.td \
@@ -45,3 +46,13 @@ generate-csp:
 					-out=$(CURDIR)/riscv/platform/espressif/esp32c3 \
 					-I=$(CURDIR)
 
+# Formats every .td file in tablegen-fmt's style.
+fmt-td:
+	$(TABLEGEN_FMT) -w $(CURDIR)
+
+# Fails, listing them, if any .td file is not formatted.
+check-fmt-td:
+	@files=$$($(TABLEGEN_FMT) -l $(CURDIR)) || exit 1; \
+	if [ -n "$$files" ]; then echo "These files need tablegen-fmt:"; echo "$$files"; exit 1; fi
+
+.PHONY: generate-csp fmt-td check-fmt-td

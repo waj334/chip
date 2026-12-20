@@ -49,7 +49,7 @@ def ESP32S2Sim : Series<"ESP32S2Sim", ESP32S2Arch> {
   let variants = allVariants;
   let peripheralTypes = [];
   let runtimePackages = [
-      "pkg.si-go.dev/chip/xtensa/platform/qemu/esp32s2sim/def"
+    "pkg.si-go.dev/chip/xtensa/platform/qemu/esp32s2sim/def",
   ];
 }
 

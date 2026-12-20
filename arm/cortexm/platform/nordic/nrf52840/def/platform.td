@@ -145,22 +145,22 @@ defvar interrupts = [
 
 defvar tags = [ "nordic", "nrf52", "nrf52840" ];
 
-def GPIOInstances  : PeripheralGroup<[ P0, P1 ]>;
+def GPIOInstances : PeripheralGroup<[ P0, P1 ]>;
 def UARTEInstances : PeripheralGroup<[ UARTE0, UARTE1 ]>;
-def SPIMInstances  : PeripheralGroup<[ SPIM0, SPIM1, SPIM2, SPIM3 ]>;
-def SPISInstances  : PeripheralGroup<[ SPIS0, SPIS1, SPIS2 ]>;
-def SPIInstances   : PeripheralGroup<[ SPI0, SPI1, SPI2 ]>;
-def TWIMInstances  : PeripheralGroup<[ TWIM0, TWIM1 ]>;
-def TWISInstances  : PeripheralGroup<[ TWIS0, TWIS1 ]>;
-def TWIInstances   : PeripheralGroup<[ TWI0, TWI1 ]>;
+def SPIMInstances : PeripheralGroup<[ SPIM0, SPIM1, SPIM2, SPIM3 ]>;
+def SPISInstances : PeripheralGroup<[ SPIS0, SPIS1, SPIS2 ]>;
+def SPIInstances : PeripheralGroup<[ SPI0, SPI1, SPI2 ]>;
+def TWIMInstances : PeripheralGroup<[ TWIM0, TWIM1 ]>;
+def TWISInstances : PeripheralGroup<[ TWIS0, TWIS1 ]>;
+def TWIInstances : PeripheralGroup<[ TWI0, TWI1 ]>;
 def TIMERInstances : PeripheralGroup<[ TIMER0, TIMER1, TIMER2, TIMER3, TIMER4 ]>;
-def RTCInstances   : PeripheralGroup<[ RTC0, RTC1, RTC2 ]>;
-def PWMInstances   : PeripheralGroup<[ PWM0, PWM1, PWM2, PWM3 ]>;
-def EGUInstances   : PeripheralGroup<[ EGU0, EGU1, EGU2, EGU3, EGU4, EGU5 ]>;
-def SWIInstances   : PeripheralGroup<[ SWI0, SWI1, SWI2, SWI3, SWI4, SWI5 ]>;
+def RTCInstances : PeripheralGroup<[ RTC0, RTC1, RTC2 ]>;
+def PWMInstances : PeripheralGroup<[ PWM0, PWM1, PWM2, PWM3 ]>;
+def EGUInstances : PeripheralGroup<[ EGU0, EGU1, EGU2, EGU3, EGU4, EGU5 ]>;
+def SWIInstances : PeripheralGroup<[ SWI0, SWI1, SWI2, SWI3, SWI4, SWI5 ]>;
 
 def FLASH : FlashMemoryRange<"FLASH", 0x00000000, MB<1>, true, ReadOnly, "Internal 1 MB Flash">;
-def SRAM  : MemoryRange<"SRAM", 0x20000000, KB<256>, true, ReadWrite, "Internal 256 KB SRAM">;
+def SRAM : MemoryRange<"SRAM", 0x20000000, KB<256>, true, ReadWrite, "Internal 256 KB SRAM">;
 
 defvar memories = [ FLASH, SRAM ];
 
@@ -184,7 +184,7 @@ def NRF52840 : Series<"NRF52840", CortexM4> {
   let variants = [ NRF52840Variant ];
   let peripheralTypes = peripherals;
   let runtimePackages = [
-    "pkg.si-go.dev/chip/arm/cortexm/platform/nordic/nrf52840/def"
+    "pkg.si-go.dev/chip/arm/cortexm/platform/nordic/nrf52840/def",
   ];
 }
 

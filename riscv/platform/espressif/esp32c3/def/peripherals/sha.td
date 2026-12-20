@@ -42,10 +42,8 @@ def SHAPeripheral : PeripheralType<"SHA", "SHA (Secure Hash Algorithm) Accelerat
     Register<"DATE", 0x2c, 32, [
       Field<"DATE", 0, 30, ReadWrite, "Sha date information/ sha version information.">,
     ], "Date register.">,
-    RepeatingRegister<"H_MEM", 8, 0x40, 32, [
-    ], "Sha H memory which contains intermediate hash or finial hash.">,
-    RepeatingRegister<"M_MEM", 16, 0x80, 32, [
-    ], "Sha M memory which contains message.">,
+    RepeatingRegister<"H_MEM", 8, 0x40, 32, [], "Sha H memory which contains intermediate hash or finial hash.">,
+    RepeatingRegister<"M_MEM", 16, 0x80, 32, [], "Sha M memory which contains message.">,
   ];
 }
 

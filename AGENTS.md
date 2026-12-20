@@ -87,6 +87,13 @@ arguments when instantiating generic drivers (such as
 must implement its corresponding core HAL interface, asserted at compile time
 with `var _ corei2c.I2C = (*TWIM)(nil)`.
 
+## TableGen Definitions
+
+The `.td` register definitions are edited directly. After changing any, run
+`make fmt-td` (`tablegen-fmt` from sigo, `make tablegen-fmt` there) so they
+keep one formatting style, then `make generate-csp` to regenerate the Go
+sources. `make check-fmt-td` lists unformatted files.
+
 ## Committing
 
 Commit messages must not contain any trailers. Do not add `Co-Authored-By:`,

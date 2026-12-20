@@ -50,7 +50,7 @@ defvar peripherals = [
 ];
 
 def CortexMBase : ARMArchitecture<"", "", "", 4> {
-    let tags = [ "arm", "cortexm" ];
+  let tags = [ "arm", "cortexm" ];
 }
 
 def CortexM : Series<"CortexM", CortexMBase> {

@@ -47,13 +47,29 @@ def DSUPeripheral : PeripheralType<"DSU", "Device Service Unit"> {
       Field<"DEVSEL", 0, 8, ReadOnly, "Device Select">,
       Field<"REVISION", 8, 4, ReadOnly, "Revision Number">,
       Field<"DIE", 12, 4, ReadOnly, "Die Number">,
-      Field<"SERIES", 16, 6, ReadOnly, "Series", [ Enum<"V_0", 0, "Cortex-M0+ processor, basic feature set">, Enum<"V_1", 1, "Cortex-M0+ processor, USB"> ]>,
-      Field<"FAMILY", 23, 5, ReadOnly, "Family", [ Enum<"V_0", 0, "General purpose microcontroller">, Enum<"V_1", 1, "PicoPower"> ]>,
-      Field<"PROCESSOR", 28, 4, ReadOnly, "Processor", [ Enum<"CM0P", 1, "Cortex-M0+">, Enum<"CM23", 2, "Cortex-M23">, Enum<"CM3", 3, "Cortex-M3">, Enum<"CM4", 5, "Cortex-M4">, Enum<"CM4F", 6, "Cortex-M4 with FPU">, Enum<"CM33", 7, "Cortex-M33"> ]>,
+      Field<"SERIES", 16, 6, ReadOnly, "Series", [
+        Enum<"V_0", 0, "Cortex-M0+ processor, basic feature set">,
+        Enum<"V_1", 1, "Cortex-M0+ processor, USB">,
+      ]>,
+      Field<"FAMILY", 23, 5, ReadOnly, "Family", [
+        Enum<"V_0", 0, "General purpose microcontroller">,
+        Enum<"V_1", 1, "PicoPower">,
+      ]>,
+      Field<"PROCESSOR", 28, 4, ReadOnly, "Processor", [
+        Enum<"CM0P", 1, "Cortex-M0+">,
+        Enum<"CM23", 2, "Cortex-M23">,
+        Enum<"CM3", 3, "Cortex-M3">,
+        Enum<"CM4", 5, "Cortex-M4">,
+        Enum<"CM4F", 6, "Cortex-M4 with FPU">,
+        Enum<"CM33", 7, "Cortex-M33">,
+      ]>,
     ], "Device Identification">,
     Register<"CFG", 0x1c, 32, [
       Field<"LQOS", 0, 2, ReadWrite, "Latency Quality Of Service">,
-      Field<"DCCDMALEVEL", 2, 2, ReadWrite, "DMA Trigger Level", [ Enum<"EMPTY", 0, "Trigger rises when DCC is empty">, Enum<"FULL", 1, "Trigger rises when DCC is full"> ]>,
+      Field<"DCCDMALEVEL", 2, 2, ReadWrite, "DMA Trigger Level", [
+        Enum<"EMPTY", 0, "Trigger rises when DCC is empty">,
+        Enum<"FULL", 1, "Trigger rises when DCC is full">,
+      ]>,
       Field<"ETBRAMEN", 4, 1, ReadWrite, "Trace Control">,
     ], "Configuration">,
     RepeatingRegister<"DCFG", 2, 0xf0, 32, [

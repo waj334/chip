@@ -158,9 +158,9 @@ defvar tags = [ "stm32h7", "stm32h7x7" ];
 
 def Flash512K_1 : FlashMemoryRange<"FLASH1", 0x08000000, KB<512>, true, ReadWrite, "Flash memory bank 1">;
 def Flash512K_2 : FlashMemoryRange<"FLASH2", 0x08100000, KB<512>, true, ReadWrite, "Flash memory bank 2">;
-def Flash1M_1   : FlashMemoryRange<"FLASH1", 0x08000000, MB<1>, true, ReadWrite, "Flash memory bank 1">;
-def Flash1M_2   : FlashMemoryRange<"FLASH2", 0x08100000, MB<1>, true, ReadWrite, "Flash memory bank 2">;
-def Flash2M     : FlashMemoryRange<"FLASH", 0x08000000, MB<2>, true, ReadWrite, "Flash memory">;
+def Flash1M_1 : FlashMemoryRange<"FLASH1", 0x08000000, MB<1>, true, ReadWrite, "Flash memory bank 1">;
+def Flash1M_2 : FlashMemoryRange<"FLASH2", 0x08100000, MB<1>, true, ReadWrite, "Flash memory bank 2">;
+def Flash2M : FlashMemoryRange<"FLASH", 0x08000000, MB<2>, true, ReadWrite, "Flash memory">;
 
 def SRAM_AXI : MemoryRange<"SRAM_AXI", 0x24000000, KB<512>, true, ReadWrite, "SRAM mapped on AXI bus">;
 def SRAM1_3 : MemoryRange<"SRAM_D2", 0x10000000, KB<288>, true, ReadWrite, "[SRAM1 : SRAM3] C-Bus alias">;
@@ -191,37 +191,37 @@ class STM32H7x7Variant<string Name, string ChipName, list<MemoryRange> Memories,
     MemoryRange DefaultStackRegion,
     list<string> Tags = [],
     string Description = "">
-      : CortexMVariant<Name, Memories, interrupts, StackSize, !listconcat(tags, !listconcat([ "cm4", "amp" ], Tags)), Description,
-          DefaultTextRegion, DefaultRAMRegion, DefaultHeapRegion, DefaultStackRegion,
-          STM32H7x7CM4Flash<ChipName>, 1, SRAMSRAM4>;
+    : CortexMVariant<Name, Memories, interrupts, StackSize, !listconcat(tags, !listconcat([ "cm4", "amp" ], Tags)), Description,
+        DefaultTextRegion, DefaultRAMRegion, DefaultHeapRegion, DefaultStackRegion,
+        STM32H7x7CM4Flash<ChipName>, 1, SRAMSRAM4>;
 
 defvar GMemories = [
-    Flash512K_1,
-    Flash512K_2,
-    SRAM_AXI,
-    SRAM1_3,
-    SRAMSRAM1,
-    SRAMSRAM2,
-    SRAMSRAM3,
-    SRAMSRAM4,
-    SRAMITCM,
-    SRAMDTCM,
-    SRAMBackup,
+  Flash512K_1,
+  Flash512K_2,
+  SRAM_AXI,
+  SRAM1_3,
+  SRAMSRAM1,
+  SRAMSRAM2,
+  SRAMSRAM3,
+  SRAMSRAM4,
+  SRAMITCM,
+  SRAMDTCM,
+  SRAMBackup,
 ];
 
 defvar IMemories = [
-    Flash1M_1,
-    Flash1M_2,
-    Flash2M,
-    SRAM_AXI,
-    SRAM1_3,
-    SRAMSRAM1,
-    SRAMSRAM2,
-    SRAMSRAM3,
-    SRAMSRAM4,
-    SRAMITCM,
-    SRAMDTCM,
-    SRAMBackup,
+  Flash1M_1,
+  Flash1M_2,
+  Flash2M,
+  SRAM_AXI,
+  SRAM1_3,
+  SRAMSRAM1,
+  SRAMSRAM2,
+  SRAMSRAM3,
+  SRAMSRAM4,
+  SRAMITCM,
+  SRAMDTCM,
+  SRAMBackup,
 ];
 
 class GVariant<string ChipName, list<string> Tags = []>
@@ -232,28 +232,28 @@ class IVariant<string ChipName, list<string> Tags = []>
         Flash1M_2, SRAM1_3, SRAM1_3, SRAM1_3, Tags>;
 
 defvar allVariants = [
-    GVariant<"STM32H747AG">,
-    GVariant<"STM32H747IG">,
-    GVariant<"STM32H747BG">,
-    GVariant<"STM32H747XG">,
-    IVariant<"STM32H747ZI">,
-    IVariant<"STM32H747AI">,
-    IVariant<"STM32H747II">,
-    IVariant<"STM32H747BI">,
-    IVariant<"STM32H747XI">,
+  GVariant<"STM32H747AG">,
+  GVariant<"STM32H747IG">,
+  GVariant<"STM32H747BG">,
+  GVariant<"STM32H747XG">,
+  IVariant<"STM32H747ZI">,
+  IVariant<"STM32H747AI">,
+  IVariant<"STM32H747II">,
+  IVariant<"STM32H747BI">,
+  IVariant<"STM32H747XI">,
 
-    IVariant<"STM32H757ZI">,
-    IVariant<"STM32H757AI">,
-    IVariant<"STM32H757II">,
-    IVariant<"STM32H757BI">,
-    IVariant<"STM32H757XI">,
+  IVariant<"STM32H757ZI">,
+  IVariant<"STM32H757AI">,
+  IVariant<"STM32H757II">,
+  IVariant<"STM32H757BI">,
+  IVariant<"STM32H757XI">,
 ];
 
 def STM32H7x7 : Series<"STM32H7x7", CortexM4> {
   let variants = allVariants;
   let peripheralTypes = peripherals;
   let runtimePackages = [
-    "pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/cm4/def"
+    "pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x7/cm4/def",
   ];
 }
 

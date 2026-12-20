@@ -12,12 +12,12 @@ def RISCV : Family<"riscv">;
 // selects the same ISA for C and assembly. Sysroot names the matching
 // sysroot in SiGo's sysroot.mk.
 class RV32Architecture<string Name, string March, list<string> Extensions, list<string> Tags, string Sysroot>
-        : Architecture<Name, RISCV, "riscv32", "riscv32-unknown-elf", 4, 4, 16, 8> {
-    let tags = !listconcat([ "riscv", "rv32" ], Tags);
-    let features = Extensions;
-    let cflags = [ "-march=" # March, "-mabi=ilp32" ];
-    let sysroot = Sysroot;
-    let runtimePackages = [ "pkg.si-go.dev/chip/riscv/rv32" ];
+    : Architecture<Name, RISCV, "riscv32", "riscv32-unknown-elf", 4, 4, 16, 8> {
+  let tags = !listconcat([ "riscv", "rv32" ], Tags);
+  let features = Extensions;
+  let cflags = [ "-march=" # March, "-mabi=ilp32" ];
+  let sysroot = Sysroot;
+  let runtimePackages = [ "pkg.si-go.dev/chip/riscv/rv32" ];
 }
 
 // RV32IMC: integer, multiply/divide and compressed instructions, no atomics
@@ -33,7 +33,7 @@ def RV32IMAC : RV32Architecture<"generic-rv32", "rv32imac_zicsr_zifencei",
 def Hazard3 : RV32Architecture<"rp2350-hazard3", "rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb",
     [ "m", "a", "c", "zicsr", "zifencei", "zba", "zbb", "zbs", "zbkb", "zca", "zcb", "zcmp" ],
     [ "rv32imac", "atomics", "hazard3" ], "rv32imac-ilp32"> {
-    let cflags = [ "-mcpu=rp2350-hazard3", "-mabi=ilp32" ];
+  let cflags = [ "-mcpu=rp2350-hazard3", "-mabi=ilp32" ];
 }
 
 #endif // _RISCV_FAMILY_TD

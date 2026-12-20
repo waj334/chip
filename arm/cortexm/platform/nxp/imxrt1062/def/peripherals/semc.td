@@ -818,8 +818,7 @@ def SEMCPeripheral : PeripheralType<"SEMC", "SEMC"> {
       Field<"CEITV", 24, 4, ReadWrite, "CE# interval min time">,
       Field<"RDH", 28, 4, ReadWrite, "Read cycle hold time">,
     ], "SRAM control register 2">,
-    Register<"SRAMCR3", 0x7c, 32, [
-    ], "SRAM control register 3">,
+    Register<"SRAMCR3", 0x7c, 32, [], "SRAM control register 3">,
     Register<"DBICR0", 0x80, 32, [
       Field<"PS", 0, 1, ReadWrite, "Port Size", [
         Enum<"PS_0", 0, "8bit">,
@@ -914,32 +913,22 @@ def SEMCPeripheral : PeripheralType<"SEMC", "SEMC"> {
         Enum<"NARDY_1", 1, "NAND device is ready">,
       ]>,
     ], "Status register 0">,
-    Register<"STS1", 0xc4, 32, [
-    ], "Status register 1">,
+    Register<"STS1", 0xc4, 32, [], "Status register 1">,
     Register<"STS2", 0xc8, 32, [
       Field<"NDWRPEND", 3, 1, Read, "This field indicating whether there is pending AXI command (write) to NAND device.", [
         Enum<"NDWRPEND_0", 0, "No pending">,
         Enum<"NDWRPEND_1", 1, "Pending">,
       ]>,
     ], "Status register 2">,
-    Register<"STS3", 0xcc, 32, [
-    ], "Status register 3">,
-    Register<"STS4", 0xd0, 32, [
-    ], "Status register 4">,
-    Register<"STS5", 0xd4, 32, [
-    ], "Status register 5">,
-    Register<"STS6", 0xd8, 32, [
-    ], "Status register 6">,
-    Register<"STS7", 0xdc, 32, [
-    ], "Status register 7">,
-    Register<"STS8", 0xe0, 32, [
-    ], "Status register 8">,
-    Register<"STS9", 0xe4, 32, [
-    ], "Status register 9">,
-    Register<"STS10", 0xe8, 32, [
-    ], "Status register 10">,
-    Register<"STS11", 0xec, 32, [
-    ], "Status register 11">,
+    Register<"STS3", 0xcc, 32, [], "Status register 3">,
+    Register<"STS4", 0xd0, 32, [], "Status register 4">,
+    Register<"STS5", 0xd4, 32, [], "Status register 5">,
+    Register<"STS6", 0xd8, 32, [], "Status register 6">,
+    Register<"STS7", 0xdc, 32, [], "Status register 7">,
+    Register<"STS8", 0xe0, 32, [], "Status register 8">,
+    Register<"STS9", 0xe4, 32, [], "Status register 9">,
+    Register<"STS10", 0xe8, 32, [], "Status register 10">,
+    Register<"STS11", 0xec, 32, [], "Status register 11">,
     Register<"STS12", 0xf0, 32, [
       Field<"NDADDR", 0, 32, Read, "This field indicating the last write address (AXI command) to NAND device (without base address in SEMC_BR4).">,
     ], "Status register 12">,
@@ -949,10 +938,8 @@ def SEMCPeripheral : PeripheralType<"SEMC", "SEMC"> {
       Field<"SLVSEL", 2, 6, Read, "Sample clock slave delay line delay cell number selection .">,
       Field<"REFSEL", 8, 6, Read, "Sample clock reference delay line delay cell number selection.">,
     ], "Status register 13">,
-    Register<"STS14", 0xf8, 32, [
-    ], "Status register 14">,
-    Register<"STS15", 0xfc, 32, [
-    ], "Status register 15">,
+    Register<"STS14", 0xf8, 32, [], "Status register 14">,
+    Register<"STS15", 0xfc, 32, [], "Status register 15">,
   ];
 }
 

@@ -64,6 +64,6 @@ class TIM13_14Instance<string Name, int Base> : PeripheralInstance<Name, Base, T
 def TIM13 : TIM13_14Instance<"TIM13", 0x40001c00>;
 def TIM14 : TIM13_14Instance<"TIM14", 0x40002000>;
 
-def TIM13_14Group : PeripheralGroup<[TIM13, TIM14]>;
+def TIM13_14Group : PeripheralGroup<[ TIM13, TIM14 ]>;
 
 #endif // _PERIPHERALS_TIM13_14_TD

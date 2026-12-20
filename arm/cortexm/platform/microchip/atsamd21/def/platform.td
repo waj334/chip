@@ -461,7 +461,7 @@ def ATSAMD21 : Series<"ATSAMD21", CortexM0Plus> {
   ];
   let peripheralTypes = peripherals;
   let runtimePackages = [
-    "pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamd21/def"
+    "pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamd21/def",
   ];
 }
 

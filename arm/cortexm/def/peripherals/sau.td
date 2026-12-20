@@ -34,8 +34,7 @@ def SAUPeripheral : PeripheralType<"SAU", "Security Attribution Unit"> {
       Field<"SFARVALID", 6, 1, ReadWriteOneToClear, "This bit is set when the SFAR register contains a valid value">,
       Field<"LSERR", 7, 1, ReadWriteOneToClear, "Sticky flag indicating that an error occurred during lazy state activation or deactivation">,
     ], "Provides information about any security related faults">,
-    Register<"SFAR", 0x18, 32, [
-    ], "Shows the address of the memory location that caused a security violation">,
+    Register<"SFAR", 0x18, 32, [], "Shows the address of the memory location that caused a security violation">,
   ];
 }
 

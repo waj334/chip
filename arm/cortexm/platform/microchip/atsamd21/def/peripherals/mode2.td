@@ -8,10 +8,26 @@ def MODE2Peripheral : PeripheralType<"MODE2", "Real-Time Counter - Clock/Calenda
     Register<"CTRL", 0x0, 16, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
-      Field<"MODE", 2, 2, ReadWrite, "Operating Mode", [ Enum<"COUNT32", 0, "Mode 0: 32-bit Counter">, Enum<"COUNT16", 1, "Mode 1: 16-bit Counter">, Enum<"CLOCK", 2, "Mode 2: Clock/Calendar"> ]>,
+      Field<"MODE", 2, 2, ReadWrite, "Operating Mode", [
+        Enum<"COUNT32", 0, "Mode 0: 32-bit Counter">,
+        Enum<"COUNT16", 1, "Mode 1: 16-bit Counter">,
+        Enum<"CLOCK", 2, "Mode 2: Clock/Calendar">,
+      ]>,
       Field<"CLKREP", 6, 1, ReadWrite, "Clock Representation">,
       Field<"MATCHCLR", 7, 1, ReadWrite, "Clear on Match">,
-      Field<"PRESCALER", 8, 4, ReadWrite, "Prescaler", [ Enum<"DIV1", 0, "CLK_RTC_CNT = GCLK_RTC/1">, Enum<"DIV2", 1, "CLK_RTC_CNT = GCLK_RTC/2">, Enum<"DIV4", 2, "CLK_RTC_CNT = GCLK_RTC/4">, Enum<"DIV8", 3, "CLK_RTC_CNT = GCLK_RTC/8">, Enum<"DIV16", 4, "CLK_RTC_CNT = GCLK_RTC/16">, Enum<"DIV32", 5, "CLK_RTC_CNT = GCLK_RTC/32">, Enum<"DIV64", 6, "CLK_RTC_CNT = GCLK_RTC/64">, Enum<"DIV128", 7, "CLK_RTC_CNT = GCLK_RTC/128">, Enum<"DIV256", 8, "CLK_RTC_CNT = GCLK_RTC/256">, Enum<"DIV512", 9, "CLK_RTC_CNT = GCLK_RTC/512">, Enum<"DIV1024", 10, "CLK_RTC_CNT = GCLK_RTC/1024"> ]>,
+      Field<"PRESCALER", 8, 4, ReadWrite, "Prescaler", [
+        Enum<"DIV1", 0, "CLK_RTC_CNT = GCLK_RTC/1">,
+        Enum<"DIV2", 1, "CLK_RTC_CNT = GCLK_RTC/2">,
+        Enum<"DIV4", 2, "CLK_RTC_CNT = GCLK_RTC/4">,
+        Enum<"DIV8", 3, "CLK_RTC_CNT = GCLK_RTC/8">,
+        Enum<"DIV16", 4, "CLK_RTC_CNT = GCLK_RTC/16">,
+        Enum<"DIV32", 5, "CLK_RTC_CNT = GCLK_RTC/32">,
+        Enum<"DIV64", 6, "CLK_RTC_CNT = GCLK_RTC/64">,
+        Enum<"DIV128", 7, "CLK_RTC_CNT = GCLK_RTC/128">,
+        Enum<"DIV256", 8, "CLK_RTC_CNT = GCLK_RTC/256">,
+        Enum<"DIV512", 9, "CLK_RTC_CNT = GCLK_RTC/512">,
+        Enum<"DIV1024", 10, "CLK_RTC_CNT = GCLK_RTC/1024">,
+      ]>,
     ], "MODE2 Control">,
     Register<"READREQ", 0x2, 16, [
       Field<"ADDR", 0, 6, ReadWrite, "Address">,
@@ -58,7 +74,10 @@ def MODE2Peripheral : PeripheralType<"MODE2", "Real-Time Counter - Clock/Calenda
     Register<"CLOCK", 0x10, 32, [
       Field<"SECOND", 0, 6, ReadWrite, "Second">,
       Field<"MINUTE", 6, 6, ReadWrite, "Minute">,
-      Field<"HOUR", 12, 5, ReadWrite, "Hour", [ Enum<"AM", 0, "AM when CLKREP in 12-hour">, Enum<"PM", 16, "PM when CLKREP in 12-hour"> ]>,
+      Field<"HOUR", 12, 5, ReadWrite, "Hour", [
+        Enum<"AM", 0, "AM when CLKREP in 12-hour">,
+        Enum<"PM", 16, "PM when CLKREP in 12-hour">,
+      ]>,
       Field<"DAY", 17, 5, ReadWrite, "Day">,
       Field<"MONTH", 22, 4, ReadWrite, "Month">,
       Field<"YEAR", 26, 6, ReadWrite, "Year">,
@@ -66,13 +85,24 @@ def MODE2Peripheral : PeripheralType<"MODE2", "Real-Time Counter - Clock/Calenda
     Register<"ALARM", 0x18, 32, [
       Field<"SECOND", 0, 6, ReadWrite, "Second">,
       Field<"MINUTE", 6, 6, ReadWrite, "Minute">,
-      Field<"HOUR", 12, 5, ReadWrite, "Hour", [ Enum<"AM", 0, "Morning hour">, Enum<"PM", 16, "Afternoon hour"> ]>,
+      Field<"HOUR", 12, 5, ReadWrite, "Hour", [
+        Enum<"AM", 0, "Morning hour">,
+        Enum<"PM", 16, "Afternoon hour">,
+      ]>,
       Field<"DAY", 17, 5, ReadWrite, "Day">,
       Field<"MONTH", 22, 4, ReadWrite, "Month">,
       Field<"YEAR", 26, 6, ReadWrite, "Year">,
     ], "MODE2_ALARM Alarm n Value">,
     Register<"MASK", 0x1c, 8, [
-      Field<"SEL", 0, 3, ReadWrite, "Alarm Mask Selection", [ Enum<"OFF", 0, "Alarm Disabled">, Enum<"SS", 1, "Match seconds only">, Enum<"MMSS", 2, "Match seconds and minutes only">, Enum<"HHMMSS", 3, "Match seconds, minutes, and hours only">, Enum<"DDHHMMSS", 4, "Match seconds, minutes, hours, and days only">, Enum<"MMDDHHMMSS", 5, "Match seconds, minutes, hours, days, and months only">, Enum<"YYMMDDHHMMSS", 6, "Match seconds, minutes, hours, days, months, and years"> ]>,
+      Field<"SEL", 0, 3, ReadWrite, "Alarm Mask Selection", [
+        Enum<"OFF", 0, "Alarm Disabled">,
+        Enum<"SS", 1, "Match seconds only">,
+        Enum<"MMSS", 2, "Match seconds and minutes only">,
+        Enum<"HHMMSS", 3, "Match seconds, minutes, and hours only">,
+        Enum<"DDHHMMSS", 4, "Match seconds, minutes, hours, and days only">,
+        Enum<"MMDDHHMMSS", 5, "Match seconds, minutes, hours, days, and months only">,
+        Enum<"YYMMDDHHMMSS", 6, "Match seconds, minutes, hours, days, months, and years">,
+      ]>,
     ], "MODE2_ALARM Alarm n Mask">,
   ];
 }

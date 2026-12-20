@@ -8,8 +8,24 @@ def MODE1Peripheral : PeripheralType<"MODE1", "Real-Time Counter - 16-bit Counte
     Register<"CTRL", 0x0, 16, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
-      Field<"MODE", 2, 2, ReadWrite, "Operating Mode", [ Enum<"COUNT32", 0, "Mode 0: 32-bit Counter">, Enum<"COUNT16", 1, "Mode 1: 16-bit Counter">, Enum<"CLOCK", 2, "Mode 2: Clock/Calendar"> ]>,
-      Field<"PRESCALER", 8, 4, ReadWrite, "Prescaler", [ Enum<"DIV1", 0, "CLK_RTC_CNT = GCLK_RTC/1">, Enum<"DIV2", 1, "CLK_RTC_CNT = GCLK_RTC/2">, Enum<"DIV4", 2, "CLK_RTC_CNT = GCLK_RTC/4">, Enum<"DIV8", 3, "CLK_RTC_CNT = GCLK_RTC/8">, Enum<"DIV16", 4, "CLK_RTC_CNT = GCLK_RTC/16">, Enum<"DIV32", 5, "CLK_RTC_CNT = GCLK_RTC/32">, Enum<"DIV64", 6, "CLK_RTC_CNT = GCLK_RTC/64">, Enum<"DIV128", 7, "CLK_RTC_CNT = GCLK_RTC/128">, Enum<"DIV256", 8, "CLK_RTC_CNT = GCLK_RTC/256">, Enum<"DIV512", 9, "CLK_RTC_CNT = GCLK_RTC/512">, Enum<"DIV1024", 10, "CLK_RTC_CNT = GCLK_RTC/1024"> ]>,
+      Field<"MODE", 2, 2, ReadWrite, "Operating Mode", [
+        Enum<"COUNT32", 0, "Mode 0: 32-bit Counter">,
+        Enum<"COUNT16", 1, "Mode 1: 16-bit Counter">,
+        Enum<"CLOCK", 2, "Mode 2: Clock/Calendar">,
+      ]>,
+      Field<"PRESCALER", 8, 4, ReadWrite, "Prescaler", [
+        Enum<"DIV1", 0, "CLK_RTC_CNT = GCLK_RTC/1">,
+        Enum<"DIV2", 1, "CLK_RTC_CNT = GCLK_RTC/2">,
+        Enum<"DIV4", 2, "CLK_RTC_CNT = GCLK_RTC/4">,
+        Enum<"DIV8", 3, "CLK_RTC_CNT = GCLK_RTC/8">,
+        Enum<"DIV16", 4, "CLK_RTC_CNT = GCLK_RTC/16">,
+        Enum<"DIV32", 5, "CLK_RTC_CNT = GCLK_RTC/32">,
+        Enum<"DIV64", 6, "CLK_RTC_CNT = GCLK_RTC/64">,
+        Enum<"DIV128", 7, "CLK_RTC_CNT = GCLK_RTC/128">,
+        Enum<"DIV256", 8, "CLK_RTC_CNT = GCLK_RTC/256">,
+        Enum<"DIV512", 9, "CLK_RTC_CNT = GCLK_RTC/512">,
+        Enum<"DIV1024", 10, "CLK_RTC_CNT = GCLK_RTC/1024">,
+      ]>,
     ], "MODE1 Control">,
     Register<"READREQ", 0x2, 16, [
       Field<"ADDR", 0, 6, ReadWrite, "Address">,

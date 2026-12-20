@@ -74,7 +74,10 @@ def USBPeripheral : PeripheralType<"USB", "Universal Serial Bus (Device Mode)"> 
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"RUNSTDBY", 2, 1, ReadWrite, "Run in Standby Mode">,
-      Field<"MODE", 7, 1, ReadWrite, "Operating Mode", [ Enum<"DEVICE", 0, "USB Device mode">, Enum<"HOST", 1, "USB Host mode"> ]>,
+      Field<"MODE", 7, 1, ReadWrite, "Operating Mode", [
+        Enum<"DEVICE", 0, "USB Device mode">,
+        Enum<"HOST", 1, "USB Host mode">,
+      ]>,
     ], "Control A">,
     Register<"SYNCBUSY", 0x2, 8, [
       Field<"SWRST", 0, 1, ReadOnly, "Software Reset Synchronization Busy">,
@@ -87,7 +90,10 @@ def USBPeripheral : PeripheralType<"USB", "Universal Serial Bus (Device Mode)"> 
     Register<"CTRLB", 0x8, 16, [
       Field<"DETACH", 0, 1, ReadWrite, "Detach">,
       Field<"UPRSM", 1, 1, ReadWrite, "Upstream Resume">,
-      Field<"SPDCONF", 2, 2, ReadWrite, "Speed Configuration", [ Enum<"FS", 0, "Full-speed">, Enum<"LS", 1, "Low-speed"> ]>,
+      Field<"SPDCONF", 2, 2, ReadWrite, "Speed Configuration", [
+        Enum<"FS", 0, "Full-speed">,
+        Enum<"LS", 1, "Low-speed">,
+      ]>,
       Field<"NREPLY", 4, 1, ReadWrite, "No Reply">,
       Field<"TSTJ", 5, 1, ReadWrite, "Test mode J">,
       Field<"TSTK", 6, 1, ReadWrite, "Test mode K">,

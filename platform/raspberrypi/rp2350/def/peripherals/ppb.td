@@ -146,12 +146,9 @@ def PPBPeripheral : PeripheralType<"PPB", "TEAL registers accessible through the
       Field<"DES_2", 0, 4, Read, "See CoreSight Architecture Specification">,
       Field<"SIZE", 4, 4, Read, "See CoreSight Architecture Specification">,
     ], "Provides CoreSight discovery information for the ITM">,
-    Register<"ITM_PIDR5", 0xfd4, 32, [
-    ], "Provides CoreSight discovery information for the ITM">,
-    Register<"ITM_PIDR6", 0xfd8, 32, [
-    ], "Provides CoreSight discovery information for the ITM">,
-    Register<"ITM_PIDR7", 0xfdc, 32, [
-    ], "Provides CoreSight discovery information for the ITM">,
+    Register<"ITM_PIDR5", 0xfd4, 32, [], "Provides CoreSight discovery information for the ITM">,
+    Register<"ITM_PIDR6", 0xfd8, 32, [], "Provides CoreSight discovery information for the ITM">,
+    Register<"ITM_PIDR7", 0xfdc, 32, [], "Provides CoreSight discovery information for the ITM">,
     Register<"ITM_PIDR0", 0xfe0, 32, [
       Field<"PART_0", 0, 8, Read, "See CoreSight Architecture Specification">,
     ], "Provides CoreSight discovery information for the ITM">,
@@ -269,12 +266,9 @@ def PPBPeripheral : PeripheralType<"PPB", "TEAL registers accessible through the
       Field<"DES_2", 0, 4, Read, "See CoreSight Architecture Specification">,
       Field<"SIZE", 4, 4, Read, "See CoreSight Architecture Specification">,
     ], "Provides CoreSight discovery information for the DWT">,
-    Register<"DWT_PIDR5", 0x1fd4, 32, [
-    ], "Provides CoreSight discovery information for the DWT">,
-    Register<"DWT_PIDR6", 0x1fd8, 32, [
-    ], "Provides CoreSight discovery information for the DWT">,
-    Register<"DWT_PIDR7", 0x1fdc, 32, [
-    ], "Provides CoreSight discovery information for the DWT">,
+    Register<"DWT_PIDR5", 0x1fd4, 32, [], "Provides CoreSight discovery information for the DWT">,
+    Register<"DWT_PIDR6", 0x1fd8, 32, [], "Provides CoreSight discovery information for the DWT">,
+    Register<"DWT_PIDR7", 0x1fdc, 32, [], "Provides CoreSight discovery information for the DWT">,
     Register<"DWT_PIDR0", 0x1fe0, 32, [
       Field<"PART_0", 0, 8, Read, "See CoreSight Architecture Specification">,
     ], "Provides CoreSight discovery information for the DWT">,
@@ -355,12 +349,9 @@ def PPBPeripheral : PeripheralType<"PPB", "TEAL registers accessible through the
       Field<"DES_2", 0, 4, Read, "See CoreSight Architecture Specification">,
       Field<"SIZE", 4, 4, Read, "See CoreSight Architecture Specification">,
     ], "Provides CoreSight discovery information for the FP">,
-    Register<"FP_PIDR5", 0x2fd4, 32, [
-    ], "Provides CoreSight discovery information for the FP">,
-    Register<"FP_PIDR6", 0x2fd8, 32, [
-    ], "Provides CoreSight discovery information for the FP">,
-    Register<"FP_PIDR7", 0x2fdc, 32, [
-    ], "Provides CoreSight discovery information for the FP">,
+    Register<"FP_PIDR5", 0x2fd4, 32, [], "Provides CoreSight discovery information for the FP">,
+    Register<"FP_PIDR6", 0x2fd8, 32, [], "Provides CoreSight discovery information for the FP">,
+    Register<"FP_PIDR7", 0x2fdc, 32, [], "Provides CoreSight discovery information for the FP">,
     Register<"FP_PIDR0", 0x2fe0, 32, [
       Field<"PART_0", 0, 8, Read, "See CoreSight Architecture Specification">,
     ], "Provides CoreSight discovery information for the FP">,
@@ -701,8 +692,7 @@ def PPBPeripheral : PeripheralType<"PPB", "TEAL registers accessible through the
       Field<"TCM", 16, 4, Read, "Indicates support for tightly coupled memories (TCMs)">,
       Field<"AUXREG", 20, 4, Read, "Indicates support for Auxiliary Control Registers">,
     ], "Provides information about the implemented memory model and memory management support">,
-    Register<"ID_MMFR1", 0xed54, 32, [
-    ], "Provides information about the implemented memory model and memory management support">,
+    Register<"ID_MMFR1", 0xed54, 32, [], "Provides information about the implemented memory model and memory management support">,
     Register<"ID_MMFR2", 0xed58, 32, [
       Field<"WFISTALL", 24, 4, Read, "Indicates the support for Wait For Interrupt (WFI) stalling">,
     ], "Provides information about the implemented memory model and memory management support">,
@@ -751,8 +741,7 @@ def PPBPeripheral : PeripheralType<"PPB", "TEAL registers accessible through the
       Field<"SYNCPRIM_FRAC", 20, 4, Read, "Used in conjunction with ID_ISAR3.SynchPrim to indicate the implemented Synchronization Primitive instructions">,
       Field<"PSR_M", 24, 4, Read, "Indicates the implemented M profile instructions to modify the PSRs">,
     ], "Provides information about the instruction set implemented by the PE">,
-    Register<"ID_ISAR5", 0xed74, 32, [
-    ], "Provides information about the instruction set implemented by the PE">,
+    Register<"ID_ISAR5", 0xed74, 32, [], "Provides information about the instruction set implemented by the PE">,
     Register<"CTR", 0xed7c, 32, [
       Field<"IMINLINE", 0, 4, Read, "Log2 of the number of words in the smallest cache line of all the instruction caches that are controlled by the PE">,
       Field<"RES1_1", 14, 2, Read, "Reserved, RES1">,
@@ -992,12 +981,9 @@ def PPBPeripheral : PeripheralType<"PPB", "TEAL registers accessible through the
       Field<"DES_2", 0, 4, Read, "See CoreSight Architecture Specification">,
       Field<"SIZE", 4, 4, Read, "See CoreSight Architecture Specification">,
     ], "Provides CoreSight discovery information for the SCS">,
-    Register<"DPIDR5", 0xefd4, 32, [
-    ], "Provides CoreSight discovery information for the SCS">,
-    Register<"DPIDR6", 0xefd8, 32, [
-    ], "Provides CoreSight discovery information for the SCS">,
-    Register<"DPIDR7", 0xefdc, 32, [
-    ], "Provides CoreSight discovery information for the SCS">,
+    Register<"DPIDR5", 0xefd4, 32, [], "Provides CoreSight discovery information for the SCS">,
+    Register<"DPIDR6", 0xefd8, 32, [], "Provides CoreSight discovery information for the SCS">,
+    Register<"DPIDR7", 0xefdc, 32, [], "Provides CoreSight discovery information for the SCS">,
     Register<"DPIDR0", 0xefe0, 32, [
       Field<"PART_0", 0, 8, Read, "See CoreSight Architecture Specification">,
     ], "Provides CoreSight discovery information for the SCS">,
@@ -1163,10 +1149,8 @@ def PPBPeripheral : PeripheralType<"PPB", "TEAL registers accessible through the
       Field<"NUMCNTR", 28, 3, Read, "reads as `ImpDef">,
       Field<"REDFUNCNTR", 31, 1, Read, "reads as `ImpDef">,
     ], "TRCIDR5">,
-    Register<"TRCIDR6", 0x411f8, 32, [
-    ], "TRCIDR6">,
-    Register<"TRCIDR7", 0x411fc, 32, [
-    ], "TRCIDR7">,
+    Register<"TRCIDR6", 0x411f8, 32, [], "TRCIDR6">,
+    Register<"TRCIDR7", 0x411fc, 32, [], "TRCIDR7">,
     Register<"TRCRSCTLR2", 0x41208, 32, [
       Field<"SELECT", 0, 8, ReadWrite, "Selects one or more resources from the wanted group. One bit is provided per resource from the group">,
       Field<"GROUP", 16, 3, ReadWrite, "Selects a group of resource">,
@@ -1232,8 +1216,7 @@ def PPBPeripheral : PeripheralType<"PPB", "TEAL registers accessible through the
       Field<"PRESENT", 20, 1, Read, "reads as 0b1">,
       Field<"ARCHITECT", 21, 11, Read, "reads as 0b01000111011">,
     ], "TRCDEVARCH">,
-    Register<"TRCDEVID", 0x41fc8, 32, [
-    ], "TRCDEVID">,
+    Register<"TRCDEVID", 0x41fc8, 32, [], "TRCDEVID">,
     Register<"TRCDEVTYPE", 0x41fcc, 32, [
       Field<"MAJOR", 0, 4, Read, "reads as 0b0011">,
       Field<"SUB", 4, 4, Read, "reads as 0b0001">,
@@ -1242,12 +1225,9 @@ def PPBPeripheral : PeripheralType<"PPB", "TEAL registers accessible through the
       Field<"DES_2", 0, 4, Read, "reads as `ImpDef">,
       Field<"SIZE", 4, 4, Read, "reads as `ImpDef">,
     ], "TRCPIDR4">,
-    Register<"TRCPIDR5", 0x41fd4, 32, [
-    ], "TRCPIDR5">,
-    Register<"TRCPIDR6", 0x41fd8, 32, [
-    ], "TRCPIDR6">,
-    Register<"TRCPIDR7", 0x41fdc, 32, [
-    ], "TRCPIDR7">,
+    Register<"TRCPIDR5", 0x41fd4, 32, [], "TRCPIDR5">,
+    Register<"TRCPIDR6", 0x41fd8, 32, [], "TRCPIDR6">,
+    Register<"TRCPIDR7", 0x41fdc, 32, [], "TRCPIDR7">,
     Register<"TRCPIDR0", 0x41fe0, 32, [
       Field<"PART_0", 0, 8, Read, "reads as `ImpDef">,
     ], "TRCPIDR0">,
@@ -1355,8 +1335,7 @@ def PPBPeripheral : PeripheralType<"PPB", "TEAL registers accessible through the
       Field<"CTIGATEEN2", 2, 1, ReadWrite, "Enable ctichout2. Set to 0 to disable channel propagation.">,
       Field<"CTIGATEEN3", 3, 1, ReadWrite, "Enable ctichout3. Set to 0 to disable channel propagation.">,
     ], "Enable CTI Channel Gate register">,
-    Register<"ASICCTL", 0x42144, 32, [
-    ], "External Multiplexer Control register">,
+    Register<"ASICCTL", 0x42144, 32, [], "External Multiplexer Control register">,
     Register<"ITCHOUT", 0x42ee4, 32, [
       Field<"CTCHOUT", 0, 4, ReadWrite, "Sets the value of the ctichout outputs">,
     ], "Integration Test Channel Output register">,
@@ -1388,12 +1367,9 @@ def PPBPeripheral : PeripheralType<"PPB", "TEAL registers accessible through the
       Field<"DES_2", 0, 4, Read, "Together, PIDR1.DES_0, PIDR2.DES_1, and PIDR4.DES_2 identify the designer of the component.">,
       Field<"SIZE", 4, 4, Read, "Always 0b0000. Indicates that the device only occupies 4KB of memory">,
     ], "CoreSight Peripheral ID4">,
-    Register<"PIDR5", 0x42fd4, 32, [
-    ], "CoreSight Peripheral ID5">,
-    Register<"PIDR6", 0x42fd8, 32, [
-    ], "CoreSight Peripheral ID6">,
-    Register<"PIDR7", 0x42fdc, 32, [
-    ], "CoreSight Peripheral ID7">,
+    Register<"PIDR5", 0x42fd4, 32, [], "CoreSight Peripheral ID5">,
+    Register<"PIDR6", 0x42fd8, 32, [], "CoreSight Peripheral ID6">,
+    Register<"PIDR7", 0x42fdc, 32, [], "CoreSight Peripheral ID7">,
     Register<"PIDR0", 0x42fe0, 32, [
       Field<"PART_0", 0, 8, Read, "Bits[7:0] of the 12-bit part number of the component. The designer of the component assigns this part number.">,
     ], "CoreSight Peripheral ID0">,

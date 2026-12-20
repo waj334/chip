@@ -15,10 +15,21 @@ def MCLKPeripheral : PeripheralType<"MCLK", "Main Clock"> {
       Field<"CKRDY", 0, 1, ReadWriteOneToClear, "Clock Ready">,
     ], "Interrupt Flag Status and Clear">,
     Register<"HSDIV", 0x4, 8, [
-      Field<"DIV", 0, 8, ReadOnly, "CPU Clock Division Factor", [ Enum<"DIV1", 1, "Divide by 1"> ]>,
+      Field<"DIV", 0, 8, ReadOnly, "CPU Clock Division Factor", [
+        Enum<"DIV1", 1, "Divide by 1">,
+      ]>,
     ], "HS Clock Division">,
     Register<"CPUDIV", 0x5, 8, [
-      Field<"DIV", 0, 8, ReadWrite, "Low-Power Clock Division Factor", [ Enum<"DIV1", 1, "Divide by 1">, Enum<"DIV2", 2, "Divide by 2">, Enum<"DIV4", 4, "Divide by 4">, Enum<"DIV8", 8, "Divide by 8">, Enum<"DIV16", 16, "Divide by 16">, Enum<"DIV32", 32, "Divide by 32">, Enum<"DIV64", 64, "Divide by 64">, Enum<"DIV128", 128, "Divide by 128"> ]>,
+      Field<"DIV", 0, 8, ReadWrite, "Low-Power Clock Division Factor", [
+        Enum<"DIV1", 1, "Divide by 1">,
+        Enum<"DIV2", 2, "Divide by 2">,
+        Enum<"DIV4", 4, "Divide by 4">,
+        Enum<"DIV8", 8, "Divide by 8">,
+        Enum<"DIV16", 16, "Divide by 16">,
+        Enum<"DIV32", 32, "Divide by 32">,
+        Enum<"DIV64", 64, "Divide by 64">,
+        Enum<"DIV128", 128, "Divide by 128">,
+      ]>,
     ], "CPU Clock Division">,
     Register<"AHBMASK", 0x10, 32, [
       Field<"HPB0", 0, 1, ReadWrite, "HPB0 AHB Clock Mask">,

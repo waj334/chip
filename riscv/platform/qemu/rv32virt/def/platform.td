@@ -29,15 +29,15 @@ def RV32VirtFlash : FlashConfig {
 }
 
 defvar allVariants = [
-    Variant<"RV32Virt", memories, interrupts, KB<64>, tags,
-        "QEMU virt (RV32IMAC)", DRAM, DRAM, DRAM, DRAM, RV32VirtFlash>,
+  Variant<"RV32Virt", memories, interrupts, KB<64>, tags,
+      "QEMU virt (RV32IMAC)", DRAM, DRAM, DRAM, DRAM, RV32VirtFlash>,
 ];
 
 def RV32Virt : Series<"RV32Virt", RV32IMAC> {
   let variants = allVariants;
   let peripheralTypes = [];
   let runtimePackages = [
-      "pkg.si-go.dev/chip/riscv/platform/qemu/rv32virt/def"
+    "pkg.si-go.dev/chip/riscv/platform/qemu/rv32virt/def",
   ];
 }
 

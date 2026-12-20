@@ -6,18 +6,12 @@ include "base.td"
 def DSPeripheral : PeripheralType<"DS", "Digital Signature"> {
   let accessWidth = 32;
   let registers = [
-    RepeatingRegister<"Y_MEM", 128, 0x0, 32, [
-    ], "memory that stores Y">,
-    RepeatingRegister<"M_MEM", 128, 0x200, 32, [
-    ], "memory that stores M">,
-    RepeatingRegister<"RB_MEM", 128, 0x400, 32, [
-    ], "memory that stores Rb">,
-    RepeatingRegister<"BOX_MEM", 12, 0x600, 32, [
-    ], "memory that stores BOX">,
-    RepeatingRegister<"X_MEM", 128, 0x800, 32, [
-    ], "memory that stores X">,
-    RepeatingRegister<"Z_MEM", 128, 0xa00, 32, [
-    ], "memory that stores Z">,
+    RepeatingRegister<"Y_MEM", 128, 0x0, 32, [], "memory that stores Y">,
+    RepeatingRegister<"M_MEM", 128, 0x200, 32, [], "memory that stores M">,
+    RepeatingRegister<"RB_MEM", 128, 0x400, 32, [], "memory that stores Rb">,
+    RepeatingRegister<"BOX_MEM", 12, 0x600, 32, [], "memory that stores BOX">,
+    RepeatingRegister<"X_MEM", 128, 0x800, 32, [], "memory that stores X">,
+    RepeatingRegister<"Z_MEM", 128, 0xa00, 32, [], "memory that stores Z">,
     Register<"SET_START", 0xe00, 32, [
       Field<"SET_START", 0, 1, WriteOneToSet, "set this bit to start DS operation.">,
     ], "DS start control register">,

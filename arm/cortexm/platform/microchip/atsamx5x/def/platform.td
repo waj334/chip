@@ -1331,7 +1331,7 @@ def ATSAMx5x : Series<"ATSAMx5x", CortexM4> {
   ];
   let peripheralTypes = peripherals;
   let runtimePackages = [
-    "pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamx5x/def"
+    "pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamx5x/def",
   ];
 }
 

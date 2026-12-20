@@ -24,14 +24,10 @@ def AESPeripheral : PeripheralType<"AES", "AES (Advanced Encryption Standard) Ac
     Register<"STATE", 0x4c, 32, [
       Field<"STATE", 0, 2, Read, "Stores the working status of the AES accelerator. For typical AES, 0: idle, 1: busy. For DMA-AES, 0: idle, 1: busy, 2: calculation_done.">,
     ], "AES state register">,
-    RepeatingRegister<"IV_MEM", 4, 0x50, 32, [
-    ], "The memory that stores initialization vector">,
-    RepeatingRegister<"H_MEM", 4, 0x60, 32, [
-    ], "The memory that stores GCM hash subkey">,
-    RepeatingRegister<"J0_MEM", 4, 0x70, 32, [
-    ], "The memory that stores J0">,
-    RepeatingRegister<"T0_MEM", 4, 0x80, 32, [
-    ], "The memory that stores T0">,
+    RepeatingRegister<"IV_MEM", 4, 0x50, 32, [], "The memory that stores initialization vector">,
+    RepeatingRegister<"H_MEM", 4, 0x60, 32, [], "The memory that stores GCM hash subkey">,
+    RepeatingRegister<"J0_MEM", 4, 0x70, 32, [], "The memory that stores J0">,
+    RepeatingRegister<"T0_MEM", 4, 0x80, 32, [], "The memory that stores T0">,
     Register<"DMA_ENABLE", 0x90, 32, [
       Field<"DMA_ENABLE", 0, 1, ReadWrite, "Defines the working mode of the AES accelerator. 1'b0: typical AES working mode, 1'b1: DMA-AES working mode.">,
     ], "AES accelerator working mode register">,

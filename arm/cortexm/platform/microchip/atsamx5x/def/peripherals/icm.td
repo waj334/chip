@@ -7,16 +7,46 @@ def ICM_ICM_DESCRIPTORPeripheral : PeripheralType<"ICM_DESCRIPTOR", "Integrity C
   let registers = [
     Register<"RADDR", 0x0, 32, [], "Region Start Address">,
     Register<"RCFG", 0x4, 32, [
-      Field<"CDWBN", 0, 1, ReadWrite, "Compare Digest Write Back", [ Enum<"WRBA", 0, "">, Enum<"COMP", 1, ""> ]>,
-      Field<"WRAP", 1, 1, ReadWrite, "Region Wrap", [ Enum<"NO", 0, "">, Enum<"YES", 1, ""> ]>,
-      Field<"EOM", 2, 1, ReadWrite, "End of Monitoring", [ Enum<"NO", 0, "">, Enum<"YES", 1, ""> ]>,
-      Field<"RHIEN", 4, 1, ReadWrite, "Region Hash Interrupt Enable", [ Enum<"EN", 0, "">, Enum<"DIS", 1, ""> ]>,
-      Field<"DMIEN", 5, 1, ReadWrite, "Region Digest Mismatch Interrupt Enable", [ Enum<"EN", 0, "">, Enum<"DIS", 1, ""> ]>,
-      Field<"BEIEN", 6, 1, ReadWrite, "Region Bus Error Interrupt Enable", [ Enum<"EN", 0, "">, Enum<"DIS", 1, ""> ]>,
-      Field<"WCIEN", 7, 1, ReadWrite, "Region Wrap Condition Detected Interrupt Enable", [ Enum<"EN", 0, "">, Enum<"DIS", 1, ""> ]>,
-      Field<"ECIEN", 8, 1, ReadWrite, "Region End bit Condition detected Interrupt Enable", [ Enum<"EN", 0, "">, Enum<"DIS", 1, ""> ]>,
-      Field<"SUIEN", 9, 1, ReadWrite, "Region Status Updated Interrupt Enable", [ Enum<"EN", 0, "">, Enum<"DIS", 1, ""> ]>,
-      Field<"PROCDLY", 10, 1, ReadWrite, "SHA Processing Delay", [ Enum<"SHORT", 0, "">, Enum<"LONG", 1, ""> ]>,
+      Field<"CDWBN", 0, 1, ReadWrite, "Compare Digest Write Back", [
+        Enum<"WRBA", 0, "">,
+        Enum<"COMP", 1, "">,
+      ]>,
+      Field<"WRAP", 1, 1, ReadWrite, "Region Wrap", [
+        Enum<"NO", 0, "">,
+        Enum<"YES", 1, "">,
+      ]>,
+      Field<"EOM", 2, 1, ReadWrite, "End of Monitoring", [
+        Enum<"NO", 0, "">,
+        Enum<"YES", 1, "">,
+      ]>,
+      Field<"RHIEN", 4, 1, ReadWrite, "Region Hash Interrupt Enable", [
+        Enum<"EN", 0, "">,
+        Enum<"DIS", 1, "">,
+      ]>,
+      Field<"DMIEN", 5, 1, ReadWrite, "Region Digest Mismatch Interrupt Enable", [
+        Enum<"EN", 0, "">,
+        Enum<"DIS", 1, "">,
+      ]>,
+      Field<"BEIEN", 6, 1, ReadWrite, "Region Bus Error Interrupt Enable", [
+        Enum<"EN", 0, "">,
+        Enum<"DIS", 1, "">,
+      ]>,
+      Field<"WCIEN", 7, 1, ReadWrite, "Region Wrap Condition Detected Interrupt Enable", [
+        Enum<"EN", 0, "">,
+        Enum<"DIS", 1, "">,
+      ]>,
+      Field<"ECIEN", 8, 1, ReadWrite, "Region End bit Condition detected Interrupt Enable", [
+        Enum<"EN", 0, "">,
+        Enum<"DIS", 1, "">,
+      ]>,
+      Field<"SUIEN", 9, 1, ReadWrite, "Region Status Updated Interrupt Enable", [
+        Enum<"EN", 0, "">,
+        Enum<"DIS", 1, "">,
+      ]>,
+      Field<"PROCDLY", 10, 1, ReadWrite, "SHA Processing Delay", [
+        Enum<"SHORT", 0, "">,
+        Enum<"LONG", 1, "">,
+      ]>,
       Field<"ALGO", 12, 3, ReadWrite, "SHA Algorithm">,
       Field<"MRPROT", 24, 6, ReadWrite, "Memory Region AHB Protection">,
     ], "Region Configuration">,
@@ -37,7 +67,11 @@ def ICMPeripheral : PeripheralType<"ICM", "Integrity Check Monitor"> {
       Field<"ASCD", 8, 1, ReadWrite, "Automatic Switch To Compare Digest">,
       Field<"DUALBUFF", 9, 1, ReadWrite, "Dual Input Buffer">,
       Field<"UIHASH", 12, 1, ReadWrite, "User Initial Hash Value">,
-      Field<"UALGO", 13, 3, ReadWrite, "User SHA Algorithm", [ Enum<"SHA1", 0, "SHA1 Algorithm">, Enum<"SHA256", 1, "SHA256 Algorithm">, Enum<"SHA224", 4, "SHA224 Algorithm"> ]>,
+      Field<"UALGO", 13, 3, ReadWrite, "User SHA Algorithm", [
+        Enum<"SHA1", 0, "SHA1 Algorithm">,
+        Enum<"SHA256", 1, "SHA256 Algorithm">,
+        Enum<"SHA224", 4, "SHA224 Algorithm">,
+      ]>,
       Field<"HAPROT", 16, 6, ReadWrite, "Region Hash Area Protection">,
       Field<"DAPROT", 24, 6, ReadWrite, "Region Descriptor Area Protection">,
     ], "Configuration">,
@@ -91,7 +125,13 @@ def ICMPeripheral : PeripheralType<"ICM", "Integrity Check Monitor"> {
       Field<"URAD", 24, 1, ReadOnly, "Undefined Register Access Detection Status">,
     ], "Interrupt Status">,
     Register<"UASR", 0x20, 32, [
-      Field<"URAT", 0, 3, ReadOnly, "Undefined Register Access Trace", [ Enum<"UNSPEC_STRUCT_MEMBER", 0, "Unspecified structure member set to one detected when the descriptor is loaded">, Enum<"CFG_MODIFIED", 1, "CFG modified during active monitoring">, Enum<"DSCR_MODIFIED", 2, "DSCR modified during active monitoring">, Enum<"HASH_MODIFIED", 3, "HASH modified during active monitoring">, Enum<"READ_ACCESS", 4, "Write-only register read access"> ]>,
+      Field<"URAT", 0, 3, ReadOnly, "Undefined Register Access Trace", [
+        Enum<"UNSPEC_STRUCT_MEMBER", 0, "Unspecified structure member set to one detected when the descriptor is loaded">,
+        Enum<"CFG_MODIFIED", 1, "CFG modified during active monitoring">,
+        Enum<"DSCR_MODIFIED", 2, "DSCR modified during active monitoring">,
+        Enum<"HASH_MODIFIED", 3, "HASH modified during active monitoring">,
+        Enum<"READ_ACCESS", 4, "Write-only register read access">,
+      ]>,
     ], "Undefined Access Status">,
     Register<"DSCR", 0x30, 32, [
       Field<"DASA", 6, 26, ReadWrite, "Descriptor Area Start Address">,

@@ -15,8 +15,7 @@ def HMATRIXBPeripheral : PeripheralType<"HMATRIXB", "HSB Matrix"> {
   let subgroups = [
     PeripheralSubgroup<"PRS", 0x80, 16, HMATRIXB_PRSPeripheral, 8>,
   ];
-  let registers = [
-  ];
+  let registers = [];
 }
 
 def HMATRIXB : PeripheralInstance<"HMATRIXB", 0x4100c000, HMATRIXBPeripheral>;

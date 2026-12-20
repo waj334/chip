@@ -49,8 +49,26 @@ def PORTPeripheral : RepeatingPeripheralType<"PORT", 2, "Port Module"> {
       Field<"HWSEL", 31, 1, WriteOnly, "Half-Word Select">,
     ], "Write Configuration">,
     RepeatingRegister<"PMUX", 16, 0x30, 8, [
-      Field<"PMUXE", 0, 4, ReadWrite, "Peripheral Multiplexing Even", [ Enum<"A", 0, "Peripheral function A selected">, Enum<"B", 1, "Peripheral function B selected">, Enum<"C", 2, "Peripheral function C selected">, Enum<"D", 3, "Peripheral function D selected">, Enum<"E", 4, "Peripheral function E selected">, Enum<"F", 5, "Peripheral function F selected">, Enum<"G", 6, "Peripheral function G selected">, Enum<"H", 7, "Peripheral function H selected"> ]>,
-      Field<"PMUXO", 4, 4, ReadWrite, "Peripheral Multiplexing Odd", [ Enum<"A", 0, "Peripheral function A selected">, Enum<"B", 1, "Peripheral function B selected">, Enum<"C", 2, "Peripheral function C selected">, Enum<"D", 3, "Peripheral function D selected">, Enum<"E", 4, "Peripheral function E selected">, Enum<"F", 5, "Peripheral function F selected">, Enum<"G", 6, "Peripheral function G selected">, Enum<"H", 7, "Peripheral function H selected"> ]>,
+      Field<"PMUXE", 0, 4, ReadWrite, "Peripheral Multiplexing Even", [
+        Enum<"A", 0, "Peripheral function A selected">,
+        Enum<"B", 1, "Peripheral function B selected">,
+        Enum<"C", 2, "Peripheral function C selected">,
+        Enum<"D", 3, "Peripheral function D selected">,
+        Enum<"E", 4, "Peripheral function E selected">,
+        Enum<"F", 5, "Peripheral function F selected">,
+        Enum<"G", 6, "Peripheral function G selected">,
+        Enum<"H", 7, "Peripheral function H selected">,
+      ]>,
+      Field<"PMUXO", 4, 4, ReadWrite, "Peripheral Multiplexing Odd", [
+        Enum<"A", 0, "Peripheral function A selected">,
+        Enum<"B", 1, "Peripheral function B selected">,
+        Enum<"C", 2, "Peripheral function C selected">,
+        Enum<"D", 3, "Peripheral function D selected">,
+        Enum<"E", 4, "Peripheral function E selected">,
+        Enum<"F", 5, "Peripheral function F selected">,
+        Enum<"G", 6, "Peripheral function G selected">,
+        Enum<"H", 7, "Peripheral function H selected">,
+      ]>,
     ], "Peripheral Multiplexing n">,
     RepeatingRegister<"PINCFG", 32, 0x40, 8, [
       Field<"PMUXEN", 0, 1, ReadWrite, "Peripheral Multiplexer Enable">,

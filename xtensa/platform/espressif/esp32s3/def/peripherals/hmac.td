@@ -42,10 +42,8 @@ def HMACPeripheral : PeripheralType<"HMAC", "HMAC (Hash-based Message Authentica
     Register<"QUERY_BUSY", 0x6c, 32, [
       Field<"BUSY_STATE", 0, 1, Read, "Hmac state. 1'b0: idle. 1'b1: busy">,
     ], "Busy register.">,
-    RepeatingRegister<"WR_MESSAGE_MEM", 16, 0x80, 32, [
-    ], "Message block memory.">,
-    RepeatingRegister<"RD_RESULT_MEM", 8, 0xc0, 32, [
-    ], "Result from upstream.">,
+    RepeatingRegister<"WR_MESSAGE_MEM", 16, 0x80, 32, [], "Message block memory.">,
+    RepeatingRegister<"RD_RESULT_MEM", 8, 0xc0, 32, [], "Result from upstream.">,
     Register<"SET_MESSAGE_PAD", 0xf0, 32, [
       Field<"SET_TEXT_PAD", 0, 1, WriteOneToSet, "Start software padding.">,
     ], "Process control register 5.">,

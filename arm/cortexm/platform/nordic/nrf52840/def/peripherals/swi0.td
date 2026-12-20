@@ -6,8 +6,7 @@ include "base.td"
 def SWI0Peripheral : PeripheralType<"SWI0", "Software interrupt 0"> {
   let accessWidth = 32;
   let registers = [
-    Register<"UNUSED", 0x0, 32, [
-    ], "Unused.">,
+    Register<"UNUSED", 0x0, 32, [], "Unused.">,
   ];
 }
 

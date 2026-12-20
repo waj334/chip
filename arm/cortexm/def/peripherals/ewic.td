@@ -13,8 +13,7 @@ def EWICPeripheral : PeripheralType<"EWIC", "External Wakeup Interrupt Controlle
       Field<"ASPD", 0, 1, ReadWrite, "The processor must use this value to decide whether any automatic EWIC accesses must be performed on transitioning to a low-power state">,
       Field<"ASPU", 1, 1, ReadWrite, "The processor must use this value to decide whether any automatic EWIC accesses must be performed on transitioning from a low-power state">,
     ], "Determines whether the processor generates APB transactions on entry and exit from Wakeup Interrupt Controller (WIC) sleep to set up the wakeup state in the External Wakeup Interrupt Controller (EWIC)">,
-    Register<"CLRMASK", 0x8, 32, [
-    ], "Causes EWIC_MASKA and all the EWIC_MASKn registers to be cleared. The write data is ignored. This register is RAZ.">,
+    Register<"CLRMASK", 0x8, 32, [], "Causes EWIC_MASKA and all the EWIC_MASKn registers to be cleared. The write data is ignored. This register is RAZ.">,
     Register<"NUMID", 0xc, 32, [
       Field<"NUMEVENT", 0, 16, ReadWrite, "The number of events supported">,
     ], "Returns the total number of events supported in the External Wakeup Interrupt Controller (EWIC) that have been configured during synthesis">,

@@ -237,7 +237,7 @@ def ESP32S2 : Series<"ESP32S2", ESP32S2Arch> {
   let variants = allVariants;
   let peripheralTypes = peripherals;
   let runtimePackages = [
-      "pkg.si-go.dev/chip/xtensa/platform/espressif/esp32s2/def"
+    "pkg.si-go.dev/chip/xtensa/platform/espressif/esp32s2/def",
   ];
 }
 

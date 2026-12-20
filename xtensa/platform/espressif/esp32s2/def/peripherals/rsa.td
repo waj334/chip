@@ -6,14 +6,10 @@ include "base.td"
 def RSAPeripheral : PeripheralType<"RSA", "RSA (Rivest Shamir Adleman) Accelerator"> {
   let accessWidth = 32;
   let registers = [
-    RepeatingRegister<"M_MEM", 128, 0x0, 32, [
-    ], "Represents M">,
-    RepeatingRegister<"Z_MEM", 128, 0x200, 32, [
-    ], "Represents Z">,
-    RepeatingRegister<"Y_MEM", 128, 0x400, 32, [
-    ], "Represents Y">,
-    RepeatingRegister<"X_MEM", 128, 0x600, 32, [
-    ], "Represents X">,
+    RepeatingRegister<"M_MEM", 128, 0x0, 32, [], "Represents M">,
+    RepeatingRegister<"Z_MEM", 128, 0x200, 32, [], "Represents Z">,
+    RepeatingRegister<"Y_MEM", 128, 0x400, 32, [], "Represents Y">,
+    RepeatingRegister<"X_MEM", 128, 0x600, 32, [], "Represents X">,
     Register<"M_PRIME", 0x800, 32, [
       Field<"M_PRIME", 0, 32, ReadWrite, "Stores M'.">,
     ], "Register to store M'">,

@@ -8,12 +8,28 @@ def I2CSPeripheral : PeripheralType<"I2CS", "Serial Communication Interface - I2
     Register<"CTRLA", 0x0, 32, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
-      Field<"MODE", 2, 3, ReadWrite, "Operating Mode", [ Enum<"USART_EXT_CLK", 0, "USART with external clock">, Enum<"USART_INT_CLK", 1, "USART with internal clock">, Enum<"SPI_SLAVE", 2, "SPI in slave operation">, Enum<"SPI_MASTER", 3, "SPI in master operation">, Enum<"I2C_SLAVE", 4, "I2C slave operation">, Enum<"I2C_MASTER", 5, "I2C master operation"> ]>,
+      Field<"MODE", 2, 3, ReadWrite, "Operating Mode", [
+        Enum<"USART_EXT_CLK", 0, "USART with external clock">,
+        Enum<"USART_INT_CLK", 1, "USART with internal clock">,
+        Enum<"SPI_SLAVE", 2, "SPI in slave operation">,
+        Enum<"SPI_MASTER", 3, "SPI in master operation">,
+        Enum<"I2C_SLAVE", 4, "I2C slave operation">,
+        Enum<"I2C_MASTER", 5, "I2C master operation">,
+      ]>,
       Field<"RUNSTDBY", 7, 1, ReadWrite, "Run during Standby">,
       Field<"PINOUT", 16, 1, ReadWrite, "Pin Usage">,
-      Field<"SDAHOLD", 20, 2, ReadWrite, "SDA Hold Time", [ Enum<"DISABLE", 0, "Disabled">, Enum<"V_75NS", 1, "50-100ns hold time">, Enum<"V_450NS", 2, "300-600ns hold time">, Enum<"V_600NS", 3, "400-800ns hold time"> ]>,
+      Field<"SDAHOLD", 20, 2, ReadWrite, "SDA Hold Time", [
+        Enum<"DISABLE", 0, "Disabled">,
+        Enum<"V_75NS", 1, "50-100ns hold time">,
+        Enum<"V_450NS", 2, "300-600ns hold time">,
+        Enum<"V_600NS", 3, "400-800ns hold time">,
+      ]>,
       Field<"SEXTTOEN", 23, 1, ReadWrite, "Slave SCL Low Extend Timeout">,
-      Field<"SPEED", 24, 2, ReadWrite, "Transfer Speed", [ Enum<"STANDARD_AND_FAST_MODE", 0, "Standard Mode(Sm) Upto 100kHz and Fast Mode(Fm) Upto 400kHz">, Enum<"FASTPLUS_MODE", 1, "Fast-mode Plus Upto 1MHz">, Enum<"HIGH_SPEED_MODE", 2, "High-speed mode Upto 3.4MHz"> ]>,
+      Field<"SPEED", 24, 2, ReadWrite, "Transfer Speed", [
+        Enum<"STANDARD_AND_FAST_MODE", 0, "Standard Mode(Sm) Upto 100kHz and Fast Mode(Fm) Upto 400kHz">,
+        Enum<"FASTPLUS_MODE", 1, "Fast-mode Plus Upto 1MHz">,
+        Enum<"HIGH_SPEED_MODE", 2, "High-speed mode Upto 3.4MHz">,
+      ]>,
       Field<"SCLSM", 27, 1, ReadWrite, "SCL Clock Stretch Mode">,
       Field<"LOWTOUTEN", 30, 1, ReadWrite, "SCL Low Timeout Enable">,
     ], "I2CS Control A">,
@@ -27,7 +43,10 @@ def I2CSPeripheral : PeripheralType<"I2CS", "Serial Communication Interface - I2
     ], "I2CS Control B">,
     Register<"CTRLC", 0x8, 32, [
       Field<"SDASETUP", 0, 4, ReadWrite, "SDA Setup Time">,
-      Field<"DATA32B", 24, 1, ReadWrite, "Data 32 Bit", [ Enum<"DATA_TRANS_8BIT", 0, "Data transaction from/to DATA register are 8-bit">, Enum<"DATA_TRANS_32BIT", 1, "Data transaction from/to DATA register are 32-bit"> ]>,
+      Field<"DATA32B", 24, 1, ReadWrite, "Data 32 Bit", [
+        Enum<"DATA_TRANS_8BIT", 0, "Data transaction from/to DATA register are 8-bit">,
+        Enum<"DATA_TRANS_32BIT", 1, "Data transaction from/to DATA register are 32-bit">,
+      ]>,
     ], "I2CS Control C">,
     Register<"INTENCLR", 0x14, 8, [
       Field<"PREC", 0, 1, ReadWriteOneToClear, "Stop Received Interrupt Disable">,

@@ -8,11 +8,33 @@ def COUNT16Peripheral : PeripheralType<"COUNT16", "Basic Timer Counter - 16-bit 
     Register<"CTRLA", 0x0, 16, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
-      Field<"MODE", 2, 2, ReadWrite, "TC Mode", [ Enum<"COUNT16", 0, "Counter in 16-bit mode">, Enum<"COUNT8", 1, "Counter in 8-bit mode">, Enum<"COUNT32", 2, "Counter in 32-bit mode"> ]>,
-      Field<"WAVEGEN", 5, 2, ReadWrite, "Waveform Generation Operation", [ Enum<"NFRQ", 0, "">, Enum<"MFRQ", 1, "">, Enum<"NPWM", 2, "">, Enum<"MPWM", 3, ""> ]>,
-      Field<"PRESCALER", 8, 3, ReadWrite, "Prescaler", [ Enum<"DIV1", 0, "Prescaler: GCLK_TC">, Enum<"DIV2", 1, "Prescaler: GCLK_TC/2">, Enum<"DIV4", 2, "Prescaler: GCLK_TC/4">, Enum<"DIV8", 3, "Prescaler: GCLK_TC/8">, Enum<"DIV16", 4, "Prescaler: GCLK_TC/16">, Enum<"DIV64", 5, "Prescaler: GCLK_TC/64">, Enum<"DIV256", 6, "Prescaler: GCLK_TC/256">, Enum<"DIV1024", 7, "Prescaler: GCLK_TC/1024"> ]>,
+      Field<"MODE", 2, 2, ReadWrite, "TC Mode", [
+        Enum<"COUNT16", 0, "Counter in 16-bit mode">,
+        Enum<"COUNT8", 1, "Counter in 8-bit mode">,
+        Enum<"COUNT32", 2, "Counter in 32-bit mode">,
+      ]>,
+      Field<"WAVEGEN", 5, 2, ReadWrite, "Waveform Generation Operation", [
+        Enum<"NFRQ", 0, "">,
+        Enum<"MFRQ", 1, "">,
+        Enum<"NPWM", 2, "">,
+        Enum<"MPWM", 3, "">,
+      ]>,
+      Field<"PRESCALER", 8, 3, ReadWrite, "Prescaler", [
+        Enum<"DIV1", 0, "Prescaler: GCLK_TC">,
+        Enum<"DIV2", 1, "Prescaler: GCLK_TC/2">,
+        Enum<"DIV4", 2, "Prescaler: GCLK_TC/4">,
+        Enum<"DIV8", 3, "Prescaler: GCLK_TC/8">,
+        Enum<"DIV16", 4, "Prescaler: GCLK_TC/16">,
+        Enum<"DIV64", 5, "Prescaler: GCLK_TC/64">,
+        Enum<"DIV256", 6, "Prescaler: GCLK_TC/256">,
+        Enum<"DIV1024", 7, "Prescaler: GCLK_TC/1024">,
+      ]>,
       Field<"RUNSTDBY", 11, 1, ReadWrite, "Run in Standby">,
-      Field<"PRESCSYNC", 12, 2, ReadWrite, "Prescaler and Counter Synchronization", [ Enum<"GCLK", 0, "Reload or reset the counter on next generic clock">, Enum<"PRESC", 1, "Reload or reset the counter on next prescaler clock">, Enum<"RESYNC", 2, "Reload or reset the counter on next generic clock. Reset the prescaler counter"> ]>,
+      Field<"PRESCSYNC", 12, 2, ReadWrite, "Prescaler and Counter Synchronization", [
+        Enum<"GCLK", 0, "Reload or reset the counter on next generic clock">,
+        Enum<"PRESC", 1, "Reload or reset the counter on next prescaler clock">,
+        Enum<"RESYNC", 2, "Reload or reset the counter on next generic clock. Reset the prescaler counter">,
+      ]>,
     ], "Control A">,
     Register<"READREQ", 0x2, 16, [
       Field<"ADDR", 0, 5, ReadWrite, "Address">,
@@ -22,12 +44,20 @@ def COUNT16Peripheral : PeripheralType<"COUNT16", "Basic Timer Counter - 16-bit 
     Register<"CTRLBCLR", 0x4, 8, [
       Field<"DIR", 0, 1, ReadWriteOneToClear, "Counter Direction">,
       Field<"ONESHOT", 2, 1, ReadWriteOneToClear, "One-Shot">,
-      Field<"CMD", 6, 2, ReadWriteOneToClear, "Command", [ Enum<"NONE", 0, "No action">, Enum<"RETRIGGER", 1, "Force a start, restart or retrigger">, Enum<"STOP", 2, "Force a stop"> ]>,
+      Field<"CMD", 6, 2, ReadWriteOneToClear, "Command", [
+        Enum<"NONE", 0, "No action">,
+        Enum<"RETRIGGER", 1, "Force a start, restart or retrigger">,
+        Enum<"STOP", 2, "Force a stop">,
+      ]>,
     ], "Control B Clear">,
     Register<"CTRLBSET", 0x5, 8, [
       Field<"DIR", 0, 1, ReadWriteOneToSet, "Counter Direction">,
       Field<"ONESHOT", 2, 1, ReadWriteOneToSet, "One-Shot">,
-      Field<"CMD", 6, 2, ReadWriteOneToSet, "Command", [ Enum<"NONE", 0, "No action">, Enum<"RETRIGGER", 1, "Force a start, restart or retrigger">, Enum<"STOP", 2, "Force a stop"> ]>,
+      Field<"CMD", 6, 2, ReadWriteOneToSet, "Command", [
+        Enum<"NONE", 0, "No action">,
+        Enum<"RETRIGGER", 1, "Force a start, restart or retrigger">,
+        Enum<"STOP", 2, "Force a stop">,
+      ]>,
     ], "Control B Set">,
     Register<"CTRLC", 0x6, 8, [
       Field<"INVEN0", 0, 1, ReadWrite, "Output Waveform 0 Invert Enable">,
@@ -39,7 +69,14 @@ def COUNT16Peripheral : PeripheralType<"COUNT16", "Basic Timer Counter - 16-bit 
       Field<"DBGRUN", 0, 1, ReadWrite, "Debug Run Mode">,
     ], "Debug Control">,
     Register<"EVCTRL", 0xa, 16, [
-      Field<"EVACT", 0, 3, ReadWrite, "Event Action", [ Enum<"OFF", 0, "Event action disabled">, Enum<"RETRIGGER", 1, "Start, restart or retrigger TC on event">, Enum<"COUNT", 2, "Count on event">, Enum<"START", 3, "Start TC on event">, Enum<"PPW", 5, "Period captured in CC0, pulse width in CC1">, Enum<"PWP", 6, "Period captured in CC1, pulse width in CC0"> ]>,
+      Field<"EVACT", 0, 3, ReadWrite, "Event Action", [
+        Enum<"OFF", 0, "Event action disabled">,
+        Enum<"RETRIGGER", 1, "Start, restart or retrigger TC on event">,
+        Enum<"COUNT", 2, "Count on event">,
+        Enum<"START", 3, "Start TC on event">,
+        Enum<"PPW", 5, "Period captured in CC0, pulse width in CC1">,
+        Enum<"PWP", 6, "Period captured in CC1, pulse width in CC0">,
+      ]>,
       Field<"TCINV", 4, 1, ReadWrite, "TC Inverted Event Input">,
       Field<"TCEI", 5, 1, ReadWrite, "TC Event Input">,
       Field<"OVFEO", 8, 1, ReadWrite, "Overflow/Underflow Event Output Enable">,

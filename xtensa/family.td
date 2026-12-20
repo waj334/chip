@@ -20,16 +20,21 @@ def XtensaFPU : FPU<"fpu">;
 // LCOUNT, SIGO_XTENSA_MAC16 for ACCLO and ACCHI, and SIGO_XTENSA_BOOLEANS
 // for BR.
 class XtensaArchitecture<string Name, FPU Fpu, list<string> Tags, list<string> Defines>
-        : Architecture<Name, Xtensa, "xtensa", "xtensa-unknown-elf", 4, 4, 16, 8, Fpu> {
-    let tags = !listconcat([ "xtensa" ], Tags);
-    let cflags = !listconcat([ "-mcpu=" # Name ], Defines);
-    let sysroot = "xtensa-" # Name;
-    let runtimePackages = [ "pkg.si-go.dev/chip/xtensa/lx" ];
+    : Architecture<Name, Xtensa, "xtensa", "xtensa-unknown-elf", 4, 4, 16, 8, Fpu> {
+  let tags = !listconcat([ "xtensa" ], Tags);
+  let cflags = !listconcat([ "-mcpu=" # Name ], Defines);
+  let sysroot = "xtensa-" # Name;
+  let runtimePackages = [ "pkg.si-go.dev/chip/xtensa/lx" ];
 }
 
 // The ESP32 and ESP32-S3 cores have every option the lx runtime saves.
-defvar xtensaFullDefines = [ "-DSIGO_XTENSA_FPU", "-DSIGO_XTENSA_S32C1I",
-    "-DSIGO_XTENSA_LOOPS", "-DSIGO_XTENSA_MAC16", "-DSIGO_XTENSA_BOOLEANS" ];
+defvar xtensaFullDefines = [
+  "-DSIGO_XTENSA_FPU",
+  "-DSIGO_XTENSA_S32C1I",
+  "-DSIGO_XTENSA_LOOPS",
+  "-DSIGO_XTENSA_MAC16",
+  "-DSIGO_XTENSA_BOOLEANS",
+];
 
 // ESP32: Xtensa LX6 with the FPU and S32C1I.
 def ESP32Arch : XtensaArchitecture<"esp32", XtensaFPU, [ "lx6", "atomics" ],

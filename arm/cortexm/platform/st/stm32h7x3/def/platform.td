@@ -187,38 +187,38 @@ class STM32H7x3Flash<string ChipName, string ProbeRsChip> : FlashConfig<
     "0483:df11">;
 
 defvar H750Memories = [
-    FLASH128K,
-    QSPI8M,
-    SRAM_AXI,
-    SRAM_1,
-    SRAM_2,
-    SRAM_3,
-    SRAM_4,
-    SRAM_ITCM,
-    SRAM_DTCM,
-    SRAM_BACKUP,
+  FLASH128K,
+  QSPI8M,
+  SRAM_AXI,
+  SRAM_1,
+  SRAM_2,
+  SRAM_3,
+  SRAM_4,
+  SRAM_ITCM,
+  SRAM_DTCM,
+  SRAM_BACKUP,
 ];
 
 class STM32H7x3Variant<string Name, string ChipName, string ProbeRsChip, list<MemoryRange> Memories,
     MemoryRange DefaultTextRegion, list<string> Tags = [], string Description = "">
-      : CortexMVariant<Name, Memories, interrupts, KB<4>, !listconcat(tags, Tags), Description,
-          DefaultTextRegion, SRAM_AXI, SRAM_AXI, SRAM_AXI,
-          STM32H7x3Flash<ChipName, ProbeRsChip>>;
+    : CortexMVariant<Name, Memories, interrupts, KB<4>, !listconcat(tags, Tags), Description,
+        DefaultTextRegion, SRAM_AXI, SRAM_AXI, SRAM_AXI,
+        STM32H7x3Flash<ChipName, ProbeRsChip>>;
 
 // A program that outgrows the internal flash runs from QSPI flash without a
 // variant of its own: its target.yaml sets regions.text to QSPI, and a
 // board package supplies the boot stub that enables memory-mapped mode (see
 // pkg.si-go.dev/board/fanke/fk750m1, tag qspi_boot).
 defvar allVariants = [
-    STM32H7x3Variant<"STM32H750VB", "STM32H750VB", "STM32H750VBTx", H750Memories, FLASH128K, [],
-        "STM32H750VB: program in the 128 KB internal flash">,
+  STM32H7x3Variant<"STM32H750VB", "STM32H750VB", "STM32H750VBTx", H750Memories, FLASH128K, [],
+      "STM32H750VB: program in the 128 KB internal flash">,
 ];
 
 def STM32H7x3 : Series<"STM32H7x3", CortexM7> {
   let variants = allVariants;
   let peripheralTypes = peripherals;
   let runtimePackages = [
-      "pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x3/def"
+    "pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7x3/def",
   ];
 }
 

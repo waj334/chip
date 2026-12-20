@@ -8,22 +8,58 @@ def SPIMPeripheral : PeripheralType<"SPIM", "Serial Communication Interface - SP
     Register<"CTRLA", 0x0, 32, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
-      Field<"MODE", 2, 3, ReadWrite, "Operating Mode", [ Enum<"USART_EXT_CLK", 0, "USART with external clock">, Enum<"USART_INT_CLK", 1, "USART with internal clock">, Enum<"SPI_SLAVE", 2, "SPI in slave operation">, Enum<"SPI_MASTER", 3, "SPI in master operation">, Enum<"I2C_SLAVE", 4, "I2C slave operation">, Enum<"I2C_MASTER", 5, "I2C master operation"> ]>,
+      Field<"MODE", 2, 3, ReadWrite, "Operating Mode", [
+        Enum<"USART_EXT_CLK", 0, "USART with external clock">,
+        Enum<"USART_INT_CLK", 1, "USART with internal clock">,
+        Enum<"SPI_SLAVE", 2, "SPI in slave operation">,
+        Enum<"SPI_MASTER", 3, "SPI in master operation">,
+        Enum<"I2C_SLAVE", 4, "I2C slave operation">,
+        Enum<"I2C_MASTER", 5, "I2C master operation">,
+      ]>,
       Field<"RUNSTDBY", 7, 1, ReadWrite, "Run during Standby">,
       Field<"IBON", 8, 1, ReadWrite, "Immediate Buffer Overflow Notification">,
-      Field<"DOPO", 16, 2, ReadWrite, "Data Out Pinout", [ Enum<"PAD0", 0, "DO on PAD[0], SCK on PAD[1] and SS on PAD[2]">, Enum<"PAD1", 1, "DO on PAD[2], SCK on PAD[3] and SS on PAD[1]">, Enum<"PAD2", 2, "DO on PAD[3], SCK on PAD[1] and SS on PAD[2]">, Enum<"PAD3", 3, "DO on PAD[0], SCK on PAD[3] and SS on PAD[1]"> ]>,
-      Field<"DIPO", 20, 2, ReadWrite, "Data In Pinout", [ Enum<"PAD0", 0, "SERCOM PAD[0]">, Enum<"PAD1", 1, "SERCOM PAD[1]">, Enum<"PAD2", 2, "SERCOM PAD[2]">, Enum<"PAD3", 3, "SERCOM PAD[3]"> ]>,
-      Field<"FORM", 24, 4, ReadWrite, "Frame Format", [ Enum<"SPI_FRAME", 0, "SPI Frame">, Enum<"SPI_FRAME_WITH_ADDR", 2, "SPI Frame with Addr"> ]>,
-      Field<"CPHA", 28, 1, ReadWrite, "Clock Phase", [ Enum<"LEADING_EDGE", 0, "The data is sampled on a leading SCK edge and changed on a trailing SCK edge">, Enum<"TRAILING_EDGE", 1, "The data is sampled on a trailing SCK edge and changed on a leading SCK edge"> ]>,
-      Field<"CPOL", 29, 1, ReadWrite, "Clock Polarity", [ Enum<"IDLE_LOW", 0, "SCK is low when idle">, Enum<"IDLE_HIGH", 1, "SCK is high when idle"> ]>,
-      Field<"DORD", 30, 1, ReadWrite, "Data Order", [ Enum<"MSB", 0, "MSB is transferred first">, Enum<"LSB", 1, "LSB is transferred first"> ]>,
+      Field<"DOPO", 16, 2, ReadWrite, "Data Out Pinout", [
+        Enum<"PAD0", 0, "DO on PAD[0], SCK on PAD[1] and SS on PAD[2]">,
+        Enum<"PAD1", 1, "DO on PAD[2], SCK on PAD[3] and SS on PAD[1]">,
+        Enum<"PAD2", 2, "DO on PAD[3], SCK on PAD[1] and SS on PAD[2]">,
+        Enum<"PAD3", 3, "DO on PAD[0], SCK on PAD[3] and SS on PAD[1]">,
+      ]>,
+      Field<"DIPO", 20, 2, ReadWrite, "Data In Pinout", [
+        Enum<"PAD0", 0, "SERCOM PAD[0]">,
+        Enum<"PAD1", 1, "SERCOM PAD[1]">,
+        Enum<"PAD2", 2, "SERCOM PAD[2]">,
+        Enum<"PAD3", 3, "SERCOM PAD[3]">,
+      ]>,
+      Field<"FORM", 24, 4, ReadWrite, "Frame Format", [
+        Enum<"SPI_FRAME", 0, "SPI Frame">,
+        Enum<"SPI_FRAME_WITH_ADDR", 2, "SPI Frame with Addr">,
+      ]>,
+      Field<"CPHA", 28, 1, ReadWrite, "Clock Phase", [
+        Enum<"LEADING_EDGE", 0, "The data is sampled on a leading SCK edge and changed on a trailing SCK edge">,
+        Enum<"TRAILING_EDGE", 1, "The data is sampled on a trailing SCK edge and changed on a leading SCK edge">,
+      ]>,
+      Field<"CPOL", 29, 1, ReadWrite, "Clock Polarity", [
+        Enum<"IDLE_LOW", 0, "SCK is low when idle">,
+        Enum<"IDLE_HIGH", 1, "SCK is high when idle">,
+      ]>,
+      Field<"DORD", 30, 1, ReadWrite, "Data Order", [
+        Enum<"MSB", 0, "MSB is transferred first">,
+        Enum<"LSB", 1, "LSB is transferred first">,
+      ]>,
     ], "SPIM Control A">,
     Register<"CTRLB", 0x4, 32, [
-      Field<"CHSIZE", 0, 3, ReadWrite, "Character Size", [ Enum<"V_8_BIT", 0, "8 bits">, Enum<"V_9_BIT", 1, "9 bits"> ]>,
+      Field<"CHSIZE", 0, 3, ReadWrite, "Character Size", [
+        Enum<"V_8_BIT", 0, "8 bits">,
+        Enum<"V_9_BIT", 1, "9 bits">,
+      ]>,
       Field<"PLOADEN", 6, 1, ReadWrite, "Data Preload Enable">,
       Field<"SSDE", 9, 1, ReadWrite, "Slave Select Low Detect Enable">,
       Field<"MSSEN", 13, 1, ReadWrite, "Master Slave Select Enable">,
-      Field<"AMODE", 14, 2, ReadWrite, "Address Mode", [ Enum<"MASK", 0, "SPI Address mask">, Enum<"V_2_ADDRESSES", 1, "Two unique Addressess">, Enum<"RANGE", 2, "Address Range"> ]>,
+      Field<"AMODE", 14, 2, ReadWrite, "Address Mode", [
+        Enum<"MASK", 0, "SPI Address mask">,
+        Enum<"V_2_ADDRESSES", 1, "Two unique Addressess">,
+        Enum<"RANGE", 2, "Address Range">,
+      ]>,
       Field<"RXEN", 17, 1, ReadWrite, "Receiver Enable">,
     ], "SPIM Control B">,
     Register<"BAUD", 0xc, 8, [

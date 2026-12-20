@@ -167,15 +167,15 @@ defvar interrupts = [
 defvar tags = [ "raspberrypi", "rp2", "rp2350" ];
 
 // Indexable instance tables (generated as <pkg>.Instances).
-def UARTInstances  : PeripheralGroup<[ UART0, UART1 ]>;
-def SPIInstances   : PeripheralGroup<[ SPI0, SPI1 ]>;
-def I2CInstances   : PeripheralGroup<[ I2C0, I2C1 ]>;
-def PIOInstances   : PeripheralGroup<[ PIO0, PIO1, PIO2 ]>;
+def UARTInstances : PeripheralGroup<[ UART0, UART1 ]>;
+def SPIInstances : PeripheralGroup<[ SPI0, SPI1 ]>;
+def I2CInstances : PeripheralGroup<[ I2C0, I2C1 ]>;
+def PIOInstances : PeripheralGroup<[ PIO0, PIO1, PIO2 ]>;
 def TimerInstances : PeripheralGroup<[ TIMER0, TIMER1 ]>;
-def PLLInstances   : PeripheralGroup<[ PLL_SYS, PLL_USB ]>;
+def PLLInstances : PeripheralGroup<[ PLL_SYS, PLL_USB ]>;
 
 def FLASH : FlashMemoryRange<"FLASH", 0x10000000, MB<4>, true, ReadOnly, "External QSPI XIP Flash">;
-def SRAM  : MemoryRange<"SRAM", 0x20000000, KB<520>, true, ReadWrite, "On-chip SRAM (SRAM0-9)">;
+def SRAM : MemoryRange<"SRAM", 0x20000000, KB<520>, true, ReadWrite, "On-chip SRAM (SRAM0-9)">;
 
 defvar memories = [ FLASH, SRAM ];
 
@@ -220,7 +220,7 @@ def RP2350 : Series<"RP2350", CortexM33> {
   let variants = [ RP2350Variant, RP2350RiscvVariant ];
   let peripheralTypes = peripherals;
   let runtimePackages = [
-      "pkg.si-go.dev/chip/platform/raspberrypi/rp2350/def"
+    "pkg.si-go.dev/chip/platform/raspberrypi/rp2350/def",
   ];
 }
 

@@ -4,18 +4,17 @@
 include "base.td"
 
 defvar EnumRGE = [
-    Enum<"1To2MHz", 0, "The PLLn input (refn_ck) clock range frequency is between 1 and 2 MHz (default after reset)">,
-    Enum<"2To4MHz", 1, "The PLLn input (refn_ck) clock range frequency is between 2 and 4 MHz">,
-    Enum<"4To8MHz", 2, "The PLLn input (refn_ck) clock range frequency is between 4 and 8 MHz">,
-    Enum<"8To16MHz", 3, "The PLLn input (refn_ck) clock range frequency is between 8 and 16 MHz">,
+  Enum<"1To2MHz", 0, "The PLLn input (refn_ck) clock range frequency is between 1 and 2 MHz (default after reset)">,
+  Enum<"2To4MHz", 1, "The PLLn input (refn_ck) clock range frequency is between 2 and 4 MHz">,
+  Enum<"4To8MHz", 2, "The PLLn input (refn_ck) clock range frequency is between 4 and 8 MHz">,
+  Enum<"8To16MHz", 3, "The PLLn input (refn_ck) clock range frequency is between 8 and 16 MHz">,
 ];
 
 class DividerEnumList<int Start, int End, int Base, string Subject> {
-  list<Enum> values = !foreach(i, !range(Start, !add(End,1)),
-    Enum<"Div" # !shl(1, i),
-         !add(Base, i),
-         !strconcat(Subject, " / " # !cast<string>(!shl(1, i)))>
-  );
+  list<Enum> values = !foreach(i, !range(Start, !add(End, 1)),
+      Enum<"Div" # !shl(1, i),
+          !add(Base, i),
+          !strconcat(Subject, " / " # !cast<string>(!shl(1, i)))>);
 }
 
 def RCCPeripheral : PeripheralType<"RCC", "Reset and clock control"> {

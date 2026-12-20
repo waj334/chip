@@ -6,8 +6,7 @@ include "base.td"
 def XTS_AESPeripheral : PeripheralType<"XTS_AES", "XTS-AES-128 Flash Encryption"> {
   let accessWidth = 32;
   let registers = [
-    RepeatingRegister<"PLAIN_MEM", 4, 0x0, 32, [
-    ], "The memory that stores plaintext">,
+    RepeatingRegister<"PLAIN_MEM", 4, 0x0, 32, [], "The memory that stores plaintext">,
     Register<"LINESIZE", 0x40, 32, [
       Field<"LINESIZE", 0, 1, ReadWrite, "This bit stores the line size parameter. 0: 16Byte, 1: 32Byte.">,
     ], "XTS-AES line-size register">,

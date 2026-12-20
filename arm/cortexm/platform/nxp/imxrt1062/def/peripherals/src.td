@@ -84,22 +84,14 @@ def SRCPeripheral : PeripheralType<"SRC", "SRC"> {
     Register<"GPR2", 0x24, 32, [
       Field<"PERSISTENT_ARG0", 0, 32, ReadWrite, "Holds argument of entry function for core0 for waking-up from low power mode">,
     ], "SRC General Purpose Register 2">,
-    Register<"GPR3", 0x28, 32, [
-    ], "SRC General Purpose Register 3">,
-    Register<"GPR4", 0x2c, 32, [
-    ], "SRC General Purpose Register 4">,
-    Register<"GPR5", 0x30, 32, [
-    ], "SRC General Purpose Register 5">,
-    Register<"GPR6", 0x34, 32, [
-    ], "SRC General Purpose Register 6">,
-    Register<"GPR7", 0x38, 32, [
-    ], "SRC General Purpose Register 7">,
-    Register<"GPR8", 0x3c, 32, [
-    ], "SRC General Purpose Register 8">,
-    Register<"GPR9", 0x40, 32, [
-    ], "SRC General Purpose Register 9">,
-    Register<"GPR10", 0x44, 32, [
-    ], "SRC General Purpose Register 10">,
+    Register<"GPR3", 0x28, 32, [], "SRC General Purpose Register 3">,
+    Register<"GPR4", 0x2c, 32, [], "SRC General Purpose Register 4">,
+    Register<"GPR5", 0x30, 32, [], "SRC General Purpose Register 5">,
+    Register<"GPR6", 0x34, 32, [], "SRC General Purpose Register 6">,
+    Register<"GPR7", 0x38, 32, [], "SRC General Purpose Register 7">,
+    Register<"GPR8", 0x3c, 32, [], "SRC General Purpose Register 8">,
+    Register<"GPR9", 0x40, 32, [], "SRC General Purpose Register 9">,
+    Register<"GPR10", 0x44, 32, [], "SRC General Purpose Register 10">,
   ];
 }
 

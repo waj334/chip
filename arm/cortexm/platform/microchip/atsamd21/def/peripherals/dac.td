@@ -16,7 +16,11 @@ def DACPeripheral : PeripheralType<"DAC", "Digital Analog Converter"> {
       Field<"LEFTADJ", 2, 1, ReadWrite, "Left Adjusted Data">,
       Field<"VPD", 3, 1, ReadWrite, "Voltage Pump Disable">,
       Field<"BDWP", 4, 1, ReadWrite, "Bypass DATABUF Write Protection">,
-      Field<"REFSEL", 6, 2, ReadWrite, "Reference Selection", [ Enum<"INT1V", 0, "Internal 1.0V reference">, Enum<"AVCC", 1, "AVCC">, Enum<"VREFP", 2, "External reference"> ]>,
+      Field<"REFSEL", 6, 2, ReadWrite, "Reference Selection", [
+        Enum<"INT1V", 0, "Internal 1.0V reference">,
+        Enum<"AVCC", 1, "AVCC">,
+        Enum<"VREFP", 2, "External reference">,
+      ]>,
     ], "Control B">,
     Register<"EVCTRL", 0x2, 8, [
       Field<"STARTEI", 0, 1, ReadWrite, "Start Conversion Event Input">,

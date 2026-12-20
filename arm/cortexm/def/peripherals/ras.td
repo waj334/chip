@@ -10,8 +10,7 @@ def RASPeripheral : PeripheralType<"RAS", "Reliability, Availability, and Servic
       Field<"ED", 0, 2, ReadWrite, "Error reporting and logging">,
       Field<"UE", 8, 2, ReadWrite, "Enable Uncorrected error (UE) reporting as an external abort">,
     ], "Describes the RAS features that are supported">,
-    Register<"ERRCTRL0", 0x8, 32, [
-    ], "This register is RES0">,
+    Register<"ERRCTRL0", 0x8, 32, [], "This register is RES0">,
     Register<"ERRSTATUS0", 0x10, 32, [
       Field<"SERR", 0, 8, Read, "Architecturally-defined primary error code">,
       Field<"UET", 20, 2, ReadWriteOneToClear, "Uncorrectable error type">,
@@ -25,29 +24,21 @@ def RASPeripheral : PeripheralType<"RAS", "Reliability, Availability, and Servic
       Field<"V", 30, 1, ReadWriteOneToClear, "Status valid">,
       Field<"AV", 31, 1, ReadWriteOneToClear, "Address valid">,
     ], "Contains information about the Reliability, Availability, and Serviceability (RAS) event that is currently logged in record 0">,
-    Register<"ERRADDR0", 0x18, 32, [
-    ], "Contains information about the address of the Reliability, Availability, and Serviceability (RAS) event in record 0">,
+    Register<"ERRADDR0", 0x18, 32, [], "Contains information about the address of the Reliability, Availability, and Serviceability (RAS) event in record 0">,
     Register<"ERRADDR20", 0x1c, 32, [
       Field<"AI", 29, 1, ReadWrite, "Address incorrect">,
       Field<"SI", 30, 1, ReadWrite, "Security information incorrect">,
     ], "Contains information about the address of the Reliability, Availability, and Serviceability (RAS) event in record 0">,
-    Register<"ERRMISC00", 0x20, 32, [
-    ], "This register is RES0">,
+    Register<"ERRMISC00", 0x20, 32, [], "This register is RES0">,
     Register<"ERRMISC10", 0x24, 32, [
       Field<"TYPE", 0, 2, ReadWrite, "type of Reliability, Availability, and Serviceability (RAS) event logged">,
     ], "Error syndrome register for the event in record 0">,
-    Register<"ERRMISC20", 0x28, 32, [
-    ], "This register is RES0">,
-    Register<"ERRMISC30", 0x2c, 32, [
-    ], "This register is RES0">,
-    Register<"ERRMISC40", 0x30, 32, [
-    ], "This register is RES0">,
-    Register<"ERRMISC50", 0x34, 32, [
-    ], "This register is RES0">,
-    Register<"ERRMISC60", 0x38, 32, [
-    ], "This register is RES0">,
-    Register<"ERRMISC70", 0x3c, 32, [
-    ], "This register is RES0">,
+    Register<"ERRMISC20", 0x28, 32, [], "This register is RES0">,
+    Register<"ERRMISC30", 0x2c, 32, [], "This register is RES0">,
+    Register<"ERRMISC40", 0x30, 32, [], "This register is RES0">,
+    Register<"ERRMISC50", 0x34, 32, [], "This register is RES0">,
+    Register<"ERRMISC60", 0x38, 32, [], "This register is RES0">,
+    Register<"ERRMISC70", 0x3c, 32, [], "This register is RES0">,
     Register<"ERRGSR0", 0xe00, 32, [
       Field<"ERR0", 0, 1, ReadWrite, "Error record 0 is valid">,
     ], "Summarizes the valid error records">,

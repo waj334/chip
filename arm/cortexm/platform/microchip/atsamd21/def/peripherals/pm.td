@@ -7,19 +7,59 @@ def PMPeripheral : PeripheralType<"PM", "Power Manager"> {
   let registers = [
     Register<"CTRL", 0x0, 8, [], "Control">,
     Register<"SLEEP", 0x1, 8, [
-      Field<"IDLE", 0, 2, ReadWrite, "Idle Mode Configuration", [ Enum<"CPU", 0, "The CPU clock domain is stopped">, Enum<"AHB", 1, "The CPU and AHB clock domains are stopped">, Enum<"APB", 2, "The CPU, AHB and APB clock domains are stopped"> ]>,
+      Field<"IDLE", 0, 2, ReadWrite, "Idle Mode Configuration", [
+        Enum<"CPU", 0, "The CPU clock domain is stopped">,
+        Enum<"AHB", 1, "The CPU and AHB clock domains are stopped">,
+        Enum<"APB", 2, "The CPU, AHB and APB clock domains are stopped">,
+      ]>,
     ], "Sleep Mode">,
     Register<"CPUSEL", 0x8, 8, [
-      Field<"CPUDIV", 0, 3, ReadWrite, "CPU Prescaler Selection", [ Enum<"DIV1", 0, "Divide by 1">, Enum<"DIV2", 1, "Divide by 2">, Enum<"DIV4", 2, "Divide by 4">, Enum<"DIV8", 3, "Divide by 8">, Enum<"DIV16", 4, "Divide by 16">, Enum<"DIV32", 5, "Divide by 32">, Enum<"DIV64", 6, "Divide by 64">, Enum<"DIV128", 7, "Divide by 128"> ]>,
+      Field<"CPUDIV", 0, 3, ReadWrite, "CPU Prescaler Selection", [
+        Enum<"DIV1", 0, "Divide by 1">,
+        Enum<"DIV2", 1, "Divide by 2">,
+        Enum<"DIV4", 2, "Divide by 4">,
+        Enum<"DIV8", 3, "Divide by 8">,
+        Enum<"DIV16", 4, "Divide by 16">,
+        Enum<"DIV32", 5, "Divide by 32">,
+        Enum<"DIV64", 6, "Divide by 64">,
+        Enum<"DIV128", 7, "Divide by 128">,
+      ]>,
     ], "CPU Clock Select">,
     Register<"APBASEL", 0x9, 8, [
-      Field<"APBADIV", 0, 3, ReadWrite, "APBA Prescaler Selection", [ Enum<"DIV1", 0, "Divide by 1">, Enum<"DIV2", 1, "Divide by 2">, Enum<"DIV4", 2, "Divide by 4">, Enum<"DIV8", 3, "Divide by 8">, Enum<"DIV16", 4, "Divide by 16">, Enum<"DIV32", 5, "Divide by 32">, Enum<"DIV64", 6, "Divide by 64">, Enum<"DIV128", 7, "Divide by 128"> ]>,
+      Field<"APBADIV", 0, 3, ReadWrite, "APBA Prescaler Selection", [
+        Enum<"DIV1", 0, "Divide by 1">,
+        Enum<"DIV2", 1, "Divide by 2">,
+        Enum<"DIV4", 2, "Divide by 4">,
+        Enum<"DIV8", 3, "Divide by 8">,
+        Enum<"DIV16", 4, "Divide by 16">,
+        Enum<"DIV32", 5, "Divide by 32">,
+        Enum<"DIV64", 6, "Divide by 64">,
+        Enum<"DIV128", 7, "Divide by 128">,
+      ]>,
     ], "APBA Clock Select">,
     Register<"APBBSEL", 0xa, 8, [
-      Field<"APBBDIV", 0, 3, ReadWrite, "APBB Prescaler Selection", [ Enum<"DIV1", 0, "Divide by 1">, Enum<"DIV2", 1, "Divide by 2">, Enum<"DIV4", 2, "Divide by 4">, Enum<"DIV8", 3, "Divide by 8">, Enum<"DIV16", 4, "Divide by 16">, Enum<"DIV32", 5, "Divide by 32">, Enum<"DIV64", 6, "Divide by 64">, Enum<"DIV128", 7, "Divide by 128"> ]>,
+      Field<"APBBDIV", 0, 3, ReadWrite, "APBB Prescaler Selection", [
+        Enum<"DIV1", 0, "Divide by 1">,
+        Enum<"DIV2", 1, "Divide by 2">,
+        Enum<"DIV4", 2, "Divide by 4">,
+        Enum<"DIV8", 3, "Divide by 8">,
+        Enum<"DIV16", 4, "Divide by 16">,
+        Enum<"DIV32", 5, "Divide by 32">,
+        Enum<"DIV64", 6, "Divide by 64">,
+        Enum<"DIV128", 7, "Divide by 128">,
+      ]>,
     ], "APBB Clock Select">,
     Register<"APBCSEL", 0xb, 8, [
-      Field<"APBCDIV", 0, 3, ReadWrite, "APBC Prescaler Selection", [ Enum<"DIV1", 0, "Divide by 1">, Enum<"DIV2", 1, "Divide by 2">, Enum<"DIV4", 2, "Divide by 4">, Enum<"DIV8", 3, "Divide by 8">, Enum<"DIV16", 4, "Divide by 16">, Enum<"DIV32", 5, "Divide by 32">, Enum<"DIV64", 6, "Divide by 64">, Enum<"DIV128", 7, "Divide by 128"> ]>,
+      Field<"APBCDIV", 0, 3, ReadWrite, "APBC Prescaler Selection", [
+        Enum<"DIV1", 0, "Divide by 1">,
+        Enum<"DIV2", 1, "Divide by 2">,
+        Enum<"DIV4", 2, "Divide by 4">,
+        Enum<"DIV8", 3, "Divide by 8">,
+        Enum<"DIV16", 4, "Divide by 16">,
+        Enum<"DIV32", 5, "Divide by 32">,
+        Enum<"DIV64", 6, "Divide by 64">,
+        Enum<"DIV128", 7, "Divide by 128">,
+      ]>,
     ], "APBC Clock Select">,
     Register<"AHBMASK", 0x14, 32, [
       Field<"HPB0", 0, 1, ReadWrite, "HPB0 AHB Clock Mask">,

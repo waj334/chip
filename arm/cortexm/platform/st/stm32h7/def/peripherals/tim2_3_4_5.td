@@ -169,6 +169,6 @@ def TIM3 : TIM2_3_4_5Instance<"TIM3", 0x40000400>;
 def TIM4 : TIM2_3_4_5Instance<"TIM4", 0x40000800>;
 def TIM5 : TIM2_3_4_5Instance<"TIM5", 0x40000c00>;
 
-def TIM2_3_4_5PeripheralGroup : PeripheralGroup<[ TIM2, TIM3, TIM4,TIM5 ]>;
+def TIM2_3_4_5PeripheralGroup : PeripheralGroup<[ TIM2, TIM3, TIM4, TIM5 ]>;
 
 #endif // _PERIPHERALS_TIM2_3_4_5_TD

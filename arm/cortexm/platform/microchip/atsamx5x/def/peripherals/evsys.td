@@ -8,8 +8,17 @@ def EVSYS_CHANNELPeripheral : PeripheralType<"CHANNEL", ""> {
   let registers = [
     Register<"CHANNEL", 0x0, 32, [
       Field<"EVGEN", 0, 7, ReadWrite, "Event Generator Selection">,
-      Field<"PATH", 8, 2, ReadWrite, "Path Selection", [ Enum<"SYNCHRONOUS", 0, "Synchronous path">, Enum<"RESYNCHRONIZED", 1, "Resynchronized path">, Enum<"ASYNCHRONOUS", 2, "Asynchronous path"> ]>,
-      Field<"EDGSEL", 10, 2, ReadWrite, "Edge Detection Selection", [ Enum<"NO_EVT_OUTPUT", 0, "No event output when using the resynchronized or synchronous path">, Enum<"RISING_EDGE", 1, "Event detection only on the rising edge of the signal from the event generator when using the resynchronized or synchronous path">, Enum<"FALLING_EDGE", 2, "Event detection only on the falling edge of the signal from the event generator when using the resynchronized or synchronous path">, Enum<"BOTH_EDGES", 3, "Event detection on rising and falling edges of the signal from the event generator when using the resynchronized or synchronous path"> ]>,
+      Field<"PATH", 8, 2, ReadWrite, "Path Selection", [
+        Enum<"SYNCHRONOUS", 0, "Synchronous path">,
+        Enum<"RESYNCHRONIZED", 1, "Resynchronized path">,
+        Enum<"ASYNCHRONOUS", 2, "Asynchronous path">,
+      ]>,
+      Field<"EDGSEL", 10, 2, ReadWrite, "Edge Detection Selection", [
+        Enum<"NO_EVT_OUTPUT", 0, "No event output when using the resynchronized or synchronous path">,
+        Enum<"RISING_EDGE", 1, "Event detection only on the rising edge of the signal from the event generator when using the resynchronized or synchronous path">,
+        Enum<"FALLING_EDGE", 2, "Event detection only on the falling edge of the signal from the event generator when using the resynchronized or synchronous path">,
+        Enum<"BOTH_EDGES", 3, "Event detection on rising and falling edges of the signal from the event generator when using the resynchronized or synchronous path">,
+      ]>,
       Field<"RUNSTDBY", 14, 1, ReadWrite, "Run in standby">,
       Field<"ONDEMAND", 15, 1, ReadWrite, "Generic Clock On Demand">,
     ], "Channel n Control">,

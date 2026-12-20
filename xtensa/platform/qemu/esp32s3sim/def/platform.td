@@ -46,7 +46,7 @@ def ESP32S3Sim : Series<"ESP32S3Sim", ESP32S3Arch> {
   let variants = allVariants;
   let peripheralTypes = [];
   let runtimePackages = [
-      "pkg.si-go.dev/chip/xtensa/platform/qemu/esp32s3sim/def"
+    "pkg.si-go.dev/chip/xtensa/platform/qemu/esp32s3sim/def",
   ];
 }
 

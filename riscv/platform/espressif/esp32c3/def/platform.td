@@ -195,7 +195,7 @@ def ESP32C3 : Series<"ESP32C3", RV32IMC> {
   let variants = allVariants;
   let peripheralTypes = peripherals;
   let runtimePackages = [
-      "pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3/def"
+    "pkg.si-go.dev/chip/riscv/platform/espressif/esp32c3/def",
   ];
 }
 

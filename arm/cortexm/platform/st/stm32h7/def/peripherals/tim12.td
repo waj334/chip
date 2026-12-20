@@ -93,5 +93,4 @@ def TIM12Peripheral : PeripheralType<"TIM12", "General purpose timers"> {
 class TIM12Instance<string Name, int Base> : PeripheralInstance<Name, Base, TIM12Peripheral>;
 def TIM12 : TIM12Instance<"TIM12", 0x40001800>;
 
-
 #endif // _PERIPHERALS_TIM12_TD
