@@ -3,9 +3,12 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: SYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def I2CMPeripheral : PeripheralType<"I2CM", "Serial Communication Interface - I2C Master Mode"> {
   let registers = [
-    Register<"CTRLA", 0x0, 32, [
+    SyncedRegister<"CTRLA", 0x0, 32, WriteSync<"SYNCBUSY", "SWRST|ENABLE", false>, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"MODE", 2, 3, ReadWrite, "Operating Mode", [
@@ -40,7 +43,7 @@ def I2CMPeripheral : PeripheralType<"I2CM", "Serial Communication Interface - I2
       ]>,
       Field<"LOWTOUTEN", 30, 1, ReadWrite, "SCL Low Timeout Enable">,
     ], "I2CM Control A">,
-    Register<"CTRLB", 0x4, 32, [
+    SyncedRegister<"CTRLB", 0x4, 32, WriteSync<"SYNCBUSY", "SYSOP", false>, [
       Field<"SMEN", 8, 1, ReadWrite, "Smart Mode Enable">,
       Field<"QCEN", 9, 1, ReadWrite, "Quick Command Enable">,
       Field<"CMD", 16, 2, ReadWrite, "Command">,
@@ -73,7 +76,7 @@ def I2CMPeripheral : PeripheralType<"I2CM", "Serial Communication Interface - I2
       Field<"SB", 1, 1, ReadWriteOneToClear, "Slave On Bus Interrupt">,
       Field<"ERROR", 7, 1, ReadWriteOneToClear, "Combined Error Interrupt">,
     ], "I2CM Interrupt Flag Status and Clear">,
-    Register<"STATUS", 0x1a, 16, [
+    SyncedRegister<"STATUS", 0x1a, 16, WriteSync<"SYNCBUSY", "SYSOP", false>, [
       Field<"BUSERR", 0, 1, ReadWriteOneToClear, "Bus Error">,
       Field<"ARBLOST", 1, 1, ReadWriteOneToClear, "Arbitration Lost">,
       Field<"RXNACK", 2, 1, Read, "Received Not Acknowledge">,
@@ -90,14 +93,14 @@ def I2CMPeripheral : PeripheralType<"I2CM", "Serial Communication Interface - I2
       Field<"SYSOP", 2, 1, ReadOnly, "System Operation Synchronization Busy">,
       Field<"LENGTH", 4, 1, ReadOnly, "Length Synchronization Busy">,
     ], "I2CM Synchronization Busy">,
-    Register<"ADDR", 0x24, 32, [
+    SyncedRegister<"ADDR", 0x24, 32, WriteSync<"SYNCBUSY", "SYSOP", false>, [
       Field<"ADDR", 0, 11, ReadWrite, "Address Value">,
       Field<"LENEN", 13, 1, ReadWrite, "Length Enable">,
       Field<"HS", 14, 1, ReadWrite, "High Speed Mode">,
       Field<"TENBITEN", 15, 1, ReadWrite, "Ten Bit Addressing Enable">,
       Field<"LEN", 16, 8, ReadWrite, "Length">,
     ], "I2CM Address">,
-    Register<"DATA", 0x28, 8, [
+    SyncedRegister<"DATA", 0x28, 8, WriteSync<"SYNCBUSY", "SYSOP", false>, [
       Field<"DATA", 0, 8, ReadWrite, "Data Value">,
     ], "I2CM Data">,
     Register<"DBGCTRL", 0x30, 8, [

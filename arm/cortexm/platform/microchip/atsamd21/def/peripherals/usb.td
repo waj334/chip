@@ -68,9 +68,12 @@ def USB_DEVICE_ENDPOINTPeripheral : PeripheralType<"USB_DEVICE_ENDPOINT", "USB D
   ];
 }
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: SYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def USBPeripheral : PeripheralType<"USB", "Universal Serial Bus (Device Mode)"> {
   let registers = [
-    Register<"CTRLA", 0x0, 8, [
+    SyncedRegister<"CTRLA", 0x0, 8, WriteSync<"SYNCBUSY", "SWRST|ENABLE", false>, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"RUNSTDBY", 2, 1, ReadWrite, "Run in Standby Mode">,

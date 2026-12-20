@@ -178,20 +178,14 @@ func DefaultClocks() {
 
 	dpll0 := &oscctrl.Oscctrl.Dpll[0]
 	dpll0.Dpllctrla.SetEnable(false)
-	for dpll0.Dpllsyncbusy.GetEnable() {
-	}
 	dpll0.Dpllctrlb.SetRefclk(oscctrl.RegisterDpllctrlbFieldRefclkEnumGclk)
 	dpll0.Dpllctrlb.SetLtime(oscctrl.RegisterDpllctrlbFieldLtimeEnumDefault)
 	dpll0.Dpllctrlb.SetFilter(oscctrl.RegisterDpllctrlbFieldFilterEnumFilter1)
 	dpll0.Dpllratio.SetLdrfrac(0)
 	dpll0.Dpllratio.SetLdr(119)
-	for dpll0.Dpllsyncbusy.GetDpllratio() {
-	}
 	dpll0.Dpllctrla.SetOndemand(false)
 	dpll0.Dpllctrla.SetRunstdby(true)
 	dpll0.Dpllctrla.SetEnable(true)
-	for dpll0.Dpllsyncbusy.GetEnable() {
-	}
 	for !dpll0.Dpllstatus.GetClkrdy() || !dpll0.Dpllstatus.GetLock() {
 	}
 

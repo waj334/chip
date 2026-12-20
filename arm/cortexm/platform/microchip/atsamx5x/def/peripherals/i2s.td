@@ -3,9 +3,12 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: SYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def I2SPeripheral : PeripheralType<"I2S", "Inter-IC Sound Interface"> {
   let registers = [
-    Register<"CTRLA", 0x0, 8, [
+    SyncedRegister<"CTRLA", 0x0, 8, WriteSync<"SYNCBUSY", "SWRST|ENABLE|CKEN0|CKEN1|TXEN|RXEN", false>, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"CKEN0", 2, 1, ReadWrite, "Clock Unit 0 Enable">,
@@ -210,7 +213,7 @@ def I2SPeripheral : PeripheralType<"I2S", "Inter-IC Sound Interface"> {
       ]>,
       Field<"RXLOOP", 26, 1, ReadWrite, "Loop-back Test Mode">,
     ], "Rx Serializer Control">,
-    Register<"TXDATA", 0x30, 32, [
+    SyncedRegister<"TXDATA", 0x30, 32, WriteSync<"SYNCBUSY", "TXDATA", false>, [
       Field<"DATA", 0, 32, WriteOnly, "Sample Data">,
     ], "Tx Data">,
     Register<"RXDATA", 0x34, 32, [

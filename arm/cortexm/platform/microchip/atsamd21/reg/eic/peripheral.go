@@ -3,6 +3,7 @@
 package eic
 
 import (
+	"runtime"
 	"unsafe"
 	"volatile"
 )
@@ -27,10 +28,13 @@ type _eic struct {
 // RegisterCtrlType Control
 type RegisterCtrlType uint8
 
+// Load reads the register. A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlType) Load() uint8 {
 	return volatile.LoadUint8((*uint8)(r))
 }
 
+// Store writes value without waiting for the write to complete: see
+// StoreAndWait.
 func (r *RegisterCtrlType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
@@ -38,15 +42,19 @@ func (r *RegisterCtrlType) Store(value uint8) {
 // StoreBits writes 1 to the bits in mask on top of the readable plain
 // fields. Writing 1 to an action bit performs its action (clear, set or
 // toggle); the other action bits are written so that they do nothing.
+// It waits for the write to complete.
 func (r *RegisterCtrlType) StoreBits(mask uint8) {
 	volatile.StoreUint8((*uint8)(r), (volatile.LoadUint8((*uint8)(r))&0x2)|mask)
+	r.WaitWrite()
 }
 
 // ClearBits writes 0 to the bits in mask on top of the readable plain
 // fields; writing 0 to a zero-to-clear flag clears it. The other action
 // bits are written so that they do nothing.
+// It waits for the write to complete.
 func (r *RegisterCtrlType) ClearBits(mask uint8) {
 	volatile.StoreUint8((*uint8)(r), (volatile.LoadUint8((*uint8)(r))&0x2)&^mask)
+	r.WaitWrite()
 }
 
 func (r *RegisterCtrlType) HasBits(mask uint8) bool {
@@ -60,15 +68,20 @@ const (
 )
 
 // GetSwrst Software Reset
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlType) GetSwrst() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterCtrlFieldSwrstMask) != 0
 }
 
 // SetSwrst Software Reset
 //
+// The setter waits for the write to complete (see WaitWrite).
+//
 // SetSwrst sets the field, leaving the other action fields of the register as they are.
 func (r *RegisterCtrlType) SetSwrst() {
 	volatile.StoreUint8((*uint8)(r), (volatile.LoadUint8((*uint8)(r))&0x2)|RegisterCtrlFieldSwrstMask)
+	r.WaitWrite()
 }
 
 const (
@@ -77,17 +90,91 @@ const (
 )
 
 // GetEnable Enable
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlType) GetEnable() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterCtrlFieldEnableMask) != 0
 }
 
 // SetEnable Enable
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlType) SetEnable(value bool) {
 	if value {
 		volatile.StoreUint8((*uint8)(r), RegisterCtrlFieldEnableMask)
+		r.WaitWrite()
 	} else {
 		volatile.StoreUint8((*uint8)(r), 0)
+		r.WaitWrite()
 	}
+}
+
+// RegisterCtrlValue is a whole value of the CTRL register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterCtrlValue uint8
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterCtrlType) LoadValue() RegisterCtrlValue {
+	return RegisterCtrlValue(volatile.LoadUint8((*uint8)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterCtrlType) StoreValue(v RegisterCtrlValue) {
+	volatile.StoreUint8((*uint8)(r), uint8(v))
+	r.WaitWrite()
+}
+
+// GetSwrst returns the SWRST field of v.
+func (v RegisterCtrlValue) GetSwrst() bool {
+	return v&RegisterCtrlFieldSwrstMask != 0
+}
+
+// WithSwrst returns v with the SWRST field set to value.
+func (v RegisterCtrlValue) WithSwrst(value bool) RegisterCtrlValue {
+	if value {
+		return v | RegisterCtrlFieldSwrstMask
+	}
+	return v &^ RegisterCtrlFieldSwrstMask
+}
+
+// GetEnable returns the ENABLE field of v.
+func (v RegisterCtrlValue) GetEnable() bool {
+	return v&RegisterCtrlFieldEnableMask != 0
+}
+
+// WithEnable returns v with the ENABLE field set to value.
+func (v RegisterCtrlValue) WithEnable(value bool) RegisterCtrlValue {
+	if value {
+		return v | RegisterCtrlFieldEnableMask
+	}
+	return v &^ RegisterCtrlFieldEnableMask
+}
+
+// WriteComplete reports whether the last write to the register has
+// completed: STATUS.SYNCBUSY is clear. Until then the register must not be written
+// again, and a read may return a stale value.
+func (r *RegisterCtrlType) WriteComplete() bool {
+	return volatile.LoadUint8((*uint8)(unsafe.Add(unsafe.Pointer(r), 1)))&0x80 == 0
+}
+
+// WaitWrite waits, yielding, until the last write to the register has
+// completed (STATUS.SYNCBUSY is clear). It does not time out: the peripheral's
+// clock must be running.
+func (r *RegisterCtrlType) WaitWrite() {
+	for !(volatile.LoadUint8((*uint8)(unsafe.Add(unsafe.Pointer(r), 1)))&0x80 == 0) {
+		runtime.Gosched()
+	}
+}
+
+// StoreAndWait stores value, then waits for the write to complete (see
+// WaitWrite).
+func (r *RegisterCtrlType) StoreAndWait(value uint8) {
+	r.Store(value)
+	r.WaitWrite()
 }
 
 // RegisterStatusType Status

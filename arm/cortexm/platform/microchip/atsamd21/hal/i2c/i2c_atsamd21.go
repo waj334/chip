@@ -209,11 +209,9 @@ func (i *I2CM) Configure(config Config) error {
 
 	inst := i2cm.Instances[i.SERCOM]
 	inst.Ctrla.SetSwrst()
-	i.Synchronize()
 
 	inst.Ctrla.SetMode(i2cm.RegisterCtrlaFieldModeEnumI2c_master)
 	inst.Ctrlb.SetSmen(true)
-	i.Synchronize()
 
 	inst.Ctrla.SetSdahold(config.SDAHold)
 	inst.Ctrla.SetSpeed(config.Speed)
@@ -241,10 +239,8 @@ func (i *I2CM) Configure(config Config) error {
 	inst.Baud.SetBaudlow(uint8(baudLow))
 
 	inst.Ctrla.SetEnable(true)
-	i.Synchronize()
 
 	inst.Status.SetBusstate(busStateIdle)
-	i.Synchronize()
 
 	i.SetHandler(irqHandler)
 	i.Irq().Enable()
@@ -268,7 +264,6 @@ func (i *I2CM) SetFrequency(hz uint32) error {
 
 	inst := i2cm.Instances[i.SERCOM]
 	inst.Ctrla.SetEnable(false)
-	i.Synchronize()
 
 	if inst.Ctrla.GetSpeed() == HighSpeedMode {
 		inst.Baud.SetHsbaud(uint8(baudHigh))
@@ -284,10 +279,8 @@ func (i *I2CM) SetFrequency(hz uint32) error {
 	inst.Baud.SetBaudlow(uint8(baudLow))
 
 	inst.Ctrla.SetEnable(true)
-	i.Synchronize()
 
 	inst.Status.SetBusstate(busStateIdle)
-	i.Synchronize()
 
 	i.fSCL = hz
 	return nil
@@ -338,11 +331,7 @@ func (i *I2CM) initTransfer(b []byte, write, restart bool) {
 	}
 
 	if i.state == stateSendMasterCode {
-		var addr i2cm.RegisterAddrType
-		addr.SetHs(false)
-		addr.SetAddr(uint16(i.masterCode))
-		inst.Addr = addr
-		i.Synchronize()
+		inst.Addr.StoreValue(i2cm.RegisterAddrValue(0).WithHs(false).WithAddr(uint16(i.masterCode)))
 		i.state = stateSendAddress
 	}
 
@@ -356,11 +345,7 @@ func (i *I2CM) initTransfer(b []byte, write, restart bool) {
 			i.state = stateWriting
 		}
 
-		var addr i2cm.RegisterAddrType
-		addr.SetHs(isHighSpeed)
-		addr.SetAddr(address)
-		inst.Addr = addr
-		i.Synchronize()
+		inst.Addr.StoreValue(i2cm.RegisterAddrValue(0).WithHs(isHighSpeed).WithAddr(address))
 	}
 }
 
@@ -498,14 +483,12 @@ func irqHandler() {
 				if i.nbytes == len(i.buf)-1 {
 					inst.Ctrlb.SetAckact(true)
 					inst.Ctrlb.SetCmd(cmdStop)
-					i.Synchronize()
 					i.buf[i.nbytes] = inst.Data.GetData()
 					i.nbytes++
 					i.state = stateDone
 					i.busMutex.Unlock()
 				} else {
 					inst.Ctrlb.SetAckact(false)
-					i.Synchronize()
 					i.buf[i.nbytes] = inst.Data.GetData()
 					i.nbytes++
 				}
@@ -524,9 +507,8 @@ func irqHandler() {
 		default:
 			if i.state == stateWriting {
 				if len(i.buf) > 0 && i.nbytes < len(i.buf) {
-					inst.Data.Store(i.buf[i.nbytes])
+					inst.Data.StoreAndWait(i.buf[i.nbytes])
 					i.nbytes++
-					i.Synchronize()
 				} else {
 					i.state = stateDone
 					if !i.holdBus {

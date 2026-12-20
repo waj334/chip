@@ -3,9 +3,12 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: SYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def WDTPeripheral : PeripheralType<"WDT", "Watchdog Timer"> {
   let registers = [
-    Register<"CTRLA", 0x0, 8, [
+    SyncedRegister<"CTRLA", 0x0, 8, WriteSync<"SYNCBUSY", "ENABLE|WEN|ALWAYSON", false>, [
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"WEN", 2, 1, ReadWrite, "Watchdog Timer Window Mode Enable">,
       Field<"ALWAYSON", 7, 1, ReadWrite, "Always-On">,
@@ -71,7 +74,7 @@ def WDTPeripheral : PeripheralType<"WDT", "Watchdog Timer"> {
       Field<"ALWAYSON", 3, 1, ReadOnly, "Always-On Synchronization Busy">,
       Field<"CLEAR", 4, 1, ReadOnly, "Clear Synchronization Busy">,
     ], "Synchronization Busy">,
-    Register<"CLEAR", 0xc, 8, [
+    SyncedRegister<"CLEAR", 0xc, 8, WriteSync<"SYNCBUSY", "CLEAR", false>, [
       Field<"CLEAR", 0, 8, WriteOnly, "Watchdog Clear", [
         Enum<"KEY", 165, "Clear Key">,
       ]>,

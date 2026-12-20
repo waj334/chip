@@ -4,7 +4,6 @@ package atsamd21
 
 import (
 	"pkg.si-go.dev/chip/arm/cortexm"
-	"pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamd21/reg/i2cm"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/microchip/atsamd21/reg/pm"
 )
 
@@ -56,12 +55,6 @@ func (s SERCOM) BaudFP(hz uint) (uint16, uint8) {
 	baud := ratio / 1000
 	fp := ((ratio - (baud * 1000)) * 8) / 1000
 	return uint16(baud), uint8(fp)
-}
-
-func (s SERCOM) Synchronize() {
-	inst := i2cm.Instances[s]
-	for inst.Syncbusy.GetSwrst() || inst.Syncbusy.GetEnable() || inst.Syncbusy.GetSysop() {
-	}
 }
 
 func (s SERCOM) Irq() cortexm.Interrupt {

@@ -3,9 +3,12 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: SYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def ADCPeripheral : PeripheralType<"ADC", "Analog Digital Converter"> {
   let registers = [
-    Register<"CTRLA", 0x0, 16, [
+    SyncedRegister<"CTRLA", 0x0, 16, WriteSync<"SYNCBUSY", "SWRST|ENABLE", false>, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"DUALSEL", 3, 2, ReadWrite, "Dual Mode Trigger Selection", [
@@ -38,7 +41,7 @@ def ADCPeripheral : PeripheralType<"ADC", "Analog Digital Converter"> {
     Register<"DBGCTRL", 0x3, 8, [
       Field<"DBGRUN", 0, 1, ReadWrite, "Debug Run">,
     ], "Debug Control">,
-    Register<"INPUTCTRL", 0x4, 16, [
+    SyncedRegister<"INPUTCTRL", 0x4, 16, WriteSync<"SYNCBUSY", "INPUTCTRL", false>, [
       Field<"MUXPOS", 0, 5, ReadWrite, "Positive Mux Input Selection", [
         Enum<"AIN0", 0, "ADC AIN0 Pin">,
         Enum<"AIN1", 1, "ADC AIN1 Pin">,
@@ -87,7 +90,7 @@ def ADCPeripheral : PeripheralType<"ADC", "Analog Digital Converter"> {
       ]>,
       Field<"DSEQSTOP", 15, 1, ReadWrite, "Stop DMA Sequencing">,
     ], "Input Control">,
-    Register<"CTRLB", 0x6, 16, [
+    SyncedRegister<"CTRLB", 0x6, 16, WriteSync<"SYNCBUSY", "CTRLB", false>, [
       Field<"LEFTADJ", 0, 1, ReadWrite, "Left-Adjusted Result">,
       Field<"FREERUN", 1, 1, ReadWrite, "Free Running Mode">,
       Field<"CORREN", 2, 1, ReadWrite, "Digital Correction Logic Enable">,
@@ -106,7 +109,7 @@ def ADCPeripheral : PeripheralType<"ADC", "Analog Digital Converter"> {
       ]>,
       Field<"WINSS", 11, 1, ReadWrite, "Window Single Sample">,
     ], "Control B">,
-    Register<"REFCTRL", 0x8, 8, [
+    SyncedRegister<"REFCTRL", 0x8, 8, WriteSync<"SYNCBUSY", "REFCTRL", false>, [
       Field<"REFSEL", 0, 4, ReadWrite, "Reference Selection", [
         Enum<"INTREF", 0, "Internal Bandgap Reference">,
         Enum<"INTVCC0", 2, "1/2 VDDANA">,
@@ -117,7 +120,7 @@ def ADCPeripheral : PeripheralType<"ADC", "Analog Digital Converter"> {
       ]>,
       Field<"REFCOMP", 7, 1, ReadWrite, "Reference Buffer Offset Compensation Enable">,
     ], "Reference Control">,
-    Register<"AVGCTRL", 0xa, 8, [
+    SyncedRegister<"AVGCTRL", 0xa, 8, WriteSync<"SYNCBUSY", "AVGCTRL", false>, [
       Field<"SAMPLENUM", 0, 4, ReadWrite, "Number of Samples to be Collected", [
         Enum<"V_1", 0, "1 sample">,
         Enum<"V_2", 1, "2 samples">,
@@ -133,23 +136,23 @@ def ADCPeripheral : PeripheralType<"ADC", "Analog Digital Converter"> {
       ]>,
       Field<"ADJRES", 4, 3, ReadWrite, "Adjusting Result / Division Coefficient">,
     ], "Average Control">,
-    Register<"SAMPCTRL", 0xb, 8, [
+    SyncedRegister<"SAMPCTRL", 0xb, 8, WriteSync<"SYNCBUSY", "SAMPCTRL", false>, [
       Field<"SAMPLEN", 0, 6, ReadWrite, "Sampling Time Length">,
       Field<"OFFCOMP", 7, 1, ReadWrite, "Comparator Offset Compensation Enable">,
     ], "Sample Time Control">,
-    Register<"WINLT", 0xc, 16, [
+    SyncedRegister<"WINLT", 0xc, 16, WriteSync<"SYNCBUSY", "WINLT", false>, [
       Field<"WINLT", 0, 16, ReadWrite, "Window Lower Threshold">,
     ], "Window Monitor Lower Threshold">,
-    Register<"WINUT", 0xe, 16, [
+    SyncedRegister<"WINUT", 0xe, 16, WriteSync<"SYNCBUSY", "WINUT", false>, [
       Field<"WINUT", 0, 16, ReadWrite, "Window Upper Threshold">,
     ], "Window Monitor Upper Threshold">,
-    Register<"GAINCORR", 0x10, 16, [
+    SyncedRegister<"GAINCORR", 0x10, 16, WriteSync<"SYNCBUSY", "GAINCORR", false>, [
       Field<"GAINCORR", 0, 12, ReadWrite, "Gain Correction Value">,
     ], "Gain Correction">,
-    Register<"OFFSETCORR", 0x12, 16, [
+    SyncedRegister<"OFFSETCORR", 0x12, 16, WriteSync<"SYNCBUSY", "OFFSETCORR", false>, [
       Field<"OFFSETCORR", 0, 12, ReadWrite, "Offset Correction Value">,
     ], "Offset Correction">,
-    Register<"SWTRIG", 0x14, 8, [
+    SyncedRegister<"SWTRIG", 0x14, 8, WriteSync<"SYNCBUSY", "SWTRIG", false>, [
       Field<"FLUSH", 0, 1, ReadWrite, "ADC Conversion Flush">,
       Field<"START", 1, 1, ReadWrite, "Start ADC Conversion">,
     ], "Software Trigger">,

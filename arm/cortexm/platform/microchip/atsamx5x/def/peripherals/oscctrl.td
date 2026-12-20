@@ -3,15 +3,18 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: DPLLSYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def OSCCTRL_DPLLPeripheral : PeripheralType<"DPLL", ""> {
   let size = 20;
   let registers = [
-    Register<"DPLLCTRLA", 0x0, 8, [
+    SyncedRegister<"DPLLCTRLA", 0x0, 8, WriteSync<"DPLLSYNCBUSY", "ENABLE", false>, [
       Field<"ENABLE", 1, 1, ReadWrite, "DPLL Enable">,
       Field<"RUNSTDBY", 6, 1, ReadWrite, "Run in Standby">,
       Field<"ONDEMAND", 7, 1, ReadWrite, "On Demand Control">,
     ], "DPLL Control A">,
-    Register<"DPLLRATIO", 0x4, 32, [
+    SyncedRegister<"DPLLRATIO", 0x4, 32, WriteSync<"DPLLSYNCBUSY", "DPLLRATIO", false>, [
       Field<"LDR", 0, 13, ReadWrite, "Loop Divider Ratio">,
       Field<"LDRFRAC", 16, 5, ReadWrite, "Loop Divider Ratio Fractional Part">,
     ], "DPLL Ratio Control">,

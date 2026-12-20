@@ -327,8 +327,6 @@ func (p Pin) SetInterrupt(mode corepin.IRQMode, fn corepin.InterruptHandler[Pin]
 	// EIC.CONFIGn is enable-protected; disable EIC while updating SENSEn.
 	if eic.Eic.Ctrl.GetEnable() {
 		eic.Eic.Ctrl.SetEnable(false)
-		for eic.Eic.Status.GetSyncbusy() {
-		}
 	}
 
 	p.SetPMUX(PMUXFunctionA, true)
@@ -349,8 +347,6 @@ func (p Pin) SetInterrupt(mode corepin.IRQMode, fn corepin.InterruptHandler[Pin]
 	eic.Eic.Intenset.Store(1 << extint)
 
 	eic.Eic.Ctrl.SetEnable(true)
-	for eic.Eic.Status.GetSyncbusy() {
-	}
 
 	atsamd21.IrqEic.Enable()
 }

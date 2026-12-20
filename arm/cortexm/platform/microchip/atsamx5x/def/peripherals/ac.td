@@ -3,9 +3,12 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: SYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def ACPeripheral : PeripheralType<"AC", "Analog Comparators"> {
   let registers = [
-    Register<"CTRLA", 0x0, 8, [
+    SyncedRegister<"CTRLA", 0x0, 8, WriteSync<"SYNCBUSY", "SWRST|ENABLE", false>, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
     ], "Control A">,
@@ -53,7 +56,7 @@ def ACPeripheral : PeripheralType<"AC", "Analog Comparators"> {
     Register<"DBGCTRL", 0x9, 8, [
       Field<"DBGRUN", 0, 1, ReadWrite, "Debug Run">,
     ], "Debug Control">,
-    Register<"WINCTRL", 0xa, 8, [
+    SyncedRegister<"WINCTRL", 0xa, 8, WriteSync<"SYNCBUSY", "WINCTRL", false>, [
       Field<"WEN0", 0, 1, ReadWrite, "Window 0 Mode Enable">,
       Field<"WINTSEL0", 1, 2, ReadWrite, "Window 0 Interrupt Selection", [
         Enum<"ABOVE", 0, "Interrupt on signal above window">,

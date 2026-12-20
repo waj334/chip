@@ -3,9 +3,12 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: SYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def COUNT16Peripheral : PeripheralType<"COUNT16", "Basic Timer Counter - 16-bit Counter Mode"> {
   let registers = [
-    Register<"CTRLA", 0x0, 32, [
+    SyncedRegister<"CTRLA", 0x0, 32, WriteSync<"SYNCBUSY", "SWRST|ENABLE", false>, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"MODE", 2, 2, ReadWrite, "Timer Counter Mode", [
@@ -46,7 +49,7 @@ def COUNT16Peripheral : PeripheralType<"COUNT16", "Basic Timer Counter - 16-bit 
         Enum<"CAPTMAX", 2, "Maximum capture">,
       ]>,
     ], "Control A">,
-    Register<"CTRLBCLR", 0x4, 8, [
+    SyncedRegister<"CTRLBCLR", 0x4, 8, WriteSync<"SYNCBUSY", "CTRLB", false>, [
       Field<"DIR", 0, 1, ReadWriteOneToClear, "Counter Direction">,
       Field<"LUPD", 1, 1, ReadWriteOneToClear, "Lock Update">,
       Field<"ONESHOT", 2, 1, ReadWriteOneToClear, "One-Shot on Counter">,
@@ -59,7 +62,7 @@ def COUNT16Peripheral : PeripheralType<"COUNT16", "Basic Timer Counter - 16-bit 
         Enum<"DMAOS", 5, "One-shot DMA trigger">,
       ]>,
     ], "Control B Clear">,
-    Register<"CTRLBSET", 0x5, 8, [
+    SyncedRegister<"CTRLBSET", 0x5, 8, WriteSync<"SYNCBUSY", "CTRLB", false>, [
       Field<"DIR", 0, 1, ReadWriteOneToSet, "Counter Direction">,
       Field<"LUPD", 1, 1, ReadWriteOneToSet, "Lock Update">,
       Field<"ONESHOT", 2, 1, ReadWriteOneToSet, "One-Shot on Counter">,
@@ -107,7 +110,7 @@ def COUNT16Peripheral : PeripheralType<"COUNT16", "Basic Timer Counter - 16-bit 
       Field<"MC0", 4, 1, ReadWriteOneToClear, "MC Interrupt Flag 0">,
       Field<"MC1", 5, 1, ReadWriteOneToClear, "MC Interrupt Flag 1">,
     ], "Interrupt Flag Status and Clear">,
-    Register<"STATUS", 0xb, 8, [
+    SyncedRegister<"STATUS", 0xb, 8, WriteSync<"SYNCBUSY", "STATUS", false>, [
       Field<"STOP", 0, 1, Read, "Stop Status Flag">,
       Field<"SLAVE", 1, 1, Read, "Slave Status Flag">,
       Field<"PERBUFV", 3, 1, ReadWriteOneToClear, "Synchronization Busy Status">,
@@ -139,7 +142,7 @@ def COUNT16Peripheral : PeripheralType<"COUNT16", "Basic Timer Counter - 16-bit 
       Field<"CC0", 6, 1, ReadOnly, "Compare Channel 0">,
       Field<"CC1", 7, 1, ReadOnly, "Compare Channel 1">,
     ], "Synchronization Status">,
-    Register<"COUNT", 0x14, 16, [
+    SyncedRegister<"COUNT", 0x14, 16, WriteSync<"SYNCBUSY", "COUNT", false>, [
       Field<"COUNT", 0, 16, ReadWrite, "Counter Value">,
     ], "COUNT16 Count">,
     RepeatingRegister<"CC", 2, 0x1c, 16, [

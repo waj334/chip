@@ -3,9 +3,12 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: SYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def MODE0Peripheral : PeripheralType<"MODE0", "Real-Time Counter - 32-bit Counter with Single 32-bit Compare"> {
   let registers = [
-    Register<"CTRLA", 0x0, 16, [
+    SyncedRegister<"CTRLA", 0x0, 16, WriteSync<"SYNCBUSY", "SWRST|ENABLE|COUNTSYNC", false>, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"MODE", 2, 2, ReadWrite, "Operating Mode", [
@@ -133,11 +136,11 @@ def MODE0Peripheral : PeripheralType<"MODE0", "Real-Time Counter - 32-bit Counte
       Field<"GP2", 18, 1, ReadOnly, "General Purpose 2 Register Busy">,
       Field<"GP3", 19, 1, ReadOnly, "General Purpose 3 Register Busy">,
     ], "MODE0 Synchronization Busy Status">,
-    Register<"FREQCORR", 0x14, 8, [
+    SyncedRegister<"FREQCORR", 0x14, 8, WriteSync<"SYNCBUSY", "FREQCORR", false>, [
       Field<"VALUE", 0, 7, ReadWrite, "Correction Value">,
       Field<"SIGN", 7, 1, ReadWrite, "Correction Sign">,
     ], "Frequency Correction">,
-    Register<"COUNT", 0x18, 32, [
+    SyncedRegister<"COUNT", 0x18, 32, WriteSync<"SYNCBUSY", "COUNT", false>, [
       Field<"COUNT", 0, 32, ReadWrite, "Counter Value">,
     ], "MODE0 Counter Value">,
     RepeatingRegister<"COMP", 2, 0x20, 32, [

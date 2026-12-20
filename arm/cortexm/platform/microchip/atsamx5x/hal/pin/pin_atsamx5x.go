@@ -415,8 +415,6 @@ func (p Pin) SetInterrupt(mode corepin.IRQMode, fn corepin.InterruptHandler[Pin]
 	wasEnabled := eic.Eic.Ctrla.GetEnable()
 	if wasEnabled {
 		eic.Eic.Ctrla.SetEnable(false)
-		for eic.Eic.Syncbusy.GetEnable() {
-		}
 	}
 
 	p.SetPMUX(PMUXFunctionA, true)
@@ -437,8 +435,6 @@ func (p Pin) SetInterrupt(mode corepin.IRQMode, fn corepin.InterruptHandler[Pin]
 	eic.Eic.Intenset.Store(bit)
 
 	eic.Eic.Ctrla.SetEnable(true)
-	for eic.Eic.Syncbusy.GetEnable() {
-	}
 
 	irq := atsamx5x.IrqEicExtint0 + cortexm.Interrupt(extint)
 	irq.Enable()

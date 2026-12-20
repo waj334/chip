@@ -3,6 +3,7 @@
 package oscctrl
 
 import (
+	"runtime"
 	"unsafe"
 	"volatile"
 )
@@ -2098,22 +2099,29 @@ func (r *RegisterDfllsyncType) SetDfllmul(value bool) {
 // RegisterDpllctrlaType DPLL Control A
 type RegisterDpllctrlaType uint8
 
+// Load reads the register. A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterDpllctrlaType) Load() uint8 {
 	return volatile.LoadUint8((*uint8)(r))
 }
 
+// Store writes value without waiting for the write to complete: see
+// StoreAndWait.
 func (r *RegisterDpllctrlaType) Store(value uint8) {
 	volatile.StoreUint8((*uint8)(r), value)
 }
 
+// StoreBits sets the bits in mask and waits for the write to complete.
 func (r *RegisterDpllctrlaType) StoreBits(mask uint8) {
 	value := volatile.LoadUint8((*uint8)(r))
 	volatile.StoreUint8((*uint8)(r), value|mask)
+	r.WaitWrite()
 }
 
+// ClearBits clears the bits in mask and waits for the write to complete.
 func (r *RegisterDpllctrlaType) ClearBits(mask uint8) {
 	value := volatile.LoadUint8((*uint8)(r))
 	volatile.StoreUint8((*uint8)(r), value&^mask)
+	r.WaitWrite()
 }
 
 func (r *RegisterDpllctrlaType) HasBits(mask uint8) bool {
@@ -2127,17 +2135,22 @@ const (
 )
 
 // GetEnable DPLL Enable
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterDpllctrlaType) GetEnable() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterDpllctrlaFieldEnableMask) != 0
 }
 
 // SetEnable DPLL Enable
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterDpllctrlaType) SetEnable(value bool) {
 	if value {
 		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterDpllctrlaFieldEnableMask)
 	} else {
 		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterDpllctrlaFieldEnableMask)
 	}
+	r.WaitWrite()
 }
 
 const (
@@ -2146,17 +2159,22 @@ const (
 )
 
 // GetRunstdby Run in Standby
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterDpllctrlaType) GetRunstdby() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterDpllctrlaFieldRunstdbyMask) != 0
 }
 
 // SetRunstdby Run in Standby
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterDpllctrlaType) SetRunstdby(value bool) {
 	if value {
 		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterDpllctrlaFieldRunstdbyMask)
 	} else {
 		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterDpllctrlaFieldRunstdbyMask)
 	}
+	r.WaitWrite()
 }
 
 const (
@@ -2165,38 +2183,131 @@ const (
 )
 
 // GetOndemand On Demand Control
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterDpllctrlaType) GetOndemand() bool {
 	return (volatile.LoadUint8((*uint8)(r)) & RegisterDpllctrlaFieldOndemandMask) != 0
 }
 
 // SetOndemand On Demand Control
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterDpllctrlaType) SetOndemand(value bool) {
 	if value {
 		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))|RegisterDpllctrlaFieldOndemandMask)
 	} else {
 		volatile.StoreUint8((*uint8)(r), volatile.LoadUint8((*uint8)(r))&^RegisterDpllctrlaFieldOndemandMask)
 	}
+	r.WaitWrite()
+}
+
+// RegisterDpllctrlaValue is a whole value of the DPLLCTRLA register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterDpllctrlaValue uint8
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterDpllctrlaType) LoadValue() RegisterDpllctrlaValue {
+	return RegisterDpllctrlaValue(volatile.LoadUint8((*uint8)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterDpllctrlaType) StoreValue(v RegisterDpllctrlaValue) {
+	volatile.StoreUint8((*uint8)(r), uint8(v))
+	r.WaitWrite()
+}
+
+// GetEnable returns the ENABLE field of v.
+func (v RegisterDpllctrlaValue) GetEnable() bool {
+	return v&RegisterDpllctrlaFieldEnableMask != 0
+}
+
+// WithEnable returns v with the ENABLE field set to value.
+func (v RegisterDpllctrlaValue) WithEnable(value bool) RegisterDpllctrlaValue {
+	if value {
+		return v | RegisterDpllctrlaFieldEnableMask
+	}
+	return v &^ RegisterDpllctrlaFieldEnableMask
+}
+
+// GetRunstdby returns the RUNSTDBY field of v.
+func (v RegisterDpllctrlaValue) GetRunstdby() bool {
+	return v&RegisterDpllctrlaFieldRunstdbyMask != 0
+}
+
+// WithRunstdby returns v with the RUNSTDBY field set to value.
+func (v RegisterDpllctrlaValue) WithRunstdby(value bool) RegisterDpllctrlaValue {
+	if value {
+		return v | RegisterDpllctrlaFieldRunstdbyMask
+	}
+	return v &^ RegisterDpllctrlaFieldRunstdbyMask
+}
+
+// GetOndemand returns the ONDEMAND field of v.
+func (v RegisterDpllctrlaValue) GetOndemand() bool {
+	return v&RegisterDpllctrlaFieldOndemandMask != 0
+}
+
+// WithOndemand returns v with the ONDEMAND field set to value.
+func (v RegisterDpllctrlaValue) WithOndemand(value bool) RegisterDpllctrlaValue {
+	if value {
+		return v | RegisterDpllctrlaFieldOndemandMask
+	}
+	return v &^ RegisterDpllctrlaFieldOndemandMask
+}
+
+// WriteComplete reports whether the last write to the register has
+// completed: DPLLSYNCBUSY.ENABLE is clear. Until then the register must not be written
+// again, and a read may return a stale value.
+func (r *RegisterDpllctrlaType) WriteComplete() bool {
+	return volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 12)))&0x2 == 0
+}
+
+// WaitWrite waits, yielding, until the last write to the register has
+// completed (DPLLSYNCBUSY.ENABLE is clear). It does not time out: the peripheral's
+// clock must be running.
+func (r *RegisterDpllctrlaType) WaitWrite() {
+	for !(volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 12)))&0x2 == 0) {
+		runtime.Gosched()
+	}
+}
+
+// StoreAndWait stores value, then waits for the write to complete (see
+// WaitWrite).
+func (r *RegisterDpllctrlaType) StoreAndWait(value uint8) {
+	r.Store(value)
+	r.WaitWrite()
 }
 
 // RegisterDpllratioType DPLL Ratio Control
 type RegisterDpllratioType uint32
 
+// Load reads the register. A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterDpllratioType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
+// Store writes value without waiting for the write to complete: see
+// StoreAndWait.
 func (r *RegisterDpllratioType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits sets the bits in mask and waits for the write to complete.
 func (r *RegisterDpllratioType) StoreBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value|mask)
+	r.WaitWrite()
 }
 
+// ClearBits clears the bits in mask and waits for the write to complete.
 func (r *RegisterDpllratioType) ClearBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value&^mask)
+	r.WaitWrite()
 }
 
 func (r *RegisterDpllratioType) HasBits(mask uint32) bool {
@@ -2210,13 +2321,18 @@ const (
 )
 
 // GetLdr Loop Divider Ratio
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterDpllratioType) GetLdr() uint16 {
 	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterDpllratioFieldLdrMask) >> RegisterDpllratioFieldLdrShift)
 }
 
 // SetLdr Loop Divider Ratio
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterDpllratioType) SetLdr(value uint16) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDpllratioFieldLdrMask)|(uint32(value)<<RegisterDpllratioFieldLdrShift))
+	r.WaitWrite()
 }
 
 const (
@@ -2225,13 +2341,80 @@ const (
 )
 
 // GetLdrfrac Loop Divider Ratio Fractional Part
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterDpllratioType) GetLdrfrac() uint8 {
 	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterDpllratioFieldLdrfracMask) >> RegisterDpllratioFieldLdrfracShift)
 }
 
 // SetLdrfrac Loop Divider Ratio Fractional Part
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterDpllratioType) SetLdrfrac(value uint8) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDpllratioFieldLdrfracMask)|(uint32(value)<<RegisterDpllratioFieldLdrfracShift))
+	r.WaitWrite()
+}
+
+// RegisterDpllratioValue is a whole value of the DPLLRATIO register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterDpllratioValue uint32
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterDpllratioType) LoadValue() RegisterDpllratioValue {
+	return RegisterDpllratioValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterDpllratioType) StoreValue(v RegisterDpllratioValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+	r.WaitWrite()
+}
+
+// GetLdr returns the LDR field of v.
+func (v RegisterDpllratioValue) GetLdr() uint16 {
+	return uint16((v & RegisterDpllratioFieldLdrMask) >> RegisterDpllratioFieldLdrShift)
+}
+
+// WithLdr returns v with the LDR field set to value.
+func (v RegisterDpllratioValue) WithLdr(value uint16) RegisterDpllratioValue {
+	return (v &^ RegisterDpllratioFieldLdrMask) | ((RegisterDpllratioValue(value) << RegisterDpllratioFieldLdrShift) & RegisterDpllratioFieldLdrMask)
+}
+
+// GetLdrfrac returns the LDRFRAC field of v.
+func (v RegisterDpllratioValue) GetLdrfrac() uint8 {
+	return uint8((v & RegisterDpllratioFieldLdrfracMask) >> RegisterDpllratioFieldLdrfracShift)
+}
+
+// WithLdrfrac returns v with the LDRFRAC field set to value.
+func (v RegisterDpllratioValue) WithLdrfrac(value uint8) RegisterDpllratioValue {
+	return (v &^ RegisterDpllratioFieldLdrfracMask) | ((RegisterDpllratioValue(value) << RegisterDpllratioFieldLdrfracShift) & RegisterDpllratioFieldLdrfracMask)
+}
+
+// WriteComplete reports whether the last write to the register has
+// completed: DPLLSYNCBUSY.DPLLRATIO is clear. Until then the register must not be written
+// again, and a read may return a stale value.
+func (r *RegisterDpllratioType) WriteComplete() bool {
+	return volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 8)))&0x4 == 0
+}
+
+// WaitWrite waits, yielding, until the last write to the register has
+// completed (DPLLSYNCBUSY.DPLLRATIO is clear). It does not time out: the peripheral's
+// clock must be running.
+func (r *RegisterDpllratioType) WaitWrite() {
+	for !(volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 8)))&0x4 == 0) {
+		runtime.Gosched()
+	}
+}
+
+// StoreAndWait stores value, then waits for the write to complete (see
+// WaitWrite).
+func (r *RegisterDpllratioType) StoreAndWait(value uint32) {
+	r.Store(value)
+	r.WaitWrite()
 }
 
 // RegisterDpllctrlbType DPLL Control B

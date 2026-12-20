@@ -164,14 +164,16 @@ def ReadsQueueHead : ReadBack<"queue">;
 
 // A register whose writes complete some time after the bus write, when a status
 // flag in the same peripheral says so (writes that cross into another clock
-// domain: STM32 IWDG_PR/RLR/WINR, LPTIM_ARR/CMP). Writing again before then is
-// ignored or unpredictable, and reads may be stale.
+// domain: STM32 IWDG_PR/RLR/WINR, LPTIM_ARR/CMP, SAM SYNCBUSY). Writing again
+// before then is ignored or unpredictable, and reads may be stale.
 //
 // Register and Field name the status flag, in a register of the same
-// peripheral type. The write has completed when the flag reads DoneValue. If
-// ClearRegister and ClearField are set, the flag stays at DoneValue until the
-// software writes 1 to that field, and the generated code does so after each
-// completed write so that the next write can be waited for.
+// peripheral type. The write has completed when the flag reads DoneValue.
+// Field may name several busy flags joined by "|" (SAM CTRLA:
+// "SWRST|ENABLE"), with DoneValue false: the write has completed when all of
+// them are clear. If ClearRegister and ClearField are set, the flag stays at
+// DoneValue until the software writes 1 to that field, and the generated code
+// does so after each completed write so that the next write can be waited for.
 class WriteSync<string Register, string Field, bit DoneValue, string ClearRegister = "", string ClearField = ""> {
   string statusRegister = Register;
   string statusField = Field;

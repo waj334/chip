@@ -92,60 +92,45 @@ func initSYSCTRL() bool {
 	return false
 }
 
-func initGCLK0() {
-	var gendiv0 gclk.RegisterGendivType
-	gendiv0.SetDiv(1)
-	gendiv0.SetId(0)
-	gclk.Gclk.Gendiv = gendiv0
+// GENDIV and GENCTRL are written whole, ID selecting the generator, and the
+// stores wait for STATUS.SYNCBUSY.
 
-	var genctrl0 gclk.RegisterGenctrlType
-	genctrl0.SetIdc(true)
-	genctrl0.SetSrc(gclk.RegisterGenctrlFieldSrcEnumDfll48m)
-	genctrl0.SetGenen(true)
-	genctrl0.SetId(0)
-	gclk.Gclk.Genctrl = genctrl0
-	for gclk.Gclk.Status.GetSyncbusy() {
-	}
+func initGCLK0() {
+	gclk.Gclk.Gendiv.StoreValue(gclk.RegisterGendivValue(0).
+		WithId(0).
+		WithDiv(1))
+	gclk.Gclk.Genctrl.StoreValue(gclk.RegisterGenctrlValue(0).
+		WithId(0).
+		WithSrc(gclk.RegisterGenctrlFieldSrcEnumDfll48m).
+		WithIdc(true).
+		WithGenen(true))
 }
 
 func initGCLK1(useXosc32k bool) {
-	var gendiv1 gclk.RegisterGendivType
-	gendiv1.SetId(1)
-	gendiv1.SetDiv(1)
-	gclk.Gclk.Gendiv = gendiv1
-
-	var genctrl1 gclk.RegisterGenctrlType
-	genctrl1.SetId(1)
-	genctrl1.SetGenen(true)
-	genctrl1.SetIdc(true)
+	gclk.Gclk.Gendiv.StoreValue(gclk.RegisterGendivValue(0).
+		WithId(1).
+		WithDiv(1))
+	src := gclk.RegisterGenctrlFieldSrcEnumOsc32k
 	if useXosc32k {
-		genctrl1.SetSrc(gclk.RegisterGenctrlFieldSrcEnumXosc32k)
-	} else {
-		genctrl1.SetSrc(gclk.RegisterGenctrlFieldSrcEnumOsc32k)
+		src = gclk.RegisterGenctrlFieldSrcEnumXosc32k
 	}
-	gclk.Gclk.Genctrl = genctrl1
-	for gclk.Gclk.Status.GetSyncbusy() {
-	}
+	gclk.Gclk.Genctrl.StoreValue(gclk.RegisterGenctrlValue(0).
+		WithId(1).
+		WithSrc(src).
+		WithIdc(true).
+		WithGenen(true))
 }
 
 func initGCLK3() {
-	var gendiv3 gclk.RegisterGendivType
-	gendiv3.SetDiv(1)
-	gendiv3.SetId(3)
-	gclk.Gclk.Gendiv = gendiv3
-
-	var genctrl3 gclk.RegisterGenctrlType
-	genctrl3.SetRunstdby(false)
-	genctrl3.SetDivsel(gclk.RegisterGenctrlFieldDivselEnumDiv1)
-	genctrl3.SetOe(false)
-	genctrl3.SetOov(false)
-	genctrl3.SetIdc(true)
-	genctrl3.SetSrc(gclk.RegisterGenctrlFieldSrcEnumOsc8m)
-	genctrl3.SetGenen(true)
-	genctrl3.SetId(3)
-	gclk.Gclk.Genctrl = genctrl3
-	for gclk.Gclk.Status.GetSyncbusy() {
-	}
+	gclk.Gclk.Gendiv.StoreValue(gclk.RegisterGendivValue(0).
+		WithId(3).
+		WithDiv(1))
+	gclk.Gclk.Genctrl.StoreValue(gclk.RegisterGenctrlValue(0).
+		WithId(3).
+		WithSrc(gclk.RegisterGenctrlFieldSrcEnumOsc8m).
+		WithDivsel(gclk.RegisterGenctrlFieldDivselEnumDiv1).
+		WithIdc(true).
+		WithGenen(true))
 }
 
 func initDFLL() {

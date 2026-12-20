@@ -134,8 +134,6 @@ func (u *USART) Configure(config Config) error {
 
 	inst := usart_int.Instances[u.SERCOM]
 	inst.Ctrla.SetSwrst()
-	for inst.Syncbusy.GetSwrst() {
-	}
 
 	baud, fp := u.SERCOM.BaudFP(config.BaudHz)
 	inst.Ctrla.SetSampr(usart_int.RegisterCtrlaFieldSamprEnumV_16x_fractional)
@@ -170,8 +168,6 @@ func (u *USART) Configure(config Config) error {
 	default:
 		return corehal.ErrInvalidConfig
 	}
-	for inst.Syncbusy.GetCtrlb() {
-	}
 
 	inst.Ctrla.SetForm(config.FrameFormat)
 
@@ -183,18 +179,12 @@ func (u *USART) Configure(config Config) error {
 	default:
 		return corehal.ErrInvalidConfig
 	}
-	for inst.Syncbusy.GetCtrlb() {
-	}
 
 	if config.ReceiveEnabled {
 		inst.Ctrlb.SetRxen(true)
-		for inst.Syncbusy.GetCtrlb() {
-		}
 	}
 	if config.TransmitEnabled {
 		inst.Ctrlb.SetTxen(true)
-		for inst.Syncbusy.GetCtrlb() {
-		}
 	}
 
 	u.rxBuffer = ringbuffer.New(config.RXBufferSize)
@@ -211,8 +201,6 @@ func (u *USART) Configure(config Config) error {
 	}
 
 	inst.Ctrla.SetEnable(true)
-	for inst.Syncbusy.GetEnable() {
-	}
 	return nil
 }
 
@@ -302,14 +290,10 @@ func (u *USART) SetBaudRate(hz uint32) error {
 	}
 	inst := usart_int.Instances[u.SERCOM]
 	inst.Ctrla.SetEnable(false)
-	for inst.Syncbusy.GetEnable() {
-	}
 	baud, fp := u.SERCOM.BaudFP(uint(hz))
 	inst.Baud.SetFracfpbaud(baud)
 	inst.Baud.SetFracfpfp(fp)
 	inst.Ctrla.SetEnable(true)
-	for inst.Syncbusy.GetEnable() {
-	}
 	return nil
 }
 

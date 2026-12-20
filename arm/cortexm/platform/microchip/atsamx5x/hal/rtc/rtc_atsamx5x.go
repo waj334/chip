@@ -139,22 +139,14 @@ func (r *Rtc) ConfigureCalendar(config CalendarConfig) error {
 	SOURCE_CLK_FREQUENCY = 1_024
 
 	mode2.Mode2.Ctrla.SetEnable(false)
-	for mode2.Mode2.Syncbusy.GetEnable() {
-	}
 	mode2.Mode2.Ctrla.SetSwrst()
-	for mode2.Mode2.Syncbusy.GetSwrst() {
-	}
 
 	mode2.Mode2.Ctrla.SetMode(mode2.RegisterCtrlaFieldModeEnumClock)
 	mode2.Mode2.Ctrla.SetClkrep(false) // 24-hour mode
 	mode2.Mode2.Ctrla.SetPrescaler(mode2.RegisterCtrlaFieldPrescalerEnumDiv1024)
 	mode2.Mode2.Ctrla.SetClocksync(true)
-	for mode2.Mode2.Syncbusy.GetClocksync() {
-	}
 
 	mode2.Mode2.Ctrla.SetEnable(true)
-	for mode2.Mode2.Syncbusy.GetEnable() {
-	}
 
 	r.calendarMode = true
 	r.timeValid = false
@@ -172,14 +164,10 @@ func (r *Rtc) Configure(config Config) error {
 	}
 
 	mode0.Mode0.Ctrla.SetEnable(false)
-	for mode0.Mode0.Syncbusy.GetEnable() {
-	}
 
 	mode0.Mode0.Ctrla.SetMatchclr(config.ClearOnMatch)
 	mode0.Mode0.Ctrla.SetMode(mode0.RegisterCtrlaFieldModeEnumCount32)
 	mode0.Mode0.Ctrla.SetCountsync(true)
-	for mode0.Mode0.Syncbusy.GetCountsync() {
-	}
 
 	r.setCompareValueLocked(config.Compare)
 
@@ -225,12 +213,8 @@ func (r *Rtc) Configure(config Config) error {
 	}
 
 	mode0.Mode0.Count.SetCount(config.Value)
-	for mode0.Mode0.Syncbusy.GetCount() {
-	}
 
 	mode0.Mode0.Ctrla.SetEnable(true)
-	for mode0.Mode0.Syncbusy.GetEnable() {
-	}
 
 	r.calendarMode = false
 	r.frequency = SOURCE_CLK_FREQUENCY / (1 << r.prescaler)
@@ -301,16 +285,13 @@ func (r *Rtc) Set(t time.Time) error {
 	defer r.mutex.Unlock()
 
 	if r.calendarMode {
-		var clk mode2.RegisterClockType
-		clk.SetYear(uint8(utc.Year() - calendarBaseYear))
-		clk.SetMonth(uint8(utc.Month()))
-		clk.SetDay(uint8(utc.Day()))
-		clk.SetHour(mode2.RegisterClockFieldHourEnumType(utc.Hour()))
-		clk.SetMinute(uint8(utc.Minute()))
-		clk.SetSecond(uint8(utc.Second()))
-		mode2.Mode2.Clock = clk
-		for mode2.Mode2.Syncbusy.GetClock() {
-		}
+		mode2.Mode2.Clock.StoreValue(mode2.RegisterClockValue(0).
+			WithYear(uint8(utc.Year() - calendarBaseYear)).
+			WithMonth(uint8(utc.Month())).
+			WithDay(uint8(utc.Day())).
+			WithHour(mode2.RegisterClockFieldHourEnumType(utc.Hour())).
+			WithMinute(uint8(utc.Minute())).
+			WithSecond(uint8(utc.Second())))
 		r.timeValid = true
 		return nil
 	}
@@ -341,8 +322,6 @@ func (r *Rtc) Value() uint32 {
 
 func (r *Rtc) SetValue(value uint32) {
 	mode0.Mode0.Count.SetCount(value)
-	for mode0.Mode0.Syncbusy.GetCount() {
-	}
 }
 
 func (r *Rtc) CompareValue() [2]uint32 {

@@ -110,8 +110,9 @@ func (c *Usb) Start() error {
 	}
 
 	// 4. Software-reset the USB peripheral.
+	// SetSwrst waits for SYNCBUSY.SWRST; CTRLA.SWRST clears with it.
 	usbreg.Usb.Ctrla.SetSwrst()
-	for usbreg.Usb.Syncbusy.GetSwrst() || usbreg.Usb.Ctrla.GetSwrst() {
+	for usbreg.Usb.Ctrla.GetSwrst() {
 	}
 
 	// 5. Load factory USB pad calibration values from NVM OTP4 (0x00806024).
@@ -137,10 +138,9 @@ func (c *Usb) Start() error {
 	// 6. Configure Device mode, SRAM descriptor table address, and Full-Speed operation.
 	usbreg.Usb.Descadd.Store(uint32(uintptr(unsafe.Pointer(&epTable[0]))))
 
-	var ctrla usbreg.RegisterCtrlaType
-	ctrla.SetMode(usbreg.RegisterCtrlaFieldModeEnumDevice)
-	ctrla.SetRunstdby(true)
-	usbreg.Usb.Ctrla = ctrla
+	usbreg.Usb.Ctrla.StoreValue(usbreg.RegisterCtrlaValue(0).
+		WithMode(usbreg.RegisterCtrlaFieldModeEnumDevice).
+		WithRunstdby(true))
 
 	var ctrlb usbreg.RegisterCtrlbType
 	ctrlb.SetSpdconf(usbreg.RegisterCtrlbFieldSpdconfEnumFs)
@@ -154,8 +154,6 @@ func (c *Usb) Start() error {
 	atsamd21.IrqUsb.Enable()
 
 	usbreg.Usb.Ctrla.SetEnable(true)
-	for usbreg.Usb.Syncbusy.GetEnable() {
-	}
 	usbreg.Usb.Ctrlb.SetDetach(false)
 	return nil
 }
@@ -172,8 +170,6 @@ func (c *Usb) Stop() {
 		asm.Inline(`nop`)
 	}
 	usbreg.Usb.Ctrla.SetEnable(false)
-	for usbreg.Usb.Syncbusy.GetEnable() {
-	}
 	c.started = false
 }
 

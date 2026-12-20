@@ -3,9 +3,12 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: SYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def SPISPeripheral : PeripheralType<"SPIS", "Serial Communication Interface - SPI Slave Mode"> {
   let registers = [
-    Register<"CTRLA", 0x0, 32, [
+    SyncedRegister<"CTRLA", 0x0, 32, WriteSync<"SYNCBUSY", "SWRST|ENABLE", false>, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"MODE", 2, 3, ReadWrite, "Operating Mode", [
@@ -45,7 +48,7 @@ def SPISPeripheral : PeripheralType<"SPIS", "Serial Communication Interface - SP
         Enum<"LSB", 1, "LSB is transferred first">,
       ]>,
     ], "SPIS Control A">,
-    Register<"CTRLB", 0x4, 32, [
+    SyncedRegister<"CTRLB", 0x4, 32, WriteSync<"SYNCBUSY", "CTRLB", false>, [
       Field<"CHSIZE", 0, 3, ReadWrite, "Character Size", [
         Enum<"V_8_BIT", 0, "8 bits">,
         Enum<"V_9_BIT", 1, "9 bits">,
@@ -101,7 +104,7 @@ def SPISPeripheral : PeripheralType<"SPIS", "Serial Communication Interface - SP
       Field<"CTRLB", 2, 1, ReadOnly, "CTRLB Synchronization Busy">,
       Field<"LENGTH", 4, 1, ReadOnly, "LENGTH Synchronization Busy">,
     ], "SPIS Synchronization Busy">,
-    Register<"LENGTH", 0x22, 16, [
+    SyncedRegister<"LENGTH", 0x22, 16, WriteSync<"SYNCBUSY", "LENGTH", false>, [
       Field<"LEN", 0, 8, ReadWrite, "Data Length">,
       Field<"LENEN", 8, 1, ReadWrite, "Data Length Enable">,
     ], "SPIS Length">,

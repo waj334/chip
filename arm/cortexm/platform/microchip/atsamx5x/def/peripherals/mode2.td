@@ -3,9 +3,12 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: SYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def MODE2Peripheral : PeripheralType<"MODE2", "Real-Time Counter - Clock/Calendar with Alarm"> {
   let registers = [
-    Register<"CTRLA", 0x0, 16, [
+    SyncedRegister<"CTRLA", 0x0, 16, WriteSync<"SYNCBUSY", "SWRST|ENABLE|CLOCKSYNC", false>, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"MODE", 2, 2, ReadWrite, "Operating Mode", [
@@ -136,11 +139,11 @@ def MODE2Peripheral : PeripheralType<"MODE2", "Real-Time Counter - Clock/Calenda
       Field<"GP2", 18, 1, ReadOnly, "General Purpose 2 Register Busy">,
       Field<"GP3", 19, 1, ReadOnly, "General Purpose 3 Register Busy">,
     ], "MODE2 Synchronization Busy Status">,
-    Register<"FREQCORR", 0x14, 8, [
+    SyncedRegister<"FREQCORR", 0x14, 8, WriteSync<"SYNCBUSY", "FREQCORR", false>, [
       Field<"VALUE", 0, 7, ReadWrite, "Correction Value">,
       Field<"SIGN", 7, 1, ReadWrite, "Correction Sign">,
     ], "Frequency Correction">,
-    Register<"CLOCK", 0x18, 32, [
+    SyncedRegister<"CLOCK", 0x18, 32, WriteSync<"SYNCBUSY", "CLOCK", false>, [
       Field<"SECOND", 0, 6, ReadWrite, "Second">,
       Field<"MINUTE", 6, 6, ReadWrite, "Minute">,
       Field<"HOUR", 12, 5, ReadWrite, "Hour", [
@@ -151,7 +154,7 @@ def MODE2Peripheral : PeripheralType<"MODE2", "Real-Time Counter - Clock/Calenda
       Field<"MONTH", 22, 4, ReadWrite, "Month">,
       Field<"YEAR", 26, 6, ReadWrite, "Year">,
     ], "MODE2 Clock Value">,
-    Register<"ALARM0", 0x20, 32, [
+    SyncedRegister<"ALARM0", 0x20, 32, WriteSync<"SYNCBUSY", "ALARM0", false>, [
       Field<"SECOND", 0, 6, ReadWrite, "Second">,
       Field<"MINUTE", 6, 6, ReadWrite, "Minute">,
       Field<"HOUR", 12, 5, ReadWrite, "Hour", [
@@ -162,7 +165,7 @@ def MODE2Peripheral : PeripheralType<"MODE2", "Real-Time Counter - Clock/Calenda
       Field<"MONTH", 22, 4, ReadWrite, "Month">,
       Field<"YEAR", 26, 6, ReadWrite, "Year">,
     ], "MODE2_ALARM Alarm n Value">,
-    Register<"MASK0", 0x24, 8, [
+    SyncedRegister<"MASK0", 0x24, 8, WriteSync<"SYNCBUSY", "MASK0", false>, [
       Field<"SEL", 0, 3, ReadWrite, "Alarm Mask Selection", [
         Enum<"OFF", 0, "Alarm Disabled">,
         Enum<"SS", 1, "Match seconds only">,
@@ -173,7 +176,7 @@ def MODE2Peripheral : PeripheralType<"MODE2", "Real-Time Counter - Clock/Calenda
         Enum<"YYMMDDHHMMSS", 6, "Match seconds, minutes, hours, days, months, and years">,
       ]>,
     ], "MODE2_ALARM Alarm n Mask">,
-    Register<"ALARM1", 0x28, 32, [
+    SyncedRegister<"ALARM1", 0x28, 32, WriteSync<"SYNCBUSY", "ALARM1", false>, [
       Field<"SECOND", 0, 6, ReadWrite, "Second">,
       Field<"MINUTE", 6, 6, ReadWrite, "Minute">,
       Field<"HOUR", 12, 5, ReadWrite, "Hour", [
@@ -184,7 +187,7 @@ def MODE2Peripheral : PeripheralType<"MODE2", "Real-Time Counter - Clock/Calenda
       Field<"MONTH", 22, 4, ReadWrite, "Month">,
       Field<"YEAR", 26, 6, ReadWrite, "Year">,
     ], "MODE2_ALARM Alarm n Value">,
-    Register<"MASK1", 0x2c, 8, [
+    SyncedRegister<"MASK1", 0x2c, 8, WriteSync<"SYNCBUSY", "MASK1", false>, [
       Field<"SEL", 0, 3, ReadWrite, "Alarm Mask Selection", [
         Enum<"OFF", 0, "Alarm Disabled">,
         Enum<"SS", 1, "Match seconds only">,

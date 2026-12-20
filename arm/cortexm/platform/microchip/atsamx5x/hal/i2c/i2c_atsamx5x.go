@@ -216,11 +216,9 @@ func (i *I2CM) Configure(config Config) error {
 
 	inst := i2cm.Instances[i.SERCOM]
 	inst.Ctrla.SetSwrst()
-	i.Synchronize()
 
 	inst.Ctrla.SetMode(i2cm.RegisterCtrlaFieldModeEnumI2c_master)
 	inst.Ctrlb.SetSmen(true)
-	i.Synchronize()
 
 	inst.Ctrla.SetSdahold(config.SDAHold)
 	inst.Ctrla.SetSpeed(config.Speed)
@@ -254,10 +252,8 @@ func (i *I2CM) Configure(config Config) error {
 	inst.Baud.SetBaudlow(uint8(baudLow))
 
 	inst.Ctrla.SetEnable(true)
-	i.Synchronize()
 
 	inst.Status.SetBusstate(busStateIdle)
-	i.Synchronize()
 
 	atsamx5x.SERCOMHandlers[i.SERCOM][0].Set(irqMBHandler)
 	atsamx5x.SERCOMHandlers[i.SERCOM][1].Set(irqSBHandler)
@@ -285,7 +281,6 @@ func (i *I2CM) SetFrequency(hz uint32) error {
 
 	inst := i2cm.Instances[i.SERCOM]
 	inst.Ctrla.SetEnable(false)
-	i.Synchronize()
 
 	if inst.Ctrla.GetSpeed() == HighSpeedMode {
 		inst.Baud.SetHsbaud(uint8(baudHigh))
@@ -301,10 +296,8 @@ func (i *I2CM) SetFrequency(hz uint32) error {
 	inst.Baud.SetBaudlow(uint8(baudLow))
 
 	inst.Ctrla.SetEnable(true)
-	i.Synchronize()
 
 	inst.Status.SetBusstate(busStateIdle)
-	i.Synchronize()
 
 	i.fSCL = hz
 	return nil
@@ -355,11 +348,7 @@ func (i *I2CM) initTransfer(b []byte, write, restart bool) {
 	}
 
 	if i.state == stateSendMasterCode {
-		var addr i2cm.RegisterAddrType
-		addr.SetHs(false)
-		addr.SetAddr(uint16(i.masterCode))
-		inst.Addr = addr
-		i.Synchronize()
+		inst.Addr.StoreValue(i2cm.RegisterAddrValue(0).WithHs(false).WithAddr(uint16(i.masterCode)))
 		i.state = stateSendAddress
 	}
 
@@ -373,11 +362,7 @@ func (i *I2CM) initTransfer(b []byte, write, restart bool) {
 			i.state = stateWriting
 		}
 
-		var addr i2cm.RegisterAddrType
-		addr.SetHs(isHighSpeed)
-		addr.SetAddr(address)
-		inst.Addr = addr
-		i.Synchronize()
+		inst.Addr.StoreValue(i2cm.RegisterAddrValue(0).WithHs(isHighSpeed).WithAddr(address))
 	}
 }
 
@@ -523,7 +508,7 @@ func irqMBHandler() {
 					}
 					ptr := (*uint32)(unsafe.Pointer(&inst.Data))
 					volatile.StoreUint32(ptr, data)
-					i.Synchronize()
+					inst.Data.WaitWrite()
 				} else {
 					i.state = stateDone
 					if !i.holdBus {
@@ -567,7 +552,6 @@ func irqSBHandler() {
 				} else {
 					inst.Ctrlb.SetAckact(false)
 				}
-				i.Synchronize()
 
 				value := volatile.LoadUint32(ptr)
 				for k := 0; k < width && i.nbytes < len(i.buf); k++ {

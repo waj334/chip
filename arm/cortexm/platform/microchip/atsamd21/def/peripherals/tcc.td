@@ -3,9 +3,12 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: SYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def TCCPeripheral : PeripheralType<"TCC", "Timer Counter Control"> {
   let registers = [
-    Register<"CTRLA", 0x0, 32, [
+    SyncedRegister<"CTRLA", 0x0, 32, WriteSync<"SYNCBUSY", "SWRST|ENABLE", false>, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"RESOLUTION", 5, 2, ReadWrite, "Enhanced Resolution", [
@@ -36,7 +39,7 @@ def TCCPeripheral : PeripheralType<"TCC", "Timer Counter Control"> {
       Field<"CPTEN2", 26, 1, ReadWrite, "Capture Channel 2 Enable">,
       Field<"CPTEN3", 27, 1, ReadWrite, "Capture Channel 3 Enable">,
     ], "Control A">,
-    Register<"CTRLBCLR", 0x4, 8, [
+    SyncedRegister<"CTRLBCLR", 0x4, 8, WriteSync<"SYNCBUSY", "CTRLB", false>, [
       Field<"DIR", 0, 1, ReadWriteOneToClear, "Counter Direction">,
       Field<"LUPD", 1, 1, ReadWriteOneToClear, "Lock Update">,
       Field<"ONESHOT", 2, 1, ReadWriteOneToClear, "One-Shot">,
@@ -54,7 +57,7 @@ def TCCPeripheral : PeripheralType<"TCC", "Timer Counter Control"> {
         Enum<"READSYNC", 4, "Force COUNT read synchronization">,
       ]>,
     ], "Control B Clear">,
-    Register<"CTRLBSET", 0x5, 8, [
+    SyncedRegister<"CTRLBSET", 0x5, 8, WriteSync<"SYNCBUSY", "CTRLB", false>, [
       Field<"DIR", 0, 1, ReadWriteOneToSet, "Counter Direction">,
       Field<"LUPD", 1, 1, ReadWriteOneToSet, "Lock Update">,
       Field<"ONESHOT", 2, 1, ReadWriteOneToSet, "One-Shot">,
@@ -301,7 +304,7 @@ def TCCPeripheral : PeripheralType<"TCC", "Timer Counter Control"> {
       Field<"MC2", 18, 1, ReadWriteOneToClear, "Match or Capture 2">,
       Field<"MC3", 19, 1, ReadWriteOneToClear, "Match or Capture 3">,
     ], "Interrupt Flag Status and Clear">,
-    Register<"STATUS", 0x30, 32, [
+    SyncedRegister<"STATUS", 0x30, 32, WriteSync<"SYNCBUSY", "STATUS", false>, [
       Field<"STOP", 0, 1, Read, "Stop">,
       Field<"IDX", 1, 1, Read, "Ramp">,
       Field<"DFS", 3, 1, ReadWriteOneToClear, "Non-Recoverable Debug Fault State">,
@@ -326,13 +329,13 @@ def TCCPeripheral : PeripheralType<"TCC", "Timer Counter Control"> {
       Field<"CMP2", 26, 1, Read, "Compare Channel 2 Value">,
       Field<"CMP3", 27, 1, Read, "Compare Channel 3 Value">,
     ], "Status">,
-    Register<"COUNT", 0x34, 32, [
+    SyncedRegister<"COUNT", 0x34, 32, WriteSync<"SYNCBUSY", "COUNT", false>, [
       Field<"DEFAULT_COUNT", 0, 24, ReadWrite, "Counter Value">,
       Field<"DITH4_COUNT", 4, 20, ReadWrite, "Counter Value">,
       Field<"DITH5_COUNT", 5, 19, ReadWrite, "Counter Value">,
       Field<"DITH6_COUNT", 6, 18, ReadWrite, "Counter Value">,
     ], "Count">,
-    Register<"PATT", 0x38, 16, [
+    SyncedRegister<"PATT", 0x38, 16, WriteSync<"SYNCBUSY", "PATT", false>, [
       Field<"PGE0", 0, 1, ReadWrite, "Pattern Generator 0 Output Enable">,
       Field<"PGE1", 1, 1, ReadWrite, "Pattern Generator 1 Output Enable">,
       Field<"PGE2", 2, 1, ReadWrite, "Pattern Generator 2 Output Enable">,
@@ -350,7 +353,7 @@ def TCCPeripheral : PeripheralType<"TCC", "Timer Counter Control"> {
       Field<"PGV6", 14, 1, ReadWrite, "Pattern Generator 6 Output Value">,
       Field<"PGV7", 15, 1, ReadWrite, "Pattern Generator 7 Output Value">,
     ], "Pattern">,
-    Register<"WAVE", 0x3c, 32, [
+    SyncedRegister<"WAVE", 0x3c, 32, WriteSync<"SYNCBUSY", "WAVE", false>, [
       Field<"WAVEGEN", 0, 3, ReadWrite, "Waveform Generation", [
         Enum<"NFRQ", 0, "Normal frequency">,
         Enum<"MFRQ", 1, "Match frequency">,
@@ -379,7 +382,7 @@ def TCCPeripheral : PeripheralType<"TCC", "Timer Counter Control"> {
       Field<"SWAP2", 26, 1, ReadWrite, "Swap DTI Output Pair 2">,
       Field<"SWAP3", 27, 1, ReadWrite, "Swap DTI Output Pair 3">,
     ], "Waveform Control">,
-    Register<"PER", 0x40, 32, [
+    SyncedRegister<"PER", 0x40, 32, WriteSync<"SYNCBUSY", "PER", false>, [
       Field<"DITH4_DITHERCY", 0, 4, ReadWrite, "Dithering Cycle Number">,
       Field<"DITH5_DITHERCY", 0, 5, ReadWrite, "Dithering Cycle Number">,
       Field<"DITH6_DITHERCY", 0, 6, ReadWrite, "Dithering Cycle Number">,
@@ -397,7 +400,7 @@ def TCCPeripheral : PeripheralType<"TCC", "Timer Counter Control"> {
       Field<"DITH5_CC", 5, 19, ReadWrite, "Channel Compare/Capture Value">,
       Field<"DITH6_CC", 6, 18, ReadWrite, "Channel Compare/Capture Value">,
     ], "Compare and Capture">,
-    Register<"PATTB", 0x64, 16, [
+    SyncedRegister<"PATTB", 0x64, 16, WriteSync<"SYNCBUSY", "PATTB", false>, [
       Field<"PGEB0", 0, 1, ReadWrite, "Pattern Generator 0 Output Enable Buffer">,
       Field<"PGEB1", 1, 1, ReadWrite, "Pattern Generator 1 Output Enable Buffer">,
       Field<"PGEB2", 2, 1, ReadWrite, "Pattern Generator 2 Output Enable Buffer">,
@@ -415,7 +418,7 @@ def TCCPeripheral : PeripheralType<"TCC", "Timer Counter Control"> {
       Field<"PGVB6", 14, 1, ReadWrite, "Pattern Generator 6 Output Enable">,
       Field<"PGVB7", 15, 1, ReadWrite, "Pattern Generator 7 Output Enable">,
     ], "Pattern Buffer">,
-    Register<"WAVEB", 0x68, 32, [
+    SyncedRegister<"WAVEB", 0x68, 32, WriteSync<"SYNCBUSY", "WAVEB", false>, [
       Field<"WAVEGENB", 0, 3, ReadWrite, "Waveform Generation Buffer", [
         Enum<"NFRQ", 0, "Normal frequency">,
         Enum<"MFRQ", 1, "Match frequency">,
@@ -444,7 +447,7 @@ def TCCPeripheral : PeripheralType<"TCC", "Timer Counter Control"> {
       Field<"SWAPB2", 26, 1, ReadWrite, "Swap DTI Output Pair 2 Buffer">,
       Field<"SWAPB3", 27, 1, ReadWrite, "Swap DTI Output Pair 3 Buffer">,
     ], "Waveform Control Buffer">,
-    Register<"PERB", 0x6c, 32, [
+    SyncedRegister<"PERB", 0x6c, 32, WriteSync<"SYNCBUSY", "PERB", false>, [
       Field<"DITH4_DITHERCYB", 0, 4, ReadWrite, "Dithering Buffer Cycle Number">,
       Field<"DITH5_DITHERCYB", 0, 5, ReadWrite, "Dithering Buffer Cycle Number">,
       Field<"DITH6_DITHERCYB", 0, 6, ReadWrite, "Dithering Buffer Cycle Number">,

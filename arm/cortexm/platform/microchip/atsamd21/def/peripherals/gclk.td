@@ -3,9 +3,12 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: STATUS reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def GCLKPeripheral : PeripheralType<"GCLK", "Generic Clock Generator"> {
   let registers = [
-    Register<"CTRL", 0x0, 8, [
+    SyncedRegister<"CTRL", 0x0, 8, WriteSync<"STATUS", "SYNCBUSY", false>, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
     ], "Control">,
     Register<"STATUS", 0x1, 8, [
@@ -64,7 +67,7 @@ def GCLKPeripheral : PeripheralType<"GCLK", "Generic Clock Generator"> {
       Field<"CLKEN", 14, 1, ReadWrite, "Clock Enable">,
       Field<"WRTLOCK", 15, 1, ReadWrite, "Write Lock">,
     ], "Generic Clock Control">,
-    Register<"GENCTRL", 0x4, 32, [
+    SyncedRegister<"GENCTRL", 0x4, 32, WriteSync<"STATUS", "SYNCBUSY", false>, [
       Field<"ID", 0, 4, ReadWrite, "Generic Clock Generator Selection">,
       Field<"SRC", 8, 5, ReadWrite, "Source Select", [
         Enum<"XOSC", 0, "XOSC oscillator output">,
@@ -87,7 +90,7 @@ def GCLKPeripheral : PeripheralType<"GCLK", "Generic Clock Generator"> {
       ]>,
       Field<"RUNSTDBY", 21, 1, ReadWrite, "Run in Standby">,
     ], "Generic Clock Generator Control">,
-    Register<"GENDIV", 0x8, 32, [
+    SyncedRegister<"GENDIV", 0x8, 32, WriteSync<"STATUS", "SYNCBUSY", false>, [
       Field<"ID", 0, 4, ReadWrite, "Generic Clock Generator Selection">,
       Field<"DIV", 8, 16, ReadWrite, "Division Factor">,
     ], "Generic Clock Generator Division">,

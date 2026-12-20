@@ -3,9 +3,12 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: SYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def USART_EXTPeripheral : PeripheralType<"USART_EXT", "Serial Communication Interface - USART EXTERNAL CLOCK Mode"> {
   let registers = [
-    Register<"CTRLA", 0x0, 32, [
+    SyncedRegister<"CTRLA", 0x0, 32, WriteSync<"SYNCBUSY", "SWRST|ENABLE", false>, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"MODE", 2, 3, ReadWrite, "Operating Mode", [
@@ -61,7 +64,7 @@ def USART_EXTPeripheral : PeripheralType<"USART_EXT", "Serial Communication Inte
         Enum<"LSB", 1, "LSB is transmitted first">,
       ]>,
     ], "USART_EXT Control A">,
-    Register<"CTRLB", 0x4, 32, [
+    SyncedRegister<"CTRLB", 0x4, 32, WriteSync<"SYNCBUSY", "CTRLB", false>, [
       Field<"CHSIZE", 0, 3, ReadWrite, "Character Size", [
         Enum<"V_8_BIT", 0, "8 Bits">,
         Enum<"V_9_BIT", 1, "9 Bits">,

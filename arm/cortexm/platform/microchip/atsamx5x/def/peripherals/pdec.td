@@ -3,9 +3,12 @@
 
 include "base.td"
 
+// Writes to the SyncedRegisters below are synchronized to the peripheral
+// clock: SYNCBUSY reports the write in progress (datasheet "Write-Synchronized"
+// property). Repeated and read-synchronized registers are not marked.
 def PDECPeripheral : PeripheralType<"PDEC", "Quadrature Decodeur"> {
   let registers = [
-    Register<"CTRLA", 0x0, 32, [
+    SyncedRegister<"CTRLA", 0x0, 32, WriteSync<"SYNCBUSY", "SWRST|ENABLE", false>, [
       Field<"SWRST", 0, 1, ReadWriteOneToSet, "Software Reset">,
       Field<"ENABLE", 1, 1, ReadWrite, "Enable">,
       Field<"MODE", 2, 2, ReadWrite, "Operation Mode", [
@@ -33,7 +36,7 @@ def PDECPeripheral : PeripheralType<"PDEC", "Quadrature Decodeur"> {
       Field<"ANGULAR", 24, 3, ReadWrite, "Angular Counter Length">,
       Field<"MAXCMP", 28, 4, ReadWrite, "Maximum Consecutive Missing Pulses">,
     ], "Control A">,
-    Register<"CTRLBCLR", 0x4, 8, [
+    SyncedRegister<"CTRLBCLR", 0x4, 8, WriteSync<"SYNCBUSY", "CTRLB", false>, [
       Field<"LUPD", 1, 1, ReadWriteOneToClear, "Lock Update">,
       Field<"CMD", 5, 3, ReadWriteOneToClear, "Command", [
         Enum<"NONE", 0, "No action">,
@@ -44,7 +47,7 @@ def PDECPeripheral : PeripheralType<"PDEC", "Quadrature Decodeur"> {
         Enum<"STOP", 5, "Stop QDEC/HALL">,
       ]>,
     ], "Control B Clear">,
-    Register<"CTRLBSET", 0x5, 8, [
+    SyncedRegister<"CTRLBSET", 0x5, 8, WriteSync<"SYNCBUSY", "CTRLB", false>, [
       Field<"LUPD", 1, 1, ReadWriteOneToSet, "Lock Update">,
       Field<"CMD", 5, 3, ReadWriteOneToSet, "Command", [
         Enum<"NONE", 0, "No action">,
@@ -94,7 +97,7 @@ def PDECPeripheral : PeripheralType<"PDEC", "Quadrature Decodeur"> {
       Field<"MC0", 4, 1, ReadWriteOneToClear, "Channel 0 Compare Match">,
       Field<"MC1", 5, 1, ReadWriteOneToClear, "Channel 1 Compare Match">,
     ], "Interrupt Flag Status and Clear">,
-    Register<"STATUS", 0xc, 16, [
+    SyncedRegister<"STATUS", 0xc, 16, WriteSync<"SYNCBUSY", "STATUS", false>, [
       Field<"QERR", 0, 1, ReadWriteOneToClear, "Quadrature Error Flag">,
       Field<"IDXERR", 1, 1, ReadWriteOneToClear, "Index Error Flag">,
       Field<"MPERR", 2, 1, ReadWriteOneToClear, "Missing Pulse Error flag">,
@@ -121,7 +124,7 @@ def PDECPeripheral : PeripheralType<"PDEC", "Quadrature Decodeur"> {
       Field<"CC0", 7, 1, ReadOnly, "Compare Channel 0 Synchronization Busy">,
       Field<"CC1", 8, 1, ReadOnly, "Compare Channel 1 Synchronization Busy">,
     ], "Synchronization Status">,
-    Register<"PRESC", 0x14, 8, [
+    SyncedRegister<"PRESC", 0x14, 8, WriteSync<"SYNCBUSY", "PRESC", false>, [
       Field<"PRESC", 0, 4, ReadWrite, "Prescaler Value", [
         Enum<"DIV1", 0, "No division">,
         Enum<"DIV2", 1, "Divide by 2">,
@@ -136,7 +139,7 @@ def PDECPeripheral : PeripheralType<"PDEC", "Quadrature Decodeur"> {
         Enum<"DIV1024", 10, "Divide by 1024">,
       ]>,
     ], "Prescaler Value">,
-    Register<"FILTER", 0x15, 8, [
+    SyncedRegister<"FILTER", 0x15, 8, WriteSync<"SYNCBUSY", "FILTER", false>, [
       Field<"FILTER", 0, 8, ReadWrite, "Filter Value">,
     ], "Filter Value">,
     Register<"PRESCBUF", 0x18, 8, [
@@ -157,7 +160,7 @@ def PDECPeripheral : PeripheralType<"PDEC", "Quadrature Decodeur"> {
     Register<"FILTERBUF", 0x19, 8, [
       Field<"FILTERBUF", 0, 8, ReadWrite, "Filter Buffer Value">,
     ], "Filter Buffer Value">,
-    Register<"COUNT", 0x1c, 32, [
+    SyncedRegister<"COUNT", 0x1c, 32, WriteSync<"SYNCBUSY", "COUNT", false>, [
       Field<"COUNT", 0, 16, ReadWrite, "Counter Value">,
     ], "Counter Value">,
     RepeatingRegister<"CC", 2, 0x20, 32, [

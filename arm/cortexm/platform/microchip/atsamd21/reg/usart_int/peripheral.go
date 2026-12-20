@@ -3,6 +3,7 @@
 package usart_int
 
 import (
+	"runtime"
 	"unsafe"
 	"volatile"
 )
@@ -49,10 +50,13 @@ type _usartInt struct {
 // RegisterCtrlaType USART_INT Control A
 type RegisterCtrlaType uint32
 
+// Load reads the register. A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
+// Store writes value without waiting for the write to complete: see
+// StoreAndWait.
 func (r *RegisterCtrlaType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
@@ -60,15 +64,19 @@ func (r *RegisterCtrlaType) Store(value uint32) {
 // StoreBits writes 1 to the bits in mask on top of the readable plain
 // fields. Writing 1 to an action bit performs its action (clear, set or
 // toggle); the other action bits are written so that they do nothing.
+// It waits for the write to complete.
 func (r *RegisterCtrlaType) StoreBits(mask uint32) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff3e19e)|mask)
+	r.WaitWrite()
 }
 
 // ClearBits writes 0 to the bits in mask on top of the readable plain
 // fields; writing 0 to a zero-to-clear flag clears it. The other action
 // bits are written so that they do nothing.
+// It waits for the write to complete.
 func (r *RegisterCtrlaType) ClearBits(mask uint32) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff3e19e)&^mask)
+	r.WaitWrite()
 }
 
 func (r *RegisterCtrlaType) HasBits(mask uint32) bool {
@@ -82,15 +90,20 @@ const (
 )
 
 // GetSwrst Software Reset
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) GetSwrst() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlaFieldSwrstMask) != 0
 }
 
 // SetSwrst Software Reset
 //
+// The setter waits for the write to complete (see WaitWrite).
+//
 // SetSwrst sets the field, leaving the other action fields of the register as they are.
 func (r *RegisterCtrlaType) SetSwrst() {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff3e19e)|RegisterCtrlaFieldSwrstMask)
+	r.WaitWrite()
 }
 
 const (
@@ -99,16 +112,22 @@ const (
 )
 
 // GetEnable Enable
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) GetEnable() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlaFieldEnableMask) != 0
 }
 
 // SetEnable Enable
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlaType) SetEnable(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff3e19c)|RegisterCtrlaFieldEnableMask)
+		r.WaitWrite()
 	} else {
 		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff3e19c)&^RegisterCtrlaFieldEnableMask)
+		r.WaitWrite()
 	}
 }
 
@@ -138,13 +157,18 @@ const (
 )
 
 // GetMode Operating Mode
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) GetMode() RegisterCtrlaFieldModeEnumType {
 	return RegisterCtrlaFieldModeEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCtrlaFieldModeMask) >> RegisterCtrlaFieldModeShift)
 }
 
 // SetMode Operating Mode
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlaType) SetMode(value RegisterCtrlaFieldModeEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff3e182)|(uint32(value)<<RegisterCtrlaFieldModeShift))
+	r.WaitWrite()
 }
 
 const (
@@ -153,16 +177,22 @@ const (
 )
 
 // GetRunstdby Run during Standby
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) GetRunstdby() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlaFieldRunstdbyMask) != 0
 }
 
 // SetRunstdby Run during Standby
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlaType) SetRunstdby(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff3e11e)|RegisterCtrlaFieldRunstdbyMask)
+		r.WaitWrite()
 	} else {
 		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff3e11e)&^RegisterCtrlaFieldRunstdbyMask)
+		r.WaitWrite()
 	}
 }
 
@@ -172,16 +202,22 @@ const (
 )
 
 // GetIbon Immediate Buffer Overflow Notification
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) GetIbon() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlaFieldIbonMask) != 0
 }
 
 // SetIbon Immediate Buffer Overflow Notification
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlaType) SetIbon(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff3e09e)|RegisterCtrlaFieldIbonMask)
+		r.WaitWrite()
 	} else {
 		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff3e09e)&^RegisterCtrlaFieldIbonMask)
+		r.WaitWrite()
 	}
 }
 
@@ -208,13 +244,18 @@ const (
 )
 
 // GetSampr Sample
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) GetSampr() RegisterCtrlaFieldSamprEnumType {
 	return RegisterCtrlaFieldSamprEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCtrlaFieldSamprMask) >> RegisterCtrlaFieldSamprShift)
 }
 
 // SetSampr Sample
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlaType) SetSampr(value RegisterCtrlaFieldSamprEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff3019e)|(uint32(value)<<RegisterCtrlaFieldSamprShift))
+	r.WaitWrite()
 }
 
 type RegisterCtrlaFieldTxpoEnumType uint8
@@ -234,13 +275,18 @@ const (
 )
 
 // GetTxpo Transmit Data Pinout
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) GetTxpo() RegisterCtrlaFieldTxpoEnumType {
 	return RegisterCtrlaFieldTxpoEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCtrlaFieldTxpoMask) >> RegisterCtrlaFieldTxpoShift)
 }
 
 // SetTxpo Transmit Data Pinout
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlaType) SetTxpo(value RegisterCtrlaFieldTxpoEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7ff0e19e)|(uint32(value)<<RegisterCtrlaFieldTxpoShift))
+	r.WaitWrite()
 }
 
 type RegisterCtrlaFieldRxpoEnumType uint8
@@ -263,13 +309,18 @@ const (
 )
 
 // GetRxpo Receive Data Pinout
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) GetRxpo() RegisterCtrlaFieldRxpoEnumType {
 	return RegisterCtrlaFieldRxpoEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCtrlaFieldRxpoMask) >> RegisterCtrlaFieldRxpoShift)
 }
 
 // SetRxpo Receive Data Pinout
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlaType) SetRxpo(value RegisterCtrlaFieldRxpoEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7fc3e19e)|(uint32(value)<<RegisterCtrlaFieldRxpoShift))
+	r.WaitWrite()
 }
 
 type RegisterCtrlaFieldSampaEnumType uint8
@@ -292,13 +343,18 @@ const (
 )
 
 // GetSampa Sample Adjustment
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) GetSampa() RegisterCtrlaFieldSampaEnumType {
 	return RegisterCtrlaFieldSampaEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCtrlaFieldSampaMask) >> RegisterCtrlaFieldSampaShift)
 }
 
 // SetSampa Sample Adjustment
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlaType) SetSampa(value RegisterCtrlaFieldSampaEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x7f33e19e)|(uint32(value)<<RegisterCtrlaFieldSampaShift))
+	r.WaitWrite()
 }
 
 type RegisterCtrlaFieldFormEnumType uint8
@@ -321,13 +377,18 @@ const (
 )
 
 // GetForm Frame Format
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) GetForm() RegisterCtrlaFieldFormEnumType {
 	return RegisterCtrlaFieldFormEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCtrlaFieldFormMask) >> RegisterCtrlaFieldFormShift)
 }
 
 // SetForm Frame Format
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlaType) SetForm(value RegisterCtrlaFieldFormEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x70f3e19e)|(uint32(value)<<RegisterCtrlaFieldFormShift))
+	r.WaitWrite()
 }
 
 type RegisterCtrlaFieldCmodeEnumType bool
@@ -344,16 +405,22 @@ const (
 )
 
 // GetCmode Communication Mode
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) GetCmode() RegisterCtrlaFieldCmodeEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlaFieldCmodeMask) != 0
 }
 
 // SetCmode Communication Mode
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlaType) SetCmode(value RegisterCtrlaFieldCmodeEnumType) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x6ff3e19e)|RegisterCtrlaFieldCmodeMask)
+		r.WaitWrite()
 	} else {
 		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x6ff3e19e)&^RegisterCtrlaFieldCmodeMask)
+		r.WaitWrite()
 	}
 }
 
@@ -371,16 +438,22 @@ const (
 )
 
 // GetCpol Clock Polarity
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) GetCpol() RegisterCtrlaFieldCpolEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlaFieldCpolMask) != 0
 }
 
 // SetCpol Clock Polarity
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlaType) SetCpol(value RegisterCtrlaFieldCpolEnumType) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x5ff3e19e)|RegisterCtrlaFieldCpolMask)
+		r.WaitWrite()
 	} else {
 		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x5ff3e19e)&^RegisterCtrlaFieldCpolMask)
+		r.WaitWrite()
 	}
 }
 
@@ -398,38 +471,244 @@ const (
 )
 
 // GetDord Data Order
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlaType) GetDord() RegisterCtrlaFieldDordEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlaFieldDordMask) != 0
 }
 
 // SetDord Data Order
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlaType) SetDord(value RegisterCtrlaFieldDordEnumType) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff3e19e)|RegisterCtrlaFieldDordMask)
+		r.WaitWrite()
 	} else {
 		volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&0x3ff3e19e)&^RegisterCtrlaFieldDordMask)
+		r.WaitWrite()
 	}
+}
+
+// RegisterCtrlaValue is a whole value of the CTRLA register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterCtrlaValue uint32
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterCtrlaType) LoadValue() RegisterCtrlaValue {
+	return RegisterCtrlaValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterCtrlaType) StoreValue(v RegisterCtrlaValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+	r.WaitWrite()
+}
+
+// GetSwrst returns the SWRST field of v.
+func (v RegisterCtrlaValue) GetSwrst() bool {
+	return v&RegisterCtrlaFieldSwrstMask != 0
+}
+
+// WithSwrst returns v with the SWRST field set to value.
+func (v RegisterCtrlaValue) WithSwrst(value bool) RegisterCtrlaValue {
+	if value {
+		return v | RegisterCtrlaFieldSwrstMask
+	}
+	return v &^ RegisterCtrlaFieldSwrstMask
+}
+
+// GetEnable returns the ENABLE field of v.
+func (v RegisterCtrlaValue) GetEnable() bool {
+	return v&RegisterCtrlaFieldEnableMask != 0
+}
+
+// WithEnable returns v with the ENABLE field set to value.
+func (v RegisterCtrlaValue) WithEnable(value bool) RegisterCtrlaValue {
+	if value {
+		return v | RegisterCtrlaFieldEnableMask
+	}
+	return v &^ RegisterCtrlaFieldEnableMask
+}
+
+// GetMode returns the MODE field of v.
+func (v RegisterCtrlaValue) GetMode() RegisterCtrlaFieldModeEnumType {
+	return RegisterCtrlaFieldModeEnumType((v & RegisterCtrlaFieldModeMask) >> RegisterCtrlaFieldModeShift)
+}
+
+// WithMode returns v with the MODE field set to value.
+func (v RegisterCtrlaValue) WithMode(value RegisterCtrlaFieldModeEnumType) RegisterCtrlaValue {
+	return (v &^ RegisterCtrlaFieldModeMask) | ((RegisterCtrlaValue(value) << RegisterCtrlaFieldModeShift) & RegisterCtrlaFieldModeMask)
+}
+
+// GetRunstdby returns the RUNSTDBY field of v.
+func (v RegisterCtrlaValue) GetRunstdby() bool {
+	return v&RegisterCtrlaFieldRunstdbyMask != 0
+}
+
+// WithRunstdby returns v with the RUNSTDBY field set to value.
+func (v RegisterCtrlaValue) WithRunstdby(value bool) RegisterCtrlaValue {
+	if value {
+		return v | RegisterCtrlaFieldRunstdbyMask
+	}
+	return v &^ RegisterCtrlaFieldRunstdbyMask
+}
+
+// GetIbon returns the IBON field of v.
+func (v RegisterCtrlaValue) GetIbon() bool {
+	return v&RegisterCtrlaFieldIbonMask != 0
+}
+
+// WithIbon returns v with the IBON field set to value.
+func (v RegisterCtrlaValue) WithIbon(value bool) RegisterCtrlaValue {
+	if value {
+		return v | RegisterCtrlaFieldIbonMask
+	}
+	return v &^ RegisterCtrlaFieldIbonMask
+}
+
+// GetSampr returns the SAMPR field of v.
+func (v RegisterCtrlaValue) GetSampr() RegisterCtrlaFieldSamprEnumType {
+	return RegisterCtrlaFieldSamprEnumType((v & RegisterCtrlaFieldSamprMask) >> RegisterCtrlaFieldSamprShift)
+}
+
+// WithSampr returns v with the SAMPR field set to value.
+func (v RegisterCtrlaValue) WithSampr(value RegisterCtrlaFieldSamprEnumType) RegisterCtrlaValue {
+	return (v &^ RegisterCtrlaFieldSamprMask) | ((RegisterCtrlaValue(value) << RegisterCtrlaFieldSamprShift) & RegisterCtrlaFieldSamprMask)
+}
+
+// GetTxpo returns the TXPO field of v.
+func (v RegisterCtrlaValue) GetTxpo() RegisterCtrlaFieldTxpoEnumType {
+	return RegisterCtrlaFieldTxpoEnumType((v & RegisterCtrlaFieldTxpoMask) >> RegisterCtrlaFieldTxpoShift)
+}
+
+// WithTxpo returns v with the TXPO field set to value.
+func (v RegisterCtrlaValue) WithTxpo(value RegisterCtrlaFieldTxpoEnumType) RegisterCtrlaValue {
+	return (v &^ RegisterCtrlaFieldTxpoMask) | ((RegisterCtrlaValue(value) << RegisterCtrlaFieldTxpoShift) & RegisterCtrlaFieldTxpoMask)
+}
+
+// GetRxpo returns the RXPO field of v.
+func (v RegisterCtrlaValue) GetRxpo() RegisterCtrlaFieldRxpoEnumType {
+	return RegisterCtrlaFieldRxpoEnumType((v & RegisterCtrlaFieldRxpoMask) >> RegisterCtrlaFieldRxpoShift)
+}
+
+// WithRxpo returns v with the RXPO field set to value.
+func (v RegisterCtrlaValue) WithRxpo(value RegisterCtrlaFieldRxpoEnumType) RegisterCtrlaValue {
+	return (v &^ RegisterCtrlaFieldRxpoMask) | ((RegisterCtrlaValue(value) << RegisterCtrlaFieldRxpoShift) & RegisterCtrlaFieldRxpoMask)
+}
+
+// GetSampa returns the SAMPA field of v.
+func (v RegisterCtrlaValue) GetSampa() RegisterCtrlaFieldSampaEnumType {
+	return RegisterCtrlaFieldSampaEnumType((v & RegisterCtrlaFieldSampaMask) >> RegisterCtrlaFieldSampaShift)
+}
+
+// WithSampa returns v with the SAMPA field set to value.
+func (v RegisterCtrlaValue) WithSampa(value RegisterCtrlaFieldSampaEnumType) RegisterCtrlaValue {
+	return (v &^ RegisterCtrlaFieldSampaMask) | ((RegisterCtrlaValue(value) << RegisterCtrlaFieldSampaShift) & RegisterCtrlaFieldSampaMask)
+}
+
+// GetForm returns the FORM field of v.
+func (v RegisterCtrlaValue) GetForm() RegisterCtrlaFieldFormEnumType {
+	return RegisterCtrlaFieldFormEnumType((v & RegisterCtrlaFieldFormMask) >> RegisterCtrlaFieldFormShift)
+}
+
+// WithForm returns v with the FORM field set to value.
+func (v RegisterCtrlaValue) WithForm(value RegisterCtrlaFieldFormEnumType) RegisterCtrlaValue {
+	return (v &^ RegisterCtrlaFieldFormMask) | ((RegisterCtrlaValue(value) << RegisterCtrlaFieldFormShift) & RegisterCtrlaFieldFormMask)
+}
+
+// GetCmode returns the CMODE field of v.
+func (v RegisterCtrlaValue) GetCmode() RegisterCtrlaFieldCmodeEnumType {
+	return RegisterCtrlaFieldCmodeEnumType(v&RegisterCtrlaFieldCmodeMask != 0)
+}
+
+// WithCmode returns v with the CMODE field set to value.
+func (v RegisterCtrlaValue) WithCmode(value RegisterCtrlaFieldCmodeEnumType) RegisterCtrlaValue {
+	if value {
+		return v | RegisterCtrlaFieldCmodeMask
+	}
+	return v &^ RegisterCtrlaFieldCmodeMask
+}
+
+// GetCpol returns the CPOL field of v.
+func (v RegisterCtrlaValue) GetCpol() RegisterCtrlaFieldCpolEnumType {
+	return RegisterCtrlaFieldCpolEnumType(v&RegisterCtrlaFieldCpolMask != 0)
+}
+
+// WithCpol returns v with the CPOL field set to value.
+func (v RegisterCtrlaValue) WithCpol(value RegisterCtrlaFieldCpolEnumType) RegisterCtrlaValue {
+	if value {
+		return v | RegisterCtrlaFieldCpolMask
+	}
+	return v &^ RegisterCtrlaFieldCpolMask
+}
+
+// GetDord returns the DORD field of v.
+func (v RegisterCtrlaValue) GetDord() RegisterCtrlaFieldDordEnumType {
+	return RegisterCtrlaFieldDordEnumType(v&RegisterCtrlaFieldDordMask != 0)
+}
+
+// WithDord returns v with the DORD field set to value.
+func (v RegisterCtrlaValue) WithDord(value RegisterCtrlaFieldDordEnumType) RegisterCtrlaValue {
+	if value {
+		return v | RegisterCtrlaFieldDordMask
+	}
+	return v &^ RegisterCtrlaFieldDordMask
+}
+
+// WriteComplete reports whether the last write to the register has
+// completed: SYNCBUSY.{SWRST, ENABLE} are clear. Until then the register must not be written
+// again, and a read may return a stale value.
+func (r *RegisterCtrlaType) WriteComplete() bool {
+	return volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 28)))&0x3 == 0
+}
+
+// WaitWrite waits, yielding, until the last write to the register has
+// completed (SYNCBUSY.{SWRST, ENABLE} are clear). It does not time out: the peripheral's
+// clock must be running.
+func (r *RegisterCtrlaType) WaitWrite() {
+	for !(volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 28)))&0x3 == 0) {
+		runtime.Gosched()
+	}
+}
+
+// StoreAndWait stores value, then waits for the write to complete (see
+// WaitWrite).
+func (r *RegisterCtrlaType) StoreAndWait(value uint32) {
+	r.Store(value)
+	r.WaitWrite()
 }
 
 // RegisterCtrlbType USART_INT Control B
 type RegisterCtrlbType uint32
 
+// Load reads the register. A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlbType) Load() uint32 {
 	return volatile.LoadUint32((*uint32)(r))
 }
 
+// Store writes value without waiting for the write to complete: see
+// StoreAndWait.
 func (r *RegisterCtrlbType) Store(value uint32) {
 	volatile.StoreUint32((*uint32)(r), value)
 }
 
+// StoreBits sets the bits in mask and waits for the write to complete.
 func (r *RegisterCtrlbType) StoreBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value|mask)
+	r.WaitWrite()
 }
 
+// ClearBits clears the bits in mask and waits for the write to complete.
 func (r *RegisterCtrlbType) ClearBits(mask uint32) {
 	value := volatile.LoadUint32((*uint32)(r))
 	volatile.StoreUint32((*uint32)(r), value&^mask)
+	r.WaitWrite()
 }
 
 func (r *RegisterCtrlbType) HasBits(mask uint32) bool {
@@ -460,13 +739,18 @@ const (
 )
 
 // GetChsize Character Size
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlbType) GetChsize() RegisterCtrlbFieldChsizeEnumType {
 	return RegisterCtrlbFieldChsizeEnumType((volatile.LoadUint32((*uint32)(r)) & RegisterCtrlbFieldChsizeMask) >> RegisterCtrlbFieldChsizeShift)
 }
 
 // SetChsize Character Size
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlbType) SetChsize(value RegisterCtrlbFieldChsizeEnumType) {
 	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCtrlbFieldChsizeMask)|(uint32(value)<<RegisterCtrlbFieldChsizeShift))
+	r.WaitWrite()
 }
 
 type RegisterCtrlbFieldSbmodeEnumType bool
@@ -483,17 +767,22 @@ const (
 )
 
 // GetSbmode Stop Bit Mode
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlbType) GetSbmode() RegisterCtrlbFieldSbmodeEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlbFieldSbmodeMask) != 0
 }
 
 // SetSbmode Stop Bit Mode
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlbType) SetSbmode(value RegisterCtrlbFieldSbmodeEnumType) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlbFieldSbmodeMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlbFieldSbmodeMask)
 	}
+	r.WaitWrite()
 }
 
 const (
@@ -502,17 +791,22 @@ const (
 )
 
 // GetColden Collision Detection Enable
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlbType) GetColden() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlbFieldColdenMask) != 0
 }
 
 // SetColden Collision Detection Enable
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlbType) SetColden(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlbFieldColdenMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlbFieldColdenMask)
 	}
+	r.WaitWrite()
 }
 
 const (
@@ -521,17 +815,22 @@ const (
 )
 
 // GetSfde Start of Frame Detection Enable
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlbType) GetSfde() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlbFieldSfdeMask) != 0
 }
 
 // SetSfde Start of Frame Detection Enable
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlbType) SetSfde(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlbFieldSfdeMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlbFieldSfdeMask)
 	}
+	r.WaitWrite()
 }
 
 const (
@@ -540,17 +839,22 @@ const (
 )
 
 // GetEnc Encoding Format
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlbType) GetEnc() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlbFieldEncMask) != 0
 }
 
 // SetEnc Encoding Format
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlbType) SetEnc(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlbFieldEncMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlbFieldEncMask)
 	}
+	r.WaitWrite()
 }
 
 type RegisterCtrlbFieldPmodeEnumType bool
@@ -567,17 +871,22 @@ const (
 )
 
 // GetPmode Parity Mode
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlbType) GetPmode() RegisterCtrlbFieldPmodeEnumType {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlbFieldPmodeMask) != 0
 }
 
 // SetPmode Parity Mode
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlbType) SetPmode(value RegisterCtrlbFieldPmodeEnumType) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlbFieldPmodeMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlbFieldPmodeMask)
 	}
+	r.WaitWrite()
 }
 
 const (
@@ -586,17 +895,22 @@ const (
 )
 
 // GetTxen Transmitter Enable
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlbType) GetTxen() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlbFieldTxenMask) != 0
 }
 
 // SetTxen Transmitter Enable
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlbType) SetTxen(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlbFieldTxenMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlbFieldTxenMask)
 	}
+	r.WaitWrite()
 }
 
 const (
@@ -605,17 +919,165 @@ const (
 )
 
 // GetRxen Receiver Enable
+//
+// A read may be stale while a write is in progress (see WriteComplete).
 func (r *RegisterCtrlbType) GetRxen() bool {
 	return (volatile.LoadUint32((*uint32)(r)) & RegisterCtrlbFieldRxenMask) != 0
 }
 
 // SetRxen Receiver Enable
+//
+// The setter waits for the write to complete (see WaitWrite).
 func (r *RegisterCtrlbType) SetRxen(value bool) {
 	if value {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCtrlbFieldRxenMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCtrlbFieldRxenMask)
 	}
+	r.WaitWrite()
+}
+
+// RegisterCtrlbValue is a whole value of the CTRLB register, built with the With
+// methods and written with StoreValue. Build values in it rather than
+// in a variable of the register type: the register's setters wait on its
+// write-synchronization flag, which only the register itself has.
+type RegisterCtrlbValue uint32
+
+// LoadValue reads the register. A read may be stale while a write is in
+// progress (see WriteComplete).
+func (r *RegisterCtrlbType) LoadValue() RegisterCtrlbValue {
+	return RegisterCtrlbValue(volatile.LoadUint32((*uint32)(r)))
+}
+
+// StoreValue writes v to the register in one store and waits for the
+// write to complete (see WaitWrite).
+func (r *RegisterCtrlbType) StoreValue(v RegisterCtrlbValue) {
+	volatile.StoreUint32((*uint32)(r), uint32(v))
+	r.WaitWrite()
+}
+
+// GetChsize returns the CHSIZE field of v.
+func (v RegisterCtrlbValue) GetChsize() RegisterCtrlbFieldChsizeEnumType {
+	return RegisterCtrlbFieldChsizeEnumType((v & RegisterCtrlbFieldChsizeMask) >> RegisterCtrlbFieldChsizeShift)
+}
+
+// WithChsize returns v with the CHSIZE field set to value.
+func (v RegisterCtrlbValue) WithChsize(value RegisterCtrlbFieldChsizeEnumType) RegisterCtrlbValue {
+	return (v &^ RegisterCtrlbFieldChsizeMask) | ((RegisterCtrlbValue(value) << RegisterCtrlbFieldChsizeShift) & RegisterCtrlbFieldChsizeMask)
+}
+
+// GetSbmode returns the SBMODE field of v.
+func (v RegisterCtrlbValue) GetSbmode() RegisterCtrlbFieldSbmodeEnumType {
+	return RegisterCtrlbFieldSbmodeEnumType(v&RegisterCtrlbFieldSbmodeMask != 0)
+}
+
+// WithSbmode returns v with the SBMODE field set to value.
+func (v RegisterCtrlbValue) WithSbmode(value RegisterCtrlbFieldSbmodeEnumType) RegisterCtrlbValue {
+	if value {
+		return v | RegisterCtrlbFieldSbmodeMask
+	}
+	return v &^ RegisterCtrlbFieldSbmodeMask
+}
+
+// GetColden returns the COLDEN field of v.
+func (v RegisterCtrlbValue) GetColden() bool {
+	return v&RegisterCtrlbFieldColdenMask != 0
+}
+
+// WithColden returns v with the COLDEN field set to value.
+func (v RegisterCtrlbValue) WithColden(value bool) RegisterCtrlbValue {
+	if value {
+		return v | RegisterCtrlbFieldColdenMask
+	}
+	return v &^ RegisterCtrlbFieldColdenMask
+}
+
+// GetSfde returns the SFDE field of v.
+func (v RegisterCtrlbValue) GetSfde() bool {
+	return v&RegisterCtrlbFieldSfdeMask != 0
+}
+
+// WithSfde returns v with the SFDE field set to value.
+func (v RegisterCtrlbValue) WithSfde(value bool) RegisterCtrlbValue {
+	if value {
+		return v | RegisterCtrlbFieldSfdeMask
+	}
+	return v &^ RegisterCtrlbFieldSfdeMask
+}
+
+// GetEnc returns the ENC field of v.
+func (v RegisterCtrlbValue) GetEnc() bool {
+	return v&RegisterCtrlbFieldEncMask != 0
+}
+
+// WithEnc returns v with the ENC field set to value.
+func (v RegisterCtrlbValue) WithEnc(value bool) RegisterCtrlbValue {
+	if value {
+		return v | RegisterCtrlbFieldEncMask
+	}
+	return v &^ RegisterCtrlbFieldEncMask
+}
+
+// GetPmode returns the PMODE field of v.
+func (v RegisterCtrlbValue) GetPmode() RegisterCtrlbFieldPmodeEnumType {
+	return RegisterCtrlbFieldPmodeEnumType(v&RegisterCtrlbFieldPmodeMask != 0)
+}
+
+// WithPmode returns v with the PMODE field set to value.
+func (v RegisterCtrlbValue) WithPmode(value RegisterCtrlbFieldPmodeEnumType) RegisterCtrlbValue {
+	if value {
+		return v | RegisterCtrlbFieldPmodeMask
+	}
+	return v &^ RegisterCtrlbFieldPmodeMask
+}
+
+// GetTxen returns the TXEN field of v.
+func (v RegisterCtrlbValue) GetTxen() bool {
+	return v&RegisterCtrlbFieldTxenMask != 0
+}
+
+// WithTxen returns v with the TXEN field set to value.
+func (v RegisterCtrlbValue) WithTxen(value bool) RegisterCtrlbValue {
+	if value {
+		return v | RegisterCtrlbFieldTxenMask
+	}
+	return v &^ RegisterCtrlbFieldTxenMask
+}
+
+// GetRxen returns the RXEN field of v.
+func (v RegisterCtrlbValue) GetRxen() bool {
+	return v&RegisterCtrlbFieldRxenMask != 0
+}
+
+// WithRxen returns v with the RXEN field set to value.
+func (v RegisterCtrlbValue) WithRxen(value bool) RegisterCtrlbValue {
+	if value {
+		return v | RegisterCtrlbFieldRxenMask
+	}
+	return v &^ RegisterCtrlbFieldRxenMask
+}
+
+// WriteComplete reports whether the last write to the register has
+// completed: SYNCBUSY.CTRLB is clear. Until then the register must not be written
+// again, and a read may return a stale value.
+func (r *RegisterCtrlbType) WriteComplete() bool {
+	return volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 24)))&0x4 == 0
+}
+
+// WaitWrite waits, yielding, until the last write to the register has
+// completed (SYNCBUSY.CTRLB is clear). It does not time out: the peripheral's
+// clock must be running.
+func (r *RegisterCtrlbType) WaitWrite() {
+	for !(volatile.LoadUint32((*uint32)(unsafe.Add(unsafe.Pointer(r), 24)))&0x4 == 0) {
+		runtime.Gosched()
+	}
+}
+
+// StoreAndWait stores value, then waits for the write to complete (see
+// WaitWrite).
+func (r *RegisterCtrlbType) StoreAndWait(value uint32) {
+	r.Store(value)
+	r.WaitWrite()
 }
 
 // RegisterBaudType USART_INT Baud Rate

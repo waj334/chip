@@ -191,8 +191,6 @@ func (s *SPI) Configure(config Config) error {
 
 	inst := spim.Instances[s.SERCOM]
 	inst.Ctrla.SetSwrst()
-	for inst.Syncbusy.GetSwrst() {
-	}
 
 	inst.Baud.SetBaud(baud)
 	inst.Ctrla.SetMode(spim.RegisterCtrlaFieldModeEnumSpi_master)
@@ -204,8 +202,6 @@ func (s *SPI) Configure(config Config) error {
 
 	inst.Ctrlb.SetChsize(spim.RegisterCtrlbFieldChsizeEnumV_8_bit)
 	inst.Ctrlb.SetRxen(true)
-	for inst.Syncbusy.GetCtrlb() {
-	}
 
 	s.setEnable(true)
 	s.enabled = true
@@ -222,8 +218,6 @@ func setMode(sercom atsamd21.SERCOM, mode Mode) {
 func (s *SPI) setEnable(on bool) {
 	inst := spim.Instances[s.SERCOM]
 	inst.Ctrla.SetEnable(on)
-	for inst.Syncbusy.GetEnable() {
-	}
 }
 
 // transfer clocks max(len(tx), len(rx)) bytes, keeping at most two in flight
