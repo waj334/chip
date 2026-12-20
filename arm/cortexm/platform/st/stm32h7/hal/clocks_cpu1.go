@@ -57,8 +57,13 @@ func ConfigureClocks() {
 		}
 	}
 	if DefaultEnableLse {
+		// RCC_BDCR is write-protected until PWR_CR1.DBP is set; without it
+		// the LSEON write is ignored. Then wait for the crystal, not LSEON.
+		pwr.Pwr.Cr1.SetDbp(true)
+		for !pwr.Pwr.Cr1.GetDbp() {
+		}
 		rcc.Rcc.Bdcr.SetLseon(true)
-		for !rcc.Rcc.Bdcr.GetLseon() {
+		for !rcc.Rcc.Bdcr.GetLserdy() {
 		}
 	}
 
