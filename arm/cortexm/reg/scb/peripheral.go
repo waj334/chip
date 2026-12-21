@@ -3431,21 +3431,6 @@ func (r *RegisterCcsidrType) HasBits(mask uint32) bool {
 }
 
 const (
-	RegisterCcsidrFieldWtShift = 0
-	RegisterCcsidrFieldWtMask  = 0x0
-)
-
-// GetWt Indicates support available for Write-Through
-func (r *RegisterCcsidrType) GetWt() uint8 {
-	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterCcsidrFieldWtMask) >> RegisterCcsidrFieldWtShift)
-}
-
-// SetWt Indicates support available for Write-Through
-func (r *RegisterCcsidrType) SetWt(value uint8) {
-	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterCcsidrFieldWtMask)|(uint32(value)<<RegisterCcsidrFieldWtShift))
-}
-
-const (
 	RegisterCcsidrFieldLinesizeShift = 0
 	RegisterCcsidrFieldLinesizeMask  = 0x7
 )
@@ -3544,6 +3529,25 @@ func (r *RegisterCcsidrType) SetWb(value bool) {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcsidrFieldWbMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcsidrFieldWbMask)
+	}
+}
+
+const (
+	RegisterCcsidrFieldWtShift = 31
+	RegisterCcsidrFieldWtMask  = 0x80000000
+)
+
+// GetWt Indicates support available for Write-Through
+func (r *RegisterCcsidrType) GetWt() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterCcsidrFieldWtMask) != 0
+}
+
+// SetWt Indicates support available for Write-Through
+func (r *RegisterCcsidrType) SetWt(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterCcsidrFieldWtMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterCcsidrFieldWtMask)
 	}
 }
 

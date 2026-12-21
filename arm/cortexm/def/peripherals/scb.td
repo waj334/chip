@@ -218,13 +218,13 @@ def SCBPeripheral : PeripheralType<"SCB", "System Control Block"> {
       Field<"FORMAT", 29, 3, ReadWrite, "Cache type register format">,
     ], "The CTR provides information about the architecture of the caches">,
     Register<"CCSIDR", 0x84, 32, [
-      Field<"WT", 0, 0, ReadWrite, "Indicates support available for Write-Through">,
       Field<"LINESIZE", 0, 3, ReadWrite, "Indicates the number of words in each cache line">,
       Field<"ASSOCIATIVITY", 3, 10, ReadWrite, "Indicates associativity">,
       Field<"NUMSET", 13, 15, ReadWrite, "Indicates the number of sets">,
       Field<"WA", 28, 1, ReadWrite, "Indicates support available for write allocation">,
       Field<"RA", 29, 1, ReadWrite, "Indicates support available for read allocation">,
       Field<"WB", 30, 1, ReadWrite, "Indicates support available for Write-Back">,
+      Field<"WT", 31, 1, ReadWrite, "Indicates support available for Write-Through">,
     ], "Provides information about the architecture of the Level 1 (L1) instruction or data cache that the CSSELR selects.">,
     Register<"CSSELR", 0x88, 32, [
       Field<"IND", 0, 1, ReadWrite, "Instruction not data bit">,
