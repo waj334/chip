@@ -77,13 +77,19 @@ func (s *semihosting) WriteString(input string) (n int, err error) {
 	return len(input), nil
 }
 
+// exitBlock is SYS_EXIT_EXTENDED's {reason, status}.
+var exitBlock [2]uint32
+
 // Exit terminates the program under a semihosting host (debugger or emulator
 // such as QEMU) with the given exit status. It does not return.
 func (s *semihosting) Exit(code int) {
 	// SYS_EXIT_EXTENDED takes a pointer to {reason, status} so a non-zero
 	// status reaches the host.
-	block := [2]uint32{semihostingApplicationExit, uint32(code)}
-	s.call(semihostingExitExtended, unsafe.Pointer(&block))
+	// The block is static: abort calls Exit, and a stack array whose
+	// address escapes into call would be allocated, which aborts in a
+	// fault handler.
+	exitBlock = [2]uint32{semihostingApplicationExit, uint32(code)}
+	s.call(semihostingExitExtended, unsafe.Pointer(&exitBlock))
 
 	// Fall back to SYS_EXIT, which takes the reason itself on 32-bit hosts.
 	s.call(semihostingExit, unsafe.Pointer(uintptr(semihostingApplicationExit)))

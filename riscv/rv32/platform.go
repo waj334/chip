@@ -33,10 +33,15 @@ func platformExit(code int) {
 	}
 }
 
+// aborting is set by the first abort: an abort from the exit hook, or from
+// anything it calls, stops the core instead of calling the hook again.
+var aborting bool
+
 //sigo:export abort runtime.abort
 func abort() {
 	DisableInterrupts()
-	if ExitHook != nil {
+	if ExitHook != nil && !aborting {
+		aborting = true
 		ExitHook(1)
 	}
 	for {
