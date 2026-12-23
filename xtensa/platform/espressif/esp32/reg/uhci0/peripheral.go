@@ -1,0 +1,3979 @@
+//go:build xtensa && lx6 && atomics && (esp32 || esp32qemu)
+
+package uhci0
+
+import (
+	"unsafe"
+	"volatile"
+)
+
+var (
+	Uhci0 = (*_uhci0)(unsafe.Pointer(uintptr(0x3ff54000)))
+	Uhci1 = (*_uhci0)(unsafe.Pointer(uintptr(0x3ff4c000)))
+)
+
+type _uhci0 struct {
+	Conf0               RegisterConf0Type
+	Intraw              RegisterIntrawType
+	Intst               RegisterIntstType
+	Intena              RegisterIntenaType
+	Intclr              RegisterIntclrType
+	Dmaoutstatus        RegisterDmaoutstatusType
+	Dmaoutpush          RegisterDmaoutpushType
+	Dmainstatus         RegisterDmainstatusType
+	Dmainpop            RegisterDmainpopType
+	Dmaoutlink          RegisterDmaoutlinkType
+	Dmainlink           RegisterDmainlinkType
+	Conf1               RegisterConf1Type
+	State0              RegisterState0Type
+	State1              RegisterState1Type
+	Dmaouteofdesaddr    RegisterDmaouteofdesaddrType
+	Dmainsuceofdesaddr  RegisterDmainsuceofdesaddrType
+	Dmainerreofdesaddr  RegisterDmainerreofdesaddrType
+	Dmaouteofbfrdesaddr RegisterDmaouteofbfrdesaddrType
+	Ahbtest             RegisterAhbtestType
+	Dmaindscr           RegisterDmaindscrType
+	Dmaindscrbf0        RegisterDmaindscrbf0Type
+	Dmaindscrbf1        RegisterDmaindscrbf1Type
+	Dmaoutdscr          RegisterDmaoutdscrType
+	Dmaoutdscrbf0       RegisterDmaoutdscrbf0Type
+	Dmaoutdscrbf1       RegisterDmaoutdscrbf1Type
+	Escapeconf          RegisterEscapeconfType
+	Hungconf            RegisterHungconfType
+	Acknum              RegisterAcknumType
+	Rxhead              RegisterRxheadType
+	Quicksent           RegisterQuicksentType
+	Q0word0             RegisterQ0word0Type
+	Q0word1             RegisterQ0word1Type
+	Q1word0             RegisterQ1word0Type
+	Q1word1             RegisterQ1word1Type
+	Q2word0             RegisterQ2word0Type
+	Q2word1             RegisterQ2word1Type
+	Q3word0             RegisterQ3word0Type
+	Q3word1             RegisterQ3word1Type
+	Q4word0             RegisterQ4word0Type
+	Q4word1             RegisterQ4word1Type
+	Q5word0             RegisterQ5word0Type
+	Q5word1             RegisterQ5word1Type
+	Q6word0             RegisterQ6word0Type
+	Q6word1             RegisterQ6word1Type
+	Escconf0            RegisterEscconf0Type
+	Escconf1            RegisterEscconf1Type
+	Escconf2            RegisterEscconf2Type
+	Escconf3            RegisterEscconf3Type
+	Pktthres            RegisterPktthresType
+	_                   [56]byte
+	Date                RegisterDateType
+}
+
+type RegisterConf0Type uint32
+
+func (r *RegisterConf0Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterConf0Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterConf0Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterConf0Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterConf0Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterConf0FieldInrstShift = 0
+	RegisterConf0FieldInrstMask  = 0x1
+)
+
+// GetInrst Set this bit to reset in link operations.
+func (r *RegisterConf0Type) GetInrst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldInrstMask) != 0
+}
+
+// SetInrst Set this bit to reset in link operations.
+func (r *RegisterConf0Type) SetInrst(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldInrstMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldInrstMask)
+	}
+}
+
+const (
+	RegisterConf0FieldOutrstShift = 1
+	RegisterConf0FieldOutrstMask  = 0x2
+)
+
+// GetOutrst Set this bit to reset out link operations.
+func (r *RegisterConf0Type) GetOutrst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldOutrstMask) != 0
+}
+
+// SetOutrst Set this bit to reset out link operations.
+func (r *RegisterConf0Type) SetOutrst(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldOutrstMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldOutrstMask)
+	}
+}
+
+const (
+	RegisterConf0FieldAhbmfiforstShift = 2
+	RegisterConf0FieldAhbmfiforstMask  = 0x4
+)
+
+// GetAhbmfiforst Set this bit to reset dma ahb fifo.
+func (r *RegisterConf0Type) GetAhbmfiforst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldAhbmfiforstMask) != 0
+}
+
+// SetAhbmfiforst Set this bit to reset dma ahb fifo.
+func (r *RegisterConf0Type) SetAhbmfiforst(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldAhbmfiforstMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldAhbmfiforstMask)
+	}
+}
+
+const (
+	RegisterConf0FieldAhbmrstShift = 3
+	RegisterConf0FieldAhbmrstMask  = 0x8
+)
+
+// GetAhbmrst Set this bit to reset dma ahb interface.
+func (r *RegisterConf0Type) GetAhbmrst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldAhbmrstMask) != 0
+}
+
+// SetAhbmrst Set this bit to reset dma ahb interface.
+func (r *RegisterConf0Type) SetAhbmrst(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldAhbmrstMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldAhbmrstMask)
+	}
+}
+
+const (
+	RegisterConf0FieldInlooptestShift = 4
+	RegisterConf0FieldInlooptestMask  = 0x10
+)
+
+// GetInlooptest Set this bit to enable loop test for in links.
+func (r *RegisterConf0Type) GetInlooptest() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldInlooptestMask) != 0
+}
+
+// SetInlooptest Set this bit to enable loop test for in links.
+func (r *RegisterConf0Type) SetInlooptest(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldInlooptestMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldInlooptestMask)
+	}
+}
+
+const (
+	RegisterConf0FieldOutlooptestShift = 5
+	RegisterConf0FieldOutlooptestMask  = 0x20
+)
+
+// GetOutlooptest Set this bit to enable loop test for out links.
+func (r *RegisterConf0Type) GetOutlooptest() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldOutlooptestMask) != 0
+}
+
+// SetOutlooptest Set this bit to enable loop test for out links.
+func (r *RegisterConf0Type) SetOutlooptest(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldOutlooptestMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldOutlooptestMask)
+	}
+}
+
+const (
+	RegisterConf0FieldOutautowrbackShift = 6
+	RegisterConf0FieldOutautowrbackMask  = 0x40
+)
+
+// GetOutautowrback when in link's length is 0 go on to use the next in link automatically.
+func (r *RegisterConf0Type) GetOutautowrback() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldOutautowrbackMask) != 0
+}
+
+// SetOutautowrback when in link's length is 0 go on to use the next in link automatically.
+func (r *RegisterConf0Type) SetOutautowrback(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldOutautowrbackMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldOutautowrbackMask)
+	}
+}
+
+const (
+	RegisterConf0FieldOutnorestartclrShift = 7
+	RegisterConf0FieldOutnorestartclrMask  = 0x80
+)
+
+// GetOutnorestartclr don't use
+func (r *RegisterConf0Type) GetOutnorestartclr() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldOutnorestartclrMask) != 0
+}
+
+// SetOutnorestartclr don't use
+func (r *RegisterConf0Type) SetOutnorestartclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldOutnorestartclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldOutnorestartclrMask)
+	}
+}
+
+const (
+	RegisterConf0FieldOuteofmodeShift = 8
+	RegisterConf0FieldOuteofmodeMask  = 0x100
+)
+
+// GetOuteofmode Set this bit to produce eof after DMA pops all data clear this bit to produce eof after DMA pushes all data
+func (r *RegisterConf0Type) GetOuteofmode() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldOuteofmodeMask) != 0
+}
+
+// SetOuteofmode Set this bit to produce eof after DMA pops all data clear this bit to produce eof after DMA pushes all data
+func (r *RegisterConf0Type) SetOuteofmode(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldOuteofmodeMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldOuteofmodeMask)
+	}
+}
+
+const (
+	RegisterConf0FieldUart0ceShift = 9
+	RegisterConf0FieldUart0ceMask  = 0x200
+)
+
+// GetUart0ce Set this bit to use UART to transmit or receive data.
+func (r *RegisterConf0Type) GetUart0ce() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldUart0ceMask) != 0
+}
+
+// SetUart0ce Set this bit to use UART to transmit or receive data.
+func (r *RegisterConf0Type) SetUart0ce(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldUart0ceMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldUart0ceMask)
+	}
+}
+
+const (
+	RegisterConf0FieldUart1ceShift = 10
+	RegisterConf0FieldUart1ceMask  = 0x400
+)
+
+// GetUart1ce Set this bit to use UART1 to transmit or receive data.
+func (r *RegisterConf0Type) GetUart1ce() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldUart1ceMask) != 0
+}
+
+// SetUart1ce Set this bit to use UART1 to transmit or receive data.
+func (r *RegisterConf0Type) SetUart1ce(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldUart1ceMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldUart1ceMask)
+	}
+}
+
+const (
+	RegisterConf0FieldUart2ceShift = 11
+	RegisterConf0FieldUart2ceMask  = 0x800
+)
+
+// GetUart2ce Set this bit to use UART2 to transmit or receive data.
+func (r *RegisterConf0Type) GetUart2ce() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldUart2ceMask) != 0
+}
+
+// SetUart2ce Set this bit to use UART2 to transmit or receive data.
+func (r *RegisterConf0Type) SetUart2ce(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldUart2ceMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldUart2ceMask)
+	}
+}
+
+const (
+	RegisterConf0FieldOutdscrburstenShift = 12
+	RegisterConf0FieldOutdscrburstenMask  = 0x1000
+)
+
+// GetOutdscrbursten Set this bit to enable DMA in links to use burst mode.
+func (r *RegisterConf0Type) GetOutdscrbursten() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldOutdscrburstenMask) != 0
+}
+
+// SetOutdscrbursten Set this bit to enable DMA in links to use burst mode.
+func (r *RegisterConf0Type) SetOutdscrbursten(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldOutdscrburstenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldOutdscrburstenMask)
+	}
+}
+
+const (
+	RegisterConf0FieldIndscrburstenShift = 13
+	RegisterConf0FieldIndscrburstenMask  = 0x2000
+)
+
+// GetIndscrbursten Set this bit to enable DMA out links to use burst mode.
+func (r *RegisterConf0Type) GetIndscrbursten() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldIndscrburstenMask) != 0
+}
+
+// SetIndscrbursten Set this bit to enable DMA out links to use burst mode.
+func (r *RegisterConf0Type) SetIndscrbursten(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldIndscrburstenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldIndscrburstenMask)
+	}
+}
+
+const (
+	RegisterConf0FieldOutdataburstenShift = 14
+	RegisterConf0FieldOutdataburstenMask  = 0x4000
+)
+
+// GetOutdatabursten Set this bit to enable DMA burst MODE
+func (r *RegisterConf0Type) GetOutdatabursten() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldOutdataburstenMask) != 0
+}
+
+// SetOutdatabursten Set this bit to enable DMA burst MODE
+func (r *RegisterConf0Type) SetOutdatabursten(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldOutdataburstenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldOutdataburstenMask)
+	}
+}
+
+const (
+	RegisterConf0FieldMemtransenShift = 15
+	RegisterConf0FieldMemtransenMask  = 0x8000
+)
+
+func (r *RegisterConf0Type) GetMemtransen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldMemtransenMask) != 0
+}
+
+func (r *RegisterConf0Type) SetMemtransen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldMemtransenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldMemtransenMask)
+	}
+}
+
+const (
+	RegisterConf0FieldSeperenShift = 16
+	RegisterConf0FieldSeperenMask  = 0x10000
+)
+
+// GetSeperen Set this bit to use special char to separate the data frame.
+func (r *RegisterConf0Type) GetSeperen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldSeperenMask) != 0
+}
+
+// SetSeperen Set this bit to use special char to separate the data frame.
+func (r *RegisterConf0Type) SetSeperen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldSeperenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldSeperenMask)
+	}
+}
+
+const (
+	RegisterConf0FieldHeadenShift = 17
+	RegisterConf0FieldHeadenMask  = 0x20000
+)
+
+// GetHeaden Set this bit to enable to use head packet before the data frame.
+func (r *RegisterConf0Type) GetHeaden() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldHeadenMask) != 0
+}
+
+// SetHeaden Set this bit to enable to use head packet before the data frame.
+func (r *RegisterConf0Type) SetHeaden(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldHeadenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldHeadenMask)
+	}
+}
+
+const (
+	RegisterConf0FieldCrcrecenShift = 18
+	RegisterConf0FieldCrcrecenMask  = 0x40000
+)
+
+// GetCrcrecen Set this bit to enable receiver”s ability of crc calculation when crc_en bit in head packet is 1 then there will be crc bytes after data_frame
+func (r *RegisterConf0Type) GetCrcrecen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldCrcrecenMask) != 0
+}
+
+// SetCrcrecen Set this bit to enable receiver”s ability of crc calculation when crc_en bit in head packet is 1 then there will be crc bytes after data_frame
+func (r *RegisterConf0Type) SetCrcrecen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldCrcrecenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldCrcrecenMask)
+	}
+}
+
+const (
+	RegisterConf0FieldUartidleeofenShift = 19
+	RegisterConf0FieldUartidleeofenMask  = 0x80000
+)
+
+// GetUartidleeofen Set this bit to enable to use idle time when the idle time after data frame is satisfied this means the end of a data frame.
+func (r *RegisterConf0Type) GetUartidleeofen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldUartidleeofenMask) != 0
+}
+
+// SetUartidleeofen Set this bit to enable to use idle time when the idle time after data frame is satisfied this means the end of a data frame.
+func (r *RegisterConf0Type) SetUartidleeofen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldUartidleeofenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldUartidleeofenMask)
+	}
+}
+
+const (
+	RegisterConf0FieldLeneofenShift = 20
+	RegisterConf0FieldLeneofenMask  = 0x100000
+)
+
+// GetLeneofen Set this bit to enable to use packet_len in packet head when the received data is equal to packet_len this means the end of a data frame.
+func (r *RegisterConf0Type) GetLeneofen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldLeneofenMask) != 0
+}
+
+// SetLeneofen Set this bit to enable to use packet_len in packet head when the received data is equal to packet_len this means the end of a data frame.
+func (r *RegisterConf0Type) SetLeneofen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldLeneofenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldLeneofenMask)
+	}
+}
+
+const (
+	RegisterConf0FieldEncodecrcenShift = 21
+	RegisterConf0FieldEncodecrcenMask  = 0x200000
+)
+
+// GetEncodecrcen Set this bit to enable crc calculation for data frame when bit6 in the head packet is 1.
+func (r *RegisterConf0Type) GetEncodecrcen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldEncodecrcenMask) != 0
+}
+
+// SetEncodecrcen Set this bit to enable crc calculation for data frame when bit6 in the head packet is 1.
+func (r *RegisterConf0Type) SetEncodecrcen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldEncodecrcenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldEncodecrcenMask)
+	}
+}
+
+const (
+	RegisterConf0FieldClkenShift = 22
+	RegisterConf0FieldClkenMask  = 0x400000
+)
+
+// GetClken Set this bit to enable clock-gating for read or write registers.
+func (r *RegisterConf0Type) GetClken() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldClkenMask) != 0
+}
+
+// SetClken Set this bit to enable clock-gating for read or write registers.
+func (r *RegisterConf0Type) SetClken(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldClkenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldClkenMask)
+	}
+}
+
+const (
+	RegisterConf0FieldUartrxbrkeofenShift = 23
+	RegisterConf0FieldUartrxbrkeofenMask  = 0x800000
+)
+
+// GetUartrxbrkeofen Set this bit to enable to use brk char as the end of a data frame.
+func (r *RegisterConf0Type) GetUartrxbrkeofen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf0FieldUartrxbrkeofenMask) != 0
+}
+
+// SetUartrxbrkeofen Set this bit to enable to use brk char as the end of a data frame.
+func (r *RegisterConf0Type) SetUartrxbrkeofen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf0FieldUartrxbrkeofenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf0FieldUartrxbrkeofenMask)
+	}
+}
+
+type RegisterIntrawType uint32
+
+func (r *RegisterIntrawType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterIntrawType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterIntrawType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterIntrawType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterIntrawType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterIntrawFieldRxstartintrawShift = 0
+	RegisterIntrawFieldRxstartintrawMask  = 0x1
+)
+
+// GetRxstartintraw when a separator char has been send it will produce uhci_rx_start_int interrupt.
+func (r *RegisterIntrawType) GetRxstartintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRxstartintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldTxstartintrawShift = 1
+	RegisterIntrawFieldTxstartintrawMask  = 0x2
+)
+
+// GetTxstartintraw when DMA detects a separator char it will produce uhci_tx_start_int interrupt.
+func (r *RegisterIntrawType) GetTxstartintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTxstartintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldRxhungintrawShift = 2
+	RegisterIntrawFieldRxhungintrawMask  = 0x4
+)
+
+// GetRxhungintraw when DMA takes a lot of time to receive a data it will produce uhci_rx_hung_int interrupt.
+func (r *RegisterIntrawType) GetRxhungintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldRxhungintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldTxhungintrawShift = 3
+	RegisterIntrawFieldTxhungintrawMask  = 0x8
+)
+
+// GetTxhungintraw when DMA takes a lot of time to read a data from RAM it will produce uhci_tx_hung_int interrupt.
+func (r *RegisterIntrawType) GetTxhungintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldTxhungintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldIndoneintrawShift = 4
+	RegisterIntrawFieldIndoneintrawMask  = 0x10
+)
+
+// GetIndoneintraw when a in link descriptor has been completed it will produce uhci_in_done_int interrupt.
+func (r *RegisterIntrawType) GetIndoneintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldIndoneintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldInsuceofintrawShift = 5
+	RegisterIntrawFieldInsuceofintrawMask  = 0x20
+)
+
+// GetInsuceofintraw when a data packet has been received it will produce uhci_in_suc_eof_int interrupt.
+func (r *RegisterIntrawType) GetInsuceofintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldInsuceofintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldInerreofintrawShift = 6
+	RegisterIntrawFieldInerreofintrawMask  = 0x40
+)
+
+// GetInerreofintraw when there are some errors about eof in in link descriptor it will produce uhci_in_err_eof_int interrupt.
+func (r *RegisterIntrawType) GetInerreofintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldInerreofintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldOutdoneintrawShift = 7
+	RegisterIntrawFieldOutdoneintrawMask  = 0x80
+)
+
+// GetOutdoneintraw when a out link descriptor is completed it will produce uhci_out_done_int interrupt.
+func (r *RegisterIntrawType) GetOutdoneintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldOutdoneintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldOuteofintrawShift = 8
+	RegisterIntrawFieldOuteofintrawMask  = 0x100
+)
+
+// GetOuteofintraw when the current descriptor's eof bit is 1 it will produce uhci_out_eof_int interrupt.
+func (r *RegisterIntrawType) GetOuteofintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldOuteofintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldIndscrerrintrawShift = 9
+	RegisterIntrawFieldIndscrerrintrawMask  = 0x200
+)
+
+// GetIndscrerrintraw when there are some errors about the out link descriptor it will produce uhci_in_dscr_err_int interrupt.
+func (r *RegisterIntrawType) GetIndscrerrintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldIndscrerrintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldOutdscrerrintrawShift = 10
+	RegisterIntrawFieldOutdscrerrintrawMask  = 0x400
+)
+
+// GetOutdscrerrintraw when there are some errors about the in link descriptor it will produce uhci_out_dscr_err_int interrupt.
+func (r *RegisterIntrawType) GetOutdscrerrintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldOutdscrerrintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldIndscremptyintrawShift = 11
+	RegisterIntrawFieldIndscremptyintrawMask  = 0x800
+)
+
+// GetIndscremptyintraw when there are not enough in links for DMA it will produce uhci_in_dscr_err_int interrupt.
+func (r *RegisterIntrawType) GetIndscremptyintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldIndscremptyintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldOutlinkeoferrintrawShift = 12
+	RegisterIntrawFieldOutlinkeoferrintrawMask  = 0x1000
+)
+
+// GetOutlinkeoferrintraw when there are some errors about eof in outlink descriptor it will produce uhci_outlink_eof_err_int interrupt.
+func (r *RegisterIntrawType) GetOutlinkeoferrintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldOutlinkeoferrintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldOuttotaleofintrawShift = 13
+	RegisterIntrawFieldOuttotaleofintrawMask  = 0x2000
+)
+
+// GetOuttotaleofintraw When all data have been send it will produce uhci_out_total_eof_int interrupt.
+func (r *RegisterIntrawType) GetOuttotaleofintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldOuttotaleofintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldSendsqintrawShift = 14
+	RegisterIntrawFieldSendsqintrawMask  = 0x4000
+)
+
+// GetSendsqintraw When use single send registers to send a short packets it will produce this interrupt when dma has send the short packet.
+func (r *RegisterIntrawType) GetSendsqintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldSendsqintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldSendaqintrawShift = 15
+	RegisterIntrawFieldSendaqintrawMask  = 0x8000
+)
+
+// GetSendaqintraw When use always_send registers to send a series of short packets it will produce this interrupt when dma has send the short packet.
+func (r *RegisterIntrawType) GetSendaqintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldSendaqintrawMask) != 0
+}
+
+const (
+	RegisterIntrawFieldDmainfifofullwmintrawShift = 16
+	RegisterIntrawFieldDmainfifofullwmintrawMask  = 0x10000
+)
+
+func (r *RegisterIntrawType) GetDmainfifofullwmintraw() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntrawFieldDmainfifofullwmintrawMask) != 0
+}
+
+type RegisterIntstType uint32
+
+func (r *RegisterIntstType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterIntstType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterIntstType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterIntstType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterIntstType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterIntstFieldRxstartintstShift = 0
+	RegisterIntstFieldRxstartintstMask  = 0x1
+)
+
+func (r *RegisterIntstType) GetRxstartintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldRxstartintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldTxstartintstShift = 1
+	RegisterIntstFieldTxstartintstMask  = 0x2
+)
+
+func (r *RegisterIntstType) GetTxstartintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldTxstartintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldRxhungintstShift = 2
+	RegisterIntstFieldRxhungintstMask  = 0x4
+)
+
+func (r *RegisterIntstType) GetRxhungintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldRxhungintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldTxhungintstShift = 3
+	RegisterIntstFieldTxhungintstMask  = 0x8
+)
+
+func (r *RegisterIntstType) GetTxhungintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldTxhungintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldIndoneintstShift = 4
+	RegisterIntstFieldIndoneintstMask  = 0x10
+)
+
+func (r *RegisterIntstType) GetIndoneintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldIndoneintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldInsuceofintstShift = 5
+	RegisterIntstFieldInsuceofintstMask  = 0x20
+)
+
+func (r *RegisterIntstType) GetInsuceofintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldInsuceofintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldInerreofintstShift = 6
+	RegisterIntstFieldInerreofintstMask  = 0x40
+)
+
+func (r *RegisterIntstType) GetInerreofintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldInerreofintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldOutdoneintstShift = 7
+	RegisterIntstFieldOutdoneintstMask  = 0x80
+)
+
+func (r *RegisterIntstType) GetOutdoneintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldOutdoneintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldOuteofintstShift = 8
+	RegisterIntstFieldOuteofintstMask  = 0x100
+)
+
+func (r *RegisterIntstType) GetOuteofintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldOuteofintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldIndscrerrintstShift = 9
+	RegisterIntstFieldIndscrerrintstMask  = 0x200
+)
+
+func (r *RegisterIntstType) GetIndscrerrintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldIndscrerrintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldOutdscrerrintstShift = 10
+	RegisterIntstFieldOutdscrerrintstMask  = 0x400
+)
+
+func (r *RegisterIntstType) GetOutdscrerrintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldOutdscrerrintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldIndscremptyintstShift = 11
+	RegisterIntstFieldIndscremptyintstMask  = 0x800
+)
+
+func (r *RegisterIntstType) GetIndscremptyintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldIndscremptyintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldOutlinkeoferrintstShift = 12
+	RegisterIntstFieldOutlinkeoferrintstMask  = 0x1000
+)
+
+func (r *RegisterIntstType) GetOutlinkeoferrintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldOutlinkeoferrintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldOuttotaleofintstShift = 13
+	RegisterIntstFieldOuttotaleofintstMask  = 0x2000
+)
+
+func (r *RegisterIntstType) GetOuttotaleofintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldOuttotaleofintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldSendsqintstShift = 14
+	RegisterIntstFieldSendsqintstMask  = 0x4000
+)
+
+func (r *RegisterIntstType) GetSendsqintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldSendsqintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldSendaqintstShift = 15
+	RegisterIntstFieldSendaqintstMask  = 0x8000
+)
+
+func (r *RegisterIntstType) GetSendaqintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldSendaqintstMask) != 0
+}
+
+const (
+	RegisterIntstFieldDmainfifofullwmintstShift = 16
+	RegisterIntstFieldDmainfifofullwmintstMask  = 0x10000
+)
+
+func (r *RegisterIntstType) GetDmainfifofullwmintst() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntstFieldDmainfifofullwmintstMask) != 0
+}
+
+type RegisterIntenaType uint32
+
+func (r *RegisterIntenaType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterIntenaType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterIntenaType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterIntenaType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterIntenaType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterIntenaFieldRxstartintenaShift = 0
+	RegisterIntenaFieldRxstartintenaMask  = 0x1
+)
+
+func (r *RegisterIntenaType) GetRxstartintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldRxstartintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetRxstartintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldRxstartintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldRxstartintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldTxstartintenaShift = 1
+	RegisterIntenaFieldTxstartintenaMask  = 0x2
+)
+
+func (r *RegisterIntenaType) GetTxstartintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldTxstartintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetTxstartintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldTxstartintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldTxstartintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldRxhungintenaShift = 2
+	RegisterIntenaFieldRxhungintenaMask  = 0x4
+)
+
+func (r *RegisterIntenaType) GetRxhungintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldRxhungintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetRxhungintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldRxhungintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldRxhungintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldTxhungintenaShift = 3
+	RegisterIntenaFieldTxhungintenaMask  = 0x8
+)
+
+func (r *RegisterIntenaType) GetTxhungintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldTxhungintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetTxhungintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldTxhungintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldTxhungintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldIndoneintenaShift = 4
+	RegisterIntenaFieldIndoneintenaMask  = 0x10
+)
+
+func (r *RegisterIntenaType) GetIndoneintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldIndoneintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetIndoneintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldIndoneintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldIndoneintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldInsuceofintenaShift = 5
+	RegisterIntenaFieldInsuceofintenaMask  = 0x20
+)
+
+func (r *RegisterIntenaType) GetInsuceofintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldInsuceofintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetInsuceofintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldInsuceofintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldInsuceofintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldInerreofintenaShift = 6
+	RegisterIntenaFieldInerreofintenaMask  = 0x40
+)
+
+func (r *RegisterIntenaType) GetInerreofintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldInerreofintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetInerreofintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldInerreofintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldInerreofintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldOutdoneintenaShift = 7
+	RegisterIntenaFieldOutdoneintenaMask  = 0x80
+)
+
+func (r *RegisterIntenaType) GetOutdoneintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldOutdoneintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetOutdoneintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldOutdoneintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldOutdoneintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldOuteofintenaShift = 8
+	RegisterIntenaFieldOuteofintenaMask  = 0x100
+)
+
+func (r *RegisterIntenaType) GetOuteofintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldOuteofintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetOuteofintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldOuteofintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldOuteofintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldIndscrerrintenaShift = 9
+	RegisterIntenaFieldIndscrerrintenaMask  = 0x200
+)
+
+func (r *RegisterIntenaType) GetIndscrerrintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldIndscrerrintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetIndscrerrintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldIndscrerrintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldIndscrerrintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldOutdscrerrintenaShift = 10
+	RegisterIntenaFieldOutdscrerrintenaMask  = 0x400
+)
+
+func (r *RegisterIntenaType) GetOutdscrerrintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldOutdscrerrintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetOutdscrerrintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldOutdscrerrintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldOutdscrerrintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldIndscremptyintenaShift = 11
+	RegisterIntenaFieldIndscremptyintenaMask  = 0x800
+)
+
+func (r *RegisterIntenaType) GetIndscremptyintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldIndscremptyintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetIndscremptyintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldIndscremptyintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldIndscremptyintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldOutlinkeoferrintenaShift = 12
+	RegisterIntenaFieldOutlinkeoferrintenaMask  = 0x1000
+)
+
+func (r *RegisterIntenaType) GetOutlinkeoferrintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldOutlinkeoferrintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetOutlinkeoferrintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldOutlinkeoferrintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldOutlinkeoferrintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldOuttotaleofintenaShift = 13
+	RegisterIntenaFieldOuttotaleofintenaMask  = 0x2000
+)
+
+func (r *RegisterIntenaType) GetOuttotaleofintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldOuttotaleofintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetOuttotaleofintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldOuttotaleofintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldOuttotaleofintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldSendsqintenaShift = 14
+	RegisterIntenaFieldSendsqintenaMask  = 0x4000
+)
+
+func (r *RegisterIntenaType) GetSendsqintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldSendsqintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetSendsqintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldSendsqintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldSendsqintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldSendaqintenaShift = 15
+	RegisterIntenaFieldSendaqintenaMask  = 0x8000
+)
+
+func (r *RegisterIntenaType) GetSendaqintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldSendaqintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetSendaqintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldSendaqintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldSendaqintenaMask)
+	}
+}
+
+const (
+	RegisterIntenaFieldDmainfifofullwmintenaShift = 16
+	RegisterIntenaFieldDmainfifofullwmintenaMask  = 0x10000
+)
+
+func (r *RegisterIntenaType) GetDmainfifofullwmintena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterIntenaFieldDmainfifofullwmintenaMask) != 0
+}
+
+func (r *RegisterIntenaType) SetDmainfifofullwmintena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntenaFieldDmainfifofullwmintenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntenaFieldDmainfifofullwmintenaMask)
+	}
+}
+
+type RegisterIntclrType uint32
+
+func (r *RegisterIntclrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterIntclrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterIntclrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterIntclrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterIntclrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterIntclrFieldRxstartintclrShift = 0
+	RegisterIntclrFieldRxstartintclrMask  = 0x1
+)
+
+func (r *RegisterIntclrType) SetRxstartintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldRxstartintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldRxstartintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldTxstartintclrShift = 1
+	RegisterIntclrFieldTxstartintclrMask  = 0x2
+)
+
+func (r *RegisterIntclrType) SetTxstartintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTxstartintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTxstartintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldRxhungintclrShift = 2
+	RegisterIntclrFieldRxhungintclrMask  = 0x4
+)
+
+func (r *RegisterIntclrType) SetRxhungintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldRxhungintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldRxhungintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldTxhungintclrShift = 3
+	RegisterIntclrFieldTxhungintclrMask  = 0x8
+)
+
+func (r *RegisterIntclrType) SetTxhungintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldTxhungintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldTxhungintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldIndoneintclrShift = 4
+	RegisterIntclrFieldIndoneintclrMask  = 0x10
+)
+
+func (r *RegisterIntclrType) SetIndoneintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldIndoneintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldIndoneintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldInsuceofintclrShift = 5
+	RegisterIntclrFieldInsuceofintclrMask  = 0x20
+)
+
+func (r *RegisterIntclrType) SetInsuceofintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldInsuceofintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldInsuceofintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldInerreofintclrShift = 6
+	RegisterIntclrFieldInerreofintclrMask  = 0x40
+)
+
+func (r *RegisterIntclrType) SetInerreofintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldInerreofintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldInerreofintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldOutdoneintclrShift = 7
+	RegisterIntclrFieldOutdoneintclrMask  = 0x80
+)
+
+func (r *RegisterIntclrType) SetOutdoneintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldOutdoneintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldOutdoneintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldOuteofintclrShift = 8
+	RegisterIntclrFieldOuteofintclrMask  = 0x100
+)
+
+func (r *RegisterIntclrType) SetOuteofintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldOuteofintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldOuteofintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldIndscrerrintclrShift = 9
+	RegisterIntclrFieldIndscrerrintclrMask  = 0x200
+)
+
+func (r *RegisterIntclrType) SetIndscrerrintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldIndscrerrintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldIndscrerrintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldOutdscrerrintclrShift = 10
+	RegisterIntclrFieldOutdscrerrintclrMask  = 0x400
+)
+
+func (r *RegisterIntclrType) SetOutdscrerrintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldOutdscrerrintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldOutdscrerrintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldIndscremptyintclrShift = 11
+	RegisterIntclrFieldIndscremptyintclrMask  = 0x800
+)
+
+func (r *RegisterIntclrType) SetIndscremptyintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldIndscremptyintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldIndscremptyintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldOutlinkeoferrintclrShift = 12
+	RegisterIntclrFieldOutlinkeoferrintclrMask  = 0x1000
+)
+
+func (r *RegisterIntclrType) SetOutlinkeoferrintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldOutlinkeoferrintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldOutlinkeoferrintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldOuttotaleofintclrShift = 13
+	RegisterIntclrFieldOuttotaleofintclrMask  = 0x2000
+)
+
+func (r *RegisterIntclrType) SetOuttotaleofintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldOuttotaleofintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldOuttotaleofintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldSendsqintclrShift = 14
+	RegisterIntclrFieldSendsqintclrMask  = 0x4000
+)
+
+func (r *RegisterIntclrType) SetSendsqintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldSendsqintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldSendsqintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldSendaqintclrShift = 15
+	RegisterIntclrFieldSendaqintclrMask  = 0x8000
+)
+
+func (r *RegisterIntclrType) SetSendaqintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldSendaqintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldSendaqintclrMask)
+	}
+}
+
+const (
+	RegisterIntclrFieldDmainfifofullwmintclrShift = 16
+	RegisterIntclrFieldDmainfifofullwmintclrMask  = 0x10000
+)
+
+func (r *RegisterIntclrType) SetDmainfifofullwmintclr(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterIntclrFieldDmainfifofullwmintclrMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterIntclrFieldDmainfifofullwmintclrMask)
+	}
+}
+
+type RegisterDmaoutstatusType uint32
+
+func (r *RegisterDmaoutstatusType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmaoutstatusType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmaoutstatusType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmaoutstatusType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmaoutstatusType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmaoutstatusFieldOutfullShift = 0
+	RegisterDmaoutstatusFieldOutfullMask  = 0x1
+)
+
+// GetOutfull 1:DMA out link descriptor's fifo is full.
+func (r *RegisterDmaoutstatusType) GetOutfull() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaoutstatusFieldOutfullMask) != 0
+}
+
+const (
+	RegisterDmaoutstatusFieldOutemptyShift = 1
+	RegisterDmaoutstatusFieldOutemptyMask  = 0x2
+)
+
+// GetOutempty 1:DMA in link descriptor's fifo is empty.
+func (r *RegisterDmaoutstatusType) GetOutempty() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaoutstatusFieldOutemptyMask) != 0
+}
+
+type RegisterDmaoutpushType uint32
+
+func (r *RegisterDmaoutpushType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmaoutpushType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmaoutpushType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmaoutpushType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmaoutpushType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmaoutpushFieldOutfifowdataShift = 0
+	RegisterDmaoutpushFieldOutfifowdataMask  = 0x1ff
+)
+
+// GetOutfifowdata This is the data need to be pushed into out link descriptor's fifo.
+func (r *RegisterDmaoutpushType) GetOutfifowdata() uint16 {
+	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterDmaoutpushFieldOutfifowdataMask) >> RegisterDmaoutpushFieldOutfifowdataShift)
+}
+
+// SetOutfifowdata This is the data need to be pushed into out link descriptor's fifo.
+func (r *RegisterDmaoutpushType) SetOutfifowdata(value uint16) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDmaoutpushFieldOutfifowdataMask)|(uint32(value)<<RegisterDmaoutpushFieldOutfifowdataShift))
+}
+
+const (
+	RegisterDmaoutpushFieldOutfifopushShift = 16
+	RegisterDmaoutpushFieldOutfifopushMask  = 0x10000
+)
+
+// GetOutfifopush Set this bit to push data in out link descriptor's fifo.
+func (r *RegisterDmaoutpushType) GetOutfifopush() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaoutpushFieldOutfifopushMask) != 0
+}
+
+// SetOutfifopush Set this bit to push data in out link descriptor's fifo.
+func (r *RegisterDmaoutpushType) SetOutfifopush(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaoutpushFieldOutfifopushMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaoutpushFieldOutfifopushMask)
+	}
+}
+
+type RegisterDmainstatusType uint32
+
+func (r *RegisterDmainstatusType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmainstatusType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmainstatusType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmainstatusType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmainstatusType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmainstatusFieldInfullShift = 0
+	RegisterDmainstatusFieldInfullMask  = 0x1
+)
+
+func (r *RegisterDmainstatusType) GetInfull() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmainstatusFieldInfullMask) != 0
+}
+
+const (
+	RegisterDmainstatusFieldInemptyShift = 1
+	RegisterDmainstatusFieldInemptyMask  = 0x2
+)
+
+func (r *RegisterDmainstatusType) GetInempty() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmainstatusFieldInemptyMask) != 0
+}
+
+const (
+	RegisterDmainstatusFieldRxerrcauseShift = 4
+	RegisterDmainstatusFieldRxerrcauseMask  = 0x70
+)
+
+// GetRxerrcause This register stores the errors caused in out link descriptor's data packet.
+func (r *RegisterDmainstatusType) GetRxerrcause() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterDmainstatusFieldRxerrcauseMask) >> RegisterDmainstatusFieldRxerrcauseShift)
+}
+
+type RegisterDmainpopType uint32
+
+func (r *RegisterDmainpopType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmainpopType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmainpopType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmainpopType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmainpopType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmainpopFieldInfifordataShift = 0
+	RegisterDmainpopFieldInfifordataMask  = 0xfff
+)
+
+// GetInfifordata This register stores the data pop from in link descriptor's fifo.
+func (r *RegisterDmainpopType) GetInfifordata() uint16 {
+	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterDmainpopFieldInfifordataMask) >> RegisterDmainpopFieldInfifordataShift)
+}
+
+const (
+	RegisterDmainpopFieldInfifopopShift = 16
+	RegisterDmainpopFieldInfifopopMask  = 0x10000
+)
+
+// GetInfifopop Set this bit to pop data in in link descriptor's fifo.
+func (r *RegisterDmainpopType) GetInfifopop() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmainpopFieldInfifopopMask) != 0
+}
+
+// SetInfifopop Set this bit to pop data in in link descriptor's fifo.
+func (r *RegisterDmainpopType) SetInfifopop(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmainpopFieldInfifopopMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmainpopFieldInfifopopMask)
+	}
+}
+
+type RegisterDmaoutlinkType uint32
+
+func (r *RegisterDmaoutlinkType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmaoutlinkType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmaoutlinkType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmaoutlinkType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmaoutlinkType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmaoutlinkFieldOutlinkaddrShift = 0
+	RegisterDmaoutlinkFieldOutlinkaddrMask  = 0xfffff
+)
+
+// GetOutlinkaddr This register stores the least 20 bits of the first out link descriptor's address.
+func (r *RegisterDmaoutlinkType) GetOutlinkaddr() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDmaoutlinkFieldOutlinkaddrMask) >> RegisterDmaoutlinkFieldOutlinkaddrShift)
+}
+
+// SetOutlinkaddr This register stores the least 20 bits of the first out link descriptor's address.
+func (r *RegisterDmaoutlinkType) SetOutlinkaddr(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDmaoutlinkFieldOutlinkaddrMask)|(uint32(value)<<RegisterDmaoutlinkFieldOutlinkaddrShift))
+}
+
+const (
+	RegisterDmaoutlinkFieldOutlinkstopShift = 28
+	RegisterDmaoutlinkFieldOutlinkstopMask  = 0x10000000
+)
+
+// GetOutlinkstop Set this bit to stop dealing with the out link descriptors.
+func (r *RegisterDmaoutlinkType) GetOutlinkstop() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaoutlinkFieldOutlinkstopMask) != 0
+}
+
+// SetOutlinkstop Set this bit to stop dealing with the out link descriptors.
+func (r *RegisterDmaoutlinkType) SetOutlinkstop(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaoutlinkFieldOutlinkstopMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaoutlinkFieldOutlinkstopMask)
+	}
+}
+
+const (
+	RegisterDmaoutlinkFieldOutlinkstartShift = 29
+	RegisterDmaoutlinkFieldOutlinkstartMask  = 0x20000000
+)
+
+// GetOutlinkstart Set this bit to start dealing with the out link descriptors.
+func (r *RegisterDmaoutlinkType) GetOutlinkstart() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaoutlinkFieldOutlinkstartMask) != 0
+}
+
+// SetOutlinkstart Set this bit to start dealing with the out link descriptors.
+func (r *RegisterDmaoutlinkType) SetOutlinkstart(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaoutlinkFieldOutlinkstartMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaoutlinkFieldOutlinkstartMask)
+	}
+}
+
+const (
+	RegisterDmaoutlinkFieldOutlinkrestartShift = 30
+	RegisterDmaoutlinkFieldOutlinkrestartMask  = 0x40000000
+)
+
+// GetOutlinkrestart Set this bit to mount on new out link descriptors
+func (r *RegisterDmaoutlinkType) GetOutlinkrestart() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaoutlinkFieldOutlinkrestartMask) != 0
+}
+
+// SetOutlinkrestart Set this bit to mount on new out link descriptors
+func (r *RegisterDmaoutlinkType) SetOutlinkrestart(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmaoutlinkFieldOutlinkrestartMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmaoutlinkFieldOutlinkrestartMask)
+	}
+}
+
+const (
+	RegisterDmaoutlinkFieldOutlinkparkShift = 31
+	RegisterDmaoutlinkFieldOutlinkparkMask  = 0x80000000
+)
+
+// GetOutlinkpark 1£º the out link descriptor's fsm is in idle state. 0:the out link descriptor's fsm is working.
+func (r *RegisterDmaoutlinkType) GetOutlinkpark() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmaoutlinkFieldOutlinkparkMask) != 0
+}
+
+type RegisterDmainlinkType uint32
+
+func (r *RegisterDmainlinkType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmainlinkType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmainlinkType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmainlinkType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmainlinkType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmainlinkFieldInlinkaddrShift = 0
+	RegisterDmainlinkFieldInlinkaddrMask  = 0xfffff
+)
+
+// GetInlinkaddr This register stores the least 20 bits of the first in link descriptor's address.
+func (r *RegisterDmainlinkType) GetInlinkaddr() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDmainlinkFieldInlinkaddrMask) >> RegisterDmainlinkFieldInlinkaddrShift)
+}
+
+// SetInlinkaddr This register stores the least 20 bits of the first in link descriptor's address.
+func (r *RegisterDmainlinkType) SetInlinkaddr(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDmainlinkFieldInlinkaddrMask)|(uint32(value)<<RegisterDmainlinkFieldInlinkaddrShift))
+}
+
+const (
+	RegisterDmainlinkFieldInlinkautoretShift = 20
+	RegisterDmainlinkFieldInlinkautoretMask  = 0x100000
+)
+
+// GetInlinkautoret 1:when a packet is wrong in link descriptor returns to the descriptor which is lately used.
+func (r *RegisterDmainlinkType) GetInlinkautoret() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmainlinkFieldInlinkautoretMask) != 0
+}
+
+// SetInlinkautoret 1:when a packet is wrong in link descriptor returns to the descriptor which is lately used.
+func (r *RegisterDmainlinkType) SetInlinkautoret(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmainlinkFieldInlinkautoretMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmainlinkFieldInlinkautoretMask)
+	}
+}
+
+const (
+	RegisterDmainlinkFieldInlinkstopShift = 28
+	RegisterDmainlinkFieldInlinkstopMask  = 0x10000000
+)
+
+// GetInlinkstop Set this bit to stop dealing with the in link descriptors.
+func (r *RegisterDmainlinkType) GetInlinkstop() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmainlinkFieldInlinkstopMask) != 0
+}
+
+// SetInlinkstop Set this bit to stop dealing with the in link descriptors.
+func (r *RegisterDmainlinkType) SetInlinkstop(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmainlinkFieldInlinkstopMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmainlinkFieldInlinkstopMask)
+	}
+}
+
+const (
+	RegisterDmainlinkFieldInlinkstartShift = 29
+	RegisterDmainlinkFieldInlinkstartMask  = 0x20000000
+)
+
+// GetInlinkstart Set this bit to start dealing with the in link descriptors.
+func (r *RegisterDmainlinkType) GetInlinkstart() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmainlinkFieldInlinkstartMask) != 0
+}
+
+// SetInlinkstart Set this bit to start dealing with the in link descriptors.
+func (r *RegisterDmainlinkType) SetInlinkstart(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmainlinkFieldInlinkstartMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmainlinkFieldInlinkstartMask)
+	}
+}
+
+const (
+	RegisterDmainlinkFieldInlinkrestartShift = 30
+	RegisterDmainlinkFieldInlinkrestartMask  = 0x40000000
+)
+
+// GetInlinkrestart Set this bit to mount on new in link descriptors
+func (r *RegisterDmainlinkType) GetInlinkrestart() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmainlinkFieldInlinkrestartMask) != 0
+}
+
+// SetInlinkrestart Set this bit to mount on new in link descriptors
+func (r *RegisterDmainlinkType) SetInlinkrestart(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterDmainlinkFieldInlinkrestartMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterDmainlinkFieldInlinkrestartMask)
+	}
+}
+
+const (
+	RegisterDmainlinkFieldInlinkparkShift = 31
+	RegisterDmainlinkFieldInlinkparkMask  = 0x80000000
+)
+
+// GetInlinkpark 1:the in link descriptor's fsm is in idle state. 0:the in link descriptor's fsm is working
+func (r *RegisterDmainlinkType) GetInlinkpark() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterDmainlinkFieldInlinkparkMask) != 0
+}
+
+type RegisterConf1Type uint32
+
+func (r *RegisterConf1Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterConf1Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterConf1Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterConf1Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterConf1Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterConf1FieldChecksumenShift = 0
+	RegisterConf1FieldChecksumenMask  = 0x1
+)
+
+// GetChecksumen Set this bit to enable decoder to check check_sum in packet header.
+func (r *RegisterConf1Type) GetChecksumen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf1FieldChecksumenMask) != 0
+}
+
+// SetChecksumen Set this bit to enable decoder to check check_sum in packet header.
+func (r *RegisterConf1Type) SetChecksumen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf1FieldChecksumenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf1FieldChecksumenMask)
+	}
+}
+
+const (
+	RegisterConf1FieldCheckseqenShift = 1
+	RegisterConf1FieldCheckseqenMask  = 0x2
+)
+
+// GetCheckseqen Set this bit to enable decoder to check seq num in packet header.
+func (r *RegisterConf1Type) GetCheckseqen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf1FieldCheckseqenMask) != 0
+}
+
+// SetCheckseqen Set this bit to enable decoder to check seq num in packet header.
+func (r *RegisterConf1Type) SetCheckseqen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf1FieldCheckseqenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf1FieldCheckseqenMask)
+	}
+}
+
+const (
+	RegisterConf1FieldCrcdisableShift = 2
+	RegisterConf1FieldCrcdisableMask  = 0x4
+)
+
+// GetCrcdisable Set this bit to disable crc calculation.
+func (r *RegisterConf1Type) GetCrcdisable() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf1FieldCrcdisableMask) != 0
+}
+
+// SetCrcdisable Set this bit to disable crc calculation.
+func (r *RegisterConf1Type) SetCrcdisable(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf1FieldCrcdisableMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf1FieldCrcdisableMask)
+	}
+}
+
+const (
+	RegisterConf1FieldSaveheadShift = 3
+	RegisterConf1FieldSaveheadMask  = 0x8
+)
+
+// GetSavehead Set this bit to save packet header .
+func (r *RegisterConf1Type) GetSavehead() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf1FieldSaveheadMask) != 0
+}
+
+// SetSavehead Set this bit to save packet header .
+func (r *RegisterConf1Type) SetSavehead(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf1FieldSaveheadMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf1FieldSaveheadMask)
+	}
+}
+
+const (
+	RegisterConf1FieldTxchecksumreShift = 4
+	RegisterConf1FieldTxchecksumreMask  = 0x10
+)
+
+// GetTxchecksumre Set this bit to enable hardware replace check_sum in packet header automatically.
+func (r *RegisterConf1Type) GetTxchecksumre() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf1FieldTxchecksumreMask) != 0
+}
+
+// SetTxchecksumre Set this bit to enable hardware replace check_sum in packet header automatically.
+func (r *RegisterConf1Type) SetTxchecksumre(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf1FieldTxchecksumreMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf1FieldTxchecksumreMask)
+	}
+}
+
+const (
+	RegisterConf1FieldTxacknumreShift = 5
+	RegisterConf1FieldTxacknumreMask  = 0x20
+)
+
+// GetTxacknumre Set this bit to enable hardware replace ack num in packet header automatically.
+func (r *RegisterConf1Type) GetTxacknumre() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf1FieldTxacknumreMask) != 0
+}
+
+// SetTxacknumre Set this bit to enable hardware replace ack num in packet header automatically.
+func (r *RegisterConf1Type) SetTxacknumre(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf1FieldTxacknumreMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf1FieldTxacknumreMask)
+	}
+}
+
+const (
+	RegisterConf1FieldCheckownerShift = 6
+	RegisterConf1FieldCheckownerMask  = 0x40
+)
+
+// GetCheckowner Set this bit to check the owner bit in link descriptor.
+func (r *RegisterConf1Type) GetCheckowner() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf1FieldCheckownerMask) != 0
+}
+
+// SetCheckowner Set this bit to check the owner bit in link descriptor.
+func (r *RegisterConf1Type) SetCheckowner(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf1FieldCheckownerMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf1FieldCheckownerMask)
+	}
+}
+
+const (
+	RegisterConf1FieldWaitswstartShift = 7
+	RegisterConf1FieldWaitswstartMask  = 0x80
+)
+
+// GetWaitswstart Set this bit to enable software way to add packet header.
+func (r *RegisterConf1Type) GetWaitswstart() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf1FieldWaitswstartMask) != 0
+}
+
+// SetWaitswstart Set this bit to enable software way to add packet header.
+func (r *RegisterConf1Type) SetWaitswstart(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf1FieldWaitswstartMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf1FieldWaitswstartMask)
+	}
+}
+
+const (
+	RegisterConf1FieldSwstartShift = 8
+	RegisterConf1FieldSwstartMask  = 0x100
+)
+
+// GetSwstart Set this bit to start inserting the packet header.
+func (r *RegisterConf1Type) GetSwstart() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterConf1FieldSwstartMask) != 0
+}
+
+// SetSwstart Set this bit to start inserting the packet header.
+func (r *RegisterConf1Type) SetSwstart(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterConf1FieldSwstartMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterConf1FieldSwstartMask)
+	}
+}
+
+const (
+	RegisterConf1FieldDmainfifofullthrsShift = 9
+	RegisterConf1FieldDmainfifofullthrsMask  = 0x1ffe00
+)
+
+// GetDmainfifofullthrs when data amount in link descriptor's fifo is more than this register value it will produce uhci_dma_infifo_full_wm_int interrupt.
+func (r *RegisterConf1Type) GetDmainfifofullthrs() uint16 {
+	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterConf1FieldDmainfifofullthrsMask) >> RegisterConf1FieldDmainfifofullthrsShift)
+}
+
+// SetDmainfifofullthrs when data amount in link descriptor's fifo is more than this register value it will produce uhci_dma_infifo_full_wm_int interrupt.
+func (r *RegisterConf1Type) SetDmainfifofullthrs(value uint16) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterConf1FieldDmainfifofullthrsMask)|(uint32(value)<<RegisterConf1FieldDmainfifofullthrsShift))
+}
+
+type RegisterState0Type uint32
+
+func (r *RegisterState0Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterState0Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterState0Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterState0Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterState0Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterState0FieldState0Shift = 0
+	RegisterState0FieldState0Mask  = 0xffffffff
+)
+
+func (r *RegisterState0Type) GetState0() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterState0FieldState0Mask) >> RegisterState0FieldState0Shift)
+}
+
+type RegisterState1Type uint32
+
+func (r *RegisterState1Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterState1Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterState1Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterState1Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterState1Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterState1FieldState1Shift = 0
+	RegisterState1FieldState1Mask  = 0xffffffff
+)
+
+func (r *RegisterState1Type) GetState1() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterState1FieldState1Mask) >> RegisterState1FieldState1Shift)
+}
+
+type RegisterDmaouteofdesaddrType uint32
+
+func (r *RegisterDmaouteofdesaddrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmaouteofdesaddrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmaouteofdesaddrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmaouteofdesaddrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmaouteofdesaddrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmaouteofdesaddrFieldOuteofdesaddrShift = 0
+	RegisterDmaouteofdesaddrFieldOuteofdesaddrMask  = 0xffffffff
+)
+
+// GetOuteofdesaddr This register stores the address of out link descriptoir when eof bit in this descriptor is 1.
+func (r *RegisterDmaouteofdesaddrType) GetOuteofdesaddr() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDmaouteofdesaddrFieldOuteofdesaddrMask) >> RegisterDmaouteofdesaddrFieldOuteofdesaddrShift)
+}
+
+type RegisterDmainsuceofdesaddrType uint32
+
+func (r *RegisterDmainsuceofdesaddrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmainsuceofdesaddrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmainsuceofdesaddrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmainsuceofdesaddrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmainsuceofdesaddrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmainsuceofdesaddrFieldInsuceofdesaddrShift = 0
+	RegisterDmainsuceofdesaddrFieldInsuceofdesaddrMask  = 0xffffffff
+)
+
+// GetInsuceofdesaddr This register stores the address of in link descriptor when eof bit in this descriptor is 1.
+func (r *RegisterDmainsuceofdesaddrType) GetInsuceofdesaddr() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDmainsuceofdesaddrFieldInsuceofdesaddrMask) >> RegisterDmainsuceofdesaddrFieldInsuceofdesaddrShift)
+}
+
+type RegisterDmainerreofdesaddrType uint32
+
+func (r *RegisterDmainerreofdesaddrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmainerreofdesaddrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmainerreofdesaddrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmainerreofdesaddrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmainerreofdesaddrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmainerreofdesaddrFieldInerreofdesaddrShift = 0
+	RegisterDmainerreofdesaddrFieldInerreofdesaddrMask  = 0xffffffff
+)
+
+// GetInerreofdesaddr This register stores the address of in link descriptor when there are some errors in this descriptor.
+func (r *RegisterDmainerreofdesaddrType) GetInerreofdesaddr() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDmainerreofdesaddrFieldInerreofdesaddrMask) >> RegisterDmainerreofdesaddrFieldInerreofdesaddrShift)
+}
+
+type RegisterDmaouteofbfrdesaddrType uint32
+
+func (r *RegisterDmaouteofbfrdesaddrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmaouteofbfrdesaddrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmaouteofbfrdesaddrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmaouteofbfrdesaddrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmaouteofbfrdesaddrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmaouteofbfrdesaddrFieldOuteofbfrdesaddrShift = 0
+	RegisterDmaouteofbfrdesaddrFieldOuteofbfrdesaddrMask  = 0xffffffff
+)
+
+// GetOuteofbfrdesaddr This register stores the address of out link descriptor when there are some errors in this descriptor.
+func (r *RegisterDmaouteofbfrdesaddrType) GetOuteofbfrdesaddr() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDmaouteofbfrdesaddrFieldOuteofbfrdesaddrMask) >> RegisterDmaouteofbfrdesaddrFieldOuteofbfrdesaddrShift)
+}
+
+type RegisterAhbtestType uint32
+
+func (r *RegisterAhbtestType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterAhbtestType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterAhbtestType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterAhbtestType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterAhbtestType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterAhbtestFieldAhbtestmodeShift = 0
+	RegisterAhbtestFieldAhbtestmodeMask  = 0x7
+)
+
+// GetAhbtestmode bit2 is ahb bus test enable ,bit1 is used to choose wrtie(1) or read(0) mode. bit0 is used to choose test only once(1) or continue(0)
+func (r *RegisterAhbtestType) GetAhbtestmode() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterAhbtestFieldAhbtestmodeMask) >> RegisterAhbtestFieldAhbtestmodeShift)
+}
+
+// SetAhbtestmode bit2 is ahb bus test enable ,bit1 is used to choose wrtie(1) or read(0) mode. bit0 is used to choose test only once(1) or continue(0)
+func (r *RegisterAhbtestType) SetAhbtestmode(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterAhbtestFieldAhbtestmodeMask)|(uint32(value)<<RegisterAhbtestFieldAhbtestmodeShift))
+}
+
+const (
+	RegisterAhbtestFieldAhbtestaddrShift = 4
+	RegisterAhbtestFieldAhbtestaddrMask  = 0x30
+)
+
+// GetAhbtestaddr The two bits represent ahb bus address bit[20:19]
+func (r *RegisterAhbtestType) GetAhbtestaddr() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterAhbtestFieldAhbtestaddrMask) >> RegisterAhbtestFieldAhbtestaddrShift)
+}
+
+// SetAhbtestaddr The two bits represent ahb bus address bit[20:19]
+func (r *RegisterAhbtestType) SetAhbtestaddr(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterAhbtestFieldAhbtestaddrMask)|(uint32(value)<<RegisterAhbtestFieldAhbtestaddrShift))
+}
+
+type RegisterDmaindscrType uint32
+
+func (r *RegisterDmaindscrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmaindscrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmaindscrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmaindscrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmaindscrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmaindscrFieldInlinkdscrShift = 0
+	RegisterDmaindscrFieldInlinkdscrMask  = 0xffffffff
+)
+
+// GetInlinkdscr The content of current in link descriptor's third dword
+func (r *RegisterDmaindscrType) GetInlinkdscr() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDmaindscrFieldInlinkdscrMask) >> RegisterDmaindscrFieldInlinkdscrShift)
+}
+
+type RegisterDmaindscrbf0Type uint32
+
+func (r *RegisterDmaindscrbf0Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmaindscrbf0Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmaindscrbf0Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmaindscrbf0Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmaindscrbf0Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmaindscrbf0FieldInlinkdscrbf0Shift = 0
+	RegisterDmaindscrbf0FieldInlinkdscrbf0Mask  = 0xffffffff
+)
+
+// GetInlinkdscrbf0 The content of current in link descriptor's first dword
+func (r *RegisterDmaindscrbf0Type) GetInlinkdscrbf0() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDmaindscrbf0FieldInlinkdscrbf0Mask) >> RegisterDmaindscrbf0FieldInlinkdscrbf0Shift)
+}
+
+type RegisterDmaindscrbf1Type uint32
+
+func (r *RegisterDmaindscrbf1Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmaindscrbf1Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmaindscrbf1Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmaindscrbf1Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmaindscrbf1Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmaindscrbf1FieldInlinkdscrbf1Shift = 0
+	RegisterDmaindscrbf1FieldInlinkdscrbf1Mask  = 0xffffffff
+)
+
+// GetInlinkdscrbf1 The content of current in link descriptor's second dword
+func (r *RegisterDmaindscrbf1Type) GetInlinkdscrbf1() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDmaindscrbf1FieldInlinkdscrbf1Mask) >> RegisterDmaindscrbf1FieldInlinkdscrbf1Shift)
+}
+
+type RegisterDmaoutdscrType uint32
+
+func (r *RegisterDmaoutdscrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmaoutdscrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmaoutdscrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmaoutdscrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmaoutdscrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmaoutdscrFieldOutlinkdscrShift = 0
+	RegisterDmaoutdscrFieldOutlinkdscrMask  = 0xffffffff
+)
+
+// GetOutlinkdscr The content of current out link descriptor's third dword
+func (r *RegisterDmaoutdscrType) GetOutlinkdscr() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDmaoutdscrFieldOutlinkdscrMask) >> RegisterDmaoutdscrFieldOutlinkdscrShift)
+}
+
+type RegisterDmaoutdscrbf0Type uint32
+
+func (r *RegisterDmaoutdscrbf0Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmaoutdscrbf0Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmaoutdscrbf0Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmaoutdscrbf0Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmaoutdscrbf0Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmaoutdscrbf0FieldOutlinkdscrbf0Shift = 0
+	RegisterDmaoutdscrbf0FieldOutlinkdscrbf0Mask  = 0xffffffff
+)
+
+// GetOutlinkdscrbf0 The content of current out link descriptor's first dword
+func (r *RegisterDmaoutdscrbf0Type) GetOutlinkdscrbf0() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDmaoutdscrbf0FieldOutlinkdscrbf0Mask) >> RegisterDmaoutdscrbf0FieldOutlinkdscrbf0Shift)
+}
+
+type RegisterDmaoutdscrbf1Type uint32
+
+func (r *RegisterDmaoutdscrbf1Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDmaoutdscrbf1Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDmaoutdscrbf1Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDmaoutdscrbf1Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDmaoutdscrbf1Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDmaoutdscrbf1FieldOutlinkdscrbf1Shift = 0
+	RegisterDmaoutdscrbf1FieldOutlinkdscrbf1Mask  = 0xffffffff
+)
+
+// GetOutlinkdscrbf1 The content of current out link descriptor's second dword
+func (r *RegisterDmaoutdscrbf1Type) GetOutlinkdscrbf1() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDmaoutdscrbf1FieldOutlinkdscrbf1Mask) >> RegisterDmaoutdscrbf1FieldOutlinkdscrbf1Shift)
+}
+
+type RegisterEscapeconfType uint32
+
+func (r *RegisterEscapeconfType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterEscapeconfType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterEscapeconfType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterEscapeconfType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterEscapeconfType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterEscapeconfFieldTxc0escenShift = 0
+	RegisterEscapeconfFieldTxc0escenMask  = 0x1
+)
+
+// GetTxc0escen Set this bit to enable 0xc0 char decode when DMA receives data.
+func (r *RegisterEscapeconfType) GetTxc0escen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterEscapeconfFieldTxc0escenMask) != 0
+}
+
+// SetTxc0escen Set this bit to enable 0xc0 char decode when DMA receives data.
+func (r *RegisterEscapeconfType) SetTxc0escen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEscapeconfFieldTxc0escenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEscapeconfFieldTxc0escenMask)
+	}
+}
+
+const (
+	RegisterEscapeconfFieldTxdbescenShift = 1
+	RegisterEscapeconfFieldTxdbescenMask  = 0x2
+)
+
+// GetTxdbescen Set this bit to enable 0xdb char decode when DMA receives data.
+func (r *RegisterEscapeconfType) GetTxdbescen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterEscapeconfFieldTxdbescenMask) != 0
+}
+
+// SetTxdbescen Set this bit to enable 0xdb char decode when DMA receives data.
+func (r *RegisterEscapeconfType) SetTxdbescen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEscapeconfFieldTxdbescenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEscapeconfFieldTxdbescenMask)
+	}
+}
+
+const (
+	RegisterEscapeconfFieldTx11escenShift = 2
+	RegisterEscapeconfFieldTx11escenMask  = 0x4
+)
+
+// GetTx11escen Set this bit to enable flow control char 0x11 decode when DMA receives data.
+func (r *RegisterEscapeconfType) GetTx11escen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterEscapeconfFieldTx11escenMask) != 0
+}
+
+// SetTx11escen Set this bit to enable flow control char 0x11 decode when DMA receives data.
+func (r *RegisterEscapeconfType) SetTx11escen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEscapeconfFieldTx11escenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEscapeconfFieldTx11escenMask)
+	}
+}
+
+const (
+	RegisterEscapeconfFieldTx13escenShift = 3
+	RegisterEscapeconfFieldTx13escenMask  = 0x8
+)
+
+// GetTx13escen Set this bit to enable flow control char 0x13 decode when DMA receives data.
+func (r *RegisterEscapeconfType) GetTx13escen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterEscapeconfFieldTx13escenMask) != 0
+}
+
+// SetTx13escen Set this bit to enable flow control char 0x13 decode when DMA receives data.
+func (r *RegisterEscapeconfType) SetTx13escen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEscapeconfFieldTx13escenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEscapeconfFieldTx13escenMask)
+	}
+}
+
+const (
+	RegisterEscapeconfFieldRxc0escenShift = 4
+	RegisterEscapeconfFieldRxc0escenMask  = 0x10
+)
+
+// GetRxc0escen Set this bit to enable 0xc0 char replace when DMA sends data.
+func (r *RegisterEscapeconfType) GetRxc0escen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterEscapeconfFieldRxc0escenMask) != 0
+}
+
+// SetRxc0escen Set this bit to enable 0xc0 char replace when DMA sends data.
+func (r *RegisterEscapeconfType) SetRxc0escen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEscapeconfFieldRxc0escenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEscapeconfFieldRxc0escenMask)
+	}
+}
+
+const (
+	RegisterEscapeconfFieldRxdbescenShift = 5
+	RegisterEscapeconfFieldRxdbescenMask  = 0x20
+)
+
+// GetRxdbescen Set this bit to enable 0xdb char replace when DMA sends data.
+func (r *RegisterEscapeconfType) GetRxdbescen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterEscapeconfFieldRxdbescenMask) != 0
+}
+
+// SetRxdbescen Set this bit to enable 0xdb char replace when DMA sends data.
+func (r *RegisterEscapeconfType) SetRxdbescen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEscapeconfFieldRxdbescenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEscapeconfFieldRxdbescenMask)
+	}
+}
+
+const (
+	RegisterEscapeconfFieldRx11escenShift = 6
+	RegisterEscapeconfFieldRx11escenMask  = 0x40
+)
+
+// GetRx11escen Set this bit to enable flow control char 0x11 replace when DMA sends data.
+func (r *RegisterEscapeconfType) GetRx11escen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterEscapeconfFieldRx11escenMask) != 0
+}
+
+// SetRx11escen Set this bit to enable flow control char 0x11 replace when DMA sends data.
+func (r *RegisterEscapeconfType) SetRx11escen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEscapeconfFieldRx11escenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEscapeconfFieldRx11escenMask)
+	}
+}
+
+const (
+	RegisterEscapeconfFieldRx13escenShift = 7
+	RegisterEscapeconfFieldRx13escenMask  = 0x80
+)
+
+// GetRx13escen Set this bit to enable flow control char 0x13 replace when DMA sends data.
+func (r *RegisterEscapeconfType) GetRx13escen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterEscapeconfFieldRx13escenMask) != 0
+}
+
+// SetRx13escen Set this bit to enable flow control char 0x13 replace when DMA sends data.
+func (r *RegisterEscapeconfType) SetRx13escen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterEscapeconfFieldRx13escenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterEscapeconfFieldRx13escenMask)
+	}
+}
+
+type RegisterHungconfType uint32
+
+func (r *RegisterHungconfType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterHungconfType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterHungconfType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterHungconfType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterHungconfType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterHungconfFieldTxfifotimeoutShift = 0
+	RegisterHungconfFieldTxfifotimeoutMask  = 0xff
+)
+
+// GetTxfifotimeout This register stores the timeout value.when DMA takes more time than this register value to receive a data it will produce uhci_tx_hung_int interrupt.
+func (r *RegisterHungconfType) GetTxfifotimeout() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterHungconfFieldTxfifotimeoutMask) >> RegisterHungconfFieldTxfifotimeoutShift)
+}
+
+// SetTxfifotimeout This register stores the timeout value.when DMA takes more time than this register value to receive a data it will produce uhci_tx_hung_int interrupt.
+func (r *RegisterHungconfType) SetTxfifotimeout(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterHungconfFieldTxfifotimeoutMask)|(uint32(value)<<RegisterHungconfFieldTxfifotimeoutShift))
+}
+
+const (
+	RegisterHungconfFieldTxfifotimeoutshiftShift = 8
+	RegisterHungconfFieldTxfifotimeoutshiftMask  = 0x700
+)
+
+// GetTxfifotimeoutshift The tick count is cleared when its value >=(17'd8000>>reg_txfifo_timeout_shift)
+func (r *RegisterHungconfType) GetTxfifotimeoutshift() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterHungconfFieldTxfifotimeoutshiftMask) >> RegisterHungconfFieldTxfifotimeoutshiftShift)
+}
+
+// SetTxfifotimeoutshift The tick count is cleared when its value >=(17'd8000>>reg_txfifo_timeout_shift)
+func (r *RegisterHungconfType) SetTxfifotimeoutshift(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterHungconfFieldTxfifotimeoutshiftMask)|(uint32(value)<<RegisterHungconfFieldTxfifotimeoutshiftShift))
+}
+
+const (
+	RegisterHungconfFieldTxfifotimeoutenaShift = 11
+	RegisterHungconfFieldTxfifotimeoutenaMask  = 0x800
+)
+
+// GetTxfifotimeoutena The enable bit for txfifo receive data timeout
+func (r *RegisterHungconfType) GetTxfifotimeoutena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterHungconfFieldTxfifotimeoutenaMask) != 0
+}
+
+// SetTxfifotimeoutena The enable bit for txfifo receive data timeout
+func (r *RegisterHungconfType) SetTxfifotimeoutena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHungconfFieldTxfifotimeoutenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHungconfFieldTxfifotimeoutenaMask)
+	}
+}
+
+const (
+	RegisterHungconfFieldRxfifotimeoutShift = 12
+	RegisterHungconfFieldRxfifotimeoutMask  = 0xff000
+)
+
+// GetRxfifotimeout This register stores the timeout value.when DMA takes more time than this register value to read a data from RAM it will produce uhci_rx_hung_int interrupt.
+func (r *RegisterHungconfType) GetRxfifotimeout() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterHungconfFieldRxfifotimeoutMask) >> RegisterHungconfFieldRxfifotimeoutShift)
+}
+
+// SetRxfifotimeout This register stores the timeout value.when DMA takes more time than this register value to read a data from RAM it will produce uhci_rx_hung_int interrupt.
+func (r *RegisterHungconfType) SetRxfifotimeout(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterHungconfFieldRxfifotimeoutMask)|(uint32(value)<<RegisterHungconfFieldRxfifotimeoutShift))
+}
+
+const (
+	RegisterHungconfFieldRxfifotimeoutshiftShift = 20
+	RegisterHungconfFieldRxfifotimeoutshiftMask  = 0x700000
+)
+
+// GetRxfifotimeoutshift The tick count is cleared when its value >=(17'd8000>>reg_rxfifo_timeout_shift)
+func (r *RegisterHungconfType) GetRxfifotimeoutshift() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterHungconfFieldRxfifotimeoutshiftMask) >> RegisterHungconfFieldRxfifotimeoutshiftShift)
+}
+
+// SetRxfifotimeoutshift The tick count is cleared when its value >=(17'd8000>>reg_rxfifo_timeout_shift)
+func (r *RegisterHungconfType) SetRxfifotimeoutshift(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterHungconfFieldRxfifotimeoutshiftMask)|(uint32(value)<<RegisterHungconfFieldRxfifotimeoutshiftShift))
+}
+
+const (
+	RegisterHungconfFieldRxfifotimeoutenaShift = 23
+	RegisterHungconfFieldRxfifotimeoutenaMask  = 0x800000
+)
+
+// GetRxfifotimeoutena This is the enable bit for DMA send data timeout
+func (r *RegisterHungconfType) GetRxfifotimeoutena() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterHungconfFieldRxfifotimeoutenaMask) != 0
+}
+
+// SetRxfifotimeoutena This is the enable bit for DMA send data timeout
+func (r *RegisterHungconfType) SetRxfifotimeoutena(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterHungconfFieldRxfifotimeoutenaMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterHungconfFieldRxfifotimeoutenaMask)
+	}
+}
+
+type RegisterAcknumType uint32
+
+func (r *RegisterAcknumType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterAcknumType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterAcknumType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterAcknumType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterAcknumType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+type RegisterRxheadType uint32
+
+func (r *RegisterRxheadType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterRxheadType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterRxheadType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterRxheadType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterRxheadType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterRxheadFieldRxheadShift = 0
+	RegisterRxheadFieldRxheadMask  = 0xffffffff
+)
+
+// GetRxhead This register stores the packet header received by DMA
+func (r *RegisterRxheadType) GetRxhead() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterRxheadFieldRxheadMask) >> RegisterRxheadFieldRxheadShift)
+}
+
+type RegisterQuicksentType uint32
+
+func (r *RegisterQuicksentType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQuicksentType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQuicksentType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQuicksentType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQuicksentType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQuicksentFieldSinglesendnumShift = 0
+	RegisterQuicksentFieldSinglesendnumMask  = 0x7
+)
+
+// GetSinglesendnum The bits are used to choose which short packet
+func (r *RegisterQuicksentType) GetSinglesendnum() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterQuicksentFieldSinglesendnumMask) >> RegisterQuicksentFieldSinglesendnumShift)
+}
+
+// SetSinglesendnum The bits are used to choose which short packet
+func (r *RegisterQuicksentType) SetSinglesendnum(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQuicksentFieldSinglesendnumMask)|(uint32(value)<<RegisterQuicksentFieldSinglesendnumShift))
+}
+
+const (
+	RegisterQuicksentFieldSinglesendenShift = 3
+	RegisterQuicksentFieldSinglesendenMask  = 0x8
+)
+
+// GetSinglesenden Set this bit to enable send a short packet
+func (r *RegisterQuicksentType) GetSinglesenden() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterQuicksentFieldSinglesendenMask) != 0
+}
+
+// SetSinglesenden Set this bit to enable send a short packet
+func (r *RegisterQuicksentType) SetSinglesenden(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterQuicksentFieldSinglesendenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterQuicksentFieldSinglesendenMask)
+	}
+}
+
+const (
+	RegisterQuicksentFieldAlwayssendnumShift = 4
+	RegisterQuicksentFieldAlwayssendnumMask  = 0x70
+)
+
+// GetAlwayssendnum The bits are used to choose which short packet
+func (r *RegisterQuicksentType) GetAlwayssendnum() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterQuicksentFieldAlwayssendnumMask) >> RegisterQuicksentFieldAlwayssendnumShift)
+}
+
+// SetAlwayssendnum The bits are used to choose which short packet
+func (r *RegisterQuicksentType) SetAlwayssendnum(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQuicksentFieldAlwayssendnumMask)|(uint32(value)<<RegisterQuicksentFieldAlwayssendnumShift))
+}
+
+const (
+	RegisterQuicksentFieldAlwayssendenShift = 7
+	RegisterQuicksentFieldAlwayssendenMask  = 0x80
+)
+
+// GetAlwayssenden Set this bit to enable continuously send the same short packet
+func (r *RegisterQuicksentType) GetAlwayssenden() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterQuicksentFieldAlwayssendenMask) != 0
+}
+
+// SetAlwayssenden Set this bit to enable continuously send the same short packet
+func (r *RegisterQuicksentType) SetAlwayssenden(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterQuicksentFieldAlwayssendenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterQuicksentFieldAlwayssendenMask)
+	}
+}
+
+type RegisterQ0word0Type uint32
+
+func (r *RegisterQ0word0Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ0word0Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ0word0Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ0word0Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ0word0Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ0word0FieldSendq0word0Shift = 0
+	RegisterQ0word0FieldSendq0word0Mask  = 0xffffffff
+)
+
+// GetSendq0word0 This register stores the content of short packet's first dword
+func (r *RegisterQ0word0Type) GetSendq0word0() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ0word0FieldSendq0word0Mask) >> RegisterQ0word0FieldSendq0word0Shift)
+}
+
+// SetSendq0word0 This register stores the content of short packet's first dword
+func (r *RegisterQ0word0Type) SetSendq0word0(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ0word0FieldSendq0word0Mask)|(uint32(value)<<RegisterQ0word0FieldSendq0word0Shift))
+}
+
+type RegisterQ0word1Type uint32
+
+func (r *RegisterQ0word1Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ0word1Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ0word1Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ0word1Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ0word1Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ0word1FieldSendq0word1Shift = 0
+	RegisterQ0word1FieldSendq0word1Mask  = 0xffffffff
+)
+
+// GetSendq0word1 This register stores the content of short packet's second dword
+func (r *RegisterQ0word1Type) GetSendq0word1() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ0word1FieldSendq0word1Mask) >> RegisterQ0word1FieldSendq0word1Shift)
+}
+
+// SetSendq0word1 This register stores the content of short packet's second dword
+func (r *RegisterQ0word1Type) SetSendq0word1(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ0word1FieldSendq0word1Mask)|(uint32(value)<<RegisterQ0word1FieldSendq0word1Shift))
+}
+
+type RegisterQ1word0Type uint32
+
+func (r *RegisterQ1word0Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ1word0Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ1word0Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ1word0Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ1word0Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ1word0FieldSendq1word0Shift = 0
+	RegisterQ1word0FieldSendq1word0Mask  = 0xffffffff
+)
+
+// GetSendq1word0 This register stores the content of short packet's first dword
+func (r *RegisterQ1word0Type) GetSendq1word0() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ1word0FieldSendq1word0Mask) >> RegisterQ1word0FieldSendq1word0Shift)
+}
+
+// SetSendq1word0 This register stores the content of short packet's first dword
+func (r *RegisterQ1word0Type) SetSendq1word0(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ1word0FieldSendq1word0Mask)|(uint32(value)<<RegisterQ1word0FieldSendq1word0Shift))
+}
+
+type RegisterQ1word1Type uint32
+
+func (r *RegisterQ1word1Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ1word1Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ1word1Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ1word1Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ1word1Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ1word1FieldSendq1word1Shift = 0
+	RegisterQ1word1FieldSendq1word1Mask  = 0xffffffff
+)
+
+// GetSendq1word1 This register stores the content of short packet's second dword
+func (r *RegisterQ1word1Type) GetSendq1word1() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ1word1FieldSendq1word1Mask) >> RegisterQ1word1FieldSendq1word1Shift)
+}
+
+// SetSendq1word1 This register stores the content of short packet's second dword
+func (r *RegisterQ1word1Type) SetSendq1word1(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ1word1FieldSendq1word1Mask)|(uint32(value)<<RegisterQ1word1FieldSendq1word1Shift))
+}
+
+type RegisterQ2word0Type uint32
+
+func (r *RegisterQ2word0Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ2word0Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ2word0Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ2word0Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ2word0Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ2word0FieldSendq2word0Shift = 0
+	RegisterQ2word0FieldSendq2word0Mask  = 0xffffffff
+)
+
+// GetSendq2word0 This register stores the content of short packet's first dword
+func (r *RegisterQ2word0Type) GetSendq2word0() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ2word0FieldSendq2word0Mask) >> RegisterQ2word0FieldSendq2word0Shift)
+}
+
+// SetSendq2word0 This register stores the content of short packet's first dword
+func (r *RegisterQ2word0Type) SetSendq2word0(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ2word0FieldSendq2word0Mask)|(uint32(value)<<RegisterQ2word0FieldSendq2word0Shift))
+}
+
+type RegisterQ2word1Type uint32
+
+func (r *RegisterQ2word1Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ2word1Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ2word1Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ2word1Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ2word1Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ2word1FieldSendq2word1Shift = 0
+	RegisterQ2word1FieldSendq2word1Mask  = 0xffffffff
+)
+
+// GetSendq2word1 This register stores the content of short packet's second dword
+func (r *RegisterQ2word1Type) GetSendq2word1() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ2word1FieldSendq2word1Mask) >> RegisterQ2word1FieldSendq2word1Shift)
+}
+
+// SetSendq2word1 This register stores the content of short packet's second dword
+func (r *RegisterQ2word1Type) SetSendq2word1(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ2word1FieldSendq2word1Mask)|(uint32(value)<<RegisterQ2word1FieldSendq2word1Shift))
+}
+
+type RegisterQ3word0Type uint32
+
+func (r *RegisterQ3word0Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ3word0Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ3word0Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ3word0Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ3word0Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ3word0FieldSendq3word0Shift = 0
+	RegisterQ3word0FieldSendq3word0Mask  = 0xffffffff
+)
+
+// GetSendq3word0 This register stores the content of short packet's first dword
+func (r *RegisterQ3word0Type) GetSendq3word0() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ3word0FieldSendq3word0Mask) >> RegisterQ3word0FieldSendq3word0Shift)
+}
+
+// SetSendq3word0 This register stores the content of short packet's first dword
+func (r *RegisterQ3word0Type) SetSendq3word0(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ3word0FieldSendq3word0Mask)|(uint32(value)<<RegisterQ3word0FieldSendq3word0Shift))
+}
+
+type RegisterQ3word1Type uint32
+
+func (r *RegisterQ3word1Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ3word1Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ3word1Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ3word1Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ3word1Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ3word1FieldSendq3word1Shift = 0
+	RegisterQ3word1FieldSendq3word1Mask  = 0xffffffff
+)
+
+// GetSendq3word1 This register stores the content of short packet's second dword
+func (r *RegisterQ3word1Type) GetSendq3word1() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ3word1FieldSendq3word1Mask) >> RegisterQ3word1FieldSendq3word1Shift)
+}
+
+// SetSendq3word1 This register stores the content of short packet's second dword
+func (r *RegisterQ3word1Type) SetSendq3word1(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ3word1FieldSendq3word1Mask)|(uint32(value)<<RegisterQ3word1FieldSendq3word1Shift))
+}
+
+type RegisterQ4word0Type uint32
+
+func (r *RegisterQ4word0Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ4word0Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ4word0Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ4word0Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ4word0Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ4word0FieldSendq4word0Shift = 0
+	RegisterQ4word0FieldSendq4word0Mask  = 0xffffffff
+)
+
+// GetSendq4word0 This register stores the content of short packet's first dword
+func (r *RegisterQ4word0Type) GetSendq4word0() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ4word0FieldSendq4word0Mask) >> RegisterQ4word0FieldSendq4word0Shift)
+}
+
+// SetSendq4word0 This register stores the content of short packet's first dword
+func (r *RegisterQ4word0Type) SetSendq4word0(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ4word0FieldSendq4word0Mask)|(uint32(value)<<RegisterQ4word0FieldSendq4word0Shift))
+}
+
+type RegisterQ4word1Type uint32
+
+func (r *RegisterQ4word1Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ4word1Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ4word1Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ4word1Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ4word1Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ4word1FieldSendq4word1Shift = 0
+	RegisterQ4word1FieldSendq4word1Mask  = 0xffffffff
+)
+
+// GetSendq4word1 This register stores the content of short packet's second dword
+func (r *RegisterQ4word1Type) GetSendq4word1() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ4word1FieldSendq4word1Mask) >> RegisterQ4word1FieldSendq4word1Shift)
+}
+
+// SetSendq4word1 This register stores the content of short packet's second dword
+func (r *RegisterQ4word1Type) SetSendq4word1(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ4word1FieldSendq4word1Mask)|(uint32(value)<<RegisterQ4word1FieldSendq4word1Shift))
+}
+
+type RegisterQ5word0Type uint32
+
+func (r *RegisterQ5word0Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ5word0Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ5word0Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ5word0Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ5word0Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ5word0FieldSendq5word0Shift = 0
+	RegisterQ5word0FieldSendq5word0Mask  = 0xffffffff
+)
+
+// GetSendq5word0 This register stores the content of short packet's first dword
+func (r *RegisterQ5word0Type) GetSendq5word0() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ5word0FieldSendq5word0Mask) >> RegisterQ5word0FieldSendq5word0Shift)
+}
+
+// SetSendq5word0 This register stores the content of short packet's first dword
+func (r *RegisterQ5word0Type) SetSendq5word0(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ5word0FieldSendq5word0Mask)|(uint32(value)<<RegisterQ5word0FieldSendq5word0Shift))
+}
+
+type RegisterQ5word1Type uint32
+
+func (r *RegisterQ5word1Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ5word1Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ5word1Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ5word1Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ5word1Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ5word1FieldSendq5word1Shift = 0
+	RegisterQ5word1FieldSendq5word1Mask  = 0xffffffff
+)
+
+// GetSendq5word1 This register stores the content of short packet's second dword
+func (r *RegisterQ5word1Type) GetSendq5word1() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ5word1FieldSendq5word1Mask) >> RegisterQ5word1FieldSendq5word1Shift)
+}
+
+// SetSendq5word1 This register stores the content of short packet's second dword
+func (r *RegisterQ5word1Type) SetSendq5word1(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ5word1FieldSendq5word1Mask)|(uint32(value)<<RegisterQ5word1FieldSendq5word1Shift))
+}
+
+type RegisterQ6word0Type uint32
+
+func (r *RegisterQ6word0Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ6word0Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ6word0Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ6word0Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ6word0Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ6word0FieldSendq6word0Shift = 0
+	RegisterQ6word0FieldSendq6word0Mask  = 0xffffffff
+)
+
+// GetSendq6word0 This register stores the content of short packet's first dword
+func (r *RegisterQ6word0Type) GetSendq6word0() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ6word0FieldSendq6word0Mask) >> RegisterQ6word0FieldSendq6word0Shift)
+}
+
+// SetSendq6word0 This register stores the content of short packet's first dword
+func (r *RegisterQ6word0Type) SetSendq6word0(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ6word0FieldSendq6word0Mask)|(uint32(value)<<RegisterQ6word0FieldSendq6word0Shift))
+}
+
+type RegisterQ6word1Type uint32
+
+func (r *RegisterQ6word1Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterQ6word1Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterQ6word1Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterQ6word1Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterQ6word1Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterQ6word1FieldSendq6word1Shift = 0
+	RegisterQ6word1FieldSendq6word1Mask  = 0xffffffff
+)
+
+// GetSendq6word1 This register stores the content of short packet's second dword
+func (r *RegisterQ6word1Type) GetSendq6word1() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterQ6word1FieldSendq6word1Mask) >> RegisterQ6word1FieldSendq6word1Shift)
+}
+
+// SetSendq6word1 This register stores the content of short packet's second dword
+func (r *RegisterQ6word1Type) SetSendq6word1(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterQ6word1FieldSendq6word1Mask)|(uint32(value)<<RegisterQ6word1FieldSendq6word1Shift))
+}
+
+type RegisterEscconf0Type uint32
+
+func (r *RegisterEscconf0Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterEscconf0Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterEscconf0Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterEscconf0Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterEscconf0Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterEscconf0FieldSepercharShift = 0
+	RegisterEscconf0FieldSepercharMask  = 0xff
+)
+
+// GetSeperchar This register stores the seperator char seperator char is used to seperate the data frame.
+func (r *RegisterEscconf0Type) GetSeperchar() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEscconf0FieldSepercharMask) >> RegisterEscconf0FieldSepercharShift)
+}
+
+// SetSeperchar This register stores the seperator char seperator char is used to seperate the data frame.
+func (r *RegisterEscconf0Type) SetSeperchar(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterEscconf0FieldSepercharMask)|(uint32(value)<<RegisterEscconf0FieldSepercharShift))
+}
+
+const (
+	RegisterEscconf0FieldSeperescchar0Shift = 8
+	RegisterEscconf0FieldSeperescchar0Mask  = 0xff00
+)
+
+// GetSeperescchar0 This register stores thee first char used to replace seperator char in data.
+func (r *RegisterEscconf0Type) GetSeperescchar0() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEscconf0FieldSeperescchar0Mask) >> RegisterEscconf0FieldSeperescchar0Shift)
+}
+
+// SetSeperescchar0 This register stores thee first char used to replace seperator char in data.
+func (r *RegisterEscconf0Type) SetSeperescchar0(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterEscconf0FieldSeperescchar0Mask)|(uint32(value)<<RegisterEscconf0FieldSeperescchar0Shift))
+}
+
+const (
+	RegisterEscconf0FieldSeperescchar1Shift = 16
+	RegisterEscconf0FieldSeperescchar1Mask  = 0xff0000
+)
+
+// GetSeperescchar1 This register stores the second char used to replace seperator char in data . 0xdc 0xdb replace 0xc0 by default.
+func (r *RegisterEscconf0Type) GetSeperescchar1() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEscconf0FieldSeperescchar1Mask) >> RegisterEscconf0FieldSeperescchar1Shift)
+}
+
+// SetSeperescchar1 This register stores the second char used to replace seperator char in data . 0xdc 0xdb replace 0xc0 by default.
+func (r *RegisterEscconf0Type) SetSeperescchar1(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterEscconf0FieldSeperescchar1Mask)|(uint32(value)<<RegisterEscconf0FieldSeperescchar1Shift))
+}
+
+type RegisterEscconf1Type uint32
+
+func (r *RegisterEscconf1Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterEscconf1Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterEscconf1Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterEscconf1Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterEscconf1Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterEscconf1FieldEscseq0Shift = 0
+	RegisterEscconf1FieldEscseq0Mask  = 0xff
+)
+
+// GetEscseq0 This register stores the first substitute char used to replace the seperator char.
+func (r *RegisterEscconf1Type) GetEscseq0() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEscconf1FieldEscseq0Mask) >> RegisterEscconf1FieldEscseq0Shift)
+}
+
+// SetEscseq0 This register stores the first substitute char used to replace the seperator char.
+func (r *RegisterEscconf1Type) SetEscseq0(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterEscconf1FieldEscseq0Mask)|(uint32(value)<<RegisterEscconf1FieldEscseq0Shift))
+}
+
+const (
+	RegisterEscconf1FieldEscseq0char0Shift = 8
+	RegisterEscconf1FieldEscseq0char0Mask  = 0xff00
+)
+
+// GetEscseq0char0 This register stores the first char used to replace reg_esc_seq0 in data.
+func (r *RegisterEscconf1Type) GetEscseq0char0() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEscconf1FieldEscseq0char0Mask) >> RegisterEscconf1FieldEscseq0char0Shift)
+}
+
+// SetEscseq0char0 This register stores the first char used to replace reg_esc_seq0 in data.
+func (r *RegisterEscconf1Type) SetEscseq0char0(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterEscconf1FieldEscseq0char0Mask)|(uint32(value)<<RegisterEscconf1FieldEscseq0char0Shift))
+}
+
+const (
+	RegisterEscconf1FieldEscseq0char1Shift = 16
+	RegisterEscconf1FieldEscseq0char1Mask  = 0xff0000
+)
+
+// GetEscseq0char1 This register stores the second char used to replace the reg_esc_seq0 in data
+func (r *RegisterEscconf1Type) GetEscseq0char1() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEscconf1FieldEscseq0char1Mask) >> RegisterEscconf1FieldEscseq0char1Shift)
+}
+
+// SetEscseq0char1 This register stores the second char used to replace the reg_esc_seq0 in data
+func (r *RegisterEscconf1Type) SetEscseq0char1(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterEscconf1FieldEscseq0char1Mask)|(uint32(value)<<RegisterEscconf1FieldEscseq0char1Shift))
+}
+
+type RegisterEscconf2Type uint32
+
+func (r *RegisterEscconf2Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterEscconf2Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterEscconf2Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterEscconf2Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterEscconf2Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterEscconf2FieldEscseq1Shift = 0
+	RegisterEscconf2FieldEscseq1Mask  = 0xff
+)
+
+// GetEscseq1 This register stores the flow control char to turn on the flow_control
+func (r *RegisterEscconf2Type) GetEscseq1() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEscconf2FieldEscseq1Mask) >> RegisterEscconf2FieldEscseq1Shift)
+}
+
+// SetEscseq1 This register stores the flow control char to turn on the flow_control
+func (r *RegisterEscconf2Type) SetEscseq1(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterEscconf2FieldEscseq1Mask)|(uint32(value)<<RegisterEscconf2FieldEscseq1Shift))
+}
+
+const (
+	RegisterEscconf2FieldEscseq1char0Shift = 8
+	RegisterEscconf2FieldEscseq1char0Mask  = 0xff00
+)
+
+// GetEscseq1char0 This register stores the first char used to replace the reg_esc_seq1 in data.
+func (r *RegisterEscconf2Type) GetEscseq1char0() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEscconf2FieldEscseq1char0Mask) >> RegisterEscconf2FieldEscseq1char0Shift)
+}
+
+// SetEscseq1char0 This register stores the first char used to replace the reg_esc_seq1 in data.
+func (r *RegisterEscconf2Type) SetEscseq1char0(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterEscconf2FieldEscseq1char0Mask)|(uint32(value)<<RegisterEscconf2FieldEscseq1char0Shift))
+}
+
+const (
+	RegisterEscconf2FieldEscseq1char1Shift = 16
+	RegisterEscconf2FieldEscseq1char1Mask  = 0xff0000
+)
+
+// GetEscseq1char1 This register stores the second char used to replace the reg_esc_seq1 in data.
+func (r *RegisterEscconf2Type) GetEscseq1char1() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEscconf2FieldEscseq1char1Mask) >> RegisterEscconf2FieldEscseq1char1Shift)
+}
+
+// SetEscseq1char1 This register stores the second char used to replace the reg_esc_seq1 in data.
+func (r *RegisterEscconf2Type) SetEscseq1char1(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterEscconf2FieldEscseq1char1Mask)|(uint32(value)<<RegisterEscconf2FieldEscseq1char1Shift))
+}
+
+type RegisterEscconf3Type uint32
+
+func (r *RegisterEscconf3Type) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterEscconf3Type) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterEscconf3Type) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterEscconf3Type) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterEscconf3Type) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterEscconf3FieldEscseq2Shift = 0
+	RegisterEscconf3FieldEscseq2Mask  = 0xff
+)
+
+// GetEscseq2 This register stores the flow_control char to turn off the flow_control
+func (r *RegisterEscconf3Type) GetEscseq2() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEscconf3FieldEscseq2Mask) >> RegisterEscconf3FieldEscseq2Shift)
+}
+
+// SetEscseq2 This register stores the flow_control char to turn off the flow_control
+func (r *RegisterEscconf3Type) SetEscseq2(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterEscconf3FieldEscseq2Mask)|(uint32(value)<<RegisterEscconf3FieldEscseq2Shift))
+}
+
+const (
+	RegisterEscconf3FieldEscseq2char0Shift = 8
+	RegisterEscconf3FieldEscseq2char0Mask  = 0xff00
+)
+
+// GetEscseq2char0 This register stores the first char used to replace the reg_esc_seq2 in data.
+func (r *RegisterEscconf3Type) GetEscseq2char0() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEscconf3FieldEscseq2char0Mask) >> RegisterEscconf3FieldEscseq2char0Shift)
+}
+
+// SetEscseq2char0 This register stores the first char used to replace the reg_esc_seq2 in data.
+func (r *RegisterEscconf3Type) SetEscseq2char0(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterEscconf3FieldEscseq2char0Mask)|(uint32(value)<<RegisterEscconf3FieldEscseq2char0Shift))
+}
+
+const (
+	RegisterEscconf3FieldEscseq2char1Shift = 16
+	RegisterEscconf3FieldEscseq2char1Mask  = 0xff0000
+)
+
+// GetEscseq2char1 This register stores the second char used to replace the reg_esc_seq2 in data.
+func (r *RegisterEscconf3Type) GetEscseq2char1() uint8 {
+	return uint8((volatile.LoadUint32((*uint32)(r)) & RegisterEscconf3FieldEscseq2char1Mask) >> RegisterEscconf3FieldEscseq2char1Shift)
+}
+
+// SetEscseq2char1 This register stores the second char used to replace the reg_esc_seq2 in data.
+func (r *RegisterEscconf3Type) SetEscseq2char1(value uint8) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterEscconf3FieldEscseq2char1Mask)|(uint32(value)<<RegisterEscconf3FieldEscseq2char1Shift))
+}
+
+type RegisterPktthresType uint32
+
+func (r *RegisterPktthresType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterPktthresType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterPktthresType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterPktthresType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterPktthresType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterPktthresFieldPktthrsShift = 0
+	RegisterPktthresFieldPktthrsMask  = 0x1fff
+)
+
+// GetPktthrs when the amount of packet payload is greater than this value the process of receiving data is done.
+func (r *RegisterPktthresType) GetPktthrs() uint16 {
+	return uint16((volatile.LoadUint32((*uint32)(r)) & RegisterPktthresFieldPktthrsMask) >> RegisterPktthresFieldPktthrsShift)
+}
+
+// SetPktthrs when the amount of packet payload is greater than this value the process of receiving data is done.
+func (r *RegisterPktthresType) SetPktthrs(value uint16) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterPktthresFieldPktthrsMask)|(uint32(value)<<RegisterPktthresFieldPktthrsShift))
+}
+
+type RegisterDateType uint32
+
+func (r *RegisterDateType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterDateType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterDateType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterDateType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterDateType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterDateFieldDateShift = 0
+	RegisterDateFieldDateMask  = 0xffffffff
+)
+
+// GetDate version information
+func (r *RegisterDateType) GetDate() uint32 {
+	return uint32((volatile.LoadUint32((*uint32)(r)) & RegisterDateFieldDateMask) >> RegisterDateFieldDateShift)
+}
+
+// SetDate version information
+func (r *RegisterDateType) SetDate(value uint32) {
+	volatile.StoreUint32((*uint32)(r), (volatile.LoadUint32((*uint32)(r))&^RegisterDateFieldDateMask)|(uint32(value)<<RegisterDateFieldDateShift))
+}
