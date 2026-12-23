@@ -86,7 +86,7 @@ defvar peripherals = [
   XTS_AESPeripheral,
 ];
 
-defvar tags = [ "espressif", "esp32", "esp32c3" ];
+defvar tags = [ "espressif", "esp32c3" ];
 
 def UARTInstances : PeripheralGroup<[ UART0, UART1 ]>;
 def TIMGInstances : PeripheralGroup<[ TIMG0, TIMG1 ]>;
