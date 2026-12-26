@@ -325,8 +325,15 @@ func (i *I2C) Tx(addr uint16, w, r []byte) error {
 	if addr > corei2c.MaxAddress {
 		return corehal.ErrInvalidParameter
 	}
+	// No defer: it would allocate on every transaction.
 	i.mutex.Lock()
-	defer i.mutex.Unlock()
+	err := i.tx(addr, w, r)
+	i.mutex.Unlock()
+	return err
+}
+
+// tx is Tx with the mutex held.
+func (i *I2C) tx(addr uint16, w, r []byte) error {
 	if len(r) == 0 {
 		_, err := i.transfer(addr, w, false, true)
 		return err
