@@ -294,6 +294,14 @@ func (l LTDC) DisableLayer(layer Layer, verticalBlank bool) error {
 	return nil
 }
 
+// Interrupt status flag masks returned by LTDC.InterruptStatus.
+const (
+	FlagLine           uint32 = regltdc.RegisterIsrFieldLifMask
+	FlagFIFOUnderrun   uint32 = regltdc.RegisterIsrFieldFuifMask
+	FlagTransferError  uint32 = regltdc.RegisterIsrFieldTerrifMask
+	FlagRegisterReload uint32 = regltdc.RegisterIsrFieldRrifMask
+)
+
 func (l LTDC) InterruptStatus() uint32 {
 	return regltdc.Ltdc.Isr.Load()
 }

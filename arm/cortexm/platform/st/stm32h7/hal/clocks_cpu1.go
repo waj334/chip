@@ -17,6 +17,42 @@ import (
 // (sys_d1cpre_ck) on the Cortex-M7.
 func CoreFrequencyHz() uint64 { return Cpu1FrequencyHz }
 
+// EnableAHB1Clock enables peripheral clocks in RCC_AHB1ENR for CPU1.
+func EnableAHB1Clock(mask uint32) {
+	rcc.Rcc.Ahb1enr.StoreBits(mask)
+	_ = rcc.Rcc.Ahb1enr.Load()
+}
+
+// DisableAHB1Clock disables peripheral clocks in RCC_AHB1ENR for CPU1.
+func DisableAHB1Clock(mask uint32) {
+	rcc.Rcc.Ahb1enr.ClearBits(mask)
+	_ = rcc.Rcc.Ahb1enr.Load()
+}
+
+// EnableAHB4Clock enables peripheral clocks in RCC_AHB4ENR for CPU1.
+func EnableAHB4Clock(mask uint32) {
+	rcc.Rcc.Ahb4enr.StoreBits(mask)
+	_ = rcc.Rcc.Ahb4enr.Load()
+}
+
+// DisableAHB4Clock disables peripheral clocks in RCC_AHB4ENR for CPU1.
+func DisableAHB4Clock(mask uint32) {
+	rcc.Rcc.Ahb4enr.ClearBits(mask)
+	_ = rcc.Rcc.Ahb4enr.Load()
+}
+
+// EnableAPB1LClock enables peripheral clocks in RCC_APB1LENR for CPU1.
+func EnableAPB1LClock(mask uint32) {
+	rcc.Rcc.Apb1lenr.StoreBits(mask)
+	_ = rcc.Rcc.Apb1lenr.Load()
+}
+
+// DisableAPB1LClock disables peripheral clocks in RCC_APB1LENR for CPU1.
+func DisableAPB1LClock(mask uint32) {
+	rcc.Rcc.Apb1lenr.ClearBits(mask)
+	_ = rcc.Rcc.Apb1lenr.Load()
+}
+
 // ConfigureClocks programs the chip's clock tree to the default configuration.
 // It reads only constants and writes only to hardware registers. Safe to call
 // from preinit because no global state is touched.

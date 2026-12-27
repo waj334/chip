@@ -9,7 +9,7 @@ def DACPeripheral : PeripheralType<"DAC", "DAC"> {
     Register<"CR", 0x0, 32, [
       Field<"EN1", 0, 1, ReadWrite, "DAC channel1 enable This bit is set and cleared by software to enable/disable DAC channel1.">,
       Field<"TEN1", 1, 1, ReadWrite, "DAC channel1 trigger enable">,
-      Field<"TSEL1", 2, 3, ReadWrite, "DAC channel1 trigger selection These bits select the external event used to trigger DAC channel1. Note: Only used if bit TEN1 = 1 (DAC channel1 trigger enabled).">,
+      Field<"TSEL1", 2, 4, ReadWrite, "DAC channel1 trigger selection These bits select the external event used to trigger DAC channel1. Note: Only used if bit TEN1 = 1 (DAC channel1 trigger enabled).">,
       Field<"WAVE1", 6, 2, ReadWrite, "DAC channel1 noise/triangle wave generation enable These bits are set and cleared by software. Note: Only used if bit TEN1 = 1 (DAC channel1 trigger enabled).">,
       Field<"MAMP1", 8, 4, ReadWrite, "DAC channel1 mask/amplitude selector These bits are written by software to select mask in wave generation mode or amplitude in triangle generation mode. = 1011: Unmask bits[11:0] of LFSR/ triangle amplitude equal to 4095">,
       Field<"DMAEN1", 12, 1, ReadWrite, "DAC channel1 DMA enable This bit is set and cleared by software.">,
@@ -17,7 +17,7 @@ def DACPeripheral : PeripheralType<"DAC", "DAC"> {
       Field<"CEN1", 14, 1, ReadWrite, "DAC Channel 1 calibration enable This bit is set and cleared by software to enable/disable DAC channel 1 calibration, it can be written only if bit EN1=0 into DAC_CR (the calibration mode can be entered/exit only when the DAC channel is disabled) Otherwise, the write operation is ignored.">,
       Field<"EN2", 16, 1, ReadWrite, "DAC channel2 enable This bit is set and cleared by software to enable/disable DAC channel2.">,
       Field<"TEN2", 17, 1, ReadWrite, "DAC channel2 trigger enable">,
-      Field<"TSEL2", 18, 3, ReadWrite, "DAC channel2 trigger selection These bits select the external event used to trigger DAC channel2 Note: Only used if bit TEN2 = 1 (DAC channel2 trigger enabled).">,
+      Field<"TSEL2", 18, 4, ReadWrite, "DAC channel2 trigger selection These bits select the external event used to trigger DAC channel2 Note: Only used if bit TEN2 = 1 (DAC channel2 trigger enabled).">,
       Field<"WAVE2", 22, 2, ReadWrite, "DAC channel2 noise/triangle wave generation enable These bits are set/reset by software. 1x: Triangle wave generation enabled Note: Only used if bit TEN2 = 1 (DAC channel2 trigger enabled)">,
       Field<"MAMP2", 24, 4, ReadWrite, "DAC channel2 mask/amplitude selector These bits are written by software to select mask in wave generation mode or amplitude in triangle generation mode. = 1011: Unmask bits[11:0] of LFSR/ triangle amplitude equal to 4095">,
       Field<"DMAEN2", 28, 1, ReadWrite, "DAC channel2 DMA enable This bit is set and cleared by software.">,

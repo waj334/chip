@@ -342,3 +342,22 @@ func TimerMultiplier(d2ppre Divider) uint64 {
 		panic("invalid divider value")
 	}
 }
+
+// APB1TimerFrequencyHz computes the APB1 timer kernel clock (TIM2..TIM7,
+// TIM12..TIM14) from hclkHz by reading the live RCC.D2CFGR.D2PPRE1 and
+// RCC.CFGR.TIMPRE hardware fields. Safe on Cortex-M4 where Cortex-M7 owns the
+// clock tree.
+func APB1TimerFrequencyHz(hclkHz uint64) uint64 {
+	ppre := rcc.Rcc.D2cfgr.GetD2ppre1()
+	if ppre&4 == 0 {
+		return hclkHz
+	}
+	shift := uint(ppre&3) + 1
+	if rcc.Rcc.Cfgr.GetTimpre() {
+		if shift <= 2 {
+			return hclkHz
+		}
+		return hclkHz >> (shift - 2)
+	}
+	return hclkHz >> (shift - 1)
+}

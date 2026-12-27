@@ -28,3 +28,12 @@ type OneShot interface {
 	// CancelOneShot disarms the pending alarm, if any.
 	CancelOneShot()
 }
+
+// Periodic is a hardware timer that invokes a callback at a fixed interval.
+type Periodic interface {
+	// StartPeriodic arms the timer to invoke fn in interrupt context every period.
+	StartPeriodic(period time.Duration, fn func()) error
+
+	// Stop halts the periodic timer and disarms its callback.
+	Stop()
+}

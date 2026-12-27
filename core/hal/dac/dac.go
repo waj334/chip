@@ -12,6 +12,15 @@ type DAC interface {
 	Write(channel int, value uint16) error
 }
 
+// DualDAC is a DAC that can update channels 1 and 2 together from 16-bit
+// left-justified values.
+type DualDAC interface {
+	DAC
+
+	// WriteDual updates channels 1 and 2 simultaneously.
+	WriteDual(ch1, ch2 uint16) error
+}
+
 // Denormalize converts a 16-bit left-justified value to an n-bit code.
 func Denormalize(value uint16, bits uint8) uint32 {
 	if bits >= 16 {

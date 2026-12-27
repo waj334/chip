@@ -6,6 +6,7 @@ import (
 	"volatile"
 
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/hal"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/reg/exti"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/reg/gpio"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/reg/syscfg"
@@ -581,6 +582,8 @@ func (p Pin) SetMode(mode corepin.Mode) {
 	if pinMode != AltFunction {
 		alt = 0
 	}
+
+	hal.EnableAHB4Clock(1 << p.Group())
 
 	group := gpio.Instances[p.Group()]
 	n := p.Number()

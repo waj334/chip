@@ -15,7 +15,10 @@ import (
 	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/raspberrypi/rp2040/reg/dma"
 	corehal "pkg.si-go.dev/chip/core/hal"
+	coredma "pkg.si-go.dev/chip/core/hal/dma"
 )
+
+var _ coredma.Channel = Channel(0)
 
 // Channel is one DMA channel (0..15).
 type Channel uint8

@@ -14,7 +14,10 @@ import (
 	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350"
 	"pkg.si-go.dev/chip/platform/raspberrypi/rp2350/reg/dma"
 	corehal "pkg.si-go.dev/chip/core/hal"
+	coredma "pkg.si-go.dev/chip/core/hal/dma"
 )
+
+var _ coredma.Channel = Channel(0)
 
 // Channel is one DMA channel (0..15).
 type Channel uint8

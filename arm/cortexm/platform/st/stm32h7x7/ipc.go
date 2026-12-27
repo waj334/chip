@@ -34,14 +34,16 @@ const (
 	hsemC2IsrOff  uintptr = 0x118 // Core 2 (CM4) interrupt status
 	hsemC2MisrOff uintptr = 0x11C
 
-	hsemLockBit uint32 = 1 << 31
+	hsemLockBit     uint32 = 1 << 31
+	hsemCoreIDShift        = 8
+	hsemLockValue   uint32 = hsemLockBit | (hsemCoreID << hsemCoreIDShift)
 
 	SharedSRAM4Addr uintptr = 0x38000000
 	SharedSRAM4Size uintptr = 64 * 1024
 )
 
 func EnableHSEMClock() {
-	reg := (*uint32)(unsafe.Pointer(RCCBase + rccAhb4EnrOff))
+	reg := (*uint32)(unsafe.Pointer(RCCBase + rccCoreAhb4EnrOff))
 	volatile.StoreUint32(reg, volatile.LoadUint32(reg)|rccAhb4EnrHsemenBit)
 	_ = volatile.LoadUint32(reg)
 }
@@ -54,7 +56,7 @@ type HSEMSemaphore struct {
 func (s HSEMSemaphore) TryLock() bool {
 	rlr := (*uint32)(unsafe.Pointer(HSEMBase + hsemRlrOff + uintptr(s.ID&31)*4))
 	val := volatile.LoadUint32(rlr)
-	if (val & hsemLockBit) != 0 {
+	if val == hsemLockValue {
 		cortexm.DMB()
 		return true
 	}
@@ -70,8 +72,7 @@ func (s HSEMSemaphore) Lock() {
 func (s HSEMSemaphore) Unlock() {
 	cortexm.DMB()
 	r := (*uint32)(unsafe.Pointer(HSEMBase + hsemROff + uintptr(s.ID&31)*4))
-	cur := volatile.LoadUint32(r)
-	volatile.StoreUint32(r, cur&^hsemLockBit)
+	volatile.StoreUint32(r, hsemCoreID<<hsemCoreIDShift)
 	cortexm.DSB()
 	cortexm.SEV()
 }
@@ -83,10 +84,9 @@ func PulseHSEM(id uint8) {
 	id &= 31
 	rlr := (*uint32)(unsafe.Pointer(HSEMBase + hsemRlrOff + uintptr(id)*4))
 	r := (*uint32)(unsafe.Pointer(HSEMBase + hsemROff + uintptr(id)*4))
-	val := volatile.LoadUint32(rlr)
-	cortexm.DMB()
-	if (val & hsemLockBit) != 0 {
-		volatile.StoreUint32(r, val&^hsemLockBit)
+	if volatile.LoadUint32(rlr) == hsemLockValue {
+		cortexm.DMB()
+		volatile.StoreUint32(r, hsemCoreID<<hsemCoreIDShift)
 	}
 	cortexm.DSB()
 	cortexm.SEV()

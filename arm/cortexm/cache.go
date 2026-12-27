@@ -6,7 +6,47 @@ import (
 	"unsafe"
 
 	"pkg.si-go.dev/chip/arm/cortexm/reg/cmo"
+	"pkg.si-go.dev/chip/arm/cortexm/reg/scb"
 )
+
+// EnableICache invalidates and enables the L1 instruction cache. It is a no-op
+// if the instruction cache is already enabled.
+func EnableICache() {
+	if scb.Scb.Ccr.GetIc() {
+		return
+	}
+	cmo.Cmo.Iciallu.Store(0)
+	DSB()
+	ISB()
+	scb.Scb.Ccr.SetIc(true)
+	DSB()
+	ISB()
+}
+
+// EnableDCache invalidates every set and way of the L1 data cache and enables
+// it. It is a no-op if the data cache is already enabled (for example, when a
+// bootloader hands over with dirty lines in cache).
+func EnableDCache() {
+	if scb.Scb.Ccr.GetDc() {
+		return
+	}
+	scb.Scb.Csselr.Store(0)
+	DSB()
+
+	ccsidr := scb.Scb.Ccsidr.Load()
+	sets := (ccsidr >> 13) & 0x7FFF
+	ways := (ccsidr >> 3) & 0x3FF
+	for s := uint32(0); s <= sets; s++ {
+		for w := uint32(0); w <= ways; w++ {
+			cmo.Cmo.Dcisw.Store((w << 30) | (s << 5))
+		}
+	}
+	DSB()
+
+	scb.Scb.Ccr.SetDc(true)
+	DSB()
+	ISB()
+}
 
 type DCache struct{}
 

@@ -100,7 +100,7 @@ func (r *RegisterCrType) SetTen1(value bool) {
 
 const (
 	RegisterCrFieldTsel1Shift = 2
-	RegisterCrFieldTsel1Mask  = 0x1c
+	RegisterCrFieldTsel1Mask  = 0x3c
 )
 
 // GetTsel1 DAC channel1 trigger selection These bits select the external event used to trigger DAC channel1. Note: Only used if bit TEN1 = 1 (DAC channel1 trigger enabled).
@@ -240,7 +240,7 @@ func (r *RegisterCrType) SetTen2(value bool) {
 
 const (
 	RegisterCrFieldTsel2Shift = 18
-	RegisterCrFieldTsel2Mask  = 0x1c0000
+	RegisterCrFieldTsel2Mask  = 0x3c0000
 )
 
 // GetTsel2 DAC channel2 trigger selection These bits select the external event used to trigger DAC channel2 Note: Only used if bit TEN2 = 1 (DAC channel2 trigger enabled).

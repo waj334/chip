@@ -242,6 +242,8 @@ func (gpt2Counter) Resolution() time.Duration { return time.Microsecond }
 // (PIT0..PIT3) clocked from the 24 MHz PERCLK root.
 type PITChannel uint8
 
+var _ coretimer.Periodic = PIT0
+
 const (
 	PIT0 PITChannel = 0
 	PIT1 PITChannel = 1

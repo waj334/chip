@@ -97,6 +97,17 @@ type _rcc struct {
 	C1apb1hlpenr RegisterC1apb1hlpenrType
 	C1apb2lpenr  RegisterC1apb2lpenrType
 	C1apb4lpenr  RegisterC1apb4lpenrType
+	_            [16]byte
+	C2rsr        RegisterC2rsrType
+	C2ahb3enr    RegisterC2ahb3enrType
+	C2ahb1enr    RegisterC2ahb1enrType
+	C2ahb2enr    RegisterC2ahb2enrType
+	C2ahb4enr    RegisterC2ahb4enrType
+	C2apb3enr    RegisterC2apb3enrType
+	C2apb1lenr   RegisterC2apb1lenrType
+	C2apb1henr   RegisterC2apb1henrType
+	C2apb2enr    RegisterC2apb2enrType
+	C2apb4enr    RegisterC2apb4enrType
 }
 
 // RegisterCrType clock control register
@@ -14887,5 +14898,2374 @@ func (r *RegisterC1apb4lpenrType) SetSai4lpen(value bool) {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC1apb4lpenrFieldSai4lpenMask)
 	} else {
 		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC1apb4lpenrFieldSai4lpenMask)
+	}
+}
+
+// RegisterC2rsrType RCC CPU2 Reset Status Register
+type RegisterC2rsrType uint32
+
+func (r *RegisterC2rsrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterC2rsrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterC2rsrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterC2rsrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterC2rsrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterC2rsrFieldRmvfShift = 16
+	RegisterC2rsrFieldRmvfMask  = 0x10000
+)
+
+// GetRmvf Remove reset flag
+func (r *RegisterC2rsrType) GetRmvf() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2rsrFieldRmvfMask) != 0
+}
+
+// SetRmvf Remove reset flag
+func (r *RegisterC2rsrType) SetRmvf(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2rsrFieldRmvfMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2rsrFieldRmvfMask)
+	}
+}
+
+const (
+	RegisterC2rsrFieldCpurstfShift = 17
+	RegisterC2rsrFieldCpurstfMask  = 0x20000
+)
+
+// GetCpurstf CPU reset flag
+func (r *RegisterC2rsrType) GetCpurstf() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2rsrFieldCpurstfMask) != 0
+}
+
+// SetCpurstf CPU reset flag
+func (r *RegisterC2rsrType) SetCpurstf(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2rsrFieldCpurstfMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2rsrFieldCpurstfMask)
+	}
+}
+
+const (
+	RegisterC2rsrFieldD1rstfShift = 19
+	RegisterC2rsrFieldD1rstfMask  = 0x80000
+)
+
+// GetD1rstf D1 domain power switch reset flag
+func (r *RegisterC2rsrType) GetD1rstf() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2rsrFieldD1rstfMask) != 0
+}
+
+// SetD1rstf D1 domain power switch reset flag
+func (r *RegisterC2rsrType) SetD1rstf(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2rsrFieldD1rstfMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2rsrFieldD1rstfMask)
+	}
+}
+
+const (
+	RegisterC2rsrFieldD2rstfShift = 20
+	RegisterC2rsrFieldD2rstfMask  = 0x100000
+)
+
+// GetD2rstf D2 domain power switch reset flag
+func (r *RegisterC2rsrType) GetD2rstf() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2rsrFieldD2rstfMask) != 0
+}
+
+// SetD2rstf D2 domain power switch reset flag
+func (r *RegisterC2rsrType) SetD2rstf(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2rsrFieldD2rstfMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2rsrFieldD2rstfMask)
+	}
+}
+
+const (
+	RegisterC2rsrFieldBorrstfShift = 21
+	RegisterC2rsrFieldBorrstfMask  = 0x200000
+)
+
+// GetBorrstf BOR reset flag
+func (r *RegisterC2rsrType) GetBorrstf() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2rsrFieldBorrstfMask) != 0
+}
+
+// SetBorrstf BOR reset flag
+func (r *RegisterC2rsrType) SetBorrstf(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2rsrFieldBorrstfMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2rsrFieldBorrstfMask)
+	}
+}
+
+const (
+	RegisterC2rsrFieldPinrstfShift = 22
+	RegisterC2rsrFieldPinrstfMask  = 0x400000
+)
+
+// GetPinrstf Pin reset flag (NRST)
+func (r *RegisterC2rsrType) GetPinrstf() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2rsrFieldPinrstfMask) != 0
+}
+
+// SetPinrstf Pin reset flag (NRST)
+func (r *RegisterC2rsrType) SetPinrstf(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2rsrFieldPinrstfMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2rsrFieldPinrstfMask)
+	}
+}
+
+const (
+	RegisterC2rsrFieldPorrstfShift = 23
+	RegisterC2rsrFieldPorrstfMask  = 0x800000
+)
+
+// GetPorrstf POR/PDR reset flag
+func (r *RegisterC2rsrType) GetPorrstf() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2rsrFieldPorrstfMask) != 0
+}
+
+// SetPorrstf POR/PDR reset flag
+func (r *RegisterC2rsrType) SetPorrstf(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2rsrFieldPorrstfMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2rsrFieldPorrstfMask)
+	}
+}
+
+const (
+	RegisterC2rsrFieldSftrstfShift = 24
+	RegisterC2rsrFieldSftrstfMask  = 0x1000000
+)
+
+// GetSftrstf System reset from CPU reset flag
+func (r *RegisterC2rsrType) GetSftrstf() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2rsrFieldSftrstfMask) != 0
+}
+
+// SetSftrstf System reset from CPU reset flag
+func (r *RegisterC2rsrType) SetSftrstf(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2rsrFieldSftrstfMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2rsrFieldSftrstfMask)
+	}
+}
+
+const (
+	RegisterC2rsrFieldIwdg1rstfShift = 26
+	RegisterC2rsrFieldIwdg1rstfMask  = 0x4000000
+)
+
+// GetIwdg1rstf Independent Watchdog reset flag
+func (r *RegisterC2rsrType) GetIwdg1rstf() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2rsrFieldIwdg1rstfMask) != 0
+}
+
+// SetIwdg1rstf Independent Watchdog reset flag
+func (r *RegisterC2rsrType) SetIwdg1rstf(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2rsrFieldIwdg1rstfMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2rsrFieldIwdg1rstfMask)
+	}
+}
+
+const (
+	RegisterC2rsrFieldWwdg1rstfShift = 28
+	RegisterC2rsrFieldWwdg1rstfMask  = 0x10000000
+)
+
+// GetWwdg1rstf Window Watchdog reset flag
+func (r *RegisterC2rsrType) GetWwdg1rstf() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2rsrFieldWwdg1rstfMask) != 0
+}
+
+// SetWwdg1rstf Window Watchdog reset flag
+func (r *RegisterC2rsrType) SetWwdg1rstf(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2rsrFieldWwdg1rstfMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2rsrFieldWwdg1rstfMask)
+	}
+}
+
+const (
+	RegisterC2rsrFieldLpwrrstfShift = 30
+	RegisterC2rsrFieldLpwrrstfMask  = 0x40000000
+)
+
+// GetLpwrrstf Reset due to illegal D1 DStandby or CPU CStop flag
+func (r *RegisterC2rsrType) GetLpwrrstf() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2rsrFieldLpwrrstfMask) != 0
+}
+
+// SetLpwrrstf Reset due to illegal D1 DStandby or CPU CStop flag
+func (r *RegisterC2rsrType) SetLpwrrstf(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2rsrFieldLpwrrstfMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2rsrFieldLpwrrstfMask)
+	}
+}
+
+// RegisterC2ahb3enrType RCC CPU2 AHB3 Clock Register
+type RegisterC2ahb3enrType uint32
+
+func (r *RegisterC2ahb3enrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterC2ahb3enrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterC2ahb3enrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterC2ahb3enrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterC2ahb3enrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterC2ahb3enrFieldMdmaenShift = 0
+	RegisterC2ahb3enrFieldMdmaenMask  = 0x1
+)
+
+// GetMdmaen MDMA Peripheral Clock Enable
+func (r *RegisterC2ahb3enrType) GetMdmaen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb3enrFieldMdmaenMask) != 0
+}
+
+// SetMdmaen MDMA Peripheral Clock Enable
+func (r *RegisterC2ahb3enrType) SetMdmaen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb3enrFieldMdmaenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb3enrFieldMdmaenMask)
+	}
+}
+
+const (
+	RegisterC2ahb3enrFieldDma2denShift = 4
+	RegisterC2ahb3enrFieldDma2denMask  = 0x10
+)
+
+// GetDma2den DMA2D Peripheral Clock Enable
+func (r *RegisterC2ahb3enrType) GetDma2den() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb3enrFieldDma2denMask) != 0
+}
+
+// SetDma2den DMA2D Peripheral Clock Enable
+func (r *RegisterC2ahb3enrType) SetDma2den(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb3enrFieldDma2denMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb3enrFieldDma2denMask)
+	}
+}
+
+const (
+	RegisterC2ahb3enrFieldJpgdecenShift = 5
+	RegisterC2ahb3enrFieldJpgdecenMask  = 0x20
+)
+
+// GetJpgdecen JPGDEC Peripheral Clock Enable
+func (r *RegisterC2ahb3enrType) GetJpgdecen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb3enrFieldJpgdecenMask) != 0
+}
+
+// SetJpgdecen JPGDEC Peripheral Clock Enable
+func (r *RegisterC2ahb3enrType) SetJpgdecen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb3enrFieldJpgdecenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb3enrFieldJpgdecenMask)
+	}
+}
+
+const (
+	RegisterC2ahb3enrFieldFmcenShift = 12
+	RegisterC2ahb3enrFieldFmcenMask  = 0x1000
+)
+
+// GetFmcen FMC Peripheral Clocks Enable
+func (r *RegisterC2ahb3enrType) GetFmcen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb3enrFieldFmcenMask) != 0
+}
+
+// SetFmcen FMC Peripheral Clocks Enable
+func (r *RegisterC2ahb3enrType) SetFmcen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb3enrFieldFmcenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb3enrFieldFmcenMask)
+	}
+}
+
+const (
+	RegisterC2ahb3enrFieldQspienShift = 14
+	RegisterC2ahb3enrFieldQspienMask  = 0x4000
+)
+
+// GetQspien QUADSPI and QUADSPI Delay Clock Enable
+func (r *RegisterC2ahb3enrType) GetQspien() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb3enrFieldQspienMask) != 0
+}
+
+// SetQspien QUADSPI and QUADSPI Delay Clock Enable
+func (r *RegisterC2ahb3enrType) SetQspien(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb3enrFieldQspienMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb3enrFieldQspienMask)
+	}
+}
+
+const (
+	RegisterC2ahb3enrFieldSdmmc1enShift = 16
+	RegisterC2ahb3enrFieldSdmmc1enMask  = 0x10000
+)
+
+// GetSdmmc1en SDMMC1 and SDMMC1 Delay Clock Enable
+func (r *RegisterC2ahb3enrType) GetSdmmc1en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb3enrFieldSdmmc1enMask) != 0
+}
+
+// SetSdmmc1en SDMMC1 and SDMMC1 Delay Clock Enable
+func (r *RegisterC2ahb3enrType) SetSdmmc1en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb3enrFieldSdmmc1enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb3enrFieldSdmmc1enMask)
+	}
+}
+
+// RegisterC2ahb1enrType RCC CPU2 AHB1 Clock Register
+type RegisterC2ahb1enrType uint32
+
+func (r *RegisterC2ahb1enrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterC2ahb1enrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterC2ahb1enrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterC2ahb1enrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterC2ahb1enrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterC2ahb1enrFieldDma1enShift = 0
+	RegisterC2ahb1enrFieldDma1enMask  = 0x1
+)
+
+// GetDma1en DMA1 Clock Enable
+func (r *RegisterC2ahb1enrType) GetDma1en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb1enrFieldDma1enMask) != 0
+}
+
+// SetDma1en DMA1 Clock Enable
+func (r *RegisterC2ahb1enrType) SetDma1en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb1enrFieldDma1enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb1enrFieldDma1enMask)
+	}
+}
+
+const (
+	RegisterC2ahb1enrFieldDma2enShift = 1
+	RegisterC2ahb1enrFieldDma2enMask  = 0x2
+)
+
+// GetDma2en DMA2 Clock Enable
+func (r *RegisterC2ahb1enrType) GetDma2en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb1enrFieldDma2enMask) != 0
+}
+
+// SetDma2en DMA2 Clock Enable
+func (r *RegisterC2ahb1enrType) SetDma2en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb1enrFieldDma2enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb1enrFieldDma2enMask)
+	}
+}
+
+const (
+	RegisterC2ahb1enrFieldAdc12enShift = 5
+	RegisterC2ahb1enrFieldAdc12enMask  = 0x20
+)
+
+// GetAdc12en ADC1/2 Peripheral Clocks Enable
+func (r *RegisterC2ahb1enrType) GetAdc12en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb1enrFieldAdc12enMask) != 0
+}
+
+// SetAdc12en ADC1/2 Peripheral Clocks Enable
+func (r *RegisterC2ahb1enrType) SetAdc12en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb1enrFieldAdc12enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb1enrFieldAdc12enMask)
+	}
+}
+
+const (
+	RegisterC2ahb1enrFieldEth1macenShift = 15
+	RegisterC2ahb1enrFieldEth1macenMask  = 0x8000
+)
+
+// GetEth1macen Ethernet MAC bus interface Clock Enable
+func (r *RegisterC2ahb1enrType) GetEth1macen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb1enrFieldEth1macenMask) != 0
+}
+
+// SetEth1macen Ethernet MAC bus interface Clock Enable
+func (r *RegisterC2ahb1enrType) SetEth1macen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb1enrFieldEth1macenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb1enrFieldEth1macenMask)
+	}
+}
+
+const (
+	RegisterC2ahb1enrFieldEth1txenShift = 16
+	RegisterC2ahb1enrFieldEth1txenMask  = 0x10000
+)
+
+// GetEth1txen Ethernet Transmission Clock Enable
+func (r *RegisterC2ahb1enrType) GetEth1txen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb1enrFieldEth1txenMask) != 0
+}
+
+// SetEth1txen Ethernet Transmission Clock Enable
+func (r *RegisterC2ahb1enrType) SetEth1txen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb1enrFieldEth1txenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb1enrFieldEth1txenMask)
+	}
+}
+
+const (
+	RegisterC2ahb1enrFieldEth1rxenShift = 17
+	RegisterC2ahb1enrFieldEth1rxenMask  = 0x20000
+)
+
+// GetEth1rxen Ethernet Reception Clock Enable
+func (r *RegisterC2ahb1enrType) GetEth1rxen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb1enrFieldEth1rxenMask) != 0
+}
+
+// SetEth1rxen Ethernet Reception Clock Enable
+func (r *RegisterC2ahb1enrType) SetEth1rxen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb1enrFieldEth1rxenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb1enrFieldEth1rxenMask)
+	}
+}
+
+const (
+	RegisterC2ahb1enrFieldUsb1otgenShift = 25
+	RegisterC2ahb1enrFieldUsb1otgenMask  = 0x2000000
+)
+
+// GetUsb1otgen USB1OTG Peripheral Clocks Enable
+func (r *RegisterC2ahb1enrType) GetUsb1otgen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb1enrFieldUsb1otgenMask) != 0
+}
+
+// SetUsb1otgen USB1OTG Peripheral Clocks Enable
+func (r *RegisterC2ahb1enrType) SetUsb1otgen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb1enrFieldUsb1otgenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb1enrFieldUsb1otgenMask)
+	}
+}
+
+const (
+	RegisterC2ahb1enrFieldUsb1ulpienShift = 26
+	RegisterC2ahb1enrFieldUsb1ulpienMask  = 0x4000000
+)
+
+// GetUsb1ulpien USB_PHY1 Clocks Enable
+func (r *RegisterC2ahb1enrType) GetUsb1ulpien() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb1enrFieldUsb1ulpienMask) != 0
+}
+
+// SetUsb1ulpien USB_PHY1 Clocks Enable
+func (r *RegisterC2ahb1enrType) SetUsb1ulpien(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb1enrFieldUsb1ulpienMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb1enrFieldUsb1ulpienMask)
+	}
+}
+
+const (
+	RegisterC2ahb1enrFieldUsb2otgenShift = 27
+	RegisterC2ahb1enrFieldUsb2otgenMask  = 0x8000000
+)
+
+// GetUsb2otgen USB2OTG Peripheral Clocks Enable
+func (r *RegisterC2ahb1enrType) GetUsb2otgen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb1enrFieldUsb2otgenMask) != 0
+}
+
+// SetUsb2otgen USB2OTG Peripheral Clocks Enable
+func (r *RegisterC2ahb1enrType) SetUsb2otgen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb1enrFieldUsb2otgenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb1enrFieldUsb2otgenMask)
+	}
+}
+
+const (
+	RegisterC2ahb1enrFieldUsb2ulpienShift = 28
+	RegisterC2ahb1enrFieldUsb2ulpienMask  = 0x10000000
+)
+
+// GetUsb2ulpien USB_PHY2 Clocks Enable
+func (r *RegisterC2ahb1enrType) GetUsb2ulpien() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb1enrFieldUsb2ulpienMask) != 0
+}
+
+// SetUsb2ulpien USB_PHY2 Clocks Enable
+func (r *RegisterC2ahb1enrType) SetUsb2ulpien(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb1enrFieldUsb2ulpienMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb1enrFieldUsb2ulpienMask)
+	}
+}
+
+// RegisterC2ahb2enrType RCC CPU2 AHB2 Clock Register
+type RegisterC2ahb2enrType uint32
+
+func (r *RegisterC2ahb2enrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterC2ahb2enrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterC2ahb2enrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterC2ahb2enrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterC2ahb2enrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterC2ahb2enrFieldCamitfenShift = 0
+	RegisterC2ahb2enrFieldCamitfenMask  = 0x1
+)
+
+// GetCamitfen CAMITF peripheral clock enable
+func (r *RegisterC2ahb2enrType) GetCamitfen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb2enrFieldCamitfenMask) != 0
+}
+
+// SetCamitfen CAMITF peripheral clock enable
+func (r *RegisterC2ahb2enrType) SetCamitfen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb2enrFieldCamitfenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb2enrFieldCamitfenMask)
+	}
+}
+
+const (
+	RegisterC2ahb2enrFieldCryptenShift = 4
+	RegisterC2ahb2enrFieldCryptenMask  = 0x10
+)
+
+// GetCrypten CRYPT peripheral clock enable
+func (r *RegisterC2ahb2enrType) GetCrypten() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb2enrFieldCryptenMask) != 0
+}
+
+// SetCrypten CRYPT peripheral clock enable
+func (r *RegisterC2ahb2enrType) SetCrypten(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb2enrFieldCryptenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb2enrFieldCryptenMask)
+	}
+}
+
+const (
+	RegisterC2ahb2enrFieldHashenShift = 5
+	RegisterC2ahb2enrFieldHashenMask  = 0x20
+)
+
+// GetHashen HASH peripheral clock enable
+func (r *RegisterC2ahb2enrType) GetHashen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb2enrFieldHashenMask) != 0
+}
+
+// SetHashen HASH peripheral clock enable
+func (r *RegisterC2ahb2enrType) SetHashen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb2enrFieldHashenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb2enrFieldHashenMask)
+	}
+}
+
+const (
+	RegisterC2ahb2enrFieldRngenShift = 6
+	RegisterC2ahb2enrFieldRngenMask  = 0x40
+)
+
+// GetRngen RNG peripheral clocks enable
+func (r *RegisterC2ahb2enrType) GetRngen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb2enrFieldRngenMask) != 0
+}
+
+// SetRngen RNG peripheral clocks enable
+func (r *RegisterC2ahb2enrType) SetRngen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb2enrFieldRngenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb2enrFieldRngenMask)
+	}
+}
+
+const (
+	RegisterC2ahb2enrFieldSdmmc2enShift = 9
+	RegisterC2ahb2enrFieldSdmmc2enMask  = 0x200
+)
+
+// GetSdmmc2en SDMMC2 and SDMMC2 delay clock enable
+func (r *RegisterC2ahb2enrType) GetSdmmc2en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb2enrFieldSdmmc2enMask) != 0
+}
+
+// SetSdmmc2en SDMMC2 and SDMMC2 delay clock enable
+func (r *RegisterC2ahb2enrType) SetSdmmc2en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb2enrFieldSdmmc2enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb2enrFieldSdmmc2enMask)
+	}
+}
+
+const (
+	RegisterC2ahb2enrFieldSram1enShift = 29
+	RegisterC2ahb2enrFieldSram1enMask  = 0x20000000
+)
+
+// GetSram1en SRAM1 block enable
+func (r *RegisterC2ahb2enrType) GetSram1en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb2enrFieldSram1enMask) != 0
+}
+
+// SetSram1en SRAM1 block enable
+func (r *RegisterC2ahb2enrType) SetSram1en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb2enrFieldSram1enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb2enrFieldSram1enMask)
+	}
+}
+
+const (
+	RegisterC2ahb2enrFieldSram2enShift = 30
+	RegisterC2ahb2enrFieldSram2enMask  = 0x40000000
+)
+
+// GetSram2en SRAM2 block enable
+func (r *RegisterC2ahb2enrType) GetSram2en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb2enrFieldSram2enMask) != 0
+}
+
+// SetSram2en SRAM2 block enable
+func (r *RegisterC2ahb2enrType) SetSram2en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb2enrFieldSram2enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb2enrFieldSram2enMask)
+	}
+}
+
+const (
+	RegisterC2ahb2enrFieldSram3enShift = 31
+	RegisterC2ahb2enrFieldSram3enMask  = 0x80000000
+)
+
+// GetSram3en SRAM3 block enable
+func (r *RegisterC2ahb2enrType) GetSram3en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb2enrFieldSram3enMask) != 0
+}
+
+// SetSram3en SRAM3 block enable
+func (r *RegisterC2ahb2enrType) SetSram3en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb2enrFieldSram3enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb2enrFieldSram3enMask)
+	}
+}
+
+// RegisterC2ahb4enrType RCC CPU2 AHB4 Clock Register
+type RegisterC2ahb4enrType uint32
+
+func (r *RegisterC2ahb4enrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterC2ahb4enrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterC2ahb4enrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterC2ahb4enrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterC2ahb4enrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterC2ahb4enrFieldGpioaenShift = 0
+	RegisterC2ahb4enrFieldGpioaenMask  = 0x1
+)
+
+// GetGpioaen GPIOA peripheral clock enable
+func (r *RegisterC2ahb4enrType) GetGpioaen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldGpioaenMask) != 0
+}
+
+// SetGpioaen GPIOA peripheral clock enable
+func (r *RegisterC2ahb4enrType) SetGpioaen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldGpioaenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldGpioaenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldGpiobenShift = 1
+	RegisterC2ahb4enrFieldGpiobenMask  = 0x2
+)
+
+// GetGpioben GPIOB peripheral clock enable
+func (r *RegisterC2ahb4enrType) GetGpioben() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldGpiobenMask) != 0
+}
+
+// SetGpioben GPIOB peripheral clock enable
+func (r *RegisterC2ahb4enrType) SetGpioben(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldGpiobenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldGpiobenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldGpiocenShift = 2
+	RegisterC2ahb4enrFieldGpiocenMask  = 0x4
+)
+
+// GetGpiocen GPIOC peripheral clock enable
+func (r *RegisterC2ahb4enrType) GetGpiocen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldGpiocenMask) != 0
+}
+
+// SetGpiocen GPIOC peripheral clock enable
+func (r *RegisterC2ahb4enrType) SetGpiocen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldGpiocenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldGpiocenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldGpiodenShift = 3
+	RegisterC2ahb4enrFieldGpiodenMask  = 0x8
+)
+
+// GetGpioden GPIOD peripheral clock enable
+func (r *RegisterC2ahb4enrType) GetGpioden() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldGpiodenMask) != 0
+}
+
+// SetGpioden GPIOD peripheral clock enable
+func (r *RegisterC2ahb4enrType) SetGpioden(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldGpiodenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldGpiodenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldGpioeenShift = 4
+	RegisterC2ahb4enrFieldGpioeenMask  = 0x10
+)
+
+// GetGpioeen GPIOE peripheral clock enable
+func (r *RegisterC2ahb4enrType) GetGpioeen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldGpioeenMask) != 0
+}
+
+// SetGpioeen GPIOE peripheral clock enable
+func (r *RegisterC2ahb4enrType) SetGpioeen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldGpioeenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldGpioeenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldGpiofenShift = 5
+	RegisterC2ahb4enrFieldGpiofenMask  = 0x20
+)
+
+// GetGpiofen GPIOF peripheral clock enable
+func (r *RegisterC2ahb4enrType) GetGpiofen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldGpiofenMask) != 0
+}
+
+// SetGpiofen GPIOF peripheral clock enable
+func (r *RegisterC2ahb4enrType) SetGpiofen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldGpiofenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldGpiofenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldGpiogenShift = 6
+	RegisterC2ahb4enrFieldGpiogenMask  = 0x40
+)
+
+// GetGpiogen GPIOG peripheral clock enable
+func (r *RegisterC2ahb4enrType) GetGpiogen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldGpiogenMask) != 0
+}
+
+// SetGpiogen GPIOG peripheral clock enable
+func (r *RegisterC2ahb4enrType) SetGpiogen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldGpiogenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldGpiogenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldGpiohenShift = 7
+	RegisterC2ahb4enrFieldGpiohenMask  = 0x80
+)
+
+// GetGpiohen GPIOH peripheral clock enable
+func (r *RegisterC2ahb4enrType) GetGpiohen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldGpiohenMask) != 0
+}
+
+// SetGpiohen GPIOH peripheral clock enable
+func (r *RegisterC2ahb4enrType) SetGpiohen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldGpiohenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldGpiohenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldGpioienShift = 8
+	RegisterC2ahb4enrFieldGpioienMask  = 0x100
+)
+
+// GetGpioien GPIOI peripheral clock enable
+func (r *RegisterC2ahb4enrType) GetGpioien() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldGpioienMask) != 0
+}
+
+// SetGpioien GPIOI peripheral clock enable
+func (r *RegisterC2ahb4enrType) SetGpioien(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldGpioienMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldGpioienMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldGpiojenShift = 9
+	RegisterC2ahb4enrFieldGpiojenMask  = 0x200
+)
+
+// GetGpiojen GPIOJ peripheral clock enable
+func (r *RegisterC2ahb4enrType) GetGpiojen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldGpiojenMask) != 0
+}
+
+// SetGpiojen GPIOJ peripheral clock enable
+func (r *RegisterC2ahb4enrType) SetGpiojen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldGpiojenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldGpiojenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldGpiokenShift = 10
+	RegisterC2ahb4enrFieldGpiokenMask  = 0x400
+)
+
+// GetGpioken GPIOK peripheral clock enable
+func (r *RegisterC2ahb4enrType) GetGpioken() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldGpiokenMask) != 0
+}
+
+// SetGpioken GPIOK peripheral clock enable
+func (r *RegisterC2ahb4enrType) SetGpioken(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldGpiokenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldGpiokenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldCrcenShift = 19
+	RegisterC2ahb4enrFieldCrcenMask  = 0x80000
+)
+
+// GetCrcen CRC peripheral clock enable
+func (r *RegisterC2ahb4enrType) GetCrcen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldCrcenMask) != 0
+}
+
+// SetCrcen CRC peripheral clock enable
+func (r *RegisterC2ahb4enrType) SetCrcen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldCrcenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldCrcenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldBdmaenShift = 21
+	RegisterC2ahb4enrFieldBdmaenMask  = 0x200000
+)
+
+// GetBdmaen BDMA and DMAMUX2 Clock Enable
+func (r *RegisterC2ahb4enrType) GetBdmaen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldBdmaenMask) != 0
+}
+
+// SetBdmaen BDMA and DMAMUX2 Clock Enable
+func (r *RegisterC2ahb4enrType) SetBdmaen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldBdmaenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldBdmaenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldAdc3enShift = 24
+	RegisterC2ahb4enrFieldAdc3enMask  = 0x1000000
+)
+
+// GetAdc3en ADC3 Peripheral Clocks Enable
+func (r *RegisterC2ahb4enrType) GetAdc3en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldAdc3enMask) != 0
+}
+
+// SetAdc3en ADC3 Peripheral Clocks Enable
+func (r *RegisterC2ahb4enrType) SetAdc3en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldAdc3enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldAdc3enMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldHsemenShift = 25
+	RegisterC2ahb4enrFieldHsemenMask  = 0x2000000
+)
+
+// GetHsemen HSEM peripheral clock enable
+func (r *RegisterC2ahb4enrType) GetHsemen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldHsemenMask) != 0
+}
+
+// SetHsemen HSEM peripheral clock enable
+func (r *RegisterC2ahb4enrType) SetHsemen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldHsemenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldHsemenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldBkpramenShift = 28
+	RegisterC2ahb4enrFieldBkpramenMask  = 0x10000000
+)
+
+// GetBkpramen Backup RAM Clock Enable
+func (r *RegisterC2ahb4enrType) GetBkpramen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldBkpramenMask) != 0
+}
+
+// SetBkpramen Backup RAM Clock Enable
+func (r *RegisterC2ahb4enrType) SetBkpramen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldBkpramenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldBkpramenMask)
+	}
+}
+
+const (
+	RegisterC2ahb4enrFieldSram4enShift = 29
+	RegisterC2ahb4enrFieldSram4enMask  = 0x20000000
+)
+
+// GetSram4en SRAM4 block enable
+func (r *RegisterC2ahb4enrType) GetSram4en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2ahb4enrFieldSram4enMask) != 0
+}
+
+// SetSram4en SRAM4 block enable
+func (r *RegisterC2ahb4enrType) SetSram4en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2ahb4enrFieldSram4enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2ahb4enrFieldSram4enMask)
+	}
+}
+
+// RegisterC2apb3enrType RCC CPU2 APB3 Clock Register
+type RegisterC2apb3enrType uint32
+
+func (r *RegisterC2apb3enrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterC2apb3enrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterC2apb3enrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterC2apb3enrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterC2apb3enrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterC2apb3enrFieldLtdcenShift = 3
+	RegisterC2apb3enrFieldLtdcenMask  = 0x8
+)
+
+// GetLtdcen LTDC peripheral clock enable
+func (r *RegisterC2apb3enrType) GetLtdcen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb3enrFieldLtdcenMask) != 0
+}
+
+// SetLtdcen LTDC peripheral clock enable
+func (r *RegisterC2apb3enrType) SetLtdcen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb3enrFieldLtdcenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb3enrFieldLtdcenMask)
+	}
+}
+
+const (
+	RegisterC2apb3enrFieldDsienShift = 4
+	RegisterC2apb3enrFieldDsienMask  = 0x10
+)
+
+// GetDsien DSI peripheral clock enable
+func (r *RegisterC2apb3enrType) GetDsien() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb3enrFieldDsienMask) != 0
+}
+
+// SetDsien DSI peripheral clock enable
+func (r *RegisterC2apb3enrType) SetDsien(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb3enrFieldDsienMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb3enrFieldDsienMask)
+	}
+}
+
+const (
+	RegisterC2apb3enrFieldWwdg1enShift = 6
+	RegisterC2apb3enrFieldWwdg1enMask  = 0x40
+)
+
+// GetWwdg1en WWDG1 Clock Enable
+func (r *RegisterC2apb3enrType) GetWwdg1en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb3enrFieldWwdg1enMask) != 0
+}
+
+// SetWwdg1en WWDG1 Clock Enable
+func (r *RegisterC2apb3enrType) SetWwdg1en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb3enrFieldWwdg1enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb3enrFieldWwdg1enMask)
+	}
+}
+
+// RegisterC2apb1lenrType RCC CPU2 APB1 Low Clock Register
+type RegisterC2apb1lenrType uint32
+
+func (r *RegisterC2apb1lenrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterC2apb1lenrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterC2apb1lenrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterC2apb1lenrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterC2apb1lenrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterC2apb1lenrFieldTim2enShift = 0
+	RegisterC2apb1lenrFieldTim2enMask  = 0x1
+)
+
+// GetTim2en TIM2 peripheral clock enable
+func (r *RegisterC2apb1lenrType) GetTim2en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldTim2enMask) != 0
+}
+
+// SetTim2en TIM2 peripheral clock enable
+func (r *RegisterC2apb1lenrType) SetTim2en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldTim2enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldTim2enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldTim3enShift = 1
+	RegisterC2apb1lenrFieldTim3enMask  = 0x2
+)
+
+// GetTim3en TIM3 peripheral clock enable
+func (r *RegisterC2apb1lenrType) GetTim3en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldTim3enMask) != 0
+}
+
+// SetTim3en TIM3 peripheral clock enable
+func (r *RegisterC2apb1lenrType) SetTim3en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldTim3enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldTim3enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldTim4enShift = 2
+	RegisterC2apb1lenrFieldTim4enMask  = 0x4
+)
+
+// GetTim4en TIM4 peripheral clock enable
+func (r *RegisterC2apb1lenrType) GetTim4en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldTim4enMask) != 0
+}
+
+// SetTim4en TIM4 peripheral clock enable
+func (r *RegisterC2apb1lenrType) SetTim4en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldTim4enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldTim4enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldTim5enShift = 3
+	RegisterC2apb1lenrFieldTim5enMask  = 0x8
+)
+
+// GetTim5en TIM5 peripheral clock enable
+func (r *RegisterC2apb1lenrType) GetTim5en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldTim5enMask) != 0
+}
+
+// SetTim5en TIM5 peripheral clock enable
+func (r *RegisterC2apb1lenrType) SetTim5en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldTim5enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldTim5enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldTim6enShift = 4
+	RegisterC2apb1lenrFieldTim6enMask  = 0x10
+)
+
+// GetTim6en TIM6 peripheral clock enable
+func (r *RegisterC2apb1lenrType) GetTim6en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldTim6enMask) != 0
+}
+
+// SetTim6en TIM6 peripheral clock enable
+func (r *RegisterC2apb1lenrType) SetTim6en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldTim6enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldTim6enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldTim7enShift = 5
+	RegisterC2apb1lenrFieldTim7enMask  = 0x20
+)
+
+// GetTim7en TIM7 peripheral clock enable
+func (r *RegisterC2apb1lenrType) GetTim7en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldTim7enMask) != 0
+}
+
+// SetTim7en TIM7 peripheral clock enable
+func (r *RegisterC2apb1lenrType) SetTim7en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldTim7enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldTim7enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldTim12enShift = 6
+	RegisterC2apb1lenrFieldTim12enMask  = 0x40
+)
+
+// GetTim12en TIM12 peripheral clock enable
+func (r *RegisterC2apb1lenrType) GetTim12en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldTim12enMask) != 0
+}
+
+// SetTim12en TIM12 peripheral clock enable
+func (r *RegisterC2apb1lenrType) SetTim12en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldTim12enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldTim12enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldTim13enShift = 7
+	RegisterC2apb1lenrFieldTim13enMask  = 0x80
+)
+
+// GetTim13en TIM13 peripheral clock enable
+func (r *RegisterC2apb1lenrType) GetTim13en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldTim13enMask) != 0
+}
+
+// SetTim13en TIM13 peripheral clock enable
+func (r *RegisterC2apb1lenrType) SetTim13en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldTim13enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldTim13enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldTim14enShift = 8
+	RegisterC2apb1lenrFieldTim14enMask  = 0x100
+)
+
+// GetTim14en TIM14 peripheral clock enable
+func (r *RegisterC2apb1lenrType) GetTim14en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldTim14enMask) != 0
+}
+
+// SetTim14en TIM14 peripheral clock enable
+func (r *RegisterC2apb1lenrType) SetTim14en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldTim14enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldTim14enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldLptim1enShift = 9
+	RegisterC2apb1lenrFieldLptim1enMask  = 0x200
+)
+
+// GetLptim1en LPTIM1 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) GetLptim1en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldLptim1enMask) != 0
+}
+
+// SetLptim1en LPTIM1 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) SetLptim1en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldLptim1enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldLptim1enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldSpi2enShift = 14
+	RegisterC2apb1lenrFieldSpi2enMask  = 0x4000
+)
+
+// GetSpi2en SPI2 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) GetSpi2en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldSpi2enMask) != 0
+}
+
+// SetSpi2en SPI2 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) SetSpi2en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldSpi2enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldSpi2enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldSpi3enShift = 15
+	RegisterC2apb1lenrFieldSpi3enMask  = 0x8000
+)
+
+// GetSpi3en SPI3 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) GetSpi3en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldSpi3enMask) != 0
+}
+
+// SetSpi3en SPI3 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) SetSpi3en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldSpi3enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldSpi3enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldSpdifrxenShift = 16
+	RegisterC2apb1lenrFieldSpdifrxenMask  = 0x10000
+)
+
+// GetSpdifrxen SPDIFRX Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) GetSpdifrxen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldSpdifrxenMask) != 0
+}
+
+// SetSpdifrxen SPDIFRX Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) SetSpdifrxen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldSpdifrxenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldSpdifrxenMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldUsart2enShift = 17
+	RegisterC2apb1lenrFieldUsart2enMask  = 0x20000
+)
+
+// GetUsart2en USART2 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) GetUsart2en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldUsart2enMask) != 0
+}
+
+// SetUsart2en USART2 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) SetUsart2en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldUsart2enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldUsart2enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldUsart3enShift = 18
+	RegisterC2apb1lenrFieldUsart3enMask  = 0x40000
+)
+
+// GetUsart3en USART3 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) GetUsart3en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldUsart3enMask) != 0
+}
+
+// SetUsart3en USART3 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) SetUsart3en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldUsart3enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldUsart3enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldUart4enShift = 19
+	RegisterC2apb1lenrFieldUart4enMask  = 0x80000
+)
+
+// GetUart4en UART4 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) GetUart4en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldUart4enMask) != 0
+}
+
+// SetUart4en UART4 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) SetUart4en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldUart4enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldUart4enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldUart5enShift = 20
+	RegisterC2apb1lenrFieldUart5enMask  = 0x100000
+)
+
+// GetUart5en UART5 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) GetUart5en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldUart5enMask) != 0
+}
+
+// SetUart5en UART5 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) SetUart5en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldUart5enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldUart5enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldI2c1enShift = 21
+	RegisterC2apb1lenrFieldI2c1enMask  = 0x200000
+)
+
+// GetI2c1en I2C1 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) GetI2c1en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldI2c1enMask) != 0
+}
+
+// SetI2c1en I2C1 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) SetI2c1en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldI2c1enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldI2c1enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldI2c2enShift = 22
+	RegisterC2apb1lenrFieldI2c2enMask  = 0x400000
+)
+
+// GetI2c2en I2C2 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) GetI2c2en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldI2c2enMask) != 0
+}
+
+// SetI2c2en I2C2 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) SetI2c2en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldI2c2enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldI2c2enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldI2c3enShift = 23
+	RegisterC2apb1lenrFieldI2c3enMask  = 0x800000
+)
+
+// GetI2c3en I2C3 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) GetI2c3en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldI2c3enMask) != 0
+}
+
+// SetI2c3en I2C3 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) SetI2c3en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldI2c3enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldI2c3enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldHdmicecenShift = 27
+	RegisterC2apb1lenrFieldHdmicecenMask  = 0x8000000
+)
+
+// GetHdmicecen HDMI-CEC peripheral clock enable
+func (r *RegisterC2apb1lenrType) GetHdmicecen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldHdmicecenMask) != 0
+}
+
+// SetHdmicecen HDMI-CEC peripheral clock enable
+func (r *RegisterC2apb1lenrType) SetHdmicecen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldHdmicecenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldHdmicecenMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldDac12enShift = 29
+	RegisterC2apb1lenrFieldDac12enMask  = 0x20000000
+)
+
+// GetDac12en DAC1&2 peripheral clock enable
+func (r *RegisterC2apb1lenrType) GetDac12en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldDac12enMask) != 0
+}
+
+// SetDac12en DAC1&2 peripheral clock enable
+func (r *RegisterC2apb1lenrType) SetDac12en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldDac12enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldDac12enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldUsart7enShift = 30
+	RegisterC2apb1lenrFieldUsart7enMask  = 0x40000000
+)
+
+// GetUsart7en USART7 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) GetUsart7en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldUsart7enMask) != 0
+}
+
+// SetUsart7en USART7 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) SetUsart7en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldUsart7enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldUsart7enMask)
+	}
+}
+
+const (
+	RegisterC2apb1lenrFieldUsart8enShift = 31
+	RegisterC2apb1lenrFieldUsart8enMask  = 0x80000000
+)
+
+// GetUsart8en USART8 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) GetUsart8en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1lenrFieldUsart8enMask) != 0
+}
+
+// SetUsart8en USART8 Peripheral Clocks Enable
+func (r *RegisterC2apb1lenrType) SetUsart8en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1lenrFieldUsart8enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1lenrFieldUsart8enMask)
+	}
+}
+
+// RegisterC2apb1henrType RCC CPU2 APB1 High Clock Register
+type RegisterC2apb1henrType uint32
+
+func (r *RegisterC2apb1henrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterC2apb1henrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterC2apb1henrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterC2apb1henrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterC2apb1henrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterC2apb1henrFieldCrsenShift = 1
+	RegisterC2apb1henrFieldCrsenMask  = 0x2
+)
+
+// GetCrsen Clock Recovery System peripheral clock enable
+func (r *RegisterC2apb1henrType) GetCrsen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1henrFieldCrsenMask) != 0
+}
+
+// SetCrsen Clock Recovery System peripheral clock enable
+func (r *RegisterC2apb1henrType) SetCrsen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1henrFieldCrsenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1henrFieldCrsenMask)
+	}
+}
+
+const (
+	RegisterC2apb1henrFieldSwpenShift = 2
+	RegisterC2apb1henrFieldSwpenMask  = 0x4
+)
+
+// GetSwpen SWPMI Peripheral Clocks Enable
+func (r *RegisterC2apb1henrType) GetSwpen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1henrFieldSwpenMask) != 0
+}
+
+// SetSwpen SWPMI Peripheral Clocks Enable
+func (r *RegisterC2apb1henrType) SetSwpen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1henrFieldSwpenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1henrFieldSwpenMask)
+	}
+}
+
+const (
+	RegisterC2apb1henrFieldOpampenShift = 4
+	RegisterC2apb1henrFieldOpampenMask  = 0x10
+)
+
+// GetOpampen OPAMP peripheral clock enable
+func (r *RegisterC2apb1henrType) GetOpampen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1henrFieldOpampenMask) != 0
+}
+
+// SetOpampen OPAMP peripheral clock enable
+func (r *RegisterC2apb1henrType) SetOpampen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1henrFieldOpampenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1henrFieldOpampenMask)
+	}
+}
+
+const (
+	RegisterC2apb1henrFieldMdiosenShift = 5
+	RegisterC2apb1henrFieldMdiosenMask  = 0x20
+)
+
+// GetMdiosen MDIOS peripheral clock enable
+func (r *RegisterC2apb1henrType) GetMdiosen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1henrFieldMdiosenMask) != 0
+}
+
+// SetMdiosen MDIOS peripheral clock enable
+func (r *RegisterC2apb1henrType) SetMdiosen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1henrFieldMdiosenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1henrFieldMdiosenMask)
+	}
+}
+
+const (
+	RegisterC2apb1henrFieldFdcanenShift = 8
+	RegisterC2apb1henrFieldFdcanenMask  = 0x100
+)
+
+// GetFdcanen FDCAN Peripheral Clocks Enable
+func (r *RegisterC2apb1henrType) GetFdcanen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb1henrFieldFdcanenMask) != 0
+}
+
+// SetFdcanen FDCAN Peripheral Clocks Enable
+func (r *RegisterC2apb1henrType) SetFdcanen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb1henrFieldFdcanenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb1henrFieldFdcanenMask)
+	}
+}
+
+// RegisterC2apb2enrType RCC CPU2 APB2 Clock Register
+type RegisterC2apb2enrType uint32
+
+func (r *RegisterC2apb2enrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterC2apb2enrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterC2apb2enrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterC2apb2enrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterC2apb2enrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterC2apb2enrFieldTim1enShift = 0
+	RegisterC2apb2enrFieldTim1enMask  = 0x1
+)
+
+// GetTim1en TIM1 peripheral clock enable
+func (r *RegisterC2apb2enrType) GetTim1en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldTim1enMask) != 0
+}
+
+// SetTim1en TIM1 peripheral clock enable
+func (r *RegisterC2apb2enrType) SetTim1en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldTim1enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldTim1enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldTim8enShift = 1
+	RegisterC2apb2enrFieldTim8enMask  = 0x2
+)
+
+// GetTim8en TIM8 peripheral clock enable
+func (r *RegisterC2apb2enrType) GetTim8en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldTim8enMask) != 0
+}
+
+// SetTim8en TIM8 peripheral clock enable
+func (r *RegisterC2apb2enrType) SetTim8en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldTim8enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldTim8enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldUsart1enShift = 4
+	RegisterC2apb2enrFieldUsart1enMask  = 0x10
+)
+
+// GetUsart1en USART1 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) GetUsart1en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldUsart1enMask) != 0
+}
+
+// SetUsart1en USART1 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) SetUsart1en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldUsart1enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldUsart1enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldUsart6enShift = 5
+	RegisterC2apb2enrFieldUsart6enMask  = 0x20
+)
+
+// GetUsart6en USART6 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) GetUsart6en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldUsart6enMask) != 0
+}
+
+// SetUsart6en USART6 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) SetUsart6en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldUsart6enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldUsart6enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldSpi1enShift = 12
+	RegisterC2apb2enrFieldSpi1enMask  = 0x1000
+)
+
+// GetSpi1en SPI1 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) GetSpi1en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldSpi1enMask) != 0
+}
+
+// SetSpi1en SPI1 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) SetSpi1en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldSpi1enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldSpi1enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldSpi4enShift = 13
+	RegisterC2apb2enrFieldSpi4enMask  = 0x2000
+)
+
+// GetSpi4en SPI4 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) GetSpi4en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldSpi4enMask) != 0
+}
+
+// SetSpi4en SPI4 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) SetSpi4en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldSpi4enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldSpi4enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldTim15enShift = 16
+	RegisterC2apb2enrFieldTim15enMask  = 0x10000
+)
+
+// GetTim15en TIM15 peripheral clock enable
+func (r *RegisterC2apb2enrType) GetTim15en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldTim15enMask) != 0
+}
+
+// SetTim15en TIM15 peripheral clock enable
+func (r *RegisterC2apb2enrType) SetTim15en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldTim15enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldTim15enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldTim16enShift = 17
+	RegisterC2apb2enrFieldTim16enMask  = 0x20000
+)
+
+// GetTim16en TIM16 peripheral clock enable
+func (r *RegisterC2apb2enrType) GetTim16en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldTim16enMask) != 0
+}
+
+// SetTim16en TIM16 peripheral clock enable
+func (r *RegisterC2apb2enrType) SetTim16en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldTim16enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldTim16enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldTim17enShift = 18
+	RegisterC2apb2enrFieldTim17enMask  = 0x40000
+)
+
+// GetTim17en TIM17 peripheral clock enable
+func (r *RegisterC2apb2enrType) GetTim17en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldTim17enMask) != 0
+}
+
+// SetTim17en TIM17 peripheral clock enable
+func (r *RegisterC2apb2enrType) SetTim17en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldTim17enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldTim17enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldSpi5enShift = 20
+	RegisterC2apb2enrFieldSpi5enMask  = 0x100000
+)
+
+// GetSpi5en SPI5 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) GetSpi5en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldSpi5enMask) != 0
+}
+
+// SetSpi5en SPI5 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) SetSpi5en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldSpi5enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldSpi5enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldSai1enShift = 22
+	RegisterC2apb2enrFieldSai1enMask  = 0x400000
+)
+
+// GetSai1en SAI1 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) GetSai1en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldSai1enMask) != 0
+}
+
+// SetSai1en SAI1 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) SetSai1en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldSai1enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldSai1enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldSai2enShift = 23
+	RegisterC2apb2enrFieldSai2enMask  = 0x800000
+)
+
+// GetSai2en SAI2 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) GetSai2en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldSai2enMask) != 0
+}
+
+// SetSai2en SAI2 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) SetSai2en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldSai2enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldSai2enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldSai3enShift = 24
+	RegisterC2apb2enrFieldSai3enMask  = 0x1000000
+)
+
+// GetSai3en SAI3 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) GetSai3en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldSai3enMask) != 0
+}
+
+// SetSai3en SAI3 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) SetSai3en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldSai3enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldSai3enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldDfsdm1enShift = 28
+	RegisterC2apb2enrFieldDfsdm1enMask  = 0x10000000
+)
+
+// GetDfsdm1en DFSDM1 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) GetDfsdm1en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldDfsdm1enMask) != 0
+}
+
+// SetDfsdm1en DFSDM1 Peripheral Clocks Enable
+func (r *RegisterC2apb2enrType) SetDfsdm1en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldDfsdm1enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldDfsdm1enMask)
+	}
+}
+
+const (
+	RegisterC2apb2enrFieldHrtimenShift = 29
+	RegisterC2apb2enrFieldHrtimenMask  = 0x20000000
+)
+
+// GetHrtimen HRTIM peripheral clock enable
+func (r *RegisterC2apb2enrType) GetHrtimen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb2enrFieldHrtimenMask) != 0
+}
+
+// SetHrtimen HRTIM peripheral clock enable
+func (r *RegisterC2apb2enrType) SetHrtimen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb2enrFieldHrtimenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb2enrFieldHrtimenMask)
+	}
+}
+
+// RegisterC2apb4enrType RCC CPU2 APB4 Clock Register
+type RegisterC2apb4enrType uint32
+
+func (r *RegisterC2apb4enrType) Load() uint32 {
+	return volatile.LoadUint32((*uint32)(r))
+}
+
+func (r *RegisterC2apb4enrType) Store(value uint32) {
+	volatile.StoreUint32((*uint32)(r), value)
+}
+
+func (r *RegisterC2apb4enrType) StoreBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value|mask)
+}
+
+func (r *RegisterC2apb4enrType) ClearBits(mask uint32) {
+	value := volatile.LoadUint32((*uint32)(r))
+	volatile.StoreUint32((*uint32)(r), value&^mask)
+}
+
+func (r *RegisterC2apb4enrType) HasBits(mask uint32) bool {
+	value := volatile.LoadUint32((*uint32)(r))
+	return value&mask != 0
+}
+
+const (
+	RegisterC2apb4enrFieldSyscfgenShift = 1
+	RegisterC2apb4enrFieldSyscfgenMask  = 0x2
+)
+
+// GetSyscfgen SYSCFG peripheral clock enable
+func (r *RegisterC2apb4enrType) GetSyscfgen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb4enrFieldSyscfgenMask) != 0
+}
+
+// SetSyscfgen SYSCFG peripheral clock enable
+func (r *RegisterC2apb4enrType) SetSyscfgen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb4enrFieldSyscfgenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb4enrFieldSyscfgenMask)
+	}
+}
+
+const (
+	RegisterC2apb4enrFieldLpuart1enShift = 3
+	RegisterC2apb4enrFieldLpuart1enMask  = 0x8
+)
+
+// GetLpuart1en LPUART1 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) GetLpuart1en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb4enrFieldLpuart1enMask) != 0
+}
+
+// SetLpuart1en LPUART1 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) SetLpuart1en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb4enrFieldLpuart1enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb4enrFieldLpuart1enMask)
+	}
+}
+
+const (
+	RegisterC2apb4enrFieldSpi6enShift = 5
+	RegisterC2apb4enrFieldSpi6enMask  = 0x20
+)
+
+// GetSpi6en SPI6 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) GetSpi6en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb4enrFieldSpi6enMask) != 0
+}
+
+// SetSpi6en SPI6 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) SetSpi6en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb4enrFieldSpi6enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb4enrFieldSpi6enMask)
+	}
+}
+
+const (
+	RegisterC2apb4enrFieldI2c4enShift = 7
+	RegisterC2apb4enrFieldI2c4enMask  = 0x80
+)
+
+// GetI2c4en I2C4 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) GetI2c4en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb4enrFieldI2c4enMask) != 0
+}
+
+// SetI2c4en I2C4 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) SetI2c4en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb4enrFieldI2c4enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb4enrFieldI2c4enMask)
+	}
+}
+
+const (
+	RegisterC2apb4enrFieldLptim2enShift = 9
+	RegisterC2apb4enrFieldLptim2enMask  = 0x200
+)
+
+// GetLptim2en LPTIM2 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) GetLptim2en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb4enrFieldLptim2enMask) != 0
+}
+
+// SetLptim2en LPTIM2 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) SetLptim2en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb4enrFieldLptim2enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb4enrFieldLptim2enMask)
+	}
+}
+
+const (
+	RegisterC2apb4enrFieldLptim3enShift = 10
+	RegisterC2apb4enrFieldLptim3enMask  = 0x400
+)
+
+// GetLptim3en LPTIM3 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) GetLptim3en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb4enrFieldLptim3enMask) != 0
+}
+
+// SetLptim3en LPTIM3 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) SetLptim3en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb4enrFieldLptim3enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb4enrFieldLptim3enMask)
+	}
+}
+
+const (
+	RegisterC2apb4enrFieldLptim4enShift = 11
+	RegisterC2apb4enrFieldLptim4enMask  = 0x800
+)
+
+// GetLptim4en LPTIM4 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) GetLptim4en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb4enrFieldLptim4enMask) != 0
+}
+
+// SetLptim4en LPTIM4 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) SetLptim4en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb4enrFieldLptim4enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb4enrFieldLptim4enMask)
+	}
+}
+
+const (
+	RegisterC2apb4enrFieldLptim5enShift = 12
+	RegisterC2apb4enrFieldLptim5enMask  = 0x1000
+)
+
+// GetLptim5en LPTIM5 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) GetLptim5en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb4enrFieldLptim5enMask) != 0
+}
+
+// SetLptim5en LPTIM5 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) SetLptim5en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb4enrFieldLptim5enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb4enrFieldLptim5enMask)
+	}
+}
+
+const (
+	RegisterC2apb4enrFieldComp12enShift = 14
+	RegisterC2apb4enrFieldComp12enMask  = 0x4000
+)
+
+// GetComp12en COMP1/2 peripheral clock enable
+func (r *RegisterC2apb4enrType) GetComp12en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb4enrFieldComp12enMask) != 0
+}
+
+// SetComp12en COMP1/2 peripheral clock enable
+func (r *RegisterC2apb4enrType) SetComp12en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb4enrFieldComp12enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb4enrFieldComp12enMask)
+	}
+}
+
+const (
+	RegisterC2apb4enrFieldVrefenShift = 15
+	RegisterC2apb4enrFieldVrefenMask  = 0x8000
+)
+
+// GetVrefen VREF peripheral clock enable
+func (r *RegisterC2apb4enrType) GetVrefen() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb4enrFieldVrefenMask) != 0
+}
+
+// SetVrefen VREF peripheral clock enable
+func (r *RegisterC2apb4enrType) SetVrefen(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb4enrFieldVrefenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb4enrFieldVrefenMask)
+	}
+}
+
+const (
+	RegisterC2apb4enrFieldRtcapbenShift = 16
+	RegisterC2apb4enrFieldRtcapbenMask  = 0x10000
+)
+
+// GetRtcapben RTC APB Clock Enable
+func (r *RegisterC2apb4enrType) GetRtcapben() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb4enrFieldRtcapbenMask) != 0
+}
+
+// SetRtcapben RTC APB Clock Enable
+func (r *RegisterC2apb4enrType) SetRtcapben(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb4enrFieldRtcapbenMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb4enrFieldRtcapbenMask)
+	}
+}
+
+const (
+	RegisterC2apb4enrFieldSai4enShift = 21
+	RegisterC2apb4enrFieldSai4enMask  = 0x200000
+)
+
+// GetSai4en SAI4 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) GetSai4en() bool {
+	return (volatile.LoadUint32((*uint32)(r)) & RegisterC2apb4enrFieldSai4enMask) != 0
+}
+
+// SetSai4en SAI4 Peripheral Clocks Enable
+func (r *RegisterC2apb4enrType) SetSai4en(value bool) {
+	if value {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))|RegisterC2apb4enrFieldSai4enMask)
+	} else {
+		volatile.StoreUint32((*uint32)(r), volatile.LoadUint32((*uint32)(r))&^RegisterC2apb4enrFieldSai4enMask)
 	}
 }
