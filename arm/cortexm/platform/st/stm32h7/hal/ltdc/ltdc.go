@@ -440,6 +440,52 @@ func (l LTDC) EnableCLUT(layer Layer, enable bool, verticalBlank bool) error {
 	return nil
 }
 
+// SetLayerFramebufferAndLoadCLUT switches layer's framebuffer at the next
+// vertical blank and immediately loads clut during that same blanking period.
+// Unlike separate SetLayerFramebuffer + WaitVerticalBlank calls, this arms
+// SRCR.VBR only once (avoiding a race where a blanking edge between the two
+// calls delays the CLUT by a full frame) and masks interrupts across the
+// ~10 us CLUT write so preemption cannot push it into active scanout.
+func (l LTDC) SetLayerFramebufferAndLoadCLUT(
+	layer Layer,
+	framebuffer unsafe.Pointer,
+	clut *CLUT,
+	timeout time.Duration,
+) error {
+	if framebuffer == nil || clut == nil {
+		return corehal.ErrInvalidConfig
+	}
+	if !l.Enabled() {
+		return corehal.ErrInvalidState
+	}
+
+	switch layer {
+	case Layer1:
+		regltdc.Ltdc.L1cfbar.Store(uint32(uintptr(framebuffer)))
+	case Layer2:
+		regltdc.Ltdc.L2cfbar.Store(uint32(uintptr(framebuffer)))
+	default:
+		return corehal.ErrInvalidConfig
+	}
+
+	cortexm.DSB()
+	regltdc.Ltdc.Srcr.SetVbr()
+	cortexm.DSB()
+
+	deadline := time.Now().Add(timeout)
+	for regltdc.Ltdc.Srcr.GetVbr() {
+		if time.Now().After(deadline) {
+			return corehal.ErrTimeout
+		}
+	}
+
+	state := cortexm.DisableInterrupts()
+	loadCLUT(layer, clut)
+	cortexm.DSB()
+	cortexm.EnableInterrupts(state)
+	return nil
+}
+
 // WaitVerticalBlank waits for the start of the next vertical blanking
 // period. It requests a shadow-register reload at vertical blank (SRCR.VBR)
 // and waits for the LTDC to clear the request, which it does at the first
@@ -836,7 +882,7 @@ func (l LTDC) SetLayerFramebufferAndWait(
 		if time.Now().After(deadline) {
 			return corehal.ErrTimeout
 		}
-		time.Sleep(time.Millisecond)
+		runtime.Gosched()
 	}
 
 	return nil

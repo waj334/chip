@@ -2,6 +2,7 @@ package cortexm
 
 import (
 	"sync/atomic"
+	"volatile"
 
 	"pkg.si-go.dev/chip/arm/cortexm/reg/scb"
 	"pkg.si-go.dev/chip/arm/cortexm/reg/systick"
@@ -21,18 +22,36 @@ func checksleep(uint64)
 type SysTickSource struct{}
 
 func (s SysTickSource) Now() uint64 {
-	// NOTE: The tick count is incremented at a frequency of 1ms
-	// Return the tick count in nanoseconds
-	return uint64(atomic.LoadUint32(&_tickCount)) * 1_000_000
+	return nanotime()
 }
 
 //sigo:export nanotime runtime.nanotime
 //sigo:linkage nanotime weak
 func nanotime() uint64 {
+	if UseExternalTick || CoreID() != 0 {
+		return uint64(atomic.LoadUint32(&_tickCount)) * 1_000_000
+	}
 	state := DisableInterrupts()
-	value := uint64(atomic.LoadUint32(&_tickCount)) * 1_000_000
+	ticks := volatile.LoadUint32(&_tickCount)
+	var reload, cvr uint32
+	if systick.Systick.Csr.GetEnable() {
+		reload = systick.Systick.Rvr.GetReload()
+		if reload != 0 {
+			cvr = systick.Systick.Cvr.GetCurrent()
+			if scb.Scb.Icsr.GetPendstset() {
+				// SysTick rolled over and its ISR has not yet run; re-read
+				// CVR in case the wrap occurred between the CVR and ICSR loads.
+				cvr = systick.Systick.Cvr.GetCurrent()
+				ticks++
+			}
+		}
+	}
 	EnableInterrupts(state)
-	return value
+	var sub uint64
+	if reload != 0 && cvr <= reload {
+		sub = (uint64(reload-cvr) * 1_000_000) / uint64(reload+1)
+	}
+	return uint64(ticks)*1_000_000 + sub
 }
 
 func initSysTick() {
