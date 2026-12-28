@@ -618,6 +618,7 @@ func (p Pin) GetMode() corepin.Mode {
 }
 
 func (p Pin) SetOutputMode(mode corepin.OutputMode) {
+	hal.EnableAHB4Clock(1 << p.Group())
 	group := gpio.Instances[p.Group()]
 	mask := uint32(0x1) << p.Number()
 	if mode == OpenDrain {
@@ -635,6 +636,7 @@ func (p Pin) GetOutputMode() corepin.OutputMode {
 }
 
 func (p Pin) SetSpeedMode(speed corepin.SpeedMode) {
+	hal.EnableAHB4Clock(1 << p.Group())
 	group := gpio.Instances[p.Group()]
 	n := p.Number()
 	offsetInBits := uint32(2 * n)
@@ -653,6 +655,7 @@ func (p Pin) GetSpeedMode() corepin.SpeedMode {
 }
 
 func (p Pin) SetPullMode(mode corepin.PullMode) {
+	hal.EnableAHB4Clock(1 << p.Group())
 	group := gpio.Instances[p.Group()]
 	n := p.Number()
 	offsetInBits := uint32(2 * n)

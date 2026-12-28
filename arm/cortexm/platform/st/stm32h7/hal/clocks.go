@@ -139,7 +139,197 @@ const (
 	DefaultSdmmcClockSource  = ClockSourcePll2r
 	DefaultRngClockSource    = ClockSourceRc48
 	DefaultFmcClockSource    = ClockSourceHclk3
+	DefaultQspiClockSource   = ClockSourceHclk3
+	DefaultPerCkClockSource  = ClockSourceHsi
+	DefaultAdcClockSource    = ClockSourcePll2p
 )
+
+// PLLConfig configures one STM32H7 PLL (PLL1, PLL2, or PLL3).
+// Set Enable=false (or N=0) to leave the PLL off. A zero P, Q, or R divider
+// leaves that output disabled.
+type PLLConfig struct {
+	Enable bool
+	M      uint8  // input divider (1..63)
+	N      uint16 // VCO multiplier (4..512)
+	P      uint8  // P output divider (1..128; 0 = disabled)
+	Q      uint8  // Q output divider (1..128; 0 = disabled)
+	R      uint8  // R output divider (1..128; 0 = disabled)
+}
+
+// DSIClockConfig optionally records the DSIHOST wrapper PLL ratios derived from
+// HSE so PublishClockConfig populates DsiHost*FrequencyHz for display drivers.
+// The DSIHOST wrapper PLL registers themselves are programmed by hal/dsihost.
+type DSIClockConfig struct {
+	IDF         uint32
+	NDIV        uint32
+	ODF         uint32
+	TxEscapeDiv uint32
+}
+
+// ClockConfig describes a complete STM32H7 clock tree. It is a plain value
+// struct containing no pointers so board presets can return it from constants
+// during _preinit (before .data/.bss initialization).
+type ClockConfig struct {
+	// Oscillators.
+	HSEHz      uint64
+	HSEBypass  bool
+	LSEHz      uint64
+	EnableHSE  bool
+	EnableLSE  bool
+	EnableRC48 bool
+
+	// PLLs.
+	PLLSource ClockSource // ClockSourceHsi, ClockSourceHse, or ClockSourceCsi
+	PLL1      PLLConfig
+	PLL2      PLLConfig
+	PLL3      PLLConfig
+
+	// Bus prescalers (zero defaults to Div1).
+	D1CPRE    Divider
+	HPRE      Divider
+	D1PPRE    Divider
+	D2PPRE1   Divider
+	D2PPRE2   Divider
+	D3PPRE    Divider
+	DivRtcHSE Divider
+
+	// Peripheral kernel clock muxes (ClockSourceNone keeps reset default).
+	RTCSource         ClockSource
+	I2C13Source       ClockSource
+	I2C4Source        ClockSource
+	USART16Source     ClockSource
+	USART234578Source ClockSource
+	SPI123Source      ClockSource
+	SPI45Source       ClockSource
+	SPI6Source        ClockSource
+	SDMMCSource       ClockSource
+	RNGSource         ClockSource
+	FMCSource         ClockSource
+	QSPISource        ClockSource
+	PerCKSource       ClockSource
+	ADCSource         ClockSource
+
+	// Optional DSIHOST wrapper PLL ratios for PublishClockConfig.
+	DSI DSIClockConfig
+}
+
+// DefaultClockConfig returns the chip-default STM32H7 clock tree (HSI 64 MHz ->
+// 480 MHz CPU1 / 240 MHz HCLK on rev V, automatically scaled to 400 MHz /
+// 200 MHz on rev Y).
+func DefaultClockConfig() ClockConfig {
+	return ClockConfig{
+		HSEHz:      DefaultHseFrequencyHz,
+		LSEHz:      DefaultLseFrequencyHz,
+		EnableHSE:  DefaultEnableHse,
+		EnableLSE:  DefaultEnableLse,
+		EnableRC48: DefaultEnableRc48,
+
+		PLLSource: DefaultPllSource,
+		PLL1: PLLConfig{
+			Enable: true,
+			M:      DefaultDivm1,
+			N:      DefaultDivn1,
+			P:      DefaultDivp1,
+			Q:      DefaultDivq1,
+			R:      DefaultDivr1,
+		},
+		PLL2: PLLConfig{
+			Enable: true,
+			M:      DefaultDivm2,
+			N:      DefaultDivn2,
+			P:      DefaultDivp2,
+			Q:      DefaultDivq2,
+			R:      DefaultDivr2,
+		},
+		PLL3: PLLConfig{
+			Enable: true,
+			M:      DefaultDivm3,
+			N:      DefaultDivn3,
+			P:      DefaultDivp3,
+			Q:      DefaultDivq3,
+			R:      DefaultDivr3,
+		},
+
+		D1CPRE:    DefaultD1cpre,
+		HPRE:      DefaultHpre,
+		D1PPRE:    DefaultD1ppre,
+		D2PPRE1:   DefaultD2ppre1,
+		D2PPRE2:   DefaultD2ppre2,
+		D3PPRE:    DefaultD3ppre,
+		DivRtcHSE: DefaultDivRtcHse,
+
+		RTCSource:         DefaultRtcClockSource,
+		I2C13Source:       DefaultI2c13Source,
+		I2C4Source:        DefaultI2c4Source,
+		USART16Source:     DefaultUsart16Source,
+		USART234578Source: DefaultUsart234578Source,
+		SPI123Source:      DefaultSpi123ClockSource,
+		SPI45Source:       DefaultSpi45ClockSource,
+		SPI6Source:        DefaultSpi6ClockSource,
+		SDMMCSource:       DefaultSdmmcClockSource,
+		RNGSource:         DefaultRngClockSource,
+		FMCSource:         DefaultFmcClockSource,
+		QSPISource:        DefaultQspiClockSource,
+		PerCKSource:       DefaultPerCkClockSource,
+		ADCSource:         DefaultAdcClockSource,
+	}
+}
+
+func dividerOrOne(d Divider) Divider {
+	if d == 0 {
+		return Div1
+	}
+	return d
+}
+
+func pllSourceHz(cfg ClockConfig) uint64 {
+	switch cfg.PLLSource {
+	case ClockSourceHse:
+		return cfg.HSEHz
+	case ClockSourceHsi:
+		return HsiFrequencyHz
+	case ClockSourceCsi:
+		return CsiFrequencyHz
+	default:
+		return 0
+	}
+}
+
+func effectivePLL1N(cfg ClockConfig, revY bool) uint16 {
+	if !cfg.PLL1.Enable || cfg.PLL1.M == 0 || cfg.PLL1.N == 0 {
+		return cfg.PLL1.N
+	}
+	if !revY {
+		return cfg.PLL1.N
+	}
+	p := cfg.PLL1.P
+	if p == 0 {
+		p = 1
+	}
+	d1cpre := dividerOrOne(cfg.D1CPRE)
+	cpuHz := (pllSourceHz(cfg) / uint64(cfg.PLL1.M)) * uint64(cfg.PLL1.N) / uint64(p) / uint64(d1cpre)
+	if cpuHz > 400_000_000 {
+		return uint16(uint64(cfg.PLL1.N) * revYScaleNum / revYScaleDen)
+	}
+	return cfg.PLL1.N
+}
+
+func pllOutputs(srcHz uint64, p PLLConfig, n uint16) (pHz, qHz, rHz uint64) {
+	if !p.Enable || p.M == 0 || n == 0 || srcHz == 0 {
+		return 0, 0, 0
+	}
+	vcoHz := (srcHz / uint64(p.M)) * uint64(n)
+	if p.P > 0 {
+		pHz = vcoHz / uint64(p.P)
+	}
+	if p.Q > 0 {
+		qHz = vcoHz / uint64(p.Q)
+	}
+	if p.R > 0 {
+		rHz = vcoHz / uint64(p.R)
+	}
+	return pHz, qHz, rHz
+}
 
 // Default frequencies derived from the configuration above. These are the
 // values ConfigureClocks will write into the corresponding globals.
@@ -233,94 +423,173 @@ var (
 	DsiHostTxEscapeFrequencyHz   uint64
 )
 
-// SetDefaultFrequencies writes the chip-default frequency values into
-// the package globals. Called by the default postinit after ConfigureClocks
-// has applied the matching configuration.
-//
-// Boards that program different clock values must publish their actual
-// frequencies (either by writing to the globals directly or by providing
-// their own publish function) so peripheral drivers see consistent values.
-func SetDefaultFrequencies() {
-	D1cpre = DefaultD1cpre
-	Hpre = DefaultHpre
-	D1ppre = DefaultD1ppre
-	D2ppre1 = DefaultD2ppre1
-	D2ppre2 = DefaultD2ppre2
-	D3ppre = DefaultD3ppre
-	DivRtcHse = DefaultDivRtcHse
-
-	HseFrequencyHz = DefaultHseFrequencyHz
-	LseFrequencyHz = DefaultLseFrequencyHz
-
-	Cpu1FrequencyHz = DefaultCpu1FrequencyHz
-	HpreFrequencyHz = DefaultHpreFrequencyHz
-
-	Hclk1FrequencyHz = DefaultHpreFrequencyHz
-	Hclk2FrequencyHz = DefaultHpreFrequencyHz
-	Hclk3FrequencyHz = DefaultHpreFrequencyHz
-	Hclk4FrequencyHz = DefaultHpreFrequencyHz
-
-	Pclk1FrequencyHz = DefaultPclk1FrequencyHz
-	Pclk2FrequencyHz = DefaultPclk2FrequencyHz
-	Pclk3FrequencyHz = DefaultPclk3FrequencyHz
-	Pclk4FrequencyHz = DefaultPclk4FrequencyHz
-
-	Divp1FrequencyHz = DefaultDivp1FrequencyHz
-	Divq1FrequencyHz = DefaultDivq1FrequencyHz
-	Divr1FrequencyHz = DefaultDivr1FrequencyHz
-	Divp2FrequencyHz = DefaultDivp2FrequencyHz
-	Divq2FrequencyHz = DefaultDivq2FrequencyHz
-	Divr2FrequencyHz = DefaultDivr2FrequencyHz
-	Divp3FrequencyHz = DefaultDivp3FrequencyHz
-	Divq3FrequencyHz = DefaultDivq3FrequencyHz
-	Divr3FrequencyHz = DefaultDivr3FrequencyHz
-
-	PllSourceFrequencyHz = HsiFrequencyHz
-
-	switch DefaultRtcClockSource {
+func resolveClockSource(src, fallback ClockSource, perCkHz uint64) uint64 {
+	if src == ClockSourceNone {
+		src = fallback
+	}
+	switch src {
+	case ClockSourcePclk1:
+		return Pclk1FrequencyHz
+	case ClockSourcePclk2:
+		return Pclk2FrequencyHz
+	case ClockSourcePclk3:
+		return Pclk3FrequencyHz
+	case ClockSourcePclk4:
+		return Pclk4FrequencyHz
+	case ClockSourcePll1p:
+		return Divp1FrequencyHz
+	case ClockSourcePll1q:
+		return Divq1FrequencyHz
+	case ClockSourcePll1r:
+		return Divr1FrequencyHz
+	case ClockSourcePll2p:
+		return Divp2FrequencyHz
+	case ClockSourcePll2q:
+		return Divq2FrequencyHz
+	case ClockSourcePll2r:
+		return Divr2FrequencyHz
+	case ClockSourcePll3p:
+		return Divp3FrequencyHz
+	case ClockSourcePll3q:
+		return Divq3FrequencyHz
+	case ClockSourcePll3r:
+		return Divr3FrequencyHz
+	case ClockSourceHse:
+		return HseFrequencyHz
 	case ClockSourceLse:
-		RtcSourceFrequencyHz = DefaultLseFrequencyHz
+		return LseFrequencyHz
+	case ClockSourceHsi:
+		return HsiFrequencyHz
+	case ClockSourceCsi:
+		return CsiFrequencyHz
+	case ClockSourceLsi:
+		return LsiFrequencyHz
+	case ClockSourceRc48:
+		return Rc48FrequencyHz
+	case ClockSourcePerCk:
+		return perCkHz
+	case ClockSourceCpu1:
+		return Cpu1FrequencyHz
+	case ClockSourceSysClk:
+		return Divp1FrequencyHz
+	case ClockSourceHclk3:
+		return Hclk3FrequencyHz
+	default:
+		return 0
+	}
+}
+
+// PublishClockConfig computes all derived frequencies from cfg, writes them
+// into the package globals, and updates SysTick for the calling core. Call
+// during _postinit (after .data/.bss initialization) on both Cortex-M7 and
+// Cortex-M4.
+func PublishClockConfig(cfg ClockConfig) {
+	d1cpre := dividerOrOne(cfg.D1CPRE)
+	hpre := dividerOrOne(cfg.HPRE)
+	d1ppre := dividerOrOne(cfg.D1PPRE)
+	d2ppre1 := dividerOrOne(cfg.D2PPRE1)
+	d2ppre2 := dividerOrOne(cfg.D2PPRE2)
+	d3ppre := dividerOrOne(cfg.D3PPRE)
+
+	D1cpre = d1cpre
+	Hpre = hpre
+	D1ppre = d1ppre
+	D2ppre1 = d2ppre1
+	D2ppre2 = d2ppre2
+	D3ppre = d3ppre
+	DivRtcHse = cfg.DivRtcHSE
+
+	HseFrequencyHz = cfg.HSEHz
+	LseFrequencyHz = cfg.LSEHz
+
+	pllSrcHz := pllSourceHz(cfg)
+	PllSourceFrequencyHz = pllSrcHz
+
+	pll1N := effectivePLL1N(cfg, isRevisionY())
+	Divp1FrequencyHz, Divq1FrequencyHz, Divr1FrequencyHz = pllOutputs(pllSrcHz, cfg.PLL1, pll1N)
+	Divp2FrequencyHz, Divq2FrequencyHz, Divr2FrequencyHz = pllOutputs(pllSrcHz, cfg.PLL2, cfg.PLL2.N)
+	Divp3FrequencyHz, Divq3FrequencyHz, Divr3FrequencyHz = pllOutputs(pllSrcHz, cfg.PLL3, cfg.PLL3.N)
+
+	sysClkHz := Divp1FrequencyHz
+	if sysClkHz == 0 {
+		sysClkHz = HsiFrequencyHz
+	}
+
+	Cpu1FrequencyHz = sysClkHz / uint64(d1cpre)
+	HpreFrequencyHz = Cpu1FrequencyHz / uint64(hpre)
+
+	Hclk1FrequencyHz = HpreFrequencyHz
+	Hclk2FrequencyHz = HpreFrequencyHz
+	Hclk3FrequencyHz = HpreFrequencyHz
+	Hclk4FrequencyHz = HpreFrequencyHz
+
+	Pclk1FrequencyHz = HpreFrequencyHz / uint64(d2ppre1)
+	Pclk2FrequencyHz = HpreFrequencyHz / uint64(d2ppre2)
+	Pclk3FrequencyHz = HpreFrequencyHz / uint64(d1ppre)
+	Pclk4FrequencyHz = HpreFrequencyHz / uint64(d3ppre)
+
+	perCkHz := HsiFrequencyHz
+	switch cfg.PerCKSource {
+	case ClockSourceCsi:
+		perCkHz = CsiFrequencyHz
+	case ClockSourceHse:
+		perCkHz = cfg.HSEHz
+	}
+
+	switch cfg.RTCSource {
+	case ClockSourceLse:
+		RtcSourceFrequencyHz = cfg.LSEHz
 	case ClockSourceLsi:
 		RtcSourceFrequencyHz = LsiFrequencyHz
 	case ClockSourceHseRtc:
-		RtcSourceFrequencyHz = DefaultHseFrequencyHz / uint64(DefaultDivRtcHse)
+		if cfg.DivRtcHSE > 0 {
+			RtcSourceFrequencyHz = cfg.HSEHz / uint64(cfg.DivRtcHSE)
+		} else {
+			RtcSourceFrequencyHz = 0
+		}
+	default:
+		RtcSourceFrequencyHz = 0
 	}
 
-	I2c13SourceFrequencyHz = DefaultPclk1FrequencyHz
-	I2c4SourceFrequencyHz = DefaultPclk4FrequencyHz
-	Usart16SourceFrequencyHz = DefaultPclk2FrequencyHz
-	Usart234578SourceFrequencyHz = DefaultPclk1FrequencyHz
-	Spi123SourceFrequencyHz = DefaultDivq1FrequencyHz
-	Spi45SourceFrequencyHz = HsiFrequencyHz
-	Spi6SourceFrequencyHz = HsiFrequencyHz
-	SdmmcSourceFrequencyHz = DefaultDivr2FrequencyHz
-	RngSourceFrequencyHz = Rc48FrequencyHz
+	I2c13SourceFrequencyHz = resolveClockSource(cfg.I2C13Source, ClockSourcePclk1, perCkHz)
+	I2c4SourceFrequencyHz = resolveClockSource(cfg.I2C4Source, ClockSourcePclk4, perCkHz)
+	Usart16SourceFrequencyHz = resolveClockSource(cfg.USART16Source, ClockSourcePclk2, perCkHz)
+	Usart234578SourceFrequencyHz = resolveClockSource(cfg.USART234578Source, ClockSourcePclk1, perCkHz)
+	Spi123SourceFrequencyHz = resolveClockSource(cfg.SPI123Source, ClockSourcePll1q, perCkHz)
+	Spi45SourceFrequencyHz = resolveClockSource(cfg.SPI45Source, ClockSourcePclk2, perCkHz)
+	Spi6SourceFrequencyHz = resolveClockSource(cfg.SPI6Source, ClockSourcePclk4, perCkHz)
+	SdmmcSourceFrequencyHz = resolveClockSource(cfg.SDMMCSource, ClockSourcePll1q, perCkHz)
+	RngSourceFrequencyHz = resolveClockSource(cfg.RNGSource, ClockSourceRc48, perCkHz)
+	FmcSourceFrequencyHz = resolveClockSource(cfg.FMCSource, ClockSourceHclk3, perCkHz)
+	QspiSourceFrequencyHz = resolveClockSource(cfg.QSPISource, ClockSourceHclk3, perCkHz)
+	LtdcSourceFrequencyHz = Divr3FrequencyHz
 
-	if isRevisionY() {
-		// ConfigureClocks runs PLL1 at 5/6 of the default (see revision.go).
-		Cpu1FrequencyHz = scaleRevY(Cpu1FrequencyHz)
-		HpreFrequencyHz = scaleRevY(HpreFrequencyHz)
-		Hclk1FrequencyHz = HpreFrequencyHz
-		Hclk2FrequencyHz = HpreFrequencyHz
-		Hclk3FrequencyHz = HpreFrequencyHz
-		Hclk4FrequencyHz = HpreFrequencyHz
-		Pclk1FrequencyHz = scaleRevY(Pclk1FrequencyHz)
-		Pclk2FrequencyHz = scaleRevY(Pclk2FrequencyHz)
-		Pclk3FrequencyHz = scaleRevY(Pclk3FrequencyHz)
-		Pclk4FrequencyHz = scaleRevY(Pclk4FrequencyHz)
-		Divp1FrequencyHz = scaleRevY(Divp1FrequencyHz)
-		Divq1FrequencyHz = scaleRevY(Divq1FrequencyHz)
-		Divr1FrequencyHz = scaleRevY(Divr1FrequencyHz)
-		I2c13SourceFrequencyHz = scaleRevY(I2c13SourceFrequencyHz)
-		I2c4SourceFrequencyHz = scaleRevY(I2c4SourceFrequencyHz)
-		Usart16SourceFrequencyHz = scaleRevY(Usart16SourceFrequencyHz)
-		Usart234578SourceFrequencyHz = scaleRevY(Usart234578SourceFrequencyHz)
-		Spi123SourceFrequencyHz = scaleRevY(Spi123SourceFrequencyHz)
+	if cfg.DSI.IDF > 0 && cfg.DSI.ODF > 0 && cfg.HSEHz > 0 {
+		DsiHostReferenceFrequencyHz = cfg.HSEHz
+		DsiHostPhyFrequencyHz = cfg.HSEHz / uint64(cfg.DSI.IDF) * uint64(cfg.DSI.NDIV) / uint64(cfg.DSI.ODF)
+		DsiHostLaneByteFrequencyHz = DsiHostPhyFrequencyHz / 8
+		if cfg.DSI.TxEscapeDiv > 0 {
+			DsiHostTxEscapeFrequencyHz = DsiHostLaneByteFrequencyHz / uint64(cfg.DSI.TxEscapeDiv)
+		} else {
+			DsiHostTxEscapeFrequencyHz = 0
+		}
+	} else {
+		DsiHostReferenceFrequencyHz = 0
+		DsiHostPhyFrequencyHz = 0
+		DsiHostLaneByteFrequencyHz = 0
+		DsiHostTxEscapeFrequencyHz = 0
 	}
 
 	// SysTick runs on this core's clock: CPU1 on the Cortex-M7, HCLK on the
 	// Cortex-M4.
 	cortexm.UpdateSysTickFrequency(uint32(CoreFrequencyHz()))
+}
+
+// SetDefaultFrequencies writes the chip-default frequency values into
+// the package globals. Called by the default postinit after ConfigureClocks
+// has applied the matching configuration.
+func SetDefaultFrequencies() {
+	PublishClockConfig(DefaultClockConfig())
 }
 
 // TimerMultiplier returns the multiplier between the APB peripheral clock

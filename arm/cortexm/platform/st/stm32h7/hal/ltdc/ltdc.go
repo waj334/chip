@@ -6,6 +6,7 @@ import (
 	"unsafe"
 
 	"pkg.si-go.dev/chip/arm/cortexm"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7"
 	regltdc "pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/reg/ltdc"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/reg/rcc"
 	corehal "pkg.si-go.dev/chip/core/hal"
@@ -476,15 +477,8 @@ func (l LTDC) SetLayerFramebufferAndLoadCLUT(
 		return corehal.ErrInvalidConfig
 	}
 
-	cortexm.DSB()
-	regltdc.Ltdc.Srcr.SetVbr()
-	cortexm.DSB()
-
-	deadline := time.Now().Add(timeout)
-	for regltdc.Ltdc.Srcr.GetVbr() {
-		if time.Now().After(deadline) {
-			return corehal.ErrTimeout
-		}
+	if err := waitForVBlankReload(timeout); err != nil {
+		return err
 	}
 
 	state := cortexm.DisableInterrupts()
@@ -504,17 +498,48 @@ func (l LTDC) WaitVerticalBlank(timeout time.Duration) error {
 	if !l.Enabled() {
 		return corehal.ErrInvalidState
 	}
+	return waitForVBlankReload(timeout)
+}
 
+//sigo:interrupt ltdcHandler LtdcHandler
+func ltdcHandler() {
+	if regltdc.Ltdc.Isr.GetRrif() {
+		regltdc.Ltdc.Icr.Store(regltdc.RegisterIcrFieldCrrifMask)
+		regltdc.Ltdc.Ier.SetRrie(false)
+		cortexm.SEV()
+	}
+}
+
+// waitForVBlankReload arms SRCR.VBR and sleeps in WFE until the hardware
+// Register Reload interrupt fires at the first line of vertical blanking.
+// Using the interrupt avoids hammering time.Now() / nanotime() in a tight
+// spin loop during the idle portion of each frame.
+func waitForVBlankReload(timeout time.Duration) error {
+	regltdc.Ltdc.Icr.Store(regltdc.RegisterIcrFieldCrrifMask)
+	regltdc.Ltdc.Ier.SetRrie(true)
+	stm32h7.IrqLtdc.Enable()
 	cortexm.DSB()
+
 	regltdc.Ltdc.Srcr.SetVbr()
 	cortexm.DSB()
 
+	if !regltdc.Ltdc.Srcr.GetVbr() {
+		regltdc.Ltdc.Ier.SetRrie(false)
+		return nil
+	}
+
 	deadline := time.Now().Add(timeout)
 	for regltdc.Ltdc.Srcr.GetVbr() {
+		cortexm.WFE()
+		if !regltdc.Ltdc.Srcr.GetVbr() {
+			break
+		}
 		if time.Now().After(deadline) {
+			regltdc.Ltdc.Ier.SetRrie(false)
 			return corehal.ErrTimeout
 		}
 	}
+	regltdc.Ltdc.Ier.SetRrie(false)
 	return nil
 }
 
@@ -817,26 +842,21 @@ func disableLayerAndWait(layer Layer) error {
 // reloadAndWait reloads the shadow registers and waits until the reload is
 // done: at the next vertical blank if the LTDC is running, otherwise at once.
 func reloadAndWait(timeout time.Duration) error {
-	vertical := regltdc.Ltdc.Gcr.GetLtdcen()
-	cortexm.DSB()
-	if vertical {
-		reloadVerticalBlank()
-	} else {
-		reloadImmediate()
+	if regltdc.Ltdc.Gcr.GetLtdcen() {
+		return waitForVBlankReload(timeout)
 	}
+	cortexm.DSB()
+	reloadImmediate()
 	cortexm.DSB()
 
 	deadline := time.Now().Add(timeout)
-	for {
-		srcr := regltdc.Ltdc.Srcr.Load()
-		if srcr&(regltdc.RegisterSrcrFieldVbrMask|regltdc.RegisterSrcrFieldImrMask) == 0 {
-			return nil
-		}
+	for regltdc.Ltdc.Srcr.Load()&regltdc.RegisterSrcrFieldImrMask != 0 {
 		if time.Now().After(deadline) {
 			return corehal.ErrTimeout
 		}
 		runtime.Gosched()
 	}
+	return nil
 }
 
 func reloadImmediate() {
@@ -878,20 +898,5 @@ func (l LTDC) SetLayerFramebufferAndWait(
 		return corehal.ErrInvalidConfig
 	}
 
-	cortexm.DSB()
-
-	// Schedule shadow-register reload at the next vertical blank.
-	regltdc.Ltdc.Srcr.SetVbr()
-	cortexm.DSB()
-
-	// VBR is cleared by hardware when the requested reload is applied.
-	deadline := time.Now().Add(reloadTimeout)
-	for regltdc.Ltdc.Srcr.GetVbr() {
-		if time.Now().After(deadline) {
-			return corehal.ErrTimeout
-		}
-		runtime.Gosched()
-	}
-
-	return nil
+	return waitForVBlankReload(reloadTimeout)
 }

@@ -9,8 +9,10 @@ import (
 
 	corehal "pkg.si-go.dev/chip/core/hal"
 
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/hal"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/reg/adc"
 	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/reg/pwr"
+	"pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/reg/rcc"
 
 	coreadc "pkg.si-go.dev/chip/core/hal/adc"
 )
@@ -59,6 +61,12 @@ func (a ADC) Configure(config Config) error {
 	// Validate configuration.
 	if config.Resolution > Resolution16Bit {
 		return corehal.ErrInvalidConfig
+	}
+
+	if a == ADC3 {
+		hal.EnableAHB4Clock(rcc.RegisterAhb4enrFieldAdc3enMask)
+	} else {
+		hal.EnableAHB1Clock(rcc.RegisterAhb1enrFieldAdc12enMask)
 	}
 
 	mutex[a].Lock()

@@ -56,45 +56,87 @@ func DisableAPB1LClock(mask uint32) {
 // ConfigureClocks programs the chip's clock tree to the default configuration.
 // It reads only constants and writes only to hardware registers. Safe to call
 // from preinit because no global state is touched.
-//
-// Boards that need different settings replace this entirely with their own
-// version (typically by providing their own preinit that does not call
-// hal.ConfigureClocks).
 func ConfigureClocks() {
+	ApplyClockConfig(DefaultClockConfig())
+}
+
+// ApplyClockConfig programs the STM32H7 power supply, voltage scaling,
+// oscillators, PLLs, bus prescalers, Flash wait states, and peripheral kernel
+// clock muxes from cfg.
+//
+// It touches no package globals and is safe to call from _preinit (before
+// .data/.bss initialization). Call PublishClockConfig(cfg) during _postinit
+// so peripheral drivers see the matching frequencies.
+func ApplyClockConfig(cfg ClockConfig) {
 	state := cortexm.DisableInterrupts()
 
-	// Revision Y has no VOS0 overdrive and runs PLL1 at 800 MHz (400 MHz
-	// CPU) in VOS1; revision V runs 960 MHz (480 MHz CPU) in VOS0.
+	// Revision Y has no VOS0 overdrive and caps CPU1 at 400 MHz in VOS1;
+	// revision V supports 480 MHz in VOS0.
 	revY := isRevisionY()
+	pllSrcHz := pllSourceHz(cfg)
+	pll1N := effectivePLL1N(cfg, revY)
 
-	// VOS0 (480 MHz) is reachable only from VOS1.
-	if pwr.Pwr.D3cr.GetVos() != pwr.RegisterD3crFieldVosEnumScale1 {
-		pwr.Pwr.D3cr.SetVos(pwr.RegisterD3crFieldVosEnumScale1)
+	d1cpre := dividerOrOne(cfg.D1CPRE)
+	hpre := dividerOrOne(cfg.HPRE)
+	d1ppre := dividerOrOne(cfg.D1PPRE)
+	d2ppre1 := dividerOrOne(cfg.D2PPRE1)
+	d2ppre2 := dividerOrOne(cfg.D2PPRE2)
+	d3ppre := dividerOrOne(cfg.D3PPRE)
+
+	pll1PHz, _, _ := pllOutputs(pllSrcHz, cfg.PLL1, pll1N)
+	sysClkHz := pll1PHz
+	if sysClkHz == 0 {
+		sysClkHz = HsiFrequencyHz
 	}
-	// LDO supply. On the STM32H7x7 this clears SDEN; on the STM32H7x3 the
-	// same bit is SCUEN, and clearing it locks the LDO configuration.
+	cpu1Hz := sysClkHz / uint64(d1cpre)
+	hclkHz := cpu1Hz / uint64(hpre)
+
+	// 1. Supply & voltage scaling: LDO -> VOS1 -> VOS0 (when rev V > 400 MHz).
+	// Clearing SDEN selects LDO on STM32H7x7 and locks LDO (SCUEN) on STM32H7x3/750.
 	pwr.Pwr.Cr3.SetSden(false)
+	for !pwr.Pwr.Csr1.GetActvosrdy() {
+	}
 
 	rcc.Rcc.Apb4enr.SetSyscfgen(true)
-	if !revY {
-		syscfg.Syscfg.Pwrcr.SetOden(true)
+	_ = rcc.Rcc.Apb4enr.GetSyscfgen()
+	cortexm.DSB()
+
+	if pwr.Pwr.D3cr.GetVos() != pwr.RegisterD3crFieldVosEnumScale1 {
+		pwr.Pwr.D3cr.SetVos(pwr.RegisterD3crFieldVosEnumScale1)
 	}
 	for !pwr.Pwr.D3cr.GetVosrdy() {
 	}
 
-	if DefaultEnableRc48 {
+	if !revY && cpu1Hz > 400_000_000 {
+		syscfg.Syscfg.Pwrcr.SetOden(true)
+		for !pwr.Pwr.D3cr.GetVosrdy() {
+		}
+	}
+
+	// 2. Return SYSCLK to HSI and turn PLL1..3 off. This is a no-op out of
+	// reset and required when a bootloader (such as Arduino's) hands over
+	// running from PLL1.
+	resetClockTree()
+
+	// 3. Oscillators.
+	if cfg.EnableRC48 {
 		rcc.Rcc.Cr.SetRc48on(true)
 		for !rcc.Rcc.Cr.GetRc48rdy() {
 		}
 	}
-	if DefaultEnableHse {
+	if cfg.EnableHSE {
+		if rcc.Rcc.Cr.GetHseon() {
+			rcc.Rcc.Cr.SetHseon(false)
+			for rcc.Rcc.Cr.GetHserdy() {
+			}
+		}
+		rcc.Rcc.Cr.SetHsebyp(cfg.HSEBypass)
 		rcc.Rcc.Cr.SetHseon(true)
 		for !rcc.Rcc.Cr.GetHserdy() {
 		}
 	}
-	if DefaultEnableLse {
-		// RCC_BDCR is write-protected until PWR_CR1.DBP is set; without it
-		// the LSEON write is ignored. Then wait for the crystal, not LSEON.
+	if cfg.EnableLSE {
+		// RCC_BDCR is write-protected until PWR_CR1.DBP is set.
 		pwr.Pwr.Cr1.SetDbp(true)
 		for !pwr.Pwr.Cr1.GetDbp() {
 		}
@@ -103,9 +145,11 @@ func ConfigureClocks() {
 		}
 	}
 
-	// RTC source mux.
-	rcc.Rcc.Cfgr.SetRtcpre(uint8(DefaultDivRtcHse))
-	switch DefaultRtcClockSource {
+	// 4. RTC prescaler & source mux.
+	if cfg.DivRtcHSE != 0 {
+		rcc.Rcc.Cfgr.SetRtcpre(uint8(cfg.DivRtcHSE))
+	}
+	switch cfg.RTCSource {
 	case ClockSourceLse:
 		rcc.Rcc.Bdcr.SetRtcsrc(1)
 	case ClockSourceLsi:
@@ -114,8 +158,8 @@ func ConfigureClocks() {
 		rcc.Rcc.Bdcr.SetRtcsrc(3)
 	}
 
-	// PLL source mux.
-	switch DefaultPllSource {
+	// 5. PLL source mux and dividers.
+	switch cfg.PLLSource {
 	case ClockSourceHse:
 		rcc.Rcc.Pllckselr.SetPllsrc(rcc.RegisterPllckselrFieldPllsrcEnumHse)
 	case ClockSourceHsi:
@@ -124,79 +168,22 @@ func ConfigureClocks() {
 		rcc.Rcc.Pllckselr.SetPllsrc(rcc.RegisterPllckselrFieldPllsrcEnumCsi)
 	}
 
-	// PLL input dividers.
-	rcc.Rcc.Pllckselr.SetDivm1(DefaultDivm1)
-	rcc.Rcc.Pllckselr.SetDivm2(DefaultDivm2)
-	rcc.Rcc.Pllckselr.SetDivm3(DefaultDivm3)
+	configurePLL1(pllSrcHz, cfg.PLL1, pll1N)
+	configurePLL2(pllSrcHz, cfg.PLL2)
+	configurePLL3(pllSrcHz, cfg.PLL3)
 
-	// PLL input range. Hardcoded for the default config (HSI/Divm1=16MHz,
-	// HSI/Divm2=2MHz, HSI/Divm3=4MHz). Boards changing Divm values must
-	// adjust these.
-	rcc.Rcc.Pllcfgr.SetPll1rge(rcc.RegisterPllcfgrFieldPll1rgeEnum8to16mhz)
-	rcc.Rcc.Pllcfgr.SetPll2rge(rcc.RegisterPllcfgrFieldPll2rgeEnum1to2mhz)
-	rcc.Rcc.Pllcfgr.SetPll3rge(rcc.RegisterPllcfgrFieldPll3rgeEnum2to4mhz)
+	// 6. Bus prescalers — apply before switching SYSCLK so HCLK and the APBs
+	// never briefly overshoot when SYSCLK jumps from HSI to PLL1.
+	setD1cpre(d1cpre)
+	setHpre(hpre)
+	setD1ppre(d1ppre)
+	setD2ppre1(d2ppre1)
+	setD2ppre2(d2ppre2)
+	setD3ppre(d3ppre)
 
-	// PLL multipliers and output dividers. Register fields are 0-based
-	// (value = N-1).
-	if revY {
-		rcc.Rcc.Pll1divr.SetDivn1(revYDivn1 - 1)
-	} else {
-		rcc.Rcc.Pll1divr.SetDivn1(DefaultDivn1 - 1)
-	}
-	rcc.Rcc.Pll1divr.SetDivp1(DefaultDivp1 - 1)
-	rcc.Rcc.Pll1divr.SetDivq1(DefaultDivq1 - 1)
-	rcc.Rcc.Pll1divr.SetDivr1(DefaultDivr1 - 1)
-
-	rcc.Rcc.Pll2divr.SetDivn2(DefaultDivn2 - 1)
-	rcc.Rcc.Pll2divr.SetDivp2(DefaultDivp2 - 1)
-	rcc.Rcc.Pll2divr.SetDivq2(DefaultDivq2 - 1)
-	rcc.Rcc.Pll2divr.SetDivr2(DefaultDivr2 - 1)
-
-	rcc.Rcc.Pll3divr.SetDivn3(DefaultDivn3 - 1)
-	rcc.Rcc.Pll3divr.SetDivp3(DefaultDivp3 - 1)
-	rcc.Rcc.Pll3divr.SetDivq3(DefaultDivq3 - 1)
-	rcc.Rcc.Pll3divr.SetDivr3(DefaultDivr3 - 1)
-
-	// Enable PLL outputs.
-	rcc.Rcc.Pllcfgr.SetDivp1en(true)
-	rcc.Rcc.Pllcfgr.SetDivq1en(true)
-	rcc.Rcc.Pllcfgr.SetDivr1en(true)
-	rcc.Rcc.Pllcfgr.SetDivp2en(true)
-	rcc.Rcc.Pllcfgr.SetDivq2en(true)
-	rcc.Rcc.Pllcfgr.SetDivr2en(true)
-	rcc.Rcc.Pllcfgr.SetDivp3en(true)
-	rcc.Rcc.Pllcfgr.SetDivq3en(true)
-	rcc.Rcc.Pllcfgr.SetDivr3en(true)
-
-	// Start the PLLs.
-	rcc.Rcc.Cr.SetPll1on(true)
-	rcc.Rcc.Cr.SetPll2on(true)
-	rcc.Rcc.Cr.SetPll3on(true)
-
-	// Bus prescalers — apply before switching SYSCLK so HCLK and the APBs
-	// don't briefly overshoot when SYSCLK jumps from HSI to PLL1.
-	setD1cpre(DefaultD1cpre)
-	setHpre(DefaultHpre)
-	setD1ppre(DefaultD1ppre)
-	setD2ppre1(DefaultD2ppre1)
-	setD2ppre2(DefaultD2ppre2)
-	setD3ppre(DefaultD3ppre)
-
-	// Wait for PLL1 lock.
-	for !rcc.Rcc.Cr.GetPll1rdy() {
-	}
-
-	// Switch SYSCLK to PLL1.
-	rcc.Rcc.Cfgr.SetSw(rcc.RegisterCfgrFieldSwEnumPll1)
-	for rcc.Rcc.Cfgr.GetSws() != rcc.RegisterCfgrFieldSwsEnumPll1 {
-	}
-
-	// Flash wait states: VOS0 with 240 MHz AXI needs 4 and WRHIGHFREQ 3;
-	// VOS1 with 200 MHz AXI (revision Y) needs 2 and WRHIGHFREQ 2.
-	latency, wrhighfreq := uint8(4), uint8(3)
-	if revY {
-		latency, wrhighfreq = 2, 2
-	}
+	// 7. Flash wait states (RM0399 / RM0433 Table 17) — apply before raising
+	// SYSCLK to PLL1.
+	latency, wrhighfreq := flashTimingForHCLK(hclkHz)
 	flash.Flash.Bank[0].Acr.SetLatency(latency)
 	for flash.Flash.Bank[0].Acr.GetLatency() != latency {
 	}
@@ -204,31 +191,38 @@ func ConfigureClocks() {
 	for flash.Flash.Bank[0].Acr.GetWrhighfreq() != wrhighfreq {
 	}
 
-	// GPIO clocks. All banks; boards can disable individual ones later.
-	rcc.Rcc.Ahb4enr.SetGpioaen(true)
-	rcc.Rcc.Ahb4enr.SetGpioben(true)
-	rcc.Rcc.Ahb4enr.SetGpiocen(true)
-	rcc.Rcc.Ahb4enr.SetGpioden(true)
-	rcc.Rcc.Ahb4enr.SetGpioeen(true)
-	rcc.Rcc.Ahb4enr.SetGpiofen(true)
-	rcc.Rcc.Ahb4enr.SetGpiogen(true)
-	rcc.Rcc.Ahb4enr.SetGpiohen(true)
-	rcc.Rcc.Ahb4enr.SetGpioien(true)
-	rcc.Rcc.Ahb4enr.SetGpiojen(true)
-	rcc.Rcc.Ahb4enr.SetGpioken(true)
+	// 8. Start enabled PLLs and wait for lock.
+	if cfg.PLL1.Enable && cfg.PLL1.M > 0 && pll1N > 0 {
+		rcc.Rcc.Cr.SetPll1on(true)
+	}
+	if cfg.PLL2.Enable && cfg.PLL2.M > 0 && cfg.PLL2.N > 0 {
+		rcc.Rcc.Cr.SetPll2on(true)
+	}
+	if cfg.PLL3.Enable && cfg.PLL3.M > 0 && cfg.PLL3.N > 0 {
+		rcc.Rcc.Cr.SetPll3on(true)
+	}
+	if cfg.PLL1.Enable && cfg.PLL1.M > 0 && pll1N > 0 {
+		for !rcc.Rcc.Cr.GetPll1rdy() {
+		}
+	}
+	if cfg.PLL2.Enable && cfg.PLL2.M > 0 && cfg.PLL2.N > 0 {
+		for !rcc.Rcc.Cr.GetPll2rdy() {
+		}
+	}
+	if cfg.PLL3.Enable && cfg.PLL3.M > 0 && cfg.PLL3.N > 0 {
+		for !rcc.Rcc.Cr.GetPll3rdy() {
+		}
+	}
 
-	// DAC, ADC, RNG infrastructure clocks.
-	rcc.Rcc.Apb1lenr.SetDac12en(true)
-	rcc.Rcc.D3ccipr.SetAdcsrc(0b00) // PLL2.
-	rcc.Rcc.Ahb1enr.SetAdc12en(true)
-	rcc.Rcc.Ahb4enr.SetAdc3en(true)
-	rcc.Rcc.Ahb2enr.SetRngen(true)
+	// 9. Switch SYSCLK to PLL1.
+	if cfg.PLL1.Enable && cfg.PLL1.M > 0 && pll1N > 0 && cfg.PLL1.P > 0 {
+		rcc.Rcc.Cfgr.SetSw(rcc.RegisterCfgrFieldSwEnumPll1)
+		for rcc.Rcc.Cfgr.GetSws() != rcc.RegisterCfgrFieldSwsEnumPll1 {
+		}
+	}
 
-	// Peripheral source muxes — hardcoded for the default config since
-	// every selection is a known constant.
-
-	// I2C1-3.
-	switch DefaultI2c13Source {
+	// 10. Peripheral kernel clock muxes.
+	switch cfg.I2C13Source {
 	case ClockSourcePclk1:
 		rcc.Rcc.D2ccip2r.SetI2c123src(0)
 	case ClockSourcePll3r:
@@ -239,8 +233,7 @@ func ConfigureClocks() {
 		rcc.Rcc.D2ccip2r.SetI2c123src(3)
 	}
 
-	// I2C4.
-	switch DefaultI2c4Source {
+	switch cfg.I2C4Source {
 	case ClockSourcePclk4:
 		rcc.Rcc.D3ccipr.SetI2c4src(0)
 	case ClockSourcePll3r:
@@ -251,8 +244,7 @@ func ConfigureClocks() {
 		rcc.Rcc.D3ccipr.SetI2c4src(3)
 	}
 
-	// USART1/6.
-	switch DefaultUsart16Source {
+	switch cfg.USART16Source {
 	case ClockSourcePclk2:
 		rcc.Rcc.D2ccip2r.SetUsart16src(0)
 	case ClockSourcePll2q:
@@ -267,8 +259,7 @@ func ConfigureClocks() {
 		rcc.Rcc.D2ccip2r.SetUsart16src(5)
 	}
 
-	// USART2/3/4/5/7/8.
-	switch DefaultUsart234578Source {
+	switch cfg.USART234578Source {
 	case ClockSourcePclk1:
 		rcc.Rcc.D2ccip2r.SetUsart234578src(0)
 	case ClockSourcePll2q:
@@ -283,8 +274,7 @@ func ConfigureClocks() {
 		rcc.Rcc.D2ccip2r.SetUsart234578src(5)
 	}
 
-	// SPI1/2/3.
-	switch DefaultSpi123ClockSource {
+	switch cfg.SPI123Source {
 	case ClockSourcePll1q:
 		rcc.Rcc.D2ccip1r.SetSpi123src(0)
 	case ClockSourcePll2p:
@@ -297,8 +287,7 @@ func ConfigureClocks() {
 		rcc.Rcc.D2ccip1r.SetSpi123src(4)
 	}
 
-	// SPI4/5.
-	switch DefaultSpi45ClockSource {
+	switch cfg.SPI45Source {
 	case ClockSourcePclk2:
 		rcc.Rcc.D2ccip1r.SetSpi45src(0)
 	case ClockSourcePll2q:
@@ -313,8 +302,7 @@ func ConfigureClocks() {
 		rcc.Rcc.D2ccip1r.SetSpi45src(5)
 	}
 
-	// SPI6.
-	switch DefaultSpi6ClockSource {
+	switch cfg.SPI6Source {
 	case ClockSourcePclk4:
 		rcc.Rcc.D3ccipr.SetSpi6src(0)
 	case ClockSourcePll2q:
@@ -329,16 +317,14 @@ func ConfigureClocks() {
 		rcc.Rcc.D3ccipr.SetSpi6src(5)
 	}
 
-	// SDMMC.
-	switch DefaultSdmmcClockSource {
+	switch cfg.SDMMCSource {
 	case ClockSourcePll1q:
 		rcc.Rcc.D1ccipr.SetSdmmcsrc(false)
 	case ClockSourcePll2r:
 		rcc.Rcc.D1ccipr.SetSdmmcsrc(true)
 	}
 
-	// RNG.
-	switch DefaultRngClockSource {
+	switch cfg.RNGSource {
 	case ClockSourceRc48:
 		rcc.Rcc.D2ccip2r.SetRngsrc(0)
 	case ClockSourcePll1q:
@@ -348,9 +334,13 @@ func ConfigureClocks() {
 	case ClockSourceLsi:
 		rcc.Rcc.D2ccip2r.SetRngsrc(3)
 	}
+	if cfg.RNGSource != ClockSourceNone {
+		// hal/rand.go initializes RNG during package init.
+		rcc.Rcc.Ahb2enr.SetRngen(true)
+		_ = rcc.Rcc.Ahb2enr.GetRngen()
+	}
 
-	// FMC.
-	switch DefaultFmcClockSource {
+	switch cfg.FMCSource {
 	case ClockSourceHclk3:
 		rcc.Rcc.D1ccipr.SetFmcsrc(0)
 	case ClockSourcePll1q:
@@ -361,7 +351,199 @@ func ConfigureClocks() {
 		rcc.Rcc.D1ccipr.SetFmcsrc(3)
 	}
 
+	switch cfg.QSPISource {
+	case ClockSourceHclk3:
+		rcc.Rcc.D1ccipr.SetQspisrc(0)
+	case ClockSourcePll1q:
+		rcc.Rcc.D1ccipr.SetQspisrc(1)
+	case ClockSourcePll2r:
+		rcc.Rcc.D1ccipr.SetQspisrc(2)
+	case ClockSourcePerCk:
+		rcc.Rcc.D1ccipr.SetQspisrc(3)
+	}
+
+	switch cfg.PerCKSource {
+	case ClockSourceHsi:
+		rcc.Rcc.D1ccipr.SetCkpersrc(0)
+	case ClockSourceCsi:
+		rcc.Rcc.D1ccipr.SetCkpersrc(1)
+	case ClockSourceHse:
+		rcc.Rcc.D1ccipr.SetCkpersrc(2)
+	}
+
+	switch cfg.ADCSource {
+	case ClockSourcePll2p:
+		rcc.Rcc.D3ccipr.SetAdcsrc(0)
+	case ClockSourcePll3r:
+		rcc.Rcc.D3ccipr.SetAdcsrc(1)
+	case ClockSourcePerCk:
+		rcc.Rcc.D3ccipr.SetAdcsrc(2)
+	}
+
+	cortexm.DSB()
 	cortexm.EnableInterrupts(state)
+}
+
+func resetClockTree() {
+	rcc.Rcc.Cr.SetHsion(true)
+	for !rcc.Rcc.Cr.GetHsirdy() {
+	}
+	rcc.Rcc.Cfgr.SetSw(rcc.RegisterCfgrFieldSwEnumHsi)
+	for rcc.Rcc.Cfgr.GetSws() != rcc.RegisterCfgrFieldSwsEnumHsi {
+	}
+	rcc.Rcc.Cr.SetPll1on(false)
+	rcc.Rcc.Cr.SetPll2on(false)
+	rcc.Rcc.Cr.SetPll3on(false)
+	for rcc.Rcc.Cr.GetPll1rdy() || rcc.Rcc.Cr.GetPll2rdy() || rcc.Rcc.Cr.GetPll3rdy() {
+	}
+}
+
+func pllRangeAndVCO(srcHz uint64, m uint8, n uint16) (rge uint8, medVCO bool) {
+	inHz := srcHz / uint64(m)
+	vcoHz := inHz * uint64(n)
+	if inHz <= 2_000_000 && vcoHz < 192_000_000 {
+		return 0, true
+	}
+	switch {
+	case inHz < 2_000_000:
+		return 0, false
+	case inHz < 4_000_000:
+		return 1, false
+	case inHz < 8_000_000:
+		return 2, false
+	default:
+		return 3, false
+	}
+}
+
+func configurePLL1(srcHz uint64, p PLLConfig, n uint16) {
+	if !p.Enable || p.M == 0 || n == 0 {
+		rcc.Rcc.Pllckselr.SetDivm1(0)
+		rcc.Rcc.Pllcfgr.SetDivp1en(false)
+		rcc.Rcc.Pllcfgr.SetDivq1en(false)
+		rcc.Rcc.Pllcfgr.SetDivr1en(false)
+		return
+	}
+	rcc.Rcc.Pllckselr.SetDivm1(p.M)
+	rcc.Rcc.Pllcfgr.SetPll1fracen(false)
+	rcc.Rcc.Pll1fracr.SetFracn1(0)
+
+	rge, medVCO := pllRangeAndVCO(srcHz, p.M, n)
+	rcc.Rcc.Pllcfgr.SetPll1vcosel(medVCO)
+	rcc.Rcc.Pllcfgr.SetPll1rge(rcc.RegisterPllcfgrFieldPll1rgeEnumType(rge))
+
+	rcc.Rcc.Pll1divr.SetDivn1(n - 1)
+	if p.P > 0 {
+		rcc.Rcc.Pll1divr.SetDivp1(p.P - 1)
+		rcc.Rcc.Pllcfgr.SetDivp1en(true)
+	} else {
+		rcc.Rcc.Pllcfgr.SetDivp1en(false)
+	}
+	if p.Q > 0 {
+		rcc.Rcc.Pll1divr.SetDivq1(p.Q - 1)
+		rcc.Rcc.Pllcfgr.SetDivq1en(true)
+	} else {
+		rcc.Rcc.Pllcfgr.SetDivq1en(false)
+	}
+	if p.R > 0 {
+		rcc.Rcc.Pll1divr.SetDivr1(p.R - 1)
+		rcc.Rcc.Pllcfgr.SetDivr1en(true)
+	} else {
+		rcc.Rcc.Pllcfgr.SetDivr1en(false)
+	}
+}
+
+func configurePLL2(srcHz uint64, p PLLConfig) {
+	if !p.Enable || p.M == 0 || p.N == 0 {
+		rcc.Rcc.Pllckselr.SetDivm2(0)
+		rcc.Rcc.Pllcfgr.SetDivp2en(false)
+		rcc.Rcc.Pllcfgr.SetDivq2en(false)
+		rcc.Rcc.Pllcfgr.SetDivr2en(false)
+		return
+	}
+	rcc.Rcc.Pllckselr.SetDivm2(p.M)
+	rcc.Rcc.Pllcfgr.SetPll2fracen(false)
+	rcc.Rcc.Pll2fracr.SetFracn2(0)
+
+	rge, medVCO := pllRangeAndVCO(srcHz, p.M, p.N)
+	rcc.Rcc.Pllcfgr.SetPll2vcosel(medVCO)
+	rcc.Rcc.Pllcfgr.SetPll2rge(rcc.RegisterPllcfgrFieldPll2rgeEnumType(rge))
+
+	rcc.Rcc.Pll2divr.SetDivn2(p.N - 1)
+	if p.P > 0 {
+		rcc.Rcc.Pll2divr.SetDivp2(p.P - 1)
+		rcc.Rcc.Pllcfgr.SetDivp2en(true)
+	} else {
+		rcc.Rcc.Pllcfgr.SetDivp2en(false)
+	}
+	if p.Q > 0 {
+		rcc.Rcc.Pll2divr.SetDivq2(p.Q - 1)
+		rcc.Rcc.Pllcfgr.SetDivq2en(true)
+	} else {
+		rcc.Rcc.Pllcfgr.SetDivq2en(false)
+	}
+	if p.R > 0 {
+		rcc.Rcc.Pll2divr.SetDivr2(p.R - 1)
+		rcc.Rcc.Pllcfgr.SetDivr2en(true)
+	} else {
+		rcc.Rcc.Pllcfgr.SetDivr2en(false)
+	}
+}
+
+func configurePLL3(srcHz uint64, p PLLConfig) {
+	if !p.Enable || p.M == 0 || p.N == 0 {
+		rcc.Rcc.Pllckselr.SetDivm3(0)
+		rcc.Rcc.Pllcfgr.SetDivp3en(false)
+		rcc.Rcc.Pllcfgr.SetDivq3en(false)
+		rcc.Rcc.Pllcfgr.SetDivr3en(false)
+		return
+	}
+	rcc.Rcc.Pllckselr.SetDivm3(p.M)
+	rcc.Rcc.Pllcfgr.SetPll3fracen(false)
+	rcc.Rcc.Pll3fracr.SetFracn3(0)
+
+	rge, medVCO := pllRangeAndVCO(srcHz, p.M, p.N)
+	rcc.Rcc.Pllcfgr.SetPll3vcosel(medVCO)
+	rcc.Rcc.Pllcfgr.SetPll3rge(rcc.RegisterPllcfgrFieldPll3rgeEnumType(rge))
+
+	rcc.Rcc.Pll3divr.SetDivn3(p.N - 1)
+	if p.P > 0 {
+		rcc.Rcc.Pll3divr.SetDivp3(p.P - 1)
+		rcc.Rcc.Pllcfgr.SetDivp3en(true)
+	} else {
+		rcc.Rcc.Pllcfgr.SetDivp3en(false)
+	}
+	if p.Q > 0 {
+		rcc.Rcc.Pll3divr.SetDivq3(p.Q - 1)
+		rcc.Rcc.Pllcfgr.SetDivq3en(true)
+	} else {
+		rcc.Rcc.Pllcfgr.SetDivq3en(false)
+	}
+	if p.R > 0 {
+		rcc.Rcc.Pll3divr.SetDivr3(p.R - 1)
+		rcc.Rcc.Pllcfgr.SetDivr3en(true)
+	} else {
+		rcc.Rcc.Pllcfgr.SetDivr3en(false)
+	}
+}
+
+// flashTimingForHCLK returns RM0399 / RM0433 Table 17 (VOS0/VOS1) Flash ACR
+// LATENCY and WRHIGHFREQ for the given AXI HCLK frequency.
+func flashTimingForHCLK(hclkHz uint64) (latency, wrhighfreq uint8) {
+	switch {
+	case hclkHz <= 70_000_000:
+		return 0, 0
+	case hclkHz <= 140_000_000:
+		return 1, 1
+	case hclkHz <= 185_000_000:
+		return 2, 1
+	case hclkHz <= 210_000_000:
+		return 2, 2
+	case hclkHz <= 225_000_000:
+		return 3, 2
+	default:
+		return 4, 3
+	}
 }
 
 // Helper functions for divider→register-field translation. Each takes a

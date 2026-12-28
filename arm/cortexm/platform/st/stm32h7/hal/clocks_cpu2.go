@@ -7,8 +7,11 @@ import "pkg.si-go.dev/chip/arm/cortexm/platform/st/stm32h7/reg/rcc"
 // ConfigureClocks does nothing on the Cortex-M4. The Cortex-M7 image owns the
 // clock tree and programs it before releasing the Cortex-M4 (BootCM4), so a
 // Cortex-M4 image only publishes the frequencies, with SetDefaultFrequencies
-// or its own equivalent.
+// or PublishClockConfig.
 func ConfigureClocks() {}
+
+// ApplyClockConfig does nothing on the Cortex-M4; Cortex-M7 owns the clock tree.
+func ApplyClockConfig(ClockConfig) {}
 
 // CoreFrequencyHz returns the clock of the core running this image. The
 // Cortex-M4 runs on rcc_c2_ck, which is HCLK (the HPRE output), not CPU1's
