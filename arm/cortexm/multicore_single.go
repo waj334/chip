@@ -15,6 +15,12 @@ func CoreID() uint32 {
 
 func startSecondaryCores() {}
 
+//sigo:export archWaitForEvent runtime.archWaitForEvent
+func archWaitForEvent() {
+	DSB()
+	WFE()
+}
+
 func libcLockAcquire() {
 	state := DisableInterrupts()
 	if mallocLockNest == 0 {

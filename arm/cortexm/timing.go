@@ -19,6 +19,9 @@ var UseExternalTick bool
 //sigo:extern runtime.checksleep
 func checksleep(uint64)
 
+//sigo:extern runtime.gctick
+func gctick()
+
 type SysTickSource struct{}
 
 func (s SysTickSource) Now() uint64 {
@@ -100,6 +103,7 @@ func AdvanceTick() {
 		now := uint64(ticks) * 1_000_000
 
 		checksleep(now)
+		gctick()
 	}
 
 	// Trigger PendSV to run the scheduler.

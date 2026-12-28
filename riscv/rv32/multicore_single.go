@@ -19,6 +19,7 @@ func coreSlotIndex() uint32 {
 
 func startSecondaryCores() {}
 
+//sigo:export waitForEvent runtime.archWaitForEvent
 func waitForEvent() {
 	WFI()
 }

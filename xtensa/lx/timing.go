@@ -7,6 +7,9 @@ var _tickCount uint32
 //sigo:extern runtime.checksleep
 func checksleep(uint64)
 
+//sigo:extern runtime.gctick
+func gctick()
+
 // Tick advances the scheduler clock by one millisecond. The platform's timer
 // interrupt calls it.
 //
@@ -17,6 +20,7 @@ func checksleep(uint64)
 func Tick() {
 	atomic.AddUint32(&_tickCount, 1)
 	checksleep(nanotime())
+	gctick()
 	gosched()
 }
 
