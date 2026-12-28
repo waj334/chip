@@ -72,28 +72,32 @@ PendSvHandler:
     // context is restored.
     cpsid i
 
-    // Resolve this CPU core's cpuSlot and load its active currentGoroutine.
+    // Resolve this CPU core's cpuSlot ONCE and save {cpuSlot, EXC_RETURN} on
+    // MSP (8-byte aligned) for reuse after schedule() and on restore.
 #ifdef SIGO_SMP
     push {r0, lr}
     .cfi_def_cfa_offset 8
     .cfi_offset lr, -4
     bl runtime.currentCPUSlot
-    mov r3, r0
+    mov r2, r0
 #ifdef __thumb2__
     pop {r0, lr}
     .cfi_def_cfa_offset 0
     .cfi_restore lr
 #else
-    pop {r0, r2}
+    pop {r0, r3}
     .cfi_def_cfa_offset 0
-    .cfi_register lr, r2
-    mov lr, r2
+    .cfi_register lr, r3
+    mov lr, r3
     .cfi_restore lr
 #endif
 #else
-    ldr r3, =runtime.cpus
+    ldr r2, =runtime.cpus
 #endif
-    ldr r3, [r3, #CPU_CURRENT_GOROUTINE_OFFSET]
+    push {r2, lr}
+    .cfi_def_cfa_offset 8
+    .cfi_offset lr, -4
+    ldr r3, [r2, #CPU_CURRENT_GOROUTINE_OFFSET]
     cmp r3, #0
     beq .Lrun_scheduler
 
@@ -244,26 +248,9 @@ PendSvHandler:
     //--------------------------------------------------------------------------
     // The outgoing context is now durable.  The scheduler may safely change
     // currentGoroutine/lastGoroutine and unlink an exiting goroutine.
+    // MSP already holds {cpuSlot, entry_EXC_RETURN} (8-byte aligned).
     //--------------------------------------------------------------------------
-
-    // Preserve the hardware-supplied EXC_RETURN across the Go scheduler call.
-    // Push two words so MSP remains 8-byte aligned at the call boundary.
-    push {r1, lr}
-    .cfi_def_cfa_offset 8
-    .cfi_offset lr, -4
     bl runtime.schedule
-#ifdef __thumb2__
-    pop {r1, lr}
-    .cfi_def_cfa_offset 0
-    .cfi_restore lr
-#else
-    // Thumb-1 POP cannot target LR directly.
-    pop {r1, r2}
-    .cfi_def_cfa_offset 0
-    .cfi_register lr, r2
-    mov lr, r2
-    .cfi_restore lr
-#endif
 
     // schedule() returns false when the interrupted goroutine should continue.
     // Its callee-saved integer and FP registers are still live in the CPU, and
@@ -271,27 +258,8 @@ PendSvHandler:
     cmp r0, #0
     beq .Lrestore_and_return
 
-    // Resolve this core's cpuSlot and check incoming vs outgoing goroutine.
-#ifdef SIGO_SMP
-    push {r0, lr}
-    .cfi_def_cfa_offset 8
-    .cfi_offset lr, -4
-    bl runtime.currentCPUSlot
-    mov r1, r0
-#ifdef __thumb2__
-    pop {r0, lr}
-    .cfi_def_cfa_offset 0
-    .cfi_restore lr
-#else
-    pop {r0, r2}
-    .cfi_def_cfa_offset 0
-    .cfi_register lr, r2
-    mov lr, r2
-    .cfi_restore lr
-#endif
-#else
-    ldr r1, =runtime.cpus
-#endif
+    // Reload cached cpuSlot from MSP and check incoming vs outgoing goroutine.
+    ldr r1, [sp, #0]
     ldr r2, [r1, #CPU_CURRENT_GOROUTINE_OFFSET]
     ldr r3, [r1, #CPU_LAST_GOROUTINE_OFFSET]
     cmp r3, r2
@@ -426,21 +394,11 @@ PendSvHandler:
     adds r0, r0, #SOFTWARE_CONTEXT_SIZE
 #endif
 
-    // Record the exact state used for exception return in this core's cpuSlot.
-#ifdef SIGO_SMP
-    push {r0, r4}
-    .cfi_def_cfa_offset 8
-    .cfi_offset r4, -4
-    mov r4, lr
-    bl runtime.currentCPUSlot
-    mov lr, r4
-    mov r2, r0
-    pop {r0, r4}
+    // Record the exact state used for exception return in this core's cached
+    // cpuSlot and pop {cpuSlot, old_EXC_RETURN} from MSP.
+    ldr r2, [sp, #0]
+    add sp, sp, #8
     .cfi_def_cfa_offset 0
-    .cfi_restore r4
-#else
-    ldr r2, =runtime.cpus
-#endif
     mov r3, lr
     str r3, [r2, #CPU_LAST_EXC_RETURN_OFFSET]
     str r0, [r2, #CPU_LAST_RESTORE_PSP_OFFSET]
@@ -453,6 +411,17 @@ PendSvHandler:
     bx lr
 
 .Lrestore_and_return:
+#ifdef __thumb2__
+    pop {r1, lr}
+    .cfi_def_cfa_offset 0
+    .cfi_restore lr
+#else
+    pop {r1, r2}
+    .cfi_def_cfa_offset 0
+    .cfi_register lr, r2
+    mov lr, r2
+    .cfi_restore lr
+#endif
     cpsie i
     bx lr
 
