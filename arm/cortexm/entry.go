@@ -10,8 +10,8 @@ func main()
 //sigo:extern runtime.initgc
 func initgc()
 
-//sigo:extern runtime.gcmain
-func gcmain()
+//sigo:extern runtime.startGC
+func startGC()
 
 //sigo:extern __libc_init_array
 func __libc_init_array()
@@ -102,8 +102,8 @@ func _entry() {
 	__libc_init_array()
 
 	go func() {
-		// Start the garbage collector.
-		go gcmain()
+		// Start the garbage collector (no-op when built with -gc=none).
+		startGC()
 
 		// Run the main program.
 		main()
