@@ -77,6 +77,9 @@ SECTIONS
     .data :
     {
         __data_start = .;
+        *(.noptrdata .noptrdata.*)
+        . = ALIGN(8);
+        __gc_scan_start = .;
 
         *(.data .data.*)
         *(.sdata .sdata.*)
@@ -101,6 +104,9 @@ SECTIONS
         *(.gnu.linkonce.b.*)
         *(COMMON)
 
+        . = ALIGN(8);
+        __gc_scan_end = .;
+        *(.noptrbss .noptrbss.*)
         . = ALIGN(8);
         __bss_end = .;
     } > RAM
@@ -163,9 +169,7 @@ SECTIONS
     ASSERT(__stack_top <= ORIGIN(STACK) + LENGTH(STACK), "stack exceeds stack region")
     ASSERT(__heap_end <= __stack_bottom || ORIGIN(STACK) != ORIGIN(HEAP), "heap overlaps stack")
 
-    /* GC scans the contiguous globals range covering .data and .bss. */
-    __gc_scan_start = __data_start;
-    __gc_scan_end   = __bss_end;
+    /* GC scans [__gc_scan_start, __gc_scan_end), excluding .noptrdata and .noptrbss. */
 
     /* Exception handling not needed on bare metal. */
     /DISCARD/ :

@@ -117,6 +117,9 @@ SECTIONS
     .data : ALIGN(8)
     {
         __data_start = .;
+        *(.noptrdata .noptrdata.*)
+        . = ALIGN(8);
+        __gc_scan_start = .;
 
         *(.data .data.*)
         *(.sdata .sdata.*)
@@ -141,6 +144,9 @@ SECTIONS
         *(.gnu.linkonce.b.*)
         *(COMMON)
 
+        . = ALIGN(8);
+        __gc_scan_end = .;
+        *(.noptrbss .noptrbss.*)
         . = ALIGN(8);
         __bss_end = .;
     } > RAM
@@ -198,9 +204,7 @@ SECTIONS
     __flash_image_end = ALIGN(LOADADDR(.data) + SIZEOF(.data), 4096);
     PROVIDE(__flash_image_len = __flash_image_end - ORIGIN(TEXT));
 
-    /* GC scans the contiguous globals range covering .data and .bss. */
-    __gc_scan_start = __data_start;
-    __gc_scan_end   = __bss_end;
+    /* GC scans [__gc_scan_start, __gc_scan_end), excluding .noptrdata and .noptrbss. */
 
     /DISCARD/ :
     {

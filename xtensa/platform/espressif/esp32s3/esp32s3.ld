@@ -67,6 +67,9 @@ SECTIONS
     .data : ALIGN(16)
     {
         __data_start = .;
+        *(.noptrdata .noptrdata.*)
+        . = ALIGN(8);
+        __gc_scan_start = .;
         *(.data .data.*)
         *(.dram1 .dram1.*)
         *(.sdata .sdata.*)
@@ -84,6 +87,9 @@ SECTIONS
         *(.sbss .sbss.*)
         *(.bss .bss.*)
         *(COMMON)
+        . = ALIGN(8);
+        __gc_scan_end = .;
+        *(.noptrbss .noptrbss.*)
         . = ALIGN(8);
         __bss_end = .;
     } > DRAM
@@ -193,8 +199,7 @@ SECTIONS
     ASSERT(__dram_end == __dram_start, "the .dram region section is not supported on the ESP32-S3; use .dram1")
     ASSERT(__iram_end == __iram_start, "the .iram region section is not loaded on the ESP32-S3; use .iram1")
 
-    __gc_scan_start = __data_start;
-    __gc_scan_end   = __bss_end;
+    /* GC scans [__gc_scan_start, __gc_scan_end), excluding .noptrdata and .noptrbss. */
 
     /DISCARD/ :
     {
