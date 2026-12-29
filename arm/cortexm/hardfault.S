@@ -15,6 +15,20 @@
 MemoryManageHandler:
 #endif
 HardfaultHandler:
+#if defined(__thumb2__) && defined(__ARM_FP)
+    // A NOCP UsageFault taken while PRIMASK=1 escalates to HardFault with
+    // HFSR.FORCED (0x40000000) and CFSR.NOCP (0x00080000) set. Forward it to
+    // UsageFaultHandler so lazy FPU activation works even with IRQs masked.
+    ldr   r0, =0xE000ED28
+    ldr   r1, [r0]
+    tst   r1, #0x00080000
+    beq   .Lhardfault_real
+    ldr   r2, =0xE000ED2C
+    mov   r1, #0x40000000
+    str   r1, [r2]
+    b     UsageFaultHandler
+.Lhardfault_real:
+#endif
 #ifdef __thumb2__
     tst   lr, #4
     ite   eq

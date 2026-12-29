@@ -18,7 +18,14 @@ cortexm_handle_ipi:
 #ifdef __thumb2__
     push {r4-r11, lr}
 #ifdef __ARM_FP
-    vpush {s16-s31}
+    // Only spill s16-s31 when CPACR enables the FPU on this core; otherwise
+    // vpush would raise a NOCP UsageFault inside the IPI ISR (and integer
+    // goroutines have no live hardware VFP state anyway).
+    ldr r4, =0xE000ED88
+    ldr r4, [r4]
+    tst r4, #0x00F00000
+    it ne
+    vpushne {s16-s31}
 #endif
     // Keep MSP 8-byte aligned across the Go call (9 words = 36 bytes pushed -> pad 4 bytes).
     sub sp, sp, #4
@@ -27,7 +34,9 @@ cortexm_handle_ipi:
     bl runtime.handleIPI
     add sp, sp, #4
 #ifdef __ARM_FP
-    vpop {s16-s31}
+    tst r4, #0x00F00000
+    it ne
+    vpopne {s16-s31}
 #endif
     pop {r4-r11, pc}
 #else

@@ -18,11 +18,14 @@
 //           stackSize uintptr        // +12
 //       }
 //       stack unsafe.Pointer // +16
+//       fpu   archFPUState   // +20 (valid uint32 at +20, regs [16]uint32 at +24)
 //       ...
 //   }
 .equ GOROUTINE_STACK_TOP_OFFSET,   0
 .equ GOROUTINE_STACK_SIZE_OFFSET, 12
 .equ GOROUTINE_STACK_OFFSET,      16
+.equ GOROUTINE_FPU_VALID_OFFSET,  20
+.equ GOROUTINE_FPU_REGS_OFFSET,   24
 
 // Keep these offsets in sync with runtime.cpuSlot on 32-bit Cortex-M:
 //
@@ -60,11 +63,79 @@
 .equ STACKED_XPSR_OFFSET, 28
 .equ SCB_ICSR_ADDR,       0xE000ED04
 .equ SCB_ICSR_PENDSVSET,  0x10000000
+.equ SCB_CFSR_ADDR,       0xE000ED28
+.equ SCB_CFSR_NOCP,       0x00080000
+.equ SCB_CPACR_ADDR,      0xE000ED88
+.equ SCB_CPACR_FP_MASK,   0x00F00000
 
 .global runtime.cpus
 .global runtime.currentCPUSlot
 #ifdef SIGO_SMP
 .global runtime.archSpinUnlock
+#endif
+
+#if defined(__thumb2__) && defined(__ARM_FP)
+.global runtime._fpuEnabled
+.global HardfaultHandler
+
+// UsageFaultHandler handles lazy FPU activation (NOCP) for Cortex-M targets
+// with hardware floating-point. Non-NOCP usage faults escalate directly to
+// HardfaultHandler.
+.global UsageFaultHandler
+.type UsageFaultHandler, %function
+.thumb_func
+UsageFaultHandler:
+    ldr r0, =SCB_CFSR_ADDR
+    ldr r1, [r0]
+    tst r1, #SCB_CFSR_NOCP
+    beq HardfaultHandler
+    ldr r2, =runtime._fpuEnabled
+    ldrb r2, [r2]
+    cbz r2, HardfaultHandler
+
+    // Clear NOCP (write-1-to-clear) and enable CP10/CP11 full access.
+    mov r1, #SCB_CFSR_NOCP
+    str r1, [r0]
+    ldr r0, =SCB_CPACR_ADDR
+    ldr r1, [r0]
+    orr r1, r1, #SCB_CPACR_FP_MASK
+    str r1, [r0]
+    dsb
+    isb
+
+    // Verify hardware actually accepted CP10/CP11 (guards asymmetric cores like
+    // QEMU mps2-an521 CPU0 which implements Cortex-M33 without FPU).
+    ldr r1, [r0]
+    tst r1, #SCB_CPACR_FP_MASK
+    beq HardfaultHandler
+
+    // Resolve this core's current goroutine.
+#ifdef SIGO_SMP
+    push {r0, lr}
+    bl runtime.currentCPUSlot
+    pop {r1, lr}
+#else
+    ldr r0, =runtime.cpus
+#endif
+    ldr r0, [r0, #CPU_CURRENT_GOROUTINE_OFFSET]
+    cbz r0, .Luf_done
+
+    // Restore s16-s31 if previously saved lazily in goroutine.fpu.regs, then
+    // mark valid = 2 (live in HW with CPACR enabled) so the next switch out
+    // saves s16-s31 and disables CPACR even if PendSV tail-chains before the
+    // retried VFP instruction sets CONTROL.FPCA.
+    ldr r1, [r0, #GOROUTINE_FPU_VALID_OFFSET]
+    cmp r1, #1
+    bne .Luf_mark_loaded
+    add r2, r0, #GOROUTINE_FPU_REGS_OFFSET
+    vldmia r2, {s16-s31}
+.Luf_mark_loaded:
+    movs r1, #2
+    str r1, [r0, #GOROUTINE_FPU_VALID_OFFSET]
+.Luf_done:
+    bx lr
+.size UsageFaultHandler, .-UsageFaultHandler
+.align 4
 #endif
 
 .global PendSvHandler
@@ -216,11 +287,31 @@ PendSvHandler:
 
 #ifdef __thumb2__
 #ifdef __ARM_FP
-    // Save s16-s31 first.  The integer block is then pushed beneath it, so the
-    // restore path reads r4-r11/EXC_RETURN first and the FP block second.
+    // Save s16-s31 first when preempted with an extended FP frame (bit 4 == 0).
+    // When preempted with a basic frame (bit 4 == 1), check if UsageFaultHandler
+    // had loaded s16-s31 (valid == 2) before a tail-chained PendSV or ISR; if so,
+    // spill s16-s31 to goroutine.fpu.regs and disable CPACR now.
     tst lr, #0x10
-    it eq
-    vstmdbeq r1!, {s16-s31}
+    bne .Lpendsv_save_basic_fp
+    movs r0, #0
+    str r0, [r3, #GOROUTINE_FPU_VALID_OFFSET]
+    vstmdb r1!, {s16-s31}
+    b .Lpendsv_save_int
+.Lpendsv_save_basic_fp:
+    ldr r0, [r3, #GOROUTINE_FPU_VALID_OFFSET]
+    cmp r0, #2
+    bne .Lpendsv_save_int
+    add r2, r3, #GOROUTINE_FPU_REGS_OFFSET
+    vstmia r2, {s16-s31}
+    movs r0, #1
+    str r0, [r3, #GOROUTINE_FPU_VALID_OFFSET]
+    ldr r0, =SCB_CPACR_ADDR
+    ldr r2, [r0]
+    bic r2, r2, #SCB_CPACR_FP_MASK
+    str r2, [r0]
+    dsb
+    isb
+.Lpendsv_save_int:
 #endif
     stmdb r1!, {r4-r11, lr}
 #else
@@ -380,8 +471,31 @@ PendSvHandler:
 
 #ifdef __ARM_FP
     tst lr, #0x10
-    it eq
-    vldmiaeq r0!, {s16-s31}
+    bne .Lpendsv_restore_disable_fp
+    // Incoming goroutine has an extended FP frame: ensure CPACR is enabled
+    // before restoring s16-s31 and returning via EXC_RETURN_THREAD_PSP_FP.
+    ldr r1, =SCB_CPACR_ADDR
+    ldr r2, [r1]
+    tst r2, #SCB_CPACR_FP_MASK
+    bne .Lpendsv_restore_vldm
+    orr r2, r2, #SCB_CPACR_FP_MASK
+    str r2, [r1]
+    dsb
+    isb
+.Lpendsv_restore_vldm:
+    vldmia r0!, {s16-s31}
+    b .Lfinish_restore
+.Lpendsv_restore_disable_fp:
+    // Incoming goroutine has a basic frame (FPCA == 0): disable CPACR if
+    // currently enabled so FP instructions fault lazily into UsageFaultHandler.
+    ldr r1, =SCB_CPACR_ADDR
+    ldr r2, [r1]
+    tst r2, #SCB_CPACR_FP_MASK
+    beq .Lfinish_restore
+    bic r2, r2, #SCB_CPACR_FP_MASK
+    str r2, [r1]
+    dsb
+    isb
 #endif
 #else
     ldr r4, [r0, #0]
@@ -508,7 +622,11 @@ PendSvHandler:
     str r12, [r0, #28]                         // xPSR
     ldr lr, =EXC_RETURN_THREAD_PSP
     .cfi_undefined lr
+#ifdef __ARM_FP
+    b .Lpendsv_restore_disable_fp
+#else
     b .Lfinish_restore
+#endif
 #else
     // ARMv6-M (Thumb-1, no FPU): tag is always 1.
     movs r1, #3
@@ -629,19 +747,6 @@ runtime.archCoopSwitchReady:
 .thumb_func
 runtime.archCoopSwitch:
 #ifdef __thumb2__
-#ifdef __ARM_FP
-    mrs  r12, control
-    tst  r12, #4                               // CONTROL.FPCA?
-    beq  .Lcoop_save_int
-    vstmdb sp!, {s16-s31}
-    movs r12, #3                               // tag: coop + s16-s31
-    b    .Lcoop_push_int
-.Lcoop_save_int:
-    movs r12, #1                               // tag: coop integer
-.Lcoop_push_int:
-#else
-    movs r12, #1
-#endif
     stmdb sp!, {r4-r11, lr}
 
     // Guard check before publishing outgoing.stackTop.
@@ -650,8 +755,34 @@ runtime.archCoopSwitch:
     cmp  sp, r4
     blo  .Lcoop_stack_overflow
 
+#ifdef __ARM_FP
+    // Non-sticky lazy FPU save: if CONTROL.FPCA is set or UsageFaultHandler
+    // loaded s16-s31 (valid == 2), spill s16-s31 into outgoing.fpu.regs, clear
+    // CONTROL.FPCA, and disable CPACR. Integer goroutines skip all VFP/CPACR/isb.
+    mrs  r4, control
+    tst  r4, #4                                // CONTROL.FPCA?
+    bne  .Lcoop_save_fp
+    ldr  r5, [r0, #GOROUTINE_FPU_VALID_OFFSET]
+    cmp  r5, #2
+    bne  .Lcoop_publish_sp
+.Lcoop_save_fp:
+    add  r5, r0, #GOROUTINE_FPU_REGS_OFFSET
+    vstmia r5, {s16-s31}
+    movs r5, #1
+    str  r5, [r0, #GOROUTINE_FPU_VALID_OFFSET]
+    bic  r4, r4, #4                            // clear CONTROL.FPCA
+    msr  control, r4
+    ldr  r4, =SCB_CPACR_ADDR
+    ldr  r5, [r4]
+    bic  r5, r5, #SCB_CPACR_FP_MASK
+    str  r5, [r4]
+    dsb
+    isb
+.Lcoop_publish_sp:
+#endif
+
     mov  r4, sp
-    orr  r4, r4, r12
+    orr  r4, r4, #1                            // tag: coop integer frame
     str  r4, [r0, #GOROUTINE_STACK_TOP_OFFSET]
 
     // Switch SP to next's stack before releasing outgoing on SMP.
@@ -669,24 +800,9 @@ runtime.archCoopSwitch:
 #endif
 
     mov  r0, sp
-    mov  r1, r4                                // r1 = next tagged SP
     mov  r2, r5                                // r2 = savedPrimask
     ldmia r0!, {r4-r11, r12}
     mov  lr, r12
-#ifdef __ARM_FP
-    tst  r1, #2
-    beq  .Lcoop_no_fp_restore
-    vldmia r0!, {s16-s31}
-    b    .Lcoop_fp_done
-.Lcoop_no_fp_restore:
-    mrs  r3, control
-    tst  r3, #4
-    beq  .Lcoop_fp_done
-    bic  r3, r3, #4
-    msr  control, r3
-    isb
-.Lcoop_fp_done:
-#endif
     mov  sp, r0
     movs r0, #1
     msr  primask, r2
@@ -770,19 +886,6 @@ runtime.archCoopSwitch:
 .thumb_func
 runtime.archCoopSwitchToPendSV:
 #ifdef __thumb2__
-#ifdef __ARM_FP
-    mrs  r12, control
-    tst  r12, #4
-    beq  .Lcoop_pendsv_int
-    vstmdb sp!, {s16-s31}
-    movs r12, #3
-    b    .Lcoop_pendsv_push
-.Lcoop_pendsv_int:
-    movs r12, #1
-.Lcoop_pendsv_push:
-#else
-    movs r12, #1
-#endif
     stmdb sp!, {r4-r11, lr}
 
     ldr  r4, [r0, #GOROUTINE_STACK_OFFSET]
@@ -790,8 +893,31 @@ runtime.archCoopSwitchToPendSV:
     cmp  sp, r4
     blo  .Lcoop_stack_overflow
 
+#ifdef __ARM_FP
+    mrs  r4, control
+    tst  r4, #4
+    bne  .Lcoop_pendsv_save_fp
+    ldr  r5, [r0, #GOROUTINE_FPU_VALID_OFFSET]
+    cmp  r5, #2
+    bne  .Lcoop_pendsv_publish
+.Lcoop_pendsv_save_fp:
+    add  r5, r0, #GOROUTINE_FPU_REGS_OFFSET
+    vstmia r5, {s16-s31}
+    movs r5, #1
+    str  r5, [r0, #GOROUTINE_FPU_VALID_OFFSET]
+    bic  r4, r4, #4
+    msr  control, r4
+    ldr  r4, =SCB_CPACR_ADDR
+    ldr  r5, [r4]
+    bic  r5, r5, #SCB_CPACR_FP_MASK
+    str  r5, [r4]
+    dsb
+    isb
+.Lcoop_pendsv_publish:
+#endif
+
     mov  r4, sp
-    orr  r4, r4, r12
+    orr  r4, r4, #1
     str  r4, [r0, #GOROUTINE_STACK_TOP_OFFSET]
 
     // Switch PSP to this core's private idle scratch area so PendSV hardware
