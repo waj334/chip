@@ -444,6 +444,10 @@ _lx_user_exception:
     wsr   a4, windowstart
     rsync
 
+    bbci  a2, 0, 1f
+    j     .Lrestore_coop
+1:
+
 #ifdef SIGO_XTENSA_FPU
     l32i  a3, a2, FRAME_FCR
     wur   a3, fcr
@@ -515,6 +519,22 @@ _lx_user_exception:
     l32i  a2,  a2, FRAME_A2
     isync
     rfe
+
+// Resume a cooperatively-saved goroutine (stackTop bit 0 == 1) directly from
+// the trap path: restore its cooperative frame SP/a0, return true in a2, and
+// retw into its caller (underflowing the caller window from its stack).
+.Lrestore_coop:
+    movi  a3, ~3
+    and   a1, a2, a3
+    l32i  a0, a1, 0
+    movi  a2, 1
+    movi  a3, PS_UM
+    movi  a4, 1
+    slli  a4, a4, PS_WOE_BIT
+    or    a3, a3, a4
+    wsr   a3, ps
+    rsync
+    retw
 
 // MOVSP found its caller's window spilled: the caller's a0-a3 sit in the
 // base save area below the old stack pointer, where MOVSP cannot move them.
@@ -599,3 +619,145 @@ lx_spill_windows:
     rsync
     retw
 .size lx_spill_windows, .-lx_spill_windows
+
+// ---------------------------------------------------------------------------
+// Voluntary cooperative goroutine switching for Xtensa (windowed ABI).
+//
+// Spills live register windows of outgoing onto its stack, saves a0 at 0(a1),
+// and tags outgoing.stackTop bit 0 = 1. All f0-f15 are caller-saved in the
+// Xtensa windowed ABI, so no FP state needs saving across a function call.
+// ---------------------------------------------------------------------------
+.section .text.runtime.archCoopSwitch, "ax", @progbits
+.literal_position
+.literal .Lcoop_spill, lx_spill_windows
+.literal .Lcoop_switch_pending, lx_switchPending
+#ifdef SIGO_SMP
+.literal .Lcoop_spin_unlock, runtime.archSpinUnlock
+#endif
+
+.balign 4
+.global runtime.archCoopSwitchReady
+.type runtime.archCoopSwitchReady, @function
+runtime.archCoopSwitchReady:
+    entry a1, 32
+    movi  a2, 1
+    retw
+.size runtime.archCoopSwitchReady, .-runtime.archCoopSwitchReady
+
+// bool runtime.archCoopSwitch(outgoing=a2, next=a3, savedState=a4, activeCorePtr=a5)
+// PRECONDITION: thread mode (lx_inTrap == 0), interrupts masked (INTLEVEL >= 3),
+//               schedulerSpinLock held on SMP, next.stackTop & 1 != 0.
+.balign 4
+.global runtime.archCoopSwitch
+.type runtime.archCoopSwitch, @function
+runtime.archCoopSwitch:
+    entry a1, 48
+    l32r  a8, .Lcoop_spill
+    callx8 a8
+
+    s32i  a0, a1, 0
+    addi  a8, a1, 1
+    s32i  a8, a2, GOROUTINE_STACK_TOP_OFFSET
+
+    // Switch to next's stack before releasing outgoing on SMP. Keep a6 = next
+    // frame SP and step a1 down 16 bytes during archSpinUnlock so its frame
+    // cannot overwrite next's caller base save area at [next_sp - 16, next_sp).
+    l32i  a9, a3, GOROUTINE_STACK_TOP_OFFSET
+    movi  a8, ~3
+    and   a6, a9, a8
+
+#ifdef SIGO_SMP
+    addi  a1, a6, -16
+    rsr   a9, windowbase
+    ssl   a9
+    movi  a10, 1
+    sll   a10, a10
+    wsr   a10, windowstart
+    rsync
+
+    memw
+    movi  a8, -1
+    s8i   a8, a5, 0            // outgoing.activeCore = -1
+    movi  a10, 0               // lockIDSched = 0
+    l32r  a8, .Lcoop_spin_unlock
+    callx8 a8
+#endif
+
+    mov   a1, a6
+    l32i  a0, a1, 0
+    rsr   a9, windowbase
+    ssl   a9
+    movi  a10, 1
+    sll   a10, a10
+    wsr   a10, windowstart
+    rsync
+
+    // Restore caller's PS.INTLEVEL from savedState (a4).
+    rsr   a8, ps
+    movi  a9, ~0xF
+    and   a8, a8, a9
+    extui a9, a4, 0, 4
+    or    a8, a8, a9
+    wsr   a8, ps
+    rsync
+
+    movi  a2, 1
+    retw
+.size runtime.archCoopSwitch, .-runtime.archCoopSwitch
+
+// bool runtime.archCoopSwitchToPendSV(outgoing=a2, slot=a3, idleScratchSP=a4, activeCorePtr=a5)
+// Saves outgoing cooperatively, switches SP to this core's private idle
+// scratch area, clears slot.currentGoroutine so _lx_user_exception skips
+// re-saving outgoing, releases schedulerSpinLock, and triggers syscall.
+.balign 4
+.global runtime.archCoopSwitchToPendSV
+.type runtime.archCoopSwitchToPendSV, @function
+runtime.archCoopSwitchToPendSV:
+    entry a1, 48
+    l32r  a8, .Lcoop_spill
+    callx8 a8
+
+    s32i  a0, a1, 0
+    addi  a8, a1, 1
+    s32i  a8, a2, GOROUTINE_STACK_TOP_OFFSET
+
+    mov   a1, a4
+    rsr   a9, windowbase
+    ssl   a9
+    movi  a10, 1
+    sll   a10, a10
+    wsr   a10, windowstart
+    rsync
+
+    movi  a8, 0
+    s32i  a8, a3, CPU_CURRENT_GOROUTINE_OFFSET
+    s32i  a8, a3, CPU_LAST_GOROUTINE_OFFSET
+#ifdef SIGO_SMP
+    memw
+#endif
+    movi  a8, -1
+    s8i   a8, a5, 0            // outgoing.activeCore = -1
+#ifdef SIGO_SMP
+    movi  a10, 0
+    l32r  a8, .Lcoop_spin_unlock
+    callx8 a8
+    rsr   a9, windowbase
+    ssl   a9
+    movi  a10, 1
+    sll   a10, a10
+    wsr   a10, windowstart
+    rsync
+    rsr   a8, misc0
+    slli  a8, a8, 2
+    l32r  a9, .Lcoop_switch_pending
+    add   a9, a9, a8
+#else
+    l32r  a9, .Lcoop_switch_pending
+#endif
+    movi  a8, 1
+    s32i  a8, a9, 0
+    rsil  a8, 0
+.Llx_coop_syscall:
+    syscall
+    j     .Llx_coop_syscall
+.size runtime.archCoopSwitchToPendSV, .-runtime.archCoopSwitchToPendSV

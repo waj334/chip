@@ -20,6 +20,10 @@
 .equ FRAME_MEPC,    112
 .equ FRAME_MSTATUS, 116
 
+// Cooperative switch frame layout (16-byte aligned, matches coro.S).
+.equ COOP_FRAME_SIZE,        64
+.equ MSTATUS_MPPM_MPIE,      0x1880
+
 .section .text.trap, "ax", @progbits
 
 // Vector table for mtvec's vectored mode: 32 entries, 256-byte aligned
@@ -129,10 +133,12 @@ __trap_vector:
     lw s0, GOROUTINE_STACK_TOP_OFFSET(t1)
 
 .Lrestore:
-    mv sp, s0
     la t1, rv32_inTrap
     add t1, t1, s1
     sw zero, 0(t1)
+    andi t0, s0, 1
+    bnez t0, .Lrestore_coop
+    mv sp, s0
 #else
     li t0, 1
     la t1, rv32_inTrap
@@ -169,9 +175,11 @@ __trap_vector:
     lw s0, GOROUTINE_STACK_TOP_OFFSET(t1)
 
 .Lrestore:
-    mv sp, s0
     la t1, rv32_inTrap
     sw zero, 0(t1)
+    andi t0, s0, 1
+    bnez t0, .Lrestore_coop
+    mv sp, s0
 #endif
 
     lw t0, FRAME_MEPC(sp)
@@ -210,8 +218,160 @@ __trap_vector:
     addi sp, sp, FRAME_SIZE
     mret
 
+// Resume a cooperatively-saved goroutine (stackTop bit 0 == 1) directly from
+// the trap path: restore ra and s0-s11, return true in a0, and mret to ra.
+.Lrestore_coop:
+    andi sp, s0, -4
+    lw ra,   0(sp)
+    lw s0,   4(sp)
+    lw s1,   8(sp)
+    lw s2,  12(sp)
+    lw s3,  16(sp)
+    lw s4,  20(sp)
+    lw s5,  24(sp)
+    lw s6,  28(sp)
+    lw s7,  32(sp)
+    lw s8,  36(sp)
+    lw s9,  40(sp)
+    lw s10, 44(sp)
+    lw s11, 48(sp)
+    addi sp, sp, COOP_FRAME_SIZE
+    csrw mepc, ra
+    li t0, MSTATUS_MPPM_MPIE
+    csrw mstatus, t0
+    li a0, 1
+    mret
+
 // The scheduler chose no goroutine but asked for a switch.
 .Lbad_context:
     ebreak
     j .Lbad_context
 .size __trap_vector, .-__trap_vector
+
+// ---------------------------------------------------------------------------
+// Voluntary cooperative goroutine switching for RV32.
+//
+// Saves only ABI callee-saved registers ({ra, s0-s11}) in a 64-byte frame on
+// the goroutine stack and tags goroutine.stackTop bit 0 = 1.
+// ---------------------------------------------------------------------------
+.balign 4
+.global runtime.archCoopSwitchReady
+.type runtime.archCoopSwitchReady, @function
+runtime.archCoopSwitchReady:
+    li a0, 1
+    ret
+.size runtime.archCoopSwitchReady, .-runtime.archCoopSwitchReady
+
+// bool runtime.archCoopSwitch(outgoing=a0, next=a1, savedState=a2, activeCorePtr=a3)
+// PRECONDITION: thread mode (rv32_inTrap == 0), interrupts masked (MIE == 0),
+//               schedulerSpinLock held on SMP, next.stackTop & 1 != 0.
+.balign 4
+.global runtime.archCoopSwitch
+.type runtime.archCoopSwitch, @function
+runtime.archCoopSwitch:
+    addi sp, sp, -COOP_FRAME_SIZE
+    sw ra,   0(sp)
+    sw s0,   4(sp)
+    sw s1,   8(sp)
+    sw s2,  12(sp)
+    sw s3,  16(sp)
+    sw s4,  20(sp)
+    sw s5,  24(sp)
+    sw s6,  28(sp)
+    sw s7,  32(sp)
+    sw s8,  36(sp)
+    sw s9,  40(sp)
+    sw s10, 44(sp)
+    sw s11, 48(sp)
+
+    ori t0, sp, 1
+    sw t0, GOROUTINE_STACK_TOP_OFFSET(a0)
+
+    // Switch SP to next's cooperative frame before releasing outgoing on SMP.
+    lw t0, GOROUTINE_STACK_TOP_OFFSET(a1)
+    andi sp, t0, -4
+    mv s0, a2                  // preserve savedState across archSpinUnlock
+
+#ifdef SIGO_SMP
+    fence rw, rw
+    li t0, -1
+    sb t0, 0(a3)               // outgoing.activeCore = -1
+    li a0, 0                   // lockIDSched = 0
+    call runtime.archSpinUnlock
+#endif
+
+    mv t1, s0                  // t1 = savedState
+    lw ra,   0(sp)
+    lw s0,   4(sp)
+    lw s1,   8(sp)
+    lw s2,  12(sp)
+    lw s3,  16(sp)
+    lw s4,  20(sp)
+    lw s5,  24(sp)
+    lw s6,  28(sp)
+    lw s7,  32(sp)
+    lw s8,  36(sp)
+    lw s9,  40(sp)
+    lw s10, 44(sp)
+    lw s11, 48(sp)
+    addi sp, sp, COOP_FRAME_SIZE
+
+    bnez t1, 1f
+    csrsi mstatus, 8           // unmask MIE when savedState == 0
+1:
+    li a0, 1
+    ret
+.size runtime.archCoopSwitch, .-runtime.archCoopSwitch
+
+// bool runtime.archCoopSwitchToPendSV(outgoing=a0, slot=a1, idleScratchSP=a2, activeCorePtr=a3)
+// Saves outgoing cooperatively, switches SP to this hart's private idle scratch
+// area, clears slot.currentGoroutine so __trap_vector skips re-saving outgoing,
+// releases schedulerSpinLock, and enters ecall to restore next's trapFrame.
+.balign 4
+.global runtime.archCoopSwitchToPendSV
+.type runtime.archCoopSwitchToPendSV, @function
+runtime.archCoopSwitchToPendSV:
+    addi sp, sp, -COOP_FRAME_SIZE
+    sw ra,   0(sp)
+    sw s0,   4(sp)
+    sw s1,   8(sp)
+    sw s2,  12(sp)
+    sw s3,  16(sp)
+    sw s4,  20(sp)
+    sw s5,  24(sp)
+    sw s6,  28(sp)
+    sw s7,  32(sp)
+    sw s8,  36(sp)
+    sw s9,  40(sp)
+    sw s10, 44(sp)
+    sw s11, 48(sp)
+
+    ori t0, sp, 1
+    sw t0, GOROUTINE_STACK_TOP_OFFSET(a0)
+
+    mv sp, a2
+    sw zero, CPU_CURRENT_GOROUTINE_OFFSET(a1)
+    sw zero, CPU_LAST_GOROUTINE_OFFSET(a1)
+#ifdef SIGO_SMP
+    fence rw, rw
+#endif
+    li t0, -1
+    sb t0, 0(a3)               // outgoing.activeCore = -1
+#ifdef SIGO_SMP
+    li a0, 0
+    call runtime.archSpinUnlock
+    csrr t0, mhartid
+    andi t0, t0, 3
+    slli t0, t0, 2
+    la t1, rv32_switchPending
+    add t1, t1, t0
+#else
+    la t1, rv32_switchPending
+#endif
+    li t0, 1
+    sw t0, 0(t1)
+    csrsi mstatus, 8
+.Lrv32_coop_ecall:
+    ecall
+    j .Lrv32_coop_ecall
+.size runtime.archCoopSwitchToPendSV, .-runtime.archCoopSwitchToPendSV

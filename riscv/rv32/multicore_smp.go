@@ -100,6 +100,12 @@ func defaultArchWaitForEvent() {
 	}
 }
 
+//sigo:export archIdleWait runtime.archIdleWait
+func archIdleWait(savedState uint32) {
+	WFI()
+	EnableInterrupts(savedState)
+}
+
 // defaultArchSendEvent is a no-op on generic RV32 cores without cross-hart event
 // instructions; platforms such as RP2350 Hazard3 override it with h3.unblock.
 //

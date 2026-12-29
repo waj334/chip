@@ -24,6 +24,12 @@ func waitForEvent() {
 	WFI()
 }
 
+//sigo:export archIdleWait runtime.archIdleWait
+func archIdleWait(savedState uint32) {
+	WFI()
+	EnableInterrupts(savedState)
+}
+
 func libcLockAcquire() {
 	state := DisableInterrupts()
 	if mallocLockNest == 0 {

@@ -86,6 +86,13 @@ func archWaitForEvent() {
 	WFE()
 }
 
+//sigo:export archIdleWait runtime.archIdleWait
+func archIdleWait(savedState uint32) {
+	DSB()
+	WFI()
+	EnableInterrupts(savedState)
+}
+
 //sigo:export archSendEvent runtime.archSendEvent
 func archSendEvent() {
 	DSB()

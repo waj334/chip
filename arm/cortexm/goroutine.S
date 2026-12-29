@@ -58,9 +58,14 @@
 .equ EXC_RETURN_THREAD_PSP_FP,  0xFFFFFFED
 
 .equ STACKED_XPSR_OFFSET, 28
+.equ SCB_ICSR_ADDR,       0xE000ED04
+.equ SCB_ICSR_PENDSVSET,  0x10000000
 
 .global runtime.cpus
 .global runtime.currentCPUSlot
+#ifdef SIGO_SMP
+.global runtime.archSpinUnlock
+#endif
 
 .global PendSvHandler
 .type PendSvHandler, %function
@@ -274,6 +279,10 @@ PendSvHandler:
     beq .Lbad_saved_context
 
     ldr r0, [r2, #GOROUTINE_STACK_TOP_OFFSET]  // candidate software-context base
+    movs r1, #1
+    tst r0, r1
+    bne .Lrestore_coop_in_pendsv
+
     ldr r1, [r2, #GOROUTINE_STACK_OFFSET]      // allocation base
     ldr r3, [r2, #GOROUTINE_STACK_SIZE_OFFSET]
     adds r3, r1, r3                            // allocation end
@@ -394,6 +403,7 @@ PendSvHandler:
     adds r0, r0, #SOFTWARE_CONTEXT_SIZE
 #endif
 
+.Lfinish_restore:
     // Record the exact state used for exception return in this core's cached
     // cpuSlot and pop {cpuSlot, old_EXC_RETURN} from MSP.
     ldr r2, [sp, #0]
@@ -409,6 +419,156 @@ PendSvHandler:
     isb
     cpsie i
     bx lr
+
+.Lrestore_coop_in_pendsv:
+    //--------------------------------------------------------------------------
+    // Promote a cooperatively-saved goroutine (bit 0 of stackTop == 1) to an
+    // exception-return frame so PendSV can resume it cleanly after preemption.
+    // r0 = tagged stackTop, r2 = incoming *goroutine.
+    //--------------------------------------------------------------------------
+#ifdef __thumb2__
+    and r12, r0, #3                            // r12 = tag bits (1=int, 3=fp)
+    bic r0, r0, #3                             // r0 = clean cooperative SP
+    ldr r1, [r2, #GOROUTINE_STACK_OFFSET]
+    ldr r3, [r2, #GOROUTINE_STACK_SIZE_OFFSET]
+    adds r3, r1, r3                            // allocation end
+    adds r1, r1, #STACK_GUARD_SIZE             // guard top
+    cmp r0, r1
+    blo .Lstack_overflow
+    add r2, r0, #SOFTWARE_CONTEXT_SIZE
+    cmp r2, r3
+    bhi .Lstack_overflow
+
+    // Save {guardTop, tag} on MSP temporarily while loading callee-saved regs.
+    push {r1, r12}
+    .cfi_adjust_cfa_offset 8
+
+    ldmia r0!, {r4-r11, r12}                   // r12 = saved return LR
+    mov r2, r12
+    pop {r1, r3}                               // r1 = guardTop, r3 = tag
+    .cfi_adjust_cfa_offset -8
+
+#ifdef __ARM_FP
+    tst r3, #2
+    beq .Lcoop_promote_basic
+    vldmia r0!, {s16-s31}
+    // Synthesize an 8-byte-aligned 104-byte FP exception frame so hardware
+    // preserves CONTROL.FPCA = 1 across exception return.
+    ldr r12, =XPSR_T_BIT
+    tst r0, #4
+    itt ne
+    subne r0, r0, #4
+    orrne r12, r12, #XPSR_STACK_ALIGN_BIT
+    sub r0, r0, #FP_EXCEPTION_FRAME_SIZE
+    cmp r0, r1
+    blo .Lstack_overflow
+    movs r3, #1
+    str r3, [r0, #0]                           // stacked r0 = true
+    movs r3, #0
+    str r3, [r0, #4]                           // r1
+    str r3, [r0, #8]                           // r2
+    str r3, [r0, #12]                          // r3
+    str r3, [r0, #16]                          // r12
+    str r2, [r0, #20]                          // lr (with Thumb bit)
+    bic r3, r2, #1
+    str r3, [r0, #24]                          // pc (Thumb bit cleared)
+    str r12, [r0, #28]                         // xPSR
+    // Zero caller-saved s0-s15, FPSCR, reserved (18 words at +32..+100).
+    movs r3, #0
+    add r1, r0, #32
+    add r12, r0, #FP_EXCEPTION_FRAME_SIZE
+.Lcoop_zero_fp_frame:
+    str r3, [r1], #4
+    cmp r1, r12
+    blo .Lcoop_zero_fp_frame
+    ldr lr, =EXC_RETURN_THREAD_PSP_FP
+    .cfi_undefined lr
+    b .Lfinish_restore
+#endif
+
+.Lcoop_promote_basic:
+    ldr r12, =XPSR_T_BIT
+    tst r0, #4
+    itt ne
+    subne r0, r0, #4
+    orrne r12, r12, #XPSR_STACK_ALIGN_BIT
+    sub r0, r0, #BASIC_EXCEPTION_FRAME_SIZE
+    cmp r0, r1
+    blo .Lstack_overflow
+    movs r3, #1
+    str r3, [r0, #0]                           // stacked r0 = true
+    movs r3, #0
+    str r3, [r0, #4]                           // r1
+    str r3, [r0, #8]                           // r2
+    str r3, [r0, #12]                          // r3
+    str r3, [r0, #16]                          // r12
+    str r2, [r0, #20]                          // lr
+    bic r3, r2, #1
+    str r3, [r0, #24]                          // pc
+    str r12, [r0, #28]                         // xPSR
+    ldr lr, =EXC_RETURN_THREAD_PSP
+    .cfi_undefined lr
+    b .Lfinish_restore
+#else
+    // ARMv6-M (Thumb-1, no FPU): tag is always 1.
+    movs r1, #3
+    bics r0, r0, r1
+    ldr r1, [r2, #GOROUTINE_STACK_OFFSET]
+    ldr r3, [r2, #GOROUTINE_STACK_SIZE_OFFSET]
+    adds r3, r1, r3
+    adds r1, r1, #STACK_GUARD_SIZE
+    cmp r0, r1
+    blo .Lstack_overflow
+    mov r2, r0
+    adds r2, r2, #SOFTWARE_CONTEXT_SIZE
+    cmp r2, r3
+    bhi .Lstack_overflow
+
+    push {r1}
+    .cfi_adjust_cfa_offset 4
+    ldr r4, [r0, #0]
+    ldr r5, [r0, #4]
+    ldr r6, [r0, #8]
+    ldr r7, [r0, #12]
+    ldr r3, [r0, #16]
+    mov r8, r3
+    ldr r3, [r0, #20]
+    mov r9, r3
+    ldr r3, [r0, #24]
+    mov r10, r3
+    ldr r3, [r0, #28]
+    mov r11, r3
+    ldr r2, [r0, #32]                          // r2 = saved lr
+    adds r0, r0, #SOFTWARE_CONTEXT_SIZE
+    pop {r1}                                   // r1 = guardTop
+    .cfi_adjust_cfa_offset -4
+
+    ldr r3, =XPSR_T_BIT
+    movs r1, #4
+    tst r0, r1
+    beq .Lcoop_t1_aligned
+    subs r0, r0, #4
+    ldr r1, =XPSR_STACK_ALIGN_BIT
+    orrs r3, r3, r1
+.Lcoop_t1_aligned:
+    subs r0, r0, #BASIC_EXCEPTION_FRAME_SIZE
+    movs r1, #1
+    str r1, [r0, #0]                           // stacked r0 = true
+    movs r1, #0
+    str r1, [r0, #4]
+    str r1, [r0, #8]
+    str r1, [r0, #12]
+    str r1, [r0, #16]
+    str r2, [r0, #20]                          // lr
+    lsrs r1, r2, #1
+    lsls r1, r1, #1
+    str r1, [r0, #24]                          // pc (Thumb bit cleared)
+    str r3, [r0, #28]                          // xPSR
+    ldr r1, =EXC_RETURN_THREAD_PSP
+    mov lr, r1
+    .cfi_undefined lr
+    b .Lfinish_restore
+#endif
 
 .Lrestore_and_return:
 #ifdef __thumb2__
@@ -444,4 +604,268 @@ PendSvHandler:
     .cfi_endproc
 
 .size PendSvHandler, .-PendSvHandler
+.align 4
+
+//------------------------------------------------------------------------------
+// Voluntary cooperative goroutine switching (runtime.archCoopSwitch*).
+//
+// Saves only AAPCS callee-saved registers ({r4-r11, lr}, plus {s16-s31} when
+// CONTROL.FPCA == 1) on PSP and tags goroutine.stackTop bit 0 = 1 (bit 1 = FP),
+// avoiding PendSV hardware exception stacking and validation on voluntary parks.
+//------------------------------------------------------------------------------
+.global runtime.archCoopSwitchReady
+.type runtime.archCoopSwitchReady, %function
+.thumb_func
+runtime.archCoopSwitchReady:
+    movs r0, #1
+    bx lr
+.size runtime.archCoopSwitchReady, .-runtime.archCoopSwitchReady
+
+// bool runtime.archCoopSwitch(outgoing=r0, next=r1, savedPrimask=r2, activeCorePtr=r3)
+// PRECONDITION: Thread mode on PSP, interrupts masked (cpsid i),
+//               schedulerSpinLock held on SMP, next.stackTop & 1 != 0.
+.global runtime.archCoopSwitch
+.type runtime.archCoopSwitch, %function
+.thumb_func
+runtime.archCoopSwitch:
+#ifdef __thumb2__
+#ifdef __ARM_FP
+    mrs  r12, control
+    tst  r12, #4                               // CONTROL.FPCA?
+    beq  .Lcoop_save_int
+    vstmdb sp!, {s16-s31}
+    movs r12, #3                               // tag: coop + s16-s31
+    b    .Lcoop_push_int
+.Lcoop_save_int:
+    movs r12, #1                               // tag: coop integer
+.Lcoop_push_int:
+#else
+    movs r12, #1
+#endif
+    stmdb sp!, {r4-r11, lr}
+
+    // Guard check before publishing outgoing.stackTop.
+    ldr  r4, [r0, #GOROUTINE_STACK_OFFSET]
+    adds r4, r4, #STACK_GUARD_SIZE
+    cmp  sp, r4
+    blo  .Lcoop_stack_overflow
+
+    mov  r4, sp
+    orr  r4, r4, r12
+    str  r4, [r0, #GOROUTINE_STACK_TOP_OFFSET]
+
+    // Switch SP to next's stack before releasing outgoing on SMP.
+    ldr  r4, [r1, #GOROUTINE_STACK_TOP_OFFSET] // r4 = next tagged SP
+    bic  r5, r4, #3
+    mov  sp, r5
+    mov  r5, r2                                // r5 = savedPrimask
+
+#ifdef SIGO_SMP
+    dmb  sy
+    movs r0, #0xFF                             // int8(-1)
+    strb r0, [r3]                              // outgoing.activeCore = -1
+    movs r0, #0                                // lockIDSched = 0
+    bl   runtime.archSpinUnlock
+#endif
+
+    mov  r0, sp
+    mov  r1, r4                                // r1 = next tagged SP
+    mov  r2, r5                                // r2 = savedPrimask
+    ldmia r0!, {r4-r11, r12}
+    mov  lr, r12
+#ifdef __ARM_FP
+    tst  r1, #2
+    beq  .Lcoop_no_fp_restore
+    vldmia r0!, {s16-s31}
+    b    .Lcoop_fp_done
+.Lcoop_no_fp_restore:
+    mrs  r3, control
+    tst  r3, #4
+    beq  .Lcoop_fp_done
+    bic  r3, r3, #4
+    msr  control, r3
+    isb
+.Lcoop_fp_done:
+#endif
+    mov  sp, r0
+    movs r0, #1
+    msr  primask, r2
+    bx   lr
+#else
+    // ARMv6-M (Thumb-1, no FPU)
+    sub  sp, sp, #SOFTWARE_CONTEXT_SIZE
+    str  r4, [sp, #0]
+    str  r5, [sp, #4]
+    str  r6, [sp, #8]
+    str  r7, [sp, #12]
+    mov  r4, r8
+    str  r4, [sp, #16]
+    mov  r4, r9
+    str  r4, [sp, #20]
+    mov  r4, r10
+    str  r4, [sp, #24]
+    mov  r4, r11
+    str  r4, [sp, #28]
+    mov  r4, lr
+    str  r4, [sp, #32]
+
+    ldr  r4, [r0, #GOROUTINE_STACK_OFFSET]
+    adds r4, r4, #STACK_GUARD_SIZE
+    mov  r5, sp
+    cmp  r5, r4
+    blo  .Lcoop_stack_overflow
+
+    movs r4, #1
+    orrs r5, r5, r4
+    str  r5, [r0, #GOROUTINE_STACK_TOP_OFFSET]
+
+    ldr  r4, [r1, #GOROUTINE_STACK_TOP_OFFSET]
+    movs r5, #3
+    bics r4, r4, r5
+    mov  sp, r4
+    mov  r5, r2                                // r5 = savedPrimask
+
+#ifdef SIGO_SMP
+    dmb  sy
+    movs r0, #0xFF
+    strb r0, [r3]
+    movs r0, #0
+    bl   runtime.archSpinUnlock
+#endif
+
+    mov  r0, sp
+    mov  r2, r5
+    ldr  r4, [r0, #0]
+    ldr  r5, [r0, #4]
+    ldr  r6, [r0, #8]
+    ldr  r7, [r0, #12]
+    ldr  r1, [r0, #16]
+    mov  r8, r1
+    ldr  r1, [r0, #20]
+    mov  r9, r1
+    ldr  r1, [r0, #24]
+    mov  r10, r1
+    ldr  r1, [r0, #28]
+    mov  r11, r1
+    ldr  r1, [r0, #32]
+    mov  lr, r1
+    adds r0, r0, #SOFTWARE_CONTEXT_SIZE
+    mov  sp, r0
+    movs r0, #1
+    msr  primask, r2
+    bx   lr
+#endif
+
+.Lcoop_stack_overflow:
+    bkpt #3
+    b    .Lcoop_stack_overflow
+.size runtime.archCoopSwitch, .-runtime.archCoopSwitch
+
+// bool runtime.archCoopSwitchToPendSV(outgoing=r0, slot=r1, idleScratchSP=r2, activeCorePtr=r3)
+// Saves outgoing cooperatively, switches PSP to this core's private idle
+// scratch area, clears slot.currentGoroutine so PendSV skips re-saving
+// outgoing, releases schedulerSpinLock, and enters PendSV to restore next.
+.global runtime.archCoopSwitchToPendSV
+.type runtime.archCoopSwitchToPendSV, %function
+.thumb_func
+runtime.archCoopSwitchToPendSV:
+#ifdef __thumb2__
+#ifdef __ARM_FP
+    mrs  r12, control
+    tst  r12, #4
+    beq  .Lcoop_pendsv_int
+    vstmdb sp!, {s16-s31}
+    movs r12, #3
+    b    .Lcoop_pendsv_push
+.Lcoop_pendsv_int:
+    movs r12, #1
+.Lcoop_pendsv_push:
+#else
+    movs r12, #1
+#endif
+    stmdb sp!, {r4-r11, lr}
+
+    ldr  r4, [r0, #GOROUTINE_STACK_OFFSET]
+    adds r4, r4, #STACK_GUARD_SIZE
+    cmp  sp, r4
+    blo  .Lcoop_stack_overflow
+
+    mov  r4, sp
+    orr  r4, r4, r12
+    str  r4, [r0, #GOROUTINE_STACK_TOP_OFFSET]
+
+    // Switch PSP to this core's private idle scratch area so PendSV hardware
+    // stacking cannot touch outgoing's stack after outgoing.activeCore = -1.
+    mov  sp, r2
+    movs r4, #0
+    str  r4, [r1, #CPU_CURRENT_GOROUTINE_OFFSET]
+    str  r4, [r1, #CPU_LAST_GOROUTINE_OFFSET]
+#ifdef SIGO_SMP
+    dmb  sy
+#endif
+    movs r4, #0xFF
+    strb r4, [r3]                              // outgoing.activeCore = -1
+#ifdef SIGO_SMP
+    movs r0, #0
+    bl   runtime.archSpinUnlock
+#endif
+    ldr  r0, =SCB_ICSR_ADDR
+    ldr  r1, =SCB_ICSR_PENDSVSET
+    str  r1, [r0]
+    dsb
+    isb
+    cpsie i
+.Lcoop_wait_pendsv:
+    b    .Lcoop_wait_pendsv
+#else
+    // ARMv6-M (Thumb-1, no FPU)
+    sub  sp, sp, #SOFTWARE_CONTEXT_SIZE
+    str  r4, [sp, #0]
+    str  r5, [sp, #4]
+    str  r6, [sp, #8]
+    str  r7, [sp, #12]
+    mov  r4, r8
+    str  r4, [sp, #16]
+    mov  r4, r9
+    str  r4, [sp, #20]
+    mov  r4, r10
+    str  r4, [sp, #24]
+    mov  r4, r11
+    str  r4, [sp, #28]
+    mov  r4, lr
+    str  r4, [sp, #32]
+
+    ldr  r4, [r0, #GOROUTINE_STACK_OFFSET]
+    adds r4, r4, #STACK_GUARD_SIZE
+    mov  r5, sp
+    cmp  r5, r4
+    blo  .Lcoop_stack_overflow
+
+    movs r4, #1
+    orrs r5, r5, r4
+    str  r5, [r0, #GOROUTINE_STACK_TOP_OFFSET]
+
+    mov  sp, r2
+    movs r4, #0
+    str  r4, [r1, #CPU_CURRENT_GOROUTINE_OFFSET]
+    str  r4, [r1, #CPU_LAST_GOROUTINE_OFFSET]
+#ifdef SIGO_SMP
+    dmb  sy
+#endif
+    movs r4, #0xFF
+    strb r4, [r3]
+#ifdef SIGO_SMP
+    movs r0, #0
+    bl   runtime.archSpinUnlock
+#endif
+    ldr  r0, =SCB_ICSR_ADDR
+    ldr  r1, =SCB_ICSR_PENDSVSET
+    str  r1, [r0]
+    dsb
+    isb
+    cpsie i
+.Lcoop_wait_pendsv_t1:
+    b    .Lcoop_wait_pendsv_t1
+#endif
+.size runtime.archCoopSwitchToPendSV, .-runtime.archCoopSwitchToPendSV
 .align 4
