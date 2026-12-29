@@ -119,14 +119,13 @@ SECTIONS
     {
         . = ALIGN(16);
         __internal_heap_start = .;
-        . = (ORIGIN(HEAP) == ORIGIN(DRAM))
-            ? .
-            : ((ORIGIN(STACK) == ORIGIN(DRAM))
-                ? (ORIGIN(DRAM) + LENGTH(DRAM) - __total_stack_size)
-                : (ORIGIN(DRAM) + LENGTH(DRAM)));
-        . = ALIGN(16);
-        __internal_heap_end = .;
     } > DRAM
+
+    __internal_heap_end = ((ORIGIN(HEAP) == ORIGIN(DRAM))
+        ? __internal_heap_start
+        : ((ORIGIN(STACK) == ORIGIN(DRAM))
+            ? (ORIGIN(DRAM) + LENGTH(DRAM) - __total_stack_size)
+            : (ORIGIN(DRAM) + LENGTH(DRAM)))) & ~15;
 
     /* The heap fills the rest of SRAM below the boot stack or, when
        HEAP_REGION selects it (the psram tag), the whole of PSRAM. */
@@ -134,12 +133,11 @@ SECTIONS
     {
         . = ALIGN(16);
         __heap_start = .;
-        . = (ORIGIN(HEAP) == ORIGIN(STACK))
-            ? (ORIGIN(HEAP) + LENGTH(HEAP) - __total_stack_size)
-            : (ORIGIN(HEAP) + LENGTH(HEAP));
-        . = ALIGN(16);
-        __heap_end = .;
     } > HEAP
+
+    __heap_end = ((ORIGIN(HEAP) == ORIGIN(STACK))
+        ? (ORIGIN(HEAP) + LENGTH(HEAP) - __total_stack_size)
+        : (ORIGIN(HEAP) + LENGTH(HEAP))) & ~15;
 
     .stack ((ORIGIN(STACK) + LENGTH(STACK) - __total_stack_size) & ~15) (NOLOAD) :
     {

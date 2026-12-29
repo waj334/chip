@@ -115,10 +115,9 @@ SECTIONS
     {
         . = ALIGN(16);
         __internal_heap_start = .;
-        . = ORIGIN(DRAM) + LENGTH(DRAM);
-        . = ALIGN(16);
-        __internal_heap_end = .;
     } > DRAM
+
+    __internal_heap_end = (ORIGIN(DRAM) + LENGTH(DRAM)) & ~15;
 
     /* The Go/libc heap fills the rest of SRAM1 below the boot stacks or,
        when HEAP_REGION selects it (ESP32QEMU), the whole 4 MB of PSRAM. */
@@ -126,12 +125,11 @@ SECTIONS
     {
         . = ALIGN(16);
         __heap_start = .;
-        . = (ORIGIN(HEAP) == ORIGIN(STACK))
-            ? (ORIGIN(HEAP) + LENGTH(HEAP) - __total_stack_size)
-            : (ORIGIN(HEAP) + LENGTH(HEAP));
-        . = ALIGN(16);
-        __heap_end = .;
     } > HEAP
+
+    __heap_end = ((ORIGIN(HEAP) == ORIGIN(STACK))
+        ? (ORIGIN(HEAP) + LENGTH(HEAP) - __total_stack_size)
+        : (ORIGIN(HEAP) + LENGTH(HEAP))) & ~15;
 
     .stack ((ORIGIN(STACK) + LENGTH(STACK) - __total_stack_size) & ~15) (NOLOAD) :
     {

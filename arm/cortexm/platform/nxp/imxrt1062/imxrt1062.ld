@@ -172,14 +172,11 @@ SECTIONS
     {
         . = ALIGN(8);
         __heap_start = .;
-
-        . = (ORIGIN(STACK) == ORIGIN(HEAP))
-            ? (ORIGIN(HEAP) + LENGTH(HEAP) - __total_stack_size)
-            : (ORIGIN(HEAP) + LENGTH(HEAP));
-
-        . = ALIGN(8);
-        __heap_end = .;
     } > HEAP
+
+    __heap_end = ((ORIGIN(STACK) == ORIGIN(HEAP))
+        ? (ORIGIN(HEAP) + LENGTH(HEAP) - __total_stack_size)
+        : (ORIGIN(HEAP) + LENGTH(HEAP))) & ~7;
 
     /* Main / interrupt stack at the top of STACK (DTCM by default). */
     .stack ((ORIGIN(STACK) + LENGTH(STACK) - __total_stack_size) & ~7) (NOLOAD) :

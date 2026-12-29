@@ -128,12 +128,11 @@ SECTIONS
     {
         . = ALIGN(16);
         __heap_start = .;
-        . = ORIGIN(DRAM) + LENGTH(DRAM) - __stack_size;
-        . = ALIGN(16);
-        __heap_end = .;
     } > DRAM
 
-    .stack (NOLOAD) :
+    __heap_end = (ORIGIN(DRAM) + LENGTH(DRAM) - __stack_size) & ~15;
+
+    .stack ((ORIGIN(DRAM) + LENGTH(DRAM) - __stack_size) & ~15) (NOLOAD) :
     {
         __stack_bottom = .;
         . += __stack_size;
